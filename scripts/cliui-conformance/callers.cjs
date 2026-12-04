@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),os=require('node:os'),{createRequire}=require('node:module'),{pathToFileURL}=require('node:url'),{spawnSync}=require('node:child_process');
 const ownPath=process.env.VPM_CLIUI_ENTRY||path.resolve(__dirname,'../../packages/visaacs-cliui/index.cjs'),own=require(ownPath);let count=0;
-function load(name,layout){const file=require.resolve(name),local=createRequire(file),m={exports:{}};vm.runInThisContext('(function(require,module,exports){'+fs.readFileSync(file,'utf8')+'\n})',{filename:file})(id=>id==='@isaacs/cliui'?layout:local(id),m,m.exports);return m.exports;}
+function load(name,layout){const file=require.resolve(name),local=createRequire(file),m={exports:{}};let injected=0;vm.runInThisContext('(function(require,module,exports){'+fs.readFileSync(file,'utf8')+'\n})',{filename:file})(id=>id==='@isaacs/cliui'||id==='@isaacs/cliui/min'?(injected++,layout):local(id),m,m.exports);assert.equal(injected,1,'The caller must load the selected CLI layout implementation');return m.exports;}
 for(const name of ['jackspeak','jackspeak-app'])for(const columns of [20,40,80,120]){
  const old=process.stdout.columns;process.stdout.columns=columns;
  try{const control=name==='jackspeak'?require('@isaacs/cliui'):require('cliui-app');
