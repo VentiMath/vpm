@@ -33,6 +33,7 @@ Corrections and deliberate differences:
 - Center alignment keeps following columns at their allotted positions instead
   of expanding the centered column. Two upstream test expectations are explicitly
   adapted and recorded in the acceptance fixture.
+- Zero-width guards used by jackspeak preserve preformatted indentation.
 - Input column objects and padding arrays are copied. Rendering does not assign
   widths into them or leave stale inferred widths when the UI is resized.
 - Unwrapped rows reserve the rendered column width on subsequent lines, including

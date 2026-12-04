@@ -40,16 +40,16 @@ function styleState(){
 }
 function wrap(text,columns){
  const source=tokens(text.normalize('NFC').replace(/\r\n/g,'\n'));
- const lines=[];let line='',used=0;const state=styleState();
- const push=()=>{lines.push(line.replace(/ +$/,'')+state.close());line=state.open();used=0;};
+ const lines=[];let line='',used=0,content=false;const state=styleState();
+ const push=()=>{lines.push(line.replace(/ +$/,'')+state.close());line=state.open();used=0;content=false;};
  for(let i=0;i<source.length;){
   const [value,size]=source[i];
   if(value==='\n'){push();i++;continue;}
   if(value===' '){let end=i;while(source[end]?.[0]===' ')end++;let word=0;for(let j=end;j<source.length&&source[j][0]!==' '&&source[j][0]!=='\n';j++)word+=source[j][1];
-   if(used&&word){if(used+(end-i)>=columns||Math.ceil((word-(columns-used-(end-i)))/columns)>Math.ceil(word/columns)-1)push();else{line+=' '.repeat(end-i);used+=end-i;}}i=end;continue;
+   if((used||content)&&word){if(used+(end-i)>=columns||Math.ceil((word-(columns-used-(end-i)))/columns)>Math.ceil(word/columns)-1)push();else{line+=' '.repeat(end-i);used+=end-i;}}i=end;continue;
   }
   if(size&&used&&used+size>columns)push();
-  line+=value;used+=size;if(value[0]==='\x1b')state.accept(value);i++;
+  line+=value;used+=size;if(value[0]==='\x1b')state.accept(value);else content=true;i++;
  }
  lines.push(line);return lines;
 }
