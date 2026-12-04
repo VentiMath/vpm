@@ -559,6 +559,14 @@ jobs:
           node scripts/shebang-command-conformance/contract.cjs
           node scripts/shebang-command-conformance/callers.cjs
           node scripts/shebang-command-conformance/archives.cjs
+      - name: Independent cross-platform process launching
+        run: |
+          npm --prefix scripts/cross-spawn-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vcross-spawn/test/*.test.cjs
+          node scripts/cross-spawn-conformance/contract.cjs
+          node scripts/cross-spawn-conformance/windows.cjs
+          node scripts/cross-spawn-conformance/callers.cjs
+          node scripts/cross-spawn-conformance/archives.cjs
       - name: Independent emitter and unchanged API viewer services
         run: |
           node --test packages/veventemitter3/test/*.test.cjs
@@ -1598,6 +1606,11 @@ jobs:
       - run: bun test packages/vshebang-command/test
       - run: bun scripts/shebang-command-conformance/contract.cjs
       - run: bun scripts/shebang-command-conformance/callers.cjs
+      - run: npm --prefix scripts/cross-spawn-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun test packages/vcross-spawn/test
+      - run: bun scripts/cross-spawn-conformance/contract.cjs
+      - run: bun scripts/cross-spawn-conformance/windows.cjs
+      - run: bun scripts/cross-spawn-conformance/callers.cjs
       - run: bun scripts/source-map-conformance/string-parser-caller.cjs
       - run: bun scripts/source-map-conformance/identifier-caller.cjs
       - run: bun scripts/source-map-conformance/jsesc-caller.cjs
@@ -2233,3 +2246,20 @@ jobs:
       - run: bun scripts/framework-conformance/run.cjs
       - run: npm --prefix scripts/router-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun scripts/router-conformance/run.cjs
+
+  windows-processes:
+    runs-on: windows-latest
+    env:
+      NODE_PATH: ${{ github.workspace }}/packages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm --prefix scripts/cross-spawn-conformance ci --ignore-scripts --no-audit --no-fund
+      - name: Native Windows batch files, shebangs and process contracts
+        run: |
+          node --test packages/vcross-spawn/test/process.test.cjs
+          node scripts/cross-spawn-conformance/contract.cjs
+          node scripts/cross-spawn-conformance/windows.cjs
+          node scripts/cross-spawn-conformance/callers.cjs

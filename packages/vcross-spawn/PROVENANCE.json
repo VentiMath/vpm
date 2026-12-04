@@ -1,0 +1,38 @@
+{
+  "upstream": {
+    "name": "cross-spawn",
+    "version": "8.0.0",
+    "repository": "https://github.com/moxystudio/node-cross-spawn",
+    "commit": "58a1219a934a2089545a5be7d900d1a3260377b5",
+    "integrity": "sha512-2/KkEzBTPqb9q9+cS43hbAmkAeD9WDSNAwXbwJz4bRbntJnMpFamzCCDfhzgGIp8HnZ8dkSmhPpcHGWTGlqd3g=="
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Current process dispatch and Windows preparation; callable/default and sync aliases for app-pinned Ionic/foreground-child. Native process objects and runtime options."
+  },
+  "verification": {
+    "date": "2026-12-04",
+    "applicationCommit": "ae8fa6f08988a4c2165cdf6fa2e3e3db520140b9",
+    "controls": [
+      "cross-spawn 8.0.0",
+      "cross-spawn 7.0.6"
+    ],
+    "windowsShapedChecks": 1473,
+    "realProcessComparisons": 20,
+    "unchangedCallers": [
+      "@ionic/utils-subprocess 3.0.1"
+    ],
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "nativeWindows": "Dedicated CI job added; not run on the local macOS host.",
+    "published": false
+  },
+  "differences": [
+    "Current version 8 Windows validation and native ENOENT, rather than legacy version 7 shell behavior.",
+    "Callable CommonJS/default and sync aliases supplement current named exports.",
+    "No private upstream _parse/_enoent exports."
+  ],
+  "runtimeCodeSource": "Written independently from API behavior and tests; no upstream runtime is copied or loaded."
+}

@@ -1,8 +1,8 @@
 # Release readiness
 
-Snapshot: December 4, 2026. The workspace has **280 package folders**. GitHub has
+Snapshot: December 4, 2026. The workspace has **281 package folders**. GitHub has
 **24 release families**, with 58 published revisions and archives for **95 distinct
-package folders**. Thus 185 folders have no published archive. A release family
+package folders**. Thus 186 folders have no published archive. A release family
 can contain many dependencies; neither folder count nor release count is an app
 adoption count. The removed CSS-to-React-Native chain is one example of a published
 family that the app no longer needs. The notification, translation, form and
@@ -21,6 +21,11 @@ cross-spawn resolver uses both through the new PATH lookup implementation.
 
 `vshebang-command` adds independently written interpreter extraction and passes
 its upstream and unchanged file-reader caller contracts. It is not yet published.
+
+`vcross-spawn` adds the current process-launch API and the old callable aliases
+used by Ionic/foreground-child. Its real-process, Ionic, Windows-shaped and
+installed-package checks pass; native Windows CI is a separate gate. Like current
+cross-spawn 8 it needs no which dependency. It is not yet published or adopted.
 
 There is a publication backlog: development has outpaced packaging and adoption.
 The whole project does not need to be finished before more packages can ship.
