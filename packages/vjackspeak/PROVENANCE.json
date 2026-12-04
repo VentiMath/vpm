@@ -1,0 +1,41 @@
+{
+  "upstream": {
+    "name": "jackspeak",
+    "version": "4.2.3",
+    "repository": "https://github.com/isaacs/jackspeak",
+    "commit": "a58b42f39e2fb04b28b8169005a5ddbc3302730e",
+    "integrity": "sha512-ykkVRwrYvFm1nb2AJfKKYPr0emF6IiXDYUaFx4Zn9ZuIH7MrzEZ3sD5RlqGXNRpHtvUHJyOnCEFxOlNDtGo7wg=="
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Current builder/parser, configuration/environment, help/Markdown and type inference; unchanged app glob CLI caller. Native parseArgs and visaacs-cliui only."
+  },
+  "verification": {
+    "date": "2026-12-04",
+    "applicationCommit": "7293da0f687f37ef506fd0e3e3daaaba41e35348",
+    "controls": [
+      "jackspeak 4.2.3",
+      "jackspeak 3.4.3"
+    ],
+    "parseComparisons": 1600,
+    "upstreamFieldValidationGroups": 7,
+    "upstreamFieldValidationAssertions": 48,
+    "helpMetadataComparisons": 72,
+    "markdownMarkerDifferences": 6,
+    "unchangedGlobObservations": 14,
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "published": false
+  },
+  "differences": [
+    "Environment defaults are reloaded without changing declared defaults.",
+    "Registration/config changes are atomic; arrays and introspection are detached.",
+    "Selected defaults are validated; overriding CLI values take priority.",
+    "Help reflects current definitions and width; Markdown removes terminal-only zero-width guards.",
+    "Error wording and inspection formatting may differ. The min export aliases the same runtime.",
+    "Current description(text,{pre}) contract; legacy boolean second argument excluded."
+  ],
+  "runtimeCodeSource": "Written independently around native parsing and the VPM layout engine; no upstream runtime is copied or loaded."
+}
