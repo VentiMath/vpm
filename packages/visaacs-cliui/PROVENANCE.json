@@ -1,0 +1,40 @@
+{
+  "upstream": {
+    "name": "@isaacs/cliui",
+    "version": "9.0.0",
+    "repository": "https://github.com/isaacs/cliui",
+    "commit": "b33b76c344fc3e76cca1a6e8d8cf25ae09f33fc0",
+    "integrity": "sha512-AokJm4tuBHillT+FpMtxQ60n8ObyXBatq7jD2/JA9dxbDDokKQm8KMht5ibGzLVU9IJDIKK4TPKgMHEYMn3lMg=="
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Root CLI help-layout API through current/app jackspeak and installed glob CLI; separately exported vendored helper modules excluded."
+  },
+  "verification": {
+    "date": "2026-12-04",
+    "applicationCommit": "7293da0f687f37ef506fd0e3e3daaaba41e35348",
+    "controls": [
+      "@isaacs/cliui 9.0.0",
+      "@isaacs/cliui 8.0.2"
+    ],
+    "layoutComparisons": 2400,
+    "upstreamTestGroups": 29,
+    "upstreamAssertions": 35,
+    "explicitUpstreamExpectationChanges": 2,
+    "unchangedCallerComparisons": 27,
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "published": false
+  },
+  "differences": [
+    "Colored hard wrapping preserves trailing glyphs dropped by the 9.0.0 control.",
+    "Centered columns do not expand following-column offsets.",
+    "Input columns are copied and implicit widths recalculate on resize.",
+    "Nonwrapped overflow and padding retain their rendered width on following lines.",
+    "Dimensions are bounded and validated; narrow borders retain a content cell.",
+    "Legacy callable/default entry retained; min is the same entry; vendored helper subpaths and undocumented rendering internals are outside scope."
+  ],
+  "runtimeCodeSource": "Independent layout and terminal wrapping implementation using native Unicode segmentation; no upstream runtime is copied or loaded."
+}

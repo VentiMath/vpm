@@ -588,6 +588,16 @@ jobs:
           node scripts/package-json-from-dist-conformance/contract.cjs
           node scripts/package-json-from-dist-conformance/callers.cjs
           node scripts/package-json-from-dist-conformance/archives.cjs
+      - name: Independent CLI help layout
+        run: |
+          npm --prefix scripts/cliui-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/visaacs-cliui/test/*.test.cjs
+          node scripts/cliui-conformance/contract.cjs
+          VPM_CLIUI_CONTROL=1 node scripts/cliui-conformance/upstream.cjs
+          node scripts/cliui-conformance/upstream.cjs
+          node scripts/cliui-conformance/regressions.cjs
+          node scripts/cliui-conformance/callers.cjs
+          node scripts/cliui-conformance/archives.cjs
       - name: Independent emitter and unchanged API viewer services
         run: |
           node --test packages/veventemitter3/test/*.test.cjs
@@ -1644,6 +1654,12 @@ jobs:
       - run: bun test packages/vpackage-json-from-dist/test
       - run: bun scripts/package-json-from-dist-conformance/contract.cjs
       - run: bun scripts/package-json-from-dist-conformance/callers.cjs
+      - run: npm --prefix scripts/cliui-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun test packages/visaacs-cliui/test
+      - run: bun scripts/cliui-conformance/contract.cjs
+      - run: bun scripts/cliui-conformance/upstream.cjs
+      - run: bun scripts/cliui-conformance/regressions.cjs
+      - run: bun scripts/cliui-conformance/callers.cjs
       - run: bun scripts/source-map-conformance/string-parser-caller.cjs
       - run: bun scripts/source-map-conformance/identifier-caller.cjs
       - run: bun scripts/source-map-conformance/jsesc-caller.cjs
@@ -2314,3 +2330,11 @@ jobs:
           node --test packages/vpackage-json-from-dist/test/paths.test.cjs
           node scripts/package-json-from-dist-conformance/contract.cjs
           node scripts/package-json-from-dist-conformance/callers.cjs
+      - name: Windows CLI help layout and callers
+        run: |
+          npm --prefix scripts/cliui-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/visaacs-cliui/test/layout.test.cjs
+          node scripts/cliui-conformance/contract.cjs
+          node scripts/cliui-conformance/upstream.cjs
+          node scripts/cliui-conformance/regressions.cjs
+          node scripts/cliui-conformance/callers.cjs

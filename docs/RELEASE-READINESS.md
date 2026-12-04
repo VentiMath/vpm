@@ -1,8 +1,8 @@
 # Release readiness
 
-Snapshot: December 4, 2026. The workspace has **284 package folders**. GitHub has
+Snapshot: December 4, 2026. The workspace has **285 package folders**. GitHub has
 **24 release families**, with 58 published revisions and archives for **95 distinct
-package folders**. Thus 189 folders have no published archive. A release family
+package folders**. Thus 190 folders have no published archive. A release family
 can contain many dependencies; neither folder count nor release count is an app
 adoption count. The removed CSS-to-React-Native chain is one example of a published
 family that the app no longer needs. The notification, translation, form and
@@ -40,6 +40,11 @@ unpublished; native Windows CI checks are separate from local POSIX acceptance.
 and fresh JSON loading for the unchanged glob/rimraf CLI callers. Source, dist,
 installed layouts, URL handling, errors, types and packed consumers pass. It is
 built but not published or adopted.
+
+`visaacs-cliui` adds independently written help layout for current/app jackspeak
+and the app glob CLI. The root layout API is built and tested, including legacy
+entry compatibility; upstream's separately exported vendored helper modules are
+outside scope. Archive checks pass; publication and app adoption remain pending.
 
 There is a publication backlog: development has outpaced packaging and adoption.
 The whole project does not need to be finished before more packages can ship.

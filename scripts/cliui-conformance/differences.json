@@ -1,0 +1,12 @@
+{
+ "allows a column to be center aligned": {
+  "reason": "Keep following columns at their allocated position instead of expanding a centered column.",
+  "upstream": ["i am a string          i am a second       i am a third string", "                           string          that should be", "                                           wrapped"],
+  "vpm": ["i am a string          i am a second    i am a third string", "                           string       that should be", "                                        wrapped"]
+ },
+ "handles left/right padding": {
+  "reason": "Center alignment does not add an extra cell to the width of the padded column.",
+  "upstream": ["    i have     i have      i have no", "    padding  padding on    padding", "    on my     my right", "    left"],
+  "vpm": ["    i have     i have     i have no", "    padding  padding on   padding", "    on my     my right", "    left"]
+ }
+}
