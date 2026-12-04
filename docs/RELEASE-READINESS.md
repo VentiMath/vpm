@@ -1,8 +1,8 @@
 # Release readiness
 
-Snapshot: November 23, 2026. The workspace has **277 package folders**. GitHub has
+Snapshot: December 3, 2026. The workspace has **278 package folders**. GitHub has
 **24 release families**, with 58 published revisions and archives for **95 distinct
-package folders**. Thus 182 folders have no published archive. A release family
+package folders**. Thus 183 folders have no published archive. A release family
 can contain many dependencies; neither folder count nor release count is an app
 adoption count. The removed CSS-to-React-Native chain is one example of a published
 family that the app no longer needs. The notification, translation, form and
@@ -14,6 +14,8 @@ The Material release adds the five vmui package folders within its complete
 22-package runtime closure. The r2 adoption fixes, the r3 Popper transition fix
 and vmaterial-react-table r4 VPM peer migration add revisions, not package folders. The old and v-prefixed
 Material React Table tags count as one family. Direct app adoption is separate.
+
+`visexe` adds one independently built, unpublished executable-discovery leaf.
 
 There is a publication backlog: development has outpaced packaging and adoption.
 The whole project does not need to be finished before more packages can ship.

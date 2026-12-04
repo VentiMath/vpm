@@ -1,0 +1,34 @@
+{
+  "upstream": {
+    "name": "isexe",
+    "version": "4.0.0",
+    "repository": "https://github.com/isaacs/isexe",
+    "commit": "2e7df7dabc4f68e88cf6b32b9029225ba52c6b0c",
+    "integrity": "sha512-FFUtZMpoZ8RqHS3XeXEmHWLA4thH+ZxCv2lOiPIn1Xc7CxrqhWzNSDzD+/chS/zbYezmiwWLdQC09JdQKmthOw=="
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Executable discovery: current named API, explicit platforms and old callable/callback convention; no process launching."
+  },
+  "verification": {
+    "date": "2026-12-03",
+    "applicationCommit": "ae8fa6f08988a4c2165cdf6fa2e3e3db520140b9",
+    "controls": [
+      "isexe 4.0.0",
+      "isexe 2.0.0"
+    ],
+    "permissionAndErrorComparisons": 2696,
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "nativeWindows": false,
+    "published": false
+  },
+  "differences": [
+    "Explicit Windows PATHEXT lists use semicolons even on POSIX hosts.",
+    "Consistent boolean results rather than isexe 2 numeric bit values.",
+    "CJS callable compatibility and functional explicit platform subpaths are added to the current named API."
+  ],
+  "performance": "No Set allocation per permission check; query supplementary groups only when needed. Benchmarks include isolated processes and identical-source controls."
+}
