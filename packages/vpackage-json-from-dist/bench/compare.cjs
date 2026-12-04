@@ -1,0 +1,9 @@
+'use strict';
+const path=require('node:path'),fs=require('node:fs'),os=require('node:os'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url');
+const root=path.resolve(__dirname,'..'),temp=fs.mkdtempSync(path.join(os.tmpdir(),'vpm-dist-bench-'));
+fs.writeFileSync(temp+'/package.json',JSON.stringify({name:'fixture',version:'1.0.0',exports:{'.':'./dist/esm/index.js'},engines:{node:'>=24'},dependencies:{helper:'1.0.0'}}));
+const base=path.parse(process.cwd()).root;
+const inputs=[['source fallback',path.join(base,'project','src','index.js'),path.join(base,'project','package.json')],['scoped install',path.join(base,'project','node_modules','@scope','pkg','dist','esm','index.js'),path.join(base,'project','node_modules','@scope','pkg','package.json')],['store install',path.join(base,'project','node_modules','.store','pkg-hash','package','dist','esm','index.js'),path.join(base,'project','node_modules','.store','pkg-hash','package','package.json')],['file URL',pathToFileURL(path.join(base,'project space','dist','esm','index.js')),path.join(base,'project space','package.json')]];
+const cases=inputs.map(([name,input,want])=>({name,make(file){const {findPackageJson}=require(file);return()=>findPackageJson(input)},validate(value){assert.equal(value,want)}}));
+cases.push({name:'fresh JSON read',make(file){const {loadPackageJson}=require(file),input=temp+'/src/index.js';return()=>loadPackageJson(input)},validate(value){assert.equal(value.name,'fixture');assert.equal(value.version,'1.0.0')}});
+require('../../../scripts/bench-process.cjs').run({root,upstream:require.resolve('package-json-from-dist',{paths:[path.resolve(__dirname,'../../../scripts/package-json-from-dist-conformance')]}),vpm:root+'/index.cjs',cases,files:['index.cjs','bench/compare.cjs','../../scripts/package-json-from-dist-conformance/package-lock.json'],cleanup:()=>fs.rmSync(temp,{recursive:true,force:true})}).catch(e=>{console.error(e);process.exitCode=1});

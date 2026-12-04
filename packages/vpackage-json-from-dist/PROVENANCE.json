@@ -1,0 +1,38 @@
+{
+  "upstream": {
+    "name": "package-json-from-dist",
+    "version": "1.0.1",
+    "repository": "https://github.com/isaacs/package-json-from-dist",
+    "commit": "5a84db04548091c086c514d3bac5c3141e790b6f",
+    "integrity": "sha512-UEZIS3/by4OC8vL3P2dTXRETpebLI2NiI5vIrjaD/5UtrkFX/tNbwjTSRAGC/+7CAo2pIcBaRgWmcBBHcsaCIw=="
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Complete findPackageJson/loadPackageJson API for source, dist and installed package paths; unchanged app glob/rimraf CLI metadata callers."
+  },
+  "verification": {
+    "date": "2026-12-04",
+    "applicationCommit": "ae8fa6f08988a4c2165cdf6fa2e3e3db520140b9",
+    "controls": [
+      "package-json-from-dist 1.0.1"
+    ],
+    "pathAndJsonComparisons": 1730,
+    "unchangedCallerObservations": 10,
+    "unchangedCallers": [
+      "glob 10.5.0 CLI",
+      "rimraf 6.1.3 CLI"
+    ],
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "nativeWindows": "Native CI added; local Windows path checks use path.win32.",
+    "published": false
+  },
+  "differences": [
+    "Direct dist children honor the package root even with a deeper source fallback.",
+    "Malformed .store and incomplete installed package paths throw instead of constructing truncated package locations.",
+    "Path normalization handles Windows forward slashes and relative lexical segments before finding package boundaries."
+  ],
+  "runtimeCodeSource": "Written independently from API behavior and tests; no upstream runtime is copied or loaded."
+}
