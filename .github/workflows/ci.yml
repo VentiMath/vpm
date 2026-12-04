@@ -574,6 +574,13 @@ jobs:
           node scripts/signal-exit-conformance/contract.cjs
           node scripts/signal-exit-conformance/callers.cjs
           node scripts/signal-exit-conformance/archives.cjs
+      - name: Independent foreground child lifecycle
+        run: |
+          npm --prefix scripts/foreground-child-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vforeground-child/test/*.test.cjs
+          node scripts/foreground-child-conformance/contract.cjs
+          node scripts/foreground-child-conformance/callers.cjs
+          node scripts/foreground-child-conformance/archives.cjs
       - name: Independent emitter and unchanged API viewer services
         run: |
           node --test packages/veventemitter3/test/*.test.cjs
@@ -1622,6 +1629,10 @@ jobs:
       - run: bun test packages/vsignal-exit/test
       - run: bun scripts/signal-exit-conformance/contract.cjs
       - run: bun scripts/signal-exit-conformance/callers.cjs
+      - run: npm --prefix scripts/foreground-child-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun test packages/vforeground-child/test
+      - run: bun scripts/foreground-child-conformance/contract.cjs
+      - run: bun scripts/foreground-child-conformance/callers.cjs
       - run: bun scripts/source-map-conformance/string-parser-caller.cjs
       - run: bun scripts/source-map-conformance/identifier-caller.cjs
       - run: bun scripts/source-map-conformance/jsesc-caller.cjs
@@ -2280,3 +2291,9 @@ jobs:
           node --test packages/vsignal-exit/test/lifecycle.test.cjs
           node scripts/signal-exit-conformance/contract.cjs
           node scripts/signal-exit-conformance/callers.cjs
+      - name: Windows foreground lifecycle and IPC
+        run: |
+          npm --prefix scripts/foreground-child-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vforeground-child/test/lifecycle.test.cjs
+          node scripts/foreground-child-conformance/contract.cjs
+          node scripts/foreground-child-conformance/callers.cjs

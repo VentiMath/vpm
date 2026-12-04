@@ -1,0 +1,35 @@
+{
+  "upstream": {
+    "name": "foreground-child",
+    "version": "4.0.3",
+    "repository": "https://github.com/tapjs/foreground-child",
+    "commit": "de12a3009f838474c389f9ff26db0f1804fd3c01",
+    "integrity": "sha512-yeXZaNbCBGaT9giTpLPBdtedzjwhlJBUoL/R4BVQU5mn0TQXOHwVIl1Q2DMuBIdNno4ktA1abZ7dQFVxD6uHxw=="
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Native child spawning, termination/cleanup, signal forwarding, IPC bridge and independent watchdog for app build-tool callers."
+  },
+  "verification": {
+    "date": "2026-12-04",
+    "applicationCommit": "ae8fa6f08988a4c2165cdf6fa2e3e3db520140b9",
+    "controls": [
+      "foreground-child 4.0.3",
+      "foreground-child 3.3.1"
+    ],
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "nativeWindows": "Applicable CI checks added; local signal/process tests run on macOS.",
+    "published": false
+  },
+  "differences": [
+    "IPC forwarding preserves existing parent message listeners.",
+    "Owned hooks are released after retained-parent completion, handled spawn errors and rejected cleanup.",
+    "Watchdog observes parent IPC disconnection, including abrupt death, rather than relying on SIGHUP.",
+    "Like current upstream 4, uses native spawn without cross-spawn.",
+    "Unexpected watchdog failure is reported on the ChildProcess after terminating the child."
+  ],
+  "runtimeCodeSource": "Written independently from API behavior and tests; no upstream runtime is copied or loaded."
+}

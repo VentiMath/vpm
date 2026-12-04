@@ -1,8 +1,8 @@
 # Release readiness
 
-Snapshot: December 4, 2026. The workspace has **282 package folders**. GitHub has
+Snapshot: December 4, 2026. The workspace has **283 package folders**. GitHub has
 **24 release families**, with 58 published revisions and archives for **95 distinct
-package folders**. Thus 187 folders have no published archive. A release family
+package folders**. Thus 188 folders have no published archive. A release family
 can contain many dependencies; neither folder count nor release count is an app
 adoption count. The removed CSS-to-React-Native chain is one example of a published
 family that the app no longer needs. The notification, translation, form and
@@ -30,6 +30,11 @@ cross-spawn 8 it needs no which dependency. It is not yet published or adopted.
 `vsignal-exit` adds independently written exit hooks over no dependencies.
 Current/legacy coexistence, unchanged Ionic and foreground-child callers, types
 and packed consumers pass. It is built but not published or adopted.
+
+`vforeground-child` completes the child lifecycle layer over `vsignal-exit`,
+including signal forwarding, async cleanup, IPC and a new IPC-disconnect
+watchdog. Real-process and unchanged glob CLI checks pass. Both packages remain
+unpublished; native Windows CI checks are separate from local POSIX acceptance.
 
 There is a publication backlog: development has outpaced packaging and adoption.
 The whole project does not need to be finished before more packages can ship.

@@ -285,6 +285,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vshebang-command](packages/vshebang-command) | shebang-command 2.0.0 | Independent extraction over vshebang-regex with fewer temporary arrays. All 2,016 generated cases and eight unchanged cross-spawn reader cases match upstream on Node/Bun; packed installs and types pass. [Measurements](packages/vshebang-command/bench/README.md). |
 | [vcross-spawn](packages/vcross-spawn) | cross-spawn 8.0.0; app 7.0.6 | Independent native process wrapper and Windows command preparation over two VPM helpers, with legacy callable aliases. No parent cwd mutation or exit-code-based ENOENT guessing. Real processes, unchanged Ionic callers, 1,473 Windows-shaped comparisons and packed consumers pass; native Windows CI added. [Measurements](packages/vcross-spawn/bench/README.md): preparation improves, process-startup difference is unestablished. |
 | [vsignal-exit](packages/vsignal-exit) | signal-exit 4.1.0; app 3.0.7 | Independent zero-dependency process cleanup, shared-copy signal handling and Ionic callable alias. Idempotent unsubscribe and snapshot dispatch in VPM-created hubs preserve neighboring cleanups; later instrumentation survives reload. A native bridge fixes missing Bun natural/error-exit cleanup. Isolated exits, mixed copies, unchanged callers and packed consumers pass. [Measurements](packages/vsignal-exit/bench/README.md): Node loaded registration improves; other timing comparisons are unestablished, including a higher Bun full load/unload median. |
+| [vforeground-child](packages/vforeground-child) | foreground-child 4.0.3; app 3.3.1 | Independent native child lifecycle over vsignal-exit. IPC-disconnect watchdog handles abrupt parent death; retained parents preserve existing IPC listeners and release owned hooks even after errors/rejected cleanup. Real termination/IPC/watchdog tests, unchanged glob CLI, current/app controls and packed consumers pass. [Measurements](packages/vforeground-child/bench/README.md); complete lifecycle changes are not established. |
 | [vis-wsl](packages/vis-wsl) | is-wsl 3.1.1; app 2.2.0 | Independent import-time WSL detection with custom-kernel markers and container exclusion. Entire runtime closure is VPM; 384 contracts and unchanged open caller checks. [Scope](packages/vis-wsl/README.md), [measurements](packages/vis-wsl/bench/README.md). |
 | [vbabel-helper-validator-option](packages/vbabel-helper-validator-option) | @babel/helper-validator-option 7.29.7 | Independent option validation and spelling suggestions verified through Babel Core and both compilation-targets callers. [Measurements](packages/vbabel-helper-validator-option/bench/results/README.md). |
 | [vbabel-code-frame](packages/vbabel-code-frame) | @babel/code-frame 7.29.7; app 7.29.0 | Independent Babel source excerpts and highlighting with VPM tokenizer, identifiers and colors. Corrects tab alignment and multiline marker widths. [Measurements](packages/vbabel-code-frame/bench/results/README.md). |
@@ -507,9 +508,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 189 Node runtime packages' public declarations compile
+recorded by the tests. All 190 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **282 packages**, including two declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **283 packages**, including two declaration-only packages and
 browser packages `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,
