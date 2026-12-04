@@ -1,0 +1,38 @@
+{
+  "upstream": {
+    "name": "glob-bin",
+    "version": "1.1.0",
+    "repository": "https://github.com/isaacs/glob-bin",
+    "commit": "e116e985b0f8f15a312242035c181f7d900f5e5a",
+    "integrity": "sha512-X1BszJm9jFuhGK4yEJlt/tylPEU8+hQdC8glTGCbaU5cON+HB4+UdtOhV3zUUKFP3b9E+mmSb+O1DaG2O/1JAQ=="
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Filesystem glob CLI and foreground command execution over owned VPM libraries; current standalone and app-pinned CLI controls."
+  },
+  "runtimeCodeSource": "Independently written option declarations and command flow. No upstream runtime copied, bundled or loaded.",
+  "verification": {
+    "date": "2026-12-04",
+    "applicationCommit": "7293da0f687f37ef506fd0e3e3daaaba41e35348",
+    "controls": [
+      "glob-bin 1.1.0 shipped binary (bundled glob 13.0.1)",
+      "glob 10.5.0 app CLI"
+    ],
+    "comparisons": 156,
+    "regressions": 4,
+    "unitTests": 6,
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "published": false
+  },
+  "differences": [
+    "All package and executable names are v-prefixed. Help and diagnostic wording are independently written.",
+    "Literal checks and child commands honor --cwd; windows-path-no-escape reaches the matcher.",
+    "Unspecified match ordering and inherited VPM glob resource bounds.",
+    "Bounded output queue, clean asynchronous traversal errors and quiet EPIPE handling.",
+    "Unsafe legacy unknown-shell fallback excluded, following current glob-bin.",
+    "Native Windows filesystem/shell acceptance is not claimed."
+  ]
+}

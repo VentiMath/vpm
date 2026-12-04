@@ -1,0 +1,39 @@
+{
+  "cwd-literal": {
+    "args": [
+      "--cwd=elsewhere",
+      "[xy].txt"
+    ],
+    "upstream": [
+      "x.txt"
+    ],
+    "vpm": [
+      "[xy].txt"
+    ]
+  },
+  "launch-directory-leak": {
+    "args": [
+      "--cwd=elsewhere",
+      "a.txt"
+    ],
+    "upstream": [
+      "a.txt"
+    ],
+    "vpm": []
+  },
+  "backslash-separator": {
+    "args": [
+      "--all",
+      "--windows-path-no-escape",
+      "nested\\*.txt"
+    ],
+    "upstream": [],
+    "vpm": [
+      "nested/c.txt"
+    ]
+  },
+  "command-cwd": {
+    "upstream": "launch directory",
+    "vpm": "--cwd directory"
+  }
+}

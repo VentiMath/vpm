@@ -1,8 +1,8 @@
 # Release readiness
 
-Snapshot: December 4, 2026. The workspace has **286 package folders**. GitHub has
+Snapshot: December 4, 2026. The workspace has **287 package folders**. GitHub has
 **24 release families**, with 58 published revisions and archives for **95 distinct
-package folders**. Thus 191 folders have no published archive. A release family
+package folders**. Thus 192 folders have no published archive. A release family
 can contain many dependencies; neither folder count nor release count is an app
 adoption count. The removed CSS-to-React-Native chain is one example of a published
 family that the app no longer needs. The notification, translation, form and
@@ -49,7 +49,10 @@ outside scope. Archive checks pass; publication and app adoption remain pending.
 `vjackspeak` adds the independently written argument-parser/configuration/help
 caller over visaacs-cliui. Current/app comparisons, unchanged glob CLI, type
 inference and packed two-package consumers pass. It is not yet released or
-adopted; a complete owned glob command-line program is a separate next unit.
+adopted. `vglob-bin` now adds the independently built command-line caller over
+vglob, vjackspeak and vforeground-child. Current/app CLI comparisons and exact
+12-package archive installs pass, including actual child processes. Publication
+and app adoption remain pending; native Windows acceptance is not claimed.
 
 There is a publication backlog: development has outpaced packaging and adoption.
 The whole project does not need to be finished before more packages can ship.

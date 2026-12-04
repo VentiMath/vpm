@@ -582,6 +582,19 @@
         "vpath-scurry": "3.0.0",
       },
     },
+    "packages/vglob-bin": {
+      "name": "vglob-bin",
+      "version": "1.1.0",
+      "bin": {
+        "vglob": "./cli.cjs",
+        "vglob-bin": "./cli.cjs",
+      },
+      "dependencies": {
+        "vforeground-child": "4.0.3",
+        "vglob": "14.0.6",
+        "vjackspeak": "4.2.3",
+      },
+    },
     "packages/vgoober": {
       "name": "vgoober",
       "version": "2.1.19",
@@ -2190,6 +2203,8 @@
     "vget-nonce": ["vget-nonce@workspace:packages/vget-nonce"],
 
     "vglob": ["vglob@workspace:packages/vglob"],
+
+    "vglob-bin": ["vglob-bin@workspace:packages/vglob-bin"],
 
     "vgoober": ["vgoober@workspace:packages/vgoober"],
 

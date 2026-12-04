@@ -37,8 +37,9 @@ Scope and deliberate differences:
   order; callers should sort when they require a particular order.
 - Brace expansion defaults to 1,000 alternatives, including ignore patterns.
   Matching uses VPM's bounded interpreter, with its documented work limits.
-- The old callback API, command-line program and upstream private Pattern,
-  Processor and Walker internals are outside this package's scope.
+- The old callback API and upstream private Pattern, Processor and Walker
+  internals are outside this package's scope. The independent command-line
+  program is now available separately in [vglob-bin](../vglob-bin/README.md).
 - Actual caller checks run on POSIX hosts. Windows path options are implemented
   through VPM's Windows path support; native Windows filesystem acceptance is
   not claimed.

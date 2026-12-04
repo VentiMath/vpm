@@ -1,0 +1,35 @@
+{
+  "name": "vglob-bin",
+  "version": "1.1.0",
+  "description": "Independent VPM filesystem glob command-line tool",
+  "type": "commonjs",
+  "types": "./index.d.cts",
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "vglob": "./cli.cjs",
+    "vglob-bin": "./cli.cjs"
+  },
+  "files": [
+    "*.cjs",
+    "*.cts",
+    "README.md",
+    "PROVENANCE.json",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vglob-bin"
+  },
+  "dependencies": {
+    "vglob": "14.0.6",
+    "vjackspeak": "4.2.3",
+    "vforeground-child": "4.0.3"
+  }
+}
