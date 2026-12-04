@@ -1,0 +1,7 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'vwhich-bench-'));
+for(let i=0;i<6;i++){fs.mkdirSync(dir+'/'+i);for(const name of ['all',i===0?'early':'late']){const f=dir+'/'+i+'/'+name;fs.writeFileSync(f,'fixture');fs.chmodSync(f,0o755)}}
+const search=Array.from({length:6},(_,i)=>dir+'/'+i).join(path.delimiter);
+const cases=[['first PATH hit','early',{},false],['second PATH hit','late',{},false],['missing six directories','missing',{nothrow:true},false],['all six matches','all',{all:true},false],['async first hit','early',{},true]].map(([name,command,flags,async])=>({name,async,make(entry){const api=require(entry);const options={path:search,...flags};return()=>async?api(command,options):api.sync(command,options)},validate(value){if(command==='missing')assert.equal(value,null);else if(flags.all)assert.deepEqual(value,Array.from({length:6},(_,i)=>dir+'/'+i+'/all'));else assert.equal(value,dir+'/'+(command==='early'?0:1)+'/'+command)}}));
+require('../../../scripts/bench-process.cjs').run({root,upstream:require.resolve('which',{paths:[path.resolve(__dirname,'../../../scripts/which-conformance')]}),vpm:root+'/index.cjs',cases,files:['index.cjs','search.cjs','../visexe/index.cjs','bench/compare.cjs','../../scripts/which-conformance/package-lock.json'],cleanup:()=>fs.rmSync(dir,{recursive:true,force:true})}).catch(e=>{console.error(e);process.exitCode=1});

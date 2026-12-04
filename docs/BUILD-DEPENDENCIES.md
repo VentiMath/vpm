@@ -210,3 +210,16 @@ kernel markers and Podman exclusion are intentional upgrades; unchanged open
 8.4.2 command choices are verified with launches intercepted. All three runtime
 packages are independently implemented in VPM. The opener itself, remaining
 helpers, public release and application cutover are still separate work.
+
+## Executable discovery
+
+`visexe` 4.0.0 and `vwhich` 7.0.0 independently cover executable checks and PATH
+lookup under Capacitor’s Ionic subprocess utilities and cross-spawn. The
+application snapshot ae8fa6f0 still installs isexe 2.0.0 and which 2.0.2. Current
+and application controls, the unchanged cross-spawn resolver, filesystem/error
+cases and clean archives pass on Node 24 and Bun 1.4.4. Windows candidate rules
+are simulated, not native process-launch certification.
+
+These packages are built, not released or adopted. Next finish the shebang
+helpers and cross-spawn caller before claiming that build-tool chain is owned.
+The original packages remain in VentiMath until that separate cutover.

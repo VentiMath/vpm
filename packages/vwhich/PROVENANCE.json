@@ -1,0 +1,38 @@
+{
+  "upstream": {
+    "name": "which",
+    "version": "7.0.0",
+    "repository": "https://github.com/npm/node-which",
+    "commit": "297db11d58eebe01551ae0875a127a89ee63d2cb",
+    "integrity": "sha512-RancgH2dmbLdHl6LRhEqvklWMgl/Hdnun0Y90KhBOLkMefg8Qa7/Zel8Sm+8HEcP6DEjzsWzpkuBQEZok58isA=="
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Current sync/promise PATH lookup and CLI, old callback convention, unchanged cross-spawn resolver; only visexe as a dependency."
+  },
+  "verification": {
+    "date": "2026-12-04",
+    "applicationCommit": "ae8fa6f08988a4c2165cdf6fa2e3e3db520140b9",
+    "controls": [
+      "which 7.0.0",
+      "which 2.0.2"
+    ],
+    "unchangedCallers": [
+      "cross-spawn 7.0.6/lib/util/resolveCommand"
+    ],
+    "lookupComparisons": 492,
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "nativeWindows": false,
+    "published": false
+  },
+  "differences": [
+    "CLI honors literal commands after --; upstream 7 discards them.",
+    "CLI command is vwhich, preserving VPM naming.",
+    "Current empty path/delimiter semantics, rather than legacy which 2 fallback/colon semantics.",
+    "CJS callback compatibility is added to the current promise API."
+  ],
+  "runtimeCodeSource": "Written independently from API behavior and tests; no upstream runtime is copied or loaded."
+}

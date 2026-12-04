@@ -1902,6 +1902,16 @@
       "name": "vw3c-keyname",
       "version": "2.2.8",
     },
+    "packages/vwhich": {
+      "name": "vwhich",
+      "version": "7.0.0",
+      "bin": {
+        "vwhich": "./bin/vwhich.cjs",
+      },
+      "dependencies": {
+        "visexe": "4.0.0",
+      },
+    },
     "packages/vxml-naming": {
       "name": "vxml-naming",
       "version": "0.1.0",
@@ -2517,6 +2527,8 @@
     "vvite-tsconfig-paths": ["vvite-tsconfig-paths@workspace:packages/vvite-tsconfig-paths"],
 
     "vw3c-keyname": ["vw3c-keyname@workspace:packages/vw3c-keyname"],
+
+    "vwhich": ["vwhich@workspace:packages/vwhich"],
 
     "vxml-naming": ["vxml-naming@workspace:packages/vxml-naming"],
 

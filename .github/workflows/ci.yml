@@ -545,6 +545,13 @@ jobs:
           node --test packages/visexe/test/*.test.cjs
           node scripts/isexe-conformance/contract.cjs
           node scripts/isexe-conformance/archives.cjs
+      - name: Independent executable PATH lookup
+        run: |
+          npm --prefix scripts/which-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vwhich/test/*.test.cjs
+          node scripts/which-conformance/contract.cjs
+          node scripts/which-conformance/callers.cjs
+          node scripts/which-conformance/archives.cjs
       - name: Independent emitter and unchanged API viewer services
         run: |
           node --test packages/veventemitter3/test/*.test.cjs
@@ -1576,6 +1583,10 @@ jobs:
       - run: npm --prefix scripts/isexe-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/visexe/test
       - run: bun scripts/isexe-conformance/contract.cjs
+      - run: npm --prefix scripts/which-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun test packages/vwhich/test
+      - run: bun scripts/which-conformance/contract.cjs
+      - run: bun scripts/which-conformance/callers.cjs
       - run: bun scripts/source-map-conformance/string-parser-caller.cjs
       - run: bun scripts/source-map-conformance/identifier-caller.cjs
       - run: bun scripts/source-map-conformance/jsesc-caller.cjs
