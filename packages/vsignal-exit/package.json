@@ -1,0 +1,62 @@
+{
+  "name": "vsignal-exit",
+  "version": "4.1.0",
+  "description": "Independent synchronous process-exit cleanup and signal observation",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json",
+    "./signals": {
+      "import": {
+        "types": "./signals.d.mts",
+        "default": "./signals.mjs"
+      },
+      "require": {
+        "types": "./signals.d.cts",
+        "default": "./signals.cjs"
+      }
+    },
+    "./browser": {
+      "import": {
+        "types": "./browser.d.mts",
+        "default": "./browser.mjs"
+      },
+      "require": {
+        "types": "./browser.d.cts",
+        "default": "./browser.cjs"
+      }
+    }
+  },
+  "files": [
+    "*.cjs",
+    "*.mjs",
+    "*.cts",
+    "*.mts",
+    "README.md",
+    "PROVENANCE.json",
+    "LICENSE"
+  ],
+  "sideEffects": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vsignal-exit"
+  },
+  "dependencies": {}
+}

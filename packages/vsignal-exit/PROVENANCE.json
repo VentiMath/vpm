@@ -1,0 +1,35 @@
+{
+  "upstream": {
+    "name": "signal-exit",
+    "version": "4.1.0",
+    "repository": "https://github.com/tapjs/signal-exit",
+    "commit": "458776d9cf8be89712aa1f7b45bb2163ce15ef4a",
+    "integrity": "sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw=="
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Synchronous process cleanup, signal ownership, current shared-hub interoperability and legacy Ionic callable alias."
+  },
+  "verification": {
+    "date": "2026-12-04",
+    "applicationCommit": "ae8fa6f08988a4c2165cdf6fa2e3e3db520140b9",
+    "controls": [
+      "signal-exit 4.1.0",
+      "signal-exit 3.0.7"
+    ],
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "nativeWindows": "Applicable CI checks added; local signal/process tests run on macOS.",
+    "published": false
+  },
+  "differences": [
+    "Idempotent registration-specific unsubscribe preserves duplicate callbacks.",
+    "VPM-created hubs snapshot callbacks so self-removal cannot skip the next callback; existing upstream hubs keep their dispatch behavior.",
+    "Unloading/reloading preserves later process instrumentation.",
+    "Callable CommonJS/default alias supplements the current named API.",
+    "Bun native-exit bridge runs natural/error shutdown cleanup that upstream 4.1.0 misses on Bun 1.4.4."
+  ],
+  "runtimeCodeSource": "Written independently from API behavior and tests; no upstream runtime is copied or loaded."
+}
