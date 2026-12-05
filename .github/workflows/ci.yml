@@ -617,6 +617,16 @@ jobs:
           node scripts/glob-bin-conformance/commands.cjs
           node scripts/glob-bin-conformance/regressions.cjs
           node scripts/glob-bin-conformance/archives.cjs
+      - name: Independent ANSI stripping and Ionic formatting
+        run: |
+          npm --prefix scripts/strip-ansi-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vstrip-ansi/test/*.test.cjs
+          node scripts/strip-ansi-conformance/contract.cjs
+          VPM_STRIP_ANSI_CONTROL=1 node scripts/strip-ansi-conformance/upstream.cjs
+          node scripts/strip-ansi-conformance/upstream.cjs
+          node scripts/strip-ansi-conformance/callers.cjs
+          node scripts/strip-ansi-conformance/regressions.cjs
+          node scripts/strip-ansi-conformance/archives.cjs
       - name: Independent emitter and unchanged API viewer services
         run: |
           node --test packages/veventemitter3/test/*.test.cjs
@@ -1691,6 +1701,12 @@ jobs:
       - run: bun scripts/glob-bin-conformance/contract.cjs
       - run: bun scripts/glob-bin-conformance/commands.cjs
       - run: bun scripts/glob-bin-conformance/regressions.cjs
+      - run: npm --prefix scripts/strip-ansi-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun test packages/vstrip-ansi/test
+      - run: bun scripts/strip-ansi-conformance/contract.cjs
+      - run: bun scripts/strip-ansi-conformance/upstream.cjs
+      - run: bun scripts/strip-ansi-conformance/callers.cjs
+      - run: bun scripts/strip-ansi-conformance/regressions.cjs
       - run: bun scripts/source-map-conformance/string-parser-caller.cjs
       - run: bun scripts/source-map-conformance/identifier-caller.cjs
       - run: bun scripts/source-map-conformance/jsesc-caller.cjs
@@ -2378,3 +2394,11 @@ jobs:
           node scripts/jackspeak-conformance/help.cjs
           node scripts/jackspeak-conformance/regressions.cjs
           node scripts/jackspeak-conformance/callers.cjs
+      - name: Windows ANSI stripping and Ionic formatting
+        run: |
+          npm --prefix scripts/strip-ansi-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vstrip-ansi/test/strip.test.cjs
+          node scripts/strip-ansi-conformance/contract.cjs
+          node scripts/strip-ansi-conformance/upstream.cjs
+          node scripts/strip-ansi-conformance/callers.cjs
+          node scripts/strip-ansi-conformance/regressions.cjs

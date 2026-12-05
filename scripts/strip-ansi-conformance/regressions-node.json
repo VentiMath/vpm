@@ -1,0 +1,54 @@
+{
+  "runtime": "Node 24.22.1",
+  "upstream": "strip-ansi 7.2.0 / ansi-regex 6.6.0",
+  "cases": [
+    {
+      "name": "C1 OSC without unrelated ESC",
+      "input": "8;;https://example.test\u0007link8;;\u0007",
+      "expected": "link",
+      "vpm": "link",
+      "upstream": "8;;https://example.test\u0007link8;;\u0007",
+      "native": "8;;https://example.test\u0007link8;;\u0007"
+    },
+    {
+      "name": "C1 DCS without unrelated ESC",
+      "input": "0;payloadx",
+      "expected": "x",
+      "vpm": "x",
+      "upstream": "0;payloadx",
+      "native": "0;payloadx"
+    },
+    {
+      "name": "OSC URL with a space",
+      "input": "\u001b]8;;https://a b\u0007link\u001b]8;;\u0007",
+      "expected": "link",
+      "vpm": "link",
+      "upstream": "link",
+      "native": "link"
+    },
+    {
+      "name": "colon-delimited color",
+      "input": "\u001b[38:2::100:200:0mtext",
+      "expected": "text",
+      "vpm": "text",
+      "upstream": "text",
+      "native": "text"
+    },
+    {
+      "name": "fixed-length palette",
+      "input": "\u001b]P0123456text",
+      "expected": "text",
+      "vpm": "text",
+      "upstream": "text",
+      "native": "0123456text"
+    },
+    {
+      "name": "save cursor before text",
+      "input": "\u001b7text",
+      "expected": "text",
+      "vpm": "text",
+      "upstream": "text",
+      "native": "ext"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 # Release readiness
 
-Snapshot: December 4, 2026. The workspace has **287 package folders**. GitHub has
+Snapshot: December 4, 2026. The workspace has **288 package folders**. GitHub has
 **24 release families**, with 58 published revisions and archives for **95 distinct
-package folders**. Thus 192 folders have no published archive. A release family
+package folders**. Thus 193 folders have no published archive. A release family
 can contain many dependencies; neither folder count nor release count is an app
 adoption count. The removed CSS-to-React-Native chain is one example of a published
 family that the app no longer needs. The notification, translation, form and
@@ -53,6 +53,12 @@ adopted. `vglob-bin` now adds the independently built command-line caller over
 vglob, vjackspeak and vforeground-child. Current/app CLI comparisons and exact
 12-package archive installs pass, including actual child processes. Publication
 and app adoption remain pending; native Windows acceptance is not claimed.
+
+`vstrip-ansi` adds an independent dependency-free terminal control scanner. Current
+recognizer comparisons, pinned upstream tests, unchanged Ionic formatting callers
+and exact archives pass on Node/Bun. It corrects C1-only stripping and avoids
+runtime-native differences. Publication and adoption remain pending; integrating
+it into the existing CLI width/wrapping helpers requires separate caller checks.
 
 There is a publication backlog: development has outpaced packaging and adoption.
 The whole project does not need to be finished before more packages can ship.

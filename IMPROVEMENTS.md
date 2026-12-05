@@ -290,6 +290,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [visaacs-cliui](packages/visaacs-cliui) | @isaacs/cliui 9.0.0; app 8.0.2 | Independently written terminal help layout with native grapheme segmentation; no vendored upstream helpers. Current and legacy entries pass unchanged jackspeak/glob callers and 2,400 comparisons. Preserves colored hard-wrap text lost by 9.0.0, fixes centered-column expansion and avoids input mutation. [Measurements](packages/visaacs-cliui/bench/README.md): plain help improves; Node colored output differences are unestablished. |
 | [vjackspeak](packages/vjackspeak) | jackspeak 4.2.3; app 3.4.3 | Independent parser/configuration/help layer over native parseArgs and visaacs-cliui. Current/app parsing, pinned field validation, unchanged glob CLI and installed consumers pass. Corrects stale environment defaults, reserved aliases after failed registration and unchecked selected defaults. [Measurements](packages/vjackspeak/bench/README.md) retain overhead and improvements separately. |
 | [vglob-bin](packages/vglob-bin) | glob-bin 1.1.0; app glob 10.5.0 CLI | Independent command over the 12-package VPM closure. Corrects cwd literal detection, command cwd and the ignored backslash-separator flag. Current/app CLI comparisons, actual shell/child checks and exact archive installs pass. Bounded output buffering and clean failure handling; [measurements](packages/vglob-bin/bench/README.md). |
+| [vstrip-ansi](packages/vstrip-ansi) | strip-ansi 7.2.0 / ansi-regex 6.6.0; app 6.0.1 | Independent dependency-free scanner. Corrects omitted C1-only strings and provides consistent Node/Bun results where native stripping differs. 80,209 comparisons, all eight upstream tests, unchanged Ionic formatting and fresh archives pass. [Measurements](packages/vstrip-ansi/bench/README.md) record gains and overhead separately. |
 | [vis-wsl](packages/vis-wsl) | is-wsl 3.1.1; app 2.2.0 | Independent import-time WSL detection with custom-kernel markers and container exclusion. Entire runtime closure is VPM; 384 contracts and unchanged open caller checks. [Scope](packages/vis-wsl/README.md), [measurements](packages/vis-wsl/bench/README.md). |
 | [vbabel-helper-validator-option](packages/vbabel-helper-validator-option) | @babel/helper-validator-option 7.29.7 | Independent option validation and spelling suggestions verified through Babel Core and both compilation-targets callers. [Measurements](packages/vbabel-helper-validator-option/bench/results/README.md). |
 | [vbabel-code-frame](packages/vbabel-code-frame) | @babel/code-frame 7.29.7; app 7.29.0 | Independent Babel source excerpts and highlighting with VPM tokenizer, identifiers and colors. Corrects tab alignment and multiline marker widths. [Measurements](packages/vbabel-code-frame/bench/results/README.md). |
@@ -512,9 +513,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 194 Node runtime packages' public declarations compile
+recorded by the tests. All 195 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **287 packages**, including two declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **288 packages**, including two declaration-only packages and
 browser packages `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

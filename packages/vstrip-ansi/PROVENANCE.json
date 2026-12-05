@@ -1,0 +1,38 @@
+{
+  "upstream": {
+    "name": "strip-ansi",
+    "version": "7.2.0",
+    "repository": "https://github.com/chalk/strip-ansi",
+    "commit": "38ff9f2282540422031ed523f0060c7bb575e20f",
+    "integrity": "sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w=="
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Primitive-string ANSI control stripping for current and Ionic terminal formatting callers; dependency-free forward scanner."
+  },
+  "runtimeCodeSource": "Written independently as a forward scanner; no upstream runtime/regex copied, and no runtime-native stripping used.",
+  "verification": {
+    "date": "2026-12-04",
+    "applicationCommit": "7293da0f687f37ef506fd0e3e3daaaba41e35348",
+    "controls": [
+      "strip-ansi 7.2.0 / ansi-regex 6.6.0",
+      "strip-ansi 6.0.1",
+      "@ionic/utils-terminal 2.3.5"
+    ],
+    "comparisons": 80209,
+    "upstreamGroups": 8,
+    "callerComparisons": 60,
+    "unitTests": 8,
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "published": false
+  },
+  "differences": [
+    "C1-only control strings strip without an unrelated ESC/CSI, correcting the upstream fast-path omission.",
+    "Deterministic behavior across tested runtimes; native stripping differs on links, colon colors, palette data and cursor-save text.",
+    "Current strict string input contract; old 6.x non-string passthrough excluded.",
+    "Nested terminal passthrough protocols are not interpreted."
+  ]
+}
