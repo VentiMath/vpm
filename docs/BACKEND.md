@@ -1,14 +1,14 @@
 # Backend coverage
 
-VPM has implemented the documented application-used HTTP, Firebase and Google client APIs. **That does not mean the whole backend is independently rewritten or released.** The Firebase and Google application-facing rewrites are scoped implementations; Express, router and Functions Framework still contain upstream-derived runtime code. Their dependency closures also need an independence review before an all-in-house backend release. These HTTP/cloud packages have not been adopted by VentiMath's Functions app.
+VPM has implemented the documented application-used HTTP, Firebase and Google client APIs. **That does not mean the whole backend is independently rewritten or released.** The Firebase and Google application-facing rewrites are scoped implementations. Express 5.3.0 and Router 2.3.0 now have independent runtimes; Functions Framework and several HTTP dependencies still contain upstream-derived code. Their remaining rewrite work must be completed before an all-in-house backend release. These HTTP/cloud packages have not been adopted by VentiMath's Functions app.
 
-The consumption snapshot below is VentiMath main `a7ce009f`, checked November 17,
+The historical SDK consumption snapshot below is VentiMath main `a7ce009f`, checked November 17,
 2026, using `functions/package.json`, `functions/bun.lock` and actual source
-imports. A lockfile upgrade is not evidence of installing a VPM replacement.
+imports. A lockfile upgrade is not evidence of installing a VPM replacement. Later image-release snapshots appear below; [ADOPTION.md](ADOPTION.md) is the consolidated adoption record.
 
 ## Implemented application paths
 
-The [Functions Framework](../packages/vfunctions-framework) is a tested upstream-derived implementation over VPM dependencies. [Express](../packages/vexpress) and [router](../packages/vrouter) have the same source boundary.
+The [Functions Framework](../packages/vfunctions-framework) is a tested upstream-derived implementation over VPM dependencies. [Express 5.3.0](../packages/vexpress) and [Router 2.3.0](../packages/vrouter) were independently rewritten and verified on December 5. Their current acceptance suites, 99 local regression groups, unchanged HTTP/callable adapters and exact 40-package archive installs are covered by the [verification record](../scripts/express-conformance/rewrite-verification.json). They remain unreleased. Known retained runtime in the surrounding closure includes `vpath-to-regexp`, `vparseurl`, `vsend`, `vserve-static` and `vdebug`; completing these is separate work.
 
 [Firebase Functions](../packages/vfirebase-functions),
 [Firebase Admin](../packages/vfirebase-admin),
@@ -96,12 +96,9 @@ expressions render in unchanged VLX r4. This overlays only the repaired source
 onto the original dump; historical rubric revisions remain preserved.
 
 KaTeX 0.19.1 and MathJax 4.1.3 remain synthetic test controls. VLX reuses attributed font
-outlines/metrics and the VPM PNG validator. Source now owns PNG rasterization; the adopted 0.2.3 archive still uses resvg;
+outlines/metrics and the VPM PNG validator. Source now owns PNG rasterization; the historical 0.2.3 archive used native resvg;
 it does not route between upstream math engines. Chrome theme, enlargement, reflow, keyboard and structured-MathML checks now pass.
-Actual screen-reader/other-browser acceptance is still pending. Committed app
-main uses VLX 0.2.3 for shared frontend math and Discord pictures. This corrects
-the earlier snapshot that still described KaTeX/MathJax callers; committed
-adoption is not a fresh production-deployment check. The
+Actual screen-reader/other-browser acceptance is still pending. The initial VLX 0.2.3 adoption replaced KaTeX/MathJax callers. Later image releases are described above and in the adoption record; committed adoption is not a fresh production-deployment check. The
 [VLX release](INSTALLATION.md#vlx-math-rendering) supplies immutable archives with
 the VPM PNG dependency pinned.
 

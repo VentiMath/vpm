@@ -4573,68 +4573,18 @@ do not measure application startup, HTTP throughput or tail latency.
 
 ## vexpress
 
-**Baseline:** Express 5.3.0 at `cf6722bf89a86905281d9160b6482e08166b5ef0`.
-The recognizable Express 5 application API now runs entirely on VPM: 28 direct
-and 39 total external dependencies. The locked upstream comparison graph uses
-64 distinct external package names, with 68 installed copies. VPM removes 25
-of those package names while retaining the framework's application boundaries.
+The application/request/response/view runtime is independently implemented against
+Express **5.3.0**. Atomic settings/handler registration, safe header objects,
+exact binary windows, coherent HTTP framing, frozen options, descriptor-preserving
+startup and once-only view completion are retained. **1,261 Node acceptance tests**,
+**1,255 Bun tests** (six upstream runtime limits), **46 local groups**, **105 framework
+tests per runtime** and unchanged Functions Framework/Firebase HTTP/callable paths
+pass. Exact packed installs are checked on npm/Bun.
 
-**Application fixes:** binary views send their exact byte window, including
-DataView and multi-byte typed arrays. Generated responses use coherent length,
-transfer and trailer framing. Invalid ETag/query/proxy settings leave the previous
-configuration intact, and proxy hop counts must be nonnegative safe integers.
-Handler arrays are validated before registration, cyclic/deep arrays are handled
-iteratively, and middleware groups compile their mount path once. Public route
-overrides remain available. File/render options are copied, delayed file headers
-are snapshotted, inherited header/default properties are ignored, and the built-in
-View completes once even if an engine calls back twice or calls back then throws.
-
-**Caller specialization:** exact canonical UTF-8 Content-Type strings avoid
-repeated general parsing. Built-in ETags hash short strings directly; custom
-functions keep the Buffer contract and large bodies share one encoding. Response
-overrides and general parser behavior remain covered. Existing VPM dependency
-differences remain deliberate and are listed in the package documentation.
-
-**Verification:** 46 local regression tests on Node and Bun. The upstream unit
-and example-acceptance suites pass **1,261 tests on Node 24**, with 19 explicit
-assertion changes for VPM dependency diagnostics (messages, not outcomes) and no
-skipped tests.
-Bun passes **1,255 with six pending** cases that fail identically against unchanged
-Express. The [isolated harness](scripts/express-conformance/README.md) explains
-each adaptation and runtime limitation; comparison dependencies are test-only.
-The shared Functions Framework/Firebase gate exercises Express itself as a replacement. npm/Bun package archives contain thirteen vexpress
-files and pass CJS/ESM and TypeScript 7 consumer checks without ambient platform
-types. Shared totals are recorded under [current verification](#current-verification).
-
-**Performance:** the [package report](packages/vexpress/README.md#benchmarks)
-compares upstream, upstream with VPM dependencies, and vexpress in three fresh
-processes per runtime. Component tests and eight-client loopback HTTP tests
-retain separate results. Raw samples include source hashes and the comparison
-lockfile hash, and report remaining regressions and noise alongside improvements. Node 24
-JSON response components take **28–31% less time**, and Bun takes **38–40% less**,
-with ETags enabled. Loopback HTTP workloads improve roughly **4–8% on Node**
-and **0–8% on Bun**. Initial Node application creation was **3–6% slower**, and
-Bun's header-only case varies from **16% faster to 10% slower**. These measurements
-are workload-specific; they do not establish production throughput.
-
-**Application construction follow-up (2026-10-28):** the startup number measures
-warm application creation after module loading. A caller-specific descriptor copy
-uses direct assignment only for ordinary data properties absent from the fresh
-function and its prototype chain. Accessors, symbols, special property attributes,
-live prototype edits and overrides retain their behavior; proxies/custom function
-prototype chains use the general copier. Settings and registration safeguards
-are unchanged. Eight additional regressions and the HTTP gate exercise these
-boundaries, including a real consumer using the general fallback.
-
-Three fresh processes per runtime, with an exact saved previous factory control,
-show construction taking **48–49% less time on Node 24** (25,207 → 12,881 ns)
-and **9–13% less on Bun** (8,428 → 7,380 ns). It is also **46–48% faster than
-upstream Express on Node** in these runs. One-route setup takes **38–39% less
-on Node**. The [follow-up report](packages/vexpress/README.md#application-construction-follow-up-2026-10-28)
-preserves all request controls: Node absolute-URL JSON takes 1–5% more than the
-previous factory; Bun has wider variation, including up to 18% more for direct
-`res.end`. These results establish a construction improvement, not a new
-request-throughput claim. Cold process/import startup was not measured.
+[Current benchmarks](packages/vexpress/bench/README.md) use isolated processes,
+balanced implementation order and identical-source controls. Earlier startup and
+three-way figures apply to the retired implementation. This is a completed package
+runtime, not a published or adopted backend release; dependency rewrite work remains.
 
 ## vrouter
 

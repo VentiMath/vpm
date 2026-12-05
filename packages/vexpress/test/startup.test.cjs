@@ -2,8 +2,10 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { EventEmitter } = require('node:events');
-const express = require('..');
-const merge = require('vmerge-descriptors');
+const implementation=process.env.VPM_EXPRESS_ENTRY||require('node:path').resolve(__dirname,'..');
+const from=require('node:module').createRequire(implementation+'/package.json');
+const express = require(implementation);
+const merge = from('vmerge-descriptors');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');

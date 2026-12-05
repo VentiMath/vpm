@@ -17,8 +17,8 @@ try {
   assert.equal(extracted.status, 0, extracted.stderr);
   fs.symlinkSync(path.join(__dirname, 'node_modules'), path.join(temporary, 'node_modules'), 'dir');
   if (!process.argv.includes('--upstream')) {
-    fs.writeFileSync(path.join(temporary, 'index.js'), 'module.exports = require(' + JSON.stringify(path.join(root, 'packages/vexpress')) + ');\n');
-    fs.writeFileSync(path.join(temporary, 'lib/utils.js'), 'module.exports = require(' + JSON.stringify(path.join(root, 'packages/vexpress/lib/utils.js')) + ');\n');
+    fs.writeFileSync(path.join(temporary, 'index.js'), 'module.exports = require(' + JSON.stringify((process.env.VPM_EXPRESS_ENTRY || path.join(root, 'packages/vexpress'))) + ');\n');
+    fs.writeFileSync(path.join(temporary, 'lib/utils.js'), 'module.exports = require(' + JSON.stringify(path.join(process.env.VPM_EXPRESS_ENTRY || path.join(root, 'packages/vexpress'), 'lib/utils.js')) + ');\n');
     if (!process.argv.includes('--unadapted')) require('./adapt.cjs')(temporary);
   }
   if (process.versions.bun && !process.argv.includes('--all-runtime-tests')) require('./runtime.cjs')(temporary);

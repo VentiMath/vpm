@@ -1,0 +1,37 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
+const root=path.resolve(__dirname,'../..'),temporary=fs.mkdtempSync(path.join(os.tmpdir(),'vpm-http-archives-'));
+const run=(bin,args,cwd=temporary,env={})=>execFileSync(bin,args,{cwd,encoding:'utf8',timeout:180000,maxBuffer:12*1024*1024,env:{...process.env,npm_config_cache:temporary+'/npm-cache',BUN_INSTALL_CACHE_DIR:temporary+'/bun-cache',...env}});
+try{
+ const archives={},visiting=new Set();
+ function pack(name){
+  if(archives[name])return archives[name];assert(!visiting.has(name),'cyclic package closure');visiting.add(name);
+  const source=root+'/packages/'+name,metadata=JSON.parse(fs.readFileSync(source+'/package.json'));
+  for(const dependency of Object.keys(metadata.dependencies||{})){assert(dependency.startsWith('v'));pack(dependency);}
+  const stage=temporary+'/stage-'+name;fs.cpSync(source,stage,{recursive:true,filter:p=>!p.includes('/node_modules')});
+  for(const dependency of Object.keys(metadata.dependencies||{}))metadata.dependencies[dependency]='file:'+temporary+'/'+archives[dependency];
+  fs.writeFileSync(stage+'/package.json',JSON.stringify(metadata));
+  const result=JSON.parse(run('npm',['pack',stage,'--ignore-scripts','--json']))[0];
+  assert(result.files.every(f=>!f.path.startsWith('test/')&&!f.path.startsWith('bench/')));
+  visiting.delete(name);return archives[name]=result.filename;
+ }
+ pack('vexpress');pack('vrouter');
+ for(const manager of ['npm','bun']){
+  const dir=temporary+'/'+manager;fs.mkdirSync(dir);fs.writeFileSync(dir+'/package.json',JSON.stringify({private:true,type:'module',dependencies:{vexpress:'file:'+temporary+'/'+archives.vexpress,vrouter:'file:'+temporary+'/'+archives.vrouter}}));
+  run(manager,['install','--ignore-scripts'],dir);run(manager,manager==='npm'?['ci','--ignore-scripts']:['install','--frozen-lockfile','--ignore-scripts'],dir);
+  fs.writeFileSync(dir+'/entries.mjs',`import express,{Router,json} from 'vexpress';import router,{Route} from 'vrouter';import assert from 'node:assert/strict';import {createRequire} from 'node:module';const require=createRequire(import.meta.url);assert.equal(express,require('vexpress'));assert.equal(Router,router);assert.equal(Route,router.Route);assert.equal(json,express.json);assert.equal(require('vexpress/package.json').version,'5.3.0');assert.equal(require('vrouter/package.json').version,'2.3.0');`);
+  const env={VPM_EXPRESS_ENTRY:dir+'/node_modules/vexpress',VPM_ROUTER_ENTRY:dir+'/node_modules/vrouter'};
+  for(const runtime of ['node','bun']){
+   run(runtime,['entries.mjs'],dir);
+   if(process.argv.includes('--acceptance'))process.stdout.write(run(runtime,[__dirname+'/run.cjs'],dir,env));
+   process.stdout.write(run(runtime,[__dirname+'/callers.cjs'],dir,env));
+   if(process.argv.includes('--acceptance'))process.stdout.write(run(runtime,[root+'/scripts/router-conformance/run.cjs','--current'],dir,env));
+   process.stdout.write(run(runtime,[runtime==='node'?'--test':'test',root+'/packages/vrouter/test/router.test.cjs',root+'/packages/vexpress/test/express.test.cjs',root+'/packages/vexpress/test/startup.test.cjs'],dir,env));
+  }
+  for(const name of ['vexpress','vrouter']){
+   const text=fs.readFileSync(root+'/packages/'+name+'/test/types.ts','utf8').replace(/(['"])\.\.\1/g,JSON.stringify(name));fs.writeFileSync(dir+'/'+name+'.cts',text);
+  }
+  const platform=require('../platform-types.cjs'),config=platform.configuration(['vexpress','vrouter'].map(name=>dir+'/'+name+'.cts'));platform.clean(platform.compile(config));
+ }
+ console.log(Object.keys(archives).length+' VPM HTTP archives: fresh/frozen npm+Bun, both runtime regression suites and real caller adapters, ESM/CJS identity and TS7 consumers pass.');
+}finally{fs.rmSync(temporary,{recursive:true,force:true});}

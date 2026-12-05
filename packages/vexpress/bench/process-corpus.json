@@ -1,0 +1,58 @@
+[
+  {
+    "name": "create application",
+    "expected": [
+      "[]"
+    ]
+  },
+  {
+    "name": "register one route",
+    "expected": [
+      "[[\"/hello\",1]]",
+      "[[\"/world\",1]]"
+    ]
+  },
+  {
+    "name": "send short string with ETag",
+    "expected": [
+      "{\"status\":200,\"headers\":{\"x-powered-by\":\"Express\",\"content-type\":\"text/html; charset=utf-8\",\"content-length\":\"5\",\"etag\":\"W/\\\"5-qvTGHdzF6KLavt4PO0gs2a6pQ00\\\"\"},\"body\":\"hello\"}"
+    ]
+  },
+  {
+    "name": "send JSON with ETag",
+    "expected": [
+      "{\"status\":200,\"headers\":{\"x-powered-by\":\"Express\",\"content-type\":\"application/json; charset=utf-8\",\"content-length\":\"31\",\"etag\":\"W/\\\"1f-UDcslc42XnLMmwxkn1x3FANRPfU\\\"\"},\"body\":\"{\\\"name\\\":\\\"VentiMath\\\",\\\"value\\\":42}\"}"
+    ]
+  },
+  {
+    "name": "parameter plus query JSON",
+    "expected": [
+      "{\"status\":200,\"headers\":{\"x-powered-by\":\"Express\",\"content-type\":\"application/json; charset=utf-8\",\"content-length\":\"31\",\"etag\":\"W/\\\"1f-3AfQT09KvWLpYHtxqnnZs3J2ZPc\\\"\"},\"body\":\"{\\\"id\\\":\\\"42\\\",\\\"query\\\":{\\\"q\\\":\\\"one\\\"}}\"}",
+      "{\"status\":200,\"headers\":{\"x-powered-by\":\"Express\",\"content-type\":\"application/json; charset=utf-8\",\"content-length\":\"32\",\"etag\":\"W/\\\"20-oHJP/xF2197zquszdTLnOgKDgwc\\\"\"},\"body\":\"{\\\"id\\\":\\\"a/b\\\",\\\"query\\\":{\\\"q\\\":\\\"two\\\"}}\"}"
+    ]
+  },
+  {
+    "name": "extended query JSON",
+    "expected": [
+      "{\"status\":200,\"headers\":{\"x-powered-by\":\"Express\",\"content-type\":\"application/json; charset=utf-8\",\"content-length\":\"29\",\"etag\":\"W/\\\"1d-pepa4SoQb+7wcDF9DHhbEoNdrfU\\\"\"},\"body\":\"{\\\"a\\\":{\\\"b\\\":\\\"1\\\",\\\"c\\\":[\\\"x\\\",\\\"y\\\"]}}\"}"
+    ]
+  },
+  {
+    "name": "20 middleware then JSON",
+    "expected": [
+      "{\"status\":200,\"headers\":{\"x-powered-by\":\"Express\",\"content-type\":\"application/json; charset=utf-8\",\"content-length\":\"11\",\"etag\":\"W/\\\"b-Ai2R8hgEarLmHKwesT1qcY913ys\\\"\"},\"body\":\"{\\\"ok\\\":true}\"}"
+    ]
+  },
+  {
+    "name": "mounted application JSON",
+    "expected": [
+      "{\"status\":200,\"headers\":{\"x-powered-by\":\"Express\",\"content-type\":\"application/json; charset=utf-8\",\"content-length\":\"17\",\"etag\":\"W/\\\"11-9KblKCm1xLXKB6nek6KYHusqDtQ\\\"\"},\"body\":\"{\\\"base\\\":\\\"/child\\\"}\"}"
+    ]
+  },
+  {
+    "name": "negotiate and send JSON",
+    "expected": [
+      "{\"status\":200,\"headers\":{\"x-powered-by\":\"Express\",\"vary\":\"Accept\",\"content-type\":\"application/json; charset=utf-8\",\"content-length\":\"11\",\"etag\":\"W/\\\"b-Ai2R8hgEarLmHKwesT1qcY913ys\\\"\"},\"body\":\"{\\\"ok\\\":true}\"}"
+    ]
+  }
+]

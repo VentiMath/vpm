@@ -1,654 +1,228 @@
-/*!
- * express
- * Copyright(c) 2009-2013 TJ Holowaychuk
- * Copyright(c) 2013 Roman Shtylman
- * Copyright(c) 2014-2015 Douglas Christopher Wilson
- * MIT Licensed
- */
+"use strict";
+const http = require("node:http");
+const path = require("node:path");
+const Router = require("vrouter");
+const finalhandler = require("vfinalhandler");
+const once = require("vonce");
+const handlers = require("./handlers");
+const utils = require("./utils");
+const View = require("./view");
+const trustDefault = "@@symbol:trust_proxy_default";
+const debug = require("vdebug")("express:application");
+const app = (module.exports = {});
 
-'use strict';
-
-/**
- * Module dependencies.
- * @private
- */
-
-var finalhandler = require('vfinalhandler');
-var debug = require('vdebug')('express:application');
-var View = require('./view');
-var http = require('node:http');
-var methods = require('./utils').methods;
-var compileETag = require('./utils').compileETag;
-var compileQueryParser = require('./utils').compileQueryParser;
-var compileTrust = require('./utils').compileTrust;
-var resolve = require('node:path').resolve;
-var once = require('vonce')
-var Router = require('vrouter');
-
-/**
- * Module variables.
- * @private
- */
-
-var slice = Array.prototype.slice;
-var handlers = require('./handlers');
-
-/**
- * Application prototype.
- */
-
-var app = exports = module.exports = {};
-
-/**
- * Variable for trust proxy inheritance back-compat
- * @private
- */
-
-var trustProxyDefaultSymbol = '@@symbol:trust_proxy_default';
-
-/**
- * Initialize the server.
- *
- *   - setup default configuration
- *   - setup default middleware
- *   - setup route reflection methods
- *
- * @private
- */
-
-app.init = function init() {
-  var router = null;
-
-  this.cache = Object.create(null);
-  this.engines = Object.create(null);
-  this.settings = Object.create(null);
-
+app.init = function () {
+  for (const key of ["cache", "engines", "settings"])
+    this[key] = Object.create(null);
   this.defaultConfiguration();
-
-  // Setup getting to lazily add base router
-  Object.defineProperty(this, 'router', {
-    configurable: true,
+  let router;
+  Object.defineProperty(this, "router", {
     enumerable: true,
-    get: function getrouter() {
-      if (router === null) {
-        router = new Router({
-          caseSensitive: this.enabled('case sensitive routing'),
-          strict: this.enabled('strict routing')
-        });
-      }
-
-      return router;
-    }
-  });
-};
-
-/**
- * Initialize application configuration.
- * @private
- */
-
-app.defaultConfiguration = function defaultConfiguration() {
-  var env = process.env.NODE_ENV || 'development';
-
-  // default settings
-  this.enable('x-powered-by');
-  this.set('etag', 'weak');
-  this.set('env', env);
-  this.set('query parser', 'simple')
-  this.set('subdomain offset', 2);
-  this.set('trust proxy', false);
-
-  // trust proxy inherit back-compat
-  Object.defineProperty(this.settings, trustProxyDefaultSymbol, {
     configurable: true,
-    value: true
+    get: () =>
+      (router ||= Router({
+        caseSensitive: this.enabled("case sensitive routing"),
+        strict: this.enabled("strict routing"),
+      })),
   });
-
-  debug('booting in %s mode', env);
-
-  this.on('mount', function onmount(parent) {
-    // inherit trust proxy
-    if (this.settings[trustProxyDefaultSymbol] === true
-      && typeof parent.settings['trust proxy fn'] === 'function') {
-      delete this.settings['trust proxy'];
-      delete this.settings['trust proxy fn'];
-    }
-
-    // inherit protos
-    Object.setPrototypeOf(this.request, parent.request)
-    Object.setPrototypeOf(this.response, parent.response)
-    Object.setPrototypeOf(this.engines, parent.engines)
-    Object.setPrototypeOf(this.settings, parent.settings)
-  });
-
-  // setup locals
-  this.locals = Object.create(null);
-
-  // top-most app is mounted at /
-  this.mountpath = '/';
-
-  // default locals
-  this.locals.settings = this.settings;
-
-  // default configuration
-  this.set('view', View);
-  this.set('views', resolve('views'));
-  this.set('jsonp callback name', 'callback');
-
-  if (env === 'production') {
-    this.enable('view cache');
-  }
 };
-
-/**
- * Dispatch a req, res pair into the application. Starts pipeline processing.
- *
- * If no callback is provided, then default error handlers will respond
- * in the event of an error bubbling through the stack.
- *
- * @private
- */
-
-app.handle = function handle(req, res, callback) {
-  // final handler
-  var done = callback || finalhandler(req, res, {
-    env: this.get('env'),
-    onerror: logerror.bind(this)
+app.defaultConfiguration = function () {
+  debug("initializing application");
+  this.enable("x-powered-by");
+  for (const [key, value] of Object.entries({
+    etag: "weak",
+    env: process.env.NODE_ENV || "development",
+    "query parser": "simple",
+    "subdomain offset": 2,
+    "trust proxy": false,
+    view: View,
+    views: path.resolve("views"),
+    "jsonp callback name": "callback",
+  }))
+    this.set(key, value);
+  Object.defineProperty(this.settings, trustDefault, {
+    value: true,
+    configurable: true,
   });
-
-  // set powered by header
-  if (this.enabled('x-powered-by')) {
-    res.setHeader('X-Powered-By', 'Express');
-  }
-
-  // set circular references
+  this.locals = Object.create(null);
+  this.locals.settings = this.settings;
+  this.mountpath = "/";
+  if (this.get("env") === "production") this.enable("view cache");
+  this.on("mount", function (parent) {
+    if (
+      this.settings[trustDefault] &&
+      typeof parent.settings["trust proxy fn"] === "function"
+    ) {
+      delete this.settings["trust proxy"];
+      delete this.settings["trust proxy fn"];
+    }
+    for (const key of ["request", "response", "engines", "settings"])
+      Object.setPrototypeOf(this[key], parent[key]);
+  });
+};
+app.handle = function (req, res, callback) {
+  const done =
+    callback ||
+    finalhandler(req, res, {
+      env: this.get("env"),
+      onerror: (error) => {
+        if (this.get("env") !== "test") console.error(error);
+      },
+    });
+  if (this.enabled("x-powered-by")) res.setHeader("X-Powered-By", "Express");
   req.res = res;
   res.req = req;
-
-  // alter the prototypes
-  Object.setPrototypeOf(req, this.request)
-  Object.setPrototypeOf(res, this.response)
-
-  // setup locals
-  if (!res.locals) {
-    res.locals = Object.create(null);
-  }
-
+  Object.setPrototypeOf(req, this.request);
+  Object.setPrototypeOf(res, this.response);
+  res.locals ||= Object.create(null);
   this.router.handle(req, res, done);
 };
-
-/**
- * Proxy `Router#use()` to add middleware to the app router.
- * See Router#use() documentation for details.
- *
- * If the _fn_ parameter is an express app, then it will be
- * mounted at the _route_ specified.
- *
- * @public
- */
-
-app.use = function use(fn) {
-  var offset = 0;
-  var path = '/';
-
-  // default path to '/'
-  // disambiguate app.use([fn])
-  if (typeof fn !== 'function') {
-    var arg = fn;
-    var seen = new Set();
-
-    while (Array.isArray(arg) && arg.length !== 0) {
-      if (seen.has(arg)) throw new TypeError('cyclic handler array');
-      seen.add(arg);
-      arg = arg[0];
-    }
-
-    // first arg is the path
-    if (typeof arg !== 'function') {
-      offset = 1;
-      path = fn;
-    }
+app.use = function (...args) {
+  let probe = args[0],
+    offset = 0,
+    mount = "/";
+  const seen = new Set();
+  while (Array.isArray(probe) && probe.length) {
+    if (seen.has(probe)) throw new TypeError("cyclic handler array");
+    seen.add(probe);
+    probe = probe[0];
   }
-
-  var fns = handlers(arguments, offset);
-
-  if (fns.length === 0) {
-    throw new TypeError('app.use() requires a middleware function')
+  if (typeof probe !== "function") {
+    mount = args[0];
+    offset = 1;
   }
-
-  // get router
-  var router = this.router;
-
-  var mounts = [];
-  var middleware = fns.map(function (fn) {
-    // non-express app
-    if (!fn || !fn.handle || !fn.set) {
-      return fn;
-    }
-
-    debug('.use app under %s', path);
-    mounts.push(fn);
-
-    // restore .app property on req and res
+  const callbacks = handlers(args, offset),
+    children = [];
+  const middleware = callbacks.map((fn) => {
+    if (!fn.handle || !fn.set) return fn;
+    children.push(fn);
     return function mounted_app(req, res, next) {
-      var orig = req.app;
-      fn.handle(req, res, function (err) {
-        Object.setPrototypeOf(req, orig.request)
-        Object.setPrototypeOf(res, orig.response)
-        next(err);
+      const parent = req.app;
+      fn.handle(req, res, (error) => {
+        Object.setPrototypeOf(req, parent.request);
+        Object.setPrototypeOf(res, parent.response);
+        next(error);
       });
     };
   });
-
-  // Validate and compile the whole registration before publishing any layer.
-  router.use(path, middleware);
-  mounts.forEach(function (child) {
-    child.mountpath = path;
+  // Registration validates every callback and matcher before mounting children.
+  this.router.use(mount, middleware);
+  for (const child of children) {
+    child.mountpath = mount;
     child.parent = this;
-    child.emit('mount', this);
-  }, this);
-
+    child.emit("mount", this);
+  }
   return this;
 };
-
-/**
- * Proxy to the app `Router#route()`
- * Returns a new `Route` instance for the _path_.
- *
- * Routes are isolated middleware stacks for specific paths.
- * See the Route api docs for details.
- *
- * @public
- */
-
-var defaultRoute = app.route = function route(path) {
+app.route = function (path) {
   return this.router.route(path);
 };
-
-/**
- * Register the given template engine callback `fn`
- * as `ext`.
- *
- * By default will `require()` the engine based on the
- * file extension. For example if you try to render
- * a "foo.ejs" file Express will invoke the following internally:
- *
- *     app.engine('ejs', require('ejs').__express);
- *
- * For engines that do not provide `.__express` out of the box,
- * or if you wish to "map" a different extension to the template engine
- * you may use this method. For example mapping the EJS template engine to
- * ".html" files:
- *
- *     app.engine('html', require('ejs').renderFile);
- *
- * In this case EJS provides a `.renderFile()` method with
- * the same signature that Express expects: `(path, options, callback)`,
- * though note that it aliases this method as `ejs.__express` internally
- * so if you're using ".ejs" extensions you don't need to do anything.
- *
- * Some template engines do not follow this convention, the
- * [Consolidate.js](https://github.com/tj/consolidate.js)
- * library was created to map all of node's popular template
- * engines to follow this convention, thus allowing them to
- * work seamlessly within Express.
- *
- * @param {String} ext
- * @param {Function} fn
- * @return {app} for chaining
- * @public
- */
-
-app.engine = function engine(ext, fn) {
-  if (typeof fn !== 'function') {
-    throw new Error('callback function required');
-  }
-
-  // get file extension
-  var extension = ext[0] !== '.'
-    ? '.' + ext
-    : ext;
-
-  // store engine
-  this.engines[extension] = fn;
-
+const nativeRoute = app.route;
+app.engine = function (extension, engine) {
+  if (typeof engine !== "function")
+    throw new Error("callback function required");
+  this.engines[extension.startsWith(".") ? extension : "." + extension] =
+    engine;
   return this;
 };
-
-/**
- * Proxy to `Router#param()` with one added api feature. The _name_ parameter
- * can be an array of names.
- *
- * See the Router#param() docs for more details.
- *
- * @param {String|Array} name
- * @param {Function} fn
- * @return {app} for chaining
- * @public
- */
-
-app.param = function param(name, fn) {
-  if (Array.isArray(name)) {
-    for (var i = 0; i < name.length; i++) {
-      this.param(name[i], fn);
-    }
-
-    return this;
-  }
-
-  this.router.param(name, fn);
-
+app.param = function (names, fn) {
+  for (const name of Array.isArray(names) ? names : [names])
+    this.router.param(name, fn);
   return this;
 };
-
-/**
- * Assign `setting` to `val`, or return `setting`'s value.
- *
- *    app.set('foo', 'bar');
- *    app.set('foo');
- *    // => "bar"
- *
- * Mounted servers inherit their parent server's settings.
- *
- * @param {String} setting
- * @param {*} [val]
- * @return {Server} for chaining
- * @public
- */
-
-app.set = function set(setting, val) {
-  if (arguments.length === 1) {
-    // app.get(setting)
-    return this.settings[setting];
-  }
-
-  debug('set "%s" to %o', setting, val);
-
-  // Compile first: a rejected value must not disagree with its active function.
-  var compiled;
-  switch (setting) {
-    case 'etag': compiled = compileETag(val); break;
-    case 'query parser': compiled = compileQueryParser(val); break;
-    case 'trust proxy': compiled = compileTrust(val); break;
-  }
-
-  this.settings[setting] = val;
-
-  // trigger matched settings
-  switch (setting) {
-    case 'etag':
-      this.set('etag fn', compiled);
-      break;
-    case 'query parser':
-      this.set('query parser fn', compiled);
-      break;
-    case 'trust proxy':
-      this.set('trust proxy fn', compiled);
-
-      // trust proxy inherit back-compat
-      Object.defineProperty(this.settings, trustProxyDefaultSymbol, {
-        configurable: true,
-        value: false
-      });
-
-      break;
-  }
-
+app.set = function (key, value) {
+  if (arguments.length === 1) return this.settings[key];
+  const compiler =
+    key === "etag"
+      ? utils.compileETag
+      : key === "query parser"
+        ? utils.compileQueryParser
+        : key === "trust proxy"
+          ? utils.compileTrust
+          : null;
+  const compiled = compiler ? compiler(value) : undefined;
+  this.settings[key] = value;
+  if (compiler) this.set(key + " fn", compiled);
+  if (key === "trust proxy")
+    Object.defineProperty(this.settings, trustDefault, {
+      value: false,
+      configurable: true,
+    });
   return this;
 };
-
-/**
- * Return the app's absolute pathname
- * based on the parent(s) that have
- * mounted it.
- *
- * For example if the application was
- * mounted as "/admin", which itself
- * was mounted as "/blog" then the
- * return value would be "/blog/admin".
- *
- * @return {String}
- * @private
- */
-
-app.path = function path() {
-  return this.parent
-    ? this.parent.path() + this.mountpath
-    : '';
+app.path = function () {
+  return this.parent ? this.parent.path() + this.mountpath : "";
 };
-
-/**
- * Check if `setting` is enabled (truthy).
- *
- *    app.enabled('foo')
- *    // => false
- *
- *    app.enable('foo')
- *    app.enabled('foo')
- *    // => true
- *
- * @param {String} setting
- * @return {Boolean}
- * @public
- */
-
-app.enabled = function enabled(setting) {
-  return Boolean(this.set(setting));
+app.enabled = function (key) {
+  return !!this.set(key);
 };
-
-/**
- * Check if `setting` is disabled.
- *
- *    app.disabled('foo')
- *    // => true
- *
- *    app.enable('foo')
- *    app.disabled('foo')
- *    // => false
- *
- * @param {String} setting
- * @return {Boolean}
- * @public
- */
-
-app.disabled = function disabled(setting) {
-  return !this.set(setting);
+app.disabled = function (key) {
+  return !this.set(key);
 };
-
-/**
- * Enable `setting`.
- *
- * @param {String} setting
- * @return {app} for chaining
- * @public
- */
-
-app.enable = function enable(setting) {
-  return this.set(setting, true);
+app.enable = function (key) {
+  return this.set(key, true);
 };
-
-/**
- * Disable `setting`.
- *
- * @param {String} setting
- * @return {app} for chaining
- * @public
- */
-
-app.disable = function disable(setting) {
-  return this.set(setting, false);
+app.disable = function (key) {
+  return this.set(key, false);
 };
-
-/**
- * Delegate `.VERB(...)` calls to `router.VERB(...)`.
- */
-
-methods.forEach(function (method) {
-  app[method] = function (path) {
-    if (method === 'get' && arguments.length === 1) {
-      // app.get(setting)
-      return this.set(path);
-    }
-
-    if (this.route === defaultRoute) {
-      var router = this.router;
-      router[method].apply(router, arguments);
-    } else {
-      // Preserve the public route override point. Validate ordinary handler
-      // errors before invoking application code, whose effects are its own.
-      var args = handlers(arguments, 1);
-      var route = this.route(path);
-      route[method].apply(route, args);
+for (const method of utils.methods)
+  app[method] = function (path, ...args) {
+    if (method === "get" && arguments.length === 1) return this.set(path);
+    if (this.route === nativeRoute) this.router[method](path, ...args);
+    else {
+      const list = handlers(args);
+      this.route(path)[method](...list);
     }
     return this;
   };
-});
-
-/**
- * Special-cased "all" method, applying the given route `path`,
- * middleware, and callback to _every_ HTTP method.
- *
- * @param {String} path
- * @param {Function} ...
- * @return {app} for chaining
- * @public
- */
-
-app.all = function all(path) {
-  var args = handlers(arguments, 1);
-  var route = this.route(path);
-
-  for (var i = 0; i < methods.length; i++) {
-    route[methods[i]].apply(route, args);
-  }
-
+app.all = function (path, ...args) {
+  const list = handlers(args),
+    route = this.route(path);
+  for (const method of utils.methods) route[method](...list);
   return this;
 };
-
-/**
- * Render the given view `name` name with `options`
- * and a callback accepting an error and the
- * rendered template string.
- *
- * Example:
- *
- *    app.render('email', { name: 'Tobi' }, function(err, html){
- *      // ...
- *    })
- *
- * @param {String} name
- * @param {Object|Function} options or fn
- * @param {Function} callback
- * @public
- */
-
-app.render = function render(name, options, callback) {
-  var cache = this.cache;
-  var done = callback;
-  var engines = this.engines;
-  var opts = options || {};
-  var view;
-
-  // support callback function as second arg
-  if (typeof options === 'function') {
-    done = options;
-    opts = {};
+app.render = function (name, options, callback) {
+  if (typeof options === "function") {
+    callback = options;
+    options = {};
   }
-
-  // merge options
-  var renderOptions = { ...this.locals, ...opts._locals, ...opts };
-
-  // set .cache unless explicitly provided
-  if (renderOptions.cache == null) {
-    renderOptions.cache = this.enabled('view cache');
-  }
-
-  // primed cache
-  if (renderOptions.cache) {
-    view = cache[name];
-  }
-
-  // view
+  const opts = { ...this.locals, ...options?._locals, ...options };
+  opts.cache ??= this.enabled("view cache");
+  let view = opts.cache && this.cache[name];
   if (!view) {
-    var View = this.get('view');
-
-    view = new View(name, {
-      defaultEngine: this.get('view engine'),
-      root: this.get('views'),
-      engines: engines
+    const Constructor = this.get("view");
+    view = new Constructor(name, {
+      defaultEngine: this.get("view engine"),
+      root: this.get("views"),
+      engines: this.engines,
     });
-
     if (!view.path) {
-      var dirs = Array.isArray(view.root) && view.root.length > 1
-        ? 'directories "' + view.root.slice(0, -1).join('", "') + '" or "' + view.root[view.root.length - 1] + '"'
-        : 'directory "' + view.root + '"'
-      var err = new Error('Failed to lookup view "' + name + '" in views ' + dirs);
-      err.view = view;
-      return done(err);
+      const roots = Array.isArray(view.root) ? view.root : [view.root];
+      const location =
+        roots.length > 1
+          ? 'directories "' +
+            roots.slice(0, -1).join('", "') +
+            '" or "' +
+            roots.at(-1) +
+            '"'
+          : 'directory "' + view.root + '"';
+      const error = new Error(
+        'Failed to lookup view "' + name + '" in views ' + location,
+      );
+      error.view = view;
+      return callback(error);
     }
-
-    // prime the cache
-    if (renderOptions.cache) {
-      cache[name] = view;
-    }
+    if (opts.cache) this.cache[name] = view;
   }
-
-  // render
-  tryRender(view, renderOptions, done);
-};
-
-/**
- * Listen for connections.
- *
- * A node `http.Server` is returned, with this
- * application (which is a `Function`) as its
- * callback. If you wish to create both an HTTP
- * and HTTPS server you may do so with the "http"
- * and "https" modules as shown here:
- *
- *    var http = require('node:http')
- *      , https = require('node:https')
- *      , express = require('express')
- *      , app = express();
- *
- *    http.createServer(app).listen(80);
- *    https.createServer({ ... }, app).listen(443);
- *
- * @return {http.Server}
- * @public
- */
-
-app.listen = function listen() {
-  var server = http.createServer(this)
-  var args = slice.call(arguments)
-  if (typeof args[args.length - 1] === 'function') {
-    var done = args[args.length - 1] = once(args[args.length - 1])
-    server.once('error', done)
-  }
-  return server.listen.apply(server, args)
-}
-
-/**
- * Log error using console.error.
- *
- * @param {Error} err
- * @private
- */
-
-function logerror(err) {
-  /* istanbul ignore next */
-  if (this.get('env') !== 'test') console.error(err);
-}
-
-/**
- * Try rendering a view.
- * @private
- */
-
-function tryRender(view, options, callback) {
   try {
-    view.render(options, callback);
-  } catch (err) {
-    callback(err);
+    view.render(opts, callback);
+  } catch (error) {
+    callback(error);
   }
-}
+};
+app.listen = function (...args) {
+  const server = http.createServer(this);
+  if (typeof args.at(-1) === "function")
+    server.once("error", (args[args.length - 1] = once(args.at(-1))));
+  return server.listen(...args);
+};

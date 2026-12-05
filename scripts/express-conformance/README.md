@@ -49,3 +49,26 @@ same failures against unchanged Express: two overlong filesystem paths, three
 non-chunked transfer-coding responses and one invalid newline-bearing header.
 The remaining 1,255 pass against vexpress. This is an explicit runtime coverage
 boundary; it does not claim those six behaviors are fixed.
+
+
+## Independent runtime and installed callers (2026-12-05)
+
+[Verification record](rewrite-verification.json).
+
+The independently written vexpress 5.3.0 runtime is checked with the same pinned
+upstream assertions and documented error-wording adapters. Intermittent ephemeral-server socket/mismatched-response failures were observed
+in unchanged upstream controls too. Exploratory agent/delay changes did not
+eliminate them and were not retained. No retries or changed HTTP assertions are
+part of the acceptance gate.
+
+`callers.cjs` runs nine requests through unchanged Functions Framework 5.0.2 and
+Firebase Functions 7.4.0 adapters, on VPM and `--upstream`, using isolated module
+cache substitutions supported by Node and Bun. It needs `scripts/consumers` installed.
+
+`archives.cjs` packs the recursive VPM HTTP dependency closure and verifies fresh
+and frozen npm/Bun installs. Root and transitive archive locators are identical so
+Bun installs one router instance. Both runtimes then run all 99 local
+regression groups, real HTTP/callable adapters, ESM/CJS identity and TypeScript 7
+consumers against the installed packages. `--acceptance` additionally reruns both
+full upstream acceptance suites for each installation manager; these remain
+separate required CI steps in the normal gate. It needs both conformance fixtures installed.

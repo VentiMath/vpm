@@ -1,214 +1,69 @@
-/*!
- * express
- * Copyright(c) 2009-2013 TJ Holowaychuk
- * Copyright(c) 2013 Roman Shtylman
- * Copyright(c) 2014-2015 Douglas Christopher Wilson
- * MIT Licensed
- */
-
-'use strict';
-
-/**
- * Module dependencies.
- * @private
- */
-
-var debug = require('vdebug')('express:view');
-var path = require('node:path');
-var fs = require('node:fs');
-
-/**
- * Module variables.
- * @private
- */
-
-var dirname = path.dirname;
-var basename = path.basename;
-var extname = path.extname;
-var join = path.join;
-var resolve = path.resolve;
-
-/**
- * Module exports.
- * @public
- */
-
-module.exports = View;
-
-/**
- * Initialize a new `View` with the given `name`.
- *
- * Options:
- *
- *   - `defaultEngine` the default template engine name
- *   - `engines` template engine require() cache
- *   - `root` root path for view lookup
- *
- * @param {string} name
- * @param {object} options
- * @public
- */
-
-function View(name, options) {
-  var opts = options || {};
-
-  this.defaultEngine = opts.defaultEngine;
-  this.ext = extname(name);
-  this.name = name;
-  this.root = opts.root;
-
-  if (!this.ext && !this.defaultEngine) {
-    throw new Error('No default engine was specified and no extension was provided.');
+"use strict";
+const fs = require("node:fs"),
+  path = require("node:path");
+function isFile(name) {
+  try {
+    return fs.statSync(name).isFile();
+  } catch {
+    return false;
   }
-
-  var fileName = name;
-
-  if (!this.ext) {
-    // get extension from default engine name
-    this.ext = this.defaultEngine[0] !== '.'
-      ? '.' + this.defaultEngine
-      : this.defaultEngine;
-
-    fileName += this.ext;
-  }
-
-  if (!opts.engines[this.ext]) {
-    // load engine
-    var mod = this.ext.slice(1)
-    debug('require "%s"', mod)
-
-    // default engine export
-    var fn = require(mod).__express
-
-    if (typeof fn !== 'function') {
-      throw new Error('Module "' + mod + '" does not provide a view engine.')
-    }
-
-    opts.engines[this.ext] = fn
-  }
-
-  // store loaded engine
-  this.engine = opts.engines[this.ext];
-
-  // lookup path
-  this.path = this.lookup(fileName);
 }
-
-/**
- * Lookup view by the given `name`
- *
- * @param {string} name
- * @private
- */
-
-View.prototype.lookup = function lookup(name) {
-  var path;
-  var roots = [].concat(this.root);
-
-  debug('lookup "%s"', name);
-
-  for (var i = 0; i < roots.length && !path; i++) {
-    var root = roots[i];
-
-    // resolve the path
-    var loc = resolve(root, name);
-    var dir = dirname(loc);
-    var file = basename(loc);
-
-    // resolve the file
-    path = this.resolve(dir, file);
+function View(name, options = {}) {
+  this.name = name;
+  this.root = options.root;
+  this.defaultEngine = options.defaultEngine;
+  this.ext = path.extname(name);
+  if (!this.ext) {
+    if (!this.defaultEngine)
+      throw new Error(
+        "No default engine was specified and no extension was provided.",
+      );
+    this.ext = this.defaultEngine.startsWith(".")
+      ? this.defaultEngine
+      : "." + this.defaultEngine;
+    name += this.ext;
   }
-
-  return path;
+  const engines = options.engines;
+  if (!engines[this.ext]) {
+    const moduleName = this.ext.slice(1),
+      engine = require(moduleName).__express;
+    if (typeof engine !== "function")
+      throw new Error(
+        'Module "' + moduleName + '" does not provide a view engine.',
+      );
+    engines[this.ext] = engine;
+  }
+  this.engine = engines[this.ext];
+  this.path = this.lookup(name);
+}
+View.prototype.lookup = function (name) {
+  for (const root of [].concat(this.root)) {
+    const candidate = path.resolve(root, name),
+      found = this.resolve(path.dirname(candidate), path.basename(candidate));
+    if (found) return found;
+  }
 };
-
-/**
- * Render with the given options.
- *
- * @param {object} options
- * @param {function} callback
- * @private
- */
-
-View.prototype.render = function render(options, callback) {
-  var sync = true;
-  var called = false;
-
-  debug('render "%s"', this.path);
-
-  // render, normalizing sync callbacks
-  function onRender() {
+View.prototype.resolve = function (directory, file) {
+  for (const candidate of [
+    path.join(directory, file),
+    path.join(directory, path.basename(file, this.ext), "index" + this.ext),
+  ])
+    if (isFile(candidate)) return candidate;
+};
+View.prototype.render = function (options, callback) {
+  let returned = false,
+    called = false;
+  function complete(...args) {
     if (called) return;
     called = true;
-    if (!sync) {
-      return callback.apply(this, arguments);
-    }
-
-    // copy arguments
-    var args = new Array(arguments.length);
-    var cntx = this;
-
-    for (var i = 0; i < arguments.length; i++) {
-      args[i] = arguments[i];
-    }
-
-    // force callback to be async
-    return process.nextTick(function renderTick() {
-      return callback.apply(cntx, args);
-    });
+    if (returned) return callback.apply(this, args);
+    process.nextTick(() => callback.apply(this, args));
   }
-
   try {
-    this.engine(this.path, options, onRender);
-  } catch (err) {
-    onRender(err);
+    this.engine(this.path, options, complete);
+  } catch (error) {
+    complete(error);
   }
-
-  sync = false;
+  returned = true;
 };
-
-/**
- * Resolve the file within the given directory.
- *
- * @param {string} dir
- * @param {string} file
- * @private
- */
-
-View.prototype.resolve = function resolve(dir, file) {
-  var ext = this.ext;
-
-  // <path>.<ext>
-  var path = join(dir, file);
-  var stat = tryStat(path);
-
-  if (stat && stat.isFile()) {
-    return path;
-  }
-
-  // <path>/index.<ext>
-  path = join(dir, basename(file, ext), 'index' + ext);
-  stat = tryStat(path);
-
-  if (stat && stat.isFile()) {
-    return path;
-  }
-};
-
-/**
- * Return a stat, maybe.
- *
- * @param {string} path
- * @return {fs.Stats}
- * @private
- */
-
-function tryStat(path) {
-  debug('stat "%s"', path);
-
-  try {
-    return fs.statSync(path);
-  } catch (e) {
-    return undefined;
-  }
-}
+module.exports = View;

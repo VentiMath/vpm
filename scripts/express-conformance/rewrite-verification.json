@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-05",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.4.4"
+  ],
+  "acceptanceReports": {
+    "routerNode": {
+      "runtime": "v24.22.1",
+      "target": "vrouter",
+      "suite": "2.3.0",
+      "suites": 199,
+      "tests": 884,
+      "passes": 884,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-05T20:46:31.452Z",
+      "end": "2026-12-05T20:46:32.464Z",
+      "duration": 1012
+    },
+    "routerBun": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "vrouter",
+      "suite": "2.3.0",
+      "suites": 199,
+      "tests": 884,
+      "passes": 883,
+      "pending": 1,
+      "failures": 0,
+      "start": "2026-12-05T20:43:59.838Z",
+      "end": "2026-12-05T20:44:01.255Z",
+      "duration": 1417
+    },
+    "routerHistoricalNode": {
+      "runtime": "v24.22.1",
+      "target": "vrouter",
+      "suites": 179,
+      "tests": 694,
+      "passes": 694,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-05T20:37:11.931Z",
+      "end": "2026-12-05T20:37:12.547Z",
+      "duration": 616
+    },
+    "expressNode": {
+      "runtime": "v24.22.1",
+      "target": "vexpress",
+      "suites": 566,
+      "tests": 1261,
+      "passes": 1261,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-05T20:46:25.929Z",
+      "end": "2026-12-05T20:46:27.665Z",
+      "duration": 1736
+    },
+    "expressBun": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "vexpress",
+      "suites": 566,
+      "tests": 1261,
+      "passes": 1255,
+      "pending": 6,
+      "failures": 0,
+      "start": "2026-12-05T20:46:32.826Z",
+      "end": "2026-12-05T20:46:36.295Z",
+      "duration": 3469
+    },
+    "frameworkNode": {
+      "runtime": "v24.22.1",
+      "target": "vfunctions-framework",
+      "suites": 17,
+      "tests": 105,
+      "passes": 105,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-05T20:47:23.465Z",
+      "end": "2026-12-05T20:47:23.642Z",
+      "duration": 177
+    },
+    "frameworkBun": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "vfunctions-framework",
+      "suites": 17,
+      "tests": 105,
+      "passes": 105,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-05T20:47:24.012Z",
+      "end": "2026-12-05T20:47:24.216Z",
+      "duration": 204
+    }
+  },
+  "localRegressionGroups": {
+    "router": 53,
+    "express": 46,
+    "bothRuntimes": true
+  },
+  "installedArchiveGate": {
+    "packageCount": 40,
+    "managers": [
+      "npm fresh + ci",
+      "Bun fresh + frozen"
+    ],
+    "checks": [
+      "99 local regression groups on Node and Bun for each installation",
+      "9 real HTTP/callable requests on Node and Bun for each installation",
+      "ESM/CommonJS identity",
+      "TypeScript 7 consumers"
+    ],
+    "fullAcceptanceInEveryArchiveInstall": false,
+    "note": "Full upstream suites run as separate required CI gates. --acceptance is available for additional archive runs."
+  },
+  "callerControls": {
+    "packages": [
+      "@google-cloud/functions-framework 5.0.2",
+      "firebase-functions 7.4.0"
+    ],
+    "requests": 9,
+    "upstreamAndVpm": [
+      "Node",
+      "Bun"
+    ]
+  },
+  "observedLimitations": [
+    "One Router OPTIONS * test and six Express tests remain explicit Bun runtime limitations reproduced against upstream.",
+    "Additional local full-suite executions intermittently produced a socket reset or unexpected HTTP response. Unchanged upstream controls reproduced failures too; the transport cause is unresolved. No retry, delay, diagnostic header or relaxed HTTP assertion is shipped to suppress them.",
+    "Broader all-backend integration was not completed in this worktree: an unrelated google-auth fixture was missing. The bounded HTTP/callable and framework gates above passed."
+  ],
+  "benchmarks": [
+    "../../packages/vrouter/bench/process-results/node24.json",
+    "../../packages/vrouter/bench/process-results/bun.json",
+    "../../packages/vexpress/bench/process-results/node24.json",
+    "../../packages/vexpress/bench/process-results/bun.json"
+  ],
+  "published": false,
+  "applicationDeployed": false,
+  "typeChecks": {
+    "publicDeclarationPackages": 197,
+    "resolutions": [
+      "NodeNext",
+      "bundler"
+    ],
+    "runtimeConsumerTypes": "passed, including Router 2.3 inspection and match-result contracts"
+  },
+  "runtimeSourceHashes": {
+    "vrouter": {
+      "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+      "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+      "../../scripts/router-conformance/package-lock.json": "a6f6391bf5f197b7c10e1ee93718e7150052204d9ec4f16d349ecfcf9b15f0e1",
+      "../vpath-to-regexp": "7c02d0d4fb1c810066efffa4abad2f785458e3e10ad1c77015e69602a7d0a547",
+      "bench/process-corpus.json": "bf8cc46ee2913489f237fa64f718c23e605a190352eb810d09f58251996ba0c7",
+      "bench/process.cjs": "f000d0fd36dd102e83af2a8992ade634c711b26599f947d6b20364cd29975646",
+      "index.js": "551bb794f6f830ed0d1e3c7df59313ac34bd8f8b31257d4dfe236e2386880aed",
+      "lib": "18e704cc71c985350158f427c9a820b75a6e472cd42609a46d47fa02165ec140",
+      "package.json": "125c31fb898b3c0a5ccd729231e4f21f1d4d38be647331a4299a00a67ecf0d9d"
+    },
+    "vexpress": {
+      "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+      "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+      "../../scripts/express-conformance/package-lock.json": "fa36ee1451984120a6674219c9bd4a3b0eb7bce0bf049360ab5565192f8136a9",
+      "../vrouter/index.js": "551bb794f6f830ed0d1e3c7df59313ac34bd8f8b31257d4dfe236e2386880aed",
+      "../vrouter/lib": "18e704cc71c985350158f427c9a820b75a6e472cd42609a46d47fa02165ec140",
+      "bench/process-corpus.json": "711e6a4ac1fef58504e23899da9db4658239b75c7f374e4c26be6f7c57351bfe",
+      "bench/process.cjs": "532c58452429850895f8f4f18c2acef9c67fd4a0292ea3873f220e91472c88f2",
+      "index.js": "4d2f5afc192178c5b0dc418d2da5826d52a8b6998771b011aede7fdba9118140",
+      "lib": "5fdab042ffb2ed3adf374f8b1a1b77690c7c1156037f28742b8aabed72667c5b",
+      "package.json": "d12c822c8fc16949aa958ea8b9265fa8f266d99175458ac27ef88ad4577da17e"
+    }
+  }
+}

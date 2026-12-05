@@ -140,7 +140,7 @@ try {
       assert.deepEqual(entries.sort(),['LICENSE','README.md','PROVENANCE.json','package.json','special.js',...['index','react','es6/index','es6/react'].flatMap(s=>[s+'.js',s+'.mjs',s+'.d.ts'])].sort());
     }
     if (name === 'vfirebase-functions') {
-      assert.deepEqual(metadata.dependencies, {vcors:'0.1.0',vexpress:'0.1.0',vprotobufjs:require('../packages/vprotobufjs/package.json').version});
+      assert.deepEqual(metadata.dependencies, {vcors:'0.1.0',vexpress:require('../packages/vexpress/package.json').version,vprotobufjs:require('../packages/vprotobufjs/package.json').version});
       assert.equal(metadata.bin['firebase-functions'], './lib/bin/firebase-functions.js');
       const entries=run('tar',['-tzf',packed]).trim().split('\n').filter(f=>!f.endsWith('/')).map(f=>f.replace(/^package\//,''));
       const files=dir=>fs.readdirSync(path.join(root,'packages',name,dir),{recursive:true}).filter(f=>fs.statSync(path.join(root,'packages',name,dir,f)).isFile()).map(f=>dir+'/'+f);

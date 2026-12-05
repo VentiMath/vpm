@@ -5,7 +5,9 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
-const express = require('..');
+const implementation=process.env.VPM_EXPRESS_ENTRY||require('node:path').resolve(__dirname,'..');
+const from=require('node:module').createRequire(implementation+'/package.json');
+const express = require(implementation);
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vexpress-test-'));
 fs.writeFileSync(path.join(root, 'file.txt'), 'file body');
 fs.writeFileSync(path.join(root, 'view.tpl'), 'template');
@@ -35,15 +37,15 @@ test('exports, defaults, isolated prototypes, and dependency closure', () => {
   assert.equal(a.get('query parser'), 'simple'); assert.equal(a.get('etag'), 'weak');
   assert.notEqual(a.request, b.request); assert.notEqual(a.response, b.response);
   assert.equal(Object.getPrototypeOf(a.settings), null);
-  assert.equal(express.Router, require('vrouter'));
+  assert.equal(express.Router, from('vrouter'));
   assert.equal(express.Route, express.Router.Route);
-  for (const name of ['json', 'raw', 'text', 'urlencoded']) assert.equal(express[name], require('vbody-parser')[name]);
-  assert.equal(express.static, require('vserve-static'));
+  for (const name of ['json', 'raw', 'text', 'urlencoded']) assert.equal(express[name], from('vbody-parser')[name]);
+  assert.equal(express.static, from('vserve-static'));
   const seen = new Set();
-  function walk(name) {
+  function walk(name,fromHere=from) {
     if (seen.has(name)) return; seen.add(name);
-    const metadata = require(path.join(__dirname, '../../', name, 'package.json'));
-    for (const dep of Object.keys(metadata.dependencies || {})) { assert.match(dep, /^v/); walk(dep); }
+    const file=fromHere.resolve(name+'/package.json'),metadata=require(file),childFrom=require('node:module').createRequire(file);
+    for (const dep of Object.keys(metadata.dependencies || {})) { assert.match(dep, /^v/); walk(dep,childFrom); }
   }
   walk('vexpress'); assert.equal(seen.size, 40);
 });
@@ -129,7 +131,7 @@ for (const etag of [false, 'weak', 'strong']) test('all binary view windows send
       const value = values[i], r = await get('/' + i), expected = Buffer.from(value.buffer, value.byteOffset, value.byteLength);
       assert.deepEqual(r.bytes, expected); assert.equal(r.headers['content-length'], String(expected.length));
       assert.equal(r.headers['content-type'], 'application/octet-stream');
-      assert.equal(r.headers.etag, etag ? require('vetag')(expected, { weak: etag === 'weak' }) : undefined);
+      assert.equal(r.headers.etag, etag ? from('vetag')(expected, { weak: etag === 'weak' }) : undefined);
     }
   });
 });
@@ -176,15 +178,15 @@ test('built-in ETags preserve UTF-8, lone surrogate, boundary lengths and encodi
       for (let i = 0; i < values.length; i++) {
         const expected = Buffer.from(values[i]), r = await get('/' + i);
         assert.deepEqual(r.bytes, expected); assert.equal(r.headers['content-length'], String(expected.length));
-        assert.equal(r.headers.etag, require('vetag')(expected, { weak: strength === 'weak' }));
+        assert.equal(r.headers.etag, from('vetag')(expected, { weak: strength === 'weak' }));
       }
     });
   }
-  const utils = require('../lib/utils');
-  assert.equal(utils.etag('é', 'latin1'), require('vetag')(Buffer.from('é', 'latin1')));
+  const utils = require(implementation+'/lib/utils');
+  assert.equal(utils.etag('é', 'latin1'), from('vetag')(Buffer.from('é', 'latin1')));
 });
 test('canonical Content-Type fast path preserves general parsing and response overrides', async () => {
-  const utils = require('../lib/utils'), contentType = require('vcontent-type');
+  const utils = require(implementation+'/lib/utils'), contentType = from('vcontent-type');
   for (const type of ['application/json; charset=utf-8', 'text/html; charset=utf-8', 'text/plain; charset=utf-8', 'TEXT/HTML; CHARSET="latin1"', 'text/html; z=x; a=y', 'text/plain; charset=UTF-8']) {
     const parsed = contentType.parse(type); parsed.parameters.charset = 'utf-8';
     assert.equal(utils.setCharset(type, 'utf-8'), contentType.format(parsed));

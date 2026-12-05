@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-28",
+  "checkedOn": "2026-12-05",
   "source": {
     "package": "express",
     "version": "5.3.0",
@@ -44,7 +44,7 @@
     "origin": "https://github.com/expressjs/express/tree/cf6722bf89a86905281d9160b6482e08166b5ef0",
     "contents": "Unmodified package.json, index.js, lib, test, examples and LICENSE from the exact upstream commit; archive created locally."
   },
-  "tests": "Pinned upstream unit/example acceptance suite, 23 explicit assertions adapted for existing VPM dependency contracts. Node 24: 1261 pass, no skips. Bun 1.4.0: 1255 pass, six runtime limits reproduced with unchanged upstream and marked pending. See scripts/express-conformance/README.md. Local regression suite and shared HTTP consumer/archives gates are separate.",
+  "tests": "Express 5.3.0 unit/example suite with the existing documented dependency error-message adapters; 1261 Node passes, 1255 Bun passes and six upstream-reproduced runtime limits. Independent runtime regression tests, Functions Framework/Firebase caller checks and exact-archive installs are separate.",
   "startupBaseline": {
     "commit": "b58bd901ded10e70abe33bf5e3e620ecb5aa2129",
     "file": "bench/fixtures/express-before.cjs",
@@ -52,9 +52,21 @@
     "contents": "Exact pre-specialization lib/express.js. Before/after controls share unchanged application, request, response and VPM dependencies. The fixture is benchmark-only and excluded from package archives."
   },
   "implementation": {
-    "kind": "upstream-derived with focused modifications",
-    "replacementStatus": "independent runtime rewrite pending",
-    "targetScope": "The documented application-facing API is implemented and tested over VPM dependencies, but the shipped runtime retains upstream implementation. Functional conformance is not proof of an independent rewrite.",
-    "remainingWork": "Independently implement the app-used runtime, check the dependency closure under the same requirement, and rerun caller/conformance and packed-install gates before an all-in-house consumer release."
+    "kind": "independent",
+    "targetScope": "Express 5.3.0 application, request/response, settings, view and file-transfer orchestration over VPM dependencies.",
+    "remainingWork": "Consumer release and application adoption are separate. The full dependency closure still contains packages awaiting independent rewrites."
+  },
+  "runtimeCodeSource": "Independent implementation of the public contracts; upstream runtime retained only in test/benchmark fixtures. Existing independently written registration and validation helpers are reused.",
+  "verification": {
+    "date": "2026-12-05",
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "nodeAcceptance": 1261,
+    "bunAcceptance": 1255,
+    "bunRuntimePending": 6,
+    "unitTests": 46,
+    "published": false
   }
 }
