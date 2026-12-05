@@ -8,7 +8,8 @@
   },
   "implementation": {
     "kind": "independent",
-    "targetScope": "Primitive-string ANSI control stripping for current and Ionic terminal formatting callers; dependency-free forward scanner."
+    "targetScope": "Primitive-string ANSI control stripping for current and Ionic terminal formatting callers; dependency-free forward scanner.",
+    "fastPath": "Complete CSI and OSC 8 replacement; original-text scanner fallback preserves cancellation and nested-control semantics."
   },
   "runtimeCodeSource": "Written independently as a forward scanner; no upstream runtime/regex copied, and no runtime-native stripping used.",
   "verification": {
@@ -22,7 +23,7 @@
     "comparisons": 80209,
     "upstreamGroups": 8,
     "callerComparisons": 60,
-    "unitTests": 8,
+    "unitTests": 9,
     "runtimes": [
       "Node 24.22.1",
       "Bun 1.4.4"

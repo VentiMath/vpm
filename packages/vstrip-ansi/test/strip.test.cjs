@@ -9,3 +9,17 @@ test('palette and short escapes preserve immediately following text',()=>{assert
 test('truncated and cancelled strings preserve their payload',()=>{for(const s of ['\x1b]unfinished','\x9dunfinished','\x1b[123;','\x1b]a\x18b','\x1b]a\x1ab'])assert.equal(strip(s),s);assert.equal(strip('\x1b]unfinished\x1b[31mtext'),'\x1b]unfinishedtext');assert.equal(strip('\x1b]title\x1b[31mvisible\x07after'),'\x1b]titlevisible\x07after');});
 test('repeat calls have no recognizer-state leakage and types stay strict',()=>{for(let i=0;i<100;i++){assert.equal(strip('\x1b[31mx\x1b[m'),'x');assert.equal(strip('plain'),'plain');assert.throws(()=>strip(null),TypeError);}for(const v of [undefined,1,{},[],true,new String('x'),Symbol()])assert.throws(()=>strip(v),TypeError);});
 test('large malformed payloads are preserved without recursive rescanning',{timeout:3000},()=>{const input='\x1b]'+('title;'.repeat(200000));assert.equal(strip(input),input);const repeated='\x1b]unterminated'.repeat(100000);assert.equal(strip(repeated),repeated);});
+
+test('hyperlink fast path preserves cancellation and visible nested-string text',()=>{
+ for(const intro of ['\x1b]','\x9d'])for(const end of ['\x07','\x1b\\','\x9c']){
+  assert.equal(strip(intro+'8;id=1;https://例.test/a b'+end+'\x1b[31mLabel\x1b[m'+intro+'8;;'+end),'Label');
+  for(const cancel of ['\x18','\x1a','\x90']){
+   const input=intro+'8;;before'+cancel+'after'+end;
+   const expected=cancel==='\x90'&&end!=='\x07'?intro+'8;;before':input;
+   assert.equal(strip(input),expected);
+  }
+ }
+ // A provisional replacement inside an invalid outer OSC must not make it valid.
+ assert.equal(strip('\x1b]outer\x1b]8;;uri\x07visible\x07end'),'\x1b]outervisible\x07end');
+ assert.equal(strip('\x1b]8;;uri\x1b[31mvisible\x07end'),'\x1b]8;;urivisible\x07end');
+});

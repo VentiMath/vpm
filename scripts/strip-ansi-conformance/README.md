@@ -19,9 +19,9 @@ no dependencies and includes no copied upstream implementation.
   both app and current controls. Each variant observes 143 actual calls through
   three strip imports. The Ionic, string-width and wrap-ansi bodies are unchanged;
   only their strip dependency is injected through a test loader.
-- Eight package tests cover current type errors, C1-only strings, malformed and
+- Nine package tests cover current type errors, C1-only strings, malformed and
   cancelled controls, repeated calls, long inputs, palette/short-escape text
-  preservation and plain Unicode/whitespace.
+  preservation, plain Unicode/whitespace and complete/cancelled/nested OSC 8 fast paths.
 - `regressions-node.json` and `regressions-bun.json` record upstream/native/VPM
   results for six concrete cases. They distinguish upstream's C1 fast-path bug
   from runtime-native differences; neither is inferred from benchmark timings.

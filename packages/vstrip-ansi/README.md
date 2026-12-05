@@ -38,5 +38,8 @@ long unterminated string for every introducer.
 [Acceptance](../../scripts/strip-ansi-conformance/README.md) includes 80,209
 comparisons, all eight pinned upstream tests, unchanged Ionic formatting callers,
 large malformed inputs, strict types and fresh npm/Bun package installs.
-[Measurements](bench/README.md) retain isolated samples and control noise.
+Complete CSI and OSC 8 hyperlinks share one replacement pass; unusual or
+malformed controls retain the original-text scanner. This removes the earlier
+2.8–3.5× repeated-hyperlink regression without changing cancellation behavior.
+[Measurements](bench/README.md) retain isolated samples, remaining overhead and control noise.
 Built and tested; publication and application adoption remain separate.

@@ -5,7 +5,9 @@ const starts = /[\x1b\x90\x98\x9b\x9d-\x9f]/g;
 const anyControl = /[\x1b\x90\x98\x9b\x9d-\x9f]/;
 // CSI parameter, intermediate and final byte classes are disjoint. This hot
 // path cannot eat a following string or need recursive regex backtracking.
-const csiControls = /(?:\x1b\[|\x9b)[0-?]*[ -/]*[@-~]/g;
+// Complete OSC 8 strings can share the fast replacement with CSI. Excluding
+// cancellation/introducer bytes prevents swallowing another control or text.
+const commonControls = /(?:\x1b\[|\x9b)[0-?]*[ -/]*[@-~]|(?:\x1b\]|\x9d)8;[^\x07\x18\x1a\x1b\x80-\x9f]*(?:\x07|\x1b\\|\x9c)/g;
 const oscBoundary = /[\x07\x18\x1a\x1b\x80-\x9f]/g;
 const stringBoundary = /[\x18\x1a\x1b\x80-\x9f]/g;
 const shortEscapes = new Set('0123456789ABCDEFGHIJKLMNOPRSTZcfghijklmnoqrstuy=><~|}');
@@ -37,11 +39,11 @@ function palette(text,index) {
 function stripAnsi(text) {
   if(typeof text!=='string')throw new TypeError('Expected a `string`, got `'+typeof text+'`');
   if(!anyControl.test(text))return text;
-  // Remove CSI provisionally. If any other introducer remains, parse the
-  // original input: removing a CSI inside a cancelled string could otherwise
-  // make that string look terminated and consume visible text.
-  const colors=text.replace(csiControls,'');
-  if(!anyControl.test(colors))return colors;
+  // Strip only complete common controls provisionally. If another introducer
+  // remains, reparse the original: deleting an inner sequence can otherwise
+  // turn a cancelled outer string into a valid string and lose visible text.
+  const common=text.replace(commonControls,'');
+  if(!anyControl.test(common))return common;
   starts.lastIndex=0;
   let match,kept=0,result='';
   while((match=starts.exec(text))){
