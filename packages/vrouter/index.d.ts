@@ -2,7 +2,7 @@
 declare const Router: Router.Factory;
 declare namespace Router {
   type Params = Record<string, string | string[] | undefined>;
-  type Path = string | RegExp | Array<string | RegExp>;
+  type Path = string | RegExp | Path[];
   type NextFunction = (error?: unknown) => void;
   interface Request {
     method?: string;
@@ -54,9 +54,10 @@ declare namespace Router {
   interface Layer<Q extends Request = Request, S extends Response = Response> {
     handle: Handler<Q, S> | ErrorHandler<Q, S>;
     name: string;
-    keys: string[];
-    params?: Params;
-    path?: string;
+    rawPath: string | RegExp | Array<string | RegExp>;
+    patterns: Array<string | RegExp>;
+    slash: boolean;
+    match(path: string | null | undefined): false | {params: Params; keys: string[]; path: string; pattern: string | RegExp};
     method?: string;
     route?: Route<Q, S>;
   }
@@ -66,6 +67,7 @@ declare namespace Router {
     use: Register<Q, S, this> & RegisterHandlers<Q, S, this>;
     param(name: string, handler: ParamHandler<Q, S>): this;
     route(path: Path): Route<Q, S>;
+    listRoutes(): Array<{path: string | RegExp; methods: string[] | undefined; router: Instance<Q,S> | undefined}>;
     caseSensitive?: boolean;
     strict?: boolean;
     mergeParams?: boolean;

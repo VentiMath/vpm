@@ -26,3 +26,20 @@ router.use('/x', false);
 Router({ strict: 'false' });
 // @ts-expect-error next callback is required
 router({} as IncomingMessage, {} as ServerResponse);
+
+// Router 2.3 exposes snapshots rather than shared per-request layer fields.
+for (const entry of router.listRoutes()) {
+  const path: string | RegExp = entry.path;
+  const methods: string[] | undefined = entry.methods;
+  const mounted: Router.Instance<IncomingMessage, ServerResponse> | undefined = entry.router;
+  void [path, methods, mounted];
+}
+const layer = router.stack[0];
+const match = layer.match('/users/42');
+if (match) {
+  const pattern: string | RegExp = match.pattern;
+  const id: string | string[] | undefined = match.params.id;
+  void [pattern, id, match.keys, match.path];
+}
+// @ts-expect-error per-request match state no longer lives on a shared layer
+layer.params;

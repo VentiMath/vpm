@@ -468,7 +468,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vminimist](packages/vminimist) | minimist 1.2.8 | Coherent transitive aliases, boolean-alias fixes, own-property configuration, reserved positional arrays, validated snapshots, and non-variadic argument tails. |
 | [vcors](packages/vcors) | cors 2.8.5 / 2.8.6 | Compiled static policies, isolated RegExp state, once-only callbacks, dynamic denial cache variation, validated headers, coherent preflight framing, and one dependency instead of two. |
 | [vexpress](packages/vexpress) | express 5.3.0 | Entirely VPM dependency tree, exact binary-view responses, coherent framing, validated settings/registration, nonmutating options, once-only view completion, and specialized response paths. |
-| [vrouter](packages/vrouter) | router 2.2.0 | Isolated RegExp state, prototype-safe parameters, atomic handler registration, single-read thenables, and pathname-only dispatch. |
+| [vrouter](packages/vrouter) | router 2.3.0 | Isolated RegExp state, prototype-safe parameters, atomic handler registration, single-read thenables, and pathname-only dispatch. |
 | [vdepd](packages/vdepd) | depd 2.0.0 | Private warning state, transparent function/constructor wrappers, correct inherited property writes, and safer stack capture. |
 | [vpath-to-regexp](packages/vpath-to-regexp) | path-to-regexp 8.4.2 | Span-based parsing, isolated compiled tokens, lossless parameter names, less decoding allocation, and validated route configuration. |
 | [vproxy-addr](packages/vproxy-addr) | proxy-addr 2.0.8 | Single-pass candidate parsing, private numeric trust rules, direct mapped-address matching, complete zero prefixes, and strict configuration snapshots. |
@@ -4638,74 +4638,15 @@ request-throughput claim. Cold process/import startup was not measured.
 
 ## vrouter
 
-**Consumer and dependencies:** replaces router 2.2.0 in Express 5.3.0. Three
-runtime dependencies are all VPM packages, compared with five upstream. The
-`is-promise` check is incorporated into the three callers that need it, with one
-read of the returned `.then` getter and the original receiver preserved.
+Independent **Router 2.3.0** implementation: request-local matches (including frozen
+layers), ordered route inspection, parameter and middleware diagnostics tracing,
+async-store propagation, URL restoration and isolated RegExp state. Registration
+is atomic, handler arrays flatten iteratively, and then getters are read once.
 
-**Correctness:** parameter registries, memoization and result maps have null
-prototypes. Prototype-shaped names work as ordinary parameters; numeric capture
-merging does not mutate the matched child layer. RegExp routes snapshot source
-and flags, reset global/sticky matching for each request, and preserve the
-caller's lastIndex. Capture scanning correctly skips escaped parentheses,
-character classes and lookarounds. Complete handler lists are validated before
-publishing layers; failures leave no partial registrations. Cyclic handler arrays
-fail explicitly, and deeply nested arrays are flattened without recursion.
-Registering with no handlers, including `router.use()` with no arguments, throws
-upstream's `argument handler is required`; the first iterative flattener looped
-forever on that call, which router's own suite exercises.
-
-**Caller optimization:** one middleware registration compiles its path once;
-route handler layers reuse a stateless root matcher. Layer arrays/results remain
-independent. Percent-free captures avoid decoding, parameter-free dispatch avoids
-callback setup, and three known request fields are restored directly. A local
-pathname cache avoids full URL objects for ordinary URLs and follows middleware
-URL rewrites. Complex forms retain vparseurl's parse boundary and call the same
-native `node:url.parse` directly, without a disposable request or redundant cache
-entry. This removes vparseurl from the router's dependency list. These choices
-preserve the standalone dependencies' public behavior.
-
-**Verification:** 53 package tests on each runtime, including upstream parity,
-all HTTP methods, async errors, parameter concurrency, deep dispatch, RegExp
-capture/state cases, 300 generated URL comparisons and 3,361 additional complex
-URL pathname comparisons. Explicit tests preserve invalid-input handling, getter
-read counts and independence from mutable shared parse results. The shared gate includes router requests through real
-Express/Functions Framework consumers. npm/Bun archive consumers check ten-file contents, three rewritten
-VPM dependency versions, CJS/ESM runtime imports and TypeScript 7 without ambient
-platform types. The [router suite](scripts/router-conformance/README.md) runs
-router 2.2.0's 694 upstream tests unchanged in CI: all pass on Node, and Bun
-passes 693 with one `OPTIONS *` case that upstream router also fails there.
-
-**Initial performance at `692d773`, 2026-10-28:** three fresh processes per runtime, twelve ordered
-samples per case, with unchanged upstream, upstream plus VPM dependencies, and
-vrouter compared separately. Registering groups of 20 handlers takes **70–83%
-less time** across Node 24.22.1 and Bun 1.4.0. One-parameter dispatch takes
-**11–13% less on Node and 15–18% less on Bun**; a 4 KiB query passing through 20
-middleware takes **72–74% less**. Bun improves across all measured dispatch
-cases. Node static routes vary from **12% faster to 15% slower**, and its
-absolute/full-parse URL paths take **12–36% more time**. Full parsing and its VPM
-cache still cost more there. The complex-URL follow-up below removes that redundant
-cache work; the original results remain available as historical evidence.
-These component benchmarks include allocation/serialization, exclude network I/O,
-and do not establish application throughput gains.
-
-**Complex-URL follow-up, 2026-10-28:** the redundant fallback created a temporary
-request, decorated the parsed URL and installed a WeakMap entry that could never
-be reused. Calling the same native parser directly removes that work, preserves
-the string-only input contract and leaves the invocation-local pathname cache
-unchanged. Three fresh-process comparisons against the saved `692d773` code show
-**14–20% less time for Node absolute URLs** and **16–21% less for full-parse query
-strings**. Median before/after timings are **2.007 → 1.697 µs** and
-**1.560 → 1.229 µs**, respectively. Against upstream within the same runs, these
-are approximately parity or faster (absolute URLs range from 10% faster to 2%
-slower; full-parse queries are 5–8% faster). Additional complex forms improve
-8–18% against the prior VPM implementation. Ordinary-path algorithms and cache
-behavior are retained. Bun's full-parse query improves 7–10%, while its absolute
-URL results vary from 7% faster to 14% slower; the full raw samples are retained.
-The follow-up adds four regression tests and two absolute-target HTTP checks,
-reflected in the current verification counts above.
-
-[API, compatibility differences, full table and raw benchmark evidence](packages/vrouter/README.md).
+The current upstream suite passes **884 tests on Node** and **883 on Bun**, with the
+same one `OPTIONS *` server limitation as upstream. **53 local regression groups**
+and historical Router 2.2.0 tests are retained. [Current isolated-process benchmarks](packages/vrouter/bench/README.md)
+replace the historical three-way speed claims. Release/adoption are separate.
 
 ## vdepd
 

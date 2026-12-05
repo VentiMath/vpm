@@ -1,7 +1,8 @@
 'use strict';
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const Router = require('..');
+const implementation=process.env.VPM_ROUTER_ENTRY||require('node:path').resolve(__dirname,'..');
+const Router = require(implementation);
 const upstream = require('./fixtures/load.cjs')();
 const { METHODS } = require('node:http');
 const path = require('node:path');
@@ -168,7 +169,7 @@ test('mergeParams preserves __proto__ data and leaves captured numeric params un
   const parent = Object.assign(Object.create(null), { 0: 'parent', __ignored: true }); parent.__proto__ = 'data';
   const result = await run(router, '/child', 'GET', { params: parent });
   assert.deepEqual(result.body, JSON.parse('{"0":"parent","1":"child","__ignored":true,"__proto__":"data"}'));
-  assert.deepEqual(plain(router.stack[0].params), { 0: 'child' });
+  assert.deepEqual(plain(router.stack[0].match('/child').params), { 0: 'child' });
   assert.equal(Object.getPrototypeOf(parent), null);
 });
 
@@ -204,7 +205,7 @@ for (const mode of ['request', 'error', 'param']) {
     const thenable = { get then() {
       reads++;
       if (reads !== 1) throw new Error('second read');
-      const then = function (fulfilled, reject) { assert.equal(this, thenable); assert.equal(fulfilled, null); reject(error); };
+      const then = function (fulfilled, reject) { assert.equal(this, thenable); assert.equal(typeof fulfilled, 'function'); reject(error); };
       then.call = () => assert.fail('own call property');
       return then;
     } };
@@ -246,7 +247,7 @@ test('invalid handler lists leave router/route registrations unchanged', () => {
 
 test('use() without handlers throws instead of looping forever', () => {
   // Run in a child: the regression was a synchronous infinite loop.
-  const source = "const r = require(" + JSON.stringify(path.join(__dirname, '..')) + ")(); try { r.use(); } catch (e) { process.stdout.write(e.message); }";
+  const source = "const r = require(" + JSON.stringify(implementation) + ")(); try { r.use(); } catch (e) { process.stdout.write(e.message); }";
   const result = spawnSync(process.execPath, ['-e', source], { encoding: 'utf8', timeout: 10000 });
   assert.equal(result.error, undefined); assert.equal(result.stdout, 'argument handler is required');
   const router = Router();
@@ -270,13 +271,13 @@ test('handler layer match arrays remain independent', () => {
   const route = new Router.Route('/'); route.get(() => {}, () => {});
   assert.notEqual(route.stack[0].matchers, route.stack[1].matchers);
   route.stack[0].matchers.length = 0;
-  assert.equal(route.stack[1].match('/'), true);
+  assert.equal(route.stack[1].match('/').path, '/');
   const router = Router(); router.use('/:id', () => {}, () => {});
   assert.notEqual(router.stack[0].matchers, router.stack[1].matchers);
-  assert.equal(router.stack[0].match('/one'), true);
-  assert.equal(router.stack[1].match('/two'), true);
-  assert.equal(router.stack[0].params.id, 'one');
-  assert.equal(router.stack[1].params.id, 'two');
+  const one=router.stack[0].match('/one'),two=router.stack[1].match('/two');
+  assert.equal(one.params.id, 'one');
+  assert.equal(two.params.id, 'two');
+  assert.equal('params' in router.stack[0],false);
 });
 
 test('concurrent async parameter processing keeps request values separate', async () => {
@@ -319,7 +320,9 @@ test('full-parse pathname results agree with vparseurl across generated complex 
   const router = Router();
   // No captures: compare the exact matched pathname without URI decoding
   // obscuring a difference between encoded and unencoded paths.
-  router.get(/^[\s\S]*$/, (req, res) => res.end(router.stack[0].path));
+  let matchedPath;
+  router.get(/^[\s\S]*$/, (req, res) => res.end(matchedPath));
+  const originalMatch=router.stack[0].match;router.stack[0].match=function(path){const result=originalMatch.call(this,path);matchedPath=result&&result.path;return result;};
   const hosts = ['', 'http://example.test', 'https://user:pass@[::1]:8443',
     'https://münich.example', 'http://bad:port', 'http://[invalid]', 'mailto:user@example.test'];
   const characters = [' ', '\t', '\n', '\r', '\f', '\v', '\u00a0', '\ufeff', '#', '?',

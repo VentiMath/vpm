@@ -10,15 +10,16 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '../..');
 const vrouter = path.join(root, 'packages/vrouter');
 const provenance = require('../../packages/vrouter/PROVENANCE.json');
-const fixtures = provenance.fixtures.filter(entry => entry.file.startsWith('test/fixtures/upstream/'));
-assert.equal(fixtures.length, 8, 'unexpected upstream fixture list');
+const current = process.argv.includes('--current');
+const fixtures = current ? require('./upstream-2.3.0.json').files : provenance.fixtures.filter(entry => entry.file.startsWith('test/fixtures/upstream/'));
+assert.ok(fixtures.length >= 8, 'missing upstream fixtures');
 const upstream = process.argv.includes('--upstream');
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'vrouter-conformance-'));
 try {
   for (const { file, sha256 } of fixtures) {
-    const source = fs.readFileSync(path.join(vrouter, file));
+    const source = fs.readFileSync(path.join(current ? path.join(__dirname, 'upstream-2.3.0') : vrouter, file));
     assert.equal(createHash('sha256').update(source).digest('hex'), sha256, file);
-    const target = path.join(temporary, 'test', file.slice('test/fixtures/upstream/'.length).replace(/\.txt$/, ''));
+    const target = current ? path.join(temporary, file) : path.join(temporary, 'test', file.slice('test/fixtures/upstream/'.length).replace(/\.txt$/, ''));
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, source);
   }
@@ -32,8 +33,9 @@ try {
     fs.writeFileSync(target, text.replace(title, "it.skip('should invoke function for all requests'"));
   }
   fs.symlinkSync(path.join(__dirname, 'node_modules'), path.join(temporary, 'node_modules'), 'dir');
-  const entry = upstream ? path.join(__dirname, 'node_modules/router') : vrouter;
-  fs.writeFileSync(path.join(temporary, 'index.js'), 'module.exports = require(' + JSON.stringify(entry) + ');\n');
+  const entry = upstream ? path.join(__dirname, 'node_modules', current ? 'router-current' : 'router') : (process.env.VPM_ROUTER_ENTRY || vrouter);
+  fs.writeFileSync(path.join(temporary, 'index.js'), 'delete require.cache[require.resolve(' + JSON.stringify(entry) + ')]; module.exports = require(' + JSON.stringify(entry) + ');\n');
+  fs.symlinkSync(path.join(entry, 'lib'), path.join(temporary, 'lib'), 'dir');
   // Mocha writes this synchronously, as in the Express suite runner.
   const reportFile = path.join(temporary, 'report.json');
   const args = [path.join(__dirname, 'node_modules/mocha/bin/mocha.js'),
@@ -49,7 +51,7 @@ try {
   assert.notEqual(result.status, null, 'upstream test process terminated by ' + result.signal);
   assert.equal(report.stats.failures, report.failures.length, 'incomplete failure report');
   assert.ok(report.stats.passes > 0, 'no upstream tests ran');
-  console.log(JSON.stringify({ runtime: process.version, bun: process.versions.bun, target: upstream ? 'router' : 'vrouter', ...report.stats }, null, 2));
+  console.log(JSON.stringify({ runtime: process.version, bun: process.versions.bun, target: upstream ? 'router' : 'vrouter', suite: current ? '2.3.0' : '2.2.0', ...report.stats }, null, 2));
   for (const failure of report.failures) console.log(failure.fullTitle + '\n' + failure.err.message);
   process.exitCode = result.status;
 } finally {

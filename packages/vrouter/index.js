@@ -1,757 +1,345 @@
-/*!
- * router
- * Copyright(c) 2013 Roman Shtylman
- * Copyright(c) 2014-2022 Douglas Christopher Wilson
- * MIT Licensed
- */
-
-'use strict'
-
-/**
- * Module dependencies.
- * @private
- */
-
-const Layer = require('./lib/layer')
-const { METHODS } = require('node:http')
-const { parse: parseUrl } = require('node:url')
-const Route = require('./lib/route')
-const debug = require('vdebug')('router')
-const deprecate = require('vdepd')('router')
-
-/**
- * Module variables.
- * @private
- */
-
-const handlers = require('./lib/handlers')
-const methods = METHODS.map((method) => method.toLowerCase())
-// Same fast-path boundary as vparseurl. Routing only needs the pathname.
-const needsFullParse = /[\t\n\f\r #\u00a0\ufeff]/
-
-/**
- * Expose `Router`.
- */
-
-module.exports = Router
-
-/**
- * Expose `Route`.
- */
-
-module.exports.Route = Route
-
-/**
- * Initialize a new `Router` with the given `options`.
- *
- * @param {object} [options]
- * @return {Router} which is a callable function
- * @public
- */
-
-function Router (options) {
-  if (!(this instanceof Router)) {
-    return new Router(options)
+"use strict";
+const Layer = require("./lib/layer"),
+  Route = require("./lib/route"),
+  handlers = require("./lib/handlers"),
+  invoke = require("./lib/invoke");
+const { parse } = require("node:url"),
+  methods = require("node:http").METHODS.map((x) => x.toLowerCase());
+const debug = require("vdebug")("router");
+function Router(options) {
+  const settings = options || {};
+  function router(req, res, next) {
+    return router.handle(req, res, next);
   }
-
-  const opts = options || {}
-
-  function router (req, res, next) {
-    router.handle(req, res, next)
-  }
-
-  // inherit from the correct prototype
-  Object.setPrototypeOf(router, this)
-
-  router.caseSensitive = opts.caseSensitive
-  router.mergeParams = opts.mergeParams
-  router.params = Object.create(null)
-  router.strict = opts.strict
-  router.stack = []
-
-  return router
+  Object.setPrototypeOf(router, new.target ? this : Router.prototype);
+  Object.assign(router, {
+    caseSensitive: settings.caseSensitive,
+    mergeParams: settings.mergeParams,
+    strict: settings.strict,
+    params: Object.create(null),
+    stack: [],
+  });
+  return router;
 }
-
-/**
- * Router prototype inherits from a Function.
- */
-
-/* istanbul ignore next */
-Router.prototype = function () {}
-
-/**
- * Map the given param placeholder `name`(s) to the given callback.
- *
- * Parameter mapping is used to provide pre-conditions to routes
- * which use normalized placeholders. For example a _:user_id_ parameter
- * could automatically load a user's information from the database without
- * any additional code.
- *
- * The callback uses the same signature as middleware, the only difference
- * being that the value of the placeholder is passed, in this case the _id_
- * of the user. Once the `next()` function is invoked, just like middleware
- * it will continue on to execute the route, or subsequent parameter functions.
- *
- * Just like in middleware, you must either respond to the request or call next
- * to avoid stalling the request.
- *
- *  router.param('user_id', function(req, res, next, id){
- *    User.find(id, function(err, user){
- *      if (err) {
- *        return next(err)
- *      } else if (!user) {
- *        return next(new Error('failed to load user'))
- *      }
- *      req.user = user
- *      next()
- *    })
- *  })
- *
- * @param {string} name
- * @param {function} fn
- * @public
- */
-
-Router.prototype.param = function param (name, fn) {
-  if (!name) {
-    throw new TypeError('argument name is required')
+Router.prototype = Object.create(Function.prototype, {
+  constructor: { value: Router, writable: true, configurable: true },
+});
+Router.Route = Route;
+Router.prototype.param = function (name, fn) {
+  if (!name) throw new TypeError("argument name is required");
+  if (typeof name !== "string")
+    throw new TypeError("argument name must be a string");
+  if (!fn) throw new TypeError("argument fn is required");
+  if (typeof fn !== "function")
+    throw new TypeError("argument fn must be a function");
+  (this.params[name] || (this.params[name] = [])).push(fn);
+  return this;
+};
+Router.prototype.use = function (...args) {
+  let path = "/",
+    offset = 0,
+    probe = args[0];
+  const seen = new Set();
+  while (Array.isArray(probe) && probe.length) {
+    if (seen.has(probe)) throw new TypeError("cyclic handler array");
+    seen.add(probe);
+    probe = probe[0];
   }
-
-  if (typeof name !== 'string') {
-    throw new TypeError('argument name must be a string')
+  if (typeof probe !== "function") {
+    path = args[0];
+    offset = 1;
   }
-
-  if (!fn) {
-    throw new TypeError('argument fn is required')
-  }
-
-  if (typeof fn !== 'function') {
-    throw new TypeError('argument fn must be a function')
-  }
-
-  let params = Object.hasOwn(this.params, name) ? this.params[name] : undefined
-
-  if (!params) {
-    params = this.params[name] = []
-  }
-
-  params.push(fn)
-
-  return this
+  const callbacks = handlers(args, offset),
+    first = new Layer(
+      path,
+      { sensitive: this.caseSensitive, strict: false, end: false },
+      callbacks[0],
+    );
+  const layers = [
+    first,
+    ...callbacks.slice(1).map((fn) => Layer.withMatcher(first, fn)),
+  ];
+  for (const layer of layers) this.stack.push(layer);
+  return this;
+};
+function attach(router, path, route) {
+  const layer = new Layer(
+    path,
+    { sensitive: router.caseSensitive, strict: router.strict, end: true },
+    (req, res, next) => route.dispatch(req, res, next),
+  );
+  layer.route = route;
+  router.stack.push(layer);
+  return route;
 }
-
-/**
- * Dispatch a req, res into the router.
- *
- * @private
- */
-
-Router.prototype.handle = function handle (req, res, callback) {
-  if (!callback) {
-    throw new TypeError('argument callback is required')
-  }
-  if (typeof callback !== 'function') throw new TypeError('argument callback must be a function')
-
-  debug('dispatching %s %s', req.method, req.url)
-
-  let idx = 0
-  let methods
-  const protohost = getProtohost(req.url) || ''
-  let removed = ''
-  const self = this
-  let slashAdded = false
-  let sync = 0
-  const paramcalled = Object.create(null)
-  let lastUrl
-  let lastPath
-
-  // middleware and routes
-  const stack = this.stack
-
-  // manage inter-router variables
-  const parentParams = req.params
-  const parentUrl = req.baseUrl || ''
-  let done = restore(callback, req)
-
-  // setup next layer
-  req.next = next
-
-  // for options requests, respond with a default if nothing else responds
-  if (req.method === 'OPTIONS') {
-    methods = []
-    done = wrap(done, generateOptionsResponder(res, methods))
-  }
-
-  // setup basic req values
-  req.baseUrl = parentUrl
-  req.originalUrl = req.originalUrl || req.url
-
-  next()
-
-  function next (err) {
-    let layerError = err === 'route'
-      ? null
-      : err
-
-    // remove added slash
-    if (slashAdded) {
-      req.url = req.url.slice(1)
-      slashAdded = false
-    }
-
-    // restore altered req.url
-    if (removed.length !== 0) {
-      req.baseUrl = parentUrl
-      req.url = protohost + removed + req.url.slice(protohost.length)
-      removed = ''
-    }
-
-    // signal to exit router
-    if (layerError === 'router') {
-      setImmediate(done, null)
-      return
-    }
-
-    // no more matching layers
-    if (idx >= stack.length) {
-      setImmediate(done, layerError)
-      return
-    }
-
-    // max sync stack
-    if (++sync > 100) {
-      return setImmediate(next, err)
-    }
-
-    // get pathname of request
-    let path
-    try {
-      const url = req.url
-      if (url !== lastUrl) {
-        lastUrl = url
-        lastPath = getPathname(url)
-      }
-      path = lastPath
-    } catch (error) {
-      return done(layerError)
-    }
-
-    if (path == null) {
-      return done(layerError)
-    }
-
-    // find next matching layer
-    let layer
-    let match
-    let route
-
-    while (match !== true && idx < stack.length) {
-      layer = stack[idx++]
-      match = matchLayer(layer, path)
-      route = layer.route
-
-      if (typeof match !== 'boolean') {
-        // hold on to layerError
-        layerError = layerError || match
-      }
-
-      if (match !== true) {
-        continue
-      }
-
-      if (!route) {
-        // process non-route handlers normally
-        continue
-      }
-
-      if (layerError) {
-        // routes do not match with a pending error
-        match = false
-        continue
-      }
-
-      const method = req.method
-      const hasMethod = route._handlesMethod(method)
-
-      // build up automatic options response
-      if (!hasMethod && method === 'OPTIONS' && methods) {
-        methods.push.apply(methods, route._methods())
-      }
-
-      // don't even bother matching route
-      if (!hasMethod && method !== 'HEAD') {
-        match = false
-      }
-    }
-
-    // no match
-    if (match !== true) {
-      return done(layerError)
-    }
-
-    // store route for dispatch on change
-    if (route) {
-      req.route = route
-    }
-
-    // Capture one-time layer values
-    req.params = self.mergeParams
-      ? mergeParams(layer.params, parentParams)
-      : layer.params
-    const layerPath = layer.path
-
-    // Parameter-free layers need neither parameter bookkeeping closures nor
-    // a call through processParams. Preserve the same dispatch and sync guard.
-    if (layer.keys.length === 0) {
-      if (route) layer.handleRequest(req, res, next)
-      else trimPrefix(layer, layerError, layerPath, path)
-      sync = 0
-      return
-    }
-
-    // this should be done for the layer
-    processParams(self.params, layer, paramcalled, req, res, function (err) {
-      if (err) {
-        next(layerError || err)
-      } else if (route) {
-        layer.handleRequest(req, res, next)
-      } else {
-        trimPrefix(layer, layerError, layerPath, path)
-      }
-
-      sync = 0
-    })
-  }
-
-  function trimPrefix (layer, layerError, layerPath, path) {
-    if (layerPath.length !== 0) {
-      // Validate path is a prefix match
-      if (layerPath !== path.substring(0, layerPath.length)) {
-        next(layerError)
-        return
-      }
-
-      // Validate path breaks on a path separator
-      const c = path[layerPath.length]
-      if (c && c !== '/') {
-        next(layerError)
-        return
-      }
-
-      // Trim off the part of the url that matches the route
-      // middleware (.use stuff) needs to have the path stripped
-      debug('trim prefix (%s) from url %s', layerPath, req.url)
-      removed = layerPath
-      req.url = protohost + req.url.slice(protohost.length + removed.length)
-
-      // Ensure leading slash
-      if (!protohost && req.url[0] !== '/') {
-        req.url = '/' + req.url
-        slashAdded = true
-      }
-
-      // Setup base URL (no trailing slash)
-      req.baseUrl = parentUrl + (removed[removed.length - 1] === '/'
-        ? removed.substring(0, removed.length - 1)
-        : removed)
-    }
-
-    debug('%s %s : %s', layer.name, layerPath, req.originalUrl)
-
-    if (layerError) {
-      layer.handleError(layerError, req, res, next)
-    } else {
-      layer.handleRequest(req, res, next)
-    }
-  }
-}
-
-/**
- * Use the given middleware function, with optional path, defaulting to "/".
- *
- * Use (like `.all`) will run for any http METHOD, but it will not add
- * handlers for those methods so OPTIONS requests will not consider `.use`
- * functions even if they could respond.
- *
- * The other difference is that _route_ path is stripped and not visible
- * to the handler function. The main effect of this feature is that mounted
- * handlers can operate without any code changes regardless of the "prefix"
- * pathname.
- *
- * @public
- */
-
-Router.prototype.use = function use (handler) {
-  let offset = 0
-  let path = '/'
-
-  // default path to '/'
-  // disambiguate router.use([handler])
-  if (typeof handler !== 'function') {
-    let arg = handler
-
-    const seen = new Set()
-    while (Array.isArray(arg) && arg.length !== 0) {
-      if (seen.has(arg)) throw new TypeError('cyclic handler array')
-      seen.add(arg)
-      arg = arg[0]
-    }
-
-    // first arg is the path
-    if (typeof arg !== 'function') {
-      offset = 1
-      path = handler
-    }
-  }
-
-  const callbacks = handlers(arguments, offset)
-  const layers = new Array(callbacks.length)
-
-  for (let i = 0; i < callbacks.length; i++) {
-    const fn = callbacks[i]
-
-    // add the middleware
-    debug('use %o %s', path, fn.name || '<anonymous>')
-
-    const layer = i === 0 ? new Layer(path, {
-      sensitive: this.caseSensitive,
-      strict: false,
-      end: false
-    }, fn) : Layer.withMatcher(layers[0], fn)
-
-    layer.route = undefined
-
-    layers[i] = layer
-  }
-
-  for (const layer of layers) this.stack.push(layer)
-  return this
-}
-
-/**
- * Create a new Route for the given path.
- *
- * Each route contains a separate middleware stack and VERB handlers.
- *
- * See the Route api documentation for details on adding handlers
- * and middleware to routes.
- *
- * @param {string} path
- * @return {Route}
- * @public
- */
-
-Router.prototype.route = function route (path) {
-  const route = new Route(path)
-
-  const layer = new Layer(path, {
-    sensitive: this.caseSensitive,
-    strict: this.strict,
-    end: true
-  }, handle)
-
-  function handle (req, res, next) {
-    route.dispatch(req, res, next)
-  }
-
-  layer.route = route
-
-  this.stack.push(layer)
-  return route
-}
-
-// create Router#VERB functions
-methods.concat('all').forEach(function (method) {
-  Router.prototype[method] = function (path) {
-    const callbacks = handlers(arguments, 1)
-    // Build handler layers before publishing the new route to the router.
-    const route = new Route(path)
-    Route.addHandlers(route, method, callbacks)
-    const layer = new Layer(path, { sensitive: this.caseSensitive, strict: this.strict, end: true }, function handle (req, res, next) {
-      route.dispatch(req, res, next)
-    })
-    layer.route = route
-    this.stack.push(layer)
-    return this
-  }
-})
-
-/**
- * Generate a callback that will make an OPTIONS response.
- *
- * @param {OutgoingMessage} res
- * @param {array} methods
- * @private
- */
-
-function generateOptionsResponder (res, methods) {
-  return function onDone (fn, err) {
-    if (err || methods.length === 0) {
-      return fn(err)
-    }
-
-    trySendOptionsResponse(res, methods, fn)
-  }
-}
-
-/**
- * Get pathname of request.
- *
- * @param {string} url
- * @private
- */
-
-function getPathname (url) {
-  if (typeof url !== 'string') return undefined
+Router.prototype.route = function (path) {
+  return attach(this, path, new Route(path));
+};
+for (const method of [...methods, "all"])
+  Router.prototype[method] = function (path, ...args) {
+    const list = handlers(args),
+      route = new Route(path);
+    Route.addHandlers(route, method, list);
+    attach(this, path, route);
+    return this;
+  };
+const unusual = /[\t\n\f\r #\u00a0\ufeff]/;
+function pathname(url) {
+  if (typeof url !== "string") return;
   try {
-    if (url.charCodeAt(0) === 47 && !needsFullParse.test(url)) {
-      const query = url.indexOf('?')
-      return query === -1 ? url : url.slice(0, query)
+    if (url[0] === "/" && !unusual.test(url)) {
+      const q = url.indexOf("?");
+      return q < 0 ? url : url.slice(0, q);
     }
-    // This input already crossed vparseurl's full-parse boundary. Use the same
-    // native parser without caching a disposable request wrapper. The caller
-    // retains the pathname against the exact URL string for this invocation.
-    return parseUrl(url).pathname
-  } catch (err) {
-    return undefined
-  }
+    return parse(url).pathname;
+  } catch {}
 }
-
-/**
- * Get get protocol + host for a URL.
- *
- * @param {string} url
- * @private
- */
-
-function getProtohost (url) {
-  if (typeof url !== 'string' || url.length === 0 || url[0] === '/') {
-    return undefined
-  }
-
-  const searchIndex = url.indexOf('?')
-  const pathLength = searchIndex !== -1
-    ? searchIndex
-    : url.length
-  const fqdnIndex = url.substring(0, pathLength).indexOf('://')
-
-  return fqdnIndex !== -1
-    ? url.substring(0, url.indexOf('/', 3 + fqdnIndex))
-    : undefined
+function hostPrefix(url) {
+  if (typeof url !== "string" || url[0] === "/") return "";
+  const search = url.indexOf("?"),
+    scheme = url.slice(0, search < 0 ? url.length : search).indexOf("://");
+  if (scheme < 0) return "";
+  const slash = url.indexOf("/", scheme + 3);
+  return slash < 0 ? "" : url.slice(0, slash);
 }
-
-/**
- * Match path to a layer.
- *
- * @param {Layer} layer
- * @param {string} path
- * @private
- */
-
-function matchLayer (layer, path) {
-  try {
-    return layer.match(path)
-  } catch (err) {
-    return err
+function combine(child, parent) {
+  if (!parent || typeof parent !== "object") return child;
+  const output = Object.assign(Object.create(null), parent, child);
+  let n = 0,
+    offset = 0;
+  if (Object.hasOwn(child, 0) && Object.hasOwn(parent, 0)) {
+    while (Object.hasOwn(child, n)) n++;
+    while (Object.hasOwn(parent, offset)) offset++;
+    // Rebuild numeric captures as a shifted sequence without changing the layer.
+    for (let i = 0; i < n; i++) delete output[i];
+    Object.assign(output, parent);
+    for (const key of Object.keys(child)) {
+      const number = Number(key);
+      if (
+        Number.isInteger(number) &&
+        number >= 0 &&
+        String(number) === key &&
+        (number < n || (number >= offset && number < offset + n))
+      )
+        continue;
+      output[key] = child[key];
+    }
+    for (let i = 0; i < n; i++) output[i + offset] = child[i];
   }
+  return output;
 }
-
-/**
- * Merge params with parent params
- *
- * @private
- */
-
-function mergeParams (params, parent) {
-  if (typeof parent !== 'object' || !parent) return params
-  const result = Object.assign(Object.create(null), parent)
-  if (!Object.hasOwn(params, 0) || !Object.hasOwn(parent, 0)) return Object.assign(result, params)
-  let count = 0
-  let offset = 0
-  while (Object.hasOwn(params, count)) count++
-  while (Object.hasOwn(parent, offset)) offset++
-  // Shift the contiguous numeric captures without mutating the matched layer.
-  // Later, sparse numeric keys overlapped by that shift must stay overwritten.
-  for (const key of Object.keys(params)) {
-    const index = Number(key)
-    if (Number.isInteger(index) && index >= 0 && String(index) === key &&
-        (index < count || (index >= offset && index < count + offset))) continue
-    result[key] = params[key]
-  }
-  for (let i = 0; i < count; i++) result[i + offset] = params[i]
-  return result
-}
-
-/**
- * Process any parameters for the layer.
- *
- * @private
- */
-
-function processParams (params, layer, called, req, res, done) {
-  // captured parameters from the layer, keys and values
-  const keys = layer.keys
-
-  // fast track
-  if (!keys || keys.length === 0) {
-    return done()
-  }
-
-  let i = 0
-  let paramIndex = 0
-  let key
-  let paramVal
-  let paramCallbacks
-  let paramCalled
-
-  // process params in order
-  // param callbacks can be async
-  function param (err) {
-    if (err) {
-      return done(err)
-    }
-
-    if (i >= keys.length) {
-      return done()
-    }
-
-    paramIndex = 0
-    key = keys[i++]
-    paramVal = req.params[key]
-    paramCallbacks = Object.hasOwn(params, key) ? params[key] : undefined
-    paramCalled = called[key]
-
-    if (paramVal === undefined || !paramCallbacks) {
-      return param()
-    }
-
-    // param previously called with same value or error occurred
-    if (paramCalled && (paramCalled.match === paramVal ||
-      (paramCalled.error && paramCalled.error !== 'route'))) {
-      // restore value
-      req.params[key] = paramCalled.value
-
-      // next param
-      return param(paramCalled.error)
-    }
-
-    called[key] = paramCalled = {
-      error: null,
-      match: paramVal,
-      value: paramVal
-    }
-
-    paramCallback()
-  }
-
-  // single param callbacks
-  function paramCallback (err) {
-    const fn = paramCallbacks[paramIndex++]
-
-    // store updated value
-    paramCalled.value = req.params[key]
-
-    if (err) {
-      // store error
-      paramCalled.error = err
-      param(err)
-      return
-    }
-
-    if (!fn) return param()
-
-    try {
-      const ret = fn(req, res, paramCallback, paramVal, key)
-      const then = ret !== null && (typeof ret === 'object' || typeof ret === 'function') ? ret.then : undefined
-      if (typeof then === 'function') {
-        if (!(ret instanceof Promise)) {
-          deprecate('parameters that are Promise-like are deprecated, use a native Promise instead')
+function parameters(registry, keys, memo, req, res, done, layer, pattern) {
+  let cursor = 0,
+    depth = 0;
+  function nextName(error) {
+    if (error) return done(error);
+    if (depth >= 64) return setImmediate(nextName);
+    while (cursor < keys.length) {
+      const name = keys[cursor++],
+        input = req.params[name],
+        list = Object.hasOwn(registry, name) ? registry[name] : null;
+      if (input === undefined || !list) continue;
+      const cached = memo[name];
+      if (
+        cached &&
+        (cached.input === input || (cached.error && cached.error !== "route"))
+      ) {
+        req.params[name] = cached.value;
+        if (cached.error) return done(cached.error);
+        continue;
+      }
+      const state = (memo[name] = { input, value: input, error: null });
+      let at = 0;
+      const advance = (error) => {
+        if (depth >= 64) return setImmediate(advance, error);
+        state.value = req.params[name];
+        if (error) {
+          state.error = error;
+          return done(error);
         }
-
-        Reflect.apply(then, ret, [null, function (error) {
-          paramCallback(error || new Error('Rejected promise'))
-        }])
+        if (at === list.length) {
+          depth++;
+          try {
+            return nextName();
+          } finally {
+            depth--;
+          }
+        }
+        depth++;
+        try {
+          (() => {
+            const fn = list[at++];
+            invoke(
+              fn,
+              [req, res, advance, input, name],
+              advance,
+              "parameters",
+              { req, res, layer, route: pattern, handler: fn, param: name },
+            );
+          })();
+        } finally {
+          depth--;
+        }
+      };
+      return advance();
+    }
+    done();
+  }
+  nextName();
+}
+Router.prototype.handle = function (req, res, callback) {
+  if (debug.enabled) debug("dispatching %s %s", req.method, req.url);
+  if (!callback) throw new TypeError("argument callback is required");
+  if (typeof callback !== "function")
+    throw new TypeError("argument callback must be a function");
+  const original = { params: req.params, next: req.next, baseUrl: req.baseUrl },
+    base = req.baseUrl || "",
+    host = hostPrefix(req.url),
+    stack = this.stack,
+    registry = this.params,
+    merge = this.mergeParams;
+  const memo = Object.create(null),
+    allowed = new Set();
+  let cursor = 0,
+    depth = 0,
+    undo = null,
+    lastUrl,
+    lastPath;
+  req.originalUrl = req.originalUrl || req.url;
+  req.baseUrl = base;
+  req.next = next;
+  function finish(error) {
+    Object.assign(req, original);
+    if (!error && req.method === "OPTIONS" && allowed.size) {
+      try {
+        const value = [...allowed].sort().join(", ");
+        res.setHeader("Allow", value);
+        res.setHeader("Content-Length", Buffer.byteLength(value));
+        res.setHeader("Content-Type", "text/plain");
+        res.setHeader("X-Content-Type-Options", "nosniff");
+        return res.end(value);
+      } catch (e) {
+        error = e;
       }
-    } catch (e) {
-      paramCallback(e)
     }
+    callback(error);
   }
-
-  param()
-}
-
-/**
- * Restore obj props after function
- *
- * @private
- */
-
-function restore (fn, req) {
-  const baseUrl = req.baseUrl
-  const next = req.next
-  const params = req.params
-  return function (error) {
-    req.baseUrl = baseUrl
-    req.next = next
-    req.params = params
-    return fn.call(this, error)
-  }
-}
-
-/**
- * Send an OPTIONS response.
- *
- * @private
- */
-
-function sendOptionsResponse (res, methods) {
-  const options = Object.create(null)
-
-  // build unique method map
-  for (let i = 0; i < methods.length; i++) {
-    options[methods[i]] = true
-  }
-
-  // construct the allow list
-  const allow = Object.keys(options).sort().join(', ')
-
-  // send response
-  res.setHeader('Allow', allow)
-  res.setHeader('Content-Length', Buffer.byteLength(allow))
-  res.setHeader('Content-Type', 'text/plain')
-  res.setHeader('X-Content-Type-Options', 'nosniff')
-  res.end(allow)
-}
-
-/**
- * Try to send an OPTIONS response.
- *
- * @private
- */
-
-function trySendOptionsResponse (res, methods, next) {
-  try {
-    sendOptionsResponse(res, methods)
-  } catch (err) {
-    next(err)
-  }
-}
-
-/**
- * Wrap a function
- *
- * @private
- */
-
-function wrap (old, fn) {
-  return function proxy () {
-    const args = new Array(arguments.length + 1)
-
-    args[0] = old
-    for (let i = 0, len = arguments.length; i < len; i++) {
-      args[i + 1] = arguments[i]
+  function next(error) {
+    invoke.mark(req, error);
+    if (undo) {
+      const restore = undo;
+      undo = null;
+      restore();
     }
-
-    fn.apply(this, args)
+    if (error === "route") error = null;
+    if (error === "router") return setImmediate(finish, null);
+    if (depth >= 64) return setImmediate(next, error);
+    if (cursor >= stack.length) return setImmediate(finish, error);
+    if (req.url !== lastUrl) {
+      lastUrl = req.url;
+      lastPath = pathname(lastUrl);
+    }
+    const path = lastPath;
+    if (path == null) return finish(error);
+    while (cursor < stack.length) {
+      const layer = stack[cursor++];
+      let matched;
+      try {
+        matched = layer.match(path);
+      } catch (e) {
+        error = error || e;
+        invoke.mark(req, error);
+        continue;
+      }
+      if (!matched) continue;
+      const route = layer.route;
+      if (route) {
+        if (error) continue;
+        const handles = route._handlesMethod(req.method);
+        if (!handles && req.method === "OPTIONS")
+          for (const m of route._methods()) allowed.add(m);
+        if (!handles && req.method !== "HEAD") continue;
+        req.route = route;
+      }
+      const matchedPath = matched.path,
+        keys = matched.keys;
+      req.params = merge
+        ? combine(matched.params, original.params)
+        : matched.params;
+      const dispatch = (paramError) => {
+        if (paramError) return next(error || paramError);
+        if (!route && matchedPath) {
+          if (
+            !path.startsWith(matchedPath) ||
+            (path[matchedPath.length] && path[matchedPath.length] !== "/")
+          )
+            return next(error);
+          req.url = host + req.url.slice(host.length + matchedPath.length);
+          const slash = !host && req.url[0] !== "/";
+          if (slash) req.url = "/" + req.url;
+          req.baseUrl = base + matchedPath.replace(/\/$/, "");
+          undo = () => {
+            let suffix = req.url;
+            if (
+              slash &&
+              suffix[0] === "/" &&
+              (suffix.length === 1 || suffix[1] === "?")
+            )
+              suffix = suffix.slice(1);
+            let prefix = matchedPath;
+            if (prefix.endsWith("/") && suffix.startsWith("/"))
+              prefix = prefix.slice(0, -1);
+            req.url = host + prefix + suffix.slice(host.length);
+            req.baseUrl = base;
+          };
+        }
+        depth++;
+        try {
+          return error
+            ? layer.handleError(error, req, res, next, matched.pattern)
+            : route
+              ? route.dispatch(req, res, next, matched.pattern)
+              : layer.handleRequest(req, res, next, matched.pattern);
+        } finally {
+          depth--;
+        }
+      };
+      return keys.length
+        ? parameters(
+            registry,
+            keys,
+            memo,
+            req,
+            res,
+            dispatch,
+            layer,
+            matched.pattern,
+          )
+        : dispatch();
+    }
+    finish(error);
   }
-}
+  next();
+};
+Router.prototype.listRoutes = function () {
+  const result = [];
+  for (const layer of this.stack) {
+    const route = layer.route,
+      nested =
+        !route && Array.isArray(layer.handle.stack) ? layer.handle : undefined;
+    if (!route && !nested) continue;
+    const methods = route
+      ? route._methods().map((m) => (m === "_ALL" ? "*" : m))
+      : undefined;
+    for (const path of layer.patterns)
+      result.push({
+        path,
+        methods: methods && methods.slice(),
+        router: nested,
+      });
+  }
+  return result;
+};
+module.exports = Router;
+
+module.exports.Route = Route;

@@ -1,0 +1,61 @@
+[
+  {
+    "name": "register one static route",
+    "expected": [
+      "[[\"/hello\",1]]",
+      "[[\"/world\",1]]"
+    ]
+  },
+  {
+    "name": "register one parameter route",
+    "expected": [
+      "[[\"/users/:id\",1]]",
+      "[[\"/teams/:team\",1]]"
+    ]
+  },
+  {
+    "name": "register 20 mounted middleware",
+    "expected": [
+      "[[null,null],[null,null],[null,null],[null,null],[null,null],[null,null],[null,null],[null,null],[null,null],[null,null],[null,null],[null,null],[null,null],[null,null],[null,null],[null,null],[null,null],[null,null],[null,null],[null,null]]"
+    ]
+  },
+  {
+    "name": "dispatch one parameter",
+    "expected": [
+      "\"{\\\"id\\\":\\\"42\\\"}\"",
+      "\"{\\\"id\\\":\\\"abc\\\"}\""
+    ]
+  },
+  {
+    "name": "dispatch escaped parameter",
+    "expected": [
+      "\"{\\\"id\\\":\\\"a b\\\"}\"",
+      "\"{\\\"id\\\":\\\"a/b\\\"}\""
+    ]
+  },
+  {
+    "name": "dispatch through 20 middleware",
+    "expected": [
+      "\"{}\""
+    ]
+  },
+  {
+    "name": "dispatch nested mergeParams",
+    "expected": [
+      "\"{\\\"team\\\":\\\"red\\\",\\\"id\\\":\\\"42\\\"}\"",
+      "\"{\\\"team\\\":\\\"blue\\\",\\\"id\\\":\\\"99\\\"}\""
+    ]
+  },
+  {
+    "name": "dispatch query requiring full parse",
+    "expected": [
+      "\"{}\""
+    ]
+  },
+  {
+    "name": "dispatch error recovery",
+    "expected": [
+      "\"{}\""
+    ]
+  }
+]

@@ -1400,6 +1400,7 @@ jobs:
       - run: npm --prefix scripts/framework-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/framework-conformance/run.cjs
       - run: npm --prefix scripts/router-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/router-conformance/run.cjs --current
       - run: node scripts/router-conformance/run.cjs
 
   bun-and-types:
@@ -2373,6 +2374,7 @@ jobs:
       - run: npm --prefix scripts/framework-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun scripts/framework-conformance/run.cjs
       - run: npm --prefix scripts/router-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun scripts/router-conformance/run.cjs --current
       - run: bun scripts/router-conformance/run.cjs
 
   windows-processes:

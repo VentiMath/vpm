@@ -85,7 +85,7 @@ const targets = {
   minimist: { pkg: 'vminimist', versions: /^1\.2\.8$/ },
   cors: { pkg: 'vcors', versions: /^2\.8\.[56]$/ },
   express: { pkg: 'vexpress', versions: /^5\.3\.0$/ },
-  router: { pkg: 'vrouter', versions: /^2\.2\.0$/ },
+  router: { pkg: 'vrouter', versions: /^2\.[23]\.0$/ },
   depd: { pkg: 'vdepd', versions: /^2\.0\.0$/ },
   'path-to-regexp': { pkg: 'vpath-to-regexp', versions: /^8\.4\.2$/ },
   'proxy-addr': { pkg: 'vproxy-addr', versions: /^2\.0\.8$/ },

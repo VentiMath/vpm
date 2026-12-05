@@ -1,12 +1,12 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-28",
+  "checkedOn": "2026-12-05",
   "source": {
     "package": "router",
-    "version": "2.2.0",
-    "gitHead": "e6d6b609fc355e558174ccd5b1db646f739fe88c",
-    "tarball": "https://registry.npmjs.org/router/-/router-2.2.0.tgz",
-    "integrity": "sha512-nLTrUKm2UyiL7rlhapu/Zl45FwNgkZGaCpZbIHajDYgwlJCOzLSk+cIPAnsEqV955GjILJnKbdQC1nVPz+gAYQ=="
+    "version": "2.3.0",
+    "gitHead": "d4f4d863778a4db895b71c55aa8c26d45f61cf03",
+    "tarball": "https://registry.npmjs.org/router/-/router-2.3.0.tgz",
+    "integrity": "sha512-bpowRfGjEPe8t9R6fJIzhwmyCGAXwKvxBUsgJm+bJukwdcWmUXbMo7p22w7aYmQBPQTUMNqMV39YX0kMou3z8w=="
   },
   "comparisonOnlyDependencies": {
     "is-promise": {
@@ -102,16 +102,29 @@
       "sha256": "42a226c8dc5b4e87206c5ab04db95e18f8c6002f98d7505988356b90f531a72b"
     }
   ],
-  "tests": "Upstream suites retained as contract references, not run verbatim. Local tests exercise routing parity and intentional differences; shared integration replaces router in Express 5.3.0 / Functions Framework 5.0.2 / firebase-functions 7.4.0.",
+  "tests": "Router 2.3.0 unchanged assertions and retained 2.2.0 suite, with one Bun OPTIONS * server limitation also reproduced by upstream. Local regressions retain atomic registration, isolated regex state, single-read thenables and URL/cache behavior.",
   "previousVpmBaseline": {
     "commit": "692d77331751cfe63a23ebe6fc44d610fb6d56d5",
     "directory": "test/fixtures/vrouter-692d773",
     "note": "Unmodified previous entry and layer implementations, with unchanged workspace VPM dependencies, for the pathname follow-up benchmark."
   },
   "implementation": {
-    "kind": "upstream-derived with focused modifications",
-    "replacementStatus": "independent runtime rewrite pending",
-    "targetScope": "The documented application-facing API is implemented and tested over VPM dependencies, but the shipped runtime retains upstream implementation. Functional conformance is not proof of an independent rewrite.",
-    "remainingWork": "Independently implement the app-used runtime, check the dependency closure under the same requirement, and rerun caller/conformance and packed-install gates before an all-in-house consumer release."
-  }
+    "kind": "independent",
+    "targetScope": "Router 2.3.0 middleware, routes, request-local matching, inspection and diagnostics tracing.",
+    "remainingWork": "Consumer release and application adoption are separate. The full dependency closure still contains packages awaiting independent rewrites."
+  },
+  "runtimeCodeSource": "Independent implementation of the public contracts; upstream runtime retained only in test/benchmark fixtures. Existing independently written registration and validation helpers are reused.",
+  "verification": {
+    "date": "2026-12-05",
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "nodeAcceptance": 884,
+    "bunAcceptance": 883,
+    "bunRuntimePending": 1,
+    "unitTests": 53,
+    "published": false
+  },
+  "currentTestFixture": "../../scripts/router-conformance/upstream-2.3.0.json"
 }
