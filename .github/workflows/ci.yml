@@ -627,6 +627,16 @@ jobs:
           node scripts/strip-ansi-conformance/callers.cjs
           node scripts/strip-ansi-conformance/regressions.cjs
           node scripts/strip-ansi-conformance/archives.cjs
+      - name: Independent Unicode width and unchanged string-width callers
+        run: |
+          npm --prefix scripts/east-asian-width-conformance ci --ignore-scripts --no-audit --no-fund
+          node scripts/east-asian-width-conformance/generate.cjs --check
+          node --test packages/vget-east-asian-width/test/*.test.cjs
+          node scripts/east-asian-width-conformance/contract.cjs
+          VPM_EAW_CONTROL=1 node scripts/east-asian-width-conformance/upstream.cjs
+          node scripts/east-asian-width-conformance/upstream.cjs
+          node scripts/east-asian-width-conformance/callers.cjs
+          node scripts/east-asian-width-conformance/archives.cjs
       - name: Independent emitter and unchanged API viewer services
         run: |
           node --test packages/veventemitter3/test/*.test.cjs
@@ -1707,6 +1717,12 @@ jobs:
       - run: bun scripts/strip-ansi-conformance/upstream.cjs
       - run: bun scripts/strip-ansi-conformance/callers.cjs
       - run: bun scripts/strip-ansi-conformance/regressions.cjs
+      - run: npm --prefix scripts/east-asian-width-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun scripts/east-asian-width-conformance/generate.cjs --check
+      - run: bun test packages/vget-east-asian-width/test
+      - run: bun scripts/east-asian-width-conformance/contract.cjs
+      - run: bun scripts/east-asian-width-conformance/upstream.cjs
+      - run: bun scripts/east-asian-width-conformance/callers.cjs
       - run: bun scripts/source-map-conformance/string-parser-caller.cjs
       - run: bun scripts/source-map-conformance/identifier-caller.cjs
       - run: bun scripts/source-map-conformance/jsesc-caller.cjs
@@ -2402,3 +2418,11 @@ jobs:
           node scripts/strip-ansi-conformance/upstream.cjs
           node scripts/strip-ansi-conformance/callers.cjs
           node scripts/strip-ansi-conformance/regressions.cjs
+      - name: Windows Unicode width and string-width callers
+        run: |
+          npm --prefix scripts/east-asian-width-conformance ci --ignore-scripts --no-audit --no-fund
+          node scripts/east-asian-width-conformance/generate.cjs --check
+          node --test packages/vget-east-asian-width/test/width.test.cjs
+          node scripts/east-asian-width-conformance/contract.cjs
+          node scripts/east-asian-width-conformance/upstream.cjs
+          node scripts/east-asian-width-conformance/callers.cjs

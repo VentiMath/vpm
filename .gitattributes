@@ -32,3 +32,7 @@ packages/vgrpc-js/build/src/transport.d.ts whitespace=-blank-at-eol
 scripts/otel-conformance/upstream/** -whitespace
 # Preserve generated upstream file endings after removing source-map comments.
 packages/vopentelemetry-api/dist/** whitespace=-blank-at-eof
+
+# Exact normative Unicode bytes and reproducible generated lookup on Windows too.
+scripts/east-asian-width-conformance/unicode/* -text
+packages/vget-east-asian-width/width-data.cjs text eol=lf

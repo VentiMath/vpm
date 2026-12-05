@@ -1,0 +1,40 @@
+{
+  "upstream": {
+    "name": "get-east-asian-width",
+    "version": "1.7.0",
+    "repository": "https://github.com/sindresorhus/get-east-asian-width",
+    "commit": "4d326374582406bdd9b430f992423a8c63dbadda",
+    "integrity": "sha512-XjH1AECxf0giL2V1aU8vKyRR2ppRUb5c0EvT7zuJTokQ74bNo52zOtghqdWIqrhUD79fo3x0WfKZdOqxF6LG1Q=="
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Both public width/category functions, Unicode 18.0.0 and ambiguous-as-wide options for current string-width callers."
+  },
+  "runtimeCodeSource": "Independently written page-deduplicated lookup and generator. Normative Unicode data only; no upstream runtime or generated tables copied.",
+  "data": {
+    "version": "18.0.0",
+    "url": "https://www.unicode.org/Public/18.0.0/ucd/EastAsianWidth.txt",
+    "sha256": "a0cf29eacd00cfcaec4381c6b7c281685f18dbb4e7ff82b4076ccb342ca839aa",
+    "license": "UNICODE-LICENSE"
+  },
+  "verification": {
+    "date": "2026-12-04",
+    "applicationCommit": "7293da0f687f37ef506fd0e3e3daaaba41e35348",
+    "codePoints": 1114112,
+    "comparisons": 4456568,
+    "callerComparisons": 6102,
+    "upstreamGroups": 7,
+    "unitTests": 5,
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "published": false
+  },
+  "differences": [
+    "Adds CommonJS alongside ESM; both share the same functions.",
+    "Documents ambiguousAsWide default false, matching runtime rather than the upstream declaration comment.",
+    "Private underscore exports are excluded; not a whole-string width or grapheme engine.",
+    "Application currently has older string-width 4/5 callers; owned current string-width and CLI integration are separate work."
+  ]
+}
