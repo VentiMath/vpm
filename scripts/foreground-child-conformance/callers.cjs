@@ -9,4 +9,6 @@ try{
  const run=(entry,status)=>{fs.writeFileSync(file,source.replace("from 'foreground-child'","from "+JSON.stringify(pathToFileURL(entry).href)));const r=spawnSync(process.execPath,[file,'--cmd',process.execPath,'--cmd-arg',runner,'*.txt'],{cwd:work,env:{...process.env,VPM_CALLER_EXIT:String(status)},encoding:'utf8',timeout:10000});assert.ifError(r.error);return {status:r.status,signal:r.signal,out:r.stdout,err:r.stderr};};
  for(const status of [0,5])for(const control of ['foreground-child','foreground-child-app']){const actual=run(own,status);assert.deepEqual(actual,run(require.resolve(control),status));assert.equal(actual.status,status);assert.deepEqual(JSON.parse(actual.out),['a.txt','space value.txt']);}
  console.log('Unchanged app glob 10.5 CLI launches matched filenames and preserves child statuses against current/app controls.');
-}finally{fs.rmSync(temp,{recursive:true,force:true})}
+// Windows can briefly retain handles after the child has closed. Retry only
+// transient filesystem cleanup errors; a persistent failure still fails CI.
+}finally{fs.rmSync(temp,{recursive:true,force:true,maxRetries:10,retryDelay:50})}
