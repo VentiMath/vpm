@@ -1,0 +1,23 @@
+[
+  {
+    "name": "C1 OSC title",
+    "input": "title\u0007x",
+    "expected": 1,
+    "upstream": 6,
+    "vpm": 1
+  },
+  {
+    "name": "C1 hyperlink",
+    "input": "8;;https://example.testlink8;;",
+    "expected": 4,
+    "upstream": 30,
+    "vpm": 4
+  },
+  {
+    "name": "C1 DCS",
+    "input": "opaquelink",
+    "expected": 4,
+    "upstream": 10,
+    "vpm": 4
+  }
+]

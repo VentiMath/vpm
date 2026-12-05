@@ -1,0 +1,33 @@
+{
+  "upstream": {
+    "name": "string-width",
+    "version": "9.0.0",
+    "repository": "https://github.com/sindresorhus/string-width",
+    "commit": "3082bffe020ae22b11b7288bb831a9cf0fd82d69",
+    "integrity": "sha512-2MOboAIRIszVGZVPA2Zqwj0ujd0o+xAZ5y2ft4OcD4kuVQ4phZxq0Sv7YTY8yaDA2CSMXch1EWTkJw+tTJZTzA=="
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Public string-width 9 API, current Unicode policies and Ionic/CLI formatting callers."
+  },
+  "runtimeCodeSource": "Independent cluster inspection over native Unicode segmentation/properties and the VPM stripping/width leaves; no upstream runtime copied.",
+  "verification": {
+    "date": "2026-12-05",
+    "applicationCommit": "7293da0f687f37ef506fd0e3e3daaaba41e35348",
+    "upstreamGroups": 466,
+    "comparisons": 36348,
+    "callerComparisons": 25,
+    "observedCallerInvocations": 116,
+    "unitTests": 5,
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "published": false
+  },
+  "differences": [
+    "Correctly strips C1-only opaque controls and hyperlinks without requiring an unrelated ESC/CSI.",
+    "Adds CommonJS; both module formats share the same callable.",
+    "Current Unicode policy is not blanket parity with string-width 4/5."
+  ]
+}

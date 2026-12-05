@@ -1,8 +1,8 @@
 # Release readiness
 
-Snapshot: December 4, 2026. The workspace has **289 package folders**. GitHub has
+Snapshot: December 5, 2026. The workspace has **290 package folders**. GitHub has
 **24 release families**, with 58 published revisions and archives for **95 distinct
-package folders**. Thus 194 folders have no published archive. A release family
+package folders**. Thus 195 folders have no published archive. A release family
 can contain many dependencies; neither folder count nor release count is an app
 adoption count. The removed CSS-to-React-Native chain is one example of a published
 family that the app no longer needs. The notification, translation, form and
@@ -63,8 +63,9 @@ it into the existing CLI width/wrapping helpers requires separate caller checks.
 `vget-east-asian-width` adds the independently generated Unicode 18.0.0 lookup,
 matching get-east-asian-width 1.7.0 across all code points. Current string-width
 caller checks and fresh archives pass. It is not published or adopted; the app
-currently has older width callers. The next unit is vstring-width and CLI layout
-integration, including replacement of the existing native-stripping helper.
+currently has older width callers. `vstring-width` now implements the current whole-string API over the two owned
+helpers; its original/current tests and Ionic callers pass. Its three-package
+closure is built but not published.
 
 There is a publication backlog: development has outpaced packaging and adoption.
 The whole project does not need to be finished before more packages can ship.

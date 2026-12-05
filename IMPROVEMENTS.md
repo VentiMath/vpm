@@ -292,6 +292,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vglob-bin](packages/vglob-bin) | glob-bin 1.1.0; app glob 10.5.0 CLI | Independent command over the 12-package VPM closure. Corrects cwd literal detection, command cwd and the ignored backslash-separator flag. Current/app CLI comparisons, actual shell/child checks and exact archive installs pass. Bounded output buffering and clean failure handling; [measurements](packages/vglob-bin/bench/README.md). |
 | [vstrip-ansi](packages/vstrip-ansi) | strip-ansi 7.2.0 / ansi-regex 6.6.0; app 6.0.1 | Independent dependency-free scanner. Corrects omitted C1-only strings and provides consistent Node/Bun results where native stripping differs. 80,209 comparisons, all eight upstream tests, unchanged Ionic formatting and fresh archives pass. [Measurements](packages/vstrip-ansi/bench/README.md) record gains and overhead separately. |
 | [vget-east-asian-width](packages/vget-east-asian-width) | get-east-asian-width 1.7.0 / Unicode 18.0.0 | Independently generated, dependency-free page lookup for both public functions. All 1,114,112 code points match normative data and current upstream; 6,102 unchanged string-width caller comparisons, upstream tests, types and fresh archives pass. [Measurements](packages/vget-east-asian-width/bench/README.md). CLI caller integration remains separate. |
+| [vstring-width](packages/vstring-width) | string-width 9.0.0; app width 4/5 | Independent cluster-aware width over VPM ANSI and Unicode leaves. All 466 original upstream groups, 36,348 mixed-script comparisons and unchanged Ionic callers pass. Corrects C1-only payload widths. [Measurements](packages/vstring-width/bench/README.md). |
 | [vis-wsl](packages/vis-wsl) | is-wsl 3.1.1; app 2.2.0 | Independent import-time WSL detection with custom-kernel markers and container exclusion. Entire runtime closure is VPM; 384 contracts and unchanged open caller checks. [Scope](packages/vis-wsl/README.md), [measurements](packages/vis-wsl/bench/README.md). |
 | [vbabel-helper-validator-option](packages/vbabel-helper-validator-option) | @babel/helper-validator-option 7.29.7 | Independent option validation and spelling suggestions verified through Babel Core and both compilation-targets callers. [Measurements](packages/vbabel-helper-validator-option/bench/results/README.md). |
 | [vbabel-code-frame](packages/vbabel-code-frame) | @babel/code-frame 7.29.7; app 7.29.0 | Independent Babel source excerpts and highlighting with VPM tokenizer, identifiers and colors. Corrects tab alignment and multiline marker widths. [Measurements](packages/vbabel-code-frame/bench/results/README.md). |
@@ -514,9 +515,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 196 Node runtime packages' public declarations compile
+recorded by the tests. All 197 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **289 packages**, including two declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **290 packages**, including two declaration-only packages and
 browser packages `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

@@ -1786,6 +1786,14 @@
       "name": "vstream-events",
       "version": "0.1.0",
     },
+    "packages/vstring-width": {
+      "name": "vstring-width",
+      "version": "9.0.0",
+      "dependencies": {
+        "vget-east-asian-width": "1.7.0",
+        "vstrip-ansi": "7.2.0",
+      },
+    },
     "packages/vstrip-ansi": {
       "name": "vstrip-ansi",
       "version": "7.2.0",
@@ -2553,6 +2561,8 @@
     "vstatuses": ["vstatuses@workspace:packages/vstatuses"],
 
     "vstream-events": ["vstream-events@workspace:packages/vstream-events"],
+
+    "vstring-width": ["vstring-width@workspace:packages/vstring-width"],
 
     "vstrip-ansi": ["vstrip-ansi@workspace:packages/vstrip-ansi"],
 

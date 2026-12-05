@@ -637,6 +637,16 @@ jobs:
           node scripts/east-asian-width-conformance/upstream.cjs
           node scripts/east-asian-width-conformance/callers.cjs
           node scripts/east-asian-width-conformance/archives.cjs
+      - name: Independent string width and Ionic callers
+        run: |
+          npm --prefix scripts/string-width-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vstring-width/test/*.test.cjs
+          VPM_WIDTH_CONTROL=1 node scripts/string-width-conformance/upstream.cjs
+          node scripts/string-width-conformance/upstream.cjs
+          node scripts/string-width-conformance/contract.cjs
+          node scripts/string-width-conformance/callers.cjs
+          node scripts/string-width-conformance/regressions.cjs
+          node scripts/string-width-conformance/archives.cjs
       - name: Independent emitter and unchanged API viewer services
         run: |
           node --test packages/veventemitter3/test/*.test.cjs
@@ -1723,6 +1733,12 @@ jobs:
       - run: bun scripts/east-asian-width-conformance/contract.cjs
       - run: bun scripts/east-asian-width-conformance/upstream.cjs
       - run: bun scripts/east-asian-width-conformance/callers.cjs
+      - run: npm --prefix scripts/string-width-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun test packages/vstring-width/test
+      - run: bun scripts/string-width-conformance/upstream.cjs
+      - run: bun scripts/string-width-conformance/contract.cjs
+      - run: bun scripts/string-width-conformance/callers.cjs
+      - run: bun scripts/string-width-conformance/regressions.cjs
       - run: bun scripts/source-map-conformance/string-parser-caller.cjs
       - run: bun scripts/source-map-conformance/identifier-caller.cjs
       - run: bun scripts/source-map-conformance/jsesc-caller.cjs
@@ -2426,3 +2442,11 @@ jobs:
           node scripts/east-asian-width-conformance/contract.cjs
           node scripts/east-asian-width-conformance/upstream.cjs
           node scripts/east-asian-width-conformance/callers.cjs
+      - name: Windows string width and Ionic callers
+        run: |
+          npm --prefix scripts/string-width-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vstring-width/test/width.test.cjs
+          node scripts/string-width-conformance/upstream.cjs
+          node scripts/string-width-conformance/contract.cjs
+          node scripts/string-width-conformance/callers.cjs
+          node scripts/string-width-conformance/regressions.cjs
