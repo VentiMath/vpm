@@ -1,7 +1,7 @@
 # visaacs-cliui
 
 Independent terminal column layout targeting **@isaacs/cliui 9.0.0**, with the
-legacy callable/default entry used by the app's jackspeak 3.4.3. Zero dependencies;
+legacy callable/default entry used by the app's jackspeak 3.4.3. Uses the owned `vstring-width` and `vstrip-ansi` packages;
 Node 24 and Bun 1.4.4. Runtime code is written in house; upstream's bundled
 wrapping, ANSI and Unicode helper implementations are not included.
 
@@ -22,11 +22,16 @@ callers. `/min` is an alias to the same implementation, not a separate minified 
 
 ANSI colors and OSC-8 hyperlinks carry across wrapped lines without leaking into
 neighboring columns. Unicode segmentation uses the runtime's `Intl.Segmenter`;
-combining sequences and emoji clusters stay intact. East Asian wide ranges and
-emoji take two terminal cells. Font-specific and ambiguous-width terminal
-preferences are not detected. Wrapped text uses NFC, matching the target.
+combining sequences and emoji clusters stay intact. Pinned East Asian width data and current emoji/grapheme policies determine columns. Font-specific and ambiguous-width terminal
+preferences are not detected. Plain text pieces use NFC; control payloads remain intact. Controls embedded inside
+a grapheme do not split it. Normalizing raw colored text could otherwise combine
+a following accent with an ANSI code’s final `m` and corrupt the code.
 
 Corrections and deliberate differences:
+
+- Width, wrapping and padding now share owned stripping and Unicode rules. C1-only
+  strings, colon colors, palette codes and short escapes behave consistently
+  across Node/Bun. Colon and C1 SGR/OSC styles close and reopen at line boundaries.
 
 - Hard wrapping preserves every glyph in colored text. Upstream 9 drops `els`
   from green `green labels` at width 3; both the older app control and VPM retain it.

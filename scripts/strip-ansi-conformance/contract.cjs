@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),path=require('node:path');
 const strip=require(process.env.VPM_STRIP_ANSI_ENTRY||path.resolve(__dirname,'../../packages/vstrip-ansi/index.cjs'));
 const target=require('strip-ansi').default,old=require('strip-ansi-six');let count=0;
-const check=text=>{assert.equal(strip(text),target(text),JSON.stringify(text));count++;};
+const check=text=>{const value=strip(text);assert.equal(value,target(text),JSON.stringify(text));const parts=strip.segments(text);assert.equal(parts.map(p=>p[0]).join(''),text);assert.equal(parts.filter(p=>!p[1]).map(p=>p[0]).join(''),value);count++;};
 // Force the upstream fast path to engage its current ansi-regex recognizer,
 // including C1 control-string introducers that strip-ansi itself overlooks.
 const full=text=>check('\x1b[m'+text);

@@ -18,7 +18,7 @@ options apply to expanded patterns. Match order is unspecified. `--version`
 prints the **vglob library version**, as upstream prints its library version.
 Help wording and diagnostic formatting are independently written.
 
-The runtime uses **vglob, vjackspeak and vforeground-child**. Its entire 12-package
+The runtime uses **vglob, vjackspeak and vforeground-child**. Its entire 15-package
 closure is VPM code. Version metadata is read directly from package.json; a
 package-location helper is unnecessary for this layout. No upstream runtime is
 copied, bundled or loaded. The glob library's bounded brace expansion, matching

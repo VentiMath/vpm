@@ -23,3 +23,8 @@ test('hyperlink fast path preserves cancellation and visible nested-string text'
  assert.equal(strip('\x1b]outer\x1b]8;;uri\x07visible\x07end'),'\x1b]outervisible\x07end');
  assert.equal(strip('\x1b]8;;uri\x1b[31mvisible\x07end'),'\x1b]8;;urivisible\x07end');
 });
+
+test('segments are lossless and match default stripping for layout',()=>{
+ for(const s of ['', 'plain', '\x1b[31mred\x1b[m', '\x9dtitle\x07x', '\x1b]outer\x1b]8;;uri\x07text\x07end']){const parts=strip.segments(s);assert.equal(parts.map(p=>p[0]).join(''),s);assert.equal(parts.filter(p=>!p[1]).map(p=>p[0]).join(''),strip(s));}
+ assert.throws(()=>strip.segments(null),TypeError);
+});

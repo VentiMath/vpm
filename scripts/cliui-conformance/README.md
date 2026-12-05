@@ -18,7 +18,7 @@ jackspeak 4.2.3 uses the version-9 named factory.
   resolution changes. No commands supplied by users are executed.
 - Package tests cover lossless colored wrapping, graphemes, hyperlinks, center
   geometry, unwrapped offsets, frozen input, resizing and invalid dimensions.
-- `archives.cjs`: fresh/frozen npm+Bun consumers, identical CJS/ESM exports,
+- `archives.cjs`: four-package fresh/frozen npm+Bun consumers, identical CJS/ESM exports,
   `/min`, installed caller/layout/unit checks and TS7 NodeNext/Bundler consumers.
 
 `upstream/cliui.ts` is the upstream acceptance test at commit
@@ -28,3 +28,8 @@ reproducible with `regressions.cjs`; recorded outputs are in `regressions.json`.
 
 Install fixtures with `npm ci --ignore-scripts`, then run the scripts on Node
 and Bun. Native Windows caller checks run in CI; local validation is on macOS.
+
+The integrated layout uses vstring-width, vstrip-ansi and vget-east-asian-width.
+Tests retain C1/colon styles, palette/short-escape widths, modern Unicode cell
+counts, and a color code embedded between a base and combining mark. Raw ANSI
+is split before normalization, preventing an accent from corrupting its final m.

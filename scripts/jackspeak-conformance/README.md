@@ -26,7 +26,7 @@ Upstream packages live only in the comparison fixture; runtime code is independe
 - `regressions.cjs` / `regressions.json`: retained current/VPM evidence for stale
   environment defaults, aliases reserved by failed registration, and unchecked
   default validation. These findings are not inferred from benchmark differences.
-- `archives.cjs`: the two-package VPM closure installed fresh/frozen with npm and
+- `archives.cjs`: the five-package VPM closure installed fresh/frozen with npm and
   Bun; CJS/ESM/min identity, installed tests/callers and TS7 consumers.
 
 `upstream/field-validation.ts` is retained from the pinned isaacs/jackspeak commit

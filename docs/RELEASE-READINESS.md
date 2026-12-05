@@ -48,17 +48,18 @@ outside scope. Archive checks pass; publication and app adoption remain pending.
 
 `vjackspeak` adds the independently written argument-parser/configuration/help
 caller over visaacs-cliui. Current/app comparisons, unchanged glob CLI, type
-inference and packed two-package consumers pass. It is not yet released or
+inference and packed five-package consumers pass. It is not yet released or
 adopted. `vglob-bin` now adds the independently built command-line caller over
 vglob, vjackspeak and vforeground-child. Current/app CLI comparisons and exact
-12-package archive installs pass, including actual child processes. Publication
+15-package archive installs pass, including actual child processes. Publication
 and app adoption remain pending; native Windows acceptance is not claimed.
 
 `vstrip-ansi` adds an independent dependency-free terminal control scanner. Current
 recognizer comparisons, pinned upstream tests, unchanged Ionic formatting callers
 and exact archives pass on Node/Bun. It corrects C1-only stripping and avoids
-runtime-native differences. Publication and adoption remain pending; integrating
-it into the existing CLI width/wrapping helpers requires separate caller checks.
+runtime-native differences. The CLI layout helper now uses it together with vstring-width, with full
+layout/caller checks and a packed 15-package glob command closure. Publication
+and app adoption remain pending.
 
 `vget-east-asian-width` adds the independently generated Unicode 18.0.0 lookup,
 matching get-east-asian-width 1.7.0 across all code points. Current string-width

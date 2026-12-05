@@ -8,6 +8,7 @@ no dependencies and includes no copied upstream implementation.
 
 - `contract.cjs`: 80,209 comparisons covering exhaustive pairs of bytes after
   ESC, structured CSI/control-string forms, seeded mixtures and app SGR colors.
+  Every input also checks lossless segmentation and equivalence to stripping.
   Recognizer tests prepend a harmless reset to engage the upstream recognizer:
   its fast path otherwise overlooks C1-only control strings. This adaptation is
   explicit, and the unadapted discrepancy is tested in `regressions.cjs`.
@@ -19,7 +20,7 @@ no dependencies and includes no copied upstream implementation.
   both app and current controls. Each variant observes 143 actual calls through
   three strip imports. The Ionic, string-width and wrap-ansi bodies are unchanged;
   only their strip dependency is injected through a test loader.
-- Nine package tests cover current type errors, C1-only strings, malformed and
+- Ten package tests cover current type errors, C1-only strings, malformed and
   cancelled controls, repeated calls, long inputs, palette/short-escape text
   preservation, plain Unicode/whitespace and complete/cancelled/nested OSC 8 fast paths.
 - `regressions-node.json` and `regressions-bun.json` record upstream/native/VPM
@@ -29,6 +30,5 @@ no dependencies and includes no copied upstream implementation.
   installed comparisons/callers/tests and strict TS7 NodeNext/Bundler consumers.
 
 Run `npm ci --ignore-scripts` here, then these scripts with Node and Bun. Archive
-checks run with Node. The existing visaacs-cliui terminal-width helper still uses
-native stripping; adopting the new scanner there is a separate caller follow-up,
-including its width/wrapping acceptance and archive closure checks.
+checks run with Node. The visaacs-cliui helper now uses this scanner and
+vstring-width; its own layout, caller and archive checks cover that integration.

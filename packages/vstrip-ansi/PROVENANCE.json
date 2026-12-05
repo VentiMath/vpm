@@ -13,7 +13,7 @@
   },
   "runtimeCodeSource": "Written independently as a forward scanner; no upstream runtime/regex copied, and no runtime-native stripping used.",
   "verification": {
-    "date": "2026-12-04",
+    "date": "2026-12-05",
     "applicationCommit": "7293da0f687f37ef506fd0e3e3daaaba41e35348",
     "controls": [
       "strip-ansi 7.2.0 / ansi-regex 6.6.0",
@@ -23,7 +23,7 @@
     "comparisons": 80209,
     "upstreamGroups": 8,
     "callerComparisons": 60,
-    "unitTests": 9,
+    "unitTests": 10,
     "runtimes": [
       "Node 24.22.1",
       "Bun 1.4.4"
@@ -34,6 +34,7 @@
     "C1-only control strings strip without an unrelated ESC/CSI, correcting the upstream fast-path omission.",
     "Deterministic behavior across tested runtimes; native stripping differs on links, colon colors, palette data and cursor-save text.",
     "Current strict string input contract; old 6.x non-string passthrough excluded.",
-    "Nested terminal passthrough protocols are not interpreted."
+    "Nested terminal passthrough protocols are not interpreted.",
+    "Adds lossless segments() for owned CLI layout; scanner semantics are shared with stripping."
   ]
 }

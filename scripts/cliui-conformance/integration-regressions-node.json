@@ -1,0 +1,63 @@
+{
+  "baseline": "5c29cbb3",
+  "runtime": "v24.22.1",
+  "rows": [
+    {
+      "name": "colon color",
+      "input": "\u001b[38:2::1:2:3mcolor\u001b[m",
+      "before": 5,
+      "after": 5
+    },
+    {
+      "name": "C1 title",
+      "input": "title\u0007x",
+      "before": 6,
+      "after": 1
+    },
+    {
+      "name": "palette",
+      "input": "\u001b]P0123456x",
+      "before": 8,
+      "after": 1
+    },
+    {
+      "name": "short cursor save",
+      "input": "\u001b7text",
+      "before": 3,
+      "after": 4
+    },
+    {
+      "name": "halfwidth dakuten",
+      "input": "ﾊﾞ",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "name": "text emoji",
+      "input": "⌚︎",
+      "before": 2,
+      "after": 1
+    },
+    {
+      "name": "spacing mark",
+      "input": "का",
+      "before": 1,
+      "after": 2
+    }
+  ],
+  "interleavedAccent": {
+    "input": "e\u001b[31ḿZ\u001b[39m",
+    "columns": 1,
+    "before": [
+      "e\u001b[",
+      "3",
+      "1",
+      "ḿ",
+      "Z\u001b[39m"
+    ],
+    "after": [
+      "e\u001b[31ḿ\u001b[39m",
+      "\u001b[31mZ\u001b[39m"
+    ]
+  }
+}

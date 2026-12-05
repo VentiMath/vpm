@@ -11,3 +11,16 @@ test('unwrapped overflow keeps subsequent columns aligned on later lines',()=>{c
 test('invalid dimensions fail predictably and narrow borders remain bounded',()=>{for(const width of [-1,Infinity,NaN,1.5])assert.throws(()=>api({width}),RangeError);assert.throws(()=>{const u=api();u.div({text:'a',padding:[0,-1,0,0]});u.toString();},RangeError);const u=api({width:2});u.div({text:'a',border:true});assert.equal(strip(u.toString()).replace(/[^a]/g,''),'a');});
 
 test('zero-width guards preserve preformatted indentation',()=>{const u=api({width:30});u.div({text:'\u200b one\n\u200b    two'});assert.equal(u.toString(),'\u200b one\n\u200b    two');});
+
+test('owned stripping and width cover colon colors, C1, palette and short controls',()=>{
+ for(const [text,n] of [['\x1b[38:2::1:2:3mcolor\x1b[m',5],['\x9dtitle\x07x',1],['\x1b]P0123456x',1],['\x1b7text',4],['ﾊﾞ',2],['का',2],['⌚\ufe0e',1]])assert.equal(width(text),n);
+});
+test('colon and C1 styles stay local at line breaks',()=>{
+ for(const open of ['\x1b[38:2::1:2:3m','\x9b31m']){
+  const u=api({width:2});u.div(open+'abcd\x1b[39m');const lines=u.toString().split('\n');assert.deepEqual(lines.map(strip),['ab','cd']);assert(lines[0].endsWith('\x1b[39m'));assert(lines[1].startsWith(open[0]==='\x9b'?'\x1b[31m':open));
+ }
+ const u=api({width:2});u.div('\x9d8;;https://example.test\x9cabcd\x9d8;;\x9c');assert.deepEqual(u.toString().split('\n').map(strip),['ab','cd']);assert(u.toString().split('\n')[0].endsWith('\x1b]8;;\x1b\\'));
+});
+test('interleaved controls never split a visible grapheme',()=>{
+ const u=api({width:1});u.div('e\x1b[31m\u0301Z\x1b[39m');const lines=u.toString().split('\n');assert.deepEqual(lines.map(strip),['e\u0301','Z']);assert(lines[0].endsWith('\x1b[39m'));assert(lines[1].startsWith('\x1b[31m'));
+});

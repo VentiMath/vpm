@@ -8,4 +8,4 @@ function sample(file,kind){const {cliui}=require(file),u=cliui({width:80});
  return u.toString();
 }
 const cases=['single paragraph','DSL table','options table','colored options'].map(name=>({name,make(file){return()=>sample(file,name)},validate(value){assert.equal(value,sample(upstream,name));}}));
-require('../../../scripts/bench-process.cjs').run({root,upstream,vpm,cases,files:['index.cjs','terminal.cjs','bench/compare.cjs','../../scripts/cliui-conformance/package-lock.json']}).catch(e=>{console.error(e);process.exitCode=1});
+require('../../../scripts/bench-process.cjs').run({root,upstream,vpm,cases,files:['../vstring-width/index.cjs','../vstrip-ansi/index.cjs','../vget-east-asian-width/index.cjs','../vget-east-asian-width/width-data.cjs','index.cjs','terminal.cjs','bench/compare.cjs','../../scripts/cliui-conformance/package-lock.json']}).catch(e=>{console.error(e);process.exitCode=1});

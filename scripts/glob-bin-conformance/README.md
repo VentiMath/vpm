@@ -19,7 +19,7 @@ ships in vglob-bin. Application baseline: 7293da0f687f37ef506fd0e3e3daaaba41e353
   `regressions.json` retains the observed results.
 - Six package tests cover failure before commands, async traversal errors,
   literal expansion, slow consumers, early-closing pipes and stderr diagnostics.
-- `archives.cjs`: recursively pack the entire 12-package VPM closure, pin internal
+- `archives.cjs`: recursively pack the entire 15-package VPM closure, pin internal
   dependencies to exact local archives, fresh/frozen npm+Bun installs without
   overrides, execute both installed v-prefixed bins, and repeat runtime acceptance
   on Node and Bun. No registry substitutes enter the runtime closure.

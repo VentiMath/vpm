@@ -10,7 +10,7 @@ try{
   const stage=tmp+'/stage-'+name;fs.cpSync(original,stage,{recursive:true,filter:p=>!p.includes('/node_modules')});fs.writeFileSync(stage+'/package.json',JSON.stringify(metadata));
   const data=JSON.parse(run('npm',['pack',stage,'--ignore-scripts','--json']))[0];assert(data.files.every(f=>!f.path.startsWith('test/')&&!f.path.startsWith('bench/')));archives[name]=data.filename;
  }
- pack('vglob-bin');assert.equal(Object.keys(archives).length,12);
+ pack('vglob-bin');assert.equal(Object.keys(archives).length,15);
  for(const manager of ['npm','bun']){
   const cwd=tmp+'/'+manager;fs.mkdirSync(cwd);fs.writeFileSync(cwd+'/package.json',JSON.stringify({private:true,dependencies:{'vglob-bin':'file:../'+archives['vglob-bin']}}));
   run(manager,['install','--ignore-scripts'],cwd);run(manager,manager==='npm'?['ci','--ignore-scripts']:['install','--frozen-lockfile','--ignore-scripts'],cwd);
@@ -24,5 +24,5 @@ try{
    process.stdout.write(run(runtime,[runtime==='node'?'--test':'test',root+'/packages/vglob-bin/test/cli.test.cjs'],cwd,env));
   }
  }
- console.log('12-package VPM-only closure: fresh/frozen npm+Bun installs, both v-prefixed executables, installed contracts, real commands and regressions pass.');
+ console.log('15-package VPM-only closure: fresh/frozen npm+Bun installs, both v-prefixed executables, installed contracts, real commands and regressions pass.');
 }finally{fs.rmSync(tmp,{recursive:true,force:true});}
