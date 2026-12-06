@@ -55,7 +55,7 @@ that inspect the old 2.2 private fields must use the match result instead.
 The `express.router.request` diagnostics channel reports middleware, parameter
 callbacks and error handlers, including promise settlement and bound async
 stores. The unsubscribed path preserves the original `next` identity. `vdebug`
-retains the router namespace.
+retains the router, router:layer and router:route namespaces. Handler and parameter thenable warnings have distinct call sites, preserving both messages and repeat suppression.
 
 Other retained correctness contracts:
 
@@ -79,7 +79,7 @@ without depending on npm Node declarations.
 On Node 24.22.1, Router 2.3.0's **884 unchanged acceptance tests** pass. Bun
 1.4.4 passes **883**, with one `OPTIONS *` test pending because its HTTP server
 rejects the request before a handler runs; upstream has the same limitation.
-The historical 2.2.0 acceptance suite and **53 local regression groups** are
+The historical 2.2.0 acceptance suite and **55 local regression groups** are
 retained. Test fixtures are hash-verified and excluded from package archives.
 
 ```sh
@@ -94,7 +94,7 @@ bun packages/vrouter/bench/process.cjs
 ```
 
 The archive gate installs the complete Express/router closure with fresh and
-frozen npm/Bun installs, runs all 99 local regression groups and real HTTP/callable adapters from those archives,
+frozen npm/Bun installs, runs the HTTP/router regressions and route-pattern corpus and real HTTP/callable adapters from those archives,
 and checks ESM/CommonJS identity and TypeScript 7 consumers.
 
 ## Performance and availability

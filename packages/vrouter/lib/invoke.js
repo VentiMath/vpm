@@ -10,6 +10,13 @@ const signal = (value) => !value || value === "route" || value === "router";
 function mark(req, error) {
   req[origin] = signal(error) ? undefined : error;
 }
+// Keep distinct warning sites: depd deduplicates by location, not message.
+function warnThenable(kind) {
+  if (kind === "parameters")
+    deprecate("parameters that are Promise-like are deprecated, use a native Promise instead");
+  else
+    deprecate("handlers that are Promise-like are deprecated, use a native Promise instead");
+}
 function invoke(fn, args, next, kind = "handlers", context) {
   const req = context ? context.req : args[0];
   const traced =
@@ -29,10 +36,7 @@ function invoke(fn, args, next, kind = "handlers", context) {
             : null;
       if (typeof then === "function") {
         if (!(result instanceof Promise))
-          deprecate(
-            kind +
-              " that are Promise-like are deprecated, use a native Promise instead",
-          );
+          warnThenable(kind);
         Reflect.apply(then, result, [
           () => {},
           (error) => {
@@ -92,10 +96,7 @@ function invoke(fn, args, next, kind = "handlers", context) {
           delete ctx.result;
         }
         if (!(result instanceof Promise))
-          deprecate(
-            kind +
-              " that are Promise-like are deprecated, use a native Promise instead",
-          );
+          warnThenable(kind);
         try {
           Reflect.apply(then, result, [
             (value) => settle(value, false),

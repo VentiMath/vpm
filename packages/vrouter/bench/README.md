@@ -1,6 +1,6 @@
 # vrouter measurements
 
-Recorded 2026-12-05 on an Apple M1 Pro (macOS arm64), against Router 2.3.0.
+Recorded 2026-12-05 at `2bf5db35` on an Apple M1 Pro (macOS arm64), against Router 2.3.0. Later fixes restore distinct thenable warnings and hierarchical debug namespaces; retained source hashes describe that recorded revision.
 One implementation runs per fresh process. Four comparison pairs alternate
 upstream/VPM order; two identical-source control pairs measure noise. Each worker
 warms up for 150 ms, validates output outside timing, and retains all 12 samples.

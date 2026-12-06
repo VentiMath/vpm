@@ -3,7 +3,9 @@ const invoke = require("./invoke"),
   Layer = require("./layer"),
   handlers = require("./handlers"),
   methods = require("node:http").METHODS.map((s) => s.toLowerCase());
+const debug = require("vdebug")("router:route");
 function Route(path) {
+  if (debug.enabled) debug("new %o", path);
   this.path = path;
   this.stack = [];
   this.methods = Object.create(null);
@@ -51,6 +53,7 @@ Route.prototype.dispatch = function (req, res, done, pattern = this.path) {
   next();
 };
 Route.addHandlers = function (route, method, callbacks) {
+  if (debug.enabled) debug("%s %s", method, route.path);
   const built = callbacks.map((fn) => {
     const layer = Layer.forHandler(fn);
     layer.method = method === "all" ? undefined : method;

@@ -385,3 +385,24 @@ test('full-parse cache follows URL rewrites and ignores mutable shared parse res
   router.get('/changed', (req, res) => res.end(req.originalUrl));
   assert.equal((await run(router, '/initial?q=a b')).body, '/initial?q=a b');
 });
+test('handler and parameter thenable warnings remain distinct and deduplicate repeats', () => {
+  const {execFileSync}=require('node:child_process');
+  const entry=process.env.VPM_ROUTER_ENTRY||require('node:path').resolve(__dirname,'..');
+  for(const tracing of [false,true]) {
+    const script=`
+      const assert=require('node:assert/strict'),Router=require(${JSON.stringify(entry)});
+      const warnings=[];process.on('deprecation',e=>warnings.push(e.message));
+      if(${tracing})require('node:diagnostics_channel').subscribe('tracing:express.router.request:start',()=>{});
+      const failed=()=>({then(_resolve,reject){reject(Error('expected'));}});
+      const handler=Router().use(failed),parameter=Router();parameter.param('id',failed);parameter.get('/:id',()=>{});
+      const run=r=>new Promise(resolve=>r({url:'/x',method:'GET'},{},e=>{assert.equal(e.message,'expected');resolve();}));
+      (async()=>{for(let i=0;i<2;i++){await run(handler);await run(parameter);}
+      assert.equal(warnings.length,2);assert(warnings.some(x=>x.startsWith('handlers ')));assert(warnings.some(x=>x.startsWith('parameters ')));})().catch(e=>{console.error(e);process.exitCode=1;});`;
+    execFileSync(process.execPath,['-e',script],{stdio:'pipe'});
+  }
+});
+test('router wildcard debug namespace includes layer and route registration', () => {
+  const entry=process.env.VPM_ROUTER_ENTRY||require('node:path').resolve(__dirname,'..');
+  const script=`const assert=require('node:assert/strict');let output='';process.stderr.write=s=>{output+=s;return true;};const Router=require(${JSON.stringify(entry)});Router().get('/users/:id',()=>{});assert.match(output,/router:layer/);assert.match(output,/router:route/);assert.match(output,/users/);`;
+  require('node:child_process').execFileSync(process.execPath,['-e',script],{env:{...process.env,DEBUG:'router:*',DEBUG_COLORS:'0',DEBUG_HIDE_DATE:'1'},stdio:'pipe'});
+});

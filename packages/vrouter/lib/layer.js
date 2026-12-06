@@ -2,6 +2,7 @@
 const { match } = require("vpath-to-regexp"),
   captures = require("./regexp"),
   invoke = require("./invoke");
+const debug = require("vdebug")("router:layer");
 function decode(value) {
   if (typeof value !== "string" || !value.includes("%")) return value;
   try {
@@ -68,6 +69,7 @@ function initialize(layer, fn) {
 function Layer(pattern, options = {}, fn) {
   if (!new.target) return new Layer(pattern, options, fn);
   options = options || {};
+  if (debug.enabled) debug("new %o", pattern);
   initialize(this, fn);
   this.rawPath = Array.isArray(pattern) ? pattern.flat(Infinity) : pattern;
   this.patterns = (
@@ -115,6 +117,7 @@ Layer.prototype.handleError = function (error, req, res, next, pattern) {
 };
 let rootMatcher;
 Layer.forHandler = function (fn) {
+  if (debug.enabled) debug("new %o", "/");
   const layer = Object.create(Layer.prototype);
   initialize(layer, fn);
   layer.slash = false;
@@ -124,6 +127,7 @@ Layer.forHandler = function (fn) {
   return layer;
 };
 Layer.withMatcher = function (source, fn) {
+  if (debug.enabled) debug("new %o", source.rawPath);
   const layer = Object.create(Layer.prototype);
   initialize(layer, fn);
   layer.slash = source.slash;
