@@ -69,7 +69,7 @@ public declarations cover the app-facing VPM API.
 The Express 5.3.0 suite passes **1,261 tests on Node** and **1,255 on Bun**, with
 six documented Bun runtime limits also reproduced by upstream. Existing
 assertion adapters cover dependency error wording, not skipped behavior.
-There are **46 local regression groups**. The Functions Framework suite passes
+There are **47 local regression groups**, including the zero-argument redirect default caught by the broader CI integration gate. The Functions Framework suite passes
 **105 tests on each runtime**. An additional nine-request caller gate exercises
 unchanged Functions Framework 5.0.2 and firebase-functions 7.4.0 adapters: mounted
 parameters, proxy protocol, JSON/raw bodies, errors, ETags, HEAD, 404s, CORS and a
@@ -88,7 +88,7 @@ bun packages/vexpress/bench/process.cjs
 ```
 
 The exact-archive gate verifies the HTTP closure using fresh/frozen npm and Bun
-installs, all 99 local regression groups and real HTTP/callable adapters redirected to installed VPM packages,
+installs, the HTTP/router regressions and route-pattern corpus and real HTTP/callable adapters redirected to installed VPM packages,
 ESM/CommonJS identity, and TypeScript 7 consumers. It is an install check, not a
 published release or application deployment.
 

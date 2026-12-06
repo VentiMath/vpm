@@ -262,3 +262,19 @@ test('listen reports address conflicts once', async () => {
     assert.equal(calls, 1);
   });
 });
+test('redirect defaults to 302 with no arguments and preserves strict explicit status validation', async () => {
+  const a = app();
+  a.get('/missing', (_req, res) => res.redirect());
+  a.get('/undefined', (_req, res) => res.redirect(undefined));
+  a.get('/numeric', (_req, res) => res.redirect(123));
+  a.get('/invalid-status', (_req, res) => res.redirect('302', '/next'));
+  a.use((error, _req, res, _next) => res.status(500).send(error.message));
+  await serve(a, async get => {
+    for (const route of ['/missing', '/undefined', '/numeric']) {
+      const r = await get(route);
+      assert.equal(r.status, 302);
+      assert.equal(r.headers.location, route === '/numeric' ? '123' : 'undefined');
+    }
+    assert.equal((await get('/invalid-status')).status, 500);
+  });
+});

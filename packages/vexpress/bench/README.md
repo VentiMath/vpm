@@ -1,6 +1,6 @@
 # vexpress measurements
 
-Recorded 2026-12-05 on an Apple M1 Pro (macOS arm64), against Express 5.3.0.
+Recorded 2026-12-05 at `a2ac6bce` on an Apple M1 Pro (macOS arm64), against Express 5.3.0. The later zero-argument redirect correction is outside these measured cases; the retained source hashes describe that recorded revision.
 One implementation runs per fresh process. Four comparison pairs alternate
 upstream/VPM order; two identical-source control pairs measure noise. Each worker
 warms up for 150 ms, validates output outside timing, and retains all 12 samples.

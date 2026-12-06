@@ -231,7 +231,7 @@ response.attachment = function (filename) {
   return this.set("Content-Disposition", disposition.create(name));
 };
 response.redirect = function (code, url) {
-  if (arguments.length === 1) {
+  if (arguments.length < 2) {
     url = code;
     code = 302;
   }
