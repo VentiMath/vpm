@@ -3810,29 +3810,24 @@ No application latency, throughput, or memory reduction has been measured.
 
 ## vparseurl
 
-**Isolation and control:** separate private `WeakMap`s hold current and original
-URL caches. Requests can be frozen or sealed, and unrelated `_parsedUrl` or
-`_parsedOriginalUrl` fields cannot supply cached results. Cache keys are separate
-from returned objects, so changing a result's `_raw` field cannot make it match a
-different input. `clear(request)` discards both caches, and missing inputs discard
-old entries. The common-path parser uses a character check and string search
-instead of scanning every character in JavaScript.
+Independent request URL parsing/cache runtime for the current **1.3.3** contract.
+One private weak request record owns separate current/original URL slots. Frozen
+requests work, middleware cache properties are ignored, mutable results cannot
+change the private raw keys, and `clear(request)` discards both slots. Parsing
+publishes only after success. Missing inputs invalidate just their own slot.
 
-**Compatibility:** preserves mutable legacy `Url` results, query strings, and the
-parsing boundaries used by existing middleware. `serve-static` can still edit the
-result before formatting a redirect. Clearing private request fields no longer
-invalidates the cache; use `clear()`. Non-string current URLs, including pre-parsed
-`Url` objects, are intentionally rejected. This remains a compatibility parser,
-not a destination validator.
+Origin-form paths use delimiter-based decomposition; built-in `node:url` preserves
+legacy fallback semantics. Mutable `Url` fields still support serve-static redirects.
+No upstream npm runtime is retained. Existing intentional differences remain:
+non-string current URLs are rejected and request cache fields are unsupported.
 
-**Performance tradeoff:** the recorded measurements show much faster first parses
-of long paths, but **slower first parses of short paths**. Cached reads are close
-on Bun and somewhat slower on Node. The private cache adds lookup, allocation,
-and insertion work; a universal speedup is not claimed.
-
-**Evidence:** [cache and differential tests](packages/vparseurl/test/parse.test.cjs),
-[reproducible benchmark](packages/vparseurl/bench/compare.cjs), and
-[full measurements and compatibility notes](packages/vparseurl/README.md#performance).
+**Evidence:** 50 tests including all 18 unchanged upstream tests, 131,072 UTF-16
+path/query comparisons, 2,000 generated cases, isolated cache/getter failures,
+real HTTP callers and installed npm/Bun TypeScript consumers.
+[Current isolated-process benchmarks](packages/vparseurl/bench/README.md) include
+first requests, cache reads, rewrites and both URL slots. Private caching still
+has a cost; no universal or application-throughput speedup is claimed. Historical
+shared-process measurements are kept separately. Release/adoption remain pending.
 
 ## vencodeurl
 

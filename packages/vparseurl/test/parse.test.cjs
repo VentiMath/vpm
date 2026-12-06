@@ -5,7 +5,8 @@ const { IncomingMessage } = require('node:http');
 const { Socket } = require('node:net');
 const { format, Url } = require('node:url');
 const test = require('node:test');
-const parseurl = require('..');
+const implementation = process.env.VPM_PARSEURL_ENTRY || require('node:path').resolve(__dirname, '..');
+const parseurl = require(implementation);
 const upstream = require('./fixtures/parseurl-1.3.3.cjs');
 
 test('parses paths into mutable legacy URL objects', () => {
@@ -264,4 +265,86 @@ test('matches parseurl 1.3.3 for a deterministic generated input corpus', () => 
     for (let j = 0; j < length; j++) raw += pieces[random(pieces.length)];
     assert.deepEqual(outcome(parseurl, raw, false), outcome(upstream, raw, false), JSON.stringify(raw));
   }
+});
+
+test('matches every UTF-16 code unit in path and query positions', () => {
+  for (let code = 0; code < 65536; code++) {
+    const character = String.fromCharCode(code);
+    for (const raw of ['/a' + character + 'b?x=1', '/a?x=' + character + 'b'])
+      assert.deepEqual(outcome(parseurl, raw, false), outcome(upstream, raw, false), 'code unit ' + code);
+  }
+});
+
+test('reads each selected URL getter once and never reads url for a valid original', () => {
+  let urlReads = 0, originalReads = 0;
+  const request = {
+    get url() { urlReads++; return '/current'; },
+    get originalUrl() { originalReads++; return '/original'; },
+  };
+  parseurl.original(request); parseurl.original(request);
+  assert.equal(urlReads, 0); assert.equal(originalReads, 2);
+  parseurl(request); parseurl(request);
+  assert.equal(urlReads, 2);
+  Object.defineProperty(request, 'originalUrl', { get() { originalReads++; return null; } });
+  assert.equal(parseurl.original(request), parseurl(request));
+  assert.equal(originalReads, 3); assert.equal(urlReads, 4);
+});
+
+test('clearing one absent input leaves the other cached result and edits intact', () => {
+  const request = { url: '/current', originalUrl: '/original' };
+  const a = parseurl(request), b = parseurl.original(request);
+  b.pathname = '/edited';
+  delete request.url;
+  assert.equal(parseurl(request), undefined);
+  assert.equal(parseurl.original(request), b);
+  assert.equal(b.pathname, '/edited');
+  request.url = '/current';
+  const c = parseurl(request);
+  assert.notEqual(c, a);
+  delete request.originalUrl;
+  assert.equal(parseurl.original(request), c);
+  request.originalUrl = '/original';
+  assert.notEqual(parseurl.original(request), b);
+});
+
+test('failed parsing and throwing getters cannot corrupt either successful slot', () => {
+  const request = { url: '/current', originalUrl: '/original' };
+  const a = parseurl(request), b = parseurl.original(request);
+  request.originalUrl = 'http://[bad';
+  assert.throws(() => parseurl.original(request));
+  assert.equal(parseurl(request), a);
+  request.originalUrl = '/original';
+  assert.equal(parseurl.original(request), b);
+  const error = new Error('getter');
+  Object.defineProperty(request, 'url', { get() { throw error; }, configurable: true });
+  assert.throws(() => parseurl(request), e => e === error);
+  Object.defineProperty(request, 'url', { value: '/current' });
+  assert.equal(parseurl(request), a);
+});
+
+test('nested reads during a getter preserve independent original and current slots', () => {
+  let inside;
+  const request = { originalUrl: '/original', get url() { inside = parseurl.original(request); return '/current'; } };
+  const parsed = parseurl(request);
+  assert.equal(parsed.pathname, '/current');
+  assert.equal(parseurl.original(request), inside);
+  assert.equal(parseurl(request), parsed);
+});
+
+test('functions and null-prototype requests need no mutable cache properties', () => {
+  for (const request of [function request() {}, Object.create(null)]) {
+    Object.assign(request, { url: '/current', originalUrl: '/original' });
+    Object.freeze(request);
+    const a = parseurl(request), b = parseurl.original(request);
+    assert.equal(parseurl(request), a); assert.equal(parseurl.original(request), b);
+    parseurl.clear(request);
+    assert.notEqual(parseurl(request), a); assert.notEqual(parseurl.original(request), b);
+  }
+});
+
+test('CJS and ESM expose the same parser, original and clear functions', async () => {
+  const esm = await import(require('node:url').pathToFileURL(implementation + '/index.js').href);
+  assert.equal(esm.default, parseurl);
+  assert.equal(esm.original, parseurl.original);
+  assert.equal(esm.clear, parseurl.clear);
 });

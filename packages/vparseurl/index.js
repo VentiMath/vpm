@@ -1,65 +1,70 @@
 'use strict';
 
-// Derived from parseurl 1.3.3, Copyright (c) 2014 Jonathan Ong and
-// Copyright (c) 2014-2017 Douglas Christopher Wilson.
-// Copyright (c) 2026 VentiMath. MIT licensed; see LICENSE.
+// Independent request URL selection, decomposition and cache ownership.
+// node:url supplies the legacy Url type and non-origin-form parsing semantics.
+const legacy = require('node:url');
+const requests = new WeakMap();
+const boundary = /[?#\t\n\f\r \u00a0\ufeff]/;
+const needsLegacy = /[#\t\n\f\r \u00a0\ufeff]/;
 
-const { parse, Url } = require('node:url');
-const current = new WeakMap();
-const original = new WeakMap();
-// Preserve parseurl's exact fast-path boundary, including its whitespace rules.
-const needsFullParse = /[\t\n\f\r #\u00a0\ufeff]/;
+function decompose(raw) {
+  if (raw.charCodeAt(0) !== 47) return legacy.parse(raw);
+  const split = raw.search(boundary);
+  // Only '?' separates an ordinary request path. Whitespace and fragments use
+  // the runtime parser, including when they occur after the query separator.
+  if (split >= 0 && (raw.charCodeAt(split) !== 63 || needsLegacy.test(raw)))
+    return legacy.parse(raw);
+  const result = new legacy.Url();
+  result.pathname = split < 0 ? raw : raw.slice(0, split);
+  result.path = result.href = raw;
+  if (split >= 0) {
+    result.search = raw.slice(split);
+    result.query = raw.slice(split + 1);
+  }
+  return result;
+}
 
-module.exports = parseurl;
-module.exports.original = originalurl;
-module.exports.clear = clear;
+// A single weakly held record owns two independent [raw, result] pairs. The
+// captured raw strings are never read back from the mutable public Url objects.
+function resolve(request, raw, offset) {
+  if (typeof raw !== 'string') throw new TypeError('request.url must be a string or undefined');
+  let record = requests.get(request);
+  if (record && record[offset] === raw) return record[offset + 1];
+  const result = decompose(raw);
+  result._raw = raw;
+  // Publish only after parsing succeeds; a failed parse cannot corrupt either
+  // successful slot. Equal current/original strings still produce distinct URLs.
+  if (!record) {
+    record = [undefined, undefined, undefined, undefined];
+    requests.set(request, record);
+  }
+  record[offset] = raw;
+  record[offset + 1] = result;
+  return result;
+}
+
+function forget(request, offset) {
+  const record = requests.get(request);
+  if (!record) return;
+  record[offset] = record[offset + 1] = undefined;
+  if (record[1] === undefined && record[3] === undefined) requests.delete(request);
+}
 
 function parseurl(request) {
   const raw = request.url;
-  if (raw === undefined) {
-    current.delete(request);
-    return undefined;
-  }
-  return cached(request, raw, current);
+  if (raw !== undefined) return resolve(request, raw, 0);
+  forget(request, 0);
 }
 
-function originalurl(request) {
+function original(request) {
   const raw = request.originalUrl;
-  if (typeof raw !== 'string') {
-    original.delete(request);
-    return parseurl(request);
-  }
-  return cached(request, raw, original);
+  if (typeof raw === 'string') return resolve(request, raw, 2);
+  forget(request, 2);
+  return parseurl(request);
 }
 
-function clear(request) {
-  current.delete(request);
-  original.delete(request);
-}
+function clear(request) { requests.delete(request); }
 
-function cached(request, raw, cache) {
-  if (typeof raw !== 'string') throw new TypeError('request.url must be a string or undefined');
-  const entry = cache.get(request);
-  if (entry && entry.raw === raw) return entry.parsed;
-
-  const parsed = fastparse(raw);
-  // Retained for callers inspecting the original input; never used as a cache key.
-  parsed._raw = raw;
-  cache.set(request, { raw, parsed });
-  return parsed;
-}
-
-function fastparse(raw) {
-  if (raw.charCodeAt(0) !== 47 || needsFullParse.test(raw)) return parse(raw);
-
-  const parsed = new Url();
-  const question = raw.indexOf('?');
-  parsed.path = raw;
-  parsed.href = raw;
-  parsed.pathname = question === -1 ? raw : raw.slice(0, question);
-  if (question !== -1) {
-    parsed.query = raw.slice(question + 1);
-    parsed.search = raw.slice(question);
-  }
-  return parsed;
-}
+module.exports = parseurl;
+module.exports.original = original;
+module.exports.clear = clear;

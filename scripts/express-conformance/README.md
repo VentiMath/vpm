@@ -75,3 +75,8 @@ separate required CI steps in the normal gate. It needs both conformance fixture
 The [route-compiler verification record](path-rewrite-verification.json) adds the
 independent vpath-to-regexp compiler, the CI-discovered redirect/Router diagnostic
 fixes and the completed offline backend gate to the earlier rewrite evidence.
+
+The [vparseurl verification record](parseurl-verification.json) adds the independent
+request-URL/cache implementation, all 50 original/regression parser tests and
+517 tests per installed HTTP closure. The local Bun HTTP-response mismatch is
+retained alongside the unchanged upstream control that also reproduced it.

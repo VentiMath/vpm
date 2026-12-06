@@ -1,7 +1,9 @@
 # vparseurl
 
 Parse and cache HTTP request URLs with zero external runtime dependencies.
-`vparseurl` is a modernized counterpart to `parseurl` 1.3.3 for Node.js 24+ and Bun.
+`vparseurl` independently implements the current `parseurl` 1.3.3 contract for
+Node.js 24+ and Bun. Express, Router, finalhandler and static-file middleware use
+these URL fields for routing, mount paths and redirects.
 
 ## Use
 
@@ -43,15 +45,17 @@ objects and the request itself are unchanged. Repeated calls are harmless.
 
 ## Improvements and compatibility
 
-- Stores cache entries in private `WeakMap`s, without adding or trusting
+- Stores both URL slots in a single private `WeakMap` request record, without adding or trusting
   `_parsedUrl` or `_parsedOriginalUrl` properties on requests.
 - Supports frozen, sealed, and non-extensible request objects.
 - Keeps cache keys separate from mutable parsed results. Changing `_raw` cannot
   make an old parse match a different request URL.
 - Provides explicit cache invalidation and structural TypeScript declarations.
-- Replaces the character-by-character fast-path loop with a character check and
-  string search, while preserving the same parsing boundaries.
-- Removes support code for obsolete runtimes without changing normal URL fields.
+- Independently decomposes ordinary request paths at their first delimiter.
+  Paths without a query need one native boundary search; query inputs keep the
+  original fragment/whitespace fallback rules.
+- Publishes a cache slot only after a successful parse. Failed parsing or a
+  throwing input getter cannot corrupt either previously successful slot.
 
 The returned object remains mutable and shared by calls using that cache. This
 preserves consumers such as `serve-static`, which edits URL fields before formatting
@@ -71,60 +75,49 @@ and application-specific validation for that purpose.
 
 ## Performance
 
-Private caching has a cost: short first-time parses are slower than upstream.
-Long request paths benefit from the simpler fast-path scan. Cached reads are close
-on Bun and somewhat slower on Node in the local measurement below. These are
-microbenchmarks, not application throughput or latency measurements.
+[Current isolated-process measurements](bench/README.md) compare first requests,
+cache hits, URL rewrites and parsing both current/original URLs. Cold-request
+cases include request allocation equally for both implementations; they do not
+reuse a pool that could accidentally turn first parses into cache hits.
+Four fresh comparison pairs alternate order, two identical-source controls measure
+noise, and source hashes/raw samples are retained. Short first parses pay for
+private cache ownership; a universal speedup is not claimed.
 
-Reproduce from the repository root:
-
-```sh
-node packages/vparseurl/bench/compare.cjs
-bun packages/vparseurl/bench/compare.cjs
-```
-
-One local run on October 25, 2026, using Node 24.22.1 and Bun 1.4.0. Each cell is
-**parseurl / vparseurl** in median nanoseconds per call across seven samples;
-lower is better. Request object creation is outside the timed region.
-
-| Workload | Node | Bun |
-| --- | ---: | ---: |
-| First parse: short path | 43 / 610 | 34 / 126 |
-| First parse: path and query | 93 / 328 | 76 / 208 |
-| First parse: 2 KB path | 6,571 / 593 | 3,208 / 360 |
-| First parse: absolute URL | 663 / 1,334 | 1,096 / 1,122 |
-| Cached current URL | 11 / 15 | 11 / 11 |
-| Cached original URL | 11 / 15 | 10 / 11 |
-
-Results vary with runtime, warmup, and garbage collection. The benchmark consumes
-results and alternates implementation order. No application-level speedup is claimed.
+[October measurements](bench/HISTORY.md) used the earlier implementation and
+shared-process harness. They are historical, not current speed claims.
 
 ## Validation
 
-Tests cover cache isolation, frozen requests, explicit invalidation, URL rewrites,
-redirect formatting, and real `IncomingMessage` objects. Differential tests compare
-results and parse failures against `parseurl` 1.3.3 over character boundaries and
-2,000 deterministic generated inputs. The upstream source is kept unchanged as a
-test-only fixture and is excluded from the package archive.
+50 tests on Node 24 and Bun include all 18 unchanged upstream tests and 32 VPM
+regression/differential groups. Every UTF-16 code unit is compared in both path
+and query positions (131,072 inputs), alongside 2,000 generated inputs. Checks
+cover URL getters, nested calls, cache-slot isolation, failures, frozen requests,
+explicit invalidation, URL rewrites, redirect formatting, real IncomingMessage
+objects and CJS/ESM export identity.
 
-## Install from this repository
-
-From `packages/vparseurl` in a VPM checkout:
-
-```sh
-bun pm pack
-```
-
-Then, in the consuming project:
+The shared HTTP archive gate installs the complete 40-package Express dependency
+closure with npm and Bun, checks this package's six-file contents, and executes
+all parser regressions and TypeScript 7 consumers against the installed package.
+The Router/Express acceptance suites and offline backend HTTP/caller integration
+exercise it through the real middleware. [Verification record](../../scripts/express-conformance/parseurl-verification.json).
 
 ```sh
-bun add /absolute/path/to/vpm/packages/vparseurl/vparseurl-0.1.0.tgz
+node --test packages/vparseurl/test/*.test.cjs
+bun test packages/vparseurl/test
+node scripts/express-conformance/archives.cjs
+node scripts/integration-offline.cjs
+bun scripts/integration-offline.cjs
 ```
 
-The package has not been published to a registry.
+## Distribution and provenance
 
-## Origin and license
+Version 1.3.3 identifies the upstream compatibility target. This implementation
+is not yet released or adopted by VentiMath. Pack the workspace with
+`bun pm pack --ignore-scripts` to obtain `vparseurl-1.3.3.tgz`.
 
-Derived from [`parseurl` 1.3.3](https://github.com/pillarjs/parseurl/tree/1.3.3),
-commit `0a5323370b02f4eff4069472d1e96a0094aef621`, by Jonathan Ong and Douglas
-Christopher Wilson. MIT licensed; upstream notices are preserved in [LICENSE](LICENSE).
+The cache and decomposition runtime is independently implemented. Built-in
+`node:url` supplies the legacy Url object and fallback parsing; it is not an npm
+dependency. No upstream package runtime is shipped or loaded. The unchanged
+upstream test/control fixtures are excluded from the archive.
+[PROVENANCE.json](PROVENANCE.json) records the verified upstream revision and
+fixture hashes. Original reference attribution is retained in [LICENSE](LICENSE).

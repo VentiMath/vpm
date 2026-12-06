@@ -1,0 +1,40 @@
+{
+  "license": "MIT",
+  "checkedOn": "2026-12-05",
+  "source": {
+    "package": "parseurl",
+    "version": "1.3.3",
+    "gitHead": "0a5323370b02f4eff4069472d1e96a0094aef621",
+    "tarball": "https://registry.npmjs.org/parseurl/-/parseurl-1.3.3.tgz",
+    "integrity": "sha512-CiyeOxFT/JZyN5m0z9PfXw4SCBJ6Sygz1Dpl0wqjlhDEGGBP1GnsUVEL0p63hoG1fcj3fHynXi9NYO4nWOL+qQ==",
+    "fixture": "test/fixtures/parseurl-1.3.3.cjs",
+    "sha256": "811223d4a19492ccc642384dc84f0af4ad935557dfe8f63750d7ffd673e40f17"
+  },
+  "upstreamTests": {
+    "file": "test/fixtures/upstream-test.js.txt",
+    "url": "https://raw.githubusercontent.com/pillarjs/parseurl/0a5323370b02f4eff4069472d1e96a0094aef621/test/test.js",
+    "sha256": "c0c97c83b93ce7857ac0a909d2bc7280a3a65e11a040a3173e2160e8a4de13e0"
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Request url/originalUrl selection, origin-form decomposition, legacy Url results, private cache ownership and explicit invalidation.",
+    "remainingWork": "Consumer release and app adoption are separate."
+  },
+  "runtimeCodeSource": "Independently implemented request-owned cache records and boundary-based URL decomposition. node:url is the runtime built-in, retained for legacy URL semantics; no npm runtime is loaded. Original parseurl is a test-only control.",
+  "intentionalDifferences": [
+    "No request properties are added or trusted; frozen requests are supported.",
+    "Cache keys remain private even when callers mutate _raw; clear discards both slots.",
+    "Missing current/original inputs invalidate only the corresponding slot.",
+    "Non-string current URLs other than undefined are rejected instead of accepting pre-parsed Url objects."
+  ],
+  "verification": {
+    "unitTests": 50,
+    "utf16Inputs": 131072,
+    "generatedInputs": 2000,
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "upstreamTests": 18
+  }
+}
