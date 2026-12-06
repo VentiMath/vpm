@@ -4577,7 +4577,7 @@ The application/request/response/view runtime is independently implemented again
 Express **5.3.0**. Atomic settings/handler registration, safe header objects,
 exact binary windows, coherent HTTP framing, frozen options, descriptor-preserving
 startup and once-only view completion are retained. **1,261 Node acceptance tests**,
-**1,255 Bun tests** (six upstream runtime limits), **46 local groups**, **105 framework
+**1,255 Bun tests** (six upstream runtime limits), **47 local groups**, **105 framework
 tests per runtime** and unchanged Functions Framework/Firebase HTTP/callable paths
 pass. Exact packed installs are checked on npm/Bun.
 
@@ -4594,7 +4594,7 @@ async-store propagation, URL restoration and isolated RegExp state. Registration
 is atomic, handler arrays flatten iteratively, and then getters are read once.
 
 The current upstream suite passes **884 tests on Node** and **883 on Bun**, with the
-same one `OPTIONS *` server limitation as upstream. **53 local regression groups**
+same one `OPTIONS *` server limitation as upstream. **55 local regression groups**
 and historical Router 2.2.0 tests are retained. [Current isolated-process benchmarks](packages/vrouter/bench/README.md)
 replace the historical three-way speed claims. Release/adoption are separate.
 
@@ -4658,53 +4658,32 @@ with stderr captured in memory, not HTTP throughput measurements.
 
 ## vpath-to-regexp
 
-**Consumer and dependencies:** replaces `path-to-regexp` 8.4.2, used by router
-2.2.0 in Express 5. Both versions have zero runtime dependencies. The complete
-public API includes parse, compile, match, pathToRegexp, stringify, TokenData
-and PathError.
+Independent, dependency-free runtime for the **8.4.2 routing contract** used by
+Router 2.3.0 and Express 5.3.0. Optional alternatives are expanded in order;
+a new planner derives capture constraints from literal separators and segment
+boundaries, then emits regexes and capture keys. The existing VPM span parser,
+isolated token snapshots, own-property generation, validated codecs and lossless
+name serialization remain in place. No upstream executable code is loaded.
 
-**Correctness:** compiled URL generators and matchers snapshot token graphs;
-external mutations cannot change literal output or capture names. Option fields
-are read once, including the delimiter shared by regex generation and wildcard
-decoding. Parameter names stringify using route escapes, correcting upstream's
-loss of control characters through JSON escaping and incorrect name boundaries
-before astral identifier continuations or empty text tokens. Generation accepts
-own parameter and wildcard entries with single reads. Invalid schema/options,
-codec results, cycles and more than 128 levels of nesting fail explicitly.
-Compatibility changes, callback behavior and error contracts are documented in
-the package README.
+**Verification:** 365 groups, the full original data corpus, 8,000 generated token
+grammars, the retained 4,000 route/input comparisons, UTF-16 name/encoding checks
+and adversarial paths. Exact regex source, flags and capture order agree with the
+8.4.2 control. The unchanged Router/Express suites pass, and the complete offline
+backend gate passes 246 HTTP checks plus SDK/caller checks on Node and Bun.
+Fresh/frozen npm/Bun installs of the 40-package HTTP closure run all 467 current
+regression/corpus groups, HTTP/callable adapters and TypeScript 7 consumers.
 
-**Implementation:** span-based literal parsing avoids a whole-route character
-array. Private token plans replace a closure per template token. Default URL
-encoding bypasses the native encoder only for its exact ASCII safe character set; surrogate errors still come from the native encoder. Default decoding
-skips the native decoder for percent-free values, wildcard decoding reuses its
-split array, and complete static matches avoid capture arrays. Regex lowering
-and backtracking guards are retained from upstream 8.4.2; its 256-alternative
-limit is checked before flattening. No global cache or generated code is used.
+**Version boundary:** upstream 9.0.1 changes capture splitting, trailing separators
+and empty-value generation. It was reviewed, but silently moving Express's
+8.4.2 dependency to those semantics would change routes. The package README and
+provenance record that deliberate compatibility boundary. Version 9 also includes
+name-stringification fixes previously present in VPM; those are no longer claimed
+as differences from the latest upstream major.
 
-**Verification:** 363 package tests cover all 344 upstream data cases, error
-contracts, identical regex source/flags/capture ordering, all 65,536 UTF-16 code
-units in names and native-equivalent URL encoding, 4,000 generated route/input
-comparisons, input mutation, getter counts, custom codec contracts and adversarial paths. HTTP checks include URI errors both before and inside the application. npm/Bun archive
-installs pass Node/Bun CJS/ESM and TypeScript 7 consumers, with seven-file contents
-and no platform ambient declarations. See [current verification](#current-verification) for shared coverage.
-
-**Performance, 2026-10-28:** three processes each on Node 24.22.1 and Bun 1.4.0,
-with twelve alternating-order samples per case. Ordinary one-/two-parameter
-matching takes **57–65% less time on Node and 30–51% less on Bun**. Default
-wildcard matching takes **13–19% / 12–18% less**. Short-route parsing takes
-**49–84% / 11–68% less** across six shapes, with a larger gain for the long
-literal-heavy sample. URL-template construction takes **55–82% / 42–67% less**;
-two-parameter URL generation takes **30–32% / 38–42% less**.
-
-Tradeoffs remain: wildcard URL generation takes **9–14% more time on Node and
-14–32% more on Bun** (up to 42 / 63 ns extra). Stringification takes **4–18% /
-8–77% more** (up to 81 / 144 ns), including token validation and corrected name
-serialization. Percent-decoded matches take up to 11% / 10% more (22 / 13 ns).
-The 32-alternative construction case takes 2–8% / 2–7% more (1.6 / 1.3 µs).
-Raw/custom-decoding timings vary, with Node maxima of 58% / 24% more (69 / 73 ns).
-These are isolated operations, not HTTP throughput measurements.
-[API, compatibility, full tables and all six runs](packages/vpath-to-regexp/README.md).
+[Current process-isolated benchmarks](packages/vpath-to-regexp/bench/README.md)
+include balanced order, identical-source controls and all raw samples. Historical
+shared-process results are retained separately. These are component measurements,
+not application throughput. Consumer publication and adoption remain separate.
 
 ## vproxy-addr
 

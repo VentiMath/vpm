@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-28",
+  "checkedOn": "2026-12-05",
   "source": {
     "package": "path-to-regexp",
     "version": "8.4.2",
@@ -31,5 +31,35 @@
   "generatedCorpus": {
     "file": "test/fixtures/cases.cjs",
     "sha256": "b22886e106723a4b8e40135a963660f65becc2954e7ffcadd482a67d78b5d6f3"
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "The path-to-regexp 8.4.2 contract used by Router 2.3.0 and Express 5.3.0: parsing, URL generation, matching, optional alternatives and RegExp capture guards.",
+    "remainingWork": "Consumer release and app adoption are separate. Version 9 changes route semantics and is not silently substituted into the Express 5 dependency contract."
+  },
+  "runtimeCodeSource": "The parser, token validation, generation and match wrappers are existing VPM implementations. The retained upstream sequence lowering has been replaced by an independently written alternative expander, capture-constraint planner and emitter. No upstream runtime is loaded; original code remains a test-only control.",
+  "laterMajorReview": {
+    "version": "9.0.1",
+    "gitHead": "fa86f5718a587553ac87bf293ef553fc41b8c7c5",
+    "tarball": "https://registry.npmjs.org/path-to-regexp/-/path-to-regexp-9.0.1.tgz",
+    "integrity": "sha512-chr6hUVY0v3a2i2VfLvSNuMYXG31fKOc/eTay7y1JqemLvtnHhCY7l6VoF83Q6OZOHajiEOD+P68nn5myU0R7g==",
+    "observedDifferences": [
+      "/:a-:b matching /a-b-c captures a=a-b,b=c in 8.4.2 and a=a,b=b-c in 9.0.1.",
+      "/root/ accepts /root// with default options in 8.4.2 and rejects it in 9.0.1.",
+      "Version 9 rejects empty parameter strings and wildcard arrays whose encoded output is empty; it removes the runtime TokenData constructor.",
+      "Version 9 incorporates the quoted-name serialization corrections already present in VPM."
+    ],
+    "decision": "Keep the actual Express/Router 8.4.2 routing contract. A future major-semantic migration requires caller acceptance."
+  },
+  "verification": {
+    "date": "2026-12-05",
+    "unitGroups": 365,
+    "generatedGrammars": 8000,
+    "retainedGeneratedRouteComparisons": 4000,
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "published": false
   }
 }

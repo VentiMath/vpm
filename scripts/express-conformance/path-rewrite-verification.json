@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-05",
+  "failedCiRun": 47569634266,
+  "confirmedFixes": [
+    {
+      "package": "vexpress",
+      "commit": "ad18a48d",
+      "problem": "res.redirect() with zero arguments returned 500 rather than defaulting to 302",
+      "regression": "HTTP test fails before and passes after; explicit non-integer status still fails."
+    },
+    {
+      "package": "vrouter",
+      "commit": "15686a83",
+      "problem": "Central promise invocation deduplicated parameter warnings against handler warnings and omitted router:* registration debug output",
+      "regression": "Fresh subprocess tests cover traced/untraced warnings and repeated calls, plus router:layer/router:route logging."
+    }
+  ],
+  "offlineIntegration": {
+    "command": "scripts/integration-offline.cjs",
+    "node": "passed",
+    "bun": "passed",
+    "httpChecks": 246,
+    "frameworkStartupChecks": 6,
+    "fullSdkAndCallerGate": true
+  },
+  "acceptance": {
+    "router-node": {
+      "runtime": "v24.22.1",
+      "target": "vrouter",
+      "suite": "2.3.0",
+      "suites": 199,
+      "tests": 884,
+      "passes": 884,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-06T02:41:52.984Z",
+      "end": "2026-12-06T02:41:54.355Z",
+      "duration": 1371
+    },
+    "router-bun": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "vrouter",
+      "suite": "2.3.0",
+      "suites": 199,
+      "tests": 884,
+      "passes": 883,
+      "pending": 1,
+      "failures": 0,
+      "start": "2026-12-06T02:41:54.612Z",
+      "end": "2026-12-06T02:41:56.511Z",
+      "duration": 1899
+    },
+    "express-node": {
+      "runtime": "v24.22.1",
+      "target": "vexpress",
+      "suites": 566,
+      "tests": 1261,
+      "passes": 1261,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-06T02:41:57.047Z",
+      "end": "2026-12-06T02:41:59.194Z",
+      "duration": 2147
+    },
+    "express-bun": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "vexpress",
+      "suites": 566,
+      "tests": 1261,
+      "passes": 1255,
+      "pending": 6,
+      "failures": 0,
+      "start": "2026-12-06T02:45:38.767Z",
+      "end": "2026-12-06T02:45:46.158Z",
+      "duration": 7391
+    }
+  },
+  "archives": {
+    "packages": 40,
+    "regressionAndCorpusGroups": 467,
+    "installationManagers": [
+      "npm fresh + ci",
+      "Bun fresh + frozen"
+    ],
+    "runtimeChecks": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "callableHttpRequestsPerInstallAndRuntime": 9,
+    "types": "TypeScript 7 public declarations and installed consumers passed"
+  },
+  "routePlanner": {
+    "target": "path-to-regexp 8.4.2",
+    "laterMajorReviewed": "9.0.1",
+    "groups": 365,
+    "generatedTokenGrammars": 8000,
+    "generatedRouteComparisons": 4000,
+    "hashes": {
+      "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+      "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+      "bench/process-corpus.json": "efb033841b6c409a8b6dc8eb11ca8a814cd4d66db0ef3411937fd65370dc1678",
+      "bench/process.cjs": "8da10537fa37d27557205a25ea91e8c685111e7eddfef958958e2619f81e39a7",
+      "bench/workloads.cjs": "3c3c50cf301b3098357696e0195dd23e7374d2b04413ca9b55d178a6d9fa27e8",
+      "index.js": "3a2a7d3a20e0d198e70062541a03d27416a40d3f2e45acdf1324e13016049637",
+      "package.json": "008dc956e07f5ad09afa1a46e88642ab573ecea581383a149b800c7e2233f430",
+      "regex.cjs": "4105f93e02880218786c4d3dd8772493756341f6b8857b7b3c346affca38bea5",
+      "test/fixtures/path-to-regexp-8.4.2.cjs": "f8e7946ca3a4dcc2ed1ea46e3bcffaef014e4abc359a7469a16817f1f79df62f"
+    }
+  },
+  "published": false,
+  "localExecutionNotes": {
+    "initialBunAcceptance": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "vexpress",
+      "suites": 566,
+      "tests": 1261,
+      "passes": 1254,
+      "pending": 6,
+      "failures": 1,
+      "start": "2026-12-06T02:41:59.609Z",
+      "end": "2026-12-06T02:42:03.183Z",
+      "duration": 3574
+    },
+    "failure": "res .render(name, option) should expose app.locals\nexpected '<p>tobi</p>' response body, got 'not found'",
+    "unchangedBunControl": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "express",
+      "suites": 566,
+      "tests": 1261,
+      "passes": 1255,
+      "pending": 6,
+      "failures": 0,
+      "start": "2026-12-06T02:45:30.522Z",
+      "end": "2026-12-06T02:45:37.376Z",
+      "duration": 6854
+    },
+    "disposition": "The unchanged VPM rerun passed. The preceding rewrite record separately documents intermittent local HTTP failures reproduced in upstream controls. This particular render-response failure was not reproduced in the control here; its cause remains unresolved. No retries, delays or relaxed assertions were added to the suite."
+  },
+  "benchmarks": {
+    "node24": {
+      "recordedAt": "2026-12-06T02:48:06.771Z",
+      "file": "packages/vpath-to-regexp/bench/process-results/node24.json",
+      "cases": 18,
+      "sourceHashVerification": "passed"
+    },
+    "bun": {
+      "recordedAt": "2026-12-06T02:49:21.645Z",
+      "file": "packages/vpath-to-regexp/bench/process-results/bun.json",
+      "cases": 18,
+      "sourceHashVerification": "passed"
+    }
+  }
+}

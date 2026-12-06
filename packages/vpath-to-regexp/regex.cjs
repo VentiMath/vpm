@@ -1,118 +1,96 @@
 'use strict';
-// Upstream 8.4.2 sequence lowering and backtracking guards (MIT).
-// See LICENSE and PROVENANCE.json.
-module.exports = function lower(tokens, delimiter, keys, originalPath, PathError) {
-  let source = '';
-  let first = true;
-  flatten(tokens, 0, [], sequence => {
-    if (!first) source += '|';
-    first = false;
-    source += toRegExpSource(sequence, delimiter, keys, originalPath);
-  });
-  return source;
-function flatten(tokens, index, result, callback) {
-    while (index < tokens.length) {
-        const token = tokens[index++];
-        if (token.type === "group") {
-            const len = result.length;
-            flatten(token.tokens, 0, result, (seq) => flatten(tokens, index, seq, callback));
-            result.length = len;
-            continue;
-        }
-        result.push(token);
-    }
-    callback(result);
-}
-/**
- * Transform a flat sequence of tokens into a regular expression.
- */
-function toRegExpSource(tokens, delimiter, keys, originalPath) {
-    let result = "";
-    let backtrack = "";
-    let wildcardBacktrack = "";
-    let prevCaptureType = 0;
-    let hasSegmentCapture = 0;
-    let index = 0;
-    function hasInSegment(index, type) {
-        while (index < tokens.length) {
-            const token = tokens[index++];
-            if (token.type === type)
-                return true;
-            if (token.type === "text") {
-                if (token.value.includes(delimiter))
-                    break;
-            }
-        }
-        return false;
-    }
-    function peekText(index) {
-        let result = "";
-        while (index < tokens.length) {
-            const token = tokens[index++];
-            if (token.type !== "text")
-                break;
-            result += token.value;
-        }
-        return result;
-    }
-    while (index < tokens.length) {
-        const token = tokens[index++];
-        if (token.type === "text") {
-            result += escape(token.value);
-            backtrack += token.value;
-            if (prevCaptureType === 2)
-                wildcardBacktrack += token.value;
-            if (token.value.includes(delimiter))
-                hasSegmentCapture = 0;
-            continue;
-        }
-        if (token.type === "param" || token.type === "wildcard") {
-            if (prevCaptureType && !backtrack) {
-                throw new PathError(`Missing text before "${token.name}" ${token.type}`, originalPath);
-            }
-            if (token.type === "param") {
-                result +=
-                    hasSegmentCapture & 2 // Seen wildcard in segment.
-                        ? `(${negate(delimiter, backtrack)}+)`
-                        : hasInSegment(index, "wildcard") // See wildcard later in segment.
-                            ? `(${negate(delimiter, peekText(index))}+)`
-                            : hasSegmentCapture & 1 // Seen parameter in segment.
-                                ? `(${negate(delimiter, backtrack)}+|${escape(backtrack)})`
-                                : `(${negate(delimiter, "")}+)`;
-                hasSegmentCapture |= prevCaptureType = 1;
-            }
-            else {
-                result +=
-                    hasSegmentCapture & 2 // Seen wildcard in segment.
-                        ? `(${negate(backtrack, "")}+)`
-                        : wildcardBacktrack // No capture in segment, seen wildcard in path.
-                            ? `(${negate(wildcardBacktrack, "")}+|${negate(delimiter, "")}+)`
-                            : `([^]+)`;
-                wildcardBacktrack = "";
-                hasSegmentCapture |= prevCaptureType = 2;
-            }
-            keys.push(token);
-            backtrack = "";
-            continue;
-        }
-        throw new TypeError(`Unknown token type: ${token.type}`);
-    }
-    return result;
-}
-/**
- * Block backtracking on previous text/delimiter.
- */
-function negate(a, b) {
-    if (b.length > a.length)
-        return negate(b, a); // Longest string first.
-    if (a === b)
-        b = ""; // Cleaner regex strings, no duplication.
-    if (b.length > 1)
-        return `(?:(?!${escape(a)}|${escape(b)})[^])`;
-    if (a.length > 1)
-        return `(?:(?!${escape(a)})[^${escape(b)}])`;
-    return `[^${escape(a + b)}]`;
+// Independent route-expression planner. Input is a validated private token graph.
+// Optional groups become ordered alternatives; capture constraints are planned
+// before emitting expressions, so captures and keys always have the same order.
+const literal = text => text.replace(/[.+*?^${}()[\]|/\\]/g, '\\$&');
+
+// Consume one UTF-16 code unit that cannot begin either excluded literal. Long
+// delimiters need a prefix assertion; one-code-unit delimiters fit a character
+// class. The longest literal goes first for stable public RegExp sources.
+function excluding(a, b = '') {
+  const stops = a === b ? [a] : a.length >= b.length ? [a, b] : [b, a];
+  const long = stops.filter(text => text.length > 1);
+  const short = stops.filter(text => text.length === 1).join('');
+  const unit = '[^' + literal(short) + ']';
+  return long.length ? '(?:(?!' + long.map(literal).join('|') + ')' + unit + ')' : unit;
 }
 
-function escape(str) { return str.replace(/[.+*?^${}()[\]|/\\]/g, '\\$&'); }
+function expand(tokens) {
+  let variants = [[]];
+  for (const token of tokens) {
+    if (token.type !== 'group') {
+      for (const variant of variants) variant.push(token);
+      continue;
+    }
+    const contents = expand(token.tokens);
+    const next = [];
+    for (const prefix of variants) {
+      for (const child of contents) next.push(prefix.concat(child));
+      next.push(prefix.slice()); // Present alternatives precede the omitted group.
+    }
+    variants = next;
+  }
+  return variants;
+}
+
+function emitVariant(tokens, delimiter, segment, keys, originalPath, PathError) {
+  const count = tokens.length;
+  // Ordinary named routes and wildcard-only routes need no lookahead tables.
+  const mixed = tokens.some(token => token.type === 'wildcard') && tokens.some(token => token.type === 'param');
+  const wildcardAhead = mixed ? new Array(count + 1).fill(false) : null;
+  const textAhead = mixed ? new Array(count + 1).fill('') : null;
+  for (let i = mixed ? count - 1 : -1; i >= 0; i--) {
+    const token = tokens[i];
+    wildcardAhead[i] = token.type === 'wildcard' ||
+      (!(token.type === 'text' && token.value.includes(delimiter)) && wildcardAhead[i + 1]);
+    if (token.type === 'text') textAhead[i] = token.value + textAhead[i + 1];
+  }
+  let expression = '';
+  let separator = '', afterWildcard = '', previous = '', hasParam = false, hasWildcard = false;
+  for (let i = 0; i < count; i++) {
+    const token = tokens[i];
+    if (token.type === 'text') {
+      expression += literal(token.value);
+      separator += token.value;
+      if (previous === 'wildcard') afterWildcard += token.value;
+      if (token.value.includes(delimiter)) hasParam = hasWildcard = false;
+      continue;
+    }
+    if (previous && !separator)
+      throw new PathError('Missing text before "' + token.name + '" ' + token.type, originalPath);
+    let body;
+    if (token.type === 'param') {
+      // A segment parameter may not redistribute the preceding wildcard, nor
+      // consume the separator needed by a following wildcard. Later ordinary
+      // parameters preserve the historical separator-as-value alternative.
+      if (hasWildcard) body = excluding(delimiter, separator) + '+';
+      else if (mixed && wildcardAhead[i + 1]) body = excluding(delimiter, textAhead[i + 1]) + '+';
+      else if (hasParam) body = excluding(delimiter, separator) + '+|' + literal(separator);
+      else body = segment;
+      hasParam = true;
+    } else {
+      if (hasWildcard) body = excluding(separator) + '+';
+      else if (afterWildcard) body = excluding(afterWildcard) + '+|' + segment;
+      else body = '[^]+';
+      afterWildcard = '';
+      hasWildcard = true;
+    }
+    keys.push(token);
+    expression += '(' + body + ')';
+    previous = token.type;
+    separator = '';
+  }
+  return expression;
+}
+
+module.exports = function lower(tokens, delimiter, keys, originalPath, PathError) {
+  const segment = excluding(delimiter) + '+';
+  // Most caller routes have no optional groups: emit the validated sequence
+  // directly instead of allocating an alternative and per-token operation list.
+  if (!tokens.some(token => token.type === 'group'))
+    return emitVariant(tokens, delimiter, segment, keys, originalPath, PathError);
+  const expressions = [];
+  for (const variant of expand(tokens))
+    expressions.push(emitVariant(variant, delimiter, segment, keys, originalPath, PathError));
+  return expressions.join('|');
 };

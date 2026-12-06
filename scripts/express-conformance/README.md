@@ -67,8 +67,11 @@ cache substitutions supported by Node and Bun. It needs `scripts/consumers` inst
 
 `archives.cjs` packs the recursive VPM HTTP dependency closure and verifies fresh
 and frozen npm/Bun installs. Root and transitive archive locators are identical so
-Bun installs one router instance. Both runtimes then run all 99 local
-regression groups, real HTTP/callable adapters, ESM/CJS identity and TypeScript 7
+Bun installs one router instance. Both runtimes then run the HTTP/router regressions and route-pattern corpus, real HTTP/callable adapters, ESM/CJS identity and TypeScript 7
 consumers against the installed packages. `--acceptance` additionally reruns both
 full upstream acceptance suites for each installation manager; these remain
 separate required CI steps in the normal gate. It needs both conformance fixtures installed.
+
+The [route-compiler verification record](path-rewrite-verification.json) adds the
+independent vpath-to-regexp compiler, the CI-discovered redirect/Router diagnostic
+fixes and the completed offline backend gate to the earlier rewrite evidence.

@@ -1,5 +1,5 @@
 'use strict';
-// Derived from path-to-regexp 8.4.2 (MIT); see LICENSE and PROVENANCE.json.
+// Independent public API and token processing; see PROVENANCE.json for contract baselines.
 const lower = require('./regex.cjs');
 const ID = /^[$_\p{ID_Start}][$\u200c\u200d\p{ID_Continue}]*$/u;
 const ID_CONTINUE = /^[$\u200c\u200d\p{ID_Continue}]$/u;

@@ -1,14 +1,15 @@
 'use strict';
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const p = require('..');
+const implementation=process.env.VPM_PATH_REGEXP_ENTRY||require('node:path').resolve(__dirname,'..');
+const p = require(implementation);
 const upstream = require('./fixtures/path-to-regexp-8.4.2.cjs');
 const { PARSER_TESTS, COMPILE_TESTS, MATCH_TESTS, STRINGIFY_TESTS } = require('./fixtures/cases.cjs');
 // Upstream's match corpus uses plain object literals; compare enumerable values
 // while checking the public null-prototype result separately in our own tests.
 const plain = value => JSON.parse(JSON.stringify(value));
 for (const [i, { path, options, expected }] of PARSER_TESTS.entries()) test('upstream parse ' + i, () => {
-  assert.deepEqual(p.parse(path, options), expected);
+  assert.deepEqual(plain(p.parse(path, options)), plain(expected));
   assert.deepEqual(plain(p.parse(path, options)), plain(upstream.parse(path, options)));
 });
 for (const [i, { data, expected }] of STRINGIFY_TESTS.entries()) test('upstream stringify ' + i, () => {

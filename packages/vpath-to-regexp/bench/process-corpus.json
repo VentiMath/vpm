@@ -1,0 +1,596 @@
+{
+  "parsed": {
+    "/users/:id/posts/:post": {
+      "tokens": [
+        {
+          "type": "text",
+          "value": "/users/"
+        },
+        {
+          "type": "param",
+          "name": "id"
+        },
+        {
+          "type": "text",
+          "value": "/posts/"
+        },
+        {
+          "type": "param",
+          "name": "post"
+        }
+      ],
+      "originalPath": "/users/:id/posts/:post"
+    },
+    "/users{/:id}{.:ext}": {
+      "tokens": [
+        {
+          "type": "text",
+          "value": "/users"
+        },
+        {
+          "type": "group",
+          "tokens": [
+            {
+              "type": "text",
+              "value": "/"
+            },
+            {
+              "type": "param",
+              "name": "id"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "tokens": [
+            {
+              "type": "text",
+              "value": "."
+            },
+            {
+              "type": "param",
+              "name": "ext"
+            }
+          ]
+        }
+      ],
+      "originalPath": "/users{/:id}{.:ext}"
+    },
+    "/files/\\:name/\\{fixed\\}": {
+      "tokens": [
+        {
+          "type": "text",
+          "value": "/files/:name/{fixed}"
+        }
+      ],
+      "originalPath": "/files/\\:name/\\{fixed\\}"
+    },
+    "/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/:id": {
+      "tokens": [
+        {
+          "type": "text",
+          "value": "/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/"
+        },
+        {
+          "type": "param",
+          "name": "id"
+        }
+      ],
+      "originalPath": "/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/:id"
+    }
+  },
+  "parse / static": [
+    {
+      "tokens": [
+        {
+          "type": "text",
+          "value": "/health"
+        }
+      ],
+      "originalPath": "/health"
+    }
+  ],
+  "parse / parameters": [
+    {
+      "tokens": [
+        {
+          "type": "text",
+          "value": "/users/"
+        },
+        {
+          "type": "param",
+          "name": "id"
+        },
+        {
+          "type": "text",
+          "value": "/posts/"
+        },
+        {
+          "type": "param",
+          "name": "post"
+        }
+      ],
+      "originalPath": "/users/:id/posts/:post"
+    }
+  ],
+  "parse / optional": [
+    {
+      "tokens": [
+        {
+          "type": "text",
+          "value": "/users"
+        },
+        {
+          "type": "group",
+          "tokens": [
+            {
+              "type": "text",
+              "value": "/"
+            },
+            {
+              "type": "param",
+              "name": "id"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "tokens": [
+            {
+              "type": "text",
+              "value": "."
+            },
+            {
+              "type": "param",
+              "name": "ext"
+            }
+          ]
+        }
+      ],
+      "originalPath": "/users{/:id}{.:ext}"
+    }
+  ],
+  "parse / wildcard": [
+    {
+      "tokens": [
+        {
+          "type": "text",
+          "value": "/files/"
+        },
+        {
+          "type": "wildcard",
+          "name": "path"
+        }
+      ],
+      "originalPath": "/files/*path"
+    }
+  ],
+  "parse / unicode": [
+    {
+      "tokens": [
+        {
+          "type": "text",
+          "value": "/固定/"
+        },
+        {
+          "type": "param",
+          "name": "名前"
+        }
+      ],
+      "originalPath": "/固定/:名前"
+    }
+  ],
+  "parse / escaped": [
+    {
+      "tokens": [
+        {
+          "type": "text",
+          "value": "/files/:name/{fixed}"
+        }
+      ],
+      "originalPath": "/files/\\:name/\\{fixed\\}"
+    }
+  ],
+  "parse / long": [
+    {
+      "tokens": [
+        {
+          "type": "text",
+          "value": "/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/"
+        },
+        {
+          "type": "param",
+          "name": "id"
+        }
+      ],
+      "originalPath": "/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/:id"
+    }
+  ],
+  "regexp / static": [
+    {
+      "source": "^(?:\\/health)(?:\\/$)?$",
+      "flags": "i",
+      "keys": []
+    }
+  ],
+  "regexp / parameters": [
+    {
+      "source": "^(?:\\/users\\/([^\\/]+)\\/posts\\/([^\\/]+))(?:\\/$)?$",
+      "flags": "i",
+      "keys": [
+        {
+          "type": "param",
+          "name": "id"
+        },
+        {
+          "type": "param",
+          "name": "post"
+        }
+      ]
+    }
+  ],
+  "regexp / optional": [
+    {
+      "source": "^(?:\\/users\\/([^\\/]+)\\.([^\\/\\.]+|\\.)|\\/users\\/([^\\/]+)|\\/users\\.([^\\/]+)|\\/users)(?:\\/$)?$",
+      "flags": "i",
+      "keys": [
+        {
+          "type": "param",
+          "name": "id"
+        },
+        {
+          "type": "param",
+          "name": "ext"
+        },
+        {
+          "type": "param",
+          "name": "id"
+        },
+        {
+          "type": "param",
+          "name": "ext"
+        }
+      ]
+    }
+  ],
+  "regexp / wildcard": [
+    {
+      "source": "^(?:\\/files\\/([^]+))(?:\\/$)?$",
+      "flags": "i",
+      "keys": [
+        {
+          "type": "wildcard",
+          "name": "path"
+        }
+      ]
+    }
+  ],
+  "regexp / unicode": [
+    {
+      "source": "^(?:\\/固定\\/([^\\/]+))(?:\\/$)?$",
+      "flags": "i",
+      "keys": [
+        {
+          "type": "param",
+          "name": "名前"
+        }
+      ]
+    }
+  ],
+  "regexp / escaped": [
+    {
+      "source": "^(?:\\/files\\/:name\\/\\{fixed\\})(?:\\/$)?$",
+      "flags": "i",
+      "keys": []
+    }
+  ],
+  "regexp / long": [
+    {
+      "source": "^(?:\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/segment\\/([^\\/]+))(?:\\/$)?$",
+      "flags": "i",
+      "keys": [
+        {
+          "type": "param",
+          "name": "id"
+        }
+      ]
+    }
+  ],
+  "regexp / 32 alternatives": [
+    {
+      "source": "^(?:\\/a\\/b\\/c\\/d\\/e|\\/a\\/b\\/c\\/d|\\/a\\/b\\/c\\/e|\\/a\\/b\\/c|\\/a\\/b\\/d\\/e|\\/a\\/b\\/d|\\/a\\/b\\/e|\\/a\\/b|\\/a\\/c\\/d\\/e|\\/a\\/c\\/d|\\/a\\/c\\/e|\\/a\\/c|\\/a\\/d\\/e|\\/a\\/d|\\/a\\/e|\\/a|\\/b\\/c\\/d\\/e|\\/b\\/c\\/d|\\/b\\/c\\/e|\\/b\\/c|\\/b\\/d\\/e|\\/b\\/d|\\/b\\/e|\\/b|\\/c\\/d\\/e|\\/c\\/d|\\/c\\/e|\\/c|\\/d\\/e|\\/d|\\/e|)(?:\\/$)?$",
+      "keys": []
+    }
+  ],
+  "regexp / path array": [
+    {
+      "source": "^(?:\\/a\\/([^\\/]+)|\\/b\\/([^\\/]+)|\\/c\\/([^\\/]+)|\\/d\\/([^\\/]+))(?:\\/$)?$",
+      "keys": [
+        {
+          "type": "param",
+          "name": "id"
+        },
+        {
+          "type": "param",
+          "name": "id"
+        },
+        {
+          "type": "param",
+          "name": "id"
+        },
+        {
+          "type": "param",
+          "name": "id"
+        }
+      ]
+    }
+  ],
+  "match / static hit": [
+    {
+      "path": "/health",
+      "params": {}
+    },
+    {
+      "path": "/HEALTH/",
+      "params": {}
+    }
+  ],
+  "match / static miss": [
+    false
+  ],
+  "match / parameter": [
+    {
+      "path": "/users/alice",
+      "params": {
+        "id": "alice"
+      }
+    },
+    {
+      "path": "/users/bob",
+      "params": {
+        "id": "bob"
+      }
+    }
+  ],
+  "match / parameter miss": [
+    false
+  ],
+  "match / two parameters": [
+    {
+      "path": "/users/alice/posts/123",
+      "params": {
+        "id": "alice",
+        "post": "123"
+      }
+    }
+  ],
+  "match / percent decoding": [
+    {
+      "path": "/users/caf%C3%A9",
+      "params": {
+        "id": "café"
+      }
+    },
+    {
+      "path": "/users/a%2Fb",
+      "params": {
+        "id": "a/b"
+      }
+    }
+  ],
+  "match / optional": [
+    {
+      "path": "/users",
+      "params": {}
+    },
+    {
+      "path": "/users/123.json",
+      "params": {
+        "id": "123",
+        "ext": "json"
+      }
+    }
+  ],
+  "match / wildcard": [
+    {
+      "path": "/files/a/b/c",
+      "params": {
+        "path": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    },
+    {
+      "path": "/files/caf%C3%A9/a%2Fb/c",
+      "params": {
+        "path": [
+          "café",
+          "a/b",
+          "c"
+        ]
+      }
+    }
+  ],
+  "match / prefix": [
+    {
+      "path": "/users/alice",
+      "params": {
+        "id": "alice"
+      }
+    }
+  ],
+  "match / decode false": [
+    {
+      "path": "/files/a%2Fb/c",
+      "params": {
+        "path": "a%2Fb/c"
+      }
+    }
+  ],
+  "match / custom decode": [
+    {
+      "path": "/files/a/b/c",
+      "params": {
+        "path": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    }
+  ],
+  "match / path array": [
+    {
+      "path": "/b/123",
+      "params": {
+        "id": "123"
+      }
+    }
+  ],
+  "match / Unicode": [
+    {
+      "path": "/固定/名前",
+      "params": {
+        "名前": "名前"
+      }
+    }
+  ],
+  "match / long failure": [
+    false
+  ],
+  "matcher build / static hit": [
+    [
+      {
+        "path": "/health",
+        "params": {}
+      },
+      {
+        "path": "/HEALTH/",
+        "params": {}
+      }
+    ]
+  ],
+  "matcher build / parameter": [
+    [
+      {
+        "path": "/users/alice",
+        "params": {
+          "id": "alice"
+        }
+      },
+      {
+        "path": "/users/bob",
+        "params": {
+          "id": "bob"
+        }
+      }
+    ]
+  ],
+  "matcher build / optional": [
+    [
+      {
+        "path": "/users",
+        "params": {}
+      },
+      {
+        "path": "/users/123.json",
+        "params": {
+          "id": "123",
+          "ext": "json"
+        }
+      }
+    ]
+  ],
+  "matcher build / wildcard": [
+    [
+      {
+        "path": "/files/a/b/c",
+        "params": {
+          "path": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      {
+        "path": "/files/caf%C3%A9/a%2Fb/c",
+        "params": {
+          "path": [
+            "café",
+            "a/b",
+            "c"
+          ]
+        }
+      }
+    ]
+  ],
+  "template build / static": [
+    [
+      "/health"
+    ]
+  ],
+  "generate / static": [
+    "/health"
+  ],
+  "template build / parameter": [
+    [
+      "/users/alice",
+      "/users/%E9%9B%AA"
+    ]
+  ],
+  "generate / parameter": [
+    "/users/alice",
+    "/users/%E9%9B%AA"
+  ],
+  "template build / two parameters": [
+    [
+      "/users/alice/posts/123"
+    ]
+  ],
+  "generate / two parameters": [
+    "/users/alice/posts/123"
+  ],
+  "template build / optional": [
+    [
+      "/users",
+      "/users/123.json"
+    ]
+  ],
+  "generate / optional": [
+    "/users",
+    "/users/123.json"
+  ],
+  "template build / wildcard": [
+    [
+      "/files/a/b/c",
+      "/files/%E9%9B%AA/a%2Fb/c"
+    ]
+  ],
+  "generate / wildcard": [
+    "/files/a/b/c",
+    "/files/%E9%9B%AA/a%2Fb/c"
+  ],
+  "template build / encode false": [
+    [
+      "/files/a/b/c"
+    ]
+  ],
+  "generate / encode false": [
+    "/files/a/b/c"
+  ],
+  "stringify / parameters": [
+    "/users/:id/posts/:post"
+  ],
+  "stringify / optional": [
+    "/users{/:id}{.:ext}"
+  ],
+  "stringify / escaped": [
+    "/files/\\:name/\\{fixed\\}"
+  ],
+  "stringify / long": [
+    "/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/:id"
+  ]
+}

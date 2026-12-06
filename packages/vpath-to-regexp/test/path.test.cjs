@@ -5,7 +5,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { runInNewContext } = require('node:vm');
-const p = require('..');
+const implementation=process.env.VPM_PATH_REGEXP_ENTRY||require('node:path').resolve(__dirname,'..');
+const p = require(implementation);
 const upstream = require('./fixtures/path-to-regexp-8.4.2.cjs');
 const plain = x => JSON.parse(JSON.stringify(x));
 const data = tokens => new p.TokenData(tokens);
@@ -187,7 +188,41 @@ test('adversarial separated captures retain upstream backtracking safeguards', (
   }
 });
 test('CJS and ESM exports preserve identities', async () => {
-  const esm = await import('../index.js');
+  const esm = await import(require('node:url').pathToFileURL(implementation+'/index.js').href);
   assert.equal(esm.default, p); assert.ok(Object.isFrozen(p));
   for (const key of ['parse', 'compile', 'match', 'pathToRegexp', 'stringify', 'TokenData', 'PathError']) assert.equal(esm[key], p[key]);
+});
+test('owned expression planner preserves ordered alternatives, sources and captures across generated grammars', () => {
+  let seed = 0x36e248ab;
+  const random = n => { seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; return (seed >>> 0) % n; };
+  const delimiters = ['/', '.', '::', 'ab', '$', '\\'];
+  const words = ['/', '.', 'ab', '-', '::', '雪', '', '\\', '$', 'x/y'];
+  const token = depth => {
+    const kind = random(depth ? 3 : 4);
+    if (kind === 0) return { type: 'text', value: words[random(words.length)] };
+    if (kind === 3) return { type: 'group', tokens: Array.from({length: random(4)}, () => token(depth + 1)) };
+    return { type: kind === 1 ? 'param' : 'wildcard', name: ['same', '__proto__', 'x', '雪'][random(4)] };
+  };
+  for (let i = 0; i < 8000; i++) {
+    const input = { tokens: Array.from({length: 1 + random(9)}, () => token(0)), originalPath: 'generated-' + i };
+    const options = { delimiter: delimiters[random(delimiters.length)], end: !!random(2), trailing: !!random(2), sensitive: !!random(2) };
+    let expected, error;
+    try { expected = upstream.pathToRegexp(input, options); } catch (e) { error = e; }
+    if (error) { assert.throws(() => p.pathToRegexp(input, options), {name: error.name, message: error.message}); continue; }
+    const actual = p.pathToRegexp(input, options);
+    assert.equal(actual.regexp.source, expected.regexp.source);
+    assert.equal(actual.regexp.flags, expected.regexp.flags);
+    assert.deepEqual(actual.keys, expected.keys);
+    for (const candidate of ['a/b/c', '/a-b.c/d', words[random(words.length)].repeat(random(6)), '雪/ab::x'])
+      assert.deepEqual(actual.regexp.exec(candidate), expected.regexp.exec(candidate));
+  }
+});
+test('empty and nested optional branches preserve capture order at the expansion boundary', () => {
+  for (const route of ['{a{/:x}}{b{/:y}}', '{}{/:x}{}', '{/:a}{/:b}{/:c}{/:d}{/:e}{/:f}{/:g}{/:h}', [['/a/:x', '{/b{/:y}}'], '/:z']]) {
+    const actual = p.pathToRegexp(route), expected = upstream.pathToRegexp(route);
+    assert.equal(actual.regexp.source, expected.regexp.source);
+    assert.deepEqual(actual.keys, expected.keys);
+    for (const input of ['', '/a/x', 'a/x/b/y', '/b/y', '/a/b/c/d/e/f/g/h']) assert.deepEqual(p.match(route)(input), upstream.match(route)(input));
+  }
+  assert.ok(p.parse('/').constructor === p.TokenData);
 });
