@@ -1,45 +1,35 @@
-'use strict';
+"use strict";
 
-// Derived from escape-html 1.0.3, Copyright (c) 2012-2013 TJ Holowaychuk,
-// Copyright (c) 2015 Andreas Lubbe and Tiancheng "Timothy" Gu.
 // Copyright (c) 2026 VentiMath. MIT licensed; see LICENSE.
+const findEntity = /[&<>"']/g;
+const entities = Array(63).fill('');
+entities[34] = '&quot;';
+entities[38] = '&amp;';
+entities[39] = '&#39;';
+entities[60] = '&lt;';
+entities[62] = '&gt;';
 
-const special = /["'&<>]/g;
-
-module.exports = escapeHtml;
-
-function escapeHtml(value) {
-  // Preserve upstream's default-hint conversion, including Symbol rejection.
-  // Coerce before resetting the scanner: conversion may call escapeHtml again.
-  const str = '' + value;
-  special.lastIndex = 0;
-  if (!special.test(str)) return str;
-
-  let html = '';
-  let last = 0;
-  let index = special.lastIndex - 1;
-  while (index < str.length) {
-    let escaped;
-    switch (str.charCodeAt(index)) {
-      case 34: escaped = '&quot;'; break;
-      case 38: escaped = '&amp;'; break;
-      case 39: escaped = '&#39;'; break;
-      case 60: escaped = '&lt;'; break;
-      case 62: escaped = '&gt;'; break;
-      default:
-        // Scan short gaps locally; let the native regexp skip longer spans.
-        if (index - last < 16) {
-          index++;
-          continue;
-        }
-        special.lastIndex = index + 1;
-        if (!special.test(str)) return html + str.slice(last);
-        index = special.lastIndex - 1;
-        continue;
-    }
-    if (last !== index) html += str.slice(last, index);
-    html += escaped;
-    last = ++index;
+module.exports = function escapeHtml(value) {
+  // Addition deliberately uses the default coercion hint and rejects Symbols.
+  // Finish arbitrary user conversion before touching the private search cursor.
+  const text = '' + value;
+  findEntity.lastIndex = 0;
+  if (!findEntity.test(text)) return text;
+  let at = findEntity.lastIndex - 1;
+  let output = text.slice(0, at);
+  let entity = entities[text.charCodeAt(at)];
+  for (;;) {
+    // Carry the table result into the next iteration: one lookup per character.
+    do {
+      output += entity;
+      const code = text.charCodeAt(++at);
+      entity = code < 63 ? entities[code] : '';
+    } while (entity);
+    const literal = at;
+    findEntity.lastIndex = at;
+    if (!findEntity.test(text)) return output + text.slice(literal);
+    at = findEntity.lastIndex - 1;
+    entity = entities[text.charCodeAt(at)];
+    output += text.slice(literal, at);
   }
-  return html + str.slice(last);
-}
+};

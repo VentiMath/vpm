@@ -99,3 +99,7 @@ Install `scripts/statuses-conformance` for its pinned current control.
 The independent `vencodeurl` adds 24 tests, for 642 per installed runtime.
 The archive gate checks its current named API and explicit legacy coercion entry
 independently, including both type surfaces and unchanged HTTP callers.
+
+The independent `vescape-html` adds 19 tests, for 661 per installed runtime across
+15 test files. Its exact six-file archive, declarations and HTTP callers are
+verified along with the URL encoder.

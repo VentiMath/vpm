@@ -1,0 +1,71 @@
+{
+  "checkedOn": "2026-12-07",
+  "runtimes": {
+    "node": "24.22.1",
+    "bun": "1.4.4"
+  },
+  "upstream": {
+    "version": "1.0.3",
+    "testSuite": "No tests in the original release. The fixture is byte-identical to its pinned index.js.",
+    "semanticDifferences": []
+  },
+  "local": {
+    "node": 19,
+    "bun": 19,
+    "coverage": [
+      "every UTF-16 code unit",
+      "exhaustive short sequences",
+      "2000 generated strings",
+      "all coercion cases and reentry",
+      "million-character dense/sparse input"
+    ]
+  },
+  "integration": {
+    "node": "passed",
+    "bun": "passed",
+    "httpChecks": 246,
+    "frameworkStartupChecks": 6
+  },
+  "express": {
+    "node": {
+      "passes": 1261,
+      "failures": 0
+    },
+    "bun": {
+      "passes": 1255,
+      "pending": 6,
+      "failures": 0
+    },
+    "note": "Only pre-existing documented Bun runtime exclusions; no new adaptations."
+  },
+  "archives": {
+    "packages": 40,
+    "installers": [
+      "npm",
+      "bun"
+    ],
+    "frozenInstall": true,
+    "runtimes": [
+      "node",
+      "bun"
+    ],
+    "testsPerRuntime": 661,
+    "files": 15,
+    "types": "TS7 passes",
+    "entries": "Default ESM/CommonJS identity and real HTTP callers pass",
+    "browser": "19 existing debug browser controls pass"
+  },
+  "mediaArchives": "npm/Bun CJS+ESM runtime and TS7 CJS+ESM consumers pass",
+  "benchmarks": {
+    "node": "../../packages/vescape-html/bench/results/node-independent.json",
+    "bun": "../../packages/vescape-html/bench/results/bun-independent.json",
+    "note": "Isolated process pairs with same-upstream controls. Sparse text is faster. Repeated Unicode escapes remain approximately 23% slower on Node and 50% on Bun; short Node markup and Bun plain text retain measured overhead. No request-level gain claimed.",
+    "experiment": "A bounded local short-gap scan regressed short markup, sparse and Unicode cases and was removed. The final implementation carries each table lookup across an entity run and searches literal spans natively."
+  },
+  "sourceHashes": {
+    "packages/vescape-html/index.js": "3f5fe75a8df49b41cd615ddf7706a74b462fa075a696cc8a39a4cfb2b517841e",
+    "packages/vescape-html/test/escape.test.cjs": "48d7b15c07b6c7582a56798cfae64182b9b24d9f8432808945f6a55b936911bf",
+    "packages/vescape-html/test/fixtures/escape-html-1.0.3.cjs": "42a7f91883d0c5ce9292dda4e017e1f8664d34b09276d89fb6f3859c29d1ca9b",
+    "scripts/express-conformance/archives.cjs": "3999cae6d7385d98c9a89c30d66f85cbd099ffbdaaae5f81fcef9931b24d13f8"
+  }
+}

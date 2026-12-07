@@ -478,7 +478,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [von-finished](packages/von-finished) | on-finished 2.4.1 | Private callback queues, async resources released after dispatch, and more reliable socket-listener cleanup. |
 | [vparseurl](packages/vparseurl) | parseurl 1.3.3 | Private caches, frozen-request support, cache keys isolated from mutable results, and explicit invalidation. |
 | [vencodeurl](packages/vencodeurl) | encodeurl 3.0.1 | Independent bounded-run URL encoder; named current API, explicit HTTP compatibility entry and large-input acceptance. |
-| [vescape-html](packages/vescape-html) | escape-html 1.0.3 | Skips long unchanged spans while preserving the exact escaping and coercion contract. |
+| [vescape-html](packages/vescape-html) | escape-html 1.0.3 | Independent table-driven entity encoding and literal-span search; full output/coercion differential checks and installed HTTP callers. |
 | [vstatuses](packages/vstatuses) | statuses 3.0.0; 2.0.2 compatibility | Independent current predicates/data and explicit legacy HTTP entry; immutable tables and strict legacy lookup. |
 | [vms](packages/vms) | ms 2.1.3 | Independent bounded duration scanner and formatter; preserves symmetric negative rounding, consistent plurals, and non-coercing errors. |
 | [vdebug](packages/vdebug) | debug 4.4.3 | Independent logger and environment adapters, preserving compiled filters, monotonic elapsed timing, coherent snapshots and native terminal color detection. |
@@ -3847,28 +3847,20 @@ Release and adoption remain pending.
 
 ## vescape-html
 
-**Performance and contract:** uses native regular-expression search to skip long
-unchanged spans after an escape, while scanning short gaps and nearby escapes in
-a simple loop. The initial match check avoids allocating a match array. This
-targets the work upstream performs character by character after its first match.
-The package adds declarations, a documented coercion contract, and extensive
-compatibility tests. No upstream escaping bug was identified in this work.
+Independent table-driven runtime targeting **escape-html 1.0.3**. Consecutive
+entities are emitted directly; native search skips literal spans without match
+arrays. All five entities, unmatched surrogates, double escaping and default-hint
+input coercion are preserved. No upstream escaping defect is claimed.
 
-**Compatibility:** preserves all five entities exactly, including `&#39;` for an
-apostrophe. Existing entities are escaped again. Unicode, including unpaired
-surrogates, stays unchanged. Input conversion remains `'' + value`, with its
-default coercion hint, object conversion order, and Symbol rejection.
+[19 tests](packages/vescape-html/test/escape.test.cjs) cover every UTF-16 code unit,
+generated strings, reentrant conversion and million-character inputs. The pinned
+upstream source has no test suite; its unchanged implementation is the differential
+control alongside an independent character mapper. The [verification record](scripts/escape-html-conformance/verification.json)
+includes actual HTTP callers and fresh npm/Bun archive installs.
 
-**Performance tradeoff:** long text with sparse escapes benefits most. Short and
-dense inputs have smaller gains or regressions depending on the runtime. This
-does not establish an application-level speedup or a stronger escaping guarantee
-than upstream.
-
-**Evidence:** [compatibility tests](packages/vescape-html/test/escape.test.cjs)
-cover all UTF-16 code units, generated strings, scanner boundaries, reentrant
-coercion, and long sparse and dense inputs. See the
-[benchmark](packages/vescape-html/bench/compare.cjs) and
-[full measurements](packages/vescape-html/README.md#performance).
+[Isolated benchmarks](packages/vescape-html/README.md#performance) replace the old
+shared-process claims. Helper-call measurements do not establish a request-level
+speedup. Release and adoption remain pending.
 
 ## vstatuses
 

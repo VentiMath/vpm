@@ -2,7 +2,7 @@
 
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const escapeHtml = require('..');
+const escapeHtml = require(process.env.VPM_ESCAPE_HTML_ENTRY || '..');
 const upstream = require('./fixtures/escape-html-1.0.3.cjs');
 
 test('preserves empty strings and text without the five special characters', () => {
@@ -118,7 +118,7 @@ test('matches all short combinations of entities, plain text, and surrogates', (
 });
 
 test('preserves every gap and suffix length across scanner boundaries', () => {
-  for (const gap of [0, 1, 2, 15, 16, 17, 18, 31, 32, 33, 127, 128, 129, 4096]) {
+  for (const gap of [0, 1, 2, 7, 8, 9, 15, 16, 17, 18, 31, 32, 33, 127, 128, 129, 4096]) {
     for (const character of Object.keys(entities)) {
       for (const suffix of ['', 'tail', '&', 'z'.repeat(gap), 'z'.repeat(gap) + '<']) {
         const input = character + 'a'.repeat(gap) + character + suffix;
@@ -150,5 +150,18 @@ test('handles long sparse and dense inputs without leaking scanner state', () =>
     assert.equal(escapeHtml('plain'), 'plain');
     assert.equal(escapeHtml('&'), '&amp;');
     assert.equal(escapeHtml(''), '');
+  }
+});
+
+test('keeps dense runs, sparse literals and coercion reentry independent', () => {
+  const input = '&'.repeat(250000) + 'x'.repeat(500000) + '<'.repeat(250000);
+  assert.equal(escapeHtml(input), '&amp;'.repeat(250000) + 'x'.repeat(500000) + '&lt;'.repeat(250000));
+  for (const outer of ['', 'plain', '&', 'a>b', '"<']) {
+    const value = {[Symbol.toPrimitive](hint) {
+      assert.equal(hint, 'default');
+      assert.equal(escapeHtml(input).length, 2750000);
+      return outer;
+    }};
+    assert.equal(escapeHtml(value), reference(outer));
   }
 });

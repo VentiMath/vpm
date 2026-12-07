@@ -12,21 +12,22 @@ The independently implemented HTTP runtime now includes [Express 5.3.0](../packa
 [Router 2.3.0](../packages/vrouter), [path-to-regexp 8.4.2](../packages/vpath-to-regexp),
 [parseurl 1.3.3](../packages/vparseurl), [send 1.2.1](../packages/vsend),
 [serve-static 2.2.1](../packages/vserve-static), [ms 2.1.3](../packages/vms),
-[debug 4.4.3](../packages/vdebug), [statuses 3.0.0](../packages/vstatuses) and
-[http-errors 2.0.1](../packages/vhttp-errors) and [encodeurl 3.0.1](../packages/vencodeurl). Statuses supplies its current API
+[debug 4.4.3](../packages/vdebug), [statuses 3.0.0](../packages/vstatuses),
+[http-errors 2.0.1](../packages/vhttp-errors), [encodeurl 3.0.1](../packages/vencodeurl)
+and [escape-html 1.0.3](../packages/vescape-html). Statuses supplies its current API
 and an explicit 2.0.2 compatibility entry so existing HTTP reason phrases and
 error-constructor names remain stable. HTTP errors preserve strict status/property
 rules and recognize genuine cross-realm Errors.
 
-The [current verification record](../scripts/http-errors-conformance/verification.json)
+The [current verification record](../scripts/escape-html-conformance/verification.json)
 covers original upstream suites, generated regressions and actual callers.
 The complete offline integration gate passes 246 HTTP and six Functions Framework
-startup checks on Node and Bun. Forty exact archives pass 642 tests per installed
+startup checks on Node and Bun. Forty exact archives pass 661 tests per installed
 runtime, HTTP/callable adapters and TypeScript consumers. Package-specific
 conformance records retain earlier failures, intentional differences and benchmarks.
 
 These HTTP packages remain unreleased. [Functions Framework](../packages/vfunctions-framework)
-and helpers including `vescape-html` still retain upstream runtime.
+and helpers including `vetag`, `vfresh` and `von-finished` still retain upstream runtime.
 Completing those rewrites, packaging a consumer release and verifying app adoption
 remain separate work.
 
