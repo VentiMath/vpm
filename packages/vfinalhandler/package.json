@@ -1,15 +1,25 @@
 {
   "name": "vfinalhandler",
-  "version": "0.1.0",
+  "version": "2.1.1",
   "description": "Final HTTP error and 404 responses with guarded completion and consistent framing",
   "type": "commonjs",
   "main": "index.js",
   "types": "index.d.ts",
   "exports": {
-    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
     "./package.json": "./package.json"
   },
-  "files": ["index.js", "index.d.ts", "LICENSE", "README.md"],
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "LICENSE",
+    "README.md",
+    "PROVENANCE.json",
+    "response.cjs"
+  ],
   "dependencies": {
     "vdebug": "workspace:*",
     "vencodeurl": "workspace:*",
@@ -18,7 +28,9 @@
     "vparseurl": "workspace:*",
     "vstatuses": "workspace:*"
   },
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",

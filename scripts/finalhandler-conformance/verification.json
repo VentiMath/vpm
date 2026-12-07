@@ -1,0 +1,39 @@
+{
+  "checkedOn": "2026-12-07",
+  "runtimes": {
+    "node": "24.22.1",
+    "bun": "1.4.4"
+  },
+  "upstream": {
+    "version": "2.1.1",
+    "node": 106,
+    "bun": 106,
+    "controlNode": 106,
+    "controlBun": 106,
+    "adaptations": 0,
+    "originalPending": 4,
+    "pendingReason": "Original suite skips HTTP/2 reason-phrase cases."
+  },
+  "local": {
+    "node": 31,
+    "bun": 31,
+    "ordinaryComparisons": 480
+  },
+  "initialBunControlFailure": {
+    "case": "http status code should ignore non-error err.status code",
+    "error": "expected 500 Internal Server Error, got 404 Not Found",
+    "followUp": "Unchanged upstream rerun and VPM run each passed 106 with the original four pending tests. No assertions changed."
+  },
+  "benchmarks": {
+    "node": "../../packages/vfinalhandler/bench/results/node.json",
+    "bun": "../../packages/vfinalhandler/bench/results/bun.json",
+    "note": "Full dependency stacks, separate processes. Long 404 faster, short/error cases slower; see README. No application throughput claim."
+  },
+  "sourceHashes": {
+    "packages/vfinalhandler/index.js": "214eb271993e413b31784f4394b18d31a3e5596c69daddb95a5bd053ac87fd83",
+    "packages/vfinalhandler/response.cjs": "50ed66d637013f4d823de619d18d7a3260efa4b475b8278bdb3eca667c49fb3f",
+    "packages/vfinalhandler/test/handler.test.cjs": "66a2ddd7b9b72994a7b71d54bffd51f9c92bc5baa0a82fe02ce6a06897786cfe",
+    "packages/vfinalhandler/test/http.test.cjs": "7e423425291f48711eeb1a96f1f81d60f1907ffdd769c8b605183d3a196f431f",
+    "scripts/finalhandler-conformance/run.cjs": "fbf7f2d4f26416cdef6201fbd1c017099a6b0394e098041bf440655dcd9085b0"
+  }
+}

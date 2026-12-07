@@ -3734,39 +3734,19 @@ measurements include synthetic HTTP objects; they are not HTTP throughput result
 
 ## vfinalhandler
 
-**Response correctness:** one accepted completion prevents duplicate writes and
-error callbacks. Response state is checked again after request draining, avoiding
-header writes after another writer has started or completed the response. Aborted
-requests are not answered. A late error on a completed response preserves its
-otherwise reusable connection; an error on a partial response closes it.
+Independent final HTTP responder targeting **finalhandler 2.1.1**, built entirely
+on independently implemented VPM dependencies. Separate response ownership,
+preparation and delivery preserve guarded completion, request draining, framing
+corrections, header snapshots, error logging and HTTP/2 behavior. Error header
+objects are now read once before draining.
 
-**Headers and statuses:** removes conflicting transfer encoding/trailer headers
-before setting content length. Error headers cannot restore those fields or stale
-content encoding/language headers. A stale Content-Range is cleared, while
-explicit 416 error range metadata is retained for send/serve-static. Header arrays
-are copied before draining.
-Statuses must be integers from 400 to 599, and unknown codes receive a defined
-phrase. Empty or unavailable pathnames get a readable fallback.
-
-**Compatibility:** retains the callback API, production message hiding, HTML
-formatting, HEAD behavior, HTTP/2 handling, and asynchronous error reporting.
-Repeated accepted calls do not write again, but later errors are still passed
-to `onerror`, so Express and connect keep logging them. Invalid error callbacks
-fail at construction. All six
-dependencies have VPM counterparts; their documented differences also apply.
-
-**Evidence:** [30 tests](packages/vfinalhandler/test), including 480 differential
-normal-response combinations and real HTTP/1 and HTTP/2 connections on Node and
-Bun. Tests reproduce the upstream conflicting-framing failure and verify the
-corrected response, upload draining, abort cleanup, and connection reuse. The
-integration gate serves Express applications through it.
-
-**Performance tradeoff:** full-stack microbenchmarks measured about 2–2.4 times
-faster long-path 404 generation, but **19–33% slower short 404s** and **13–17%
-slower production/HEAD errors**. Development-stack generation was 3–5% slower.
-These measurements exclude socket I/O and request draining; they do not establish
-application speed or security gains.
-[Benchmarks, installation, and full compatibility notes](packages/vfinalhandler/README.md).
+[31 local tests](packages/vfinalhandler/test/handler.test.cjs), 480 ordinary
+comparisons and [106 original acceptance cases](scripts/finalhandler-conformance/README.md)
+pass on Node and Bun. The original suite's four HTTP/2 reason-phrase skips remain;
+no assertions are changed. [Current isolated full-stack benchmarks](packages/vfinalhandler/README.md#performance)
+show faster long 404s but slower short/error responses. Historical shared-process
+numbers are retained separately. No application throughput or security claim;
+consumer release and adoption remain separate.
 
 ## vee-first
 

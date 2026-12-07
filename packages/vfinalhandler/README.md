@@ -1,15 +1,15 @@
 # vfinalhandler
 
-Final HTTP error and 404 responses for Node.js 24+ and Bun. A counterpart to
-`finalhandler` 2.1.1 with guarded completion, consistent response framing, and
+Final HTTP error and 404 responses for Node.js 24+ and Bun. An independent implementation of
+`finalhandler` **2.1.1** with guarded completion, consistent response framing, and
 bundled TypeScript declarations.
 
 All six direct dependencies are VPM packages: [`vdebug`](../vdebug),
 [`vencodeurl`](../vencodeurl), [`vescape-html`](../vescape-html),
 [`von-finished`](../von-finished), [`vparseurl`](../vparseurl), and
 [`vstatuses`](../vstatuses). Through those packages it also uses `vms` and
-`vee-first`. This completes one HTTP utility chain; it does not reduce its
-declared dependency count or replace Express itself.
+`vee-first`. This complete dependency closure is now independently implemented. It remains
+unreleased; application adoption is separate.
 
 ## Use
 
@@ -79,7 +79,8 @@ clients that do not finish sending their bodies.
 - **Valid numeric statuses:** rejects NaN and fractional codes. Unknown integer
   4xx/5xx codes remain usable, with `Unknown Error` as their phrase instead of an
   undefined message.
-- **Stable header snapshot:** array values such as `Set-Cookie` are copied before
+- **Stable header snapshot:** the error header object is read once and
+  array values such as `Set-Cookie` are copied before
   draining, so later mutation does not change the pending response.
 - **Readable missing paths:** absent, invalid, or empty pathnames use `resource`.
   The existing VPM URL and HTML fixes apply to the generated pages.
@@ -89,94 +90,58 @@ application-wide performance improvement. Node still validates custom headers;
 invalid header values and exceptions from application getters/callbacks are not
 silenced. The library retains legacy URL parsing semantics through `vparseurl`.
 
-## Validation
+## Verification
 
-The package has 30 tests, including 480 normal-response combinations compared
-with unchanged `finalhandler` 2.1.1 source, every standard error status, lifecycle
-races, header snapshots, and real HTTP/1 and HTTP/2 connections. The differential
-fixture uses the same VPM primitives to isolate handler behavior. Its source is
-pinned to the upstream commit linked below and excluded from installable archives.
+[31 local tests](test/handler.test.cjs) include 480 ordinary-response comparisons,
+all standard error statuses, lifecycle races, header getters/snapshots and [real
+HTTP/1 and HTTP/2 requests](test/http.test.cjs). The original finalhandler 2.1.1
+suite passes **106 cases** on Node and Bun, retaining its **four HTTP/2 reason-phrase
+skips**. No assertions are adapted. Local differential tests share VPM primitives;
+the original suite's upstream control uses the pinned complete upstream stack.
 
-Real connection tests cover unread/piped uploads, client aborts, HEAD, keep-alive
-reuse, production message hiding, and the upstream framing failure. All tests
-pass on Node 24.22.1 and Bun 1.4.0. Type checks exercise HTTP/1 and HTTP/2, CommonJS,
-and ES module imports. Declarations do not require separate Node.js types.
-
-The repository's [integration gate](../../scripts/integration.cjs) aliases this
-package into ventimath's pinned Cloud Functions upgrade target (Functions Framework 5.0.2,
-firebase-functions 7.4.0, Express 5.3.0, send 1.2.1, serve-static 2.2.1) and runs
-real HTTP checks on Node and Bun in CI. Through it, Express's default 404 and error
-handling, mounted paths, error logging after an accepted response, and
-conflicting framing headers run against this package. A range error from
-`vsend` also verifies that its 416 response keeps `Content-Range: bytes */20`.
+[Verification record](../../scripts/finalhandler-conformance/verification.json)
+records tests, the initial non-reproducing Bun control failure and benchmark hashes.
+Express/Functions Framework integration and the exact HTTP archive gate verify
+actual callers, ESM/CommonJS entries and TypeScript declarations.
 
 ## Performance
 
-From the repository root, pass an installed upstream package to compare the
-complete dependency stacks:
-
 ```sh
-node packages/vfinalhandler/bench/compare.cjs /path/to/node_modules/finalhandler
-bun packages/vfinalhandler/bench/compare.cjs /path/to/node_modules/finalhandler
+npm --prefix scripts/finalhandler-conformance ci --ignore-scripts
+node packages/vfinalhandler/bench/compare.cjs
+bun packages/vfinalhandler/bench/compare.cjs
 ```
 
-Without the path, the benchmark uses the pinned upstream handler with shared VPM
-primitives. That default measures handler differences rather than the full stack.
+[Node](bench/results/node.json) and [Bun](bench/results/bun.json) records compare
+complete dependency stacks in separate processes: four pairs, two same-upstream
+controls, hashes and untimed output checks. Each call creates a completed request
+and in-memory response. Network I/O, request draining and application routing are
+outside this measurement. Medians in nanoseconds are upstream / VPM:
 
-One local full-stack run on October 26, 2026. Cells are **upstream / VPM**, median
-nanoseconds per call over seven alternating samples of 50,000 calls after warmup.
-Each call gets a fresh completed request and an in-memory response. Results are
-consumed; socket I/O, request draining, and application routing are excluded.
-
-| Workload | Node 24.22.1 | Bun 1.4.0 |
+| Case | Node 24 | Bun 1.4.4 |
 | --- | ---: | ---: |
-| Short 404 pathname | 1,052 / 1,397 | 925 / 1,102 |
-| Long 404 pathname (8 KiB) | 31,748 / 13,016 | 39,920 / 20,099 |
-| Production error | 719 / 816 | 742 / 867 |
-| Development stack | 3,025 / 3,110 | 3,145 / 3,297 |
-| HEAD error | 719 / 811 | 755 / 881 |
+| short 404 | 843 / 1,398 | 842 / 1,078 |
+| long 404 | 31,580 / 12,350 | 62,526 / 13,998 |
+| production error | 645 / 773 | 702 / 906 |
+| development stack | 2,940 / 3,051 | 2,588 / 2,821 |
+| HEAD error | 631 / 766 | 698 / 920 |
 
-Long-path response generation was about 2–2.4 times faster. **Short 404s were
-19–33% slower**, and ordinary production/HEAD errors were 13–17% slower in this
-run. Development-stack results were close, with VPM 3–5% slower. The added checks
-and existing short-path parsing tradeoff have costs. The main gains here are
-correctness and response lifecycle handling; no throughput or latency improvement
-for a real application is claimed. Measurements vary across runs and runtimes.
+Long 404 generation is faster (about 2.6× on Node and 4.5× on Bun). Short 404s
+remain slower, about 66% on Node and 28% on Bun. Production/HEAD errors retain
+about 20–32% overhead; development stacks are 4–9% slower. All measured directions
+cleared the control/process spread. The guarded response ownership, framing and
+cleanup checks remain enabled. No application throughput gain is claimed.
+[Historical shared-process measurements](bench/HISTORY.md) are retained separately.
 
-The upstream stack was `finalhandler` 2.1.1, `debug` 4.4.3, `ms` 2.1.3,
-`encodeurl` 2.0.0, `escape-html` 1.0.3, `on-finished` 2.4.1, `ee-first` 1.1.1,
-`parseurl` 1.3.3, and `statuses` 2.0.2.
+## Packaging and provenance
 
-## Install from this repository
+Version **2.1.1** matches the upstream target. No consumer release yet. The HTTP
+archive gate builds and checks its complete VPM dependency closure with fresh and
+frozen npm/Bun installs. Installing only a local vfinalhandler archive requires
+explicitly providing its VPM dependencies as well.
 
-Run `bun pm pack` in each of the nine package directories. In a consuming
-project, supply the archives explicitly, including the two transitive packages:
-
-```json
-{
-  "dependencies": {
-    "vfinalhandler": "file:/absolute/path/to/vpm/packages/vfinalhandler/vfinalhandler-0.1.0.tgz"
-  },
-  "overrides": {
-    "vdebug": "file:/absolute/path/to/vpm/packages/vdebug/vdebug-0.1.0.tgz",
-    "vencodeurl": "file:/absolute/path/to/vpm/packages/vencodeurl/vencodeurl-3.0.1.tgz",
-    "vescape-html": "file:/absolute/path/to/vpm/packages/vescape-html/vescape-html-1.0.3.tgz",
-    "von-finished": "file:/absolute/path/to/vpm/packages/von-finished/von-finished-0.1.0.tgz",
-    "vparseurl": "file:/absolute/path/to/vpm/packages/vparseurl/vparseurl-0.1.0.tgz",
-    "vstatuses": "file:/absolute/path/to/vpm/packages/vstatuses/vstatuses-0.1.0.tgz",
-    "vms": "file:/absolute/path/to/vpm/packages/vms/vms-0.1.0.tgz",
-    "vee-first": "file:/absolute/path/to/vpm/packages/vee-first/vee-first-0.1.0.tgz"
-  }
-}
-```
-
-Run `bun install`. Packing replaces workspace references with package versions;
-the overrides supply their local archives. These packages have not been published
-by VPM to a registry. Replacing an application's transitive `finalhandler` requires
-explicit dependency configuration; installing `vfinalhandler` alone does not do it.
-
-## Origin and license
-
-Derived from [`finalhandler` 2.1.1](https://github.com/pillarjs/finalhandler/tree/aa2851f6b6cf48238a307299be691721530e9172),
-by Douglas Christopher Wilson. The upstream source fixture is verified against
-that commit. MIT licensed; original notices are preserved in [LICENSE](LICENSE).
+The runtime is independently written: response ownership/draining lives in
+[index.js](index.js), preparation and HTML/header output in [response.cjs](response.cjs).
+[PROVENANCE.json](PROVENANCE.json) pins comparison source and tests.
+Original runtime fixtures are excluded from archives. [LICENSE](LICENSE) retains
+MIT notices.

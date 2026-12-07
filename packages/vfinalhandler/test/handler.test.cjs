@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { setImmediate: tick } = require('node:timers/promises');
-const finalhandler = require('..');
+const finalhandler = require(process.env.VPM_FINALHANDLER_ENTRY || '..');
 const upstream = require('./load-upstream.cjs');
 const { Request, Response, snapshot } = require('./helpers.cjs');
 
@@ -246,4 +246,15 @@ test('HTTP/2 never assigns statusMessage', () => {
 test('handles a null socket after headers were sent', () => {
   const req = new Request(); req.socket = null; const res = new Response(); res.headersSent = true;
   assert.doesNotThrow(() => finalhandler(req, res)(new Error('late')));
+});
+
+test('snapshots status and error-header getters once before draining', () => {
+  const req = new Request(true), res = new Response(); let statuses = 0, headers = 0, values = 0;
+  const error = {get status() { statuses++; return 429; }, get statusCode() { throw Error('unneeded fallback'); },
+    get headers() { headers++; return {get 'Retry-After'() { values++; return '5'; }}; }};
+  finalhandler(req,res,{env:'production'})(error);
+  assert.deepEqual([statuses,headers,values],[1,1,1]);
+  req.finish();
+  assert.equal(res.headers['retry-after'],'5');
+  assert.deepEqual([statuses,headers,values],[1,1,1]);
 });

@@ -5,7 +5,7 @@ const http = require('node:http');
 const http2 = require('node:http2');
 const { Writable } = require('node:stream');
 const { setImmediate: tick } = require('node:timers/promises');
-const finalhandler = require('..');
+const finalhandler = require(process.env.VPM_FINALHANDLER_ENTRY || '..');
 const upstream = require('./load-upstream.cjs');
 
 async function listen(t, listener, protocol = http) {

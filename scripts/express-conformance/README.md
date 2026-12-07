@@ -117,3 +117,7 @@ and declarations join its unchanged upstream acceptance suite.
 The independent `von-finished` adds 29 lifecycle tests, for **741 tests across
 19 files per installed runtime**. Current writableEnded behavior, async-context
 cleanup, actual sockets and declaration consumers are included.
+
+The independent `vfinalhandler` adds 31 local tests, for 772 across 21 files per
+installed runtime, including actual HTTP/1 and HTTP/2 terminal responses. Its
+complete dependency closure, module identity and declarations are checked.
