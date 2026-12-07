@@ -14,6 +14,7 @@ try{
   const result=JSON.parse(run('npm',['pack',stage,'--ignore-scripts','--json']))[0];
   if(name==='vparseurl')assert.deepEqual(result.files.map(f=>f.path).sort(),['LICENSE','PROVENANCE.json','README.md','index.d.ts','index.js','package.json'].sort());
   if(name==='vsend')assert.deepEqual(result.files.map(f=>f.path).sort(),['LICENSE','PROVENANCE.json','README.md','index.d.ts','index.js','options.cjs','conditions.cjs','package.json'].sort());
+  if(name==='vserve-static')assert.deepEqual(result.files.map(f=>f.path).sort(),['LICENSE','PROVENANCE.json','README.md','index.d.ts','index.js','responses.cjs','package.json'].sort());
   assert(result.files.every(f=>!f.path.startsWith('test/')&&!f.path.startsWith('bench/')));
   visiting.delete(name);return archives[name]=result.filename;
  }
@@ -25,18 +26,19 @@ try{
   const pathEntry=path.dirname(require('node:module').createRequire(dir+'/node_modules/vrouter/package.json').resolve('vpath-to-regexp'));
   const parseEntry=path.dirname(require('node:module').createRequire(dir+'/node_modules/vexpress/package.json').resolve('vparseurl'));
   const sendEntry=path.dirname(require('node:module').createRequire(dir+'/node_modules/vexpress/package.json').resolve('vsend'));
-  const env={VPM_SEND_ENTRY:sendEntry,VPM_PARSEURL_ENTRY:parseEntry,VPM_EXPRESS_ENTRY:dir+'/node_modules/vexpress',VPM_ROUTER_ENTRY:dir+'/node_modules/vrouter',VPM_PATH_REGEXP_ENTRY:pathEntry};
+  const staticEntry=path.dirname(require('node:module').createRequire(dir+'/node_modules/vexpress/package.json').resolve('vserve-static'));
+  const env={VPM_STATIC_ENTRY:staticEntry,VPM_SEND_ENTRY:sendEntry,VPM_PARSEURL_ENTRY:parseEntry,VPM_EXPRESS_ENTRY:dir+'/node_modules/vexpress',VPM_ROUTER_ENTRY:dir+'/node_modules/vrouter',VPM_PATH_REGEXP_ENTRY:pathEntry};
   for(const runtime of ['node','bun']){
    run(runtime,['entries.mjs'],dir);
    if(process.argv.includes('--acceptance'))process.stdout.write(run(runtime,[__dirname+'/run.cjs'],dir,env));
    process.stdout.write(run(runtime,[__dirname+'/callers.cjs'],dir,env));
    if(process.argv.includes('--acceptance'))process.stdout.write(run(runtime,[root+'/scripts/router-conformance/run.cjs','--current'],dir,env));
-   process.stdout.write(run(runtime,[runtime==='node'?'--test':'test',root+'/packages/vrouter/test/router.test.cjs',root+'/packages/vexpress/test/express.test.cjs',root+'/packages/vexpress/test/startup.test.cjs',root+'/packages/vpath-to-regexp/test/path.test.cjs',root+'/packages/vpath-to-regexp/test/upstream.test.cjs',root+'/packages/vparseurl/test/parse.test.cjs',root+'/packages/vparseurl/test/upstream.test.cjs',root+'/packages/vsend/test/send.test.cjs'],dir,env));
+   process.stdout.write(run(runtime,[runtime==='node'?'--test':'test',root+'/packages/vrouter/test/router.test.cjs',root+'/packages/vexpress/test/express.test.cjs',root+'/packages/vexpress/test/startup.test.cjs',root+'/packages/vpath-to-regexp/test/path.test.cjs',root+'/packages/vpath-to-regexp/test/upstream.test.cjs',root+'/packages/vparseurl/test/parse.test.cjs',root+'/packages/vparseurl/test/upstream.test.cjs',root+'/packages/vsend/test/send.test.cjs',root+'/packages/vserve-static/test/static.test.cjs'],dir,env));
   }
-  for(const name of ['vexpress','vrouter','vpath-to-regexp','vparseurl','vsend']){
+  for(const name of ['vexpress','vrouter','vpath-to-regexp','vparseurl','vsend','vserve-static']){
    const text=fs.readFileSync(root+'/packages/'+name+'/test/types.ts','utf8').replace(/(['"])\.\.\1/g,JSON.stringify(name));fs.writeFileSync(dir+'/'+name+'.cts',text);
   }
-  const platform=require('../platform-types.cjs'),config=platform.configuration(['vexpress','vrouter','vpath-to-regexp','vparseurl','vsend'].map(name=>dir+'/'+name+'.cts'));platform.clean(platform.compile(config));
+  const platform=require('../platform-types.cjs'),config=platform.configuration(['vexpress','vrouter','vpath-to-regexp','vparseurl','vsend','vserve-static'].map(name=>dir+'/'+name+'.cts'));platform.clean(platform.compile(config));
  }
  console.log(Object.keys(archives).length+' VPM HTTP archives: fresh/frozen npm+Bun, both runtime regression suites and real caller adapters, ESM/CJS identity and TS7 consumers pass.');
 }finally{fs.rmSync(temporary,{recursive:true,force:true});}

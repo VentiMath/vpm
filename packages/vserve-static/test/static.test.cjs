@@ -4,9 +4,10 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
-const serveStatic = require('..');
+const serveStatic = require(process.env.VPM_STATIC_ENTRY || '..');
 const upstream = require('./upstream.cjs');
-const parseUrl = require('vparseurl');
+const dependencyRequire = require('node:module').createRequire(require.resolve(process.env.VPM_STATIC_ENTRY || '..'));
+const parseUrl = dependencyRequire('vparseurl');
 const { files, server, request } = require('../../vsend/test/helpers.cjs');
 const content = '0123456789abcdefghij';
 
@@ -248,4 +249,40 @@ test('HTTP/2 supports file delivery, HEAD redirects, queries, and method rejecti
   const redirected = await get('/dir?x=1', 'HEAD');
   assert.equal(redirected.headers[':status'], 301); assert.equal(redirected.headers.location, '/dir/?x=1'); assert.equal(redirected.body, '');
   const rejected = await get('/data.txt', 'POST'); assert.equal(rejected.headers[':status'], 405); assert.equal(rejected.body, '');
+});
+
+test('middleware options are read once and an ignored root getter is never invoked', async t => {
+  const {root} = files(t); const reads = [];
+  const input = Object.create({
+    get fallthrough() { reads.push('fallthrough'); return false; },
+    get redirect() { reads.push('redirect'); return false; },
+    get setHeaders() { reads.push('setHeaders'); return res => res.setHeader('X-Snapshot', 'yes'); },
+    get index() { reads.push('index'); return 'data.txt'; },
+    get root() { throw new Error('ignored root must not be read'); },
+  });
+  const middleware = serveStatic(root, input);
+  const instance = await app(t, middleware);
+  for (let i = 0; i < 3; i++) {
+    const actual = await request(instance, '/');
+    assert.equal(actual.body, content); assert.equal(actual.headers['x-snapshot'], 'yes');
+  }
+  assert.deepEqual(reads.sort(), ['fallthrough', 'index', 'redirect', 'setHeaders']);
+});
+
+test('completion during a directory lookup neither redirects nor hands off', async t => {
+  const {root} = files(t); let handoffs = 0;
+  const stat = fs.stat;
+  t.after(() => {fs.stat = stat;});
+  const middleware = serveStatic(root);
+  let response;
+  fs.stat = function (name, ...args) {
+    if (name === path.join(root, 'dir')) response.end('already handled');
+    return stat.call(this, name, ...args);
+  };
+  const instance = await server(t, (req, res) => {response = res; middleware(req, res, () => handoffs++);});
+  const actual = await request(instance, '/dir');
+  assert.equal(actual.status, 200); assert.equal(actual.body, 'already handled');
+  assert.equal(actual.headers.location, undefined);
+  await new Promise(resolve => setTimeout(resolve, 20));
+  assert.equal(handoffs, 0);
 });

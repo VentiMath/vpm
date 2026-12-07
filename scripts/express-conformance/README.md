@@ -31,9 +31,9 @@ The runner redirects only the package entry and tests' private-utils import to
 vexpress. `NODE_PATH` makes isolated template-engine dependencies visible.
 The original source remains available inside the fixture and carries its MIT license.
 
-[adapt.cjs](adapt.cjs) changes assertions for 19 existing VPM differences:
+[adapt.cjs](adapt.cjs) changes assertions for 17 existing VPM differences:
 five strict JSON diagnostic expectations, four verify-option error messages,
-two static-root diagnostics, four form-limit diagnostics, three cookie-option
+four form-limit diagnostics, three cookie-option
 diagnostics and one Vary diagnostic. All are error-message or strict-JSON
 diagnostics; no adapted assertion changes which requests succeed. Fractional
 `parameterLimit` values, `*/html` Accept ranges and `.5` quality values behave as
@@ -42,7 +42,7 @@ upstream and run with their original assertions.
 Every source replacement checks its expected occurrence count. Tests are not
 allowed to fail and errors are not swallowed. On Node 24, both the unmodified
 upstream control and adapted vexpress run pass all 1,261 tests. The unadapted
-vexpress run passes 1,242 and fails the 19 expectations listed above.
+vexpress run passes 1,244 and fails the 17 expectations listed above.
 
 [runtime.cjs](runtime.cjs) marks six cases pending on Bun after reproducing the
 same failures against unchanged Express: two overlong filesystem paths, three
@@ -82,6 +82,6 @@ request-URL/cache implementation, all 50 original/regression parser tests and
 retained alongside the unchanged upstream control that also reproduced it.
 
 The independent `vsend` delivery runtime is included in these exact archives. Its
-29 focused HTTP/lifecycle tests and installed types join the existing regression
-suites, bringing each installed-runtime run to 546 cases. Its separate
+30 focused HTTP/lifecycle tests and installed types join the existing regression
+suites, along with 19 vserve-static cases, bringing each installed-runtime run to 566 cases. Its separate
 [139-case upstream gate](../send-conformance/README.md) runs on Node and Bun.

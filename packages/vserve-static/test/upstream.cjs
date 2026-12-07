@@ -4,10 +4,11 @@ const path = require('node:path');
 const vm = require('node:vm');
 const file = path.join(__dirname, 'fixtures/serve-static-2.2.1.cjs');
 const fixture = { exports: {} };
+const dependencyRequire = require('node:module').createRequire(require.resolve(process.env.VPM_STATIC_ENTRY || '..'));
 // Same VPM primitives on both sides to isolate middleware behavior.
 const dependencies = {
-  encodeurl: require('vencodeurl'), 'escape-html': require('vescape-html'),
-  parseurl: require('vparseurl'), send: require('vsend'),
+  encodeurl: dependencyRequire('vencodeurl'), 'escape-html': dependencyRequire('vescape-html'),
+  parseurl: dependencyRequire('vparseurl'), send: dependencyRequire('vsend'),
   path: require('node:path'), url: require('node:url'),
 };
 vm.compileFunction(fs.readFileSync(file, 'utf8'), ['require', 'module', 'exports'], { filename: file })(name => {

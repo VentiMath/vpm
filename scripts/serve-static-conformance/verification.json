@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-06",
+  "package": "vserve-static",
+  "target": "serve-static 2.2.1",
+  "implementation": "independent",
+  "published": false,
+  "unitTests": 19,
+  "acceptance": {
+    "node": {
+      "runtime": "v24.22.1",
+      "target": "vserve-static",
+      "suites": 37,
+      "tests": 92,
+      "passes": 92,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T02:57:16.190Z",
+      "end": "2026-12-07T02:57:16.373Z",
+      "duration": 183
+    },
+    "bun": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "vserve-static",
+      "suites": 37,
+      "tests": 92,
+      "passes": 92,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T02:57:17.277Z",
+      "end": "2026-12-07T02:57:17.473Z",
+      "duration": 196
+    },
+    "upstreamNode": {
+      "runtime": "v24.22.1",
+      "target": "serve-static",
+      "suites": 37,
+      "tests": 92,
+      "passes": 92,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T02:57:15.783Z",
+      "end": "2026-12-07T02:57:15.939Z",
+      "duration": 156
+    },
+    "upstreamBun": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "serve-static",
+      "suites": 37,
+      "tests": 92,
+      "passes": 92,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T02:57:16.851Z",
+      "end": "2026-12-07T02:57:17.106Z",
+      "duration": 255
+    },
+    "expressNode": {
+      "runtime": "v24.22.1",
+      "target": "vexpress",
+      "suites": 566,
+      "tests": 1261,
+      "passes": 1261,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T03:00:51.664Z",
+      "end": "2026-12-07T03:00:53.959Z",
+      "duration": 2295
+    },
+    "expressBun": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "vexpress",
+      "suites": 566,
+      "tests": 1261,
+      "passes": 1255,
+      "pending": 6,
+      "failures": 0,
+      "start": "2026-12-07T03:00:54.456Z",
+      "end": "2026-12-07T03:00:58.253Z",
+      "duration": 3797
+    }
+  },
+  "fixturePortability": {
+    "changedAssertions": 0,
+    "skippedTests": 0,
+    "testServerChange": "Render error.stack || String(error) instead of error.stack; applied identically to upstream and VPM.",
+    "rawBunControl": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "serve-static",
+      "suites": 37,
+      "tests": 92,
+      "passes": 90,
+      "pending": 0,
+      "failures": 2,
+      "start": "2026-12-07T02:56:30.827Z",
+      "end": "2026-12-07T02:56:31.833Z",
+      "duration": 1006
+    },
+    "rawBunVpm": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "vserve-static",
+      "suites": 37,
+      "tests": 92,
+      "passes": 90,
+      "pending": 0,
+      "failures": 2,
+      "start": "2026-12-07T02:35:09.238Z",
+      "end": "2026-12-07T02:35:09.389Z",
+      "duration": 151
+    },
+    "cause": "Bun asynchronous fs.stat ENOENT errors have undefined stack, so the original test server sends no body. Error/status assertions are unchanged."
+  },
+  "expressAdapter": {
+    "removed": [
+      "static-root-required wording",
+      "static-root-type wording"
+    ],
+    "remainingDiagnosticExpectations": 17,
+    "initialFailure": "The first Express run failed its two obsolete adaptations after root diagnostics became upstream-compatible. Removing those adaptations restored all Node cases."
+  },
+  "offlineIntegration": {
+    "node": "passed",
+    "bun": "passed",
+    "httpChecks": 246,
+    "frameworkStartupChecks": 6,
+    "fullSdkGate": true
+  },
+  "archives": {
+    "packageCount": 40,
+    "vserveStaticFiles": 7,
+    "testsPerInstalledRuntime": 566,
+    "installations": [
+      "npm fresh + ci",
+      "Bun fresh + frozen"
+    ],
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "types": "TS7 installed consumer checks passed",
+    "callableHttpRequestsPerInstallAndRuntime": 9
+  },
+  "benchmarks": {
+    "node24": "packages/vserve-static/bench/node24-process.json",
+    "bun": "packages/vserve-static/bench/bun-process.json",
+    "hashesAndControls": "verified",
+    "result": "No consistent change beyond control variation; no performance improvement or parity claim."
+  },
+  "hashes": {
+    "packages/vserve-static/index.js": "531f3c691ba1714ab1ab3b635a3271b7bb953c7589a2b01b6afb11bca74b4a1c",
+    "packages/vserve-static/responses.cjs": "becf175332bca018cd9b8e23c767d54ee09d9c2a938210eb15c67269941573d8",
+    "packages/vserve-static/test/static.test.cjs": "65c716bd219af2b0d95e81cd9ae1f9f94d2499eedaa24f14eda7dbb00ec97558",
+    "packages/vserve-static/test/upstream.cjs": "e1224b6f0205b0a15c9e001543eb55a93d372417c329cf2851be83e23fca1154",
+    "scripts/serve-static-conformance/run.cjs": "717ea176122c2a11fa415c45c6197ac1bbb9b30f1bd6faf5956c414715b9935f",
+    "scripts/express-conformance/archives.cjs": "9271e7af3c0db6a79716ea3d7b84197a24798be8c1c7498d6287d6b3ca2d98ab",
+    "scripts/express-conformance/adapt.cjs": "180debc1dabb7df4db4d65e6caff98c1769f0466742e8a8ff6fd2c31764c66a8"
+  }
+}

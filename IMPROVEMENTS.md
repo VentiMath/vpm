@@ -4117,18 +4117,20 @@ overwritten by a 405. Missing or unparseable URLs follow the selected
 400/fallthrough policy. Errors after file selection and server errors still
 reach `next(error)`.
 
-**Compatibility and evidence:** seventeen tests include a differential matrix,
-cache mutation reproduction, configuration changes, framing, error propagation,
-multiple roots, and HTTP/2. The shared integration gate runs HTTP checks
-through the Express 5 Cloud Functions stack with `vserve-static` installed by
-process-local alias. Existing middleware no longer observes later configuration
-mutations, and invalid options fail earlier. The `vsend` limitations still apply.
+**Independent runtime and evidence:** middleware configuration, request policy and
+response construction are now independently implemented over `vsend`. Nineteen
+focused tests cover option snapshots, cached redirects, framing, error ownership,
+multiple roots, HTTP/2 and completion during lookup. All 92 original upstream
+cases pass on Node and Bun with no assertion changes; the test server falls back
+to `String(error)` when Bun's filesystem errors have no stack, identically for
+upstream and VPM. Matching upstream root diagnostics removes two Express-suite
+adaptations. Shared caller and exact archive checks verify actual integration.
 
-**Performance:** complete-stack GETs were **6–10% slower**, HEAD **4–15% slower**,
-redirects **7–11% slower**, and missing files **5–12% slower** in one local run.
-405 was close on Node and about 10% faster on Bun. A comparison using the same
-VPM dependencies on both sides was mixed; no general speedup is established.
-[Full API, compatibility notes, measurements, and installation](packages/vserve-static/README.md).
+**Performance:** the [isolated complete-stack benchmarks](packages/vserve-static/bench/README.md)
+cover GET, HEAD, 304, ranges, directory redirects, 405 and missing files. Neither
+speedups nor regressions clear process-control variation consistently. The
+runtime is finished; consumer release and application adoption remain separate.
+[Full API and compatibility notes](packages/vserve-static/README.md).
 
 ## vcontent-type
 

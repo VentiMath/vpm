@@ -1,6 +1,6 @@
 # vserve-static
 
-Static-file middleware for the Express 5 stack, built on `vsend` and the VPM URL
+Independently implemented static-file middleware for the Express 5 stack, built on `vsend` and the VPM URL
 helpers. A counterpart to `serve-static` 2.2.1 for Node.js 24+ and Bun.
 
 Its four direct runtime dependencies are `vencodeurl`, `vescape-html`,
@@ -10,7 +10,7 @@ tree contains fifteen VPM packages.
 ## Use
 
 ```js
-const express = require('express');
+const express = require('vexpress');
 const serveStatic = require('vserve-static');
 const app = express();
 
@@ -85,12 +85,13 @@ symlinks, and does not make the root a filesystem jail or stat/open atomic.
 
 ## Validation
 
-Seventeen tests cover a differential HTTP matrix, option snapshots and
+Nineteen focused tests cover the differential HTTP matrix, option snapshots and
 inheritance, mounted redirects, cache preservation, frozen URL results, query
 escaping, framing, HEAD, completed/partial responses, header callbacks, malformed
-URLs, filesystem errors, multiple roots, and HTTP/2. The differential baseline
-is unchanged `serve-static` 2.2.1 source using the same VPM dependencies to isolate
-wrapper behavior. It is not the complete upstream test suite.
+URLs, filesystem errors, multiple roots, HTTP/2 and completion during a directory
+lookup. The full original 92-case suite runs separately against upstream and VPM.
+See the [conformance record](../../scripts/serve-static-conformance/README.md)
+for runtime results and any fixture portability differences.
 
 The repository's [integration gate](../../scripts/integration.cjs) aliases all
 VPM counterparts into the pinned Express 5.3.0, Functions Framework 5.0.2,
@@ -109,37 +110,10 @@ Current shared coverage is recorded in the [central integration gate description
 
 ## Performance
 
-From the repository root, after installing the pinned consumers:
-
-```sh
-node packages/vserve-static/bench/compare.cjs scripts/consumers/node_modules/serve-static
-bun packages/vserve-static/bench/compare.cjs scripts/consumers/node_modules/serve-static
-# Isolate the wrapper by sharing VPM dependencies on both sides:
-node packages/vserve-static/bench/compare.cjs
-bun packages/vserve-static/bench/compare.cjs
-```
-
-One local run on October 26, 2026. Cells are **upstream / VPM**, in median
-microseconds per completed request. Seven alternating samples of 200 sequential
-requests follow 50 warmup requests per implementation. Outputs are compared
-before timing and consumed during timing. Middleware is constructed once, outside
-timing. These tests use keep-alive, warm filesystem caches, localhost HTTP, no TLS,
-and no request concurrency.
-
-| Workload | Complete stack, Node 24.22.1 | Complete stack, Bun 1.4.0 | Shared dependencies, Node | Shared dependencies, Bun |
-| --- | ---: | ---: | ---: | ---: |
-| 4 KiB file GET | 220.9 / 243.6 | 246.9 / 260.5 | 289.6 / 250.4 | 230.5 / 224.6 |
-| HEAD | 129.1 / 134.6 | 113.0 / 130.2 | 178.6 / 190.9 | 116.5 / 118.5 |
-| Directory redirect | 119.4 / 127.7 | 111.4 / 123.3 | 142.8 / 137.4 | 120.4 / 117.7 |
-| 405 | 77.6 / 78.9 | 83.2 / 74.5 | 93.7 / 102.0 | 75.6 / 75.6 |
-| Missing file | 104.7 / 116.8 | 119.9 / 126.5 | 119.7 / 120.6 | 115.0 / 108.6 |
-
-Against the complete upstream stack, GET was **6–10% slower**, HEAD **4–15%
-slower**, redirects **7–11% slower**, and missing files **5–12% slower**. The
-405 path was close on Node and about 10% faster on Bun. The shared-dependency
-comparison was mixed. Independent runs have different baselines; these results
-do not establish a reliable wrapper speedup, production throughput improvement,
-tail-latency improvement, or memory reduction.
+The [current isolated-process report](bench/README.md) compares complete HTTP
+requests against `serve-static` 2.2.1 with its full upstream dependency stack.
+Middleware is constructed outside timing; each process loads one implementation.
+[Previous measurements](bench/HISTORY.md) remain as historical evidence.
 
 ## Install from this repository
 
@@ -155,7 +129,7 @@ vstatuses, vee-first, vmime-db
 Set the consumer's `dependencies["vserve-static"]` to the absolute `file:` path
 of its archive, and use `overrides` to map each of the other fifteen package names
 to its archive's absolute `file:` path. Then run `bun install`. Packing rewrites
-workspace dependencies to exact `0.1.0` versions; the overrides resolve them
+workspace dependencies to exact package versions; the overrides resolve them
 locally. Tests and benchmarks are excluded from the archives.
 
 Use this function explicitly where you currently call `express.static()` or
@@ -165,7 +139,10 @@ application manifests or deployments.
 
 ## Origin and license
 
-Derived from [`serve-static` 2.2.1 at commit
-76312e1](https://github.com/expressjs/serve-static/tree/76312e12c2754c226a685201ff43d785455d0590).
-The unchanged source and original license are retained as test fixtures.
-MIT licensed, with upstream notices preserved in [LICENSE](LICENSE).
+The middleware configuration, request dispatch and response construction are
+independently implemented. Original [`serve-static` 2.2.1 at commit
+76312e1](https://github.com/expressjs/serve-static/tree/76312e12c2754c226a685201ff43d785455d0590)
+is a comparison fixture only. [PROVENANCE.json](PROVENANCE.json) records scope
+and pinned evidence. Existing VPM correctness rules are retained, rather than
+claimed as new upstream fixes. MIT licensed; historical notices remain in
+[LICENSE](LICENSE). Runtime completion does not imply release or app adoption.

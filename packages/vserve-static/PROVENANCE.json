@@ -1,0 +1,40 @@
+{
+  "license": "MIT",
+  "checkedOn": "2026-12-06",
+  "source": {
+    "package": "serve-static",
+    "version": "2.2.1",
+    "gitHead": "76312e12c2754c226a685201ff43d785455d0590",
+    "tarball": "https://registry.npmjs.org/serve-static/-/serve-static-2.2.1.tgz",
+    "integrity": "sha512-xRXBn0pPqQTVQiC8wyQrKs2MOlX24zQ0POGaj0kultvoOCstBQM5yvOhAVSUwOMjQtTvsPWoNCHfPGwaaQJhTw=="
+  },
+  "upstreamTests": {
+    "archive": "../../scripts/serve-static-conformance/serve-static-2.2.1.tar.gz",
+    "version": "2.2.1",
+    "revision": "76312e12c2754c226a685201ff43d785455d0590",
+    "url": "https://codeload.github.com/expressjs/serve-static/tar.gz/76312e12c2754c226a685201ff43d785455d0590",
+    "sha256": "7398114d8449c2e1ed77608a7c2d514ac93c42ae612d9cb69a76d08a932fa573"
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "GET/HEAD static middleware, immutable startup options, mounted directory redirects, method rejection, pre-file fallthrough and post-file error ownership over vsend.",
+    "remainingWork": "Consumer release and app adoption are separate; remaining HTTP helpers and Functions Framework still include retained runtime."
+  },
+  "runtimeCodeSource": "Independent middleware configuration and dispatch with separate redirect/method response construction. VPM-owned sender and URL primitives supply delivery, parsing and encoding. Original serve-static runtime is only a test control.",
+  "intentionalDifferences": [
+    "Validate supported options at construction; inherited values and copied arrays remain stable.",
+    "Never mutate shared parsed URLs while formatting redirects.",
+    "Clear stale representation and framing headers on generated redirects/405s.",
+    "Completed or disconnected responses do not write or fall through; invalid URLs use the selected error policy."
+  ],
+  "verification": {
+    "unitTests": 19,
+    "upstreamTests": 92,
+    "adaptedAssertions": 0,
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "record": "../../scripts/serve-static-conformance/verification.json"
+  }
+}

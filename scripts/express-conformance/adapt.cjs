@@ -15,8 +15,6 @@ module.exports = function adapt(root) {
     replace('express.' + kind, '/TypeError: option verify must be function/', '/TypeError: verify must be a function or false/');
   }
   replace('express.json', "function parseError (str) {", "function parseError (str) {\n  if (str.trim() === '' || str.includes('#rue')) return 'JSON body must be an object or array'");
-  replace('express.static', '/root path required/', '/root must be a nonempty path string without NUL/');
-  replace('express.static', '/root path.*string/', '/root must be a nonempty path string without NUL/');
   replace('express.urlencoded', '/TypeError: option parameterLimit must be a positive number/', '/TypeError: parameterLimit must be a safe integer >= 1 or Infinity/', 4);
   replace('res.cookie', '/option expires is invalid/', '/expires must be a valid Date/');
   replace('res.cookie', '/option maxAge is invalid/', '/maxAge must be a safe integer/');
