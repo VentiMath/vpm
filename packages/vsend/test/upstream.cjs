@@ -8,7 +8,7 @@ const file = path.join(__dirname, 'fixtures/send-1.2.1.cjs');
 // An optional integration script separately exercises the installed upstream stack.
 const dependencies = Object.fromEntries(Object.entries({
   'http-errors': 'vhttp-errors', debug: 'vdebug', encodeurl: 'vencodeurl/legacy', 'escape-html': 'vescape-html',
-  etag: 'vetag/legacy', fresh: 'vfresh', 'mime-types': 'vmime-types', ms: 'vms', 'on-finished': 'von-finished',
+  etag: 'vetag/legacy', fresh: 'vfresh/legacy', 'mime-types': 'vmime-types', ms: 'vms', 'on-finished': 'von-finished',
   'range-parser': 'vrange-parser', statuses: 'vstatuses/legacy',
 }).map(([name, target]) => [name, require(target)]));
 for (const name of ['fs', 'path', 'stream', 'util']) dependencies[name] = require('node:' + name);

@@ -1,6 +1,6 @@
 {
   "name": "vfresh",
-  "version": "0.1.0",
+  "version": "3.0.0",
   "description": "Conditional HTTP freshness with quoted entity-tag parsing",
   "type": "commonjs",
   "main": "index.js",
@@ -8,15 +8,26 @@
   "exports": {
     ".": {
       "types": "./index.d.ts",
-      "default": "./index.js"
+      "import": "./index.mjs",
+      "require": "./index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./legacy": {
+      "types": "./legacy.d.ts",
+      "default": "./legacy.js"
+    }
   },
   "files": [
     "index.js",
+    "index.mjs",
     "index.d.ts",
+    "legacy.js",
+    "legacy.d.ts",
+    "tags.cjs",
+    "dates.cjs",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "PROVENANCE.json"
   ],
   "engines": {
     "node": ">=24"

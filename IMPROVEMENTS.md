@@ -485,7 +485,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vfinalhandler](packages/vfinalhandler) | finalhandler 2.1.1 | Once-only responses, checks after request draining, consistent HTTP framing, integer statuses, and copied error-header arrays. |
 | [vhttp-errors](packages/vhttp-errors) | http-errors 2.0.1 | Independent native-Error construction; one dependency, strict statuses, safe own properties, subclass and cross-realm identity preservation. |
 | [vetag](packages/vetag) | etag 2.0.0 | Independent current SHA-256 tags plus explicit legacy validators; strict metadata and cross-realm byte views. |
-| [vfresh](packages/vfresh) | fresh 2.0.0 | Quoted-comma ETags, strict tag syntax, header arrays, and case-insensitive no-cache handling outside quoted extensions. |
+| [vfresh](packages/vfresh) | fresh 3.0.0 | Independent current freshness/precondition/range APIs, strict tags and explicit HTTP compatibility. |
 | [vrange-parser](packages/vrange-parser) | range-parser 1.2.1 | Complete numeric syntax, safe bounds, oversized suffixes, and stable combined-range ordering. |
 | [vmime-db](packages/vmime-db) | mime-db 1.54.0 | Immutable records and extension arrays, prototype-free dictionaries, precise types, and a verified data snapshot. |
 | [vmime-types](packages/vmime-types) | mime-types 3.0.2 | Correct charset parameter recognition, immutable mappings, and prepared default Content-Type strings. |
@@ -3976,18 +3976,19 @@ shared-process figures. Release/adoption remain pending.
 
 ## vfresh
 
-**Conditional response correctness:** parses commas inside quoted ETags, handles
-optional whitespace and repeated fields, validates tag syntax, and respects
-case-insensitive no-cache directives without matching inside unrelated quoted
-values. Malformed tag lists return stale, including when an earlier member
-matched. Retains fresh 2.0.0's tag-over-date precedence and existing date parsing.
+Independent runtime targeting **fresh 3.0.0**: response-getter `fresh`,
+`preconditionFailed` and `allowsRange`, with HTTP-date parsing and strong/weak
+validator rules. `vfresh/legacy` keeps Express/send's existing header-object,
+Date.parse and cache-control behavior. Current upgrades do not silently alter
+existing 304 handling.
 
-**Evidence and performance:** eight tests include 448 upstream comparisons and
-2,000 generated valid tag lists. The integration gate verifies real 304 and
-forced reload responses. Single tags and dates were close in benchmarks; matching long
-lists improved on Node, but **long lists were 21–33% slower on Bun**. Node's
-no-cache check increased from 27 to 44 ns per call.
-[Protocol references, tests, and full measurements](packages/vfresh/README.md).
+Strict ETag characters, quoted commas, full-list validation and linear scans
+remain. [204 upstream cases](scripts/fresh-conformance/README.md) run on Node and
+Bun; six expected booleans change to preserve those stricter tag rules. No tests
+are excluded. [15 local tests](packages/vfresh/test/fresh.test.cjs), actual HTTP
+callers and fresh archives check both APIs and TypeScript consumers.
+[Separate current/legacy benchmarks](packages/vfresh/README.md#performance)
+replace old shared-process claims. Release and adoption remain pending.
 
 ## vrange-parser
 

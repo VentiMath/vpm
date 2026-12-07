@@ -6,7 +6,7 @@ const accepts = require("vaccepts"),
   proxy = require("vproxy-addr");
 const typeis = require("vtype-is"),
   range = require("vrange-parser"),
-  fresh = require("vfresh");
+  fresh = require("vfresh/legacy");
 const request = (module.exports = Object.create(IncomingMessage.prototype));
 request.header = request.get = function (name) {
   if (!name) throw new TypeError("name argument is required to req.get");

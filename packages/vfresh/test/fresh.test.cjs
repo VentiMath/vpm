@@ -1,7 +1,11 @@
 'use strict';
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const fresh = require('..');
+const entry = process.env.VPM_FRESH_ENTRY || require('node:path').resolve(__dirname,'..');
+const fresh = require(entry + '/legacy.js');
+const current = require(entry);
+const latest = require('./fixtures/fresh-3.0.0.mjs');
+const response = headers => ({getHeader(name) { return headers[name]; }});
 const upstream = require('./fixtures/fresh-2.0.0.cjs');
 const early = 'Wed, 21 Oct 2015 07:28:00 GMT';
 const late = 'Thu, 22 Oct 2015 07:28:00 GMT';
@@ -91,4 +95,68 @@ test('wildcard and tag-list scans stay linear on long space runs', () => {
   assert.equal(fresh({ 'if-none-match': spaces + '*' + spaces }, { etag: '"a"' }), true);
   assert.equal(fresh({ 'if-none-match': '"a"' + spaces + 'x' }, { etag: '"a"' }), false);
   assert.ok(Number(process.hrtime.bigint() - started) / 1e6 < 100, 'long space runs must not backtrack');
+});
+
+test('current API keeps response receivers, precedence, and strong range semantics', () => {
+  const res={etag:'"a"',getHeader(name){return this[name];}};
+  assert.equal(current.fresh({'if-none-match':'W/"a"'},res),true);
+  assert.equal(current.preconditionFailed({'if-match':'W/"a"'},res),true);
+  assert.equal(current.allowsRange({'if-range':'"a"'},res),true);
+  assert.equal(current.allowsRange({'if-range':'W/"a"'},res),false);
+  const date=response({'last-modified':early});
+  assert.equal(current.allowsRange({'if-range':early},date),false);
+  assert.equal(current.allowsRange({'if-range':early},date,{lastModifiedIsStrong:true}),true);
+  assert.equal(current.fresh({'if-none-match':'','if-modified-since':late},date),false);
+  assert.equal(fresh({'if-none-match':'','if-modified-since':late},{'last-modified':early}),true);
+});
+test('current comparisons retain strict ETag characters throughout the whole list', () => {
+  for(const tag of ['"a b"','"a\nb"','"\u007f"','"\u0100"','"a"\n']) {
+    assert.equal(current.fresh({'if-none-match':tag},response({etag:tag})),false);
+    assert.equal(current.preconditionFailed({'if-match':tag},response({etag:tag})),true);
+    assert.equal(current.allowsRange({'if-range':tag},response({etag:tag})),false);
+    assert.equal(current.fresh({'if-none-match':'"a",'+tag},response({etag:'"a"'})),false);
+  }
+});
+test('current date checks use HTTP syntax and keep leap-second ordering', () => {
+  for(const date of ['2015-10-21T07:28:00Z',early+'\n','Wed, 21 Oct 2015 24:00:00 GMT']) {
+    assert.equal(current.fresh({'if-modified-since':date},response({'last-modified':early})),false);
+  }
+  const leap='Sat, 31 Dec 2016 23:59:60 GMT';
+  assert.equal(current.fresh({'if-modified-since':leap},response({'last-modified':leap})),true);
+  assert.equal(current.fresh({'if-modified-since':'Sun, 01 Jan 2017 00:00:00 GMT'},response({'last-modified':leap})),true);
+  assert.equal(current.fresh({'if-modified-since':'Sat, 31 Dec 2016 23:59:59 GMT'},response({'last-modified':leap})),false);
+});
+test('current and legacy cache policy are explicit; wildcard avoids response reads', () => {
+  const headers={'if-none-match':'*','cache-control':'no-cache'};
+  assert.equal(current.fresh(headers,{getHeader(){throw Error('unneeded read');}}),true);
+  assert.equal(fresh(headers,{}),false);
+  assert.equal(current.fresh({'if-none-match':' * '},response({})),false);
+  assert.equal(fresh({'if-none-match':' * '},{}),true);
+});
+test('current API matches generated valid tag and date conditions against fresh 3', () => {
+  const fields=[undefined,'','*','"a"','W/"a"','"a,b"','"b", W/"a"',['"b"','"a"']];
+  for(const condition of fields) for(const tag of [undefined,'"a"','W/"a"','"b"','"a,b"']) {
+    const res=response({etag:tag,'last-modified':early});
+    for(const date of [undefined,early,late]) {
+      const headers={'if-none-match':condition,'if-modified-since':date,'if-match':condition,'if-unmodified-since':date,'if-range':condition};
+      for(const name of ['fresh','preconditionFailed','allowsRange']) assert.equal(current[name](headers,res),latest[name](headers,res),name+JSON.stringify(headers));
+    }
+  }
+});
+
+test('four-digit date cache stays bounded and does not cache the moving RFC850 cutoff', () => {
+  const date=require(entry+'/dates.cjs');
+  for(let i=0;i<1000;i++) {
+    const value=new Date(Date.UTC(2000,0,1,0,0,i)).toUTCString();
+    assert.equal(current.fresh({'if-modified-since':value},response({'last-modified':value})),true);
+  }
+  assert.equal(date('Sat, 01 Jan 2000 00:00:00 GMT'),20000101000000);
+  assert.ok(Number.isNaN(date(undefined)));
+  const NativeDate=global.Date;
+  try {
+    global.Date=class extends NativeDate{constructor(...args){super(...(args.length?args:[Date.UTC(2026,0,1)]));}};
+    assert.equal(date('Friday, 01-Jan-77 00:00:00 GMT'),19770101000000);
+    global.Date=class extends NativeDate{constructor(...args){super(...(args.length?args:[Date.UTC(2027,0,1)]));}};
+    assert.equal(date('Friday, 01-Jan-77 00:00:00 GMT'),20770101000000);
+  } finally {global.Date=NativeDate;}
 });

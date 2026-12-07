@@ -1,96 +1,119 @@
 # vfresh
 
-Conditional HTTP freshness checks for Node.js 24+ and Bun, with no runtime
-dependencies. A counterpart to `fresh` 2.0.0 that parses quoted entity tags and
-handles cache-control directive casing.
-
-## Use
+Independently implemented HTTP validators targeting **fresh 3.0.0**, with no
+runtime package dependencies. Node 24+ and Bun. Not yet released.
 
 ```js
-const fresh = require('vfresh');
-
-fresh({ 'if-none-match': 'W/"a,b"' }, { etag: '"a,b"' }); // true
-fresh({ 'if-none-match': '"a"', 'cache-control': 'NO-CACHE' },
-  { etag: '"a"' }); // false
+import {fresh, preconditionFailed, allowsRange} from 'vfresh';
+// req.headers has lowercase names; res provides getHeader(name).
+if (preconditionFailed(req.headers, res)) { /* return 412 */ }
+else if (fresh(req.headers, res)) { /* return 304 */ }
+else if (allowsRange(req.headers, res)) { /* evaluate Range, if present */ }
 ```
 
-ES modules can use `import fresh from 'vfresh'`. Inputs are ordinary objects with
-lowercase header names, as provided by Node HTTP APIs; this is not the Web Headers
-API. TypeScript declarations accept Node request/response header dictionaries
-without requiring consumers to install Node types.
+CommonJS uses named properties from `require('vfresh')`. Callers must still check
+request method, response status and cache policy and perform range parsing.
 
-## Behavior and improvements
+## Current API
 
-`fresh(requestHeaders, responseHeaders)` returns a boolean. Callers must apply
-request-method and response-status eligibility themselves. A wildcard assumes
-the selected representation exists, matching upstream's calling contract.
+- `fresh(headers, res)` uses weak ETag comparison for If-None-Match, which takes
+  precedence over If-Modified-Since, including an empty string. Without a tag
+  condition, Last-Modified must be at or before the request's HTTP date.
+- `preconditionFailed(headers, res)` checks If-Match with strong comparison
+  before If-Unmodified-Since. A failed tag condition or a newer valid date calls
+  for a 412 on an eligible GET/HEAD response.
+- `allowsRange(headers, res, options?)` permits an absent If-Range or an exact
+  strong ETag match. Date equality is eligible only when the caller explicitly
+  supplies `{lastModifiedIsStrong: true}`. Weak tags never permit a range.
 
-`If-None-Match` takes precedence over `If-Modified-Since`, as in fresh 2.0.0.
-Strong and weak tags compare by opaque value. Without a tag condition, dates use
-the existing `Date.parse` behavior; this package does not introduce strict
-HTTP-date validation.
+`res.getHeader` is called with `res` as its receiver, only when needed. A wildcard
+assumes the representation exists and needs no response header. Repeated tag
+fields accept string arrays; singleton dates/response tags accept one string
+only. Unsupported field values are treated as absent, matching the current API.
+Web `Headers` objects and mixed-case dictionary keys are not this API.
 
-- A tag can contain a comma or backslash without being split incorrectly.
-  Optional spaces/tabs and empty list members are handled.
-- Weak-prefix casing and tag characters are validated. Malformed tags or list
-  members make the result stale, even if an earlier member matched. Unquoted tags
-  are no longer accepted just because both sides contain the same invalid text.
-- `no-cache` is case-insensitive, and directive parsing respects quoted commas.
-  Text inside an unrelated quoted extension does not trigger a reload. Any
-  `no-cache` directive, including one with a value, forces stale under this API.
-- Repeated tag/cache-control fields can be supplied as arrays of strings.
-- Ordinary single-tag comparisons avoid allocating a list. Longer lists are
-  scanned without building an array of tokens.
+HTTP dates accept IMF-fixdate, RFC 850 and asctime syntax, case-insensitive English
+tokens, years from 1900, field ranges and leap-second ordering. RFC 850 applies
+the moving 50-year cutoff through the full date/time. Like fresh 3, this checks
+field ranges, not month-length or weekday consistency, and accepts second 60 in
+any minute. ISO dates and permissive `Date.parse` extensions are not accepted by
+the current API.
 
-Entity-tag handling follows [RFC 9110's entity-tag syntax](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.8.3).
-The weak prefix is case-sensitive; HTTP header dictionary keys must still be
-lowercase. This is a conditional-response helper, not a general cache policy engine.
+## Preserved correctness and compatibility
 
-## Validation and performance
+All APIs preserve VPM's strict entity-tag character checks: quoted spaces,
+controls, DEL and characters above U+00FF make a tag invalid. Valid commas,
+backslashes, empty tags and obs-text bytes work. Invalid trailing list members
+invalidate the entire condition even when an earlier token matches. Scans are
+linear, including long whitespace and malformed inputs.
 
-Eight tests compare 448 ordinary combinations with the pinned upstream source
-and check 2,000 generated valid tag lists against an independent matching model.
-They cover quoted commas, backslashes, weak tags, malformed tails, header arrays,
-date precedence, and cache-control quoting/casing.
+Six upstream acceptance rows intentionally differ because fresh 3 permits tag
+contents VPM rejects: four If-None-Match rows and two If-Range rows. No valid tag
+syntax is excluded and no tests are omitted.
 
-The repository's [integration gate](../../scripts/integration.cjs) aliases this
-package into ventimath's pinned Cloud Functions upgrade target (Functions Framework 5.0.2,
-firebase-functions 7.4.0, Express 5.3.0, send 1.2.1, serve-static 2.2.1) and runs
-real HTTP checks on Node and Bun in CI. It exercises 304 responses, forced reloads,
-quoted-comma tags, and tag/date precedence. The target is fresh 2.0.0 semantics; the
-development dependency `node-mocks-http` still pins fresh 0.5.2 and is not
-aliased.
+The callable **`vfresh/legacy`** entry retains the older request/response-header
+object API for Express/send. It preserves permissive Date.parse semantics,
+empty If-None-Match fallback, whitespace around wildcard `*`, string-array lists
+and case-insensitive `no-cache` directives outside quoted extension values.
+The current API leaves cache policy to its caller; it does not inspect
+Cache-Control. These paths are explicit so a current upgrade does not silently
+change existing HTTP responses.
 
-From the repository root:
+```js
+const fresh = require('vfresh/legacy');
+fresh({'if-none-match':'W/"a,b"'}, {etag:'"a,b"'}); // true
+```
+
+## Verification
+
+[15 focused tests](test/fresh.test.cjs) cover the original compatibility matrix,
+2,000 generated lists, current API cross-checks, invalid syntax, date ordering,
+header getter behavior, linear scans and cache/cutoff behavior. All **204 current acceptance cases**
+pass on Node and Bun with the six documented stricter expectations. The original
+suite also covers real Node header parsing and repeated date fields.
+
+[Verification record](../../scripts/fresh-conformance/verification.json) includes
+actual Express/Functions Framework HTTP callers, unchanged legacy validators,
+fresh npm/Bun archives, ESM/CommonJS entries and TypeScript consumers.
+
+## Performance
 
 ```sh
 node packages/vfresh/bench/compare.cjs
 bun packages/vfresh/bench/compare.cjs
+LEGACY=1 node packages/vfresh/bench/compare.cjs
+LEGACY=1 bun packages/vfresh/bench/compare.cjs
 ```
 
-One local run on October 26, 2026. Cells are **fresh / vfresh**, median nanoseconds
-per call across seven alternating samples of 50,000 calls after warmup. Boolean
-results are consumed. These measurements exclude HTTP I/O and application routing.
+Current and legacy APIs are compared separately against their matching upstream
+versions using isolated processes, four pairs, two same-upstream controls,
+source hashes and untimed output validation. See [current Node](bench/results/node-current.json),
+[current Bun](bench/results/bun-current.json), [legacy Node](bench/results/node-legacy.json),
+[legacy Bun](bench/results/bun-legacy.json) and [historical figures](bench/HISTORY.md).
+The date parser caches at most two four-digit date strings/results. Repeated
+pairs and rotating uncached pairs are measured separately. RFC 850 dates never
+enter the cache because their year interpretation changes with the clock.
+Final median times in nanoseconds per call are **upstream / VPM**:
 
-| Workload | Node 24.22.1 | Bun 1.4.0 |
+| API and case | Node 24 | Bun 1.4.4 |
 | --- | ---: | ---: |
-| Single matching tag | 40 / 39 | 28 / 25 |
-| 32 tags, last matches | 1,358 / 1,103 | 968 / 1,176 |
-| 32 tags, no match | 1,563 / 1,536 | 892 / 1,187 |
-| Cache-Control no-cache | 27 / 44 | 34 / 37 |
-| Modified-since | 366 / 381 | 318 / 319 |
+| Current single tag | 10 / 20 | 12 / 13 |
+| Current 32 tags, last matches | 681 / 1,646 | 470 / 1,306 |
+| Current repeated date pair | 87 / 12 | 47 / 13 |
+| Current rotating uncached date pairs | 91 / 473 | 63 / 461 |
+| Legacy single tag | 23 / 27 | 14 / 14 |
+| Legacy 32 tags, last matches | 1,538 / 1,796 | 744 / 1,285 |
+| Legacy no-cache | 25 / 32 | 23 / 27 |
+| Legacy modified-since | 372 / 368 | 307 / 301 |
 
-Single tags and dates were close. The matching-list case improved on Node, while
-**long lists were 21–33% slower on Bun**. The no-cache case was about 1.6 times
-upstream's time on Node, an increase of roughly 17 ns per call. Correct parsing
-does not imply a universal speedup; results vary by runtime and run.
+Long lists retain character-validation overhead. The current uncached date parser
+also remains slower than upstream's specialized scanner; repeated-date gains do
+not erase that cost. Legacy date timings and Bun single-tag differences were not
+established beyond process/control variation. These are helper-call measurements;
+no application throughput gain is claimed.
 
-## Install and origin
+## Provenance
 
-Run `bun pm pack` here, then `bun add /absolute/path/to/vfresh-0.1.0.tgz` in the
-consumer. This package has not been published by VPM to a registry. Fixtures and
-benchmarks are excluded from its archive.
-
-Derived from [`fresh` 2.0.0](https://github.com/jshttp/fresh/tree/f185ef1376c0337d366f9e35bda92b053983fd81),
-by TJ Holowaychuk and Douglas Christopher Wilson. The source fixture is verified
-against that commit. MIT licensed; notices are preserved in [LICENSE](LICENSE).
+Independent runtime. [PROVENANCE.json](PROVENANCE.json) pins the original
+comparison source and acceptance suite. [LICENSE](LICENSE) retains MIT notices.
+Fixtures, tests and benchmarks are excluded from the package archive.

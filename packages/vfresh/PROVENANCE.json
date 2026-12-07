@@ -1,0 +1,29 @@
+{
+  "license": "MIT",
+  "checkedOn": "2026-12-07",
+  "source": {
+    "package": "fresh",
+    "version": "3.0.0",
+    "gitHead": "388c73ea2bfd40a5d4a9c367f37445b9885e92a6",
+    "tarball": "https://registry.npmjs.org/fresh/-/fresh-3.0.0.tgz",
+    "integrity": "sha512-fy/52mIkHdrocRiOmCKplEWYp3BMt0wW1vNtJPkdX/MNaAIlnD3wqG5z+/pLU5EsUdn2i0HXjjdb0mkGGElK0Q=="
+  },
+  "upstreamTests": {
+    "version": "3.0.0",
+    "revision": "388c73ea2bfd40a5d4a9c367f37445b9885e92a6",
+    "url": "https://codeload.github.com/jshttp/fresh/tar.gz/388c73ea2bfd40a5d4a9c367f37445b9885e92a6",
+    "sha256": "bc4a11aaf285c17e1af5efc989aea61230102f48e007c39c3e3bc800bc22c5e1"
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Current fresh/preconditionFailed/allowsRange response-getter APIs and explicit fresh 2 compatibility with retained strict ETag/cache-control behavior.",
+    "remainingWork": "Consumer release and application adoption are separate."
+  },
+  "runtimeCodeSource": "Independent tag-token parser, HTTP-date field ordering and conditional-request dispatch; legacy cache-directive parser is independently written. Upstream runtime exists only in excluded comparison fixtures.",
+  "verification": {
+    "unitTests": 15,
+    "upstreamTests": 204,
+    "adaptedAssertions": 6,
+    "record": "../../scripts/fresh-conformance/verification.json"
+  }
+}

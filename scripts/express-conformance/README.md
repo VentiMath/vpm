@@ -106,3 +106,6 @@ verified along with the URL encoder.
 
 The independent `vetag` adds 10 tests (671 across 16 files per installed runtime),
 current SHA-256 and explicit legacy tag entries, and both type consumers.
+
+The independent `vfresh` adds 15 tests (686 across 17 files per installed runtime),
+current conditional-response APIs, explicit legacy cache-policy checks and types.

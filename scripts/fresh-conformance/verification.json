@@ -1,0 +1,83 @@
+{
+  "checkedOn": "2026-12-07",
+  "runtimes": {
+    "node": "24.22.1",
+    "bun": "1.4.4"
+  },
+  "upstream": {
+    "version": "3.0.0",
+    "node": 204,
+    "bun": 204,
+    "controlNode": 204,
+    "controlBun": 204,
+    "unadaptedVpmNode": {
+      "pass": 198,
+      "fail": 6
+    },
+    "adaptations": "Four If-None-Match and two If-Range expectations retain VPM strict entity-tag character validation. No tests skipped."
+  },
+  "local": {
+    "node": 15,
+    "bun": 15
+  },
+  "integration": {
+    "node": "passed",
+    "bun": "passed",
+    "http": 246,
+    "frameworkStartup": 6
+  },
+  "express": {
+    "node": {
+      "pass": 1261,
+      "fail": 0,
+      "pending": 0
+    },
+    "bun": {
+      "pass": 1255,
+      "fail": 0,
+      "pending": 6
+    },
+    "note": "Six existing Bun runtime exclusions; no new adaptations."
+  },
+  "archives": {
+    "packages": 40,
+    "installers": [
+      "npm",
+      "bun"
+    ],
+    "frozen": true,
+    "runtimes": [
+      "node",
+      "bun"
+    ],
+    "testsPerRuntimePerInstaller": 686,
+    "files": 17,
+    "types": "TS7 ESM and CommonJS passed",
+    "entries": "Current and legacy ESM/CommonJS passed",
+    "httpAdapters": 9,
+    "chromeDebugComparisons": 19,
+    "mediaArchives": "Node/Bun ESM/CommonJS and TS7 consumers passed"
+  },
+  "benchmarks": {
+    "node-current": "../../packages/vfresh/bench/results/node-current.json",
+    "bun-current": "../../packages/vfresh/bench/results/bun-current.json",
+    "node-legacy": "../../packages/vfresh/bench/results/node-legacy.json",
+    "bun-legacy": "../../packages/vfresh/bench/results/bun-legacy.json"
+  },
+  "performanceNotes": [
+    "Isolated processes, four pairs, two same-upstream controls, source hashes and untimed output validation.",
+    "Bounded two-entry date cache improves repeated current date pairs; uncached pairs remain slower (Node 473 vs 91 ns, Bun 461 vs 63 ns). RFC850 dates are not cached because of their moving year cutoff.",
+    "Full ETag character validation retains long-list overhead. Legacy single-tag medians are Node 27 vs 23 ns and Bun 14 vs 14 ns. No application throughput gain is claimed."
+  ],
+  "sourceHashes": {
+    "packages/vfresh/index.js": "cc63e1d3776a4b3096c32ff1e58710d2f25b2d6abe6be87eb00e5ae6695303aa",
+    "packages/vfresh/legacy.js": "dfd6de538e61d34072a7bd2d0ce778e451e6a0bf41288fc39c62488d5c0c79b9",
+    "packages/vfresh/tags.cjs": "62b270ccf1f28cb6601178db643a7178135761d65c78648339651243c91c8a6e",
+    "packages/vfresh/dates.cjs": "49bf3dc0f8aed502b86d60be765e74c9d3aa6a2ad96600598c133e568e08b603",
+    "packages/vfresh/test/fresh.test.cjs": "bc9b6a9ccb9738bbf5df3807869d4e2e3fe83426628d11443b74384feef5bbf3",
+    "scripts/fresh-conformance/run.cjs": "63345baaf63e69b50d6d930b2a33ca1faa52674abbc5b8de4c4c099a797579ef",
+    "scripts/fresh-conformance/harness.mjs": "fd32d20f73da4f92ed64cdc40efdf82fb6e84df673d32b2f02860bc40d5394cd",
+    "scripts/fresh-conformance/adapt.cjs": "915f2f30a3a8cd13535c921d34a4f21f510af8e5b4b93b705a27d42265352242",
+    "scripts/express-conformance/archives.cjs": "05775b4622cba966d8b46be8f0aff6f5577006ea59a4a44e520706e7d1494209"
+  }
+}
