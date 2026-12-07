@@ -1400,6 +1400,10 @@ jobs:
       - run: npm --prefix scripts/ms-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/ms-conformance/run.cjs --upstream
       - run: node scripts/ms-conformance/run.cjs
+      - run: npm --prefix scripts/debug-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/debug-conformance/run.cjs --upstream
+      - run: node scripts/debug-conformance/run.cjs
+      - run: node scripts/debug-conformance/browser.cjs
       - run: node scripts/send-conformance/run.cjs --upstream
       - run: node scripts/send-conformance/run.cjs
       - run: npm --prefix scripts/serve-static-conformance ci --ignore-scripts --no-audit --no-fund
@@ -2385,6 +2389,9 @@ jobs:
       - run: npm --prefix scripts/ms-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun scripts/ms-conformance/run.cjs --upstream
       - run: bun scripts/ms-conformance/run.cjs
+      - run: npm --prefix scripts/debug-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun scripts/debug-conformance/run.cjs --upstream
+      - run: bun scripts/debug-conformance/run.cjs
       - run: bun scripts/send-conformance/run.cjs --upstream
       - run: bun scripts/send-conformance/run.cjs
       - run: npm --prefix scripts/serve-static-conformance ci --ignore-scripts --no-audit --no-fund

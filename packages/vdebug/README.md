@@ -66,8 +66,10 @@ colors from upstream; it does not change which namespaces are enabled.
 
 The browser adapter retains console/CSS formatting, localStorage persistence
 under `debug`, and tolerance of unavailable storage. It requires the modern
-`performance.now()` API. Browser behavior is tested with controlled console,
-storage, and browser globals; these tests are not a cross-browser visual test.
+`performance.now()` API. Browser behavior is tested with controlled console, storage and browser globals,
+plus 19 paired Chrome console vectors and real storage/filter/extension checks.
+Color capability is exposed as a boolean (upstream can return a truthy regex match).
+This does not establish visual acceptance across all browsers.
 
 ## Improvements and intentional differences
 
@@ -89,7 +91,10 @@ allocates work at configuration time; no memory reduction is claimed.
 ## Validation and performance
 
 Tests compare wildcard results with unchanged `debug` 4.4.3 across exhaustive
-short patterns and 2,000 generated Unicode/punctuation configurations. They also
+short patterns and 2,000 generated Unicode/punctuation configurations, plus 4,096 formatter
+sequences. Twenty focused tests pass on Node and Bun. All 16 upstream cases pass
+with one explicit adaptation: non-string `enable()` input throws under the
+existing VPM contract. See the [conformance record](../../scripts/debug-conformance/README.md). They also
 cover cache invalidation, immutable snapshots, overrides, custom formatters,
 clock changes, Node output, color capabilities, and browser storage/console paths.
 The repository's [integration gate](../../scripts/integration.cjs) aliases this
@@ -102,31 +107,15 @@ through this package. Upstream fixtures are excluded from package archives.
 From the repository root:
 
 ```sh
-node packages/vdebug/bench/compare.cjs
-bun packages/vdebug/bench/compare.cjs
+node packages/vdebug/bench/process.cjs
+bun packages/vdebug/bench/process.cjs
 ```
 
-One local run on October 26, 2026. Cells are **debug / vdebug**, median nanoseconds
-per call across seven samples of 50,000 calls after warmup. Inputs vary, results
-are consumed, and implementation order alternates.
-
-| Workload | Node 24.22.1 | Bun 1.4.0 |
-| --- | ---: | ---: |
-| Prefix wildcard | 56 / 22 | 39 / 24 |
-| Middle wildcard | 91 / 42 | 71 / 36 |
-| Excluded namespace | 100 / 27 | 128 / 22 |
-| Repeated-prefix failure | 3,815 / 462 | 2,476 / 46 |
-| Cached disabled call | 9 / 9 | 51 / 61 |
-| Enabled call, no I/O | 407 / 418 | 263 / 256 |
-| Configure ten patterns | 472 / 1,708 | 499 / 2,797 |
-
-Namespace matching improved in these cases, particularly repeated-prefix misses.
-**Configuration became slower** because it compiles filters. Cached disabled
-calls and enabled-call processing were close on Node; the disabled Bun case was
-slower. Enabled-call measurements use the shared core with a minimal formatting
-adapter and sink, excluding terminal formatting and I/O. These results do not
-establish application throughput, startup, or terminal-writing improvements and
-vary across runs and runtimes.
+The independent runtime is measured in isolated processes with alternating orders,
+controls and source hashes. Matching and enabled calls without I/O take less time
+in the recorded cases; filter compilation still makes configuration slower.
+See the [benchmark record](bench/README.md) for both gains and overhead.
+Historical measurements are kept [separately](bench/HISTORY.md).
 
 ## Install from this repository
 
@@ -136,10 +125,10 @@ In the consuming project's `package.json`:
 ```json
 {
   "dependencies": {
-    "vdebug": "file:/absolute/path/to/vpm/packages/vdebug/vdebug-0.1.0.tgz"
+    "vdebug": "file:/absolute/path/to/vpm/packages/vdebug/vdebug-4.4.3.tgz"
   },
   "overrides": {
-    "vms": "file:/absolute/path/to/vpm/packages/vms/vms-0.1.0.tgz"
+    "vms": "file:/absolute/path/to/vpm/packages/vms/vms-2.1.3.tgz"
   }
 }
 ```
@@ -150,7 +139,10 @@ been published by VPM to a registry.
 
 ## Origin and license
 
-Derived from [`debug` 4.4.3](https://github.com/debug-js/debug/tree/6b2c5fbdb7d414483d9e306ef234acb4cd7ea67c),
-by TJ Holowaychuk and Josh Junon. Upstream source fixtures are verified against
-that commit. MIT licensed; notices are preserved in [LICENSE](LICENSE), including
+Independently implemented for the contract of [`debug` 4.4.3](https://github.com/debug-js/debug/tree/6b2c5fbdb7d414483d9e306ef234acb4cd7ea67c),
+by TJ Holowaychuk and Josh Junon. The logger state, formatter dispatcher and
+adapters are independently implemented; the previously VPM-authored wildcard
+compiler remains. Palette values are compatibility data. Original source fixtures
+are verified against that commit and used only as test controls. See
+[PROVENANCE.json](PROVENANCE.json). MIT licensed; notices are preserved in [LICENSE](LICENSE), including
 separate notices for the test-only upstream `ms` fixture.

@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-06",
+  "package": "vdebug",
+  "target": "debug 4.4.3",
+  "implementation": "independent",
+  "published": false,
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.4.4"
+  ],
+  "unitTests": 20,
+  "upstreamAcceptance": {
+    "tests": 16,
+    "node": "passed",
+    "bun": "passed",
+    "upstreamNode": "passed",
+    "upstreamBun": "passed",
+    "adaptedAssertions": 1,
+    "skippedTests": 0
+  },
+  "generatedComparisons": {
+    "shortPatternNamePairs": 92456,
+    "unicodeConfigurations": 2000,
+    "formatterVectors": 4096
+  },
+  "benchmarks": {
+    "node24": "packages/vdebug/bench/node24-process.json",
+    "bun": "packages/vdebug/bench/bun-process.json",
+    "hashesAndControls": "verified"
+  },
+  "hashes": {
+    "packages/vdebug/common.js": "d4f9ba98177fe4a7296b84feb1c51a0c3f66db17506bd2a47d189dc4c4db1592",
+    "packages/vdebug/node.js": "33a5cc7bc8d9524d62d89171b23dc18e3adfb25a7d2da4989d4b8436e1f1cc8d",
+    "packages/vdebug/browser.js": "e29452faf08b677b9dcfd3a070d860e940a7b967218bb2a09401bbe694de039a",
+    "packages/vdebug/index.js": "66923c52fb641308431454fadbde5ed12c1b4386d32ed094ab7912a6550715cf",
+    "packages/vdebug/test/debug.test.cjs": "88124b3f7806246c1a7c9de37a1937028a689eb076635271a796da3c3216f9cf",
+    "scripts/debug-conformance/run.cjs": "182a6e5966e4794325e719456e8974c6b9b1efde96b7460f84f37d7938ae17e7"
+  },
+  "upstreamDifference": "enable(true) throws TypeError; pre-existing VPM strict-input contract. All other original assertions unchanged.",
+  "fixturePortability": "Sinon 14 cannot spy on Bun accessor util.formatWithOptions; runtime.cjs exposes the identical native function as a writable data property for both control and VPM. No production shim.",
+  "browser": {
+    "pairedConsoleVectors": 19,
+    "otherChecks": "Chrome localStorage startup/save/load/clear, filters, inherited sink and color capability; also run from each installed archive",
+    "normalization": "elapsed suffix and truthy upstream color capability; no console content or CSS argument adaptations"
+  },
+  "express": {
+    "node": {
+      "runtime": "v24.22.1",
+      "target": "vexpress",
+      "suites": 566,
+      "tests": 1261,
+      "passes": 1261,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T03:39:07.443Z",
+      "end": "2026-12-07T03:39:09.639Z",
+      "duration": 2196
+    },
+    "bun": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "vexpress",
+      "suites": 566,
+      "tests": 1261,
+      "passes": 1255,
+      "pending": 6,
+      "failures": 0,
+      "start": "2026-12-07T03:40:33.557Z",
+      "end": "2026-12-07T03:40:36.633Z",
+      "duration": 3076
+    },
+    "firstBunRun": {
+      "passes": 1254,
+      "pending": 6,
+      "failures": 1,
+      "case": "express.urlencoded() with type option when a function should parse when truthy value returned",
+      "message": "expected 200 OK, got 404 Not Found",
+      "resolution": "Unmodified suite passed on rerun. Transient cause not established; no implementation or test change."
+    }
+  },
+  "offlineIntegration": {
+    "node": "passed",
+    "bun": "passed",
+    "httpChecks": 246,
+    "frameworkStartupChecks": 6,
+    "fullSdkGate": true
+  },
+  "archives": {
+    "packageCount": 40,
+    "testsPerInstalledRuntime": 596,
+    "installations": [
+      "npm fresh + ci",
+      "Bun fresh + frozen"
+    ],
+    "types": "TS7 installed consumer checks passed",
+    "browser": "passed from both installed copies",
+    "msFiles": 6,
+    "debugFiles": 9
+  }
+}

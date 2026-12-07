@@ -83,5 +83,10 @@ retained alongside the unchanged upstream control that also reproduced it.
 
 The independent `vsend` delivery runtime is included in these exact archives. Its
 30 focused HTTP/lifecycle tests and installed types join the existing regression
-suites, along with 19 vserve-static cases, bringing each installed-runtime run to 566 cases. Its separate
+suites, along with 19 vserve-static cases, bringing that installed-runtime run to 566 cases. The independent `vms` and
+`vdebug` follow-up adds 30 tests, for 596 total, plus both type consumers and
+Chrome console/storage checks from each installed archive. Its separate
 [139-case upstream gate](../send-conformance/README.md) runs on Node and Bun.
+
+Install `scripts/debug-conformance` dependencies before running the archive gate;
+its browser fixture compares the installed logger against debug 4.4.3.

@@ -3,8 +3,9 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 const path = require('node:path');
 const util = require('node:util');
-const setup = require('../common');
-const ms = require('../../vms');
+const base = process.env.VPM_DEBUG_ENTRY || path.join(__dirname, '..');
+const setup = require(path.join(base, 'common.js'));
+const ms = require('node:module').createRequire(path.join(base, 'package.json'))('vms');
 const load = require('./load.cjs');
 const originalMs = require('./fixtures/ms-2.1.3.cjs');
 const fixture = name => path.join(__dirname, 'fixtures/debug-4.4.3', name);
@@ -124,7 +125,7 @@ test('extend preserves the parent sink and supports custom delimiters', () => {
 });
 test('elapsed time stays positive across a backwards wall-clock change', () => {
   let monotonic = 0, wall = 10000;
-  const custom = load(path.join(__dirname, '../common.js'), { vms: ms }, {
+  const custom = load(path.join(base, 'common.js'), { vms: ms }, {
     performance: { now: () => monotonic }, Date: { now: () => wall },
   })(environment());
   custom.enable('*'); const log = custom('clock'); log();
@@ -147,7 +148,7 @@ test('invalid configuration fails without changing the previous filters', () => 
 
 test('Node output and inspection match upstream with colors and dates disabled', () => {
   const globals = { process: { env: { DEBUG: '*', DEBUG_HIDE_DATE: '1', DEBUG_COLORS: '0' }, stderr: { fd: 2 } } };
-  const debug = load(path.join(__dirname, '../node.js'), { './common': setup }, globals);
+  const debug = load(path.join(base, 'node.js'), { './common': setup }, globals);
   const original = load(fixture('node.js'), { './common': originalSetup }, globals);
   const actual = [], expected = [];
   const log = debug('app'), old = original('app');
@@ -163,7 +164,7 @@ test('Node uses built-in terminal color detection without loading supports-color
   const globals = { process: { env: { DEBUG: '*', DEBUG_COLORS: '1' }, stderr: {
     fd: 2, hasColors(depth) { loaded.push(depth); return depth === 256; },
   } } };
-  const debug = load(path.join(__dirname, '../node.js'), { './common': setup }, globals);
+  const debug = load(path.join(base, 'node.js'), { './common': setup }, globals);
   assert.deepEqual(loaded, [256]); assert.ok(debug.colors.length > 6);
   const log = debug('color'), calls = []; log.log = (...args) => calls.push(args);
   log('message'); assert.match(calls[0][0], /\x1b\[38;5;/);
@@ -176,7 +177,7 @@ test('browser adapter retains storage, CSS colors, JSON formatting, and console 
     navigator: { userAgent: 'AppleWebKit/537.36' },
     console: { debug(...args) { calls.push(args); } },
   };
-  const debug = load(path.join(__dirname, '../browser.js'), { './common': setup }, globals);
+  const debug = load(path.join(base, 'browser.js'), { './common': setup }, globals);
   const log = debug('web:http'); assert.equal(log.enabled, true);
   log('value %j', { x: 1 });
   assert.match(calls[0][0], /web:http.*value \{"x":1\}/);
@@ -185,15 +186,40 @@ test('browser adapter retains storage, CSS colors, JSON formatting, and console 
   debug.enable('new:*'); assert.equal(stored.get('debug'), 'new:*');
 });
 test('browser loading tolerates unavailable storage', () => {
-  const debug = load(path.join(__dirname, '../browser.js'), { './common': setup }, { process: undefined, console: { log() {} } });
+  const debug = load(path.join(base, 'browser.js'), { './common': setup }, { process: undefined, console: { log() {} } });
   debug.enable('app'); assert.equal(debug.enabled('app'), true); debug.disable();
 });
 test('browser starts disabled with empty storage and exposes boolean color support', () => {
-  const debug = load(path.join(__dirname, '../browser.js'), { './common': setup }, {
+  const debug = load(path.join(base, 'browser.js'), { './common': setup }, {
     process: undefined, console: { log() {} },
     localStorage: { getItem() { return null; }, removeItem() {}, setItem() {} },
   });
   assert.equal(debug.load(), undefined);
   assert.equal(debug('app').enabled, false);
   assert.equal(debug.useColors(), false);
+});
+
+
+test('argument dispatch agrees with upstream for generated formatter and percent sequences', () => {
+  const actual = setup(environment()), expected = originalSetup(environment());
+  const a = actual('format'), b = expected('format'); a.enabled = b.enabled = true;
+  actual.formatters.h = expected.formatters.h = value => '[' + String(value) + ']';
+  let left, right; a.log = (...args) => {left = args;}; b.log = (...args) => {right = args;};
+  const pieces = ['literal', '%s', '%h', '%%', '%', '%1', '%O', '%c'];
+  for (let i = 0; i < 4096; i++) {
+    let x = i, format = '';
+    for (let j = 0; j < 4; j++) {format += pieces[x % pieces.length]; x = Math.floor(x / pieces.length);}
+    a(format, 12, 'text', {x: 1}); b(format, 12, 'text', {x: 1});
+    assert.deepEqual(left, right, format);
+  }
+});
+
+test('browser initialization persists an uppercase storage setting through the same adapter', () => {
+  const saved = new Map([['DEBUG', 'startup:*']]); let writes = 0;
+  const debug = load(path.join(base, 'browser.js'), {'./common': setup}, {
+    process: undefined, console: {log() {}},
+    localStorage: {getItem: key => saved.get(key), setItem(key, value) {writes++; saved.set(key, value);}, removeItem: key => saved.delete(key)},
+  });
+  assert.equal(debug('startup:log').enabled, true);
+  assert.equal(saved.get('debug'), 'startup:*'); assert.equal(writes, 1);
 });

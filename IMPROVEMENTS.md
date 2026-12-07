@@ -481,7 +481,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vescape-html](packages/vescape-html) | escape-html 1.0.3 | Skips long unchanged spans while preserving the exact escaping and coercion contract. |
 | [vstatuses](packages/vstatuses) | statuses 2.0.2 | Strict numeric strings, immutable status data, and prototype-free dictionaries. |
 | [vms](packages/vms) | ms 2.1.3 | Independent bounded duration scanner and formatter; preserves symmetric negative rounding, consistent plurals, and non-coercing errors. |
-| [vdebug](packages/vdebug) | debug 4.4.3 | Compiled namespace filters, monotonic elapsed timing, coherent filter snapshots, and native terminal color detection. |
+| [vdebug](packages/vdebug) | debug 4.4.3 | Independent logger and environment adapters, preserving compiled filters, monotonic elapsed timing, coherent snapshots and native terminal color detection. |
 | [vfinalhandler](packages/vfinalhandler) | finalhandler 2.1.1 | Once-only responses, checks after request draining, consistent HTTP framing, integer statuses, and copied error-header arrays. |
 | [vhttp-errors](packages/vhttp-errors) | http-errors 2.0.1 | Five runtime dependencies reduced to one, integer statuses, own-property copying, subclass preservation, and one factory stack capture. |
 | [vetag](packages/vetag) | etag 1.8.1 | Compatible native one-shot hashing, byte-array views, exact bigint metadata, and validated stat inputs. |
@@ -3950,16 +3950,20 @@ behavior. Direct filter mutation is unsupported. Invalid types fail explicitly;
 enabled overrides accept boolean/null. Elapsed time is monotonic, color detection
 can differ, and private upstream `src/*` imports are not exported.
 
-**Performance tradeoff:** matching was faster in the recorded cases, including
-large gains for repeated-prefix failures. Configuration was slower because it
-compiles filters. Cached disabled calls were close on Node and slower in the Bun
-sample; enabled calls without I/O were similar. No application throughput or
-memory reduction is claimed.
+**Independent implementation:** logger state, percent-token dispatch and both
+terminal/browser adapters are now independently written. Existing VPM-owned
+wildcard compilation is retained. Palette values remain compatibility data.
 
-**Evidence:** [matcher, lifecycle, Node, and browser tests](packages/vdebug/test/debug.test.cjs),
-[benchmark](packages/vdebug/bench/compare.cjs), and
-[full measurements and runtime notes](packages/vdebug/README.md#validation-and-performance).
-The integration gate exercises all three replacements under Node and Bun.
+**Performance tradeoff:** isolated-process measurements retain matching gains,
+and enabled calls without I/O take about 35–36% less time. Ten-pattern
+configuration still costs 73% more on Node and 264% more on Bun. No application
+throughput, terminal I/O or memory improvement is claimed.
+
+**Evidence:** [focused tests](packages/vdebug/test/debug.test.cjs),
+[16 upstream cases and real Chrome checks](scripts/debug-conformance/README.md), and
+[isolated measurements](packages/vdebug/bench/README.md). Non-string `enable()`
+rejection is the sole upstream assertion adaptation. The complete HTTP/SDK
+integration gate exercises the rewritten helpers under Node and Bun.
 
 ## vhttp-errors
 

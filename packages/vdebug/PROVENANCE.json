@@ -1,0 +1,39 @@
+{
+  "license": "MIT",
+  "checkedOn": "2026-12-06",
+  "source": {
+    "package": "debug",
+    "version": "4.4.3",
+    "gitHead": "6b2c5fbdb7d414483d9e306ef234acb4cd7ea67c",
+    "tarball": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+    "integrity": "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA=="
+  },
+  "upstreamTests": {
+    "archive": "../../scripts/debug-conformance/debug-4.4.3.tar.gz",
+    "version": "4.4.3",
+    "revision": "6b2c5fbdb7d414483d9e306ef234acb4cd7ea67c",
+    "url": "https://codeload.github.com/debug-js/debug/tar.gz/6b2c5fbdb7d414483d9e306ef234acb4cd7ea67c",
+    "sha256": "7508412542775e737ba1187254458c1bca80ebe826684b62144f5716d0c6de92"
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Namespace logging, compiled literal wildcard filters, formatter dispatch, Node terminal and browser console/storage adapters.",
+    "remainingWork": "Consumer release and application adoption are separate; remaining HTTP helpers and Functions Framework still include retained runtime."
+  },
+  "runtimeCodeSource": "Independent logger state, percent-token dispatcher and environment adapters; preserves the previously VPM-authored wildcard compiler. Palette values are compatibility data from debug 4.4.3; upstream runtime is only a test control.",
+  "intentionalDifferences": [
+    "Readonly filter snapshots and strict input types.",
+    "Monotonic elapsed time; wall-clock prev/curr retained.",
+    "Native terminal capabilities replace optional supports-color."
+  ],
+  "verification": {
+    "unitTests": 20,
+    "upstreamTests": 16,
+    "adaptedAssertions": 1,
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "record": "../../scripts/debug-conformance/verification.json"
+  }
+}
