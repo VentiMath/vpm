@@ -16,6 +16,7 @@ try{
   if(name==='vencodeurl')assert.deepEqual(result.files.map(f=>f.path).sort(),['LICENSE','PROVENANCE.json','README.md','index.d.ts','index.js','index.mjs','legacy.js','legacy.d.ts','package.json'].sort());
   if(name==='vescape-html')assert.deepEqual(result.files.map(f=>f.path).sort(),['LICENSE','PROVENANCE.json','README.md','index.d.ts','index.js','package.json'].sort());
   if(name==='vetag')assert.deepEqual(result.files.map(f=>f.path).sort(),['LICENSE','PROVENANCE.json','README.md','core.cjs','index.d.ts','index.js','index.mjs','legacy.js','legacy.d.ts','package.json'].sort());
+  if(name==='von-finished')assert.deepEqual(result.files.map(f=>f.path).sort(),['LICENSE','PROVENANCE.json','README.md','index.d.ts','index.js','package.json'].sort());
   if(name==='vee-first')assert.deepEqual(result.files.map(f=>f.path).sort(),['LICENSE','PROVENANCE.json','README.md','index.d.ts','index.js','package.json'].sort());
   if(name==='vfresh')assert.deepEqual(result.files.map(f=>f.path).sort(),['LICENSE','PROVENANCE.json','README.md','tags.cjs','dates.cjs','index.d.ts','index.js','index.mjs','legacy.js','legacy.d.ts','package.json'].sort());
   if(name==='vhttp-errors')assert.deepEqual(result.files.map(f=>f.path).sort(),['LICENSE','PROVENANCE.json','README.md','index.d.ts','index.js','package.json'].sort());
@@ -51,25 +52,26 @@ try{
   const freshEntry=path.dirname(require('node:module').createRequire(sendEntry+'/package.json').resolve('vfresh'));
   const finishedEntry=path.dirname(require('node:module').createRequire(sendEntry+'/package.json').resolve('von-finished'));
   const firstEntry=path.dirname(require('node:module').createRequire(finishedEntry+'/package.json').resolve('vee-first'));
-  const env={VPM_FIRST_ENTRY:firstEntry,VPM_FRESH_ENTRY:freshEntry,VPM_ETAG_ENTRY:etagEntry,VPM_ESCAPE_HTML_ENTRY:escapeEntry,VPM_ENCODEURL_ENTRY:encodeEntry,VPM_HTTP_ERRORS_ENTRY:errorEntry,VPM_STATUSES_ENTRY:statusEntry,VPM_MS_ENTRY:msEntry,VPM_DEBUG_ENTRY:debugEntry,VPM_STATIC_ENTRY:staticEntry,VPM_SEND_ENTRY:sendEntry,VPM_PARSEURL_ENTRY:parseEntry,VPM_EXPRESS_ENTRY:dir+'/node_modules/vexpress',VPM_ROUTER_ENTRY:dir+'/node_modules/vrouter',VPM_PATH_REGEXP_ENTRY:pathEntry};
+  const env={VPM_FINISHED_ENTRY:finishedEntry,VPM_FIRST_ENTRY:firstEntry,VPM_FRESH_ENTRY:freshEntry,VPM_ETAG_ENTRY:etagEntry,VPM_ESCAPE_HTML_ENTRY:escapeEntry,VPM_ENCODEURL_ENTRY:encodeEntry,VPM_HTTP_ERRORS_ENTRY:errorEntry,VPM_STATUSES_ENTRY:statusEntry,VPM_MS_ENTRY:msEntry,VPM_DEBUG_ENTRY:debugEntry,VPM_STATIC_ENTRY:staticEntry,VPM_SEND_ENTRY:sendEntry,VPM_PARSEURL_ENTRY:parseEntry,VPM_EXPRESS_ENTRY:dir+'/node_modules/vexpress',VPM_ROUTER_ENTRY:dir+'/node_modules/vrouter',VPM_PATH_REGEXP_ENTRY:pathEntry};
   for(const runtime of ['node','bun']){
    run(runtime,['entries.mjs'],dir);
    run(runtime,['statuses.mjs'],dir);
    run(runtime,['encodeurl.mjs'],dir);
    run(runtime,['etag.mjs'],dir);
    run(runtime,['fresh.mjs'],dir);
+   run(runtime,['--input-type=module','-e',`import finished from ${JSON.stringify(finishedEntry+'/index.js')};import {createRequire} from 'node:module';import assert from 'node:assert/strict';assert.equal(finished,createRequire(import.meta.url)(${JSON.stringify(finishedEntry)}));assert.equal(finished.isFinished({writableEnded:true}),true);`],dir);
    run(runtime,['--input-type=module','-e',`import first from ${JSON.stringify(firstEntry+'/index.js')};import {createRequire} from 'node:module';import assert from 'node:assert/strict';assert.equal(first,createRequire(import.meta.url)(${JSON.stringify(firstEntry)}));const h=first([]);h.cancel();`],dir);
    run(runtime,['escape-html.mjs'],dir);
    if(process.argv.includes('--acceptance'))process.stdout.write(run(runtime,[__dirname+'/run.cjs'],dir,env));
    process.stdout.write(run(runtime,[__dirname+'/callers.cjs'],dir,env));
    if(process.argv.includes('--acceptance'))process.stdout.write(run(runtime,[root+'/scripts/router-conformance/run.cjs','--current'],dir,env));
-   process.stdout.write(run(runtime,[runtime==='node'?'--test':'test',root+'/packages/vrouter/test/router.test.cjs',root+'/packages/vexpress/test/express.test.cjs',root+'/packages/vexpress/test/startup.test.cjs',root+'/packages/vpath-to-regexp/test/path.test.cjs',root+'/packages/vpath-to-regexp/test/upstream.test.cjs',root+'/packages/vparseurl/test/parse.test.cjs',root+'/packages/vparseurl/test/upstream.test.cjs',root+'/packages/vsend/test/send.test.cjs',root+'/packages/vserve-static/test/static.test.cjs',root+'/packages/vms/test/ms.test.cjs',root+'/packages/vdebug/test/debug.test.cjs',root+'/packages/vstatuses/test/status.test.cjs',root+'/packages/vhttp-errors/test/errors.test.cjs',root+'/packages/vencodeurl/test/encode.test.cjs',root+'/packages/vescape-html/test/escape.test.cjs',root+'/packages/vetag/test/etag.test.cjs',root+'/packages/vfresh/test/fresh.test.cjs',root+'/packages/vee-first/test/first.test.cjs'],dir,env));
+   process.stdout.write(run(runtime,[runtime==='node'?'--test':'test',root+'/packages/vrouter/test/router.test.cjs',root+'/packages/vexpress/test/express.test.cjs',root+'/packages/vexpress/test/startup.test.cjs',root+'/packages/vpath-to-regexp/test/path.test.cjs',root+'/packages/vpath-to-regexp/test/upstream.test.cjs',root+'/packages/vparseurl/test/parse.test.cjs',root+'/packages/vparseurl/test/upstream.test.cjs',root+'/packages/vsend/test/send.test.cjs',root+'/packages/vserve-static/test/static.test.cjs',root+'/packages/vms/test/ms.test.cjs',root+'/packages/vdebug/test/debug.test.cjs',root+'/packages/vstatuses/test/status.test.cjs',root+'/packages/vhttp-errors/test/errors.test.cjs',root+'/packages/vencodeurl/test/encode.test.cjs',root+'/packages/vescape-html/test/escape.test.cjs',root+'/packages/vetag/test/etag.test.cjs',root+'/packages/vfresh/test/fresh.test.cjs',root+'/packages/vee-first/test/first.test.cjs',root+'/packages/von-finished/test/finished.test.cjs'],dir,env));
   }
   process.stdout.write(run('node',[root+'/scripts/debug-conformance/browser.cjs'],dir,env));
-  for(const name of ['vexpress','vrouter','vpath-to-regexp','vparseurl','vsend','vserve-static','vms','vdebug','vstatuses','vhttp-errors','vencodeurl','vescape-html','vetag','vfresh','vee-first']){
+  for(const name of ['vexpress','vrouter','vpath-to-regexp','vparseurl','vsend','vserve-static','vms','vdebug','vstatuses','vhttp-errors','vencodeurl','vescape-html','vetag','vfresh','vee-first','von-finished']){
    const text=fs.readFileSync(root+'/packages/'+name+'/test/types.ts','utf8').replace(/(['"])\.\.\/legacy\1/g,JSON.stringify(name+'/legacy')).replace(/(['"])\.\.\1/g,JSON.stringify(name));fs.writeFileSync(dir+'/'+name+'.cts',text);
   }
-  const platform=require('../platform-types.cjs'),config=platform.configuration(['vexpress','vrouter','vpath-to-regexp','vparseurl','vsend','vserve-static','vms','vdebug','vstatuses','vhttp-errors','vencodeurl','vescape-html','vetag','vfresh','vee-first'].map(name=>dir+'/'+name+'.cts'));platform.clean(platform.compile(config));
+  const platform=require('../platform-types.cjs'),config=platform.configuration(['vexpress','vrouter','vpath-to-regexp','vparseurl','vsend','vserve-static','vms','vdebug','vstatuses','vhttp-errors','vencodeurl','vescape-html','vetag','vfresh','vee-first','von-finished'].map(name=>dir+'/'+name+'.cts'));platform.clean(platform.compile(config));
  }
  console.log(Object.keys(archives).length+' VPM HTTP archives: fresh/frozen npm+Bun, both runtime regression suites and real caller adapters, ESM/CJS identity and TS7 consumers pass.');
 }finally{fs.rmSync(temporary,{recursive:true,force:true});}

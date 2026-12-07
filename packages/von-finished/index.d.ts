@@ -15,6 +15,7 @@ declare namespace onFinished {
   interface MessageState {
     socket?: Socket | null;
     finished?: boolean;
+    writableEnded?: boolean;
     complete?: boolean;
     readable?: boolean;
     upgrade?: boolean;

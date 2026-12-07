@@ -5,7 +5,7 @@ const { AsyncLocalStorage } = require('node:async_hooks');
 const { EventEmitter } = require('node:events');
 const http = require('node:http');
 const test = require('node:test');
-const onFinished = require('..');
+const onFinished = require(process.env.VPM_FINISHED_ENTRY || '..');
 
 function outgoing(withSocket = true) {
   const message = new EventEmitter();
@@ -351,4 +351,62 @@ test('real client disconnect completes an unfinished server response', { timeout
     await completion;
   });
   assert.deepEqual(observed, { error: null, finished: false });
+});
+
+test('writableEnded takes precedence without reading deprecated finished', () => {
+  for (const ended of [true, false]) {
+    const message = {writableEnded: ended, socket: {writable:true}, get finished() { throw Error('deprecated getter'); }};
+    assert.equal(onFinished.isFinished(message), ended);
+  }
+  assert.equal(onFinished.isFinished({writableEnded:undefined, finished:true}), true);
+  assert.equal(onFinished.isFinished({writableEnded:'not boolean', finished:false}), false);
+  assert.equal(onFinished.isFinished({writableEnded:false, finished:true}), false);
+});
+
+test('writableEnded messages defer already-ended callbacks and observe pending ones', async () => {
+  const message = outgoing(); message.writableEnded = false; message.finished = true;
+  let count = 0;
+  onFinished(message, () => { count++; });
+  assert.equal(count, 0); message.emit('finish'); assert.equal(count, 1); assertClean(message);
+  message.writableEnded = true; message.finished = false;
+  await new Promise(resolve => onFinished(message, () => { count++; resolve(); }));
+  assert.equal(count, 2); assertClean(message);
+});
+
+test('async resources are destroyed for every callback after a throwing callback', async () => {
+  const {createHook, AsyncResource} = require('node:async_hooks');
+  const release = AsyncResource.prototype.emitDestroy, released = new Set();
+  AsyncResource.prototype.emitDestroy = function() { released.add(this); return release.call(this); };
+  const created = [], destroyed = new Set();
+  const hook = createHook({init(id, type) { if (type === 'von-finished') created.push(id); }, destroy(id) { destroyed.add(id); }}).enable();
+  try {
+    const message = outgoing();
+    onFinished(message, () => { throw Error('listener failed'); });
+    onFinished(message, () => assert.fail('later callback'));
+    assert.throws(() => message.emit('finish'), /listener failed/);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(released.size, 2);
+    // Bun preserves AsyncLocalStorage but does not deliver low-level init/destroy hooks.
+    if (!process.versions.bun) { assert.equal(created.length, 2); for (const id of created) assert(destroyed.has(id)); }
+    assertClean(message);
+  } finally { hook.disable(); AsyncResource.prototype.emitDestroy = release; }
+});
+
+test('failed registration releases resources and unrelated subsequent registration works', async () => {
+  const {createHook, AsyncResource} = require('node:async_hooks');
+  const release = AsyncResource.prototype.emitDestroy, released = new Set();
+  AsyncResource.prototype.emitDestroy = function() { released.add(this); return release.call(this); };
+  const created = [], destroyed = new Set();
+  const hook = createHook({init(id, type) { if (type === 'von-finished') created.push(id); }, destroy(id) { destroyed.add(id); }}).enable();
+  try {
+    const message = outgoing();
+    message.on('newListener', name => { if (name === 'finish') throw Error('registration failed'); });
+    assert.throws(() => onFinished(message, () => assert.fail('aborted')), /registration failed/);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(released.size, 1);
+    if (!process.versions.bun) { assert.equal(created.length, 1); assert(destroyed.has(created[0])); }
+    assertClean(message);
+    message.removeAllListeners('newListener'); let count = 0;
+    onFinished(message, () => { count++; }); message.emit('finish'); assert.equal(count, 1); assertClean(message);
+  } finally { hook.disable(); AsyncResource.prototype.emitDestroy = release; }
 });

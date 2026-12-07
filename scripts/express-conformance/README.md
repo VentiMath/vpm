@@ -113,3 +113,7 @@ current conditional-response APIs, explicit legacy cache-policy checks and types
 The independent `vee-first` adds 26 tests (712 across 18 files), including generated
 event races, throwing removal hooks and rollback. Installed ESM/CommonJS identity
 and declarations join its unchanged upstream acceptance suite.
+
+The independent `von-finished` adds 29 lifecycle tests, for **741 tests across
+19 files per installed runtime**. Current writableEnded behavior, async-context
+cleanup, actual sockets and declaration consumers are included.

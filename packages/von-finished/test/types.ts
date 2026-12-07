@@ -29,3 +29,6 @@ onFinished(response);
 onFinished(response, 'callback');
 // @ts-expect-error Pending messages must provide EventEmitter methods.
 onFinished({ finished: false }, () => {});
+
+const modern: boolean | undefined = onFinished.isFinished({writableEnded:false, finished:true});
+void modern;

@@ -1,0 +1,88 @@
+{
+  "checkedOn": "2026-12-07",
+  "runtimes": {
+    "node": "24.22.1",
+    "bun": "1.4.4"
+  },
+  "upstream": {
+    "version": "2.4.2",
+    "node": 45,
+    "bun": 45,
+    "controlNode": 45,
+    "controlBun": 45,
+    "adaptations": 0,
+    "skipped": 0
+  },
+  "local": {
+    "node": 29,
+    "bun": 29,
+    "firstEventTests": 26,
+    "resourceDisposal": "emitDestroy observed on both runtimes; low-level init/destroy notifications also verified on Node. Bun does not deliver those low-level notifications."
+  },
+  "integration": {
+    "node": "passed",
+    "bun": "passed",
+    "http": 246,
+    "frameworkStartup": 6
+  },
+  "archives": {
+    "packages": 40,
+    "installers": [
+      "npm",
+      "bun"
+    ],
+    "frozen": true,
+    "runtimes": [
+      "node",
+      "bun"
+    ],
+    "testsPerRuntimePerInstaller": 741,
+    "files": 19,
+    "types": "TS7 passed",
+    "entries": "ESM and CommonJS identity passed",
+    "httpAdapters": 9,
+    "chromeDebugComparisons": 19
+  },
+  "express": {
+    "node": {
+      "pass": 1261,
+      "fail": 0,
+      "pending": 0
+    },
+    "bun": {
+      "pass": 1255,
+      "fail": 0,
+      "pending": 6
+    },
+    "note": "Six pre-existing Bun runtime exclusions, unchanged.",
+    "initialBunRun": {
+      "pass": 1253,
+      "pending": 6,
+      "failures": [
+        {
+          "case": "express.json() with strict option when undefined should 400 on primitives",
+          "error": "socket hang up"
+        },
+        {
+          "case": "res .jsonp(object) should allow []",
+          "error": "expected Content-Type text/javascript; charset=utf-8, got text/plain;charset=utf-8"
+        }
+      ]
+    },
+    "followUp": "Unchanged upstream control and VPM rerun both passed 1255 with the same six exclusions. Final VPM run after the late-registration cleanup fix also passed 1255. The two initial failures did not reproduce; no assertion was weakened."
+  },
+  "benchmarks": {
+    "node": "../../packages/von-finished/bench/results/node.json",
+    "bun": "../../packages/von-finished/bench/results/bun.json",
+    "note": "Node eight-callback completion: 710 vs 1000 ns, established beyond control/process spread. Other differences unestablished. First-event cancellation on Bun has a measured 6 ns overhead, recorded in that package."
+  },
+  "sourceHashes": {
+    "packages/von-finished/index.js": "06f66153df6de7381ae015dec611a7cf8f32f2cc779b0114cb0c15d666fe68a3",
+    "packages/von-finished/index.d.ts": "355a7dcd660c10d88fad666f94a5d613fcd22b81a92a6cd0c1fdff98f0a99f28",
+    "packages/von-finished/test/finished.test.cjs": "ba0e78319ec8cebced6466a997c3a1af138a98bf1b21d0b4740b3fb948d2b333",
+    "packages/vee-first/index.js": "1f0df8e1feea8d59f42fc27e65b120e06a3c23c92c699301d098225333664b88",
+    "scripts/event-lifecycle-conformance.cjs": "1800b1c0e25a465402de9f007aa1e3de7f5b97f130daeb0e8febcfe7a22eb83e",
+    "scripts/on-finished-conformance/run.cjs": "d3f2d500396b4415c8bd7cbc0e17f19b16e9233afc1b2db620a0b5a296748420",
+    "scripts/express-conformance/archives.cjs": "bd867d2dd2ce10d2c404ffb5a9474acffa7d7cc59e3a6baed071485033b92f98"
+  }
+}

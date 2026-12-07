@@ -475,7 +475,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vipaddr](packages/vipaddr) | ipaddr.js 1.9.1 / 2.5.0 | Single-pass parsing, bounded integer CIDR matching, isolated address state, direct mapped conversion, and preservation of IPv4-compatible IPv6 bits. |
 | [vforwarded](packages/vforwarded) | forwarded 0.2.0 | Correct tab whitespace, a single output array, snapshotted request fields, own-header lookup, and explicit invalid-input errors. |
 | [vee-first](packages/vee-first) | ee-first 1.1.1 | Once-only event dispatch, registration rollback, and cleanup under reentrant event hooks. |
-| [von-finished](packages/von-finished) | on-finished 2.4.1 | Private callback queues, async resources released after dispatch, and more reliable socket-listener cleanup. |
+| [von-finished](packages/von-finished) | on-finished 2.4.2 | Private callback queues, async resources released after dispatch, and more reliable socket-listener cleanup. |
 | [vparseurl](packages/vparseurl) | parseurl 1.3.3 | Private caches, frozen-request support, cache keys isolated from mutable results, and explicit invalidation. |
 | [vencodeurl](packages/vencodeurl) | encodeurl 3.0.1 | Independent bounded-run URL encoder; named current API, explicit HTTP compatibility entry and large-input acceptance. |
 | [vescape-html](packages/vescape-html) | escape-html 1.0.3 | Independent table-driven entity encoding and literal-span search; full output/coercion differential checks and installed HTTP callers. |
@@ -3786,25 +3786,21 @@ application adoption remain separate.
 
 ## von-finished
 
-**Reliability and isolation:** uses `vee-first` for event selection and cleanup.
-Callback queues live in a `WeakMap` instead of a message's `__onFinished` field.
-As in `on-finished` 2.4, each queued callback runs in its own registration-time
-`AsyncResource`; those resources are now released after dispatch. Finishing
-before socket assignment removes the waiting socket listener. The first callback
-is queued before subscription hooks can complete the message, and failed
-registration rolls back subscriptions. Obsolete Node.js 0.8 socket patches and
-runtime fallbacks have been removed.
+Independent HTTP completion runtime targeting **on-finished 2.4.2**. A WeakMap
+owns per-message completion coordinators; linked callback queues preserve each
+registration's async context. Resources are destroyed on success, exceptions and
+registration rollback. Uses independent vee-first event races, retains deferred
+socket cleanup, and now prefers writableEnded over deprecated finished, as current
+upstream does. The callback API, tri-state state query, error propagation and
+upstream upgrade/CONNECT conventions remain intact.
 
-**Compatibility:** retains the returned message, callback arguments, deferred
-completion for finished messages, and tri-state `isFinished()` result. Invalid
-callbacks fail immediately. Private `__onFinished` fields are unsupported.
-A callback exception still stops later callbacks, matching upstream behavior.
-
-**Evidence:** [lifecycle tests](packages/von-finished/test/finished.test.cjs)
-cover async-context separation, reentrancy, delayed sockets, registration failure,
-and real HTTP completion and client disconnects.
-[API and installation details](packages/von-finished/README.md).
-No application latency, throughput, or memory reduction has been measured.
+[29 local tests](packages/von-finished/test/finished.test.cjs) and [all 45 original
+acceptance cases](scripts/on-finished-conformance/README.md) pass on Node and Bun.
+Actual Express/Functions Framework callers and exact npm/Bun archives are checked.
+[Isolated benchmarks](packages/von-finished/README.md#verification-and-performance)
+show about 29% less time for eight queued callbacks on Node; other changes are
+unestablished beyond control/process spread. No application speed or memory claim.
+Consumer release and application adoption remain separate.
 
 ## vparseurl
 
