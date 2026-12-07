@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const { EventEmitter } = require('node:events');
 const test = require('node:test');
-const first = require('..');
+const first = require(process.env.VPM_FIRST_ENTRY || '..');
 
 test('first event wins across emitters and preserves every payload', () => {
   const a = new EventEmitter();
@@ -232,4 +232,67 @@ test('empty source lists return an inert cancellable handle', () => {
   handle.cancel();
   handle(() => {});
   handle.cancel();
+});
+
+test('throwing removal hooks still detach all competitors and preserve the first error', () => {
+  const emitter = new EventEmitter(), failure = new Error('removal hook');
+  const handle = first([[emitter, 'a', 'b', 'c']], () => assert.fail('cancelled'));
+  emitter.on('removeListener', () => { throw failure; });
+  assert.throws(() => handle.cancel(), error => error === failure);
+  for (const name of ['a', 'b', 'c']) assert.equal(emitter.listenerCount(name), 0);
+  handle.cancel();
+});
+
+test('registration failure wins over rollback failures, with all listeners detached', () => {
+  const emitter = new EventEmitter(), original = new Error('on failed');
+  emitter.on = function(name, listener) {
+    EventEmitter.prototype.on.call(this, name, listener);
+    if (name === 'b') throw original;
+    return this;
+  };
+  EventEmitter.prototype.on.call(emitter, 'removeListener', () => { throw new Error('cleanup failed'); });
+  assert.throws(() => first([[emitter, 'a', 'b']], () => {}), error => error === original);
+  assert.equal(emitter.listenerCount('a'), 0);
+  assert.equal(emitter.listenerCount('b'), 0);
+});
+
+test('synchronous structural emitters may finish during on()', () => {
+  const entries = new Map(); let count = 0;
+  const emitter = {on(name, fn) { entries.set(name, fn); fn(42); }, removeListener(name) { entries.delete(name); }};
+  first([[emitter, 'ready', 'later']], (_error, original, name, args) => {
+    assert.equal(original, emitter); assert.equal(name, 'ready'); assert.deepEqual(args, [42]); count++;
+  });
+  assert.equal(count, 1); assert.equal(entries.size, 0);
+});
+
+test('500 generated ordinary event races agree with the original implementation', () => {
+  const upstream = require('./fixtures/ee-first-1.1.1.cjs');
+  function sample(implementation, seed) {
+    const emitters = [new EventEmitter(), new EventEmitter(), new EventEmitter()];
+    const symbol = Symbol.for('sample'); const names = ['', 'ready', symbol, 'error'];
+    const sources = emitters.map((emitter, i) => [emitter, names[(seed + i) % 4], names[(seed + i + 1) % 4]]);
+    const calls = [];
+    for (const emitter of emitters) emitter.on('error', () => {});
+    const handle = implementation(sources);
+    handle((error, emitter, event, args) => calls.push([error, emitters.indexOf(emitter), String(event), args]));
+    if (seed % 5 === 0) handle.cancel();
+    const source = sources[seed % 3]; source[0].emit(source[1 + seed % 2], seed, 'payload');
+    handle.cancel();
+    return [calls, emitters.map(e => names.map(n => e.listenerCount(n)))];
+  }
+  for (let i = 0; i < 500; i++) assert.deepEqual(sample(first, i), sample(upstream, i), 'seed '+i);
+});
+
+
+test('a reentrant winner followed by a registration throw removes the late listener', () => {
+  const emitter = new EventEmitter(), failure = new Error('late registration failed'); let calls = 0;
+  emitter.on('newListener', name => { if (name === 'b') emitter.emit('a'); });
+  emitter.on = function(name, listener) {
+    EventEmitter.prototype.on.call(this, name, listener);
+    if (name === 'b') throw failure;
+    return this;
+  };
+  assert.throws(() => first([[emitter, 'a', 'b', 'c']], () => { calls++; }), error => error === failure);
+  assert.equal(calls, 1);
+  for (const name of ['a', 'b', 'c']) assert.equal(emitter.listenerCount(name), 0);
 });

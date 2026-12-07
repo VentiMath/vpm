@@ -1,0 +1,43 @@
+{
+  "checkedOn": "2026-12-07",
+  "runtimes": {
+    "node": "24.22.1",
+    "bun": "1.4.4"
+  },
+  "upstream": {
+    "version": "1.1.1",
+    "node": 8,
+    "bun": 8,
+    "controlNode": 8,
+    "controlBun": 8,
+    "adaptations": 0,
+    "skipped": 0
+  },
+  "local": {
+    "node": 26,
+    "bun": 26,
+    "generatedComparisons": 500
+  },
+  "benchmarks": {
+    "node": "../../packages/vee-first/bench/results/node.json",
+    "bun": "../../packages/vee-first/bench/results/bun.json",
+    "note": "Bun cancellation is 6 ns slower (85 vs 79 ns), beyond control/process spread. Other changes are unestablished."
+  },
+  "sourceHashes": {
+    "packages/vee-first/index.js": "1f0df8e1feea8d59f42fc27e65b120e06a3c23c92c699301d098225333664b88",
+    "packages/vee-first/test/first.test.cjs": "c89ac4267029814acba7a1231e5f58d5ab3e72f831547fe39e492e2e2bfd288a",
+    "scripts/event-lifecycle-conformance.cjs": "1800b1c0e25a465402de9f007aa1e3de7f5b97f130daeb0e8febcfe7a22eb83e",
+    "scripts/ee-first-conformance/run.cjs": "61dc8292f40144f89a85ca23b8136d7a04831a349c09a365eb5c17babe8495fb",
+    "scripts/ee-first-conformance/cleanup-regressions.cjs": "2b4129113508f0b81685fcb4e64c18c40cc0c237cbce0a55fe505cec98702dfe"
+  },
+  "retainedOnFinishedCaller": {
+    "node": 25,
+    "bun": 25,
+    "note": "Prior von-finished implementation and prior tests, with its vee-first dependency redirected to the independent implementation."
+  },
+  "cleanupRegressions": {
+    "node": "cleanup-node.json",
+    "bun": "cleanup-bun.json",
+    "note": "Original ee-first comparison records duplicate delivery and leaked listeners under throwing removal/registration hooks; VPM assertions pass."
+  }
+}

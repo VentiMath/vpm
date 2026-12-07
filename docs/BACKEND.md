@@ -15,7 +15,7 @@ The independently implemented HTTP runtime now includes [Express 5.3.0](../packa
 [debug 4.4.3](../packages/vdebug), [statuses 3.0.0](../packages/vstatuses),
 [http-errors 2.0.1](../packages/vhttp-errors), [encodeurl 3.0.1](../packages/vencodeurl)
 [escape-html 1.0.3](../packages/vescape-html), [etag 2.0.0](../packages/vetag)
-and [fresh 3.0.0](../packages/vfresh). Statuses supplies its current API
+[fresh 3.0.0](../packages/vfresh) and [ee-first 1.1.1](../packages/vee-first). Statuses supplies its current API
 and an explicit 2.0.2 compatibility entry so existing HTTP reason phrases and
 error-constructor names remain stable. HTTP errors preserve strict status/property
 rules and recognize genuine cross-realm Errors. ETag and freshness likewise
@@ -29,7 +29,7 @@ runtime, HTTP/callable adapters and TypeScript consumers. Package-specific
 conformance records retain earlier failures, intentional differences and benchmarks.
 
 These HTTP packages remain unreleased. [Functions Framework](../packages/vfunctions-framework)
-and helpers including `von-finished` and `vee-first` still retain upstream runtime.
+and helpers including `von-finished` still retain upstream runtime.
 Completing those rewrites, packaging a consumer release and verifying app adoption
 remain separate work.
 

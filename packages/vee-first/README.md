@@ -3,7 +3,7 @@
 Wait for the first of several EventEmitter events, remove the competing
 listeners, and invoke a callback once. Zero runtime dependencies.
 
-`vee-first` is VPM's modernized counterpart to `ee-first` 1.1.1. It keeps the
+`vee-first` is an independent implementation of `ee-first` 1.1.1. It keeps the
 callback API, deferred listener assignment, and `.cancel()` handle. It supports
 Node.js 24+ and Bun; browser use requires an EventEmitter-compatible object.
 
@@ -61,38 +61,55 @@ cancellation, assigning another callback does not restart the group.
 ## Improvements and compatibility
 
 - Ships TypeScript declarations with no type-package dependency for consumers.
-- Uses modern JavaScript and rest parameters.
+- Uses one race coordinator and a flat subscription ledger; settled handles release
+  their callback and subscription references.
 - Guards against a second invocation when duplicate listeners are already in an
   emitter's dispatch snapshot, including reentrant event emission during cleanup.
 - Handles an event winning during a `newListener` hook without leaving a late
   subscription behind.
 - Validates the complete source list before registration and rolls back listeners
   when registration throws.
+- Attempts every competing removal even if a removal hook throws, then rethrows
+  the first cleanup error. An original registration failure takes precedence over
+  secondary rollback errors. Emitters must actually detach when removeListener is called.
 
 Valid `ee-first` callback, thunk, and cancellation usage is preserved. Invalid
 emitters, event names, and callbacks now receive explicit `TypeError`s. Inputs are
 snapshotted before registration. It does not attempt to support the historical
 Node.js versions targeted by the original package.
 
-## Install from this repository
+## Verification and performance
 
-From a checkout of VPM, create a standard package archive:
-
-```sh
-cd packages/vee-first
-bun pm pack
-```
-
-In a consuming project, install the generated archive:
+All **8 original upstream tests** pass unmodified on Node 24 and Bun. [26 focused
+VPM tests](test/first.test.cjs) preserve the existing correctness cases and add
+throwing removal hooks, rollback error priority, synchronous structural emitters, post-insertion registration failures
+and 500 generated comparisons with upstream. [Verification record](../../scripts/ee-first-conformance/verification.json).
 
 ```sh
-bun add /absolute/path/to/vpm/packages/vee-first/vee-first-0.1.0.tgz
+node packages/vee-first/bench/compare.cjs
+bun packages/vee-first/bench/compare.cjs
 ```
 
-The initial commit does not publish a package to npm or a VPM registry.
+The [Node](bench/results/node.json) and [Bun](bench/results/bun.json) runs use
+separate processes, four comparison pairs, two same-upstream controls, source
+hashes and untimed result checks. Median nanoseconds per operation are upstream / VPM:
 
-## Origin and license
+| Case | Node 24 | Bun 1.4.4 |
+| --- | ---: | ---: |
+| two events, completion | 157 / 162 | 88 / 88 |
+| two events, cancellation | 163 / 161 | 79 / 85 |
+| two emitters, six events | 370 / 380 | 230 / 236 |
+| deferred callback assignment | 163 / 163 | 103 / 101 |
 
-Derived from [`ee-first` 1.1.1](https://github.com/jonathanong/ee-first/tree/512e0ce4cc3643f603708f965a97b61b1a9c0441),
-by Jonathan Ong, with contributions by Douglas Christopher Wilson.
-MIT licensed; the upstream copyright and license are preserved in [LICENSE](LICENSE).
+Bun cancellation measured 6 ns slower (85 vs 79 ns), beyond the control/process
+spread. Other changes were unestablished at this precision. No application
+latency or throughput gain is claimed.
+
+## Packaging and provenance
+
+Version **1.1.1** matches the upstream API target. No consumer release yet.
+`bun pm pack` in this directory creates `vee-first-1.1.1.tgz`; tests, benchmarks
+and comparison fixtures are excluded. The runtime has no package dependencies.
+
+The runtime is independently written. [PROVENANCE.json](PROVENANCE.json) pins
+the original source and acceptance suite. [LICENSE](LICENSE) retains MIT notices.

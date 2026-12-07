@@ -1,0 +1,29 @@
+{
+  "license": "MIT",
+  "checkedOn": "2026-12-07",
+  "source": {
+    "package": "ee-first",
+    "version": "1.1.1",
+    "gitHead": "512e0ce4cc3643f603708f965a97b61b1a9c0441",
+    "tarball": "https://registry.npmjs.org/ee-first/-/ee-first-1.1.1.tgz",
+    "integrity": "sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow=="
+  },
+  "upstreamTests": {
+    "version": "1.1.1",
+    "revision": "512e0ce4cc3643f603708f965a97b61b1a9c0441",
+    "url": "https://codeload.github.com/jonathanong/ee-first/tar.gz/512e0ce4cc3643f603708f965a97b61b1a9c0441",
+    "sha256": "d35650627947b87b87518971203e5df5d52f851ab3b4eb86e38cdaf0c5fbc4cb"
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "First-event callback, deferred assignment and cancellation with reentrant cleanup and registration rollback.",
+    "remainingWork": "Consumer release and application adoption are separate."
+  },
+  "runtimeCodeSource": "Independently written coordinator and lifecycle state; upstream runtime retained only in excluded comparison fixtures.",
+  "verification": {
+    "unitTests": 26,
+    "upstreamTests": 8,
+    "adaptedAssertions": 0,
+    "record": "../../scripts/ee-first-conformance/verification.json"
+  }
+}

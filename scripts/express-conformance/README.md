@@ -109,3 +109,7 @@ current SHA-256 and explicit legacy tag entries, and both type consumers.
 
 The independent `vfresh` adds 15 tests (686 across 17 files per installed runtime),
 current conditional-response APIs, explicit legacy cache-policy checks and types.
+
+The independent `vee-first` adds 26 tests (712 across 18 files), including generated
+event races, throwing removal hooks and rollback. Installed ESM/CommonJS identity
+and declarations join its unchanged upstream acceptance suite.

@@ -3770,21 +3770,19 @@ application speed or security gains.
 
 ## vee-first
 
-**Reliability:** a settled-state guard prevents duplicate or reentrant event
-dispatch from calling the callback twice. If a `newListener` hook settles the
-group during registration, the late listener is removed. The complete source
-list is validated and snapshotted before subscriptions begin, and a registration
-failure rolls back installed listeners. Cancellation remains idempotent.
+Independent first-event coordinator targeting **ee-first 1.1.1**. A flat ledger
+owns subscriptions, validated and snapshotted before registration. Settlement
+clears callback/subscription references before reentrant cleanup. Duplicate events,
+late newListener insertion, deferred assignment and idempotent cancellation retain
+VPM's existing fixes. Removal hooks cannot prevent attempts to detach the remaining
+competitors; registration errors survive secondary rollback errors.
 
-**Compatibility:** retains the callback API, deferred callback assignment, event
-arguments, and cancellation handle. Invalid source tuples, emitters, event names,
-and callbacks now produce explicit `TypeError`s. Historical Node.js support is
-replaced by the modern runtime baseline.
-
-**Evidence:** [event and cleanup tests](packages/vee-first/test/first.test.cjs)
-exercise duplicate sources, listener hooks, rollback, cancellation, and callback
-errors. [API and compatibility details](packages/vee-first/README.md).
-No throughput or memory improvement has been measured.
+[26 local tests](packages/vee-first/test/first.test.cjs), including 500 generated
+upstream comparisons, and [all 8 original acceptance cases](scripts/ee-first-conformance/README.md)
+pass on Node and Bun without adaptations. [Isolated benchmarks](packages/vee-first/README.md#verification-and-performance)
+show a 6 ns Bun cancellation overhead; other changes are unestablished beyond
+control/process spread. Consumer release and
+application adoption remain separate.
 
 ## von-finished
 
