@@ -1,0 +1,38 @@
+{
+  "license": "MIT",
+  "checkedOn": "2026-12-06",
+  "source": {
+    "package": "ms",
+    "version": "2.1.3",
+    "gitHead": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "tarball": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+    "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA=="
+  },
+  "upstreamTests": {
+    "archive": "../../scripts/ms-conformance/ms-2.1.3.tar.gz",
+    "version": "2.1.3",
+    "revision": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "url": "https://codeload.github.com/vercel/ms/tar.gz/1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "sha256": "a457e52fb4f68067255bed09109cbd64898c6739d494ad826517e9da5a6df81e"
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Bounded duration syntax scanning and magnitude-based human-readable formatting.",
+    "remainingWork": "Consumer release and application adoption are separate; remaining HTTP helpers and Functions Framework still include retained runtime."
+  },
+  "runtimeCodeSource": "Independent bounded scanner and formatter; upstream runtime is only a test control.",
+  "intentionalDifferences": [
+    "Symmetric negative half-unit rounding and rounded pluralization.",
+    "Stable TypeError without calling serialization or coercion hooks."
+  ],
+  "verification": {
+    "unitTests": 10,
+    "upstreamTests": 49,
+    "adaptedAssertions": 0,
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "record": "../../scripts/ms-conformance/verification.json"
+  }
+}

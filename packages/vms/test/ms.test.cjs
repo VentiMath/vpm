@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const ms = require('..');
+const ms = require(process.env.VPM_MS_ENTRY || '..');
 const upstream = require('./fixtures/ms-2.1.3.cjs');
 const units = [
   ['ms msec msecs millisecond milliseconds', 1], ['s sec secs second seconds', 1000],
@@ -78,5 +78,15 @@ test('matches upstream for generated ordinary strings and nonnegative formats', 
       assert.equal(ms(value, { long }), upstream(value, { long }));
       if (value !== 0) assert.equal(ms(-value, { long }), '-' + ms(value, { long }));
     }
+  }
+});
+
+
+test('scanner agrees with upstream over exhaustive short numeric syntax', () => {
+  let values = [''];
+  for (let length = 1; length <= 5; length++) {
+    values = values.flatMap(prefix => ['0', '1', '.', '-', '+', ' ', 'e'].map(c => prefix + c));
+    for (const value of values) for (const suffix of ['', 's', ' MS', 's\n'])
+      assert.equal(ms(value + suffix), upstream(value + suffix), JSON.stringify(value + suffix));
   }
 });

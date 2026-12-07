@@ -480,7 +480,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vencodeurl](packages/vencodeurl) | encodeurl 2.0.0 | Repairs consecutive unpaired surrogates, incomplete percent escapes, and accidental double encoding. |
 | [vescape-html](packages/vescape-html) | escape-html 1.0.3 | Skips long unchanged spans while preserving the exact escaping and coercion contract. |
 | [vstatuses](packages/vstatuses) | statuses 2.0.2 | Strict numeric strings, immutable status data, and prototype-free dictionaries. |
-| [vms](packages/vms) | ms 2.1.3 | Symmetric negative rounding, consistent plurals, and errors that do not serialize invalid inputs. |
+| [vms](packages/vms) | ms 2.1.3 | Independent bounded duration scanner and formatter; preserves symmetric negative rounding, consistent plurals, and non-coercing errors. |
 | [vdebug](packages/vdebug) | debug 4.4.3 | Compiled namespace filters, monotonic elapsed timing, coherent filter snapshots, and native terminal color detection. |
 | [vfinalhandler](packages/vfinalhandler) | finalhandler 2.1.1 | Once-only responses, checks after request draining, consistent HTTP framing, integer statuses, and copied error-header arrays. |
 | [vhttp-errors](packages/vhttp-errors) | http-errors 2.0.1 | Five runtime dependencies reduced to one, integer statuses, own-property copying, subclass preservation, and one factory stack capture. |
@@ -3918,14 +3918,19 @@ positive formatting, and upstream year/week definitions. Negative half-unit
 rounding intentionally differs. Invalid types and non-finite numbers now produce
 a stable `TypeError` instead of upstream's variable serialization-based errors.
 
-**Performance:** the final parser selects a scale from the validated unit's
-initial letter. Recorded parsing cases were about 15–20% faster on Node, with
-smaller gains on Bun; formatting was similar or faster. These are individual-call
-measurements, with no startup, memory, or application-level improvement measured.
+**Independent implementation:** duration parsing now uses an explicit bounded
+character scanner and alias lookup. The formatter preserves the VPM rounding
+corrections. All 49 original tests pass unchanged, alongside 10 focused tests
+and generated grammar coverage.
 
-**Evidence:** [alias, rounding, and differential tests](packages/vms/test/ms.test.cjs),
-[benchmark](packages/vms/bench/compare.cjs), and
-[full measurements](packages/vms/README.md#performance).
+**Performance:** isolated processes show lower parsing time in the measured
+Node cases and compact/bare Bun cases. Node short formatting remains about 5 ns
+slower; other formatting differences are not established beyond control noise.
+No application-level speedup is claimed.
+
+**Evidence:** [focused tests](packages/vms/test/ms.test.cjs),
+[upstream conformance](scripts/ms-conformance/README.md), and
+[isolated measurements](packages/vms/bench/README.md).
 
 ## vdebug
 

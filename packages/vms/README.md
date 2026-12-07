@@ -66,7 +66,9 @@ serialization of numeric durations. Declarations distinguish parsing's possible
 `undefined` result from formatting's string result.
 
 Tests cover every unit alias, case variants, fractions, length limits, invalid
-inputs, coercion hooks, rounding boundaries, and 3,000 generated comparisons.
+inputs, coercion hooks, rounding boundaries, 3,000 generated comparisons, and 78,428 generated numeric-grammar comparisons.
+All 49 original upstream tests pass unchanged on Node and Bun. The
+[conformance record](../../scripts/ms-conformance/README.md) documents the independent rewrite.
 The unchanged upstream fixture is excluded from archives. The repository's [integration gate](../../scripts/integration.cjs) aliases this package into ventimath's pinned Cloud Functions upgrade target (Functions Framework 5.0.2, firebase-functions 7.4.0, Express 5.3.0, send 1.2.1, serve-static 2.2.1) and runs real HTTP checks on Node and Bun in CI. It covers `send` and `serve-static` cache ages given as duration strings and
 `jsonwebtoken` expiry durations.
 
@@ -75,43 +77,30 @@ The unchanged upstream fixture is excluded from archives. The repository's [inte
 From the repository root:
 
 ```sh
-node packages/vms/bench/compare.cjs
-bun packages/vms/bench/compare.cjs
+node packages/vms/bench/process.cjs
+bun packages/vms/bench/process.cjs
 ```
 
-One local run on October 26, 2026. Cells are **ms / vms**, median nanoseconds per
-call across seven samples of 50,000 calls after warmup. The benchmark covers
-equivalent ordinary inputs, varies 32 inputs per case, consumes results, and
-alternates implementation order. Corrected error and rounding cases are tested
-separately. Lower is better.
-
-| Workload | Node 24.22.1 | Bun 1.4.0 |
-| --- | ---: | ---: |
-| Parse compact duration | 157 / 132 | 102 / 95 |
-| Parse words | 139 / 118 | 124 / 119 |
-| Parse bare number | 128 / 102 | 100 / 98 |
-| Format milliseconds | 23 / 20 | 32 / 21 |
-| Format short | 34 / 28 | 34 / 28 |
-| Format long | 48 / 48 | 35 / 33 |
-
-Parsing was about 15–20% faster on Node in this run, with smaller gains on Bun.
-Formatting was similar or faster in these cases. The parser uses the validated
-unit's initial letter to select its scale instead of constructing an alias table.
-No startup, memory, or application-level speedup has been measured; timings vary
-across runs and runtimes.
+The independent implementation is measured in isolated processes with alternating
+orders, same-implementation controls and source hashes. See the
+[benchmark record](bench/README.md); parsing improves in the measured cases,
+while short formatting retains a small Node overhead. No application-level
+speedup is claimed. Historical numbers are kept [separately](bench/HISTORY.md).
 
 ## Install from this repository
 
 Run `bun pm pack` in `packages/vms`, then in a consuming project:
 
 ```sh
-bun add /absolute/path/to/vpm/packages/vms/vms-0.1.0.tgz
+bun add /absolute/path/to/vpm/packages/vms/vms-2.1.3.tgz
 ```
 
 This package has not been published by VPM to a registry.
 
 ## Origin and license
 
-Derived from [`ms` 2.1.3](https://github.com/vercel/ms/tree/1c6264b795492e8fdecbc82cb8802fcfbfc08d26),
-Copyright (c) 2020 Vercel, Inc. The test fixture is verified against that commit.
+Independently implemented for the contract of [`ms` 2.1.3](https://github.com/vercel/ms/tree/1c6264b795492e8fdecbc82cb8802fcfbfc08d26),
+The original test control is Copyright (c) 2020 Vercel, Inc. and is verified against that commit.
+The production runtime is a bounded character scanner and magnitude formatter,
+with no upstream runtime loaded. See [PROVENANCE.json](PROVENANCE.json).
 MIT licensed; upstream notices are preserved in [LICENSE](LICENSE).

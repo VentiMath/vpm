@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-06",
+  "package": "vms",
+  "target": "ms 2.1.3",
+  "implementation": "independent",
+  "published": false,
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.4.4"
+  ],
+  "unitTests": 10,
+  "upstreamAcceptance": {
+    "tests": 49,
+    "node": "passed",
+    "bun": "passed",
+    "upstreamNode": "passed",
+    "upstreamBun": "passed",
+    "adaptedAssertions": 0,
+    "skippedTests": 0
+  },
+  "generatedComparisons": {
+    "ordinary": 3000,
+    "numericGrammar": 78428
+  },
+  "benchmarks": {
+    "node24": "packages/vms/bench/node24-process.json",
+    "bun": "packages/vms/bench/bun-process.json",
+    "hashesAndControls": "verified"
+  },
+  "hashes": {
+    "packages/vms/index.js": "cba239bf130f7c605e6a6bcf1ce6ef02a4918af94b87c2ed9eca70740627b49a",
+    "packages/vms/test/ms.test.cjs": "bfd6acd8a80c2dff34cbf81b24c966fd71d71c6c0c642ae6e402f9ae822ff261",
+    "scripts/ms-conformance/run.cjs": "60768a7d6ecd2676ecfd5cd6462c26fe723d73707fbdc9e30da45abcf79c5020"
+  }
+}
