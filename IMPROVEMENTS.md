@@ -479,7 +479,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vparseurl](packages/vparseurl) | parseurl 1.3.3 | Private caches, frozen-request support, cache keys isolated from mutable results, and explicit invalidation. |
 | [vencodeurl](packages/vencodeurl) | encodeurl 2.0.0 | Repairs consecutive unpaired surrogates, incomplete percent escapes, and accidental double encoding. |
 | [vescape-html](packages/vescape-html) | escape-html 1.0.3 | Skips long unchanged spans while preserving the exact escaping and coercion contract. |
-| [vstatuses](packages/vstatuses) | statuses 2.0.2 | Strict numeric strings, immutable status data, and prototype-free dictionaries. |
+| [vstatuses](packages/vstatuses) | statuses 3.0.0; 2.0.2 compatibility | Independent current predicates/data and explicit legacy HTTP entry; immutable tables and strict legacy lookup. |
 | [vms](packages/vms) | ms 2.1.3 | Independent bounded duration scanner and formatter; preserves symmetric negative rounding, consistent plurals, and non-coercing errors. |
 | [vdebug](packages/vdebug) | debug 4.4.3 | Independent logger and environment adapters, preserving compiled filters, monotonic elapsed timing, coherent snapshots and native terminal color detection. |
 | [vfinalhandler](packages/vfinalhandler) | finalhandler 2.1.1 | Once-only responses, checks after request draining, consistent HTTP framing, integer statuses, and copied error-header arrays. |
@@ -3884,26 +3884,21 @@ coercion, and long sparse and dense inputs. See the
 
 ## vstatuses
 
-**Integrity and validation:** numeric strings must be exact three-digit codes.
-Upstream's `status('200garbage')` returns `'OK'`; VPM rejects it. Status tables,
-the code list, and their exported references are immutable, preventing one
-consumer from changing another's results. Prototype-free dictionaries return
-`undefined` for inherited names rather than exposing object properties. Types
-describe readonly tables and the distinct numeric/string return contracts.
+**Independent implementation:** the root now targets statuses 3.0.0’s named
+message/code data and predicates. Attributed reason-phrase data includes 104,
+Content Too Large (413) and Unprocessable Content (422). All tables remain frozen
+and prototype-free; this deliberately differs from upstream’s mutable data.
 
-**Compatibility:** all status codes, reason phrases, and category flags remain
-unchanged from 2.0.2. Numeric prefixes, padding, fractional strings, and whitespace
-around codes are intentionally rejected. Code that changes upstream's shared
-tables must keep its custom data separately.
+**HTTP compatibility:** `vstatuses/legacy` preserves the complete 2.0.2 callable,
+phrase and flag contract for Express, send, finalhandler and http-errors. Strict
+three-digit strings still reject malformed numeric prefixes. Current predicates
+exclude deprecated redirect 305; the legacy flag table retains it. Existing HTTP
+constructors and response bodies do not silently change with the data upgrade.
 
-**Performance tradeoff:** freezing tables adds lookup cost. Direct message lookup
-was slower on both Node and Bun; numeric function calls were slower on Node and
-faster on Bun in the recorded run. This is primarily an integrity improvement,
-with no measured application speedup.
-
-**Evidence:** [complete data and mutation tests](packages/vstatuses/test/status.test.cjs),
-[benchmark](packages/vstatuses/bench/compare.cjs), and
-[full measurements](packages/vstatuses/README.md#performance).
+**Evidence:** [focused tests](packages/vstatuses/test/status.test.cjs),
+[35 current and 23 legacy upstream cases](scripts/statuses-conformance/README.md),
+and [isolated measurements](packages/vstatuses/bench/README.md). Current-suite
+adaptations only cover the two intentional immutability guarantees.
 
 ## vms
 

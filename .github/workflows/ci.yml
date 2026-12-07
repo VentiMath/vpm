@@ -30,6 +30,7 @@ jobs:
         run: node scripts/time-zone-conformance/install-data.cjs
       - run: node scripts/check-bun.cjs
       - run: bun install --frozen-lockfile --ignore-scripts
+      - run: npm --prefix scripts/statuses-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/consumers ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/motion-utils-conformance ci --ignore-scripts --no-audit --no-fund
       - name: Motion utilities and unchanged animation callers
@@ -1398,6 +1399,10 @@ jobs:
       - run: npm --prefix scripts/express-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/send-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/ms-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/statuses-conformance/run.cjs --upstream
+      - run: node scripts/statuses-conformance/run.cjs
+      - run: node scripts/statuses-conformance/run.cjs --legacy --upstream
+      - run: node scripts/statuses-conformance/run.cjs --legacy
       - run: node scripts/ms-conformance/run.cjs --upstream
       - run: node scripts/ms-conformance/run.cjs
       - run: npm --prefix scripts/debug-conformance ci --ignore-scripts --no-audit --no-fund
@@ -1432,6 +1437,7 @@ jobs:
         run: node scripts/time-zone-conformance/install-data.cjs
       - run: node scripts/check-bun.cjs
       - run: bun install --frozen-lockfile --ignore-scripts
+      - run: npm --prefix scripts/statuses-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/consumers ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/motion-utils-conformance ci --ignore-scripts --no-audit --no-fund
       - name: Motion utility contracts on Bun
@@ -2387,6 +2393,10 @@ jobs:
       - run: npm --prefix scripts/express-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/send-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/ms-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun scripts/statuses-conformance/run.cjs --upstream
+      - run: bun scripts/statuses-conformance/run.cjs
+      - run: bun scripts/statuses-conformance/run.cjs --legacy --upstream
+      - run: bun scripts/statuses-conformance/run.cjs --legacy
       - run: bun scripts/ms-conformance/run.cjs --upstream
       - run: bun scripts/ms-conformance/run.cjs
       - run: npm --prefix scripts/debug-conformance ci --ignore-scripts --no-audit --no-fund

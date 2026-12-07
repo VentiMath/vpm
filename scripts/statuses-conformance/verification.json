@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-06",
+  "package": "vstatuses",
+  "implementation": "independent",
+  "published": false,
+  "acceptance": {
+    "statuses-current-control-node": {
+      "runtime": "v24.22.1",
+      "target": "statuses",
+      "version": "3.0.0",
+      "suites": 5,
+      "tests": 35,
+      "passes": 35,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T04:26:01.430Z",
+      "end": "2026-12-07T04:26:01.438Z",
+      "duration": 8
+    },
+    "statuses-current-node": {
+      "runtime": "v24.22.1",
+      "target": "vstatuses",
+      "version": "3.0.0",
+      "suites": 5,
+      "tests": 35,
+      "passes": 35,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T04:26:01.621Z",
+      "end": "2026-12-07T04:26:01.629Z",
+      "duration": 8
+    },
+    "statuses-current-control-bun": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "statuses",
+      "version": "3.0.0",
+      "suites": 5,
+      "tests": 35,
+      "passes": 35,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T04:26:01.817Z",
+      "end": "2026-12-07T04:26:01.821Z",
+      "duration": 4
+    },
+    "statuses-current-bun": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "vstatuses",
+      "version": "3.0.0",
+      "suites": 5,
+      "tests": 35,
+      "passes": 35,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T04:26:01.946Z",
+      "end": "2026-12-07T04:26:01.949Z",
+      "duration": 3
+    },
+    "statuses-legacy-control-node": {
+      "runtime": "v24.22.1",
+      "target": "statuses",
+      "version": "2.0.2",
+      "suites": 10,
+      "tests": 23,
+      "passes": 23,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T04:26:02.114Z",
+      "end": "2026-12-07T04:26:02.118Z",
+      "duration": 4
+    },
+    "statuses-legacy-node": {
+      "runtime": "v24.22.1",
+      "target": "vstatuses",
+      "version": "2.0.2",
+      "suites": 10,
+      "tests": 23,
+      "passes": 23,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T04:26:02.277Z",
+      "end": "2026-12-07T04:26:02.282Z",
+      "duration": 5
+    },
+    "statuses-legacy-control-bun": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "statuses",
+      "version": "2.0.2",
+      "suites": 10,
+      "tests": 23,
+      "passes": 23,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T04:26:02.414Z",
+      "end": "2026-12-07T04:26:02.416Z",
+      "duration": 2
+    },
+    "statuses-legacy-bun": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "vstatuses",
+      "version": "2.0.2",
+      "suites": 10,
+      "tests": 23,
+      "passes": 23,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T04:26:02.534Z",
+      "end": "2026-12-07T04:26:02.537Z",
+      "duration": 3
+    }
+  },
+  "adaptedAssertions": 2,
+  "unitTests": 9,
+  "generatedComparisons": {
+    "legacyLookups": 2000,
+    "currentPredicateInputs": 1002,
+    "predicates": 3
+  },
+  "intentionalDifferences": [
+    "Frozen codes and message data; strict legacy numeric strings."
+  ],
+  "benchmarks": {
+    "node24": "packages/vstatuses/bench/node24-process.json",
+    "bun": "packages/vstatuses/bench/bun-process.json",
+    "controls": "Recorded; unestablished changes are not claimed as parity or speedups."
+  },
+  "hashes": {
+    "packages/vstatuses/index.js": "1845349827aec2f8eee949e1c693d14864477eec02fbe2039ed32412c8065754",
+    "packages/vstatuses/index.mjs": "06339555505e9a7fde33cac9017b54a75241a098a4ca481815ddb50cb84d6a57",
+    "packages/vstatuses/legacy.js": "88bd4bce7d3c00128852aa2151ad60334d7debe5e3f3ebeba409aec3873875f7",
+    "packages/vstatuses/codes.json": "aef573d9e4a1857fc574aa954d2d01095d711f37e1f6c042cf8feab416cebe17",
+    "packages/vstatuses/test/status.test.cjs": "49b4170262b275637e2f0a77467d823d2206dff04b7d2066f62f9a9a0fcf614a",
+    "scripts/statuses-conformance/run.cjs": "76e72426468fdffe7370ba8ffa1d83f8bbacb0834a2fd22c9b4362a5d6bbc678"
+  },
+  "integration": {
+    "node": "passed",
+    "bun": "passed",
+    "httpChecks": 246,
+    "frameworkStartupChecks": 6,
+    "sdkGate": "passed"
+  },
+  "archives": {
+    "packages": 40,
+    "testsPerInstalledRuntime": 618,
+    "installations": [
+      "npm fresh + ci",
+      "Bun fresh + frozen"
+    ],
+    "types": "TS7 current and legacy imports passed",
+    "esm": "Named current exports and callable legacy entry verified on Node/Bun"
+  }
+}

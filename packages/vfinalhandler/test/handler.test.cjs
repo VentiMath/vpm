@@ -33,7 +33,7 @@ test('matches upstream handler output across normal 404, error, status, and head
 });
 
 test('all standard error statuses preserve their reason phrases', () => {
-  const statuses = require('vstatuses');
+  const statuses = require('vstatuses/legacy');
   for (const status of statuses.codes.filter(code => code >= 400)) {
     const input = { error: { status }, options: { env: 'production' } };
     assert.deepEqual(snapshot(run(finalhandler, input).response), snapshot(run(upstream, input).response));

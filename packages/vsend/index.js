@@ -16,7 +16,7 @@ const fresh = require('vfresh');
 const mime = require('vmime-types');
 const finished = require('von-finished');
 const range = require('vrange-parser');
-const statuses = require('vstatuses');
+const statuses = require('vstatuses/legacy');
 
 const contentHeaders = ['Content-Encoding', 'Content-Language', 'Content-Length', 'Content-Range', 'Content-Type'];
 const unframe = response => { response.removeHeader('Transfer-Encoding'); response.removeHeader('Trailer'); };

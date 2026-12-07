@@ -3,7 +3,7 @@
 // Derived from http-errors 2.0.1, Copyright (c) 2014 Jonathan Ong and
 // Copyright (c) 2016 Douglas Christopher Wilson. Copyright (c) 2026 VentiMath.
 // MIT licensed; see LICENSE.
-const statuses = require('vstatuses');
+const statuses = require('vstatuses/legacy');
 const constructors = Object.create(null);
 
 module.exports = createError;

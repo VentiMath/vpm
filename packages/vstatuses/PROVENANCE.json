@@ -1,0 +1,36 @@
+{
+  "license": "MIT",
+  "checkedOn": "2026-12-06",
+  "source": {
+    "package": "statuses",
+    "version": "3.0.0",
+    "gitHead": "46db24af66051764255f2f698182e5a407d71916",
+    "tarball": "https://registry.npmjs.org/statuses/-/statuses-3.0.0.tgz",
+    "integrity": "sha512-JkSC3LHLaIe5/XmQPeeZV97aROrV/pOdoGtkvpeMXooPEWJ6v1dKKHbThwNeg+DsgQlXnywNF3K3Hrze+NH60A=="
+  },
+  "upstreamTests": [
+    {
+      "version": "3.0.0",
+      "revision": "46db24af66051764255f2f698182e5a407d71916",
+      "url": "https://codeload.github.com/jshttp/statuses/tar.gz/46db24af66051764255f2f698182e5a407d71916",
+      "sha256": "5bfb39b95bac1cb28b3c0f3f9ac5b21a7a62132e86254887f99ea33fc1af44e2"
+    },
+    {
+      "version": "2.0.2",
+      "revision": "33ec007ae094c35edb35d9edd293b9524b3adcb9",
+      "url": "https://codeload.github.com/jshttp/statuses/tar.gz/33ec007ae094c35edb35d9edd293b9524b3adcb9",
+      "sha256": "af41b0fa3b7a41138bf119869512ed8c83dbd6b27f342bc31d1340744d5da70f"
+    }
+  ],
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Current named status-data/predicate API and an explicit statuses 2 compatibility entry for existing HTTP callers.",
+    "remainingWork": "Consumer release and app adoption are separate; other HTTP helpers and Functions Framework retain upstream runtime."
+  },
+  "runtimeCodeSource": "Independent runtime. Original executable code exists only in test controls. Reason-phrase protocol data comes from statuses 3.0.0; the legacy entry explicitly preserves the two 2.0.2 phrases, code set and 305 redirect classification.",
+  "verification": {
+    "unitTests": 9,
+    "adaptedAssertions": 2,
+    "record": "../../scripts/statuses-conformance/verification.json"
+  }
+}

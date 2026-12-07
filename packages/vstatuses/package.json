@@ -1,6 +1,6 @@
 {
   "name": "vstatuses",
-  "version": "0.1.0",
+  "version": "3.0.0",
   "description": "HTTP status lookups with strict numeric strings and immutable tables",
   "type": "commonjs",
   "main": "index.js",
@@ -8,16 +8,25 @@
   "exports": {
     ".": {
       "types": "./index.d.ts",
-      "default": "./index.js"
+      "import": "./index.mjs",
+      "require": "./index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./legacy": {
+      "types": "./legacy.d.ts",
+      "default": "./legacy.js"
+    }
   },
   "files": [
     "index.js",
     "index.d.ts",
     "LICENSE",
     "README.md",
-    "codes.json"
+    "codes.json",
+    "index.mjs",
+    "legacy.js",
+    "legacy.d.ts",
+    "PROVENANCE.json"
   ],
   "engines": {
     "node": ">=24"

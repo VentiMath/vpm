@@ -9,7 +9,7 @@ const encodeUrl = require('vencodeurl');
 const escapeHtml = require('vescape-html');
 const onFinished = require('von-finished');
 const parseUrl = require('vparseurl');
-const statuses = require('vstatuses');
+const statuses = require('vstatuses/legacy');
 const replacedHeaders = new Set([
   'content-encoding', 'content-language', 'content-range', 'transfer-encoding', 'trailer',
   'content-security-policy', 'x-content-type-options', 'content-type', 'content-length',

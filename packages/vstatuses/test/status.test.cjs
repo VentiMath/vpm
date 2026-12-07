@@ -1,7 +1,8 @@
 'use strict';
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const status = require('..');
+const base = process.env.VPM_STATUSES_ENTRY || require('node:path').resolve(__dirname, '..');
+const status = require(base + '/legacy.js');
 const upstream = require('./fixtures/statuses-2.0.2');
 
 test('preserves every status code, reason phrase, and case-insensitive reverse lookup', () => {
@@ -66,4 +67,25 @@ test('retains every result for generated valid inputs', () => {
     const value = i % 3 === 0 ? code : i % 3 === 1 ? String(code) : upstream.message[code];
     assert.equal(status(value), upstream(value));
   }
+});
+
+
+test('current named API matches all statuses 3 data and predicates', () => {
+  const current = require(base);
+  const control = require('../../../scripts/statuses-conformance/node_modules/statuses');
+  assert.deepEqual({...current.message}, {...control.message});
+  assert.deepEqual(current.codes, control.codes);
+  for (let code = -1; code <= 1000; code++) for (const name of ['isEmpty', 'isRedirect', 'isRetry'])
+    assert.equal(current[name](code), control[name](code), name + ' ' + code);
+  for (const value of ['204', null, {}, NaN, 204.5]) for (const name of ['isEmpty', 'isRedirect', 'isRetry'])
+    assert.equal(current[name](value), false);
+  assert.equal(current.message[104], 'Upload Resumption Supported');
+  assert.equal(current.message[413], 'Content Too Large');
+  assert.equal(current.message[422], 'Unprocessable Content');
+  assert.equal(current.isRedirect(305), false);
+  assert.equal(status.redirect[305], true);
+  assert.equal(status.message[413], 'Payload Too Large');
+  assert.equal(status.message[422], 'Unprocessable Entity');
+  for (const object of [current, current.message, current.codes]) assert.equal(Object.isFrozen(object), true);
+  assert.equal(Object.getPrototypeOf(current.message), null);
 });

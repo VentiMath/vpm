@@ -12,7 +12,7 @@ const dependencies = {
   'escape-html': require('vescape-html'),
   'on-finished': require('von-finished'),
   parseurl: require('vparseurl'),
-  statuses: require('vstatuses'),
+  statuses: require('vstatuses/legacy'),
 };
 const fixture = { exports: {} };
 vm.compileFunction(fs.readFileSync(filename, 'utf8'), ['require', 'module', 'exports'], { filename })(name => {

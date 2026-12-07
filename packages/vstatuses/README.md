@@ -1,101 +1,74 @@
 # vstatuses
 
-HTTP status codes, reason phrases, and category tables with zero runtime
-dependencies. A counterpart to `statuses` 2.0.2 for Node.js 24+ and Bun, with
-bundled TypeScript declarations and CommonJS/ES module imports.
+Independent HTTP status data and predicates for Node 24+ and Bun, targeting
+`statuses` 3.0.0. Zero runtime dependencies. An explicit compatibility entry
+serves existing callers of the statuses 2 API.
 
-## Use
+## Current API
 
 ```js
-const status = require('vstatuses');
-
-status(404);                // 'Not Found'
-status('404');              // 'Not Found'
-status('not found');        // 404
-status.message[418];        // "I'm a Teapot"
-status.empty[204];          // true
-status.empty[200];          // undefined
+import {message, codes, isEmpty, isRedirect, isRetry} from 'vstatuses';
+message[413];       // 'Content Too Large'
+isEmpty(204);       // true
+isRedirect(305);    // false
+isRetry(503);       // true
 ```
 
-ES modules can use `import status from 'vstatuses'`.
+CommonJS supports `const {message, isEmpty} = require('vstatuses')`.
+The root has the five named exports of statuses 3; it is not callable.
+`message` maps known codes to reason phrases, with `undefined` for missing codes.
+`codes` is the sorted code list. Predicates require numbers and return booleans;
+there is no string coercion. Tables, lists and exported references are frozen.
+The message dictionary has no prototype. Upstream 3 permits table/list mutation;
+VPM intentionally retains its integrity guarantees.
 
-## API and compatibility
+The current data includes 104 Upload Resumption Supported, and uses
+Content Too Large (413) and Unprocessable Content (422).
 
-`status(number)` returns a known code's reason phrase. `status(string)` accepts
-an exact three-digit code or a case-insensitive reason phrase. Unknown values
-throw `Error`; other input types throw `TypeError` without coercion.
+## Existing HTTP callers
 
-The data and phrase spellings exactly match the pinned upstream version. Numeric
-strings must be canonical: `'200garbage'`, `'200.9'`, `'0200'`, `'+200'`, and
-whitespace-padded codes are rejected. Upstream accepts these through `parseInt`.
-Unknown numeric properties in the tables return `undefined`.
-
-| Property | Contents |
-| --- | --- |
-| `message` | Numeric code → reason phrase |
-| `code` | Lowercase reason phrase → numeric code |
-| `codes` | Sorted array of known codes |
-| `redirect` | `true` for 300, 301, 302, 303, 305, 307, 308 |
-| `empty` | `true` for 204, 205, 304 |
-| `retry` | `true` for 502, 503, 504 |
-
-All tables and the code list are frozen, and their exported references cannot be
-replaced. Dictionary prototypes are `null`, so inherited names such as
-`constructor` cannot appear as entries. These are deliberate compatibility
-changes: code that modifies upstream tables must keep its custom data separately.
-The retry table preserves upstream classifications; it does not decide whether a
-particular request can be retried safely.
-
-## Improvements and validation
-
-- Strict numeric strings avoid silently accepting malformed inputs.
-- Immutable data prevents one consumer from altering shared status information.
-- Prototype-free dictionaries give predictable missing-key lookups.
-- Declarations distinguish the function's return types and readonly tables.
-
-Tests compare every status, reason phrase, and category with upstream, exercise
-invalid codes and mutation attempts, and check generated valid inputs. The
-unchanged upstream source and data are test-only fixtures. The repository's [integration gate](../../scripts/integration.cjs) aliases this package into ventimath's pinned Cloud Functions upgrade target (Functions Framework 5.0.2, firebase-functions 7.4.0, Express 5.3.0, send 1.2.1, serve-static 2.2.1) and runs real HTTP checks on Node and Bun in CI.
-
-## Performance
-
-From the repository root:
-
-```sh
-node packages/vstatuses/bench/compare.cjs
-bun packages/vstatuses/bench/compare.cjs
+```js
+const status = require('vstatuses/legacy');
+status(404);           // 'Not Found'
+status('not found');   // 404
+status('404');         // 'Not Found'
+status.message[413];   // 'Payload Too Large'
+status.redirect[305];  // true
 ```
 
-One local run on October 26, 2026. Cells are **statuses / vstatuses**, median
-nanoseconds per call over seven samples of 50,000 calls after warmup. The
-benchmark varies inputs, verifies equal results, consumes outputs, and alternates
-implementation order. Lower is better.
+This entry preserves the statuses 2.0.2 callable API, reason phrases, code set,
+reverse lookup and `empty`, `redirect`, `retry` flag tables. Numeric strings must
+be exactly three ASCII digits; malformed prefixes and padded values are rejected.
+Unknown numbers/phrases throw Error; other types throw TypeError without coercion.
+Every table and reference remains frozen and prototype-free. Both entries use
+the same independently written code/data layer, with explicit legacy differences.
 
-| Workload | Node 24.22.1 | Bun 1.4.0 |
-| --- | ---: | ---: |
-| Numeric code | 12 / 28 | 66 / 45 |
-| Numeric string | 16 / 58 | 40 / 42 |
-| Reason phrase | 133 / 109 | 93 / 97 |
-| Direct message table | 9 / 28 | 8 / 19 |
+VPM's Express, send, finalhandler and http-errors callers select `/legacy`.
+This prevents a new status-data version from silently renaming their
+`PayloadTooLarge`/`UnprocessableEntity` constructors or changing response bodies.
+New consumers should use the current named API.
 
-**This is primarily an integrity and API improvement.** Frozen tables and stricter
-validation have a measured cost, especially on Node. Direct table lookup was
-slower on both runtimes in this run. No startup, memory, or application throughput
-improvement is claimed. Microbenchmark results vary across runs and runtimes.
+## Verification and performance
 
-## Install from this repository
+Nine focused tests cover every legacy phrase/flag, strict numeric strings,
+mutation/prototype safety, 2,000 generated lookups and the current data/predicates.
+The original statuses 3 suite passes 35 cases with two explicit immutability
+adaptations. The statuses 2 suite passes all 23 cases unchanged. Both run on
+Node 24.22.1 and Bun 1.4.4. [Conformance](../../scripts/statuses-conformance/README.md)
+records the pinned source archives and assertions.
 
-Run `bun pm pack` in `packages/vstatuses`, then in a consuming project:
+[Isolated benchmarks](bench/README.md) record both the current predicates and
+legacy lookups, with separate workers, alternating orders and controls.
+They do not establish an application speedup. Earlier measurements are retained
+[as history](bench/HISTORY.md).
 
-```sh
-bun add /absolute/path/to/vpm/packages/vstatuses/vstatuses-0.1.0.tgz
-```
+## Installation and provenance
 
-This package has not been published by VPM to a registry.
+Pack `packages/vstatuses` with `bun pm pack`, then install the resulting
+`vstatuses-3.0.0.tgz`. It is not yet a consumer release.
 
-## Origin and license
-
-Derived from [`statuses` 2.0.2](https://github.com/jshttp/statuses/tree/33ec007ae094c35edb35d9edd293b9524b3adcb9),
-by Jonathan Ong and Douglas Christopher Wilson. Source and `codes.json` are
-verified against that commit. MIT licensed; upstream notices are preserved in
-[LICENSE](LICENSE).
+Runtime code is independently written. Reason-phrase protocol data is attributed
+to [statuses 3.0.0](https://github.com/jshttp/statuses/tree/46db24af66051764255f2f698182e5a407d71916),
+with explicit 2.0.2 compatibility differences. Original executable code is only
+used in test controls. [PROVENANCE.json](PROVENANCE.json) and [LICENSE](LICENSE)
+retain the source record and MIT notices.

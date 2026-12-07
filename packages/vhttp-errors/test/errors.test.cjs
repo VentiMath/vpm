@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const createError = require('..');
 const upstream = require('./upstream.cjs');
-const statuses = require('vstatuses');
+const statuses = require('vstatuses/legacy');
 
 function shape(error) {
   return { name: error.name, message: error.message, status: error.status, statusCode: error.statusCode,

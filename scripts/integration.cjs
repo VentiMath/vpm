@@ -112,7 +112,7 @@ const targets = {
   parseurl: { pkg: 'vparseurl', versions: /^1\.3\./ },
   encodeurl: { pkg: 'vencodeurl', versions: /^2\./ },
   'escape-html': { pkg: 'vescape-html', versions: /^1\.0\./ },
-  statuses: { pkg: 'vstatuses', versions: /^2\./ },
+  statuses: { pkg: 'vstatuses', entry: 'legacy.js', versions: /^2\./ },
   ms: { pkg: 'vms', versions: /^2\.1\./ },
   debug: { pkg: 'vdebug', versions: /^4\./ },
   finalhandler: { pkg: 'vfinalhandler', versions: /^2\./ },
@@ -151,7 +151,7 @@ function replacement(name) {
   for (const pkg of Object.keys(require(path.join(directory, 'package.json')).dependencies || {})) {
     if (Object.hasOwn(upstreamNames, pkg)) replacement(upstreamNames[pkg]);
   }
-  const entry = require.resolve(directory);
+  const entry = require.resolve(targets[name].entry ? path.join(directory, targets[name].entry) : directory);
   const value = counting(name, require(entry));
   require.cache[entry].exports = value;
   replacements[name] = value;
