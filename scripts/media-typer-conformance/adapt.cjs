@@ -1,0 +1,2 @@
+const assert=require('node:assert/strict');
+module.exports=source=>{const before='expect(() => typer.format(obj)).toThrow(/Invalid suffix/);';const marker='it("should reject empty suffix"';const start=source.indexOf(marker),end=source.indexOf('\n  });',start);assert(start>=0&&end>start);const block=source.slice(start,end);assert(block.includes(before));return source.slice(0,start)+block.replace('should reject empty suffix','preserves the parsed empty suffix (VPM difference)').replace(before,'expect(typer.format(obj)).toBe("text/html+");')+source.slice(end);};

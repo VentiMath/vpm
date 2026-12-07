@@ -1,0 +1,26 @@
+{
+  "checkedOn": "2026-12-07",
+  "runtimes": {
+    "node": "24.22.1",
+    "bun": "1.4.4"
+  },
+  "localPerRuntime": 14,
+  "upstreamPerRuntime": 37,
+  "upstreamControlPerRuntime": 37,
+  "adaptations": 1,
+  "skips": 0,
+  "adaptation": "Preserve empty suffix as a trailing +, consistent with parse.",
+  "benchmarks": [
+    "../../packages/vmedia-typer/bench/results/node.json",
+    "../../packages/vmedia-typer/bench/results/bun.json"
+  ],
+  "sourceHashes": {
+    "packages/vmedia-typer/index.js": "f46b1f1a398038a750535f8e34fd031cc3b89cde30d813f78ce1e9b6b71407ac",
+    "packages/vmedia-typer/names.cjs": "ba93982c9fba4e0002af7fc237a1ad5b37bd744b59eddcd277b02ada8431935c",
+    "packages/vmedia-typer/legacy.js": "335cd17eeebfa6e6efdfb6a92ae0d168ebed6c36c3438d28a9d28220a84b18d6",
+    "packages/vmedia-typer/index.d.ts": "fb59d07a7eb43956ba99aed491ce92350696f42a6ab53ee4753e09bc1aa8191c",
+    "packages/vmedia-typer/legacy.d.ts": "91cf92edb07d453bf5ac45e08ec8affee6ea0da066646db97b81f04d3b90999a",
+    "packages/vmedia-typer/test/current.test.cjs": "43469547e21b4bb30816de2490e6c7d44e2ca7ee281b512f3335d2a125ce3dbe",
+    "packages/vmedia-typer/test/media.test.cjs": "ef50eb7a7fab2607648b94f650f66efe2e1c1fa687e8cd013e781f27bea6ac46"
+  }
+}

@@ -492,7 +492,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vsend](packages/vsend) | send 1.2.1 | Strong conditional checks, GET-only ranges, validated option snapshots, and guarded file-stream cleanup. |
 | [vserve-static](packages/vserve-static) | serve-static 2.2.1 | Redirects preserve shared URL caches, configuration is validated and snapshotted at startup, and generated responses clear incompatible headers. |
 | [vcontent-type](packages/vcontent-type) | content-type 3.1.1 | Independent parser, formatter and slice validators; isolated parameter maps, validated inputs and span-based quoted values. |
-| [vmedia-typer](packages/vmedia-typer) | media-typer 1.1.1 | ASCII validation before lowercasing, consistent suffix round trips, and complete subtype length enforcement. |
+| [vmedia-typer](packages/vmedia-typer) | media-typer 2.0.0 | ASCII validation before lowercasing, consistent suffix round trips, and complete subtype length enforcement. |
 | [vtype-is](packages/vtype-is) | type-is 2.1.0 | Case-insensitive matching, validated patterns and body indicators, own-header reads, and an entirely VPM dependency tree. |
 | [vnegotiator](packages/vnegotiator) | negotiator 1.1.0 | Validated quality values, parameter specificity, stable duplicate ordering, and one parse per offered value. |
 | [vaccepts](packages/vaccepts) | accepts 2.0.0 | Validated offers even without Accept, distinct empty-header behavior, coherent replacement headers, and VPM negotiation throughout. |
@@ -4116,28 +4116,17 @@ no general throughput gain is claimed. [API, measurements and provenance](packag
 
 ## vmedia-typer
 
-**Consistent validation and formatting:** validates the original ASCII media
-name before case conversion, rejecting Unicode `K` that 1.1.1 converts to `k`.
-Formatting accepts all parsed subtype/suffix combinations, including earlier
-plus signs, punctuation suffixes and an empty trailing suffix. It enforces the
-127-character limit on the complete subtype rather than independently accepting
-a 127-character subtype plus a suffix. Strict end assertions reject final line
-terminators; fields require explicit strings. Exports are frozen and returned
-records remain independent and mutable.
+Independent **2.0.0** ASCII scanner/formatter, with an explicit `legacy` entry for
+1.1.1 callers. Current bare types reject outer whitespace; the adapter preserves
+outer spaces and null suffixes. Both preserve round trips for empty/punctuation
+suffixes and enforce the 127-character combined subtype limit. Nonstring values
+are never coerced; errors omit input text.
 
-**Compatibility:** preserves the bare-name 1.x grammar, outer ASCII spaces,
-case normalization and final-plus splitting. An explicitly empty format suffix
-now preserves `+`, and invalid format field types no longer undergo coercion.
-This targets the installed media-typer 1.1.1 API, not the ESM-only 2.x release.
-There are no runtime dependencies.
-
-**Evidence:** ten tests include every byte in each name position, 10,000
-generated round trips and regressions for the observed differences. On one
-Node 24.22.1 / Bun 1.4.0 run, validation cases took **11–18% less time on Node**
-and **22–59% less on Bun**. Parsing took up to **7% longer on Node** and
-**24–55% longer on Bun**. The consuming vtype-is uses validation, not parsing.
-See the [package measurements](packages/vmedia-typer#validation-and-performance)
-for all cases and the reproducible harness.
+14 local tests include every UTF-16 code unit and 20,000 round trips. The original
+37-test current suite passes on Node/Bun with one documented empty-suffix
+adaptation and no skips. [Record](scripts/media-typer-conformance/verification.json).
+Separate-process benchmarks include controls and hashes; performance varies by
+operation/runtime and no application speedup is claimed. [API and results](packages/vmedia-typer/README.md).
 
 ## vtype-is
 

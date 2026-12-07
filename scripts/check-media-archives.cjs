@@ -385,7 +385,11 @@ try {
       assert.match(entries, /package\/types\/encodings.d.ts/);
       assert.match(entries, /package\/PROVENANCE.json/);
     }
-    if (['vraw-body', 'vbytes', 'vmedia-typer', 'vtype-is', 'vnegotiator', 'vaccepts'].includes(name)) {
+    if (name === 'vmedia-typer') {
+      const entries=run('tar',['-tzf',packed]).trim().split('\n').filter(f=>!f.endsWith('/')).map(f=>f.replace(/^package\//,''));
+      assert.deepEqual(entries.sort(), ['LICENSE','README.md','PROVENANCE.json','index.js','index.d.ts','legacy.js','legacy.d.ts','names.cjs','package.json'].sort());
+    }
+    if (['vraw-body', 'vbytes', 'vtype-is', 'vnegotiator', 'vaccepts'].includes(name)) {
       const entries = run('tar', ['-tzf', packed]).trim().split('\n').filter(file => !file.endsWith('/')).map(file => file.replace(/^package\//, ''));
       assert.deepEqual(entries.sort(), ['LICENSE', 'README.md', 'index.d.ts', 'index.js', 'package.json'].sort());
     }

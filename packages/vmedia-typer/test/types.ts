@@ -1,5 +1,5 @@
-import media from 'vmedia-typer';
-import { parse, format, test, type MediaType, type FormatInput } from 'vmedia-typer';
+import media from 'vmedia-typer/legacy';
+import { parse, format, test, type MediaType, type FormatInput } from 'vmedia-typer/legacy';
 const parsed: MediaType = parse('application/problem+json');
 parsed.subtype = 'vnd.example';
 const input: FormatInput = { type: 'text', subtype: 'plain', suffix: null } as const;
@@ -12,3 +12,9 @@ format({ type: 'text' });
 // @ts-expect-error suffix is a string, null or omitted
 format({ type: 'text', subtype: 'plain', suffix: 1 });
 void [value, valid];
+
+import {parse as currentParse, format as currentFormat} from 'vmedia-typer';
+const current: string = currentFormat(currentParse('text/html'));
+// @ts-expect-error current API does not accept null suffix
+currentFormat({type:'text',subtype:'html',suffix:null});
+void current;

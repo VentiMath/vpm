@@ -105,7 +105,7 @@ const targets = {
   negotiator: { pkg: 'vnegotiator', versions: /^1\.1\./ },
   accepts: { pkg: 'vaccepts', versions: /^2\.0\./ },
   'content-type': { pkg: 'vcontent-type', versions: /^2\.1\./ },
-  'media-typer': { pkg: 'vmedia-typer', versions: /^1\.1\./ },
+  'media-typer': { pkg: 'vmedia-typer', entry: 'legacy.js', versions: /^1\.1\./ },
   'type-is': { pkg: 'vtype-is', versions: /^2\.1\./ },
   'ee-first': { pkg: 'vee-first', versions: /^1\.1\./ },
   'on-finished': { pkg: 'von-finished', versions: /^2\.4\./ },

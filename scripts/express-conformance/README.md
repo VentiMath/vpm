@@ -126,3 +126,7 @@ The independent `vcontent-type` adds its current validators and 18 local tests,
 for **790 tests across 22 files per installed runtime**. Each npm/Bun installation
 runs both Node and Bun, real caller adapters, module identity checks and TS7
 consumers; no runtime/fixture workspace symlinks are used by installed packages.
+
+The independent `vmedia-typer` current/legacy entries add 14 tests: 804 across
+24 files per installed runtime, including strict bare types, old caller spaces,
+all UTF-16 units, round-trip suffixes and declaration consumers.

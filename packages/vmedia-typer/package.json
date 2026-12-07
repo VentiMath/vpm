@@ -1,17 +1,39 @@
 {
   "name": "vmedia-typer",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "description": "ASCII media type parsing with consistent formatting and subtype length validation",
   "type": "commonjs",
   "main": "index.js",
   "types": "index.d.ts",
   "exports": {
-    ".": { "types": "./index.d.ts", "default": "./index.js" },
-    "./package.json": "./package.json"
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json",
+    "./legacy": {
+      "types": "./legacy.d.ts",
+      "default": "./legacy.js"
+    }
   },
-  "files": ["index.js", "index.d.ts", "LICENSE", "README.md"],
-  "engines": { "node": ">=24" },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "LICENSE",
+    "README.md",
+    "names.cjs",
+    "legacy.js",
+    "legacy.d.ts",
+    "PROVENANCE.json"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
   "license": "MIT",
-  "repository": { "type": "git", "url": "git+https://github.com/ventimath/vpm.git", "directory": "packages/vmedia-typer" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ventimath/vpm.git",
+    "directory": "packages/vmedia-typer"
+  },
   "homepage": "https://github.com/ventimath/vpm/tree/main/packages/vmedia-typer"
 }

@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const media = require('..');
+const media = require((process.env.VPM_MEDIA_TYPER_ENTRY || '..') + '/legacy');
 const upstream = require('./fixtures/media-typer-1.1.1.cjs');
 
 test('ordinary parsed fields and formatting agree with the pinned consumer baseline', () => {
@@ -109,7 +109,7 @@ test('results are independent mutable records; exports are frozen', async () => 
   assert.equal(Object.getPrototypeOf(parsed), Object.prototype);
   assert.ok(Object.hasOwn(parsed, 'suffix'));
   assert.equal(Object.isFrozen(media), true);
-  const esm = await import('../index.js');
+  const esm = await import(require('node:url').pathToFileURL(require.resolve((process.env.VPM_MEDIA_TYPER_ENTRY || '..') + '/legacy')).href);
   assert.equal(esm.default, media);
   for (const name of ['parse', 'format', 'test']) assert.equal(esm[name], media[name]);
 });
