@@ -1,0 +1,7 @@
+"use strict";
+const path=require('node:path'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');
+const root=path.resolve(__dirname,'..'),legacy=Boolean(process.env.LEGACY);
+const rows=[['empty',['']],['short ASCII',['hello world','another small response']],['1 KiB bytes',[Buffer.alloc(1024,42)]],['32 KiB Unicode',['é🦊'.repeat(5461)]],['1 MiB bytes',[Buffer.alloc(1048576,17)]],['file metadata',[{size:12345,mtime:new Date(1000),ctime:new Date(1000),ino:1}]]];
+function reference(value){const radix=legacy?16:32,sep=legacy?'-':'~';if(typeof value!=='string'&&!ArrayBuffer.isView(value))return 'W/"'+value.size.toString(radix)+sep+value.mtime.getTime().toString(radix)+'"';const size=Buffer.byteLength(value);let hash=createHash(legacy?'sha1':'sha256').update(value).digest(legacy?'base64':'base64url');if(legacy)hash=hash.slice(0,-1);return '"'+size.toString(radix)+sep+hash+'"';}
+const cases=rows.map(([name,inputs])=>({name,make(file){const api=require(file),etag=legacy?api:api.etag;let i=0;return()=>etag(inputs[i++%inputs.length]);},validate(value){assert(inputs.map(reference).includes(value));}}));
+require('../../../scripts/bench-process.cjs').run({root,upstream:path.join(root,legacy?'test/fixtures/etag-1.8.1.cjs':'test/fixtures/etag-2.0.0.mjs'),vpm:path.join(root,legacy?'legacy.js':'index.js'),cases,files:['index.js','core.cjs','legacy.js','package.json','bench/process.cjs','test/fixtures/etag-1.8.1.cjs','test/fixtures/etag-2.0.0.mjs']}).catch(error=>{console.error(error);process.exitCode=1;});

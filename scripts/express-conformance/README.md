@@ -103,3 +103,6 @@ independently, including both type surfaces and unchanged HTTP callers.
 The independent `vescape-html` adds 19 tests, for 661 per installed runtime across
 15 test files. Its exact six-file archive, declarations and HTTP callers are
 verified along with the URL encoder.
+
+The independent `vetag` adds 10 tests (671 across 16 files per installed runtime),
+current SHA-256 and explicit legacy tag entries, and both type consumers.

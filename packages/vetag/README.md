@@ -1,84 +1,76 @@
 # vetag
 
-Compatible HTTP entity tags for Node.js 24+ and Bun, with no external runtime
-dependencies. A counterpart to `etag` 1.8.1 using native one-shot hashing when
-available, with a `createHash` fallback for older supported runtimes.
-
-## Use
+Independently implemented HTTP entity tags targeting **etag 2.0.0**. No runtime
+package dependencies. Requires Node 24+ or Bun. Not yet released.
 
 ```js
-const etag = require('vetag');
-
+import {etag} from 'vetag';
 etag('hello');
-etag(Buffer.from('hello'), { weak: true });
-etag(Uint8Array.from([1, 2, 3]));
-etag({ size: 123n, mtime: new Date(1000) });
+etag(new DataView(new Uint8Array([1, 2, 3]).buffer));
+etag({size: 123n, mtime: new Date(1000)});
 ```
 
-ES modules can use `import etag from 'vetag'`. Bundled TypeScript declarations
-accept `string`, `Uint8Array` (including Buffer), and stat objects with `size`
-and `mtime`. No separate Node.js types are required by the declarations.
+CommonJS uses `const {etag} = require('vetag')`.
 
-## Compatibility and improvements
+## Current and compatibility formats
 
-Strings are hashed as UTF-8. Body tags retain upstream's exact length and SHA-1
-format, including its empty-body constant, so adopting this package does not
-invalidate existing compatible validators. `options.weak` overrides the default:
-false for bodies and true for file metadata.
+The current `etag(entity, options?)` API generates SHA-256/base64url body tags
+with a base32 byte count separated by `~`, matching etag 2. Strings use UTF-8;
+all ArrayBuffer views hash only their visible bytes. Raw ArrayBuffers are not
+accepted. File metadata uses base32 size and millisecond time and defaults to a
+weak tag. Body tags default to strong. Only boolean `options.weak` overrides that.
 
-- One-shot native hashing avoids a separate hash object on supporting runtimes.
-- `Uint8Array` inputs hash only their visible bytes, honoring view offsets and
-  lengths without modifying the input.
-- Actual `fs.Stats`, bigint Stats, and minimal `{ size, mtime }` objects work.
-  Bigint sizes remain exact. Metadata tags retain the existing size/mtime format
-  and millisecond resolution. Node derives a bigint Stats `mtime` by truncating
-  nanoseconds while a plain Stats `mtime` is rounded, so switching a file to
-  bigint stats can change its tag by one millisecond.
-- Sizes must be non-negative safe integers or non-negative bigints. Invalid
-  sizes and invalid/non-Date modification times throw `TypeError`, preventing
-  misleading tags containing NaN or rounded unsafe numeric sizes.
+`vetag/legacy` is an explicit callable entry preserving etag 1.8.1's SHA-1/base64
+and hexadecimal size/time format, including its empty tag. It accepts strings,
+Uint8Arrays (including Buffers and cross-realm views), and file metadata. Existing
+Express/send callers use this entry, so their validators do not silently change.
 
-Other typed arrays, DataView, and ArrayBuffer are not accepted. Strings are not
-implicitly coerced. These are HTTP validators; no stronger hash algorithm or
-application-wide security improvement is claimed.
+```js
+const etag = require('vetag/legacy');
+etag('hello'); // existing HTTP tag format
+```
 
-## Validation and performance
+Both entries require non-negative safe integer or bigint sizes and a genuine,
+valid Date. Minimal `{size, mtime}` objects and real/bigint Stats work. Invalid
+sizes or times throw instead of generating misleading validators. Dates from
+other realms work; spoofed `getTime()` objects do not. Input and option getters
+are read once. Size/option getter errors propagate; unreadable modification times
+reject with TypeError. Strings are not implicitly coerced.
 
-Seven tests cover ordinary bodies, 500 generated UTF-16 strings and their byte
-encodings, sliced arrays, real/bigint file metadata, cross-realm Dates, invalid
-inputs, and the hashing fallback. Tag values are compared with unchanged upstream
-source. The repository's [integration gate](../../scripts/integration.cjs) aliases this package into ventimath's pinned Cloud Functions upgrade target (Functions Framework 5.0.2, firebase-functions 7.4.0, Express 5.3.0, send 1.2.1, serve-static 2.2.1) and runs real HTTP checks on Node and Bun in CI. It verifies response and static-file validators.
+The public declarations require no Node types. SHA-1 is retained only for
+compatible legacy HTTP validators; neither format is an authentication scheme.
 
-From the repository root:
+## Verification
+
+[10 local tests](test/etag.test.cjs) cover generated text/bytes, sliced and
+cross-realm views, typed-array/DataView byte windows, real/bigint stats, strict
+validation and getter behavior. All **32 current upstream tests** pass on Node
+and Bun with one explicit assertion adjustment: VPM rejects an invalid Date
+where upstream emits `NaN` in its tag. No tests are omitted.
+
+The [verification record](../../scripts/etag-conformance/verification.json) also
+covers actual HTTP callers, ESM/CommonJS entries, TypeScript consumers and fresh
+npm/Bun archives. Upstream fixtures are excluded from packs.
+
+## Performance
 
 ```sh
 node packages/vetag/bench/compare.cjs
 bun packages/vetag/bench/compare.cjs
 ```
 
-One local run on October 26, 2026. Cells are **etag / vetag**, median nanoseconds
-per call across seven alternating samples of 50,000 calls after warmup. Inputs
-are prepared outside timing and returned tag lengths are consumed.
+Current measurements use independent processes, four pairs and two same-upstream
+controls; output checks are outside timing. `LEGACY=1` compares the old wire
+format separately. See [Node](bench/results/node-current.json),
+[Bun](bench/results/bun-current.json) and [historical results](bench/HISTORY.md).
+Metadata tags measured 97 → 62 ns on Node and 70 → 57 ns on Bun. Most
+nonempty body hashing differences were within control variation. Empty-string
+tags measured 4 → 12 ns on Node and 9 → 8 ns on Bun. The current format is
+compared with current upstream; legacy SHA-1 is never timed against SHA-256 as
+if they were identical work. These are tag-generation timings, not HTTP throughput.
 
-| Workload | Node 24.22.1 | Bun 1.4.0 |
-| --- | ---: | ---: |
-| Empty body | 25 / 9 | 19 / 7 |
-| Short ASCII | 619 / 386 | 468 / 241 |
-| 1 KiB buffer | 952 / 748 | 716 / 644 |
-| Approximately 32 KiB Unicode | 68,904 / 68,463 | 33,899 / 30,907 |
-| File metadata | 139 / 75 | 74 / 58 |
+## Provenance
 
-Short-text tags took 38–49% less time. Larger Unicode hashing was close on Node
-and about 9% faster on Bun. The table includes conversion/hashing work but no file
-reads or HTTP I/O. Results vary; no application throughput gain is established.
-
-## Install and origin
-
-Run `bun pm pack` in this package directory, then install the resulting
-`vetag-0.1.0.tgz` with `bun add /absolute/path/to/vetag-0.1.0.tgz` in a consumer.
-VPM has not published this package to a registry. Tests and benchmarks are excluded
-from the archive.
-
-Derived from [`etag` 1.8.1](https://github.com/jshttp/etag/tree/9b1e3e41df31cda4080833c187120b91a7ce8327),
-by Douglas Christopher Wilson. The source fixture is verified against that commit.
-MIT licensed; original notices are preserved in [LICENSE](LICENSE).
+Independent executable implementation; [PROVENANCE.json](PROVENANCE.json) pins
+the original comparison sources and acceptance suite. MIT notices are retained
+in [LICENSE](LICENSE).

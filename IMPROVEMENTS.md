@@ -484,7 +484,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vdebug](packages/vdebug) | debug 4.4.3 | Independent logger and environment adapters, preserving compiled filters, monotonic elapsed timing, coherent snapshots and native terminal color detection. |
 | [vfinalhandler](packages/vfinalhandler) | finalhandler 2.1.1 | Once-only responses, checks after request draining, consistent HTTP framing, integer statuses, and copied error-header arrays. |
 | [vhttp-errors](packages/vhttp-errors) | http-errors 2.0.1 | Independent native-Error construction; one dependency, strict statuses, safe own properties, subclass and cross-realm identity preservation. |
-| [vetag](packages/vetag) | etag 1.8.1 | Compatible native one-shot hashing, byte-array views, exact bigint metadata, and validated stat inputs. |
+| [vetag](packages/vetag) | etag 2.0.0 | Independent current SHA-256 tags plus explicit legacy validators; strict metadata and cross-realm byte views. |
 | [vfresh](packages/vfresh) | fresh 2.0.0 | Quoted-comma ETags, strict tag syntax, header arrays, and case-insensitive no-cache handling outside quoted extensions. |
 | [vrange-parser](packages/vrange-parser) | range-parser 1.2.1 | Complete numeric syntax, safe bounds, oversized suffixes, and stable combined-range ordering. |
 | [vmime-db](packages/vmime-db) | mime-db 1.54.0 | Immutable records and extension arrays, prototype-free dictionaries, precise types, and a verified data snapshot. |
@@ -3962,17 +3962,17 @@ cost about 107 ns more on Bun. Other changes are not consistently established.
 
 ## vetag
 
-**Compatibility and inputs:** retains exact upstream body tags and metadata tag
-format. Uses native one-shot hashing with a streaming-hash fallback, handles
-Uint8Array views without modifying them, and accepts bigint/minimal stat objects.
-Invalid sizes and dates fail explicitly instead of producing misleading tags.
-No external runtime dependencies were added.
+Independent implementation targeting **etag 2.0.0** with current SHA-256/base32
+validators and an explicit `vetag/legacy` SHA-1/hex entry. Existing HTTP callers
+retain their tag values. Current inputs include every ArrayBuffer view; both
+entries preserve strict metadata validation, bigint sizes and cross-realm Dates.
+Genuine cross-realm Uint8Arrays are also supported; getters are read once.
 
-**Evidence and performance:** seven tests include 500 generated strings and byte
-encodings, actual file metadata, sliced arrays, and the hashing fallback.
-Short-text tags took 38–49% less time; larger Unicode inputs were close on Node
-and about 9% faster on Bun. File metadata checks exclude disk I/O.
-[Full results and compatibility notes](packages/vetag/README.md).
+[10 local tests](packages/vetag/test/etag.test.cjs), [32 current acceptance cases](scripts/etag-conformance/README.md),
+exact archives and actual HTTP callers verify behavior. One upstream expectation
+is deliberately adjusted: invalid Date metadata throws instead of emitting NaN.
+[Isolated benchmarks](packages/vetag/README.md#performance) replace the historical
+shared-process figures. Release/adoption remain pending.
 
 ## vfresh
 

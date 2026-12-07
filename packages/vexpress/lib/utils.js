@@ -1,6 +1,6 @@
 "use strict";
 const content = require("vcontent-type"),
-  etag = require("vetag"),
+  etag = require("vetag/legacy"),
   mime = require("vmime-types");
 const proxy = require("vproxy-addr"),
   qs = require("vqs"),

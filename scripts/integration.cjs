@@ -117,7 +117,7 @@ const targets = {
   debug: { pkg: 'vdebug', versions: /^4\./ },
   finalhandler: { pkg: 'vfinalhandler', versions: /^2\./ },
   'http-errors': { pkg: 'vhttp-errors', versions: /^2\./ },
-  etag: { pkg: 'vetag', versions: /^1\.8\./ },
+  etag: { pkg: 'vetag', entry: 'legacy.js', versions: /^1\.8\./ },
   fresh: { pkg: 'vfresh', versions: /^2\./ },
   'range-parser': { pkg: 'vrange-parser', versions: /^1\.2\./ },
   'mime-db': { pkg: 'vmime-db', versions: /^1\.54\./ },

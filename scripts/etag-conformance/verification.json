@@ -1,0 +1,59 @@
+{
+  "checkedOn": "2026-12-07",
+  "runtimes": {
+    "node": "24.22.1",
+    "bun": "1.4.4"
+  },
+  "upstream": {
+    "version": "2.0.0",
+    "node": 32,
+    "bun": 32,
+    "controlNode": 32,
+    "controlBun": 32,
+    "unadaptedVpmNode": {
+      "pass": 31,
+      "fail": 1
+    },
+    "adaptation": "Only the invalid Date row now expects TypeError, preserving VPM metadata validation."
+  },
+  "local": {
+    "node": 10,
+    "bun": 10
+  },
+  "integration": {
+    "node": "passed",
+    "bun": "passed",
+    "http": 246,
+    "frameworkStartup": 6
+  },
+  "archives": {
+    "packages": 40,
+    "installers": [
+      "npm",
+      "bun"
+    ],
+    "frozen": true,
+    "runtimes": [
+      "node",
+      "bun"
+    ],
+    "testsPerRuntime": 671,
+    "files": 16,
+    "types": "TS7 passed",
+    "entries": "Current and legacy ESM/CommonJS passed",
+    "initialFailure": "Three Express test comparisons still imported the former root callable; changed those imports to vetag/legacy without changing expected tags, then all passed."
+  },
+  "benchmarks": {
+    "node": "../../packages/vetag/bench/results/node-current.json",
+    "bun": "../../packages/vetag/bench/results/bun-current.json",
+    "note": "Current format compared only against current upstream; metadata faster, body changes mostly unestablished, Node empty-string path has 8 ns overhead."
+  },
+  "sourceHashes": {
+    "packages/vetag/core.cjs": "de4a7c51526d711d16ebf2a15f773e997e42cdc1ee43b899e33c0c9885b5ad10",
+    "packages/vetag/index.js": "0e4384ff53d958087e6762ad87efa5b788a10a15f4b03554e0261c5720c143fd",
+    "packages/vetag/legacy.js": "c6ec3b3dc35a058fdccdfb89b5488134612b2aa48628e33b57598fa30f811602",
+    "packages/vetag/test/etag.test.cjs": "c273c6bb926fd3779f337267e3a81dcf473605e1477600f7e8a0d55e4e975938",
+    "scripts/etag-conformance/run.cjs": "7aceef0cd5717d8621388d3944ee2a7d3293ae0164300ea69625bc077d4ea25e",
+    "scripts/express-conformance/archives.cjs": "e7ed973c5c0df1f4454f2c0f947283128ea7d4a7252d806cfc1d486e094de7ff"
+  }
+}

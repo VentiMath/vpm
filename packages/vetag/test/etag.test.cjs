@@ -5,7 +5,10 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const etag = require('..');
+const entry = process.env.VPM_ETAG_ENTRY || path.resolve(__dirname, '..');
+const etag = require(entry + '/legacy.js');
+const current = require(entry).etag;
+const latest = require('./fixtures/etag-2.0.0.mjs').etag;
 const upstream = require('./fixtures/etag-1.8.1.cjs');
 
 test('preserves tags for empty, ASCII, Unicode, surrogate, and binary bodies', () => {
@@ -62,11 +65,35 @@ test('rejects invalid sizes, dates, and unsupported entities', () => {
   }
 });
 
-test('supports the createHash fallback on runtimes without one-shot hashing', () => {
-  const fixture = { exports: {} }; const file = path.join(__dirname, '../index.js');
-  vm.compileFunction(fs.readFileSync(file, 'utf8'), ['require', 'module'], { filename: file })(
-    name => { assert.equal(name, 'node:crypto'); return { createHash: crypto.createHash }; }, fixture);
-  for (const value of ['hello', 'é 🦊', Buffer.from([0, 255]), Uint8Array.from([1, 2])]) {
-    assert.equal(fixture.exports(value), etag(value));
+test('current tags match SHA-256 format for all visible view types and sizes', () => {
+  for (const n of [0, 1, 1024, 102400, 102401, 1048576]) {
+    const bytes = new Uint8Array(n + 8).fill(17);
+    for (const value of ['é'.repeat(n), bytes.subarray(4, n + 4), new DataView(bytes.buffer, 4, n), new Uint16Array(bytes.buffer, 4, Math.floor(n / 2))]) {
+      assert.equal(current(value), latest(value));
+      assert.equal(current(value, {weak:true}), latest(value, {weak:true}));
+    }
   }
+});
+test('current metadata retains strict validation and exact large timestamps', () => {
+  for (const size of [0, 100, 9007199254740993n]) for (const time of [-8640000000000000, -1, 0, 8640000000000000]) {
+    const stat={size,mtime:new Date(time)};
+    assert.equal(current(stat), latest(stat));
+    assert.equal(current(stat,{weak:false}), latest(stat,{weak:false}));
+  }
+  for (const size of [-1, NaN, Infinity, 1.5, Number.MAX_SAFE_INTEGER+1, -1n]) assert.throws(()=>current({size,mtime:new Date()}),TypeError);
+  assert.throws(()=>current({size:1,mtime:new Date(NaN)}),TypeError);
+  assert.throws(()=>current({size:1,mtime:{getTime:()=>0}}),TypeError);
+});
+test('cross-realm typed arrays are genuine bytes, not spoofed metadata', () => {
+  const view=vm.runInNewContext('new Uint8Array([1,2,255])');
+  assert.equal(etag(view),upstream(Buffer.from([1,2,255])));
+  assert.equal(current(view),latest(Buffer.from([1,2,255])));
+  assert.throws(()=>current({[Symbol.toStringTag]:'Uint8Array',byteLength:0}),TypeError);
+});
+test('metadata getters and options are read once; user errors propagate', () => {
+  let size=0,time=0,weak=0;
+  const value={get size(){size++;return 16n;},get mtime(){time++;return new Date(1000);}};
+  assert.equal(current(value,{get weak(){weak++;return false;}}),'"g~v8"');
+  assert.deepEqual([size,time,weak],[1,1,1]);
+  const error=new Error('getter');assert.throws(()=>current({get size(){throw error;}}),e=>e===error);
 });

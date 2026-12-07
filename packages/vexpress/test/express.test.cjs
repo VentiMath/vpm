@@ -131,7 +131,7 @@ for (const etag of [false, 'weak', 'strong']) test('all binary view windows send
       const value = values[i], r = await get('/' + i), expected = Buffer.from(value.buffer, value.byteOffset, value.byteLength);
       assert.deepEqual(r.bytes, expected); assert.equal(r.headers['content-length'], String(expected.length));
       assert.equal(r.headers['content-type'], 'application/octet-stream');
-      assert.equal(r.headers.etag, etag ? from('vetag')(expected, { weak: etag === 'weak' }) : undefined);
+      assert.equal(r.headers.etag, etag ? from('vetag/legacy')(expected, { weak: etag === 'weak' }) : undefined);
     }
   });
 });
@@ -178,12 +178,12 @@ test('built-in ETags preserve UTF-8, lone surrogate, boundary lengths and encodi
       for (let i = 0; i < values.length; i++) {
         const expected = Buffer.from(values[i]), r = await get('/' + i);
         assert.deepEqual(r.bytes, expected); assert.equal(r.headers['content-length'], String(expected.length));
-        assert.equal(r.headers.etag, from('vetag')(expected, { weak: strength === 'weak' }));
+        assert.equal(r.headers.etag, from('vetag/legacy')(expected, { weak: strength === 'weak' }));
       }
     });
   }
   const utils = require(implementation+'/lib/utils');
-  assert.equal(utils.etag('é', 'latin1'), from('vetag')(Buffer.from('é', 'latin1')));
+  assert.equal(utils.etag('é', 'latin1'), from('vetag/legacy')(Buffer.from('é', 'latin1')));
 });
 test('canonical Content-Type fast path preserves general parsing and response overrides', async () => {
   const utils = require(implementation+'/lib/utils'), contentType = from('vcontent-type');

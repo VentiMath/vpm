@@ -1,7 +1,6 @@
-/** Generate a compatible HTTP entity tag from bytes, UTF-8 text, or file metadata. */
-declare function etag(entity: string | Uint8Array | etag.Stats, options?: etag.Options | null): string;
-declare namespace etag {
-  interface Stats { size: number | bigint; mtime: Date; }
-  interface Options { weak?: boolean; }
-}
-export = etag;
+/** Generate etag 2 SHA-256/base32 validators; metadata defaults to weak. */
+export interface Options { weak?: boolean; }
+export interface StatsLike<T extends number | bigint> { ctime: Date; mtime: Date; ino: T; size: T; }
+export type FileStats = StatsLike<number> | StatsLike<bigint>;
+export interface Metadata { size: number | bigint; mtime: Date; }
+export declare function etag(entity: string | ArrayBufferView | Metadata, options?: Options | null): string;
