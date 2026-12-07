@@ -1,6 +1,6 @@
 'use strict';
 const {format} = require('node:url');
-const encode = require('vencodeurl');
+const encode = require('vencodeurl/legacy');
 const escape = require('vescape-html');
 const stale = ['Content-Type', 'Content-Encoding', 'Content-Language', 'Content-Range', 'Transfer-Encoding', 'Trailer'];
 function clear(response) { for (const field of stale) response.removeHeader(field); }

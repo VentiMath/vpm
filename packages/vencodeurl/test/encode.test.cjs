@@ -4,7 +4,10 @@ const assert = require('node:assert/strict');
 const { IncomingMessage, ServerResponse } = require('node:http');
 const { Socket } = require('node:net');
 const test = require('node:test');
-const encodeUrl = require('..');
+const entry = process.env.VPM_ENCODEURL_ENTRY || require('node:path').resolve(__dirname, '..');
+const {encodeUrl: current} = require(entry);
+const legacy = require(entry + '/legacy.js');
+const encodeUrl = value => typeof value === 'string' ? current(value) : legacy(value);
 const upstream = require('./fixtures/encodeurl-2.0.0.cjs');
 
 test('preserves ordinary whole URLs and their delimiters', () => {
@@ -196,3 +199,18 @@ test('handles long paths and repeated calls without regexp state leaking', () =>
     assert.equal(encodeUrl('%a'), '%25a');
   }
 });
+
+ test('current named API accepts strings and legacy preserves coercion', () => {
+  for (const value of [undefined, null, true, 7, 1n, Symbol('x'), new String('path'), {toString: () => 'path'}]) {
+    assert.throws(() => current(value), TypeError);
+    assert.equal(legacy(value), encodeUrl(value));
+  }
+ });
+ test('bounded encoding preserves pairs and valid escapes at every chunk boundary', () => {
+  for (let n = 4093; n <= 4098; n++) {
+    for (const tail of ['😀', '\ud800\ud800', '%%20', '%a', '%👻%%41']) {
+      const input = ' '.repeat(n) + tail + ' '.repeat(12);
+      assert.equal(current(input), reference(input));
+    }
+  }
+ });

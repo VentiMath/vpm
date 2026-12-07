@@ -95,3 +95,7 @@ The independent `vstatuses` and `vhttp-errors` follow-up adds 22 focused tests,
 for 618 per installed runtime. The installed current statuses 3 named exports
 and explicit `/legacy` HTTP entry are checked separately, including TypeScript.
 Install `scripts/statuses-conformance` for its pinned current control.
+
+The independent `vencodeurl` adds 24 tests, for 642 per installed runtime.
+The archive gate checks its current named API and explicit legacy coercion entry
+independently, including both type surfaces and unchanged HTTP callers.

@@ -13,6 +13,7 @@ try{
   fs.writeFileSync(stage+'/package.json',JSON.stringify(metadata));
   const result=JSON.parse(run('npm',['pack',stage,'--ignore-scripts','--json']))[0];
   if(name==='vstatuses')assert.deepEqual(result.files.map(f=>f.path).sort(),['LICENSE','PROVENANCE.json','README.md','index.d.ts','index.js','index.mjs','legacy.js','legacy.d.ts','codes.json','package.json'].sort());
+  if(name==='vencodeurl')assert.deepEqual(result.files.map(f=>f.path).sort(),['LICENSE','PROVENANCE.json','README.md','index.d.ts','index.js','index.mjs','legacy.js','legacy.d.ts','package.json'].sort());
   if(name==='vhttp-errors')assert.deepEqual(result.files.map(f=>f.path).sort(),['LICENSE','PROVENANCE.json','README.md','index.d.ts','index.js','package.json'].sort());
   if(name==='vms')assert.deepEqual(result.files.map(f=>f.path).sort(),['LICENSE','PROVENANCE.json','README.md','index.d.ts','index.js','package.json'].sort());
   if(name==='vdebug')assert.deepEqual(result.files.map(f=>f.path).sort(),['LICENSE','PROVENANCE.json','README.md','index.d.ts','index.js','common.js','node.js','browser.js','package.json'].sort());
@@ -24,10 +25,11 @@ try{
  }
  pack('vexpress');pack('vrouter');
  for(const manager of ['npm','bun']){
-  const dir=temporary+'/'+manager;fs.mkdirSync(dir);fs.writeFileSync(dir+'/package.json',JSON.stringify({private:true,type:'module',dependencies:{vexpress:'file:'+temporary+'/'+archives.vexpress,vrouter:'file:'+temporary+'/'+archives.vrouter,vstatuses:'file:'+temporary+'/'+archives.vstatuses}}));
+  const dir=temporary+'/'+manager;fs.mkdirSync(dir);fs.writeFileSync(dir+'/package.json',JSON.stringify({private:true,type:'module',dependencies:{vexpress:'file:'+temporary+'/'+archives.vexpress,vrouter:'file:'+temporary+'/'+archives.vrouter,vstatuses:'file:'+temporary+'/'+archives.vstatuses,vencodeurl:'file:'+temporary+'/'+archives.vencodeurl}}));
   run(manager,['install','--ignore-scripts'],dir);run(manager,manager==='npm'?['ci','--ignore-scripts']:['install','--frozen-lockfile','--ignore-scripts'],dir);
   fs.writeFileSync(dir+'/entries.mjs',`import express,{Router,json} from 'vexpress';import router,{Route} from 'vrouter';import assert from 'node:assert/strict';import {createRequire} from 'node:module';const require=createRequire(import.meta.url);assert.equal(express,require('vexpress'));assert.equal(Router,router);assert.equal(Route,router.Route);assert.equal(json,express.json);assert.equal(require('vexpress/package.json').version,'5.3.0');assert.equal(require('vrouter/package.json').version,'2.3.0');`);
   fs.writeFileSync(dir+'/statuses.mjs',`import {message,isRedirect} from 'vstatuses';import status from 'vstatuses/legacy';import assert from 'node:assert/strict';assert.equal(message[413],'Content Too Large');assert.equal(status(413),'Payload Too Large');assert.equal(isRedirect(305),false);assert.equal(status.redirect[305],true);`);
+  fs.writeFileSync(dir+'/encodeurl.mjs',`import {encodeUrl} from 'vencodeurl';import legacy from 'vencodeurl/legacy';import assert from 'node:assert/strict';assert.equal(encodeUrl('%%20'),'%25%20');assert.equal(legacy(123),'123');assert.throws(()=>encodeUrl(123),TypeError);`);
   const pathEntry=path.dirname(require('node:module').createRequire(dir+'/node_modules/vrouter/package.json').resolve('vpath-to-regexp'));
   const parseEntry=path.dirname(require('node:module').createRequire(dir+'/node_modules/vexpress/package.json').resolve('vparseurl'));
   const sendEntry=path.dirname(require('node:module').createRequire(dir+'/node_modules/vexpress/package.json').resolve('vsend'));
@@ -36,20 +38,22 @@ try{
   const msEntry=path.dirname(require('node:module').createRequire(debugEntry+'/package.json').resolve('vms'));
   const errorEntry=path.dirname(require('node:module').createRequire(sendEntry+'/package.json').resolve('vhttp-errors'));
   const statusEntry=path.dirname(require('node:module').createRequire(errorEntry+'/package.json').resolve('vstatuses'));
-  const env={VPM_HTTP_ERRORS_ENTRY:errorEntry,VPM_STATUSES_ENTRY:statusEntry,VPM_MS_ENTRY:msEntry,VPM_DEBUG_ENTRY:debugEntry,VPM_STATIC_ENTRY:staticEntry,VPM_SEND_ENTRY:sendEntry,VPM_PARSEURL_ENTRY:parseEntry,VPM_EXPRESS_ENTRY:dir+'/node_modules/vexpress',VPM_ROUTER_ENTRY:dir+'/node_modules/vrouter',VPM_PATH_REGEXP_ENTRY:pathEntry};
+  const encodeEntry=path.dirname(require('node:module').createRequire(sendEntry+'/package.json').resolve('vencodeurl'));
+  const env={VPM_ENCODEURL_ENTRY:encodeEntry,VPM_HTTP_ERRORS_ENTRY:errorEntry,VPM_STATUSES_ENTRY:statusEntry,VPM_MS_ENTRY:msEntry,VPM_DEBUG_ENTRY:debugEntry,VPM_STATIC_ENTRY:staticEntry,VPM_SEND_ENTRY:sendEntry,VPM_PARSEURL_ENTRY:parseEntry,VPM_EXPRESS_ENTRY:dir+'/node_modules/vexpress',VPM_ROUTER_ENTRY:dir+'/node_modules/vrouter',VPM_PATH_REGEXP_ENTRY:pathEntry};
   for(const runtime of ['node','bun']){
    run(runtime,['entries.mjs'],dir);
    run(runtime,['statuses.mjs'],dir);
+   run(runtime,['encodeurl.mjs'],dir);
    if(process.argv.includes('--acceptance'))process.stdout.write(run(runtime,[__dirname+'/run.cjs'],dir,env));
    process.stdout.write(run(runtime,[__dirname+'/callers.cjs'],dir,env));
    if(process.argv.includes('--acceptance'))process.stdout.write(run(runtime,[root+'/scripts/router-conformance/run.cjs','--current'],dir,env));
-   process.stdout.write(run(runtime,[runtime==='node'?'--test':'test',root+'/packages/vrouter/test/router.test.cjs',root+'/packages/vexpress/test/express.test.cjs',root+'/packages/vexpress/test/startup.test.cjs',root+'/packages/vpath-to-regexp/test/path.test.cjs',root+'/packages/vpath-to-regexp/test/upstream.test.cjs',root+'/packages/vparseurl/test/parse.test.cjs',root+'/packages/vparseurl/test/upstream.test.cjs',root+'/packages/vsend/test/send.test.cjs',root+'/packages/vserve-static/test/static.test.cjs',root+'/packages/vms/test/ms.test.cjs',root+'/packages/vdebug/test/debug.test.cjs',root+'/packages/vstatuses/test/status.test.cjs',root+'/packages/vhttp-errors/test/errors.test.cjs'],dir,env));
+   process.stdout.write(run(runtime,[runtime==='node'?'--test':'test',root+'/packages/vrouter/test/router.test.cjs',root+'/packages/vexpress/test/express.test.cjs',root+'/packages/vexpress/test/startup.test.cjs',root+'/packages/vpath-to-regexp/test/path.test.cjs',root+'/packages/vpath-to-regexp/test/upstream.test.cjs',root+'/packages/vparseurl/test/parse.test.cjs',root+'/packages/vparseurl/test/upstream.test.cjs',root+'/packages/vsend/test/send.test.cjs',root+'/packages/vserve-static/test/static.test.cjs',root+'/packages/vms/test/ms.test.cjs',root+'/packages/vdebug/test/debug.test.cjs',root+'/packages/vstatuses/test/status.test.cjs',root+'/packages/vhttp-errors/test/errors.test.cjs',root+'/packages/vencodeurl/test/encode.test.cjs'],dir,env));
   }
   process.stdout.write(run('node',[root+'/scripts/debug-conformance/browser.cjs'],dir,env));
-  for(const name of ['vexpress','vrouter','vpath-to-regexp','vparseurl','vsend','vserve-static','vms','vdebug','vstatuses','vhttp-errors']){
+  for(const name of ['vexpress','vrouter','vpath-to-regexp','vparseurl','vsend','vserve-static','vms','vdebug','vstatuses','vhttp-errors','vencodeurl']){
    const text=fs.readFileSync(root+'/packages/'+name+'/test/types.ts','utf8').replace(/(['"])\.\.\/legacy\1/g,JSON.stringify(name+'/legacy')).replace(/(['"])\.\.\1/g,JSON.stringify(name));fs.writeFileSync(dir+'/'+name+'.cts',text);
   }
-  const platform=require('../platform-types.cjs'),config=platform.configuration(['vexpress','vrouter','vpath-to-regexp','vparseurl','vsend','vserve-static','vms','vdebug','vstatuses','vhttp-errors'].map(name=>dir+'/'+name+'.cts'));platform.clean(platform.compile(config));
+  const platform=require('../platform-types.cjs'),config=platform.configuration(['vexpress','vrouter','vpath-to-regexp','vparseurl','vsend','vserve-static','vms','vdebug','vstatuses','vhttp-errors','vencodeurl'].map(name=>dir+'/'+name+'.cts'));platform.clean(platform.compile(config));
  }
  console.log(Object.keys(archives).length+' VPM HTTP archives: fresh/frozen npm+Bun, both runtime regression suites and real caller adapters, ESM/CJS identity and TS7 consumers pass.');
 }finally{fs.rmSync(temporary,{recursive:true,force:true});}

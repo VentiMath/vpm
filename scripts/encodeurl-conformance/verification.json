@@ -1,0 +1,64 @@
+{
+  "checkedOn": "2026-12-07",
+  "runtimes": {
+    "node": "24.22.1",
+    "bun": "1.4.4"
+  },
+  "upstream": {
+    "version": "3.0.1",
+    "tests": 33,
+    "node": 33,
+    "bun": 33,
+    "controlNode": 33,
+    "controlBun": 33,
+    "assertionAdaptations": 0,
+    "largeInputs": "Original 10-million-character cases unchanged"
+  },
+  "local": {
+    "node": 24,
+    "bun": 24,
+    "coverage": [
+      "all UTF-16 code units",
+      "generated and exhaustive short strings",
+      "independent byte reference",
+      "coercion",
+      "idempotence",
+      "chunk boundaries"
+    ]
+  },
+  "integration": {
+    "node": "passed",
+    "bun": "passed",
+    "httpChecks": 246,
+    "frameworkStartupChecks": 6
+  },
+  "archives": {
+    "packages": 40,
+    "installers": [
+      "npm",
+      "bun"
+    ],
+    "frozenInstall": true,
+    "runtimes": [
+      "node",
+      "bun"
+    ],
+    "testsPerRuntime": 642,
+    "types": "TS7 passes",
+    "entries": "Current named and legacy callable entries pass",
+    "browser": "19 existing debug browser controls pass"
+  },
+  "benchmarks": {
+    "node": "../../packages/vencodeurl/bench/results/node-independent.json",
+    "bun": "../../packages/vencodeurl/bench/results/bun-independent.json",
+    "note": "Independent processes, four pairs and two same-upstream controls; no universal speedup claimed. Strong control variation makes several differences unestablished."
+  },
+  "sourceHashes": {
+    "packages/vencodeurl/index.js": "cc9ebcc4b04f94fc70a3e3bb367a7cde0e543af0b002653d8acef1948cbfd53c",
+    "packages/vencodeurl/index.mjs": "eb19760095677b9eacaa11a90a2ae22fee03d3e5dec1eae66e629029d033c74b",
+    "packages/vencodeurl/legacy.js": "546a1f6c70de88bf5d04ba7f0d9b63c082747d18f5375d7858354a871970aec7",
+    "packages/vencodeurl/test/encode.test.cjs": "3b50a36f04f008718869f5b67ba1c8219f5b89c4b61df5d422c709bed6bdd1df",
+    "scripts/encodeurl-conformance/run.cjs": "90745b48f1aaa864f7e3cf18d15be9df70b38062a349a493fc12d7ab654b349b",
+    "scripts/express-conformance/archives.cjs": "751b679e63e6c568ba7def8fb802a9e41f8f755c3998e1d27f8665726e9c06c3"
+  }
+}

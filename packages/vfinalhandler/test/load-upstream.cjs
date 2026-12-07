@@ -8,7 +8,7 @@ const vm = require('node:vm');
 const filename = path.join(__dirname, 'fixtures/finalhandler-2.1.1.cjs');
 const dependencies = {
   debug: require('vdebug'),
-  encodeurl: require('vencodeurl'),
+  encodeurl: require('vencodeurl/legacy'),
   'escape-html': require('vescape-html'),
   'on-finished': require('von-finished'),
   parseurl: require('vparseurl'),

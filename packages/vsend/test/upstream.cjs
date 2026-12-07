@@ -7,7 +7,7 @@ const file = path.join(__dirname, 'fixtures/send-1.2.1.cjs');
 // Isolate send's own decisions using the same VPM primitives on both sides.
 // An optional integration script separately exercises the installed upstream stack.
 const dependencies = Object.fromEntries(Object.entries({
-  'http-errors': 'vhttp-errors', debug: 'vdebug', encodeurl: 'vencodeurl', 'escape-html': 'vescape-html',
+  'http-errors': 'vhttp-errors', debug: 'vdebug', encodeurl: 'vencodeurl/legacy', 'escape-html': 'vescape-html',
   etag: 'vetag', fresh: 'vfresh', 'mime-types': 'vmime-types', ms: 'vms', 'on-finished': 'von-finished',
   'range-parser': 'vrange-parser', statuses: 'vstatuses/legacy',
 }).map(([name, target]) => [name, require(target)]));

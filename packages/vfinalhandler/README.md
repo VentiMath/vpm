@@ -159,7 +159,7 @@ project, supply the archives explicitly, including the two transitive packages:
   },
   "overrides": {
     "vdebug": "file:/absolute/path/to/vpm/packages/vdebug/vdebug-0.1.0.tgz",
-    "vencodeurl": "file:/absolute/path/to/vpm/packages/vencodeurl/vencodeurl-0.1.0.tgz",
+    "vencodeurl": "file:/absolute/path/to/vpm/packages/vencodeurl/vencodeurl-3.0.1.tgz",
     "vescape-html": "file:/absolute/path/to/vpm/packages/vescape-html/vescape-html-0.1.0.tgz",
     "von-finished": "file:/absolute/path/to/vpm/packages/von-finished/von-finished-0.1.0.tgz",
     "vparseurl": "file:/absolute/path/to/vpm/packages/vparseurl/vparseurl-0.1.0.tgz",

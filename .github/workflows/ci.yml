@@ -1406,6 +1406,9 @@ jobs:
       - run: npm --prefix scripts/http-errors-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/http-errors-conformance/run.cjs --upstream
       - run: node scripts/http-errors-conformance/run.cjs
+      - run: npm --prefix scripts/encodeurl-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/encodeurl-conformance/run.cjs --upstream
+      - run: node scripts/encodeurl-conformance/run.cjs
       - run: node scripts/ms-conformance/run.cjs --upstream
       - run: node scripts/ms-conformance/run.cjs
       - run: npm --prefix scripts/debug-conformance ci --ignore-scripts --no-audit --no-fund
@@ -2403,6 +2406,9 @@ jobs:
       - run: npm --prefix scripts/http-errors-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun scripts/http-errors-conformance/run.cjs --upstream
       - run: bun scripts/http-errors-conformance/run.cjs
+      - run: npm --prefix scripts/encodeurl-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun scripts/encodeurl-conformance/run.cjs --upstream
+      - run: bun scripts/encodeurl-conformance/run.cjs
       - run: bun scripts/ms-conformance/run.cjs --upstream
       - run: bun scripts/ms-conformance/run.cjs
       - run: npm --prefix scripts/debug-conformance ci --ignore-scripts --no-audit --no-fund

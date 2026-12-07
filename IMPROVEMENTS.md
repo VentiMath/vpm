@@ -477,7 +477,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vee-first](packages/vee-first) | ee-first 1.1.1 | Once-only event dispatch, registration rollback, and cleanup under reentrant event hooks. |
 | [von-finished](packages/von-finished) | on-finished 2.4.1 | Private callback queues, async resources released after dispatch, and more reliable socket-listener cleanup. |
 | [vparseurl](packages/vparseurl) | parseurl 1.3.3 | Private caches, frozen-request support, cache keys isolated from mutable results, and explicit invalidation. |
-| [vencodeurl](packages/vencodeurl) | encodeurl 2.0.0 | Repairs consecutive unpaired surrogates, incomplete percent escapes, and accidental double encoding. |
+| [vencodeurl](packages/vencodeurl) | encodeurl 3.0.1 | Independent bounded-run URL encoder; named current API, explicit HTTP compatibility entry and large-input acceptance. |
 | [vescape-html](packages/vescape-html) | escape-html 1.0.3 | Skips long unchanged spans while preserving the exact escaping and coercion contract. |
 | [vstatuses](packages/vstatuses) | statuses 3.0.0; 2.0.2 compatibility | Independent current predicates/data and explicit legacy HTTP entry; immutable tables and strict legacy lookup. |
 | [vms](packages/vms) | ms 2.1.3 | Independent bounded duration scanner and formatter; preserves symmetric negative rounding, consistent plurals, and non-coercing errors. |
@@ -3831,31 +3831,19 @@ shared-process measurements are kept separately. Release/adoption remain pending
 
 ## vencodeurl
 
-**Correctness:** native UTF-16 repair handles consecutive unpaired surrogates
-without throwing `URIError`. A non-consuming percent-escape check repairs a
-trailing one-digit escape and preserves valid escapes next to invalid percent
-signs.
+Independent runtime targeting encodeurl **3.0.1**, with its current named string
+API and an explicit `vencodeurl/legacy` entry for existing HTTP callers. Unsafe
+runs are bounded and valid escapes/surrogate pairs remain intact at boundaries.
+The 24 local tests and all 33 upstream cases pass on Node and Bun, including
+10-million-character inputs. Original tests are retained without assertion changes.
 
-| Input | encodeurl 2.0.0 | vencodeurl |
-| --- | --- | --- |
-| `'\uD800\uD800'` | Throws `URIError` | `'%EF%BF%BD%EF%BF%BD'` |
-| `'%a'` | `'%a'` | `'%25a'` |
-| `'%%20'` | `'%25%2520'` | `'%25%20'` |
-| `'%2%20'` | `'%252%2520'` | `'%252%20'` |
-
-**Compatibility:** preserves the function API, `String(value)` coercion, ordinary
-URL character set, and existing percent escapes including their letter case.
-The cases above intentionally differ. Whole-URL encoding does not validate a
-destination or replace HTML escaping or query-component encoding.
-
-**Performance tradeoff:** short ordinary URLs were about twice as fast in the
-recorded Node and Bun runs. One workload containing many existing escapes was
-about 24% slower on Node. Other workloads and runtimes have different results.
-
-**Evidence:** [regression and differential tests](packages/vencodeurl/test/encode.test.cjs)
-include all 65,536 UTF-16 code units, an independent byte encoder, generated
-inputs, and HTTP header values. See the [benchmark](packages/vencodeurl/bench/compare.cjs)
-and [full measurements](packages/vencodeurl/README.md#performance).
+The earlier fixes against 2.0.0 (truncated escapes, adjacent invalid/valid escapes
+and consecutive unpaired surrogates) are now also present upstream. They are
+preserved correctness, not claimed exclusive advantages. Arbitrary input
+coercion is intentionally confined to the legacy entry. Isolated benchmarks
+replace the old shared-process claims; see the [package performance notes](packages/vencodeurl/README.md#performance)
+and [verification record](scripts/encodeurl-conformance/verification.json).
+Release and adoption remain pending.
 
 ## vescape-html
 

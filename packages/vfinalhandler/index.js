@@ -5,7 +5,7 @@
 // MIT licensed; see LICENSE.
 
 const debug = require('vdebug')('finalhandler');
-const encodeUrl = require('vencodeurl');
+const encodeUrl = require('vencodeurl/legacy');
 const escapeHtml = require('vescape-html');
 const onFinished = require('von-finished');
 const parseUrl = require('vparseurl');

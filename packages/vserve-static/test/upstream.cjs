@@ -7,7 +7,7 @@ const fixture = { exports: {} };
 const dependencyRequire = require('node:module').createRequire(require.resolve(process.env.VPM_STATIC_ENTRY || '..'));
 // Same VPM primitives on both sides to isolate middleware behavior.
 const dependencies = {
-  encodeurl: dependencyRequire('vencodeurl'), 'escape-html': dependencyRequire('vescape-html'),
+  encodeurl: dependencyRequire('vencodeurl/legacy'), 'escape-html': dependencyRequire('vescape-html'),
   parseurl: dependencyRequire('vparseurl'), send: dependencyRequire('vsend'),
   path: require('node:path'), url: require('node:url'),
 };

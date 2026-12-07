@@ -110,7 +110,7 @@ const targets = {
   'ee-first': { pkg: 'vee-first', versions: /^1\.1\./ },
   'on-finished': { pkg: 'von-finished', versions: /^2\.4\./ },
   parseurl: { pkg: 'vparseurl', versions: /^1\.3\./ },
-  encodeurl: { pkg: 'vencodeurl', versions: /^2\./ },
+  encodeurl: { pkg: 'vencodeurl', entry: 'legacy.js', versions: /^2\./ },
   'escape-html': { pkg: 'vescape-html', versions: /^1\.0\./ },
   statuses: { pkg: 'vstatuses', entry: 'legacy.js', versions: /^2\./ },
   ms: { pkg: 'vms', versions: /^2\.1\./ },
