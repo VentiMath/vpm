@@ -1155,6 +1155,7 @@ jobs:
       - run: npm --prefix scripts/xml-parser-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/nodable-entities-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/entities-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: npm --prefix scripts/type-is-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: node scripts/check-body-options.cjs
       - run: node scripts/integration-offline.cjs
@@ -1430,6 +1431,8 @@ jobs:
       - run: npm --prefix scripts/media-typer-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/media-typer-conformance/run.cjs --upstream
       - run: node scripts/media-typer-conformance/run.cjs
+      - run: node scripts/type-is-conformance/run.cjs --upstream
+      - run: node scripts/type-is-conformance/run.cjs
       - run: node scripts/ms-conformance/run.cjs --upstream
       - run: node scripts/ms-conformance/run.cjs
       - run: npm --prefix scripts/debug-conformance ci --ignore-scripts --no-audit --no-fund
@@ -2158,6 +2161,7 @@ jobs:
       - run: npm --prefix scripts/xml-parser-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/nodable-entities-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/entities-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: npm --prefix scripts/type-is-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun run test:bun
       - run: bun scripts/check-body-options.cjs
       - run: bun run typecheck
@@ -2451,6 +2455,8 @@ jobs:
       - run: npm --prefix scripts/media-typer-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun scripts/media-typer-conformance/run.cjs --upstream
       - run: bun scripts/media-typer-conformance/run.cjs
+      - run: bun scripts/type-is-conformance/run.cjs --upstream
+      - run: bun scripts/type-is-conformance/run.cjs
       - run: bun scripts/ms-conformance/run.cjs --upstream
       - run: bun scripts/ms-conformance/run.cjs
       - run: npm --prefix scripts/debug-conformance ci --ignore-scripts --no-audit --no-fund

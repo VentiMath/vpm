@@ -1,18 +1,44 @@
 {
   "name": "vtype-is",
-  "version": "0.1.0",
+  "version": "3.0.0",
   "description": "Request content-type matching with case-insensitive patterns and validated body indicators",
   "type": "commonjs",
   "main": "index.js",
   "types": "index.d.ts",
   "exports": {
-    ".": { "types": "./index.d.ts", "default": "./index.js" },
-    "./package.json": "./package.json"
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json",
+    "./legacy": {
+      "types": "./legacy.d.ts",
+      "default": "./legacy.js"
+    }
   },
-  "files": ["index.js", "index.d.ts", "LICENSE", "README.md"],
-  "dependencies": { "vcontent-type": "workspace:*", "vmedia-typer": "workspace:*", "vmime-types": "workspace:*" },
-  "engines": { "node": ">=24" },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "LICENSE",
+    "README.md",
+    "matching.cjs",
+    "legacy.js",
+    "legacy.d.ts",
+    "PROVENANCE.json"
+  ],
+  "dependencies": {
+    "vcontent-type": "workspace:*",
+    "vmedia-typer": "workspace:*",
+    "vmime-types": "workspace:*"
+  },
+  "engines": {
+    "node": ">=24"
+  },
   "license": "MIT",
-  "repository": { "type": "git", "url": "git+https://github.com/ventimath/vpm.git", "directory": "packages/vtype-is" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ventimath/vpm.git",
+    "directory": "packages/vtype-is"
+  },
   "homepage": "https://github.com/ventimath/vpm/tree/main/packages/vtype-is"
 }

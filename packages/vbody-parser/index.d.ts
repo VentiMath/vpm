@@ -1,5 +1,5 @@
 import type getRawBody = require('vraw-body');
-import type typeis = require('vtype-is');
+import type typeis = require('vtype-is/legacy');
 
 /** Use json(), raw(), text(), or urlencoded(); the old generic factory throws. */
 declare function bodyParser(): never;

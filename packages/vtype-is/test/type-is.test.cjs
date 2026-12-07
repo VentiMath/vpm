@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const typeis = require('..');
+const typeis = require((process.env.VPM_TYPE_IS_ENTRY || '..')+'/legacy');
 const upstream = require('./upstream.cjs');
 
 test('ordinary header and pattern matrix preserves upstream results', () => {
@@ -146,7 +146,7 @@ test('generated ordinary matches agree with upstream, including uppercase caller
 
 test('CommonJS and ESM expose the same frozen function and named helpers', async () => {
   assert.equal(Object.isFrozen(typeis), true);
-  const esm = await import('../index.js');
+  const esm = await import(require('node:url').pathToFileURL(require.resolve((process.env.VPM_TYPE_IS_ENTRY || '..')+'/legacy')).href);
   assert.equal(esm.default, typeis);
   for (const name of ['is', 'hasBody', 'normalize', 'match']) assert.equal(esm[name], typeis[name]);
 });

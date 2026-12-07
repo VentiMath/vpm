@@ -6,7 +6,7 @@ const getBody = require('vraw-body')
 const iconv = require('viconv-lite')
 const onFinished = require('von-finished')
 const zlib = require('node:zlib')
-const hasBody = require('vtype-is').hasBody
+const hasBody = require('vtype-is/legacy').hasBody
 const contentType = require('vcontent-type')
 const { bodyError } = require('./utils')
 const ignoreError = () => {}

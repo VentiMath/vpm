@@ -130,3 +130,12 @@ consumers; no runtime/fixture workspace symlinks are used by installed packages.
 The independent `vmedia-typer` current/legacy entries add 14 tests: 804 across
 24 files per installed runtime, including strict bare types, old caller spaces,
 all UTF-16 units, round-trip suffixes and declaration consumers.
+
+The independent `vtype-is` class and legacy adapter add 21 tests: 825 across
+26 files per installed runtime, with compiled patterns, own parameter matching,
+body/header validation and both public APIs' TypeScript consumers.
+
+The [media/type matching verification record](../type-is-conformance/verification.json)
+records this combined gate, current upstream acceptance, isolated benchmarks and
+the local Express failures as well as passing controls. Install
+`scripts/type-is-conformance` before running the shared package tests.

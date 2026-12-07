@@ -1,5 +1,5 @@
-import typeis from 'vtype-is';
-import { is, hasBody, normalize, match } from 'vtype-is';
+import typeis from 'vtype-is/legacy';
+import { is, hasBody, normalize, match } from 'vtype-is/legacy';
 import type { IncomingMessage } from 'node:http';
 import type { Http2ServerRequest } from 'node:http2';
 declare const request: IncomingMessage;
@@ -19,3 +19,15 @@ hasBody({ headers: { 'content-length': 1 } });
 // @ts-expect-error patterns must be strings
 is('text/html', [1]);
 void [result, body, header, normalized, matched];
+
+import {TypeIs, match as compile, normalize as currentNormalize, type TypeIsOptions} from 'vtype-is';
+const options: TypeIsOptions = {lookup:name=>name==='yaml'?['application/yaml','text/yaml']:undefined, parameterValue:(key,value)=>value};
+const matcher = new TypeIs(['yaml'],options);
+const current: string|undefined = matcher.request(request);
+const currentMatched: boolean = compile('text/*')('text/html');
+const currentHeader: string|undefined = matcher.contentType({type:'text/plain',parameters:{}});
+// @ts-expect-error class takes an array of expected types
+new TypeIs('json');
+// @ts-expect-error new API compiles rather than taking the actual value
+compile('text/*','text/html');
+void [current,currentMatched,currentHeader,currentNormalize('json')];

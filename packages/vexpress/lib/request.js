@@ -4,7 +4,7 @@ const { isIP } = require("node:net");
 const accepts = require("vaccepts"),
   parse = require("vparseurl"),
   proxy = require("vproxy-addr");
-const typeis = require("vtype-is"),
+const typeis = require("vtype-is/legacy"),
   range = require("vrange-parser"),
   fresh = require("vfresh/legacy");
 const request = (module.exports = Object.create(IncomingMessage.prototype));

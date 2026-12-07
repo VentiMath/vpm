@@ -493,7 +493,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vserve-static](packages/vserve-static) | serve-static 2.2.1 | Redirects preserve shared URL caches, configuration is validated and snapshotted at startup, and generated responses clear incompatible headers. |
 | [vcontent-type](packages/vcontent-type) | content-type 3.1.1 | Independent parser, formatter and slice validators; isolated parameter maps, validated inputs and span-based quoted values. |
 | [vmedia-typer](packages/vmedia-typer) | media-typer 2.0.0 | ASCII validation before lowercasing, consistent suffix round trips, and complete subtype length enforcement. |
-| [vtype-is](packages/vtype-is) | type-is 2.1.0 | Case-insensitive matching, validated patterns and body indicators, own-header reads, and an entirely VPM dependency tree. |
+| [vtype-is](packages/vtype-is) | type-is 3.0.0 | Independent compiled parameter matching with own-value validation; explicit 2.1.0 caller adapter. |
 | [vnegotiator](packages/vnegotiator) | negotiator 1.1.0 | Validated quality values, parameter specificity, stable duplicate ordering, and one parse per offered value. |
 | [vaccepts](packages/vaccepts) | accepts 2.0.0 | Validated offers even without Accept, distinct empty-header behavior, coherent replacement headers, and VPM negotiation throughout. |
 | [vbytes](packages/vbytes) | bytes 3.1.2 | Complete-input parsing that fails explicitly on invalid limits, exact decimal scaling, validated format options, and literal group separators. |
@@ -4130,32 +4130,24 @@ operation/runtime and no application speedup is claimed. [API and results](packa
 
 ## vtype-is
 
-**Matching and body indicators:** compares media names case-insensitively and
-validates both expected and actual names. Invalid `text/@bad` no longer matches
-`*/*`, and the original header media span is checked before Unicode case
-conversion. Content-Length must be a decimal string; empty strings, negative
-values, hex, exponent notation, arrays and null no longer indicate a body.
-Only own lowercase Node-style header fields are read. A defined Transfer-Encoding
-remains a presence check; HTTP framing belongs to the server.
+Independent **3.0.0** compiled matching, lookup hooks and parameter normalization,
+plus an explicit independently written **2.1.0 legacy adapter** for Express and
+body-parser. Current matching returns the original configured key or `undefined`;
+the adapter preserves the older null/false/string and wildcard return contracts.
+The current entry loads only `vcontent-type`; the MIME tree is loaded by the adapter.
 
-**Compatibility and dependencies:** retains the callable request API, `.is()`,
-`.hasBody()`, `.normalize()` and `.match()` used by Express and body-parser.
-First-match strings, wildcard/suffix returns, empty-list behavior, variadic
-patterns and `"0"` body indicators remain compatible. Malformed values and
-inherited synthetic headers have documented stricter behavior. The baseline
-is type-is 2.1.0, not the newer ESM class API in 3.x. Its three direct and four
-total external dependencies are all VPM packages; counts are unchanged.
+Own parameter values are required, preventing inherited values from satisfying a
+constraint. ASCII validation precedes case folding, matching is case-insensitive,
+and only own headers and decimal Content-Length strings indicate a body. Existing
+VPM validation improvements remain covered.
 
-**Evidence:** thirteen tests include an upstream differential matrix and 20,000
-generated matches. The shared HTTP integration checks run on Node and Bun with
-these replacements installed alongside the rest of VPM. A required archive
-gate installs the media-package dependency trees using npm and Bun, exercises CJS and ESM
-on both runtimes, and checks TypeScript 7 consumers with no platform types.
-On the same local run, extension/suffix/unmatched cases took **18–23% less time
-on Node** and **45–50% less on Bun**. Node exact/invalid matching took
-**13–15% longer**; standalone matching and body detection were slower on both
-runtimes. The [full table](packages/vtype-is#validation-and-performance)
-documents those costs. No application throughput improvement is claimed.
+All **311 original upstream tests** pass on Node and Bun with no adaptations or
+skips; 21 focused tests include 40,000 generated current/legacy comparisons.
+[Verification](scripts/type-is-conformance/verification.json) records packed callers
+and integration. Isolated-process benchmarks show mixed results: several current
+Bun matches improve, while Node matching, parameter matching, compilation and
+legacy wildcard/suffix paths remain slower. The [full table](packages/vtype-is/README.md)
+retains absolute timings and control variation, without an application speed claim.
 
 ## vnegotiator and vaccepts
 

@@ -105,8 +105,8 @@ const targets = {
   negotiator: { pkg: 'vnegotiator', versions: /^1\.1\./ },
   accepts: { pkg: 'vaccepts', versions: /^2\.0\./ },
   'content-type': { pkg: 'vcontent-type', versions: /^2\.1\./ },
-  'media-typer': { pkg: 'vmedia-typer', entry: 'legacy.js', versions: /^1\.1\./ },
-  'type-is': { pkg: 'vtype-is', versions: /^2\.1\./ },
+  'media-typer': { pkg: 'vmedia-typer', entry: 'legacy.js', instrumentAlso: ['index.js'], versions: /^1\.1\./ },
+  'type-is': { pkg: 'vtype-is', entry: 'legacy.js', versions: /^2\.1\./ },
   'ee-first': { pkg: 'vee-first', versions: /^1\.1\./ },
   'on-finished': { pkg: 'von-finished', versions: /^2\.4\./ },
   parseurl: { pkg: 'vparseurl', versions: /^1\.3\./ },
@@ -154,6 +154,13 @@ function replacement(name) {
   const entry = require.resolve(targets[name].entry ? path.join(directory, targets[name].entry) : directory);
   const value = counting(name, require(entry));
   require.cache[entry].exports = value;
+  // The legacy npm alias and current VPM caller can use different entries.
+  // Count actual calls through both rather than exempting an unreached target.
+  for (const extra of targets[name].instrumentAlso || []) {
+    const id = require.resolve(path.join(directory, extra));
+    require.cache[id] || require(id);
+    require.cache[id].exports = counting(name, require.cache[id].exports);
+  }
   replacements[name] = value;
   return value;
 }

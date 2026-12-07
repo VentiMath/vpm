@@ -1,7 +1,7 @@
 'use strict'
 // Derived from body-parser 2.4.0, MIT licensed. VPM modifications © 2026 VentiMath.
 const bytes = require('vbytes')
-const typeis = require('vtype-is')
+const typeis = require('vtype-is/legacy')
 const iconv = require('viconv-lite')
 const createError = require('vhttp-errors')
 // Old V8 materializes the fallback stack during descriptor inspection. Keep

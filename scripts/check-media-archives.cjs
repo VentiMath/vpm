@@ -385,11 +385,15 @@ try {
       assert.match(entries, /package\/types\/encodings.d.ts/);
       assert.match(entries, /package\/PROVENANCE.json/);
     }
+    if (name === 'vtype-is') {
+      const entries=run('tar',['-tzf',packed]).trim().split('\n').filter(f=>!f.endsWith('/')).map(f=>f.replace(/^package\//,''));
+      assert.deepEqual(entries.sort(), ['LICENSE','README.md','PROVENANCE.json','index.js','index.d.ts','legacy.js','legacy.d.ts','matching.cjs','package.json'].sort());
+    }
     if (name === 'vmedia-typer') {
       const entries=run('tar',['-tzf',packed]).trim().split('\n').filter(f=>!f.endsWith('/')).map(f=>f.replace(/^package\//,''));
       assert.deepEqual(entries.sort(), ['LICENSE','README.md','PROVENANCE.json','index.js','index.d.ts','legacy.js','legacy.d.ts','names.cjs','package.json'].sort());
     }
-    if (['vraw-body', 'vbytes', 'vtype-is', 'vnegotiator', 'vaccepts'].includes(name)) {
+    if (['vraw-body', 'vbytes', 'vnegotiator', 'vaccepts'].includes(name)) {
       const entries = run('tar', ['-tzf', packed]).trim().split('\n').filter(file => !file.endsWith('/')).map(file => file.replace(/^package\//, ''));
       assert.deepEqual(entries.sort(), ['LICENSE', 'README.md', 'index.d.ts', 'index.js', 'package.json'].sort());
     }
@@ -604,7 +608,7 @@ assert.equal(bytes.parse('100kb'), 102400);
 assert.throws(() => bytes.parse('100kbjunk'), TypeError);
 assert.equal(bytes.format(1.01, { decimalPlaces: 4 }), '1.01B');
 const media = require('vmedia-typer');
-const typeis = require('vtype-is');
+const typeis = require('vtype-is/legacy');
 assert.equal(media.format(media.parse('application/foo+bar+json')), 'application/foo+bar+json');
 assert.equal(media.test('text/K'), false);
 assert.equal(typeis({ headers: { 'content-length': '0', 'content-type': 'TEXT/HTML' } }, ['HTML']), 'HTML');
@@ -815,7 +819,7 @@ import bytes, { parse as parseBytes, format as formatBytes } from 'vbytes';
 assert.equal(bytes.parse, parseBytes); assert.equal(bytes.format, formatBytes);
 assert.equal(parseBytes('-1.00000000000000000001kb'), -1025);
 import media, { parse, format, test } from 'vmedia-typer';
-import typeis, { is, match, hasBody, normalize } from 'vtype-is';
+import typeis, { is, match, hasBody, normalize } from 'vtype-is/legacy';
 assert.equal(media.parse, parse); assert.equal(typeis.is, is);
 assert.equal(format(parse('text/x+')), 'text/x+'); assert.equal(test('text/html'), true);
 assert.equal(match('TEXT/*', 'text/html'), true); assert.equal(normalize('json'), 'application/json');
@@ -1175,7 +1179,7 @@ formatBytes(size, sizeOptions);
 parseBytes({});
 void [absent, sizeText];
 import media, { parse, format, test, type MediaType } from 'vmedia-typer';
-import typeis, { is, match, hasBody, normalize } from 'vtype-is';
+import typeis, { is, match, hasBody, normalize } from 'vtype-is/legacy';
 const parsed: MediaType = parse('text/html');
 const header: string = format(parsed);
 const result: string | false | null = typeis({ headers: { 'content-length': '0', 'content-type': header } }, ['html'] as const);
@@ -1248,7 +1252,7 @@ globalThis.browserChecked = true;
     assert.doesNotMatch(output, /\/packages\/|\/vnode-types\/|\/v?undici-types\/|lib\.dom/);
     assert.match(output, /node_modules\/vfunctions-framework\/testing\.d\.ts/);
     assert.match(output, /node_modules\/vmedia-typer\/index\.d\.ts/);
-    assert.match(output, /node_modules\/vtype-is\/index\.d\.ts/);
+    assert.match(output, /node_modules\/vtype-is\/legacy\.d\.ts/);
     assert.match(output, /node_modules\/vnegotiator\/index\.d\.ts/);
     assert.match(output, /node_modules\/vaccepts\/index\.d\.ts/);
     assert.match(output, /node_modules\/vbytes\/index\.d\.ts/);

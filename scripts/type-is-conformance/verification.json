@@ -1,0 +1,224 @@
+{
+  "checkedOn": "2026-12-07",
+  "runtimes": {
+    "node": "24.22.1",
+    "bun": "1.4.4",
+    "typescript": "7.1.0-beta"
+  },
+  "local": {
+    "node": 21,
+    "bun": 21,
+    "generatedCurrentMatches": 20000,
+    "generatedLegacyMatches": 20000
+  },
+  "upstream": {
+    "version": "3.0.0",
+    "node": 311,
+    "bun": 311,
+    "controlNode": 311,
+    "controlBun": 311,
+    "adaptations": 0,
+    "skips": 0
+  },
+  "sharedHttpArchives": {
+    "packages": 40,
+    "installers": [
+      "npm fresh",
+      "npm ci",
+      "Bun fresh",
+      "Bun frozen"
+    ],
+    "installedTestsPerRuntime": 825,
+    "files": 26,
+    "runtimesPerInstallation": [
+      "node",
+      "bun"
+    ],
+    "callerAdapters": 9,
+    "debugChromeVectors": 19,
+    "typescriptConsumers": "CJS/ESM entry identity and TypeScript 7",
+    "command": "node scripts/express-conformance/archives.cjs",
+    "passed": true
+  },
+  "integration": {
+    "nodeHttp": 246,
+    "bunHttp": 246,
+    "frameworkStartupPerRuntime": 6,
+    "expressNode": 1261,
+    "expressBun": 1255,
+    "existingBunExclusions": 6,
+    "newExclusions": 0,
+    "bodyParserOptionComparisons": 1666,
+    "bodyParserExistingDifferences": 66,
+    "note": "The npm media-typer alias uses legacy while VPM type-is uses current bare-name validation. Both entries are instrumented; the 246 HTTP assertions are unchanged."
+  },
+  "repositoryArchiveGate": {
+    "command": "node scripts/check-media-archives.cjs",
+    "passed": true,
+    "coverage": "Fresh npm/Bun packed consumers; Node/Bun CJS/ESM; TS7 CJS/ESM without platform declarations."
+  },
+  "declarations": {
+    "command": "bun run typecheck",
+    "passed": true,
+    "publicPackages": 197,
+    "resolutions": [
+      "NodeNext",
+      "bundler"
+    ]
+  },
+  "expressLocalRunHistory": [
+    {
+      "run": "express-node",
+      "stats": {
+        "runtime": "v24.22.1",
+        "target": "vexpress",
+        "suites": 566,
+        "tests": 1261,
+        "passes": 1260,
+        "pending": 0,
+        "failures": 1,
+        "start": "2026-12-07T20:30:39.284Z",
+        "end": "2026-12-07T20:30:40.974Z",
+        "duration": 1690
+      },
+      "failure": "res when the request method is HEAD should ignore the body\nexpected 200 \"OK\", got 404 \"Not Found\""
+    },
+    {
+      "run": "express-node-control",
+      "stats": {
+        "runtime": "v24.22.1",
+        "target": "express",
+        "suites": 566,
+        "tests": 1261,
+        "passes": 1261,
+        "pending": 0,
+        "failures": 0,
+        "start": "2026-12-07T20:31:39.039Z",
+        "end": "2026-12-07T20:31:40.732Z",
+        "duration": 1693
+      },
+      "failure": null
+    },
+    {
+      "run": "express-node-repeat",
+      "stats": {
+        "runtime": "v24.22.1",
+        "target": "vexpress",
+        "suites": 566,
+        "tests": 1261,
+        "passes": 1260,
+        "pending": 0,
+        "failures": 1,
+        "start": "2026-12-07T20:31:41.097Z",
+        "end": "2026-12-07T20:31:44.827Z",
+        "duration": 3730
+      },
+      "failure": "req .xhr should return false when not present\nTimeout of 2000ms exceeded. For async tests and hooks, ensure \"done()\" is called; if returning a Promise, ensure it resolves. (/private/var/folders/zx/rylgg1mj0lx26jlfbpq0k_0r0000gn/T/vexpress-conformance-OQltgh/test/req.xhr.js)"
+    },
+    {
+      "run": "express-bun",
+      "stats": {
+        "runtime": "v26.3.0",
+        "bun": "1.4.4",
+        "target": "vexpress",
+        "suites": 566,
+        "tests": 1261,
+        "passes": 1255,
+        "pending": 6,
+        "failures": 0,
+        "start": "2026-12-07T20:31:45.210Z",
+        "end": "2026-12-07T20:31:48.430Z",
+        "duration": 3220
+      },
+      "failure": null
+    },
+    {
+      "run": "express-node-final",
+      "stats": {
+        "runtime": "v24.22.1",
+        "target": "vexpress",
+        "suites": 566,
+        "tests": 1261,
+        "passes": 1260,
+        "pending": 0,
+        "failures": 1,
+        "start": "2026-12-07T20:32:16.262Z",
+        "end": "2026-12-07T20:32:18.001Z",
+        "duration": 1739
+      },
+      "failure": "express.json() with verify option should allow custom codes\nexpected 400 \"Bad Request\", got 404 \"Not Found\""
+    },
+    {
+      "run": "express-before-type",
+      "stats": {
+        "runtime": "v24.22.1",
+        "target": "vexpress",
+        "suites": 566,
+        "tests": 1261,
+        "passes": 1261,
+        "pending": 0,
+        "failures": 0,
+        "start": "2026-12-07T20:33:23.405Z",
+        "end": "2026-12-07T20:33:25.033Z",
+        "duration": 1628
+      },
+      "failure": null
+    },
+    {
+      "run": "express-node-recheck",
+      "stats": {
+        "runtime": "v24.22.1",
+        "target": "vexpress",
+        "suites": 566,
+        "tests": 1261,
+        "passes": 1261,
+        "pending": 0,
+        "failures": 0,
+        "start": "2026-12-07T20:33:43.140Z",
+        "end": "2026-12-07T20:33:44.787Z",
+        "duration": 1647
+      },
+      "failure": null
+    }
+  ],
+  "benchmarks": {
+    "reports": [
+      "../../packages/vtype-is/bench/results/node.json",
+      "../../packages/vtype-is/bench/results/bun.json",
+      "../../packages/vtype-is/bench/results/legacy-node.json",
+      "../../packages/vtype-is/bench/results/legacy-bun.json"
+    ],
+    "method": "Separate processes, four balanced pairs, two identical-upstream controls; all recorded source hashes verified against committed inputs.",
+    "limitation": "Mixed performance. Current Node cases and several Bun/legacy cases remain slower; no application throughput claim."
+  },
+  "sourceHashes": {
+    "packages/vtype-is/index.js": "93006d5d2b1925e764948a206e7dccb668af550a59e4817f090ec299fd5d998f",
+    "packages/vtype-is/matching.cjs": "25c49ccc1ab53c93a045912796c86f2c61270e5bc5efec34f73b4c216c91b63e",
+    "packages/vtype-is/legacy.js": "9497999f4b49902a06a43545f99b912851acadb84156863806d7894ea3538afd",
+    "packages/vtype-is/index.d.ts": "6bf19541fdf43cce1fc74c41a67aab1f56499b91362cbba9ea6efc9ca02bd060",
+    "packages/vtype-is/legacy.d.ts": "e8b6129c32b85472a58205023d824cca022082defe96138656429e1307520744",
+    "packages/vtype-is/package.json": "bf39f0adafd7745204a6d7510c052ded35b66c4576064b4df9d43a3af2376412",
+    "packages/vtype-is/test/current.test.cjs": "87ee3b72c5c419748764cfa4854c8a498ae4619fd998cd94d946d69e603a0ba7",
+    "packages/vtype-is/test/type-is.test.cjs": "ea73ecfce5f2f0c4235da7a8522a454340deeef0c95f59a83f0e78248f14e999",
+    "packages/vtype-is/test/types.ts": "87963db99c616d8d71726dc822dffcef149bbd63559bb52da7161030aeb95265",
+    "packages/vtype-is/test/upstream.cjs": "89f77321b4ecd6282e823d1cc8d968dac422a7f87b48770e71be75c51e875beb",
+    "packages/vexpress/lib/request.js": "d70aca7f0bcc7bb5f6d23133f200ff8e3f54c818682b6f3677630e623c491000",
+    "packages/vbody-parser/lib/read.js": "e0d93a295be2a5fc074c7350d309486af9b9cd152263dd9b8ba5a2841a19c918",
+    "packages/vbody-parser/lib/utils.js": "dd264221988755e1e51efcfafb313ee395c21fc3b022c1d98185e16a5b2075e9",
+    "packages/vbody-parser/index.d.ts": "6ac05b4f24ef23d4e7e95c0c948ffe09f40c96e1d31a7bbb199db3c5c7ab1182",
+    "scripts/express-conformance/archives.cjs": "f58bd56c7ebd35ddb22bfa3380274e9dfb3f2fc48fe5b91a24d0f5a42073f70f",
+    "scripts/integration.cjs": "f77aa5716becc81961ac79ea4865da3a7d33fe3a80d54d55f2910c62742e6705",
+    "scripts/check-media-archives.cjs": "f0d52e7e4b937c0b6b84b20c7a7e9caa7b1dbe8fa28e70dba4f2d9a169952c49",
+    "scripts/type-is-conformance/run.cjs": "16d742f93fa171b6bf1b3031c991c9e461924b7dd1762a4e86d6364c6dc4aa8f",
+    "scripts/type-is-conformance/adapt.cjs": "99fd2d7802bcda7e4bbec139d11ed17df33c9e8396b1e5205e495813c42c552d",
+    "scripts/type-is-conformance/harness.mjs": "80b9720384c0bc1098ce32f2bbafd21bd00b525f82c9d89bccb6cf92a5dec265",
+    "scripts/type-is-conformance/package-lock.json": "d4eae3d70d880f5e59dc4f346ec0633af0e826f690e91ca9947a9fe62046eea3",
+    "scripts/type-is-conformance/fixture.json": "d159977eeffb0c1c5c1f3f458fe6952148f2ce07b5f07c5d9a948d89a2c52972"
+  },
+  "expressLocalRunDisposition": "Three changing Node failures (unexpected 404 on HEAD and verify-option tests, and an xhr timeout) preceded the passing run. Unchanged upstream and pre-change matcher controls passed this time; earlier Express/parseurl records reproduce mismatched responses in unchanged upstream. Transport cause remains unresolved. No runtime change, retry, delay or relaxed assertion was added to suppress failures; CI runs the original gate once.",
+  "legacyFixtureClosureHashes": {
+    "packages/vtype-is/test/fixtures/LICENSE-type-is": "23d466b1b134b415b66fa50c6526b4cf3e7b9258554da88d3abb371721e7ce68",
+    "packages/vtype-is/test/fixtures/UPSTREAM.json": "033e7b52159c514872655a8aef81c51fa951bf8d4039045e0367cb19561d7786",
+    "packages/vtype-is/test/fixtures/type-is-2.1.0.cjs": "8daba48f3d8bd4ebfdfde75afd0a0fdb1805e7636317880787523364e517bf5b"
+  }
+}
