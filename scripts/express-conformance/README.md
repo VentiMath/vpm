@@ -80,3 +80,8 @@ The [vparseurl verification record](parseurl-verification.json) adds the indepen
 request-URL/cache implementation, all 50 original/regression parser tests and
 517 tests per installed HTTP closure. The local Bun HTTP-response mismatch is
 retained alongside the unchanged upstream control that also reproduced it.
+
+The independent `vsend` delivery runtime is included in these exact archives. Its
+29 focused HTTP/lifecycle tests and installed types join the existing regression
+suites, bringing each installed-runtime run to 546 cases. Its separate
+[139-case upstream gate](../send-conformance/README.md) runs on Node and Bun.

@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
 const { spawnSync } = require('node:child_process');
-const send = require('..');
+const send = require(process.env.VPM_SEND_ENTRY || '..');
 const upstream = require('./upstream.cjs');
 const { files, server, request } = require('./helpers.cjs');
 const text = '0123456789abcdefghij';
@@ -352,4 +352,61 @@ test('HTTP/2 compatibility responses support GET, HEAD, ranges and conditional r
   assert.equal(head.headers[':status'], 200); assert.equal(head.body, ''); assert.equal(head.headers['content-length'], '20');
   const range = await get({ range: 'bytes=2-5' }); assert.equal(range.headers[':status'], 206); assert.equal(range.body, '2345');
   const cached = await get({ 'if-none-match': '*' }); assert.equal(cached.headers[':status'], 304); assert.equal(cached.body, '');
+});
+
+test('custom 416 handlers inherit Content-Range before receiving the error', async t => {
+  const { root } = files(t);
+  const app = await server(t, (req, res) => send(req, '/data.txt', {root})
+    .on('error', error => {
+      assert.equal(error.headers['Content-Range'], 'bytes */20');
+      assert.equal(res.getHeader('Content-Range'), 'bytes */20');
+      res.statusCode = error.status; res.end('custom range error');
+    }).pipe(res));
+  const response = await request(app, '/', {headers: {range: 'bytes=100-200'}});
+  assert.equal(response.status, 416);
+  assert.equal(response.headers['content-range'], 'bytes */20');
+  assert.equal(response.body, 'custom range error');
+});
+
+test('a reader destroyed by its stream hook reports one failure and never hangs', async t => {
+  const { root } = files(t); let failures = 0, ends = 0;
+  const app = await server(t, (req, res) => send(req, '/data.txt', {root})
+    .on('stream', reader => reader.destroy())
+    .on('end', () => ends++)
+    .on('error', error => { failures++; res.removeHeader('Content-Length'); res.statusCode = error.status; res.end('closed'); })
+    .pipe(res));
+  const response = await request(app);
+  assert.equal(response.status, 500); assert.equal(response.body, 'closed');
+  assert.equal(failures, 1); assert.equal(ends, 0);
+});
+
+test('late reader errors after response completion do not report a second terminal event', async t => {
+  const { root } = files(t); let errors = 0, ends = 0, observed;
+  const late = new Promise(resolve => { observed = resolve; });
+  const app = await server(t, (req, res) => send(req, '/data.txt', {root})
+    .on('stream', reader => res.once('close', () => { reader.emit('error', new Error('late')); observed(); }))
+    .on('end', () => ends++)
+    .on('error', () => errors++)
+    .pipe(res));
+  assert.equal((await request(app)).body, text);
+  await late;
+  assert.equal(ends, 1); assert.equal(errors, 0);
+});
+
+test('supported option getters are read once, including inherited fields and array entries', () => {
+  const reads = [];
+  const parent = {get maxAge() { reads.push('maxAge'); return '1h'; }};
+  const options = Object.create(parent);
+  Object.defineProperties(options, {
+    start: {get() { reads.push('start'); return 1; }},
+    extensions: {get() { reads.push('extensions'); return [Object.defineProperty({}, 'value', {value: 1})]; }},
+  });
+  assert.throws(() => send({headers: {}}, '/', options), TypeError);
+  assert.equal(reads.filter(x => x === 'maxAge').length, 1);
+  assert.equal(reads.filter(x => x === 'start').length, 1);
+  assert.equal(reads.filter(x => x === 'extensions').length, 1);
+  let elements = 0;
+  const list = Object.defineProperty([], '0', {get() { elements++; return 'txt'; }});
+  const sender = send({headers: {}}, '/', {extensions: list});
+  assert.equal(elements, 1); assert(Object.isFrozen(sender.options.extensions));
 });

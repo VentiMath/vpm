@@ -4085,16 +4085,21 @@ be piped once. Root validation remains lexical, symlinks are followed, and
 stat/open are separate operations. Dates retain existing parsing and metadata
 resolution limits. This is not an atomic file snapshot or a filesystem jail.
 
-**Evidence and performance:** twenty-five tests cover differential HTTP cases,
-failure paths, disconnections, and HTTP/2. The shared integration gate exercises
-HTTP behavior through the pinned Functions Framework/Express stack on Node and
-Bun, including downloads and sendFile callbacks. Its 416 check also exposed and
-fixed dropped range metadata in `vfinalhandler`. Sequential localhost HTTP
-measurements showed ordinary GETs **4–10% slower**, HEAD **10–12% slower**, and
-304 responses **9–20% slower**;
-the range case was within 3% of upstream. This release establishes correctness
-changes and VPM composition, with no broad performance gain demonstrated.
-[API, compatibility decisions, measurements, and installation](packages/vsend/README.md).
+**Independent runtime:** ordered filesystem lookup, response planning and guarded
+delivery replace the retained `send` runtime. Previously VPM-authored validator
+rules remain. The rewrite also supplies Content-Range before custom 416 error
+handlers and ignores late reader errors after response completion; both new
+regressions fail against the old implementation.
+
+**Evidence and performance:** 29 focused tests and all 139 upstream cases pass
+on Node and Bun, with two exact strong-validator assertion adaptations and no
+skipped cases. Serve-static, Express, Functions Framework/Firebase and installed
+archive checks exercise real callers. The [current isolated-process measurements](packages/vsend/bench/README.md)
+show Node HEAD about 12% slower and Bun 304 about 11% slower beyond control
+spread; the other differences are unestablished at the measured precision.
+No broad speedup is claimed. The runtime is built; release and app adoption
+remain separate. [API and compatibility](packages/vsend/README.md),
+[conformance evidence](scripts/send-conformance/README.md).
 
 ## vserve-static
 

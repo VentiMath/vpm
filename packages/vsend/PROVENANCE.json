@@ -1,0 +1,40 @@
+{
+  "license": "MIT",
+  "checkedOn": "2026-12-06",
+  "source": {
+    "package": "send",
+    "version": "1.2.1",
+    "gitHead": "096a6148bea0b82ca974fe0016e6eac280869249",
+    "tarball": "https://registry.npmjs.org/send/-/send-1.2.1.tgz",
+    "integrity": "sha512-1gnZf7DFcoIcajTjTwjwuDjzuz4PPcY2StKPlsGAQ1+YH20IRVrBaXSWmdjowTJ6u8Rc01PoYOGHXfP1mYcZNQ=="
+  },
+  "upstreamTests": {
+    "archive": "../../scripts/send-conformance/send-1.2.1.tar.gz",
+    "version": "1.2.1",
+    "revision": "096a6148bea0b82ca974fe0016e6eac280869249",
+    "url": "https://codeload.github.com/pillarjs/send/tar.gz/096a6148bea0b82ca974fe0016e6eac280869249",
+    "sha256": "9299cbaa0de49f9e895237295d2021d69a5d055d5c5f61bbb9414e654c651977"
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "HTTP file delivery, ordered index/extension lookup, conditional requests, ranges, stream lifecycle and the Express/serve-static event contract.",
+    "remainingWork": "Consumer release and app adoption are separate; the surrounding HTTP dependency closure still includes retained upstream runtime."
+  },
+  "runtimeCodeSource": "Independent delivery coordinator and option normalization. conditions.cjs preserves the previously VPM-authored strong-validator helpers. Node filesystem and stream built-ins perform I/O. No send runtime is copied or loaded; upstream source is a test-only control. VPM dependency provenance is recorded separately.",
+  "intentionalDifferences": [
+    "Strong If-Match and If-Range validators, conditional precedence, and GET-only ranges retain VPM correctness rules.",
+    "Validated option snapshots exclude arbitrary filesystem options and prevent traversal in index/extension names.",
+    "Early completion watching, short-read detection, and guarded error cleanup retain VPM correctness rules.",
+    "Empty GETs finish without opening a reader."
+  ],
+  "verification": {
+    "unitTests": 29,
+    "upstreamTests": 139,
+    "adaptedAssertions": 2,
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "record": "../../scripts/send-conformance/verification.json"
+  }
+}

@@ -1,6 +1,6 @@
 # vsend
 
-HTTP file delivery using VPM packages, with explicit conditional request rules,
+Independently implemented HTTP file delivery using VPM packages, with explicit conditional request rules,
 validated options, and guarded stream cleanup. A counterpart to `send` 1.2.1 for
 Node.js 24+ and Bun. All eleven direct runtime dependencies have VPM counterparts;
 the complete external dependency tree contains thirteen VPM packages.
@@ -108,12 +108,18 @@ or performance improvement.
 
 ## Validation
 
-Twenty-five tests cover an ordinary-request differential matrix, conditional
-headers, ranges, option inheritance, path handling, event order, response hooks,
-read failures, truncation, disconnection, keep-alive reuse, and real HTTP/2
-GET/HEAD/range/304 responses. The differential fixture is unchanged `send` 1.2.1
-loaded with the same VPM primitives to isolate the sender's behavior; it is not
-the complete upstream test suite or dependency stack.
+Twenty-nine focused tests cover ordinary requests, conditional headers, ranges,
+option inheritance, path handling, event order, response hooks, read failures,
+truncation, disconnection, keep-alive reuse, and real HTTP/2 delivery.
+The original `send` 1.2.1 suite also runs with its complete dependency stack as a
+control: all 139 cases pass on Node and Bun. VPM passes the same 139 cases with
+two exact assertion changes for weak `If-Match` and `If-Range` tags. No cases are
+skipped. See the [conformance record](../../scripts/send-conformance/README.md).
+
+This rewrite also fixes missing `Content-Range` on a custom 416 error handler's
+response and suppresses late reader errors after delivery has completed. Both
+regressions fail against the previous VPM runtime. The strong validators and
+other correctness rules above were already VPM behavior and remain covered.
 
 The shared integration gate exercises the pinned production consumer stack:
 
@@ -137,33 +143,10 @@ Current shared coverage is recorded in the [central integration gate description
 
 ## Performance
 
-```sh
-node packages/vsend/bench/compare.cjs /path/to/node_modules/send
-bun packages/vsend/bench/compare.cjs /path/to/node_modules/send
-```
-
-Pass the installed `send` 1.2.1 directory to compare its complete dependency
-stack. Omitting it uses the shared-primitives fixture instead.
-
-One local run on October 26, 2026, against installed `send` 1.2.1 and its upstream
-dependencies. Cells are **send / vsend**, in median microseconds per completed
-request. Seven alternating samples of 200 sequential requests follow 50 warmup
-requests per implementation. Outputs are compared before timing and consumed
-during timing. Both implementations use keep-alive, warm filesystem caches,
-and localhost HTTP with no TLS.
-
-| Workload | Node 24.22.1 | Bun 1.4.0 |
-| --- | ---: | ---: |
-| 4 KiB file GET | 222.1 / 244.0 | 205.2 / 214.3 |
-| HEAD | 108.9 / 122.2 | 103.5 / 114.0 |
-| Single 1 KiB range | 208.6 / 211.8 | 206.9 / 199.9 |
-| 304 | 108.4 / 129.6 | 105.3 / 115.1 |
-
-Ordinary GETs were **4–10% slower**, HEAD was **10–12% slower**, and 304 responses
-were **9–20% slower**. The range case was close: 2% slower on Node and 3% faster
-on Bun. These measurements include filesystem and HTTP work and show no broad
-speedup. They do not measure concurrent production throughput, tail latency,
-memory, HTTP/2 performance, or cold-cache behavior.
+The [current benchmark report](bench/README.md) compares completed HTTP requests
+against `send` 1.2.1 and its full dependency stack, with one implementation per
+fresh process and identical-source controls. [Earlier measurements](bench/HISTORY.md)
+remain available for the previous implementation.
 
 ## Install from this repository
 
@@ -176,16 +159,21 @@ vmime-types, vms, von-finished, vrange-parser, vstatuses, vee-first, vmime-db
 ```
 
 In the consuming manifest, set `dependencies.vsend` to the absolute `file:` path
-of `vsend-0.1.0.tgz` and add `overrides` mapping each of the other thirteen names
+of `vsend-1.2.1.tgz` and add `overrides` mapping each of the other thirteen names
 to its own archive's absolute `file:` path. Then run `bun install`.
-Packing rewrites `workspace:*` to exact `0.1.0` versions; the overrides resolve
+Packing rewrites `workspace:*` to exact package versions; the overrides resolve
 those unpublished dependencies locally. Tests and benchmarks are excluded.
 Installing `vsend` does not automatically redirect another package's `send`
 imports; adoption requires explicit integration and validation.
 
 ## Origin and license
 
-Derived from [`send` 1.2.1 at commit
+The runtime is independently implemented: an ordered filesystem lookup queue,
+a response planner and a guarded delivery lifecycle replace the retained `send`
+implementation. Existing VPM-authored strong-validator helpers remain in
+`conditions.cjs`. Compatibility is checked against [`send` 1.2.1 at commit
 096a614](https://github.com/pillarjs/send/tree/096a6148bea0b82ca974fe0016e6eac280869249).
-The unchanged source and original license are retained as test fixtures.
-MIT licensed, with upstream notices preserved in [LICENSE](LICENSE).
+Original source and tests are comparison fixtures only. The full HTTP dependency
+closure is not yet independently rewritten or released. [PROVENANCE.json](PROVENANCE.json)
+records scope and evidence. MIT licensed; historical upstream notices remain in
+[LICENSE](LICENSE).

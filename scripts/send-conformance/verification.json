@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-06",
+  "package": "vsend",
+  "target": "send 1.2.1",
+  "implementation": "independent",
+  "published": false,
+  "unitTests": 29,
+  "serveStaticAndSendTests": 46,
+  "acceptance": {
+    "sendNode": {
+      "runtime": "v24.22.1",
+      "target": "vsend",
+      "suites": 33,
+      "tests": 139,
+      "passes": 139,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T01:57:45.160Z",
+      "end": "2026-12-07T01:57:45.398Z",
+      "duration": 238
+    },
+    "sendBun": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "vsend",
+      "suites": 33,
+      "tests": 139,
+      "passes": 139,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T01:57:45.716Z",
+      "end": "2026-12-07T01:57:46.067Z",
+      "duration": 351
+    },
+    "upstreamNode": {
+      "runtime": "v24.22.1",
+      "target": "send",
+      "suites": 33,
+      "tests": 139,
+      "passes": 139,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T01:54:02.301Z",
+      "end": "2026-12-07T01:54:02.628Z",
+      "duration": 327
+    },
+    "upstreamBun": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "send",
+      "suites": 33,
+      "tests": 139,
+      "passes": 139,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T01:57:46.231Z",
+      "end": "2026-12-07T01:57:46.520Z",
+      "duration": 289
+    },
+    "expressNode": {
+      "runtime": "v24.22.1",
+      "target": "vexpress",
+      "suites": 566,
+      "tests": 1261,
+      "passes": 1261,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T02:02:16.617Z",
+      "end": "2026-12-07T02:02:18.306Z",
+      "duration": 1689
+    },
+    "expressBun": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "vexpress",
+      "suites": 566,
+      "tests": 1261,
+      "passes": 1255,
+      "pending": 6,
+      "failures": 0,
+      "start": "2026-12-07T02:02:18.681Z",
+      "end": "2026-12-07T02:02:21.676Z",
+      "duration": 2995
+    },
+    "expressUpstreamNode": {
+      "runtime": "v24.22.1",
+      "target": "express",
+      "suites": 566,
+      "tests": 1261,
+      "passes": 1261,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T02:02:14.647Z",
+      "end": "2026-12-07T02:02:16.242Z",
+      "duration": 1595
+    }
+  },
+  "upstreamAdaptations": {
+    "changedAssertions": 2,
+    "skippedCases": 0,
+    "details": [
+      "Weak If-Match tag: 412 rather than 200.",
+      "Weak If-Range tag: complete 200 body rather than 206."
+    ]
+  },
+  "beforeRewrite": {
+    "upstreamUnadaptedPasses": 132,
+    "upstreamUnadaptedFailures": 7,
+    "afterRewriteUnadaptedPasses": 137,
+    "afterRewriteUnadaptedFailures": 2,
+    "newRegressions": {
+      "custom416ResponseHeader": "fails before / passes after",
+      "lateReaderErrorAfterCompletion": "fails before / passes after"
+    },
+    "failureEvidence": "\u2716 custom 416 handlers inherit Content-Range before receiving the error (17.141584ms)\n\u2716 late reader errors after response completion do not report a second terminal event (10.555416ms)\n\u2139 tests 2\n\u2139 suites 0\n\u2139 pass 0\n\u2139 fail 2\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 111.558\n\n\u2716 failing tests:\n\ntest at packages/vsend/test/send.test.cjs:357:1\n\u2716 custom 416 handlers inherit Content-Range before receiving the error (17.141584ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + undefined\n  - 'bytes */20'\n  \n      at SendStream.<anonymous> (/Users/johnclyde/venti/vpm-leaves-20261203/packages/vsend/test/send.test.cjs:362:14)\n      at SendStream.emit (node:events:514:28)\n      at SendStream.error (/private/tmp/vpm-send-pre-rewrite.js:231:45)\n      at SendStream.send (/private/tmp/vpm-send-pre-rewrite.js:180:33)\n      at /private/tmp/vpm-send-pre-rewrite.js:124:12\n      at FSReqCallback.oncomplete (node:fs:199:5) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: 'bytes */20',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at packages/vsend/test/send.test.cjs:383:1\n\u2716 late reader errors after response completion do not report a second terminal event (10.555416ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  1 !== 0\n  \n      at TestContext.<anonymous> (/Users/johnclyde/venti/vpm-leaves-20261203/packages/vsend/test/send.test.cjs:393:33)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 1,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+  },
+  "expressIntermittency": {
+    "initialRun": {
+      "runtime": "v24.22.1",
+      "target": "vexpress",
+      "suites": 566,
+      "tests": 1261,
+      "passes": 1260,
+      "pending": 0,
+      "failures": 1,
+      "start": "2026-12-07T02:01:37.804Z",
+      "end": "2026-12-07T02:01:39.435Z",
+      "duration": 1631
+    },
+    "failure": "express.raw() with type option when [\"application/octet-stream\", \"application/vnd+octets\"] should ignore \"application/x-foo\"\nexpected 200 \"OK\", got 404 \"Not Found\"",
+    "disposition": "The initial Node Express run failed one raw-body type-filter case with an unexpected 404. No runtime or test changes were made between that run, a passing unchanged-upstream control and a passing VPM rerun. This path does not use send; cause remains unresolved. No automatic retries or assertion changes were added."
+  },
+  "offlineIntegration": {
+    "node": "passed",
+    "bun": "passed",
+    "httpChecks": 246,
+    "frameworkStartupChecks": 6,
+    "fullSdkAndCallerGate": true
+  },
+  "archives": {
+    "packages": 40,
+    "vsendFiles": 8,
+    "testsPerInstalledRuntime": 546,
+    "installationManagers": [
+      "npm fresh + ci",
+      "Bun fresh + frozen"
+    ],
+    "runtimes": [
+      "Node 24.22.1",
+      "Bun 1.4.4"
+    ],
+    "types": "TS7 installed consumers passed",
+    "callableHttpRequestsPerInstallAndRuntime": 9
+  },
+  "hashes": {
+    "packages/vsend/index.js": "c82b0d762d7226c5a04c3ae5b5f889e918065627017c368a0b9e553df7304659",
+    "packages/vsend/options.cjs": "3c19f778dfc091abd44cf900137b272afc091e3e05aeb3b0efa6970383cf5509",
+    "packages/vsend/conditions.cjs": "7496046dc041d7a730b81c54c7c1b432ddb459f8c9bb2b5804e8765d670a96c2",
+    "packages/vsend/test/send.test.cjs": "db1bd52620eb1a6878a2c7ef92d11fd107396a56d4eda7ecbf53f77fcc4460a8",
+    "scripts/send-conformance/run.cjs": "19cf3178f194324dc9bdca194402179d55f8234f92e396aa52f95ff4fc4d91b2",
+    "scripts/send-conformance/adapt.cjs": "8174da1939695a14cde514460e3a711e018c7012d483bdea25f2de6748ea1ea8",
+    "scripts/send-conformance/send-1.2.1.tar.gz": "9299cbaa0de49f9e895237295d2021d69a5d055d5c5f61bbb9414e654c651977",
+    "scripts/express-conformance/archives.cjs": "a311d6ee63d592f79c8557b264d32d529b27d2eec81eaa8bc13aa5b17559a127"
+  },
+  "benchmarks": {
+    "node24": "packages/vsend/bench/node24-process.json",
+    "bun": "packages/vsend/bench/bun-process.json",
+    "sourceHashesAndControls": "verified"
+  },
+  "priorCi": {
+    "commit": "93619183411e3035f42d1f7186d7d2db8ebb53b6",
+    "run": 47601838578,
+    "conclusion": "success"
+  }
+}
