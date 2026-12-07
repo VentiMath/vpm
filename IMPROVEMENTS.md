@@ -483,7 +483,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vms](packages/vms) | ms 2.1.3 | Independent bounded duration scanner and formatter; preserves symmetric negative rounding, consistent plurals, and non-coercing errors. |
 | [vdebug](packages/vdebug) | debug 4.4.3 | Independent logger and environment adapters, preserving compiled filters, monotonic elapsed timing, coherent snapshots and native terminal color detection. |
 | [vfinalhandler](packages/vfinalhandler) | finalhandler 2.1.1 | Once-only responses, checks after request draining, consistent HTTP framing, integer statuses, and copied error-header arrays. |
-| [vhttp-errors](packages/vhttp-errors) | http-errors 2.0.1 | Five runtime dependencies reduced to one, integer statuses, own-property copying, subclass preservation, and one factory stack capture. |
+| [vhttp-errors](packages/vhttp-errors) | http-errors 2.0.1 | Independent native-Error construction; one dependency, strict statuses, safe own properties, subclass and cross-realm identity preservation. |
 | [vetag](packages/vetag) | etag 1.8.1 | Compatible native one-shot hashing, byte-array views, exact bigint metadata, and validated stat inputs. |
 | [vfresh](packages/vfresh) | fresh 2.0.0 | Quoted-comma ETags, strict tag syntax, header arrays, and case-insensitive no-cache handling outside quoted extensions. |
 | [vrange-parser](packages/vrange-parser) | range-parser 1.2.1 | Complete numeric syntax, safe bounds, oversized suffixes, and stable combined-range ordering. |
@@ -3962,23 +3962,23 @@ integration gate exercises the rewritten helpers under Node and Bun.
 
 ## vhttp-errors
 
-**Dependencies and behavior:** reduces five direct runtime dependencies to one,
-`vstatuses`. Validates integer 4xx/5xx statuses, synchronizes status fields, and
-copies only own enumerable string properties. Prototype-changing keys are ignored.
-Named-constructor subclasses retain their prototypes; a private lookup prevents
-export reassignment from redirecting factory calls. Factory construction avoids
-a second stack capture.
+Independent native-Error allocation, constructor registry and argument/property
+policy replace the retained runtime. One dependency, `vstatuses/legacy`, preserves
+http-errors 2.0.1 names and phrases; the four upstream helper dependencies remain
+unneeded. Strict integer 4xx/5xx normalization, matching status fields, protected
+property keys, own enumerable properties, subclass prototypes and public stack
+boundaries are retained. Genuine cross-realm Errors now retain identity and
+prototype; a spoofed error tag is not accepted.
 
-**Compatibility:** preserves standard constructors, numeric aliases, Error
-identity when annotating, descriptors, custom properties, and valid custom error
-codes. Invalid statuses become 500 without deprecation warnings. Inherited
-properties are no longer copied, and `isHttpError()` validates status integrity.
+The original 53-case suite passes with four explicit expectations for the existing
+300→500 policy. Node uses upstream’s one `util.isError` skip; Bun runs all cases.
+Thirteen focused tests include 800 generated factory shapes. Isolated factory
+creation is about 29% lower in the measured case; direct named constructors still
+cost about 107 ns more on Bun. Other changes are not consistently established.
 
-**Evidence and performance:** eleven tests cover every standard constructor and
-the changed behavior. Factory benchmarks took 22–45% less time; **direct named
-constructors took 14–40% more time**. The integration gate exercises JSON body
-errors, thrown errors with headers, and final responses.
-[Tests, measurements, and installation](packages/vhttp-errors/README.md).
+[Implementation and API](packages/vhttp-errors/README.md),
+[conformance evidence](scripts/http-errors-conformance/README.md), and
+[measurements](packages/vhttp-errors/bench/README.md).
 
 ## vetag
 

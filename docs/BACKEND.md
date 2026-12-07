@@ -8,7 +8,27 @@ imports. A lockfile upgrade is not evidence of installing a VPM replacement. Lat
 
 ## Implemented application paths
 
-The [Functions Framework](../packages/vfunctions-framework) is a tested upstream-derived implementation over VPM dependencies. [Express 5.3.0](../packages/vexpress) and [Router 2.3.0](../packages/vrouter) were independently rewritten and verified on December 5. Their original rewrite checks are in the [verification record](../scripts/express-conformance/rewrite-verification.json). The subsequent [route-parser verification](../scripts/express-conformance/path-rewrite-verification.json) also closes the CI-discovered redirect, warning and debug-namespace regressions; the complete offline integration gate passes 246 HTTP checks on Node and Bun. Exact 40-package archive installs now run 596 regression/corpus groups plus HTTP/callable and type checks. They remain unreleased. [vpath-to-regexp](../packages/vpath-to-regexp) is now independently implemented for the required 8.4.2 contract. [vparseurl](../packages/vparseurl) also has an independent 1.3.3 runtime; its [verification](../scripts/express-conformance/parseurl-verification.json) adds Unicode/cache and installed-caller coverage. [vsend](../packages/vsend) now also has an independent 1.2.1 delivery runtime, verified against all 139 upstream cases with two explicit strong-validator differences; its [record](../scripts/send-conformance/README.md) includes caller and archive checks. [vserve-static](../packages/vserve-static) now independently implements the 2.2.1 middleware contract, with all 92 upstream cases and 19 focused regressions verified. [vms](../packages/vms) 2.1.3 and [vdebug](../packages/vdebug) 4.4.3 now also have independent runtimes, verified with their original suites, generated regressions, Chrome and installed callers; the [logger record](../scripts/debug-conformance/verification.json) includes the shared checks. Known retained runtime in the surrounding closure still includes `vhttp-errors` and other helpers; completing those and the Functions Framework is separate work.
+The independently implemented HTTP runtime now includes [Express 5.3.0](../packages/vexpress),
+[Router 2.3.0](../packages/vrouter), [path-to-regexp 8.4.2](../packages/vpath-to-regexp),
+[parseurl 1.3.3](../packages/vparseurl), [send 1.2.1](../packages/vsend),
+[serve-static 2.2.1](../packages/vserve-static), [ms 2.1.3](../packages/vms),
+[debug 4.4.3](../packages/vdebug), [statuses 3.0.0](../packages/vstatuses) and
+[http-errors 2.0.1](../packages/vhttp-errors). Statuses supplies its current API
+and an explicit 2.0.2 compatibility entry so existing HTTP reason phrases and
+error-constructor names remain stable. HTTP errors preserve strict status/property
+rules and recognize genuine cross-realm Errors.
+
+The [current verification record](../scripts/http-errors-conformance/verification.json)
+covers original upstream suites, generated regressions and actual callers.
+The complete offline integration gate passes 246 HTTP and six Functions Framework
+startup checks on Node and Bun. Forty exact archives pass 618 tests per installed
+runtime, HTTP/callable adapters and TypeScript consumers. Package-specific
+conformance records retain earlier failures, intentional differences and benchmarks.
+
+These HTTP packages remain unreleased. [Functions Framework](../packages/vfunctions-framework)
+and helpers including `vencodeurl` and `vescape-html` still retain upstream runtime.
+Completing those rewrites, packaging a consumer release and verifying app adoption
+remain separate work.
 
 [Firebase Functions](../packages/vfirebase-functions),
 [Firebase Admin](../packages/vfirebase-admin),

@@ -1,92 +1,79 @@
 'use strict';
-
-// Derived from http-errors 2.0.1, Copyright (c) 2014 Jonathan Ong and
-// Copyright (c) 2016 Douglas Christopher Wilson. Copyright (c) 2026 VentiMath.
-// MIT licensed; see LICENSE.
+// Independent native-Error construction with explicit HTTP compatibility policy.
 const statuses = require('vstatuses/legacy');
-const constructors = Object.create(null);
+const registry = new Array(200);
+const excluded = new Set(['status', 'statusCode', '__proto__', 'constructor', 'prototype']);
+const valid = value => Number.isInteger(value) && value >= 400 && value < 600;
+const nativeError = typeof Error.isError === 'function' ? Error.isError : value => value instanceof Error;
 
-module.exports = createError;
-createError.HttpError = HttpError;
-createError.isHttpError = isHttpError;
-inherit(HttpError, Error);
+function HttpError() { throw new TypeError('cannot construct abstract class'); }
+HttpError.super_ = Error;
+HttpError.prototype = Object.create(Error.prototype, {constructor: {value: HttpError, writable: true, configurable: true}});
 
-for (const code of statuses.codes) {
-  if (!validStatus(code)) continue;
-  const name = statuses.message[code].replace(/(^| )[a-z]/g, part => part.toUpperCase()).replace(/[^0-9A-Za-z_]/g, '');
-  const className = name.endsWith('Error') ? name : name + 'Error';
-  function StatusError(message) {
-    return makeError(StatusError, message, StatusError, new.target?.prototype);
+function identifier(phrase) {
+  let result = '', word = true;
+  for (const letter of phrase) {
+    if (letter === ' ') { word = true; continue; }
+    if (!/[A-Za-z0-9_]/.test(letter)) continue;
+    result += word ? letter.toUpperCase() : letter;
+    word = false;
   }
-  Object.defineProperty(StatusError, 'name', { value: className, configurable: true });
-  inherit(StatusError, HttpError);
-  Object.assign(StatusError.prototype, { status: code, statusCode: code, expose: code < 500 });
-  constructors[code] = StatusError;
-  createError[code] = createError[name] = StatusError;
+  return result;
 }
-
-function createError(...args) {
-  let error;
-  let message;
-  let status = 500;
-  let properties;
-  for (let i = 0; i < args.length; i++) {
-    const value = args[i];
-    if (value instanceof Error) {
-      error = value;
-      const primary = error.status;
-      const secondary = validStatus(primary) ? primary : error.statusCode;
-      if (validStatus(secondary)) status = secondary;
-    } else if (typeof value === 'number' && i === 0) status = value;
-    else if (typeof value === 'string') message = value;
-    else if (typeof value === 'object') properties = value;
-    else throw new TypeError('argument #' + (i + 1) + ' unsupported type ' + typeof value);
-  }
-  if (!validStatus(status)) status = 500;
-  const Constructor = constructors[status] || constructors[Math.floor(status / 100) * 100];
-  if (!error) error = makeError(Constructor, message, createError);
-  if (!(error instanceof Constructor) || error.status !== status || error.statusCode !== status) {
-    error.expose = status < 500;
-    error.status = error.statusCode = status;
-  }
-  if (properties) {
-    for (const key of Object.keys(properties)) {
-      if (key !== 'status' && key !== 'statusCode' && key !== '__proto__' && key !== 'constructor' && key !== 'prototype') {
-        error[key] = properties[key];
-      }
+function allocate(record, message, boundary, target = record.Constructor) {
+  const text = message == null ? record.reason : message;
+  const error = Reflect.construct(Error, [text], target);
+  Error.captureStackTrace(error, boundary);
+  Object.defineProperties(error, {
+    message: {value: text, enumerable: true, writable: true, configurable: true},
+    name: {value: record.name, writable: true, configurable: true},
+  });
+  return error;
+}
+function createError(...details) {
+  let status = 500, existing, message, properties;
+  for (let index = 0; index < details.length; index++) {
+    const value = details[index];
+    switch (typeof value) {
+      case 'number':
+        if (index === 0) { status = value; break; }
+        throw new TypeError('argument #' + (index + 1) + ' unsupported type number');
+      case 'string': message = value; break;
+      case 'object':
+        if (!nativeError(value)) { properties = value; break; }
+        existing = value;
+        const primary = value.status;
+        if (valid(primary)) status = primary;
+        else { const secondary = value.statusCode; if (valid(secondary)) status = secondary; }
+        break;
+      default: throw new TypeError('argument #' + (index + 1) + ' unsupported type ' + typeof value);
     }
   }
+  if (!valid(status)) status = 500;
+  const record = registry[status - 400] || registry[status < 500 ? 0 : 100];
+  const error = existing || allocate(record, message, createError);
+  if (!(error instanceof record.Constructor) || error.status !== status || error.statusCode !== status) {
+    error.expose = status < 500; error.statusCode = status; error.status = status;
+  }
+  if (properties) for (const key of Object.keys(properties)) if (!excluded.has(key)) error[key] = properties[key];
   return error;
 }
-
-function validStatus(status) {
-  return Number.isInteger(status) && status >= 400 && status <= 599;
-}
-
-function HttpError() {
-  throw new TypeError('cannot construct abstract class');
-}
-
-function inherit(Constructor, Parent) {
-  Constructor.super_ = Parent;
-  Constructor.prototype = Object.create(Parent.prototype, {
-    constructor: { value: Constructor, writable: true, configurable: true },
+createError.HttpError = HttpError;
+createError.isHttpError = value => nativeError(value) && valid(value.status) && value.status === value.statusCode && typeof value.expose === 'boolean';
+for (const code of statuses.codes) {
+  if (!valid(code)) continue;
+  const alias = identifier(statuses.message[code]);
+  const record = {reason: statuses.message[code], name: alias.endsWith('Error') ? alias : alias + 'Error', Constructor: null};
+  function Constructor(message) { return allocate(record, message, Constructor, new.target || Constructor); }
+  Object.defineProperty(Constructor, 'name', {value: record.name, configurable: true});
+  Constructor.super_ = HttpError;
+  Constructor.prototype = Object.create(HttpError.prototype, {
+    constructor: {value: Constructor, writable: true, configurable: true},
+    status: {value: code, writable: true, configurable: true, enumerable: true},
+    statusCode: {value: code, writable: true, configurable: true, enumerable: true},
+    expose: {value: code < 500, writable: true, configurable: true, enumerable: true},
   });
+  record.Constructor = Constructor; registry[code - 400] = record;
+  createError[code] = createError[alias] = Constructor;
 }
-
-function makeError(Constructor, message, stackStart, prototype = Constructor.prototype) {
-  const text = message == null ? statuses.message[Constructor.prototype.status] : message;
-  const error = new Error(text);
-  Object.setPrototypeOf(error, prototype);
-  Error.captureStackTrace(error, stackStart);
-  Object.defineProperties(error, {
-    message: { value: text, enumerable: true, writable: true, configurable: true },
-    name: { value: Constructor.name, writable: true, configurable: true },
-  });
-  return error;
-}
-
-function isHttpError(value) {
-  return value instanceof Error && validStatus(value.status) && value.status === value.statusCode &&
-    typeof value.expose === 'boolean';
-}
+module.exports = createError;

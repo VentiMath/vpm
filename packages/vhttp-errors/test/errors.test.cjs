@@ -1,9 +1,11 @@
 'use strict';
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const createError = require('..');
+const base = process.env.VPM_HTTP_ERRORS_ENTRY || require('node:path').resolve(__dirname, '..');
+const createError = require(base);
+const from = require('node:module').createRequire(base + '/package.json');
 const upstream = require('./upstream.cjs');
-const statuses = require('vstatuses/legacy');
+const statuses = from('vstatuses/legacy');
 
 function shape(error) {
   return { name: error.name, message: error.message, status: error.status, statusCode: error.statusCode,
@@ -110,4 +112,21 @@ test('constructor export mutation cannot change the internal factory lookup', ()
   const original = createError[404];
   try { createError[404] = () => { throw new Error('replaced'); }; assert.ok(createError(404) instanceof original); }
   finally { createError[404] = original; }
+});
+
+
+test('preserves genuine cross-realm Errors without trusting spoofed error tags', () => {
+  const foreign = require('node:vm').runInNewContext('Object.assign(new Error("foreign"), {statusCode: 409})');
+  assert.equal(createError(foreign), foreign);
+  assert.equal(foreign.status, 409);
+  assert.equal(createError.isHttpError(foreign), true);
+  const impostor = {[Symbol.toStringTag]: 'Error', status: 404, statusCode: 404, expose: true};
+  assert.equal(createError.isHttpError(impostor), false);
+  assert.notEqual(createError(impostor), impostor);
+});
+
+test('generated valid statuses and argument orders preserve upstream error shape', () => {
+  for (let code = 400; code < 600; code++) for (const args of [[code], [code, 'text'], [code, {detail: code}], [code, 'a', 'b', {expose:false}]]) {
+    assert.deepEqual(shape(createError(...args)), shape(upstream(...args)), JSON.stringify(args));
+  }
 });

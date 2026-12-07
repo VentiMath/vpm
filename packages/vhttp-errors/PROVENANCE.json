@@ -1,0 +1,30 @@
+{
+  "license": "MIT",
+  "checkedOn": "2026-12-06",
+  "source": {
+    "package": "http-errors",
+    "version": "2.0.1",
+    "gitHead": "61aee5769e92678ff25a2da8e3a2dd1504762432",
+    "tarball": "https://registry.npmjs.org/http-errors/-/http-errors-2.0.1.tgz",
+    "integrity": "sha512-4FbRdAX+bSdmo4AUFuS0WNiPz8NgFt+r8ThgNWmlrjQjt1Q7ZR9+zTlce2859x4KSXrwIsaeTqDoKQmtP8pLmQ=="
+  },
+  "upstreamTests": [
+    {
+      "version": "2.0.1",
+      "revision": "61aee5769e92678ff25a2da8e3a2dd1504762432",
+      "url": "https://codeload.github.com/jshttp/http-errors/tar.gz/61aee5769e92678ff25a2da8e3a2dd1504762432",
+      "sha256": "5160680dbd5c9dde62a8bdd84a5dc2ed665834959bae4d9ffbffd175b5913fa4"
+    }
+  ],
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "HTTP error factories and callable/named constructors over native Error, strict status normalization, own-property copying, subclass and cross-realm Error preservation.",
+    "remainingWork": "Consumer release and app adoption are separate; other HTTP helpers and Functions Framework retain upstream runtime."
+  },
+  "runtimeCodeSource": "Independent runtime. Original executable code exists only in test controls. Native Error allocation and prototype hierarchy replace upstream error construction; only vstatuses/legacy is a runtime dependency.",
+  "verification": {
+    "unitTests": 13,
+    "adaptedAssertions": 4,
+    "record": "../../scripts/http-errors-conformance/verification.json"
+  }
+}

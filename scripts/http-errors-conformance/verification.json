@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-06",
+  "package": "vhttp-errors",
+  "implementation": "independent",
+  "published": false,
+  "acceptance": {
+    "http-errors-node": {
+      "runtime": "v24.22.1",
+      "target": "vhttp-errors",
+      "suites": 17,
+      "tests": 53,
+      "passes": 52,
+      "pending": 1,
+      "failures": 0,
+      "start": "2026-12-07T04:26:02.756Z",
+      "end": "2026-12-07T04:26:02.766Z",
+      "duration": 10
+    },
+    "http-errors-control-bun": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "http-errors",
+      "suites": 17,
+      "tests": 53,
+      "passes": 53,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T04:26:02.893Z",
+      "end": "2026-12-07T04:26:02.897Z",
+      "duration": 4
+    },
+    "http-errors-bun": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "vhttp-errors",
+      "suites": 17,
+      "tests": 53,
+      "passes": 53,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T04:26:03.005Z",
+      "end": "2026-12-07T04:26:03.008Z",
+      "duration": 3
+    }
+  },
+  "adaptedAssertions": 4,
+  "unitTests": 13,
+  "generatedComparisons": {
+    "factoryShapes": 800
+  },
+  "intentionalDifferences": [
+    "Four assertions for status 300 expect normalized 500 instead of upstream non-error status.",
+    "Strict status integrity and own-property-only copying are preserved."
+  ],
+  "benchmarks": {
+    "node24": "packages/vhttp-errors/bench/node24-process.json",
+    "bun": "packages/vhttp-errors/bench/bun-process.json",
+    "controls": "Recorded; unestablished changes are not claimed as parity or speedups."
+  },
+  "hashes": {
+    "packages/vhttp-errors/index.js": "719af8d4e0c214d1b4d31a57b606a5c364ba084764ae9edacd90545b47c188ea",
+    "packages/vhttp-errors/test/errors.test.cjs": "ee8c164b05e70087834e4ebea05f7e9057e4c9f80986befddffce107998acc36",
+    "scripts/http-errors-conformance/run.cjs": "730b66271031caf6f43b9c069c84f877e3fe19f5bc5267fa10e9e400d60e8368",
+    "scripts/express-conformance/archives.cjs": "7c9e363cf1c7a3dfb7ace55d9216826007a1661363144b2a871089e84840e2bb"
+  },
+  "integration": {
+    "node": "passed",
+    "bun": "passed",
+    "httpChecks": 246,
+    "frameworkStartupChecks": 6,
+    "sdkGate": "passed"
+  },
+  "archives": {
+    "packages": 40,
+    "testsPerInstalledRuntime": 618,
+    "installations": [
+      "npm fresh + ci",
+      "Bun fresh + frozen"
+    ],
+    "types": "TS7 current and legacy imports passed",
+    "esm": "Named current exports and callable legacy entry verified on Node/Bun"
+  },
+  "express": {
+    "node": {
+      "runtime": "v24.22.1",
+      "target": "vexpress",
+      "suites": 566,
+      "tests": 1261,
+      "passes": 1261,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T04:30:10.911Z",
+      "end": "2026-12-07T04:30:13.390Z",
+      "duration": 2479
+    },
+    "bun": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "vexpress",
+      "suites": 566,
+      "tests": 1261,
+      "passes": 1255,
+      "pending": 6,
+      "failures": 0,
+      "start": "2026-12-07T04:30:14.000Z",
+      "end": "2026-12-07T04:30:18.888Z",
+      "duration": 4888
+    }
+  },
+  "previousCI": {
+    "run": 47744252711,
+    "failedStep": "node scripts/check-media-archives.cjs",
+    "failure": "Hardcoded vdebug/vms 0.1.0 archive dependency assertions after version alignment.",
+    "fixCommit": "df90de1b",
+    "validation": "Complete archive gate passed before and after statuses/error rewrites, npm/Bun CJS/ESM and TS7."
+  }
+}

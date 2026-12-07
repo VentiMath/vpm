@@ -1,8 +1,10 @@
 # vhttp-errors
 
-HTTP error factories and named constructors for Node.js 24+ and Bun. A counterpart
+Independent HTTP error factories and named constructors for Node.js 24+ and Bun. A counterpart
 to `http-errors` 2.0.1 with **one runtime dependency, `vstatuses`, instead of five**.
-Native prototype operations and local constructor naming replace `inherits`,
+The explicit `vstatuses/legacy` entry preserves the 2.0.1 constructor names and
+phrases while the status package also exposes its current API. Native Error
+allocation and local constructor naming replace `inherits`,
 `setprototypeof`, and `toidentifier`. Invalid statuses become 500 errors, removing
 the deprecated non-error status behavior and its `depd` dependency.
 
@@ -49,6 +51,8 @@ Message/name descriptors and caller-oriented stack traces are preserved.
 - `isHttpError()` requires an Error with a valid matching status pair and boolean
   `expose`, even for instances of the local constructors.
 - Subclasses of named constructors retain their own prototype.
+- Native `Error.isError` recognizes genuine cross-realm errors without accepting
+  spoofed `Symbol.toStringTag` objects. Their identity and prototype are preserved.
 - The factory uses a private constructor table. Reassigning an exported
   constructor does not redirect factory calls. Constructor prototypes remain
   ordinary mutable JavaScript objects.
@@ -62,10 +66,14 @@ may continue to require those four upstream helpers.
 
 ## Validation and performance
 
-Eleven tests compare every standard constructor, numeric/named aliases, ordinary
+Thirteen tests compare every standard constructor, numeric/named aliases, ordinary
 factory outputs, descriptors, custom statuses, and existing Error identity. They
 also cover invalid statuses, inherited/unsafe properties, subclasses, stack
-locations, and export mutation. The unchanged upstream fixture uses native
+locations, export mutation, 800 generated factory shapes and cross-realm Errors.
+The full upstream suite passes with four assertions adapted for the existing
+300→500 normalization policy; Node skips upstream’s removed `util.isError` API,
+while Bun runs it. [Conformance](../../scripts/http-errors-conformance/README.md)
+records the exact adaptations. The unchanged upstream fixture uses native
 runtime shims, with deprecation output disabled. Fixtures are excluded from packs.
 
 The repository's [integration gate](../../scripts/integration.cjs) aliases this
@@ -77,26 +85,14 @@ thrown HTTP errors with headers, and `vfinalhandler` responses.
 From the repository root:
 
 ```sh
-node packages/vhttp-errors/bench/compare.cjs /path/to/node_modules/http-errors
-bun packages/vhttp-errors/bench/compare.cjs /path/to/node_modules/http-errors
+node packages/vhttp-errors/bench/process.cjs
+bun packages/vhttp-errors/bench/process.cjs
 ```
 
-Without an installed package path, the benchmark uses the fixture/shims described
-above. These measurements use the installed full `http-errors` 2.0.1 stack.
-One local run on October 26, 2026; **upstream / VPM**, median nanoseconds per call,
-seven alternating samples of 50,000 calls after warmup, with results consumed.
-
-| Workload | Node 24.22.1 | Bun 1.4.0 |
-| --- | ---: | ---: |
-| Factory 404 | 8,501 / 6,634 | 794 / 506 |
-| Named constructor | 5,594 / 6,373 | 380 / 530 |
-| Factory with properties | 11,985 / 8,742 | 1,076 / 587 |
-| Annotate existing Error | 55 / 43 | 38 / 24 |
-
-Factory cases took 22–45% less time, while **direct named constructors took
-14–40% more time**. The existing-Error case reuses an Error created outside timing.
-These are individual-call measurements, not application latency or throughput;
-results vary by runtime and run.
+The current benchmark loads the full pinned upstream package in separate worker
+processes, with alternating order and same-implementation controls. See the
+[benchmark record](bench/README.md) for measurements and remaining overhead.
+Historical results are [kept separately](bench/HISTORY.md).
 
 ## Install from this repository
 
@@ -106,10 +102,10 @@ consuming project's package manifest:
 ```json
 {
   "dependencies": {
-    "vhttp-errors": "file:/absolute/path/to/vpm/packages/vhttp-errors/vhttp-errors-0.1.0.tgz"
+    "vhttp-errors": "file:/absolute/path/to/vpm/packages/vhttp-errors/vhttp-errors-2.0.1.tgz"
   },
   "overrides": {
-    "vstatuses": "file:/absolute/path/to/vpm/packages/vstatuses/vstatuses-0.1.0.tgz"
+    "vstatuses": "file:/absolute/path/to/vpm/packages/vstatuses/vstatuses-3.0.0.tgz"
   }
 }
 ```
@@ -119,6 +115,8 @@ supplies the local dependency archive. VPM has not published these to a registry
 
 ## Origin and license
 
-Derived from [`http-errors` 2.0.1](https://github.com/jshttp/http-errors/tree/61aee5769e92678ff25a2da8e3a2dd1504762432),
-by Jonathan Ong and Douglas Christopher Wilson. The source fixture is verified
-against that commit. MIT licensed; notices are preserved in [LICENSE](LICENSE).
+Independently implemented for the contract of [`http-errors` 2.0.1](https://github.com/jshttp/http-errors/tree/61aee5769e92678ff25a2da8e3a2dd1504762432),
+by Jonathan Ong and Douglas Christopher Wilson. Native Error allocation, an
+explicit constructor registry and argument/property policy replace the runtime.
+The source fixture is verified against that commit and used only as a test control.
+See [PROVENANCE.json](PROVENANCE.json). MIT licensed; notices are preserved in [LICENSE](LICENSE).

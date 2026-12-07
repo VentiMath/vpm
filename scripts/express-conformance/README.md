@@ -90,3 +90,8 @@ Chrome console/storage checks from each installed archive. Its separate
 
 Install `scripts/debug-conformance` dependencies before running the archive gate;
 its browser fixture compares the installed logger against debug 4.4.3.
+
+The independent `vstatuses` and `vhttp-errors` follow-up adds 22 focused tests,
+for 618 per installed runtime. The installed current statuses 3 named exports
+and explicit `/legacy` HTTP entry are checked separately, including TypeScript.
+Install `scripts/statuses-conformance` for its pinned current control.
