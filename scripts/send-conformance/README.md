@@ -52,3 +52,9 @@ runs these focused delivery tests from the installed packages.
 This completes the vsend runtime rewrite, not the surrounding HTTP dependency
 rewrites, publication or VentiMath adoption. Root checks remain lexical;
 symlinks are followed and stat/open are separate operations.
+
+The [performance follow-up](performance-verification.json) adds snapshot-reuse
+coverage (30 focused tests), native completion watching and duplicate-work
+removal. All 139 compatibility cases still pass on both runtimes. Its measured
+HTTP gains remain unestablished; the benchmark report retains both short and
+longer-batch results, controls, and the incomplete Bun comparison.

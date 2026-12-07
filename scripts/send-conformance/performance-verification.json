@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-06",
+  "changes": [
+    "Native response completion events, retaining structural socket fallback.",
+    "No repeated containment check for the same candidate.",
+    "Shared immutable default lists and private caching of VPM-owned prepared options.",
+    "Direct conditional-header presence checks without a temporary array/closure."
+  ],
+  "unitTests": 30,
+  "acceptance": {
+    "node": {
+      "runtime": "v24.22.1",
+      "target": "vsend",
+      "suites": 33,
+      "tests": 139,
+      "passes": 139,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T02:32:12.172Z",
+      "end": "2026-12-07T02:32:12.314Z",
+      "duration": 142
+    },
+    "bun": {
+      "runtime": "v26.3.0",
+      "bun": "1.4.4",
+      "target": "vsend",
+      "suites": 33,
+      "tests": 139,
+      "passes": 139,
+      "pending": 0,
+      "failures": 0,
+      "start": "2026-12-07T02:32:12.501Z",
+      "end": "2026-12-07T02:32:12.749Z",
+      "duration": 248
+    }
+  },
+  "benchmarks": {
+    "node24-process": {
+      "file": "packages/vsend/bench/node24-process.json",
+      "recordedAt": "2026-12-07T02:33:09.724Z"
+    },
+    "bun-process": {
+      "file": "packages/vsend/bench/bun-process.json",
+      "recordedAt": "2026-12-07T02:33:26.141Z"
+    },
+    "node24-previous": {
+      "file": "packages/vsend/bench/node24-previous.json",
+      "recordedAt": "2026-12-07T02:33:43.832Z"
+    },
+    "bun-previous": {
+      "file": "packages/vsend/bench/bun-previous.json",
+      "recordedAt": "2026-12-07T02:34:01.152Z"
+    },
+    "node24-steady": {
+      "file": "packages/vsend/bench/node24-steady.json",
+      "recordedAt": "2026-12-07T02:36:41.293Z"
+    },
+    "bun-steady": {
+      "file": "packages/vsend/bench/bun-steady.json",
+      "recordedAt": "2026-12-07T02:37:25.111Z"
+    },
+    "node24-steady-previous": {
+      "file": "packages/vsend/bench/node24-steady-previous.json",
+      "recordedAt": "2026-12-07T02:38:17.948Z"
+    }
+  },
+  "benchmarkTimeout": {
+    "case": "Bun longer-batch previous-VPM comparison",
+    "workerLimitSeconds": 180,
+    "cause": "unresolved",
+    "output": "81 |     proc.stderr.on('data', collect);\n82 |     const timer = setTimeout(() => proc.kill('SIGTERM'), 180000);\n83 |     proc.once('error', error => { clearTimeout(timer); reject(error); });\n84 |     proc.once('close', (code, signal) => {\n85 |       clearTimeout(timer);\n86 |       if (code !== 0) return reject(new Error(`Benchmark worker failed (${signal ?? code})\\n${output}`));\n                                             ^\nerror: Benchmark worker failed (SIGTERM)\n\n      at <anonymous> (/Users/johnclyde/venti/vpm-leaves-20261203/scripts/bench-process.cjs:86:41)\n      at emit (node:events:103:22)\n      at #maybeClose (node:child_process:841:16)\n      at #handleOnExit (node:child_process:571:72)\n\n"
+  },
+  "result": "Work removed with correctness preserved; HTTP controls remain too variable to establish that the Node HEAD/Bun 304 overhead is eliminated.",
+  "hashes": {
+    "packages/vsend/index.js": "b0c9a72f64e17f078092d4210dddaee3d44d8b95621e682fff346f6859fb9707",
+    "packages/vsend/options.cjs": "429a6edcd1a4d2e196a15ace27b18606a976f10593d2489396c2d21a87f93a3e",
+    "packages/vsend/conditions.cjs": "7496046dc041d7a730b81c54c7c1b432ddb459f8c9bb2b5804e8765d670a96c2",
+    "packages/vsend/test/send.test.cjs": "3b4b98df7198c6f0f5cc3c141be2eb284ffdb5bedb90115b0c6eadf08644a49e"
+  }
+}

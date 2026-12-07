@@ -1,13 +1,17 @@
 'use strict';
 const path = require('node:path');
 const ms = require('vms');
+const prepared = new WeakMap();
+const empty = Object.freeze([]);
+const defaultIndex = Object.freeze(['index.html']);
 const parent = /(?:^|[\\/])\.\.(?:[\\/]|$)/;
 const names = ['acceptRanges', 'cacheControl', 'etag', 'lastModified', 'immutable', 'dotfiles',
   'extensions', 'index', 'start', 'end', 'highWaterMark', 'maxAge', 'maxage', 'root'];
 
 function list(value, name) {
-  if (value == null || value === false) return Object.freeze([]);
-  const items = typeof value === 'string' ? [value] : Array.isArray(value) ? Array.from(value) : [value];
+  if (value == null || value === false) return empty;
+  // Arrays here are our private, already copied snapshots.
+  const items = typeof value === 'string' ? [value] : Array.isArray(value) ? value : [value];
   for (const item of items) {
     if (typeof item !== 'string' || !item || item.includes('\0') || path.isAbsolute(item) ||
         path.win32.isAbsolute(item) || parent.test(item) || name === 'extensions' && /[\\/]/.test(item))
@@ -18,6 +22,8 @@ function list(value, name) {
 
 module.exports = function configure(input) {
   if (input != null && (typeof input !== 'object' || Array.isArray(input))) throw new TypeError('options must be an object');
+  const known = input && prepared.get(input);
+  if (known) return known;
   const options = {};
   // Lookup intentionally includes inherited options used by Express download()
   // and serve-static. Each supported getter is evaluated exactly once.
@@ -36,11 +42,11 @@ module.exports = function configure(input) {
   if (options.root !== undefined && typeof options.root !== 'string') throw new TypeError('root must be a string');
   const value = options.maxAge ?? options.maxage;
   const duration = typeof value === 'number' ? value : typeof value === 'string' && value ? ms(value) : 0;
-  return Object.freeze({
+  const settings = Object.freeze({
     options: Object.freeze(options),
     root: options.root ? path.resolve(options.root) : null,
     dotfiles,
-    index: list(options.index === undefined ? 'index.html' : options.index, 'index'),
+    index: options.index === undefined ? defaultIndex : list(options.index, 'index'),
     extensions: list(options.extensions, 'extensions'),
     age: duration === undefined || Number.isNaN(duration) ? 0 : Math.max(0, Math.min(31536000000, duration)),
     acceptRanges: options.acceptRanges === undefined || Boolean(options.acceptRanges),
@@ -49,5 +55,8 @@ module.exports = function configure(input) {
     lastModified: options.lastModified === undefined || Boolean(options.lastModified),
     immutable: Boolean(options.immutable),
   });
+  // Cache only snapshots created here, never caller objects (even frozen ones).
+  prepared.set(settings.options, settings);
+  return settings;
 };
 module.exports.parent = parent;

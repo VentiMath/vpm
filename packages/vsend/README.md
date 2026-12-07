@@ -45,7 +45,9 @@ to its caller. Without `root`, relative paths resolve against the working direct
 | `highWaterMark` | Native read-stream default; an override must be a positive safe integer. |
 
 Supported options, including inherited values used by Express and serve-static,
-are snapshotted at construction. Arrays are copied and frozen. Arbitrary options
+are snapshotted at construction. Arrays are copied and frozen. Passing a sender-owned snapshot to another sender
+reuses its prepared configuration; arbitrary caller objects, including frozen
+objects with getters, are always read afresh. Arbitrary options
 such as `fd`, `fs`, `flags`, and `encoding` are not passed to `fs.createReadStream`.
 Absolute index names, parent traversal components, and path separators in
 extension suffixes are rejected before I/O.
@@ -85,8 +87,9 @@ observe the response's lifecycle for completion of transmission.
   listeners are installed before stream hooks. Premature stream closure and
   short reads fail instead of successfully completing an incorrectly framed
   response; errors after headers close the connection unless a custom error
-  listener takes ownership. HTTP/2 uses response lifecycle events, including
-  for HEAD requests whose compatibility socket is not writable.
+  listener takes ownership. Native HTTP/1 and HTTP/2 responses use their finish/close/error events;
+  structural HTTP/1 responses retain the socket-aware watcher. This includes
+  HTTP/2 HEAD requests whose compatibility socket is not writable.
 - **Headers and filesystem inputs:** generated responses remove conflicting
   Transfer-Encoding/Trailer fields. Full responses clear stale Content-Range;
   304 responses clear content headers. Non-regular filesystem objects are
@@ -108,7 +111,7 @@ or performance improvement.
 
 ## Validation
 
-Twenty-nine focused tests cover ordinary requests, conditional headers, ranges,
+Thirty focused tests cover ordinary requests, conditional headers, ranges,
 option inheritance, path handling, event order, response hooks, read failures,
 truncation, disconnection, keep-alive reuse, and real HTTP/2 delivery.
 The original `send` 1.2.1 suite also runs with its complete dependency stack as a

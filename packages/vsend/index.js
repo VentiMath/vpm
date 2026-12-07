@@ -4,6 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { Stream } = require('node:stream');
+const { ServerResponse } = require('node:http');
 const configure = require('./options.cjs');
 const { httpDate, trimOWS, validStrong, matchesStrong } = require('./conditions.cjs');
 const createError = require('vhttp-errors');
@@ -50,9 +51,10 @@ class Delivery extends Stream {
       if (reader) { reader.unpipe(response); reader.destroy(); }
       response.removeListener('finish', stop); response.removeListener('close', stop); response.removeListener('error', stop);
     };
-    // HTTP/2 HEAD's socket may already be non-writable; its response events are
-    // authoritative. HTTP/1 uses the established completion/socket watcher.
-    if (this.req.httpVersionMajor >= 2) {
+    // Native responses report completion and disconnect on their own events.
+    // Structural/custom HTTP/1 responses retain the socket-aware fallback.
+    // HTTP/2 HEAD's compatibility socket may already be non-writable.
+    if (response instanceof ServerResponse || this.req.httpVersionMajor >= 2) {
       response.once('finish', stop); response.once('close', stop); response.once('error', stop);
     } else finished(response, stop);
     if (response.headersSent) { this.headersAlreadySent(); return response; }
@@ -65,7 +67,7 @@ class Delivery extends Stream {
     const relative = root !== null && decoded ? path.normalize('.' + path.sep + decoded) : decoded;
     if (configure.parent.test(relative)) { this.error(403); return response; }
     const filename = root === null ? path.resolve(relative) : path.join(root, relative);
-    if (!this._allowed(filename)) return response;
+    // _lookup checks every candidate before I/O, including the exact path.
     if (this._settings.index.length && this.hasTrailingSlash()) this.sendIndex(filename);
     else this.sendFile(filename);
     return response;
@@ -248,7 +250,11 @@ class Delivery extends Stream {
   headersAlreadySent() { this.error(500, new Error("Can't set headers after they are sent.")); }
   onStatError(error) { this.error(['ENOENT', 'ENOTDIR', 'ENAMETOOLONG'].includes(error.code) ? 404 : 500, error); }
   isCachable() { const code = this.res.statusCode; return code >= 200 && code < 300 || code === 304; }
-  isConditionalGET() { return ['if-match', 'if-unmodified-since', 'if-none-match', 'if-modified-since'].some(key => this.req.headers[key] !== undefined); }
+  isConditionalGET() {
+    const headers = this.req.headers;
+    return headers['if-match'] !== undefined || headers['if-unmodified-since'] !== undefined ||
+      headers['if-none-match'] !== undefined || headers['if-modified-since'] !== undefined;
+  }
   _validators() { return {etag: this.res.getHeader('ETag'), 'last-modified': this.res.getHeader('Last-Modified')}; }
   isFresh() {
     const headers = this.req.headers;

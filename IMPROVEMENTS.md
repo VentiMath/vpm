@@ -4091,12 +4091,13 @@ rules remain. The rewrite also supplies Content-Range before custom 416 error
 handlers and ignores late reader errors after response completion; both new
 regressions fail against the old implementation.
 
-**Evidence and performance:** 29 focused tests and all 139 upstream cases pass
+**Evidence and performance:** 30 focused tests and all 139 upstream cases pass
 on Node and Bun, with two exact strong-validator assertion adaptations and no
 skipped cases. Serve-static, Express, Functions Framework/Firebase and installed
 archive checks exercise real callers. The [current isolated-process measurements](packages/vsend/bench/README.md)
-show Node HEAD about 12% slower and Bun 304 about 11% slower beyond control
-spread; the other differences are unestablished at the measured precision.
+include a follow-up removing duplicate work and using native completion events.
+Short runs are nearer upstream; longer runs still show Node HEAD around 9% and
+Bun 304 around 13% higher. Neither clears the process-control variation reliably.
 No broad speedup is claimed. The runtime is built; release and app adoption
 remain separate. [API and compatibility](packages/vsend/README.md),
 [conformance evidence](scripts/send-conformance/README.md).

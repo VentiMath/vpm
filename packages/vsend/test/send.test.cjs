@@ -410,3 +410,16 @@ test('supported option getters are read once, including inherited fields and arr
   const sender = send({headers: {}}, '/', {extensions: list});
   assert.equal(elements, 1); assert(Object.isFrozen(sender.options.extensions));
 });
+
+test('only VPM-owned option snapshots are reusable; frozen getter options stay live', () => {
+  let start = 1, reads = 0;
+  const original = Object.freeze({get start() { reads++; return start; }, index: ['data.txt']});
+  const first = send({headers: {}}, '/', original);
+  start = 2;
+  const second = send({headers: {}}, '/', original);
+  assert.equal(first.options.start, 1); assert.equal(second.options.start, 2); assert.equal(reads, 2);
+  original.index[0] = 'missing';
+  const reused = send({headers: {}}, '/', first.options);
+  assert.equal(reused.options.start, 1); assert.deepEqual(reused.options.index, ['data.txt']);
+  assert.equal(reads, 2);
+});

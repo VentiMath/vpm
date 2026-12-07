@@ -28,13 +28,14 @@
     "Empty GETs finish without opening a reader."
   ],
   "verification": {
-    "unitTests": 29,
+    "unitTests": 30,
     "upstreamTests": 139,
     "adaptedAssertions": 2,
     "runtimes": [
       "Node 24.22.1",
       "Bun 1.4.4"
     ],
-    "record": "../../scripts/send-conformance/verification.json"
+    "record": "../../scripts/send-conformance/verification.json",
+    "performanceFollowup": "../../scripts/send-conformance/performance-verification.json"
   }
 }

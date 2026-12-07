@@ -7,6 +7,21 @@ const http = require('node:http');
 const {request} = require('../test/helpers.cjs');
 const root = path.resolve(__dirname, '..');
 const resources = [];
+let previousDirectory;
+let upstream = path.resolve(root, '../../scripts/send-conformance/node_modules/send');
+if (process.argv.includes('--previous')) {
+  const control = require('./previous.json');
+  const {execFileSync} = require('node:child_process');
+  const {createHash} = require('node:crypto');
+  previousDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'vsend-before-'));
+  for (const [name, hash] of Object.entries(control.files)) {
+    const bytes = execFileSync('git', ['show', control.commit + ':packages/vsend/' + name], {cwd: root});
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
+    fs.writeFileSync(path.join(previousDirectory, name), bytes);
+  }
+  fs.symlinkSync(path.join(root, 'node_modules'), path.join(previousDirectory, 'node_modules'), 'dir');
+  upstream = path.join(previousDirectory, 'index.js');
+}
 const scenarios = [
   {name: '4 KiB GET', options: {}, status: 200, length: 4096},
   {name: 'HEAD', options: {method: 'HEAD'}, status: 200, length: 0},
@@ -40,10 +55,11 @@ const cases = scenarios.map(scene => ({
   },
 }));
 require('../../../scripts/bench-process.cjs').run({
-  root, upstream: path.resolve(root, '../../scripts/send-conformance/node_modules/send'), vpm: path.join(root, 'index.js'), cases,
-  files: ['index.js', 'options.cjs', 'conditions.cjs', 'package.json', 'bench/process.cjs', 'test/helpers.cjs',
+  root, upstream, vpm: path.join(root, 'index.js'), cases,
+  files: ['index.js', 'options.cjs', 'conditions.cjs', 'package.json', 'bench/process.cjs', 'test/helpers.cjs', 'bench/previous.json',
     '../../scripts/send-conformance/package-lock.json', '../../scripts/send-conformance/node_modules/send/index.js'],
   async cleanup() {
+    if (previousDirectory) fs.rmSync(previousDirectory, {recursive: true, force: true});
     for (const {server, agent, directory} of resources) {
       agent.destroy(); server.closeAllConnections();
       await new Promise(resolve => server.close(resolve));
