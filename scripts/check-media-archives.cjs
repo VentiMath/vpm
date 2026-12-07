@@ -308,13 +308,13 @@ try {
       assert.deepEqual(entries.sort(), ['LICENSE', 'README.md', 'PROVENANCE.json', 'index.d.ts', 'index.js', 'package.json', 'lib/core.js', 'lib/streams.js'].sort());
     }
     if (name === 'vjsonwebtoken') {
-      assert.deepEqual(metadata.dependencies, { vjws: '0.1.0', vms: '0.1.0' });
+      assert.deepEqual(metadata.dependencies, { vjws: '0.1.0', vms: require('../packages/vms/package.json').version });
       const entries = run('tar', ['-tzf', packed]).trim().split('\n').filter(file => !file.endsWith('/')).map(file => file.replace(/^package\//, ''));
       const lib = fs.readdirSync(path.join(root, 'packages/vjsonwebtoken/lib')).map(file => 'lib/' + file);
       assert.deepEqual(entries.sort(), ['LICENSE', 'README.md', 'PROVENANCE.json', 'index.d.ts', 'index.js', 'package.json', ...lib].sort());
     }
     if (name === 'vhttps-proxy-agent' || name === 'vhttp-proxy-agent') {
-      assert.deepEqual(metadata.dependencies, {'vagent-base':'0.1.0',vdebug:'0.1.0'});
+      assert.deepEqual(metadata.dependencies, {'vagent-base':'0.1.0',vdebug: require('../packages/vdebug/package.json').version});
       const entries = run('tar', ['-tzf', packed]).trim().split('\n').filter(file => !file.endsWith('/')).map(file => file.replace(/^package\//, ''));
       assert.deepEqual(entries.sort(), ['LICENSE','README.md','PROVENANCE.json','index.d.ts','index.js','package.json','lib/options.js',name === 'vhttp-proxy-agent' ? 'lib/request.js' : 'lib/response.js'].sort());
     }
@@ -329,13 +329,13 @@ try {
       assert.deepEqual(entries.sort(), ['LICENSE','README.md','PROVENANCE.json','index.js','index.d.ts','package.json','lib/agents.js','lib/options.js','lib/multipart.js','lib/statistics.js','lib/read.js'].sort());
     }
     if (name === 'vjwks-rsa') {
-      assert.deepEqual(metadata.dependencies, { vdebug:'0.1.0' });
+      assert.deepEqual(metadata.dependencies, { vdebug: require('../packages/vdebug/package.json').version });
       const entries = run('tar', ['-tzf', packed]).trim().split('\n').filter(file => !file.endsWith('/')).map(file => file.replace(/^package\//, ''));
       const lib = fs.readdirSync(path.join(root,'packages/vjwks-rsa/lib')).map(file=>'lib/'+file);
       assert.deepEqual(entries.sort(), ['LICENSE','README.md','PROVENANCE.json','index.d.ts','index.js','package.json',...lib].sort());
     }
     if (name === 'vrouter') {
-      assert.deepEqual(metadata.dependencies, { vdebug: '0.1.0', vdepd: '0.1.0', 'vpath-to-regexp': require('../packages/vpath-to-regexp/package.json').version });
+      assert.deepEqual(metadata.dependencies, { vdebug: require('../packages/vdebug/package.json').version, vdepd: '0.1.0', 'vpath-to-regexp': require('../packages/vpath-to-regexp/package.json').version });
       const entries = run('tar', ['-tzf', packed]).trim().split('\n').filter(file => !file.endsWith('/')).map(file => file.replace(/^package\//, ''));
       assert.deepEqual(entries.sort(), ['LICENSE', 'README.md', 'PROVENANCE.json', 'index.d.ts', 'index.js', 'package.json', 'lib/layer.js', 'lib/route.js', 'lib/handlers.js', 'lib/regexp.js', 'lib/invoke.js'].sort());
     }
