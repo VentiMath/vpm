@@ -121,3 +121,8 @@ cleanup, actual sockets and declaration consumers are included.
 The independent `vfinalhandler` adds 31 local tests, for 772 across 21 files per
 installed runtime, including actual HTTP/1 and HTTP/2 terminal responses. Its
 complete dependency closure, module identity and declarations are checked.
+
+The independent `vcontent-type` adds its current validators and 18 local tests,
+for **790 tests across 22 files per installed runtime**. Each npm/Bun installation
+runs both Node and Bun, real caller adapters, module identity checks and TS7
+consumers; no runtime/fixture workspace symlinks are used by installed packages.

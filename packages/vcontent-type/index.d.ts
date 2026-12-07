@@ -22,3 +22,8 @@ export declare function format(object: {
   readonly type: string;
   readonly parameters?: Readonly<Record<string, string>> | null;
 }): string;
+
+/** Validate a nonempty token or slice; invalid strings or bounds return false. */
+export declare function isTokenValid(token: string, start?: number, end?: number): boolean;
+/** Validate a type/subtype or slice; invalid strings or bounds return false. */
+export declare function isTypeValid(type: string, start?: number, end?: number): boolean;

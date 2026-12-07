@@ -491,7 +491,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vmime-types](packages/vmime-types) | mime-types 3.0.2 | Correct charset parameter recognition, immutable mappings, and prepared default Content-Type strings. |
 | [vsend](packages/vsend) | send 1.2.1 | Strong conditional checks, GET-only ranges, validated option snapshots, and guarded file-stream cleanup. |
 | [vserve-static](packages/vserve-static) | serve-static 2.2.1 | Redirects preserve shared URL caches, configuration is validated and snapshotted at startup, and generated responses clear incompatible headers. |
-| [vcontent-type](packages/vcontent-type) | content-type 2.1.0 | Independent null-prototype parameter maps, validated offsets and input types, and span-based quoted-string processing. |
+| [vcontent-type](packages/vcontent-type) | content-type 3.1.1 | Independent parser, formatter and slice validators; isolated parameter maps, validated inputs and span-based quoted values. |
 | [vmedia-typer](packages/vmedia-typer) | media-typer 1.1.1 | ASCII validation before lowercasing, consistent suffix round trips, and complete subtype length enforcement. |
 | [vtype-is](packages/vtype-is) | type-is 2.1.0 | Case-insensitive matching, validated patterns and body indicators, own-header reads, and an entirely VPM dependency tree. |
 | [vnegotiator](packages/vnegotiator) | negotiator 1.1.0 | Validated quality values, parameter specificity, stable duplicate ordering, and one parse per offered value. |
@@ -4093,34 +4093,26 @@ runtime is finished; consumer release and application adoption remain separate.
 
 ## vcontent-type
 
-**Isolation and input contract:** parsed parameters have a direct null prototype
-and are independent mutable dictionaries. Upstream 2.1.0 and 3.1.1 share an
-intermediate prototype; modifying it can suppress parameters in later parses.
-Tests reproduce that interference. Offsets must be bounded integers, parse flags
-must be booleans, and headers, media types, and parameter values must be strings.
-Formatting cannot return a coerced object or silently convert a number. Its own
-errors do not echo invalid values. Exported methods are immutable.
+Independently implemented **3.1.1** parse/format and type/token slice validators,
+retaining 2.1.0 behavior for existing Express, body-parser, type-is and negotiator
+callers. Direct null-prototype parameter maps prevent cross-result interference;
+strict arguments and bounded validators avoid coercion and invalid offsets.
+Formatting reports generic errors without echoing input. Lenient extraction,
+first-value wins, absolute comma offsets and mutable results are preserved.
 
-**Compatibility:** preserves 2.1.0's lenient extraction, first-parameter wins,
-case rules, quoted escapes, insertion-order formatting, and absolute offsets for
-Accept lists. Results stay mutable for Express's charset updates. Parsing remains
-an extractor, not a syntax validator. Ordinary inputs are checked against 3.1.1
-too; no 1.x request-object parsing is provided. Both upstream and VPM have zero
-runtime dependencies.
+**Evidence:** 18 local tests include 20,000 generated header comparisons,
+3,000 round trips, every UTF-16 code unit for validators and long/repeated fields.
+The original 3.1.1 suite passes 127 cases on each runtime, with five documented
+error-message-only adaptations and no skips. Unadapted VPM passes 122/127;
+upstream controls pass all 127. Exact HTTP archives verify the actual dependency
+closure, module identity, types and HTTP callers. [Record](scripts/content-type-conformance/verification.json).
 
-**Evidence:** fifteen tests include 20,000 generated headers, 3,000 round trips,
-every byte in formatted parameter values, malformed input, all offsets in an
-edge-case corpus, and shared-state interference. All 65 integration checks run
-with `vcontent-type` substituted for Express, body-parser, type-is, and negotiator,
-including UTF-16 decoding and quoted-comma Accept negotiation.
-
-**Performance:** span processing and native searches substantially improve long
-unescaped quoted values. Quoted-value formatting took **40–42% less time** than
-2.1.0 in one local Node/Bun run. Short Node parsing cases were **10–63% slower**,
-and the escaped-value case on Bun was **12% slower**. Against newer 3.1.1, short
-Node parsing was **33–106% slower**, and Bun's escaped-value/Accept cases were
-**28–31% slower**. There is no general application throughput gain established.
-[API, compatibility decisions, both benchmark baselines, and provenance](packages/vcontent-type/README.md).
+**Performance:** separate-process current-upstream comparisons show plain 4 KiB
+quoted values about 20× faster on Node and 12× on Bun; ignored large duplicates
+about 21×/13× faster. Some short parses retain overhead (43–69% on Node), and the
+quoted-comma Accept case is about 2.2× slower on both runtimes. Dense escapes
+remain 34%/14% slower. Controls and mixed/unestablished results are included;
+no general throughput gain is claimed. [API, measurements and provenance](packages/vcontent-type/README.md).
 
 ## vmedia-typer
 

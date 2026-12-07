@@ -1,0 +1,82 @@
+{
+  "checkedOn": "2026-12-07",
+  "runtimes": {
+    "node": "24.22.1",
+    "bun": "1.4.4",
+    "typescript": "7.1.0-beta"
+  },
+  "upstream": {
+    "version": "3.1.1",
+    "node": 127,
+    "bun": 127,
+    "controlNode": 127,
+    "controlBun": 127,
+    "skips": 0,
+    "messageOnlyAdaptations": 5,
+    "unadaptedNode": {
+      "passed": 122,
+      "failed": 5,
+      "reason": "Generic VPM messages omit invalid values; all five failures are the documented format error-message expectations."
+    }
+  },
+  "local": {
+    "node": 18,
+    "bun": 18,
+    "generatedHeaders": 20000,
+    "roundTrips": 3000,
+    "validatorCodeUnits": 65536,
+    "largeParameterList": 10000
+  },
+  "sharedHttpArchives": {
+    "packages": 40,
+    "installers": [
+      "npm fresh",
+      "npm ci",
+      "Bun fresh",
+      "Bun frozen"
+    ],
+    "installedTestsPerRuntime": 790,
+    "files": 22,
+    "runtimesPerInstallation": [
+      "node",
+      "bun"
+    ],
+    "callerAdapters": 9,
+    "typescriptConsumers": "CJS/ESM entry identity and TypeScript 7",
+    "debugChromeVectors": 19,
+    "command": "node scripts/express-conformance/archives.cjs",
+    "passed": true
+  },
+  "integration": {
+    "nodeHttp": 246,
+    "bunHttp": 246,
+    "frameworkStartupPerRuntime": 6,
+    "expressNode": 1261,
+    "expressBun": 1255,
+    "existingBunExclusions": 6,
+    "newExclusions": 0,
+    "note": "Shared HTTP suite includes both rewrites; no caller assertion was changed."
+  },
+  "repositoryArchiveGate": {
+    "command": "node scripts/check-media-archives.cjs",
+    "passed": true,
+    "coverage": "Fresh npm/Bun packed consumers, both runtime CJS/ESM and TypeScript7 CJS/ESM without platform declarations."
+  },
+  "benchmarks": {
+    "node": "../../packages/vcontent-type/bench/results/node.json",
+    "bun": "../../packages/vcontent-type/bench/results/bun.json",
+    "note": "Current 3.1.1 control; isolated processes, four pairs, two same-upstream controls; source hashes verified. Long plain/duplicate quoted values faster. Remaining short/Accept/escaped overhead is documented; no application throughput claim."
+  },
+  "sourceHashes": {
+    "packages/vcontent-type/index.js": "2177101301cec227575405c5ddee6e16d073e5e8ef290c056a5eeaea0d4be9a3",
+    "packages/vcontent-type/index.d.ts": "0e1d0af913aeffaf024c8c26a054ecaa2368ca44147e91a47ea9342bfd33486e",
+    "packages/vcontent-type/test/content-type.test.cjs": "1f1233cdfeebf65cb47871580d0b687b8ac8b26cda2557660283ac0efc5189ab",
+    "packages/vcontent-type/test/types.ts": "b2948c5f3a6fa48e2677abbe9eaa93d096783e35c73e9004a0ad085ae736b8d1",
+    "scripts/content-type-conformance/run.cjs": "826c74dee2ad072b866c85562d2c1adeeb1f25f178ddb3264b6f1b72cddae5bc",
+    "scripts/content-type-conformance/adapt.cjs": "c59e91d879a0bd5349bbf73d9d4c54b82954c0894ae9c230b232e411c2606322",
+    "scripts/content-type-conformance/harness.mjs": "f9a56d80abc90d7cc47d0197d4f8155a0a6830cea2558eda808c2f38046803a4",
+    "scripts/express-conformance/archives.cjs": "b932aa91c35a17ef903c8436c8ac2944de9ef3137d79f10abb8db5519bf685c3",
+    "packages/vfinalhandler/index.js": "214eb271993e413b31784f4394b18d31a3e5596c69daddb95a5bd053ac87fd83",
+    "packages/vfinalhandler/response.cjs": "50ed66d637013f4d823de619d18d7a3260efa4b475b8278bdb3eca667c49fb3f"
+  }
+}

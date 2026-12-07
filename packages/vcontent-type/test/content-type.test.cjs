@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const contentType = require('..');
+const contentType = require(process.env.VPM_CONTENT_TYPE_ENTRY || '..');
 const upstream = require('./fixtures/content-type-2.1.0.cjs');
 const latest = require('./fixtures/content-type-3.1.1.cjs');
 const { parse, format } = contentType;
@@ -208,6 +208,41 @@ test('handles long quoted, escaped, duplicate and unterminated values', () => {
 });
 
 test('supports CommonJS and native ESM named and default imports', async () => {
-  const esm = await import('../index.js');
+  const esm = await import(require('node:url').pathToFileURL(require('node:path').resolve(process.env.VPM_CONTENT_TYPE_ENTRY || __dirname+'/..','index.js')).href);
   assert.equal(esm.parse, parse); assert.equal(esm.format, format); assert.equal(esm.default, contentType);
+});
+
+test('current token and type validators match every byte and bounded slices', () => {
+  const {isTokenValid,isTypeValid}=contentType;
+  for (let code=0;code<=0xffff;code++) {
+    const token=String.fromCharCode(code);
+    assert.equal(isTokenValid(token),latest.isTokenValid(token),'token '+code);
+    assert.equal(isTypeValid('x/'+token),latest.isTypeValid('x/'+token),'type '+code);
+  }
+  for (const text of [';text/html;',';a/b;','profile-version','text /html','text/html/extra']) {
+    for (let start=0;start<=text.length;start++) for (let end=start;end<=text.length;end++) {
+      assert.equal(isTokenValid(text,start,end),latest.isTokenValid(text,start,end));
+      assert.equal(isTypeValid(text,start,end),latest.isTypeValid(text,start,end));
+    }
+  }
+});
+
+test('validators reject invalid bounds and nonstrings without coercion', () => {
+  const input={toString(){throw Error('coercion');}};
+  for (const validate of [contentType.isTypeValid,contentType.isTokenValid]) {
+    for (const value of [undefined,null,42,input,new String('a/b')]) assert.equal(validate(value),false);
+    for (const bound of [-1,0.5,NaN,Infinity,'1',null,input]) {
+      assert.equal(validate('a/b',bound),false); assert.equal(validate('a/b',0,bound),false);
+    }
+    assert.equal(validate('a/b',0,4),false);
+  }
+  assert.equal(contentType.isTypeValid(';a/b;',1,4),true);
+  assert.equal(contentType.isTokenValid(';charset',1),true);
+});
+
+test('comma mode handles many parameters and malformed segments without losing its offset', () => {
+  const header='text/plain'+(';x=value;incomplete'.repeat(10000))+', application/json';
+  const parsed=parse(header,{comma:true});
+  assert.equal(parsed.type,'text/plain');assert.equal(parsed.index,header.indexOf(','));
+  assert.deepEqual({...parsed.parameters},{x:'value'});
 });

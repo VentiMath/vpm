@@ -1,41 +1,37 @@
 # vcontent-type
 
-Parse and format HTTP Content-Type values. Zero runtime dependencies, Node.js
-20+, CommonJS, native ES module imports, and bundled TypeScript declarations.
-The compatibility target is `content-type` **2.1.0**, used by the pinned Express
-5.3.0, body-parser 2.4.0, type-is 2.1.0, and negotiator 1.1.0 consumers.
+Independent Content-Type parsing, formatting and slice validation, targeting
+`content-type` **3.1.1**. Zero runtime dependencies. Node.js 24+, Bun,
+CommonJS/native ESM and bundled TypeScript declarations.
 
 ```js
-const { parse, format } = require('vcontent-type');
-// ESM: import { parse, format } from 'vcontent-type';
-
+const {parse, format, isTypeValid, isTokenValid} = require('vcontent-type');
+// ESM: import {parse, format, isTypeValid, isTokenValid} from 'vcontent-type';
 const content = parse('Text/HTML; Charset="UTF-8"');
-content.type;                  // 'text/html'
-content.parameters.charset;    // 'UTF-8'
 content.parameters.charset = 'utf-16le';
-format(content);               // 'text/html; charset=utf-16le'
+format(content); // 'text/html; charset=utf-16le'
+isTypeValid(content.type); // true
 ```
 
-## What changes
+## Improvements and intentional differences
 
-- Each parameter dictionary has a **direct null prototype**. Upstream 2.1.0 and
-  3.1.1 use an intermediate shared prototype; writing `charset` onto that
-  prototype can suppress `charset` in subsequent parses. Tests reproduce this
-  interference and verify isolation here. Ordinary result mutation stays local.
-- Non-string headers, invalid offsets, and non-boolean flags fail explicitly.
-  Upstream can return fractional, infinite, or `NaN` indices for invalid offsets.
-- Formatting requires string types and parameter values. It always returns a
-  string on success, avoids implicit coercion, and does not echo invalid values
-  in its own error messages. The exported methods are immutable.
-- Quoted strings use complete spans instead of character-by-character string
-  building. Duplicate or unterminated values do not build discarded strings.
-  Native searches handle ordinary unescaped quoted values and semicolon scans;
-  escaped values use a bounded scanner. Quoting on output also copies spans.
+- Each result has a mutable **direct null-prototype** parameter dictionary.
+  Upstream 2.1.0 and 3.1.1 share an intermediate prototype; modifying that prototype
+  can suppress parameters in subsequent parses. Local tests reproduce this
+  interference and check that VPM results remain isolated.
+- Invalid header/format types, offsets and parse flags fail explicitly. Validators
+  return false for invalid slice bounds or nonstrings, without invoking coercion.
+- Formatting requires string values and ignores inherited/symbol keys. Errors
+  do not echo invalid input. Public methods are immutable; parsed results remain
+  mutable for Express's charset updates.
+- Native searches skip plain quoted spans. Duplicate quoted values are scanned
+  without building discarded strings. Comma searches are bounded to each segment
+  so a long parameter list does not repeatedly scan the rest of the header.
 
-Upstream 3.1.1 already includes span-based quoted-string processing and other
-performance improvements. The shared-prototype and input-validation differences
-remain relevant to both comparison versions; this package supports Node 24 and
-CommonJS support alongside ES module imports.
+These are tested behavioral differences, not claims of a demonstrated upstream
+security vulnerability. No input-size limit is imposed here; callers still enforce
+HTTP header limits. This is a new implementation, with comparison code only in
+excluded fixtures.
 
 ## API and compatibility
 
@@ -67,7 +63,7 @@ const second = parse(header, { comma: true, start: first.index + 1 });
 second.type; // 'application/json'
 ```
 
-Parsing preserves 2.1.0's **lenient extraction**: it is not a header syntax
+Parsing preserves 2.1.0 and 3.1.1's **lenient extraction**: it is not a header syntax
 validator. It accepts malformed media types, ignores incomplete parameters and
 unterminated quotes, permits whitespace around `=`, and discards trailing text
 after a closed quoted value. Only space and horizontal tab are treated as HTTP
@@ -90,103 +86,94 @@ rules follow [RFC 9110's token and quoted-string grammar](https://www.rfc-editor
 Invalid input throws `TypeError`. Automatic value coercion is intentionally
 removed; callers must convert numbers or other values themselves.
 
-## Validation
+### `isTypeValid(value, start?, end?)` / `isTokenValid(value, start?, end?)`
+
+The 3.1.1 validators check a nonempty media type (`type/subtype`) or token.
+They inspect the half-open slice `[start, end)`; defaults are zero and string
+length. Bounds must be integers with `0 <= start < end <= value.length`.
+Invalid values/bounds return false, including boxed strings, fractions and NaN.
+Only the HTTP ASCII token grammar is accepted; Unicode case folding cannot turn
+an invalid character into a valid token.
+
+## Verification
 
 ```sh
-node --test packages/vcontent-type/test/*.test.cjs
-bun test packages/vcontent-type/test
-bun run typecheck
-node scripts/integration.cjs
-bun scripts/integration.cjs
+node --test packages/vcontent-type/test/content-type.test.cjs
+bun test packages/vcontent-type/test/content-type.test.cjs
+npm --prefix scripts/content-type-conformance ci --ignore-scripts
+node scripts/content-type-conformance/run.cjs --upstream
+node scripts/content-type-conformance/run.cjs
+bun scripts/content-type-conformance/run.cjs
 ```
 
-Fifteen tests cover every starting offset across a fixed edge-case corpus,
-20,000 generated headers compared with both upstream versions, 3,000 generated
-format/parse round trips, all byte values in formatted parameters, shared-state
-interference, invalid API inputs, long values, and CommonJS/ESM imports.
+**18 local tests** cover 20,000 generated headers against both upstream versions,
+3,000 format/parse round trips, every UTF-16 code unit in the current validators,
+all offsets in an edge corpus, mutation isolation, long quoted inputs and a
+10,000-field comma-mode list. Native ESM/CommonJS entries and declarations are
+included in the installed-package checks.
 
-The shared integration gate aliases this package into the four consumers above
-and exercises HTTP checks with all VPM replacements installed together. These
-include UTF-16 JSON decoding, unsupported charset rejection, weighted Accept
-negotiation with quoted commas, and preserving parameters when Express changes
-a response charset. CI runs on Node 24 and Bun.
+The original 3.1.1 tests pass **127 cases** on Node and Bun. Five error-message
+expectations are adapted to VPM's generic messages; rejected inputs, error types
+and all other assertions remain unchanged. Without those adaptations the result
+is 122 passing and precisely five message failures. The upstream controls pass
+all 127. The [conformance record](../../scripts/content-type-conformance/verification.json)
+records source hashes, adaptations, callers and exact archive checks.
 
-Current shared coverage is recorded in the [central integration gate description](../../IMPROVEMENTS.md#the-integration-gate).
+Express, body-parser, type-is and negotiator still use the compatible 2.1.0
+parse/format contract. Integration checks include UTF-16 JSON decoding, charset
+rejection, quoted-comma Accept negotiation and response charset mutation. The
+new validators are available to current 3.1.1 consumers without changing those
+existing callers.
 
 ## Performance
-
-Run the comparison against the actual consumer baseline and the newer upstream:
 
 ```sh
 node packages/vcontent-type/bench/compare.cjs
 bun packages/vcontent-type/bench/compare.cjs
-node packages/vcontent-type/bench/compare.cjs latest
-bun packages/vcontent-type/bench/compare.cjs latest
 ```
 
-The harness consumes parsed results, verifies equivalent results for each case,
-warms both implementations, and alternates execution order across seven samples
-of 50,000 calls. Results are microbenchmarks, not application throughput claims.
+[Node](bench/results/node.json) and [Bun](bench/results/bun.json) records compare
+3.1.1 in separate processes: four pairs, two same-upstream controls, hashes and
+untimed result checks. No application throughput claim is made. Medians in
+nanoseconds are upstream / VPM:
 
-One sequential local run on Node 24.22.1 and Bun 1.4.0 (2026-10-26), in
-nanoseconds per call, **content-type 2.1.0 → VPM**:
-
-| Case | Node | Bun |
+| Case | Node 24 | Bun 1.4.4 |
 | --- | ---: | ---: |
-| Type only | 73 → 96 | 194 → 53 |
-| Charset | 197 → 274 | 449 → 234 |
-| Mixed case | 347 → 446 | 732 → 394 |
-| `parameters: false` | 92 → 117 | 218 → 105 |
-| Short quoted parameter | 419 → 460 | 987 → 391 |
-| 4 KiB quoted value | 23,803 → 500 | 31,857 → 583 |
-| Escaped quoted value | 3,992 → 3,936 | 4,568 → 5,134 |
-| Duplicate 4 KiB quoted value | 23,115 → 621 | 108,236 → 734 |
-| Accept item | 293 → 477 | 341 → 281 |
-| Format type | 38 → 37 | 28 → 28 |
-| Format charset | 132 → 128 | 79 → 73 |
-| Format quoted value | 512 → 298 | 293 → 176 |
+| type only | 26 / 37 | 112 / 20 |
+| charset | 117 / 185 | 137 / 182 |
+| mixed case | 237 / 355 | 354 / 343 |
+| type-is shortcut | 41 / 59 | 120 / 76 |
+| quoted parameter | 217 / 367 | 205 / 359 |
+| 4 KiB quoted value | 7,917 / 398 | 5,419 / 443 |
+| escaped quoted value | 3,505 / 4,664 | 3,467 / 3,933 |
+| duplicate quoted value | 7,938 / 370 | 5,485 / 407 |
+| Accept item | 159 / 353 | 156 / 335 |
+| format type | 20 / 25 | 101 / 102 |
+| format charset | 91 / 93 | 108 / 122 |
+| format quoted | 198 / 329 | 188 / 269 |
+| type validation | 32 / 41 | 195 / 235 |
+| token validation | 24 / 25 | 39 / 40 |
 
-Short Node parsing cases took **10–63% longer**; the escaped-value case on Bun
-took **12% longer**. Long unescaped quoted values benefited substantially from
-native searches. Quoted-value formatting took about **40–42% less time** on both
-runtimes. These results establish no general application speedup.
+Long plain quoted values are about 20× faster on Node and 12× on Bun; ignored
+large duplicates are about 21×/13× faster. Bun type-only parsing and the type-is
+shortcut also improve. Common short Node parses retain 43–69% overhead; the
+quoted-comma Accept case is about 2.2× slower on both runtimes. Escaped quoted
+values remain 34% slower on Node and 14% on Bun. Node quoted formatting and type
+validation retain measured overhead. Several small Bun format/validator changes
+and mixed-case parsing do not clear process/control variation; see the records.
 
-The separate **3.1.1** comparison avoids attributing improvements already made
-upstream to VPM. Ratios below are VPM time / upstream time; below 1 is faster:
+[Earlier measurements](bench/HISTORY.md) describe the prior implementation and
+shared-process harness, not this rewrite.
 
-| Case | Node | Bun |
-| --- | ---: | ---: |
-| Type only | 1.62 | 0.37 |
-| Charset | 1.45 | 0.57 |
-| Mixed case | 1.33 | 0.45 |
-| `parameters: false` | 2.06 | 0.76 |
-| Short quoted parameter | 1.45 | 0.47 |
-| 4 KiB quoted value | 0.05 | 0.08 |
-| Escaped quoted value | 0.97 | 1.28 |
-| Duplicate 4 KiB quoted value | 0.06 | 0.02 |
-| Accept item | 1.60 | 1.31 |
-| Format type | 0.88 | 0.23 |
-| Format charset | 1.16 | 0.61 |
-| Format quoted value | 1.07 | 0.79 |
+## Packaging and provenance
 
-Against 3.1.1, short Node parsing remained **33–106% slower**. Bun's escaped-value
-and Accept cases were **28–31% slower**, despite improvements in its other cases.
-The isolated dictionaries and explicit input contract are correctness changes;
-the tables report their combined cost with the other implementation changes.
+Version **3.1.1** matches the current comparison target. Consumer release and
+application adoption remain separate. A local archive can be built with
+`npm pack ./packages/vcontent-type`; it contains six files: runtime, declarations,
+README, provenance, license and package metadata. Tests, fixtures and benchmarks
+are excluded.
 
-## Installation and provenance
-
-The package is available from this repository; a public registry release is not
-claimed. Build an archive with `npm pack ./packages/vcontent-type` and install
-that archive with npm or Bun. It contains implementation, declarations, README,
-license, and package metadata only; tests, fixtures, and benchmarks are excluded.
-
-Derived from MIT-licensed `content-type` by Douglas Christopher Wilson. Parsing
-semantics target [2.1.0, commit 8c2fedd](https://github.com/jshttp/content-type/tree/8c2fedda8b40bd519c3ca49cc2a80aebaa1446e3).
-The unchanged 2.1.0 npm `dist/index.js` is retained as the `.cjs` test fixture.
-Span processing also draws on
-[3.1.1, commit d005d8b](https://github.com/jshttp/content-type/tree/d005d8bfd9846bb9eb73a9aad0944536e1a5cf39).
-Its unchanged `src/index.ts` is retained with a CommonJS fixture generated using
-TypeScript 7.1 (CLI, ES2022 target, NodeNext module mode in this CommonJS package).
-Upstream license notices are preserved. Neither comparison fixture is a runtime
-dependency, and these tests do not claim to run the complete upstream test suite.
+The runtime is independently written. [PROVENANCE.json](PROVENANCE.json) pins the
+original 3.1.1 source and test archives. The unchanged 2.1.0 npm runtime and 3.1.1
+TypeScript source/CommonJS translation are retained only as excluded comparison
+fixtures. MIT attribution remains in [LICENSE](LICENSE).

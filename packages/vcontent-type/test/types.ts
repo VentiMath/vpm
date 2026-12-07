@@ -19,3 +19,12 @@ parse({ headers: { 'content-type': 'text/plain' } });
 // @ts-expect-error parse flags are booleans
 parse(header, { comma: 1 });
 void index;
+
+import {isTokenValid,isTypeValid} from '..';
+const validToken: boolean = isTokenValid('charset');
+const validType: boolean = isTypeValid(';text/plain;',1,11);
+void [validToken,validType];
+// @ts-expect-error Validators accept strings.
+isTypeValid(42);
+// @ts-expect-error Bounds are numbers.
+isTokenValid('charset','0');

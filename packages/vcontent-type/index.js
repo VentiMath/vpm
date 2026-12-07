@@ -1,162 +1,125 @@
 'use strict';
-/*!
- * vcontent-type
- * Derived from content-type, Copyright(c) 2015 Douglas Christopher Wilson.
- * Copyright(c) 2026 VentiMath contributors. MIT Licensed.
- */
+// Copyright (c) 2026 VentiMath. MIT licensed; see LICENSE.
+const tokenBytes = new Uint8Array(128);
+for (const char of "!#$%&'*+-.^_`|~0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz") tokenBytes[char.charCodeAt(0)] = 1;
+const invalidText = /[^\t\x20-\x7e\x80-\xff]/;
+const escapes = /["\\]/g;
+const ows = code => code === 32 || code === 9;
 
-const TOKEN = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/;
-const TYPE = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+\/[!#$%&'*+.^_`|~0-9A-Za-z-]+$/;
-
-function format(object) {
-  if (object === null || typeof object !== 'object' || Array.isArray(object)) {
-    throw new TypeError('content type must be an object');
+function bounds(value, start, end) {
+  return typeof value === 'string' && Number.isInteger(start) && Number.isInteger(end) && start >= 0 && start < end && end <= value.length;
+}
+function isTokenValid(value, start = 0, end = typeof value === 'string' ? value.length : 0) {
+  if (!bounds(value,start,end)) return false;
+  for (let i=start;i<end;i++) if (tokenBytes[value.charCodeAt(i)] !== 1) return false;
+  return true;
+}
+function isTypeValid(value, start = 0, end = typeof value === 'string' ? value.length : 0) {
+  if (!bounds(value,start,end)) return false;
+  let slash = -1;
+  for (let i=start;i<end;i++) {
+    const code = value.charCodeAt(i);
+    if (code === 47 && slash < 0) slash = i;
+    else if (tokenBytes[code] !== 1) return false;
   }
-  const { type, parameters } = object;
-  if (typeof type !== 'string' || !TYPE.test(type)) throw new TypeError('invalid media type');
-  let result = type;
-  if (parameters == null) return result;
+  return slash > start && slash < end - 1;
+}
+function format(content) {
+  if (!content || typeof content !== 'object' || Array.isArray(content)) throw new TypeError('content type must be an object');
+  const {type,parameters} = content;
+  if (!isTypeValid(type)) throw new TypeError('invalid media type');
+  let output = type;
+  if (parameters == null) return output;
   if (typeof parameters !== 'object' || Array.isArray(parameters)) throw new TypeError('parameters must be an object');
   for (const name of Object.keys(parameters)) {
-    if (!TOKEN.test(name)) throw new TypeError('invalid parameter name');
+    if (!isTokenValid(name)) throw new TypeError('invalid parameter name');
     const value = parameters[name];
     if (typeof value !== 'string') throw new TypeError('parameter values must be strings');
-    if (TOKEN.test(value)) result += '; ' + name + '=' + value;
-    else result += '; ' + name + '=' + quote(value);
+    let encoded = value;
+    if (!isTokenValid(value)) {
+      if (invalidText.test(value)) throw new TypeError('invalid parameter value');
+      encoded = '"'+value.replace(escapes,'\\$&')+'"';
+    }
+    output += '; '+name+'='+encoded;
   }
-  return result;
+  return output;
 }
-
+function left(header,index) { while (ows(header.charCodeAt(index))) index++; return index; }
+function right(header,start,end) { while(end>start && ows(header.charCodeAt(end-1))) end--; return end; }
+function boundary(header,start,comma) {
+  const semi = header.indexOf(';',start), end = semi < 0 ? header.length : semi;
+  if (!comma) return end;
+  // Bound the comma search to this segment; repeated semicolons without a
+  // comma must not rescan the rest of the header for every parameter.
+  const relative = header.slice(start,end).indexOf(',');
+  return relative < 0 ? end : start+relative;
+}
+function quoted(header,start,keep) {
+  // A quote closes the value only after an even run of backslashes. Native
+  // quote searches skip long plain spans; each preceding run is visited once.
+  let end=header.indexOf('"',start);
+  while (end>=0) {
+    let before=end-1;
+    while (before>=start && header.charCodeAt(before)===92) before--;
+    if ((end-1-before)%2===0) break;
+    end=header.indexOf('"',end+1);
+  }
+  if (end<0) return null;
+  if (!keep) return {end:end+1};
+  const raw=header.slice(start,end);
+  let slash=raw.indexOf('\\');
+  if (slash<0) return {end:end+1,value:raw};
+  let value='',segment=0;
+  do {
+    value+=raw.slice(segment,slash)+raw[slash+1];
+    segment=slash+2;
+    slash=raw.indexOf('\\',segment);
+  } while(slash>=0);
+  return {end:end+1,value:value+raw.slice(segment)};
+}
 function parse(header, options) {
   if (typeof header !== 'string') throw new TypeError('header must be a string');
-  let start = 0;
-  let stop = -1;
-  let includeParameters = true;
+  let offset=0, comma=false, include=true;
   if (options != null) {
     if (typeof options !== 'object' || Array.isArray(options)) throw new TypeError('options must be an object');
-    const { start: offset, comma, parameters } = options;
-    if (offset !== undefined) {
-      if (!Number.isInteger(offset) || offset < 0 || offset > header.length) {
-        throw new TypeError('start must be an integer within the header');
-      }
-      start = offset;
+    const {start,comma:stop,parameters} = options;
+    if (start !== undefined) {
+      if (!Number.isInteger(start) || start<0 || start>header.length) throw new TypeError('start must be an integer within the header');
+      offset=start;
     }
-    if (comma !== undefined && typeof comma !== 'boolean') throw new TypeError('comma must be a boolean');
+    if (stop !== undefined && typeof stop !== 'boolean') throw new TypeError('comma must be a boolean');
     if (parameters !== undefined && typeof parameters !== 'boolean') throw new TypeError('parameters must be a boolean');
-    if (comma === true) stop = 44;
-    includeParameters = parameters !== false;
+    comma=stop === true; include=parameters !== false;
   }
-  const length = header.length;
-  start = skipOWS(header, start, length);
-  let index = skipValue(header, start, length, stop);
-  const type = header.slice(start, trimOWS(header, start, index)).toLowerCase();
-  // Each result has no prototype at all. There is no shared, mutable ancestor
-  // whose properties can suppress parameters in a later parse.
-  const parameters = Object.create(null);
-  if (!includeParameters) return { type, index, parameters };
-
-  parameter: while (index < length && header.charCodeAt(index) !== stop) {
-    index = skipOWS(header, index + 1, length); // Skip the semicolon.
-    const keyStart = index;
-    while (index < length) {
-      const code = header.charCodeAt(index);
-      if (code === stop) break parameter;
-      if (code === 59) continue parameter;
-      if (code !== 61) { index++; continue; }
-
-      const key = header.slice(keyStart, trimOWS(header, keyStart, index)).toLowerCase();
-      const keep = parameters[key] === undefined; // The first occurrence wins.
-      index = skipOWS(header, index + 1, length);
-      if (header.charCodeAt(index) === 34) {
-        const quotedStart = ++index;
-        let escaped = false;
-        // Locate a complete quoted value before allocating it. Duplicate and
-        // unterminated values do not build strings character by character.
-        const firstQuote = header.indexOf('"', index);
-        if (firstQuote === -1) { index = length; break parameter; }
-        // Bound the escape search to this quote, so many parameters cannot
-        // repeatedly scan the remaining header. Ordinary quoted values use
-        // native string searches; escaped quotes take the general path.
-        if (!header.slice(index, firstQuote).includes('\\')) index = firstQuote;
-        else {
-          escaped = true;
-          while (index < length && header.charCodeAt(index) !== 34) {
-            if (header.charCodeAt(index) === 92 && index + 1 < length) index += 2;
-            else index++;
-          }
-        }
-        if (index === length) break parameter;
-        if (keep) parameters[key] = escaped
-          ? unescape(header, quotedStart, index)
-          : header.slice(quotedStart, index);
-        index = skipValue(header, index + 1, length, stop);
-      } else {
-        const valueStart = index;
-        index = skipValue(header, index, length, stop);
-        if (keep) parameters[key] = header.slice(valueStart, trimOWS(header, valueStart, index));
-      }
-      continue parameter;
+  const start=left(header,offset), parameters=Object.create(null);
+  let index=boundary(header,start,comma);
+  const type=header.slice(start,right(header,start,index)).toLowerCase();
+  if (!include) return {type,index,parameters};
+  while (index < header.length && header.charCodeAt(index) === 59) {
+    const keyStart=left(header,index+1);
+    index=keyStart;
+    while (index<header.length) {
+      const code=header.charCodeAt(index);
+      if (code===61 || code===59 || comma && code===44) break;
+      index++;
+    }
+    if (header.charCodeAt(index) !== 61) continue;
+    const name=header.slice(keyStart,right(header,keyStart,index)).toLowerCase();
+    const valueStart=left(header,index+1), keep=parameters[name] === undefined;
+    if (header.charCodeAt(valueStart) === 34) {
+      const result=quoted(header,valueStart+1,keep);
+      if (!result) { index=header.length; break; }
+      if (keep) Reflect.set(parameters,name,result.value);
+      index=boundary(header,result.end,comma);
+    } else {
+      index=boundary(header,valueStart,comma);
+      if (keep) Reflect.set(parameters,name,header.slice(valueStart,right(header,valueStart,index)));
     }
   }
-  return { type, index, parameters };
+  return {type,index,parameters};
 }
-
-function skipValue(header, index, length, stop) {
-  if (stop === -1) {
-    const end = header.indexOf(';', index);
-    return end === -1 ? length : end;
-  }
-  while (index < length) {
-    const code = header.charCodeAt(index);
-    if (code === 59 || code === stop) break;
-    index++;
-  }
-  return index;
-}
-
-function skipOWS(header, index, length) {
-  while (index < length) {
-    const code = header.charCodeAt(index);
-    if (code !== 32 && code !== 9) break;
-    index++;
-  }
-  return index;
-}
-
-function trimOWS(header, start, end) {
-  while (end > start) {
-    const code = header.charCodeAt(end - 1);
-    if (code !== 32 && code !== 9) break;
-    end--;
-  }
-  return end;
-}
-
-function unescape(header, start, end) {
-  let result = '';
-  for (let index = start; index < end; index++) {
-    if (header.charCodeAt(index) === 92) {
-      result += header.slice(start, index);
-      start = ++index;
-    }
-  }
-  return result + header.slice(start, end);
-}
-
-function quote(value) {
-  let result = '"';
-  let start = 0;
-  for (let index = 0; index < value.length; index++) {
-    const code = value.charCodeAt(index);
-    if (code !== 9 && (code < 32 || code === 127 || code > 255)) throw new TypeError('invalid parameter value');
-    if (code === 34 || code === 92) {
-      result += value.slice(start, index) + '\\';
-      start = index;
-    }
-  }
-  return result + value.slice(start) + '"';
-}
-
 exports.parse = parse;
 exports.format = format;
+exports.isTypeValid = isTypeValid;
+exports.isTokenValid = isTokenValid;
 Object.freeze(exports);
