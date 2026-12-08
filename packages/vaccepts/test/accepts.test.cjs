@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const Accepts = require('..');
+const Accepts = require(process.env.VPM_ACCEPTS_ENTRY || '..');
 const Upstream = require('./upstream.cjs');
 
 test('ordinary Express-style array and variadic calls preserve upstream results', () => {
@@ -121,5 +121,5 @@ test('constructors, all aliases, list returns and ESM default imports work', asy
   }
   assert.equal(a.lang, a.language); assert.equal(a.langs, a.languages);
   assert.equal(Object.isFrozen(Accepts), true); assert.equal(Object.isFrozen(Accepts.prototype), true);
-  assert.equal((await import('../index.js')).default, Accepts);
+  assert.equal((await import(require('node:url').pathToFileURL(require.resolve(process.env.VPM_ACCEPTS_ENTRY || '..')).href)).default, Accepts);
 });

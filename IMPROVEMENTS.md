@@ -494,7 +494,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vcontent-type](packages/vcontent-type) | content-type 3.1.1 | Independent parser, formatter and slice validators; isolated parameter maps, validated inputs and span-based quoted values. |
 | [vmedia-typer](packages/vmedia-typer) | media-typer 2.0.0 | ASCII validation before lowercasing, consistent suffix round trips, and complete subtype length enforcement. |
 | [vtype-is](packages/vtype-is) | type-is 3.0.0 | Independent compiled parameter matching with own-value validation; explicit 2.1.0 caller adapter. |
-| [vnegotiator](packages/vnegotiator) | negotiator 1.1.0 | Validated quality values, parameter specificity, stable duplicate ordering, and one parse per offered value. |
+| [vnegotiator](packages/vnegotiator) | negotiator 1.1.0 | Independent ranking, compatible quality values, parameter specificity, stable duplicate ordering, and one parse per offered value. |
 | [vaccepts](packages/vaccepts) | accepts 2.0.0 | Validated offers even without Accept, distinct empty-header behavior, coherent replacement headers, and VPM negotiation throughout. |
 | [vbytes](packages/vbytes) | bytes 3.1.2 | Complete-input parsing that fails explicitly on invalid limits, exact decimal scaling, validated format options, and literal group separators. |
 | [viconv-lite](packages/viconv-lite) | iconv-lite 0.7.3 | Complete encoding tables, corrected multibyte/UTF-7 chunk boundaries, safer option and stream lifecycles, and removal of safer-buffer. |
@@ -4177,23 +4177,22 @@ are retained. Exact parameter values, own-header rules, invalid offers and the
 read-only headers view are documented changes. Both complete dependency trees consist of existing VPM packages, with
 the same counts as upstream.
 
-**Evidence:** 25 tests include ordinary upstream differential matrices and
-25,000 generated comparisons. The shared 96-request HTTP gate tests all
+**Evidence:** independently written runtimes now pass all 253 active negotiator
+and 32 accepts upstream tests unchanged on Node 24/Bun (three upstream skips).
+Twenty-six local tests cover 27,000 generated comparisons. The shared
+246-request HTTP gate tests all
 Express `req.accepts*()` methods and `res.format()`. Installed archives are
 tested with npm, Bun, Node CJS/ESM and TypeScript 7, including public declarations
 without platform types. Baseline source files, digests and licenses are retained
 as test-only fixtures.
 
-**Performance:** each offered value is parsed once rather than once per client
-range, and output mapping no longer searches the full priority array. On a
-sequential Node 24.22.1 / Bun 1.4.0 local run, a 16-range/16-offer media case took
-**71–72% less time**. Smaller cases have mixed results. Negotiator's parameter
-case took **118% longer on Node** and listing case **115% longer on Bun**.
-Vaccepts' absent-header validation added about **185–215 ns/call**, and its
-Node quoted-profile case took **127% longer**. See the complete
-[negotiator](packages/vnegotiator#validation-and-performance) and
-[accepts](packages/vaccepts#validation-and-performance) tables for all regressions
-alongside gains. These measurements do not establish application throughput gains.
+**Performance:** one parse per offered value and streaming singular selection;
+plural calls rank their complete result. New isolated-process benchmarks replace
+the earlier mixed-process figures. See the
+[negotiator record](packages/vnegotiator/bench/README.md) and
+[accepts record](packages/vaccepts/bench/README.md), including raw samples,
+source hashes, identical-source controls and all remaining regressions. These
+microbenchmarks do not establish application throughput gains.
 
 ## vbytes
 

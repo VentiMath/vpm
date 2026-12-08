@@ -1,0 +1,32 @@
+{
+  "checkedOn": "2026-12-07",
+  "upstream": "accepts 2.0.0",
+  "implementation": "independent",
+  "tests": {
+    "upstreamNode": 32,
+    "upstreamBun": 32,
+    "localNode": 11,
+    "localBun": 11,
+    "generated": 5000,
+    "httpPerRuntime": 246,
+    "httpArchives": {
+      "packages": 40,
+      "testsPerRuntimePerInstall": 851,
+      "installs": [
+        "npm",
+        "bun"
+      ],
+      "types": "TS7"
+    }
+  },
+  "sourceSHA256": {
+    "index.js": "2c1179a188e92e5c48b71075887413e077543a9190da820fc09c4e07244ada0f",
+    "package.json": "fbee752e49fe7201ca339395539f8c119547ef09d7782a89708620f692597907"
+  },
+  "benchmarks": [
+    "../../packages/vaccepts/bench/node24.json",
+    "../../packages/vaccepts/bench/bun.json"
+  ],
+  "initialArchiveFailure": "New archive gate initially imported the repository ESM entry while comparing it to installed CJS; corrected both tests to resolve the same selected installation. All installed checks then passed.",
+  "publication": "Not released; no Functions app adoption claimed."
+}
