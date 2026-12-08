@@ -20,7 +20,10 @@ let server,child,socket,sequence=0;const pending=new Map(),exceptions=[];
  const evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true}).catch(e=>{throw Error(e.message+' while evaluating '+expression.slice(0,240))});assert.equal(r.exceptionDetails,undefined,JSON.stringify(r.exceptionDetails));return r.result.value};
 
 
- const settle='(async()=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));for(const a of document.getAnimations())a.finish();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))})()';
+ // Force style calculation after React commits, then settle every transition.
+ // A transition can be created by the style read itself; finishing only those
+ // visible before that flush captured an upstream mid-animation frame in CI.
+ const settle='(async()=>{for(let pass=0;pass<6;pass++){await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));document.body.getBoundingClientRect();const active=document.getAnimations().filter(a=>a.playState!=="finished"&&a.playState!=="idle");if(!active.length)return;for(const a of active)a.finish()}throw Error("Accordion transitions did not settle")})()';
  const wait=c=>evaluate(`(async()=>{for(let i=0;i<300;i++){if(${c})return;await new Promise(r=>setTimeout(r,10))}throw Error('Timed out: '+${JSON.stringify(c)})})()`);
  await send('Runtime.enable');await send('Emulation.setFocusEmulationEnabled',{enabled:true});
  const snapshot=`(()=>{const keys=['display','width','minHeight','paddingTop','paddingRight','paddingBottom','paddingLeft','marginTop','marginBottom','textAlign','flexGrow','color','backgroundColor','opacity','transform','fontWeight','borderTopWidth'];return ['summary','.MuiAccordionSummary-content','.MuiAccordionSummary-expandIconWrapper','details'].map(id=>{const el=id[0]==='.'?document.querySelector(id):document.getElementById(id);if(!el)return null;const css=getComputedStyle(el);return {tag:el.tagName,css:Object.fromEntries(keys.map(k=>[k,css[k]]))}})})()`;
