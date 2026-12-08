@@ -2,7 +2,7 @@
 // Project the selected glyphs through the web layout's semantic tree. Layout
 // transforms and paint order alone cannot distinguish n^6 from n6, or 1/2
 // from 12. This module needs neither the parser nor the font data on the client.
-const operators={'∑':'sum','∏':'prod','∫':'int','∬':'iint','∭':'iiint','⋃':'bigcup','⋂':'bigcap','⨁':'bigoplus','⨂':'bigotimes'};
+const operators={'∑':'sum','∏':'prod','∫':'int','∬':'iint','∭':'iiint','⋀':'bigwedge','⋁':'bigvee','⋃':'bigcup','⋂':'bigcap','⨁':'bigoplus','⨂':'bigotimes'};
 const math=value=>Array.from(value,c=>operators[c]?'\\'+operators[c]+' ':c==='−'?'-':c==='\\'?'\\backslash ':/[{}$%_#&]/.test(c)?'\\'+c:c==='^'?'\\text{^}':c==='~'?'\\text{~}':c).join('');
 const text=value=>value.replace(/[\\{}$%_#&]/g,c=>'\\'+c);
 const arg=value=>/^[A-Za-z0-9]$/.test(value)?value:'{'+value+'}';

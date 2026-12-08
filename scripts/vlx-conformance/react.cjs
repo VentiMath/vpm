@@ -34,7 +34,7 @@ document.addEventListener=(type,...args)=>{if(type==='copy')copies++;return add(
  }
  // Check corrected indexed roots and newly supported Unicode through both
  // emitters without rewriting the historical r6 controls.
- for(const [name,tex]of [...require('./picture-corpus.cjs').roots,...require('./unicode-corpus.cjs')])for(const display of [false,true]){
+ for(const [name,tex]of [...require('./picture-corpus.cjs').roots,...require('./unicode-corpus.cjs'),...require('./napkin-corpus.cjs')])for(const display of [false,true]){
   htmlDescriptor.set.call(control,selected('vlx').renderMath(tex,{display}).html);const expected=digest(canonical(control.firstElementChild));
   act(()=>root.render(h(display?api.DisplayMath:api.InlineMath,{tex})));
   assert.equal(digest(canonical(container.querySelector('.vlx-math'))),expected,name+' native React');

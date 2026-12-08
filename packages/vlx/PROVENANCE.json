@@ -9,9 +9,9 @@
     "version": "4.1.3",
     "license": "Apache-2.0",
     "source": "https://www.npmjs.com/package/@mathjax/mathjax-newcm-font",
-    "sha256": "3932588873ea61e081a36e53b998d85b139067b6009d15cc5ec84893c5281d78",
+    "sha256": "6f5546f6cc2d55b1e5b4e1156c2a447435aeee5da94b48a5df5cb844a01c790f",
     "approach": "Selected numeric glyph metrics with an interned SVG outline pool, reproducibly extracted to JSON. No upstream executable code ships with the math engine.",
-    "bytes": 822689
+    "bytes": 823453
   },
   "referenceEngines": {
     "katex": "0.19.1",
@@ -49,7 +49,8 @@
     "VLX 0.3.2 projects partial native selections through a web-only semantic tree, preserving scripts, fractions, roots, formatting and matrix boundaries in delimited TeX. Whole-formula source remains exact; SVG/PNG geometry and MathML are unchanged. Chrome verifies real mouse/keyboard selections. Partial reconstruction uses canonical notation, not a source slice.",
     "VLX 0.3.3 shares the vresvg rasterizer and corrects overcharging inactive glyph edges that rejected a valid 9750-character Discord page in 0.3.2. The unchanged 300-million work guard now charges active rows and filled spans. Exact pixel regression, a 19500-character page and dense-work rejection pass on Node/Bun. Browser output remains raster-free and unchanged.",
     "VLX 0.3.4 retains the two-million live-path point limit and charges each path instance to the cumulative 300-million work limit. This fixes the 26000-character problem-page rejection; an exact 8192-item boundary also renders without changing reference RGBA pixels. Cached and invisible paths remain charged, and oversized paths still reject.",
-    "VLX 0.3.6 preserves 0.3.5 RGBA, PNG encoding and resource limits while merging preordered raster boundaries, compacting intersection records and avoiding font-cache retention of unique handwriting paths. Exact prior-pixel, fixed work-boundary and repeated-request memory checks cover both owned image callers."
+    "VLX 0.3.6 preserves 0.3.5 RGBA, PNG encoding and resource limits while merging preordered raster boundaries, compacting intersection records and avoiding font-cache retention of unique handwriting paths. Exact prior-pixel, fixed work-boundary and repeated-request memory checks cover both owned image callers.",
+    "Napkin integration: AMS-spaced implies and real bigwedge/bigvee outlines with inline side scripts and display limits. Shared HTML, SVG, MathML, native React and partial TeX copying are verified; author-specific sign remains an explicit macro requirement."
   ],
   "acceptance": {
     "status": "pending",

@@ -14,7 +14,7 @@ function parseMath(source,options={}){
  if(source.length>16384)throw new VlxError('LIMIT','At most 16384 TeX characters are supported');
  // Reject damaged string escapes before whitespace handling can hide them.
  if(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(source))throw new VlxError('TEX','Unexpected control character in TeX');
- source=require('./macros.cjs').expand(source,new Set([...(options.equations?['label','ref','eqref','notag','nonumber']:[]),...Object.keys(symbols),...Object.keys(fonts),...functions,...decorations,...'newline mathbin mathrel mathord mathopen mathclose mathpunct mathinner cal Bbb textrm textcircled cfrac choose stackrel overset underset rule boldsymbol char Im Re bigoplus bigotimes not phantom hphantom vphantom binom dbinom tbinom textit textsl textbf texttt textsc emph vspace pmod bmod mod bigcup bigcap iint iiint tt rm bf it displaystyle textstyle scriptstyle scriptscriptstyle multicolumn over tag hspace makebox limits nolimits big bigl bigr bigm Big Bigl Bigr Bigm bigg biggl biggr biggm Bigg Biggl Biggr Biggm substack frac dfrac tfrac sqrt left right begin end text mbox operatorname mathrm mathit mathbf mathbb boxed underline overline overarc arc color textcolor enclose sum prod int sin cos tan log ln exp min max lim arcsin arccos arctan quad qquad'.split(' ')]));
+ source=require('./macros.cjs').expand(source,new Set([...(options.equations?['label','ref','eqref','notag','nonumber']:[]),...Object.keys(symbols),...Object.keys(fonts),...functions,...decorations,...'newline mathbin mathrel mathord mathopen mathclose mathpunct mathinner cal Bbb textrm textcircled cfrac choose stackrel overset underset rule boldsymbol char Im Re bigoplus bigotimes not phantom hphantom vphantom binom dbinom tbinom textit textsl textbf texttt textsc emph vspace pmod bmod mod implies bigwedge bigvee bigcup bigcap iint iiint tt rm bf it displaystyle textstyle scriptstyle scriptscriptstyle multicolumn over tag hspace makebox limits nolimits big bigl bigr bigm Big Bigl Bigr Bigm bigg biggl biggr biggm Bigg Biggl Biggr Biggm substack frac dfrac tfrac sqrt left right begin end text mbox operatorname mathrm mathit mathbf mathbb boxed underline overline overarc arc color textcolor enclose sum prod int sin cos tan log ln exp min max lim arcsin arccos arctan quad qquad'.split(' ')]));
  let i=0,count=0,depth=0,activeStop=()=>false;
  const fail=message=>{throw new VlxError('TEX',message,{start:i})};
  const node=value=>{if(++count>4096)throw new VlxError('LIMIT','Expression has too many nodes');return value};
@@ -83,6 +83,8 @@ function parseMath(source,options={}){
    if(command==='boldsymbol')return node({kind:'boldsymbol',body:group()});
    if(command==='cal')return node({kind:'font',font:'mathcal',body:row(activeStop)});
    if(command==='Bbb')return node({kind:'font',font:'mathbb',body:group()});
+   // AMS implication includes thick spaces on both sides of the relation.
+   if(command==='implies')return node({kind:'symbol',text:'⟹',class:'rel',padding:.278});
    if(Object.hasOwn(symbols,command))return node({kind:'symbol',text:symbols[command],class:classify(symbols[command])});
    if(command==='not'){
     let body=group();while(body.kind==='row'&&body.children.length===1)body=body.children[0];
@@ -114,7 +116,7 @@ function parseMath(source,options={}){
    if(command==='mathop')return node({kind:'operator',body:group(),limits:true});
    if(command==='substack'){skip();if(source[i]!=='{')fail('Expected a braced argument');i++;const rows=[];while(true){rows.push([row(()=>source[i]==='}'||source.startsWith('\\\\',i))]);if(source[i]==='}'){i++;break;}if(!source.startsWith('\\\\',i))fail('Unclosed substack');i+=2;}return node({kind:'table',name:'smallmatrix',rows,align:['c'],spec:'',rules:[]});}
    if(command==='enclose'){const shape=raw();if(shape!=='circle'&&shape!=='box')fail('Unsupported enclosure');return node({kind:'decoration',style:shape==='box'?'boxed':'circle',body:group()});}
-   if(['sum','prod','int','iint','iiint','bigcup','bigcap','bigoplus','bigotimes'].includes(command))return node({kind:'symbol',text:{sum:'∑',prod:'∏',int:'∫',iint:'∬',iiint:'∭',bigcup:'⋃',bigcap:'⋂',bigoplus:'⨁',bigotimes:'⨂'}[command],class:'op',large:true,limits:!command.endsWith('int')});
+   if(['sum','prod','int','iint','iiint','bigcup','bigcap','bigoplus','bigotimes','bigwedge','bigvee'].includes(command))return node({kind:'symbol',text:{sum:'∑',prod:'∏',int:'∫',iint:'∬',iiint:'∭',bigcup:'⋃',bigcap:'⋂',bigoplus:'⨁',bigotimes:'⨂',bigwedge:'⋀',bigvee:'⋁'}[command],class:'op',large:true,limits:!command.endsWith('int')});
    if(functions.includes(command))return node({kind:'text',text:command.replace(/(lim)(sup|inf)/,'$1 $2'),operator:true,limits:['lim','limsup','liminf','min','max','sup','inf'].includes(command)});
    if(Object.hasOwn({',':.167,':':.222,';':.278,'!':-.167,' ': .333,quad:1,qquad:2},command))return node({kind:'space',width:{',':.167,':':.222,';':.278,'!':-.167,' ': .333,quad:1,qquad:2}[command]});
    if('{}$%_#&'.includes(command)&&command.length===1)return node({kind:'symbol',text:command,class:classify(command)});

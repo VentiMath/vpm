@@ -54,7 +54,9 @@ function layoutInner(ast,options={}){
    const style=font||((/^[a-zA-Zα-ωϕϵϑς]$/u.test(ast.text))?'italic':'normal');
    const b=glyph(ast.text,ast.large&&display&&!bold?'-largeop':weight(style),options.selectionText||ast.text);
    const identifier=ast.class==='ord'&&/^[\p{L}]$/u.test(ast.text);
-   b.mml=E(identifier?'mi':'mo',bold?{mathvariant:weight(style)}:null,T(ast.text));return b;
+   b.mml=E(identifier?'mi':'mo',bold?{mathvariant:weight(style)}:null,T(ast.text));
+   if(ast.padding)return box(b.w+2*ast.padding,b.h,b.d,move(b,ast.padding),E('mrow',null,E('mspace',{width:ast.padding+'em'}),b.mml,E('mspace',{width:ast.padding+'em'})));
+   return b;
   }
   case 'negation':{
    const b=child(ast.body,{selectionText:ast.body.text+'\u0338'}),h=Math.max(b.h,.7),d=Math.max(b.d,.15),x0=b.w*.18,x1=b.w*.82;

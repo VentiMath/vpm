@@ -23,7 +23,7 @@ const output=process.env.VLX_BROWSER_OUTPUT; if(output)fs.mkdirSync(output,{recu
 
 
 
- const cases=[['power','n^6-1','n^6'],['subscript','x_2+1','x_2'],['fraction','\\frac{1}{2}+1','\\frac{1}{2}'],['sum','\\sum_{i=1}^{n}i^2+1','\\sum^n']];
+ const cases=[['bigwedge',String.raw`\bigwedge_{i=1}^{n}x_i+1`,String.raw`\bigwedge^n`],['bigvee',String.raw`\bigvee_{i=1}^{n}x_i+1`,String.raw`\bigvee^n`],['power','n^6-1','n^6'],['subscript','x_2+1','x_2'],['fraction','\\frac{1}{2}+1','\\frac{1}{2}'],['sum','\\sum_{i=1}^{n}i^2+1','\\sum^n']];
  const katex=require('katex'),dist=path.dirname(require.resolve('katex/package.json'));
  const css=fs.readFileSync(path.join(dist,'dist/katex.min.css'),'utf8').replace(/url\((fonts\/[^)]+)\)/g,(_,file)=>'url(data:font/woff2;base64,'+fs.readFileSync(path.join(dist,'dist',file)).toString('base64')+')');
  await evaluate('(()=>{const s=document.createElement("style");s.textContent='+JSON.stringify(css)+';document.head.append(s);return true})()');

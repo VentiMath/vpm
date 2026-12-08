@@ -294,6 +294,10 @@ compare full document rendering and check the existing formula/text paths.
   delimiter aliases, circled text, cancellation, rules and the production-used
   Latin, currency and mathematical glyphs. Line breaks are honored in both modes;
   KaTeX ignores top-level breaks in display mode.
+- Napkin logic notation: `\implies` with AMS thick spacing, and `\bigwedge` /
+  `\bigvee` with real large-operator outlines and inline/display limits. All
+  emitters share the same layout; partial copying preserves these operators.
+  Author-specific macros such as `\sign` must be defined by the caller.
 - Math font variants, nested styled text with inline math, phantom boxes, scoped
   colors, arrows, hats, bars, arcs, braces, enclosures and explicit dimensions.
 - Matrices, arrays, aligned/gathered equations, cases, solid/dashed rules and
