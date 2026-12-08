@@ -7,20 +7,16 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
-## VLX 0.3.2 application verification
+## VLX application verification
 
-**Updated November 23:** application main `9e68efc4` pins VLX 0.3.4 and
-`vresvg` 2.6.2 from its release for both image callers. Native resvg is removed.
-The application reports deployment in progress; production completion is not
-verified here. The previous geometry-limit blocker is resolved, including the
-26,000-character statement and exact 8,192-layout-item boundary.
+Application-side confirmation reports VLX 0.3.6 merged and deployed at `fa274faf`.
+It uses the shared in-house `vresvg` for problem pictures and handwritten pages;
+native resvg is removed. Renderer performance and memory evidence are recorded
+[in vresvg](../packages/vresvg/bench/README.md).
 
-VLX 0.3.6 accelerates the shared owned rasterizer with a portable kernel compiled
-from VPM's C source, coherent edge sorting, lower-allocation path parsing and
-lossless PNG filtering/compression. Reference pixels and resource limits remain
-unchanged. The 0.3.6 follow-up merges vertex boundaries once per path and avoids
-retaining unique pen paths in font caches; it preserves 0.3.5 PNG encoding. See [cold-call and memory measurements](../packages/vresvg/bench/README.md).
-Repinning this newer release and verifying deployment remain application work.
+VLX 0.3.7 adds Napkin’s implication and large logical operators. It is a new
+release, not an app adoption claim. Existing authored formulas retain their
+layout; new commands share the SVG, MathML, direct React and copy paths.
 
 The earlier application-side report for PR #455 at `b7d73475` verifies the 0.3.2 release
 assets against SHA256SUMS. At that review point, the PR changed only the

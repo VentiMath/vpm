@@ -1,7 +1,7 @@
 # Release readiness
 
-Snapshot: December 5, 2026. The workspace has **290 package folders**. GitHub has
-**24 release families**, with 58 published revisions and archives for **95 distinct
+Snapshot: December 7, 2026. The workspace has **290 package folders**. GitHub has
+**24 release families**, with 59 published revisions and archives for **95 distinct
 package folders**. Thus 195 folders have no published archive. A release family
 can contain many dependencies; neither folder count nor release count is an app
 adoption count. The removed CSS-to-React-Native chain is one example of a published

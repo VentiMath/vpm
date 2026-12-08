@@ -1,0 +1,30 @@
+{
+  "tag": "vlx-0.3.7",
+  "sourceCommit": "3b3bf0a41e263c579d6e31dc9271291126c47747",
+  "checkedOn": "2026-12-07",
+  "localArchives": "PASS",
+  "publishedCanonicalUrls": "PASS",
+  "checks": [
+    "All 48 VLX tests pass on Node 24 and Bun 1.4.4",
+    "Fresh npm and Bun public installs without overrides",
+    "Archive SHA256 and installed runtime bytes match the committed source",
+    "Shared HTML/SVG/MathML/native React output, hydration and stable focus",
+    "Chrome selection/copy, keyboard and accessibility structure",
+    "TS7 NodeNext/Bundler, lazy browser chunks and closed VPM dependency graph"
+  ],
+  "assets": {
+    "vlx-0.3.7.tgz": "f4f8452ce20b3b1ca13e524633ae745fa47a7d7a6c3799d32d8cce30270544ea",
+    "vpngjs-7.0.0.tgz": "e9f3e41a9d4531088bba033ad7715b195d4961f82d1b1312ec69f23d3efeaa44",
+    "consumer-package.json": "08159b434859c97cb41a81996d784d494cec86a335a0453516496e91e6f5b5f5",
+    "vresvg-2.6.2.tgz": "1e320ffca508153ac9f3ac042625f0310a6d8e4e8520f4af08922e3cbdfb75c2",
+    "release-manifest.json": "0520a0a9a1b2a2a522573c6220340cdcf5b7eeed22edbceb3c1b66b0e160ad69",
+    "SHA256SUMS": "701bd7111263074243fde322adf326182f9288ed6d311a089d655ac9964dc5f8"
+  },
+  "publicationNotes": "GitHub rejected the initial abbreviated target SHA; retried with the full SHA. Initial public fetch returned a cached 404; the canonical URL then returned 200 and the entire published gate passed. No asset was overwritten.",
+  "ci": {
+    "main": 47955668755,
+    "tag": 47955794175,
+    "statusAtHandoff": "in progress; not awaited"
+  },
+  "limitations": "No claim of physical screen-reader acceptance or application adoption of 0.3.7. Author-specific sign remains caller macro work."
+}
