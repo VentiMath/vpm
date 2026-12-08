@@ -1433,6 +1433,9 @@ jobs:
       - run: node scripts/media-typer-conformance/run.cjs
       - run: node scripts/type-is-conformance/run.cjs --upstream
       - run: node scripts/type-is-conformance/run.cjs
+      - run: npm --prefix scripts/negotiator-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/negotiator-conformance/run.cjs --upstream
+      - run: node scripts/negotiator-conformance/run.cjs
       - run: node scripts/ms-conformance/run.cjs --upstream
       - run: node scripts/ms-conformance/run.cjs
       - run: npm --prefix scripts/debug-conformance ci --ignore-scripts --no-audit --no-fund
@@ -2457,6 +2460,9 @@ jobs:
       - run: bun scripts/media-typer-conformance/run.cjs
       - run: bun scripts/type-is-conformance/run.cjs --upstream
       - run: bun scripts/type-is-conformance/run.cjs
+      - run: npm --prefix scripts/negotiator-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun scripts/negotiator-conformance/run.cjs --upstream
+      - run: bun scripts/negotiator-conformance/run.cjs
       - run: bun scripts/ms-conformance/run.cjs --upstream
       - run: bun scripts/ms-conformance/run.cjs
       - run: npm --prefix scripts/debug-conformance ci --ignore-scripts --no-audit --no-fund

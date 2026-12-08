@@ -1,0 +1,38 @@
+{
+  "checkedOn": "2026-12-07",
+  "upstream": "negotiator 1.1.0",
+  "implementation": "independent",
+  "tests": {
+    "upstreamNode": {
+      "pass": 253,
+      "skip": 3
+    },
+    "upstreamBun": {
+      "pass": 253,
+      "skip": 3
+    },
+    "localNode": 15,
+    "localBun": 15,
+    "generated": 22000,
+    "httpPerRuntime": 246,
+    "httpArchives": {
+      "packages": 40,
+      "testsPerRuntimePerInstall": 851,
+      "installs": [
+        "npm",
+        "bun"
+      ],
+      "types": "TS7"
+    }
+  },
+  "sourceSHA256": {
+    "index.js": "0ff1cdf6b88a483c69f2f17cc134e9c8689f91df706b9824155937f0f9898f3c",
+    "preferences.cjs": "d40699f7b3ede8272159fccf8a9896492c04c2be6eaeffa9edcc4db65a4ed684",
+    "package.json": "24110c4f8759a271ea53bca63d78740845a8ee8cc417c98c35b7e68bf0affed8"
+  },
+  "benchmarks": [
+    "../../packages/vnegotiator/bench/node24.json",
+    "../../packages/vnegotiator/bench/bun.json"
+  ],
+  "publication": "Not released; no Functions app adoption claimed."
+}

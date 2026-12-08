@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const Negotiator = require('..');
+const Negotiator = require(process.env.VPM_NEGOTIATOR_ENTRY || '..');
 const Upstream = require('./upstream.cjs');
 const cases = [
   ['mediaTypes', 'accept', ['text/html', 'application/json', 'text/plain'],
@@ -161,6 +161,18 @@ test('legacy aliases, constructor calls and native ESM exports agree', async () 
   }
   assert.equal(Object.isFrozen(Negotiator), true);
   assert.equal(Object.isFrozen(Negotiator.prototype), true);
-  const esm = await import('../index.js');
+  const esm = await import(require('node:url').pathToFileURL(require.resolve(process.env.VPM_NEGOTIATOR_ENTRY || '..')).href);
   assert.equal(esm.default, Negotiator); assert.equal(esm.Negotiator, Negotiator);
+});
+
+test('singular streaming selection agrees with complete ranking for tied, excluded and preferred offers',()=>{
+ for(const [plural,field,offered] of cases){
+  const singular=plural.slice(0,-1);
+  for(let i=0;i<500;i++){
+   const header=offered.map((v,j)=>v+';q='+((i*17+j*3)%11/10)).concat('*;q=.3').join(',');
+   const req={headers:{[field]:header}},n=Negotiator(req);
+   const options=plural==='encodings'?{preferred:['br','gzip','br']}:undefined;
+   assert.equal(n[singular](offered,options),n[plural](offered,options)[0]);
+  }
+ }
 });

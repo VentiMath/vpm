@@ -1,6 +1,6 @@
 # vnegotiator
 
-HTTP content negotiation with upstream-compatible quality values, deterministic
+**Independently implemented negotiator 1.1.0.** HTTP content negotiation with upstream-compatible quality values, deterministic
 ties and one parse per offered value. A callable/new-able counterpart to negotiator
 1.1.0, with its four header families and legacy method aliases. Node 24+,
 CommonJS, native ESM default/named imports and self-contained TypeScript types.
@@ -104,40 +104,17 @@ bun scripts/integration.cjs
 node scripts/check-media-archives.cjs
 ```
 
-Fourteen tests cover upstream differential cases, 20,000 generated preference
-lists across the four headers, exclusions, parameter specificity, quoted commas
-and escapes, duplicate ties, identity encoding, language fallback, header arrays,
-Unicode input, mutable requests, invalid inputs, imports and legacy aliases.
-The shared gate runs HTTP checks through Express 5 and Functions Framework,
-including all `req.accepts*()` methods and `res.format()` with 406 responses.
-Types are checked with real Node HTTP/HTTP2 requests and without platform types.
-The archive gate checks npm/Bun installs and CJS/ESM consumers on both runtimes.
+All 253 active upstream tests pass unchanged on Node 24.22.1 and Bun 1.4.4
+(the suite also carries three upstream skips). Fifteen local tests cover strict
+validation, quoted parameters, specificity, zero exclusions, aliases, mutable
+requests and 22,000 generated cases. Singular selection resolves the winner in
+one pass; plural selection orders the complete result. Offers are parsed once.
 
-Sequential local run on Node 24.22.1 and Bun 1.4.0, 2026-10-26. Median
-nanoseconds/call, seven alternating samples of 50,000 calls after warmup. The
-harness checks equivalent results and consumes all returned values. Upstream
-sources and dependencies are pinned; these are microbenchmarks, not application
-throughput measurements.
-
-| Case | Node: upstream → VPM | Bun: upstream → VPM |
-| --- | ---: | ---: |
-| Two media offers | 1,275 → 1,217 | 1,268 → 1,392 |
-| Quoted media parameter | 1,923 → 4,199 | 1,958 → 2,212 |
-| 16 media ranges × 16 offers | 50,208 → 13,965 | 57,971 → 16,623 |
-| List accepted media types | 984 → 1,304 | 860 → 1,850 |
-| Media offers, absent header | 608 → 330 | 733 → 492 |
-| Encodings | 842 → 1,173 | 870 → 1,222 |
-| Encoding server preference | 634 → 868 | 657 → 977 |
-| Languages | 1,777 → 1,609 | 2,069 → 1,572 |
-| Charsets | 524 → 765 | 721 → 857 |
-
-The 16-by-16 case took **71–72% less time** on both runtimes. Absent-header
-media selection and language selection also improved. Small cases have real
-costs: quoted-parameter selection took **118% longer on Node**, accepted-media
-listing took **115% longer on Bun**, and encoding/charset cases were **19–49%
-slower**. These results do not support a universal speedup claim.
-
-Current shared coverage is recorded in the [central integration gate description](../../IMPROVEMENTS.md#the-integration-gate).
+The Express/Functions integration gate passes 246 HTTP cases per runtime;
+fresh npm/Bun HTTP archives also run the package tests and TS7 consumers.
+See [conformance](../../scripts/negotiator-conformance) and the
+[benchmark record](bench/README.md) for exact sources, controls and results.
+Earlier mixed-process numbers are superseded by the isolated-process record.
 
 ## Installation and provenance
 
@@ -147,11 +124,9 @@ install both archives together. Bun consumers also need matching local archive
 `file:` mappings in `overrides` so unpublished transitive names are not looked
 up in the public registry. The shared archive gate demonstrates this setup.
 
-Derived from MIT-licensed negotiator by Federico Romero, Isaac Z. Schlueter,
-Douglas Christopher Wilson and Blake Embrey. The baseline is
-[1.1.0, commit 14b0a7b](https://github.com/jshttp/negotiator/tree/14b0a7b88e7e7bb1cae38681195951bff29ca2fd).
-Unchanged npm sources and license are under `test/fixtures/negotiator-1.1.0`,
-with source digests and npm integrity in `test/fixtures/UPSTREAM.json`.
-Tests supply the committed content-type 2.1.0 source as its sole dependency.
-Fixtures and benchmarks are excluded from archives. These tests do not claim to
-run the complete upstream test suite.
+Runtime code is independently written in `index.js` and `preferences.cjs`.
+The behavioral target is
+[negotiator 1.1.0](https://github.com/jshttp/negotiator/tree/14b0a7b88e7e7bb1cae38681195951bff29ca2fd).
+Attributed upstream runtime and the complete source-test archive are comparison
+fixtures only. Neither ships in the package. [PROVENANCE.json](PROVENANCE.json)
+records the implementation status; publication and app adoption remain separate.
