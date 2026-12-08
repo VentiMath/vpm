@@ -1,6 +1,6 @@
 'use strict';
 // CORS 2.x-compatible middleware. See LICENSE and PROVENANCE.json.
-const vary = require('vvary');
+const vary = require('vvary/legacy');
 const token = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/;
 const tokenList = /^[\t ]*[!#$%&'*+.^_`|~0-9A-Za-z-]+(?:[\t ]*,[\t ]*[!#$%&'*+.^_`|~0-9A-Za-z-]+)*[\t ]*$/;
 const invalidHeader = /[^\t\x20-\x7e\x80-\xff]/;

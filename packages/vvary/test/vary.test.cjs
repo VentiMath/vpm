@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
-const vary = require('..');
+const vary = require((process.env.VPM_VARY_ENTRY || '..') + '/legacy');
 const upstream = require('./fixtures/vary-1.1.2.cjs');
 function response(value) {
   return { value, writes: 0, getHeader(name) { assert.equal(name, 'Vary'); return this.value; }, setHeader(name, next) { assert.equal(name, 'Vary'); this.value = next; this.writes++; } };
@@ -166,6 +166,6 @@ test('large lists and prototype-shaped names deduplicate correctly', () => {
 });
 
 test('CommonJS and ESM retain callable default and named append', async () => {
-  const esm = await import('../index.js');
+  const esm = await import(require('node:url').pathToFileURL(require.resolve((process.env.VPM_VARY_ENTRY || '..') + '/legacy.js')).href);
   assert.equal(esm.default, vary); assert.equal(esm.append, vary.append); assert.equal(Object.isFrozen(vary), true);
 });

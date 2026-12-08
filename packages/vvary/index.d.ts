@@ -1,13 +1,10 @@
-/** Append selecting request fields to a response's Vary header. */
-declare function vary(response: vary.Response, field: string | readonly string[]): void;
-declare namespace vary {
-  interface Response {
-    getHeader(name: string): string | number | readonly string[] | undefined;
-    setHeader(name: string, value: string): unknown;
-  }
-  /** Preserves existing casing and formatting; new fields use comma-space.
-   * Header names are case-insensitive. Wildcards collapse the result to '*'.
-   */
-  function append(header: string, field: string | readonly string[]): string;
+export interface Response {
+  getHeader(name: string): string | number | readonly string[] | undefined;
+  setHeader(name: string, value: string): unknown;
 }
-export = vary;
+export function vary(response: Response, fields: string | readonly string[]): void;
+export function append(header: string, fields: string | readonly string[]): string;
+/** Split nonempty members using HTTP whitespace; does not validate names. */
+export function parse(header: string): string[];
+/** Validate and join names, preserving their order, case and duplicates. */
+export function format(fields: readonly string[]): string;

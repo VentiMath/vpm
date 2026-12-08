@@ -1,0 +1,38 @@
+{
+  "checkedOn": "2026-12-08",
+  "upstream": "vary 2.0.0",
+  "implementation": "independent",
+  "tests": {
+    "upstreamNode": 78,
+    "upstreamBun": 78,
+    "localNode": 22,
+    "localBun": 22,
+    "generatedCurrentLists": 3000,
+    "generatedLegacyLists": 2000,
+    "httpPerRuntime": 246,
+    "frameworkStartupPerRuntime": 6,
+    "httpArchives": {
+      "packages": 40,
+      "testsPerRuntimePerInstall": 887,
+      "installs": [
+        "npm",
+        "bun"
+      ],
+      "types": "TS7"
+    },
+    "broaderMediaArchives": "Fresh Node/Bun CommonJS/ESM consumers, TypeScript7 consumers and package file/dependency assertions passed.",
+    "rootInstall": "Bun frozen lockfile passes; 493 installs across 317 packages unchanged."
+  },
+  "sourceSHA256": {
+    "index.js": "e2bead7dfde77e46ab3be94f3a6d371692ed70c39eaf31b09b5d383b3b2e67bb",
+    "fields.cjs": "c94c3460d9723e52e4c77737192bf339fc7c3c653bc6121262a735cc705f95fa",
+    "legacy.js": "05daf298e6c3e95a68c02921703f4a10a35e3f1f552b52baaccc744d2eec5d48",
+    "package.json": "202bb1d2509e34cbf6dbbab7e1035570bf2099521640f2c6bf35fc4a144ae84c"
+  },
+  "benchmarks": [
+    "../../packages/vvary/bench/node24-process.json",
+    "../../packages/vvary/bench/bun-process.json"
+  ],
+  "initialLocalFailure": "An empty added array initially bypassed collapse of an existing wildcard; corrected before upstream and final regression/benchmark runs.",
+  "publication": "Built, not released or adopted."
+}

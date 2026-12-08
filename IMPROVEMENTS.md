@@ -505,7 +505,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vonce](packages/vonce) | once 1.4.0 | Private call state, read-only status, descriptor-safe callback metadata, symbol support, and removal of wrappy. |
 | [vmerge-descriptors](packages/vmerge-descriptors) | merge-descriptors 2.0.0 | Symbol descriptors, explicit object/boolean contracts, and handling of source keys removed during copying. |
 | [vcookie-signature](packages/vcookie-signature) | cookie-signature 1.2.2 | Compatible HMAC signatures, fixed-size timing-safe verification buffers, early malformed-input rejection, and self-contained key types. |
-| [vvary](packages/vvary) | vary 1.1.2 | Correct tab handling, validated old/new fields, single-read arrays, fewer duplicate writes, and scalable list merging. |
+| [vvary](packages/vvary) | vary 2.0.0; legacy 1.1 callers | Independent current parse/format/append/response APIs plus explicit Express/CORS legacy entry. Header safety, input snapshots, no-op write avoidance and set-based large-list merging. [Isolated measurements](packages/vvary/bench/README.md). |
 | [vcookie](packages/vcookie) | cookie 0.7.2 / 2.0.1 | Isolated cookie maps, single-read attributes, genuine Date serialization, safe integer ages, and modern APIs alongside Express compatibility. |
 | [vcontent-disposition](packages/vcontent-disposition) | content-disposition 2.0.1 / 3.0.0 | Isolated parameter maps, strict input contracts, case-insensitive duplicate checks, and faster filename creation and long quoted parsing. |
 | [vbody-parser](packages/vbody-parser) | body-parser 2.4.0 | Compressed-request abort handling, safe form bounds, validated option snapshots, nonmutating callback errors, and an entirely VPM dependency tree. |
@@ -4869,56 +4869,11 @@ representative browser cookies. No application throughput gain is established.
 
 ## vvary
 
-**Consumers and baseline:** Express's `res.vary()` and content negotiation, plus
-CORS's origin/request-header handling, use `vary` 1.1.2. `vvary` preserves the
-callable response wrapper and `append(header, field)` helper, with no runtime
-dependencies in either version.
+Independent implementation of vary 2.0.0's named parse/format/append/response APIs. The explicit `/legacy` entry keeps Express/CORS's callable API, rejection of empty string fields and falsey-header handling. Parse exposes existing malformed list members; append validates new names and rejects header values Node cannot send. Array accessors are captured once, wildcard shortcuts cannot bypass validation, and no-op merges avoid redundant response writes.
 
-**Verified improvements:** spaces and tabs are recognized consistently in both
-new and existing lists; upstream rejects or duplicates tab-separated names and
-misses tab-surrounded wildcards. New names are validated before any response
-write, even with a wildcard. An existing header is converted and kept as vary
-keeps it, so a malformed Vary set elsewhere cannot make later calls throw; only
-characters Node's setHeader rejects are refused. Field-array elements and
-response methods are captured once. Numeric, coercible-object and sparse-array
-fields are rejected. Empty list members are ignored
-around actual string-list names; an empty field string still throws. Existing
-casing/formatting is preserved, new fields deduplicate case-insensitively and
-wildcards collapse to `*`. No-op additions skip `setHeader`. Large merges use
-a Set, while small lists avoid its allocation.
+All 78 current upstream tests pass unchanged on Node and Bun. Local tests cover 3,000 current and 2,000 legacy generated comparisons, prototypes, controls and accessors; HTTP callers and fresh/frozen archives validate the adapters. Large-list merging uses set membership. Small-case overhead remains and is reported alongside the gains.
 
-**Evidence:** 16 focused tests include 2,000 generated merges, all byte values,
-tabs/wildcards, malformed names, getter substitution, response/header arrays,
-no-op writes, large lists and CJS/ESM. Real Express and CORS callers pass through
-VPM in the shared gate, including added tab/wildcard/error responses.
-
-**Measurements:** same environment and nine-sample method as above. Median
-nanoseconds per call:
-
-| Case | Node upstream → VPM | Bun upstream → VPM |
-| --- | ---: | ---: |
-| Append first field | 106 → 28 | 115 → 33 |
-| Append second field | 136 → 78 | 136 → 74 |
-| Duplicate single field | 123 → 64 | 120 → 56 |
-| Append to three fields | 224 → 255 | 186 → 325 |
-| Merge 500 fields | 273,512 → 59,784 | 560,024 → 53,306 |
-| Response array header | 219 → 273 | 196 → 278 |
-
-Common single-field calls take roughly **43–73% less time on Node and 45–71%
-less on Bun**. Several ordinary multi-field cases remain slower with complete
-validation, up to **25% / 75%**, and the 50-field merge is about 10% slower on
-Node. Large-list wins are stress results. Response benchmarks use lightweight
-response-shaped objects; no HTTP throughput improvement is claimed.
-
-[Full behavior, tradeoffs and all cases](packages/vvary/README.md),
-[Node samples](packages/vvary/bench/node24.json),
-[Bun samples](packages/vvary/bench/bun14.json),
-[provenance](packages/vvary/PROVENANCE.json).
-
-**Shared verification:** real Express and CORS consumers exercise these packages
-in the integration gate. npm/Bun archives pass Node/Bun CJS/ESM consumer checks
-and strict TypeScript 7 checks. Shared totals are recorded under
-[current verification](#current-verification).
+[API and compatibility](packages/vvary/README.md), [isolated-process measurements](packages/vvary/bench/README.md), [provenance](packages/vvary/PROVENANCE.json). Earlier mixed-process measurements are superseded.
 
 ## vcookie
 

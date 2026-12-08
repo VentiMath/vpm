@@ -297,10 +297,15 @@ try {
       assert.deepEqual(entries.sort(), ['LICENSE', 'README.md', 'PROVENANCE.json', 'index.d.ts', 'index.js', 'package.json',
         ...['application', 'express', 'request', 'response', 'utils', 'view', 'handlers'].map(file => 'lib/' + file + '.js')].sort());
     }
-    if (['vjwa', 'vread-package-up', 'vminimist', 'vforwarded', 'vonce', 'vmerge-descriptors', 'vcontent-disposition', 'vcookie', 'vcookie-signature', 'vvary'].includes(name)) {
+    if (['vjwa', 'vread-package-up', 'vminimist', 'vforwarded', 'vonce', 'vmerge-descriptors', 'vcontent-disposition', 'vcookie', 'vcookie-signature'].includes(name)) {
       assert.equal(metadata.dependencies, undefined);
       const entries = run('tar', ['-tzf', packed]).trim().split('\n').filter(file => !file.endsWith('/')).map(file => file.replace(/^package\//, ''));
       assert.deepEqual(entries.sort(), ['LICENSE', 'README.md', 'PROVENANCE.json', 'index.d.ts', 'index.js', 'package.json'].sort());
+    }
+    if (name === 'vvary') {
+      assert.equal(metadata.dependencies, undefined);
+      const entries = run('tar', ['-tzf', packed]).trim().split('\n').filter(file => !file.endsWith('/')).map(file => file.replace(/^package\//, ''));
+      assert.deepEqual(entries.sort(), ['LICENSE','README.md','PROVENANCE.json','index.js','index.d.ts','legacy.js','legacy.d.ts','fields.cjs','package.json'].sort());
     }
     if (name === 'vjws') {
       assert.deepEqual(metadata.dependencies, { vjwa: '0.1.0' });
@@ -340,7 +345,7 @@ try {
       assert.deepEqual(entries.sort(), ['LICENSE', 'README.md', 'PROVENANCE.json', 'index.d.ts', 'index.js', 'package.json', 'lib/layer.js', 'lib/route.js', 'lib/handlers.js', 'lib/regexp.js', 'lib/invoke.js'].sort());
     }
     if (name === 'vcors') {
-      assert.deepEqual(metadata.dependencies, { vvary: '0.1.0' });
+      assert.deepEqual(metadata.dependencies, { vvary: require('../packages/vvary/package.json').version });
       const entries = run('tar', ['-tzf', packed]).trim().split('\n').filter(file => !file.endsWith('/')).map(file => file.replace(/^package\//, ''));
       assert.deepEqual(entries.sort(), ['LICENSE', 'README.md', 'PROVENANCE.json', 'index.d.ts', 'index.js', 'package.json'].sort());
     }
@@ -573,7 +578,7 @@ assert.equal(merge({ value: 1 }, { value: 2 }, false).value, 1);
 const signature = require('vcookie-signature');
 assert.equal(signature.unsign(signature.sign('雪', 'key'), 'key'), '雪');
 assert.equal(signature.unsign(signature.sign('雪', 'key'), 'wrong'), false);
-const vary = require('vvary');
+const vary = require('vvary/legacy');
 assert.equal(vary.append('Accept,\\tOrigin', 'origin'), 'Accept,\\tOrigin');
 assert.equal(vary.append('Bad Header', 'Origin'), 'Bad Header, Origin');
 assert.throws(() => vary.append('Accept', 'Bad Header'), TypeError);
@@ -785,7 +790,7 @@ assert.equal(merge({}, { [symbol]: 3 })[symbol], 3);
 import signature, { sign, unsign } from 'vcookie-signature';
 assert.equal(signature.sign, sign); assert.equal(signature.unsign, unsign);
 assert.equal(unsign(sign('', new Uint8Array([1, 2, 3])), new Uint8Array([1, 2, 3])), '');
-import vary, { append } from 'vvary';
+import vary, { append } from 'vvary/legacy';
 assert.equal(vary.append, append); assert.equal(append('Accept', 'Origin'), 'Accept, Origin');
 import cookie, { parse as parseCookieLegacy, serialize, parseCookie, stringifyCookie, parseSetCookie, stringifySetCookie } from 'vcookie';
 assert.deepEqual([cookie.parse, cookie.serialize, cookie.parseCookie, cookie.stringifyCookie, cookie.parseSetCookie, cookie.stringifySetCookie], [parseCookieLegacy, serialize, parseCookie, stringifyCookie, parseSetCookie, stringifySetCookie]);
@@ -1102,7 +1107,7 @@ signature.sign('value', new DataView(new ArrayBuffer(3)));
 sign('value');
 // @ts-expect-error verification can fail
 const invalidVerified: string = verified;
-import vary, { append } from 'vvary';
+import vary, { append } from 'vvary/legacy';
 const varied: string = append('Accept', ['Origin']);
 vary({ getHeader: () => undefined, setHeader(_name, _value) {} }, 'Origin');
 // @ts-expect-error nonstring fields
@@ -1276,7 +1281,7 @@ globalThis.browserChecked = true;
     assert.match(output, /node_modules\/vjsonwebtoken\/index\.d\.ts/);
     assert.match(output, /node_modules\/vagent-base\/index\.d\.ts/);
     assert.match(output, /node_modules\/vjwks-rsa\/index\.d\.ts/);
-    assert.match(output, /node_modules\/vvary\/index\.d\.ts/);
+    assert.match(output, /node_modules\/vvary\/legacy\.d\.ts/);
     assert.match(output, /node_modules\/vcookie\/index\.d\.ts/);
     assert.match(output, /node_modules\/vcontent-disposition\/index\.d\.ts/);
     assert.match(output, /node_modules\/vqs\/index\.d\.ts/);

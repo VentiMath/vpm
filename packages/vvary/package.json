@@ -1,6 +1,6 @@
 {
   "name": "vvary",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "description": "Vary headers with HTTP whitespace handling, validated fields, and efficient deduplication",
   "type": "commonjs",
   "main": "index.js",
@@ -10,14 +10,21 @@
       "types": "./index.d.ts",
       "default": "./index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./legacy": {
+      "types": "./legacy.d.ts",
+      "default": "./legacy.js"
+    }
   },
   "files": [
     "index.js",
     "index.d.ts",
     "LICENSE",
     "README.md",
-    "PROVENANCE.json"
+    "PROVENANCE.json",
+    "legacy.js",
+    "legacy.d.ts",
+    "fields.cjs"
   ],
   "engines": {
     "node": ">=24"

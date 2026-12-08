@@ -1442,6 +1442,9 @@ jobs:
       - run: npm --prefix scripts/range-parser-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/range-parser-conformance/run.cjs --upstream
       - run: node scripts/range-parser-conformance/run.cjs
+      - run: npm --prefix scripts/vary-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/vary-conformance/run.cjs --upstream
+      - run: node scripts/vary-conformance/run.cjs
       - run: node scripts/ms-conformance/run.cjs --upstream
       - run: node scripts/ms-conformance/run.cjs
       - run: npm --prefix scripts/debug-conformance ci --ignore-scripts --no-audit --no-fund
@@ -2475,6 +2478,9 @@ jobs:
       - run: npm --prefix scripts/range-parser-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun scripts/range-parser-conformance/run.cjs --upstream
       - run: bun scripts/range-parser-conformance/run.cjs
+      - run: npm --prefix scripts/vary-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun scripts/vary-conformance/run.cjs --upstream
+      - run: bun scripts/vary-conformance/run.cjs
       - run: bun scripts/ms-conformance/run.cjs --upstream
       - run: bun scripts/ms-conformance/run.cjs
       - run: npm --prefix scripts/debug-conformance ci --ignore-scripts --no-audit --no-fund

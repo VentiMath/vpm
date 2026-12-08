@@ -19,21 +19,24 @@ The independently implemented HTTP runtime now includes [Express 5.3.0](../packa
 [on-finished 2.4.2](../packages/von-finished),
 [finalhandler 2.1.1](../packages/vfinalhandler), [content-type 3.1.1](../packages/vcontent-type),
 [media-typer 2.0.0](../packages/vmedia-typer), [type-is 3.0.0](../packages/vtype-is),
-[negotiator 1.1.0](../packages/vnegotiator) and [accepts 2.0.0](../packages/vaccepts). Statuses supplies its current API
+[negotiator 1.1.0](../packages/vnegotiator), [accepts 2.0.0](../packages/vaccepts),
+[range-parser 2.0.0](../packages/vrange-parser) and [vary 2.0.0](../packages/vvary). Statuses supplies its current API
 and an explicit 2.0.2 compatibility entry so existing HTTP reason phrases and
 error-constructor names remain stable. HTTP errors preserve strict status/property
 rules and recognize genuine cross-realm Errors. ETag and freshness likewise
 provide explicit legacy entries to preserve existing validators and 304 behavior.
 
-The [current verification record](../scripts/range-parser-conformance/verification.json)
+The [current verification record](../scripts/vary-conformance/verification.json)
 covers original upstream suites, generated regressions and actual callers.
 The complete offline integration gate passes 246 HTTP and six Functions Framework
-startup checks on Node and Bun. Forty exact archives pass 865 tests per installed
+startup checks on Node and Bun. Forty exact archives pass 887 tests per installed
 runtime, HTTP/callable adapters and TypeScript consumers. Package-specific
 conformance records retain earlier failures, intentional differences and benchmarks.
 
 These HTTP packages remain unreleased. [Functions Framework](../packages/vfunctions-framework)
-and helpers including `vvary` still retain upstream runtime. `vrange-parser` now independently implements the 2.0 API and an explicit legacy adapter for send/Express.
+and helpers including `vcontent-disposition`, `vcookie` and `vmime-types` still
+retain upstream runtime. Range parsing and Vary now provide current APIs plus
+explicit legacy adapters for send, Express and CORS.
 Completing those rewrites, packaging a consumer release and verifying app adoption
 remain separate work.
 

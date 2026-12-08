@@ -94,7 +94,7 @@ const targets = {
   once: { pkg: 'vonce', versions: /^1\.4\.0$/ },
   'merge-descriptors': { pkg: 'vmerge-descriptors', versions: /^2\.0\.0$/ },
   'cookie-signature': { pkg: 'vcookie-signature', versions: /^1\.2\.2$/ },
-  vary: { pkg: 'vvary', versions: /^1\.1\.2$/ },
+  vary: { pkg: 'vvary', entry: 'legacy.js', versions: /^1\.1\.2$/ },
   cookie: { pkg: 'vcookie', versions: /^0\.7\.2$/ },
   'content-disposition': { pkg: 'vcontent-disposition', versions: /^2\.0\.1$/ },
   'body-parser': { pkg: 'vbody-parser', versions: /^2\.4\.0$/ },

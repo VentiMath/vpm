@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-27",
+  "checkedOn": "2026-12-08",
   "sources": [
     {
       "package": "vary",
@@ -11,5 +11,21 @@
       "fixture": "test/fixtures/vary-1.1.2.cjs",
       "sha256": "8e40311960636d40473c57e335bbca115036766bf150df296b941256432ab410"
     }
-  ]
+  ],
+  "source": {
+    "package": "vary",
+    "version": "2.0.0",
+    "gitHead": "d31197cae861dccf2f635a805cc91a4aaf745eb5",
+    "url": "https://github.com/jshttp/vary/tree/d31197cae861dccf2f635a805cc91a4aaf745eb5"
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Current 2.0 API and explicit legacy adapter for Express, send and CORS.",
+    "remainingWork": "Consumer HTTP release and app adoption remain separate."
+  },
+  "runtimeCodeSource": "Independently written runtime. Upstream source archives and implementations are excluded comparison fixtures.",
+  "comparisonFixture": {
+    "path": "test/fixtures/vary-2.0.0.mjs",
+    "sha256": "848d24ce2b4be6945b3f5a1d5ca656232e598a23bac39002c0ce079988d6a190"
+  }
 }
