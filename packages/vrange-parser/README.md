@@ -1,93 +1,44 @@
 # vrange-parser
 
-Strict HTTP range parsing for Node.js 24+ and Bun, with no runtime dependencies.
-A counterpart to `range-parser` 1.2.1 with exact numeric syntax, safe bounds,
-oversized suffix handling, and stable ordering when combining ranges.
-
-## Use
+Independent HTTP range parsing, formatting and combining for Node 24 and Bun 1.4.4. Targets `range-parser` 2.0.0; no runtime dependencies. Built and verified, not yet released for app installation.
 
 ```js
-const parse = require('vrange-parser');
-
-parse(100, 'bytes=0-9,5-19', { combine: true });
-// [{ start: 0, end: 19 }, type: 'bytes']
-
-parse(100, 'bytes=-1000'); // [{ start: 0, end: 99 }, type: 'bytes']
-parse(100, 'bytes=200-');  // -1
-parse(100, 'bytes=1junk-9'); // -2
+const { parse, format, combineRanges } = require('vrange-parser');
+const result = parse(1000, 'bytes=0-99,900-');
+// { code: 0, type: 'bytes', ranges: [{ start: 0, end: 99 }, { start: 900, end: 999 }] }
+format(result); // 'bytes=0-99,900-999'
+combineRanges(result.ranges); // copies with earliest contributing input index
 ```
 
-ES modules can use `import parse from 'vrange-parser'`. Bundled declarations
-describe the return union and the array's `type` property.
+ES modules use the same named exports. `parse(size, header)` requires a nonnegative safe-integer representation size and a string. It lowercases the unit and retains satisfiable members in input order. `code` is a bit mask: 1 means malformed members, 2 means unsatisfiable members, and 3 means both. SP/HTAB and empty comma members are permitted around actual ranges. A nonzero suffix on an empty representation returns an empty successful result, matching the 2.0 contract.
 
-## API and differences
+`format({ type, ranges })` requires a valid HTTP token unit and a nonempty array of safe, nonnegative, ordered bounds. `combineRanges(ranges)` merges overlapping/adjacent ranges, returns new objects with `index`, and orders groups by their earliest contributing index. Both snapshot getters once and leave input arrays untouched. Combining also validates bounds and rejects sparse arrays; upstream assumes valid inputs there.
 
-`parse(size, header, options?)` returns inclusive `{ start, end }` ranges with
-`ranges.type`, `-1` when no member selects bytes, or `-2` for malformed syntax.
-`size` must be a non-negative safe integer; invalid sizes and non-string headers
-throw `TypeError`. Bigint representation sizes are not supported by this numeric
-range API.
+## Existing HTTP callers
 
-- Numeric members require complete decimal syntax. Fractions, signs, extra
-  hyphens, embedded spaces, and suffix junk are rejected. If one member is
-  malformed, the whole header returns `-2`; valid members do not hide bad ones.
-- Huge decimal positions are clamped before arithmetic. Returned endpoints stay
-  exact even when an input numeral exceeds JavaScript's safe integer range.
-- A suffix larger than a nonempty representation selects the entire content,
-  following [HTTP byte-range semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-14.1.2).
-- Unit tokens are validated and normalized to lowercase. Unknown valid tokens
-  remain available to callers, which decide whether they support that unit.
-- Spaces/tabs around list members and empty members are tolerated. An empty list
-  is malformed. Reversed or out-of-bounds intervals and zero-length suffixes
-  select no bytes; other satisfiable members are retained.
-- `combine: true` merges overlapping/adjacent intervals and returns groups in the
-  order of their earliest contributing input member. A contained member now
-  contributes to that ordering, fixing an upstream corner case.
+```js
+const rangeParser = require('vrange-parser/legacy');
+const ranges = rangeParser(1000, 'bytes=0-99,100-199', { combine: true });
+// [{ start: 0, end: 199 }, type: 'bytes']
+```
 
-The API continues to return `-1` for empty representations, including suffix
-requests; it does not represent an empty interval with a negative endpoint.
-Applications remain responsible for method eligibility, supported units, and
-request/header limits. In Express/send, malformed `-2` ranges are ignored and
-produce the full response; unsatisfiable `-1` ranges produce 416.
+The explicit legacy entry serves `vsend` and `vexpress`. It returns -2 for malformed syntax, -1 when no range is satisfiable, and an array with `.type` otherwise. Reversed bounds remain unsatisfiable here; current `parse` marks them malformed. Invalid members reject the whole legacy header, preserving VPM's existing strict behavior. These adaptations change no HTTP caller to the 2.0 result shape.
 
-## Validation and performance
+## Correctness and provenance
 
-Eight tests cover differential ordinary ranges, oversized suffixes, huge decimal
-values, malformed input, unit casing, bounds, and contained-range ordering.
-Two thousand generated range sets are compared against an independent byte-set
-model. The repository's [integration gate](../../scripts/integration.cjs) serves
-real 206, 416, malformed-range fallback, and oversized-suffix responses through
-this package in ventimath's pinned Express 5 stack on Node and Bun.
+Decimal scanning saturates beyond safe integer precision while checking every remaining character. Arbitrarily long endpoints cannot create `Infinity` arithmetic or accept trailing junk. Oversized suffixes select the entire nonempty representation. Invalid range-unit tokens are rejected, unlike upstream's permissive parser. Formatting and combining cannot emit unsafe positions. All runtime code is independently written; upstream implementations and source archives are test-only fixtures, excluded from packages. Attribution remains in LICENSE and [PROVENANCE.json](PROVENANCE.json).
 
-From the repository root:
+Verification includes all 117 unchanged current upstream tests on Node and Bun, 14 local tests with 5,000 current differential headers and 2,000 byte-set model cases, current/legacy TypeScript consumers, installed ESM/CJS entries, and real Express/send/Functions callers. The shared HTTP archive gate installs the complete closure with fresh and frozen npm/Bun installs.
 
 ```sh
-node packages/vrange-parser/bench/compare.cjs
-bun packages/vrange-parser/bench/compare.cjs
+node --test packages/vrange-parser/test/*.test.cjs
+bun test packages/vrange-parser/test
+npm --prefix scripts/range-parser-conformance ci --ignore-scripts
+node scripts/range-parser-conformance/run.cjs --upstream
+node scripts/range-parser-conformance/run.cjs
+bun scripts/range-parser-conformance/run.cjs
 ```
 
-One local run on October 26, 2026. Cells are **upstream / VPM**, median nanoseconds
-per call across seven alternating samples of 50,000 calls after warmup. Range
-counts and endpoints are consumed; no file reads or HTTP I/O are measured.
+## Measurements
 
-| Workload | Node 24.22.1 | Bun 1.4.0 |
-| --- | ---: | ---: |
-| Closed range | 198 / 187 | 133 / 178 |
-| Open-ended range | 215 / 180 | 150 / 173 |
-| Suffix | 213 / 183 | 156 / 181 |
-| Combine eight separate ranges | 1,790 / 1,696 | 1,068 / 1,316 |
-| Combine eight overlapping ranges | 1,637 / 1,505 | 963 / 1,142 |
-
-These cases were 5–16% faster on Node and **15–34% slower on Bun**. Stricter
-validation has a runtime-dependent cost. No application throughput gain or
-memory reduction is established; measurements vary across runs.
-
-## Install and origin
-
-Run `bun pm pack` here, then `bun add /absolute/path/to/vrange-parser-0.1.0.tgz`
-in the consumer. This package has not been published by VPM to a registry.
-Fixtures and benchmarks stay out of its archive.
-
-Derived from [`range-parser` 1.2.1](https://github.com/jshttp/range-parser/tree/0f56ff8d4b579599f9f225f0a19f4ef1628c585f),
-by TJ Holowaychuk and Douglas Christopher Wilson. The fixture is verified against
-that commit. MIT licensed; notices are preserved in [LICENSE](LICENSE).
+[Isolated-process results](bench/README.md) supersede the old mixed-process figures. These measure the current 2.0 API, not end-to-end HTTP throughput. Raw samples retain control spread and source hashes.

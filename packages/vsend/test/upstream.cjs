@@ -9,7 +9,7 @@ const file = path.join(__dirname, 'fixtures/send-1.2.1.cjs');
 const dependencies = Object.fromEntries(Object.entries({
   'http-errors': 'vhttp-errors', debug: 'vdebug', encodeurl: 'vencodeurl/legacy', 'escape-html': 'vescape-html',
   etag: 'vetag/legacy', fresh: 'vfresh/legacy', 'mime-types': 'vmime-types', ms: 'vms', 'on-finished': 'von-finished',
-  'range-parser': 'vrange-parser', statuses: 'vstatuses/legacy',
+  'range-parser': 'vrange-parser/legacy', statuses: 'vstatuses/legacy',
 }).map(([name, target]) => [name, require(target)]));
 for (const name of ['fs', 'path', 'stream', 'util']) dependencies[name] = require('node:' + name);
 vm.compileFunction(fs.readFileSync(file, 'utf8'), ['require', 'module', 'exports'], { filename: file })(name => {

@@ -25,15 +25,15 @@ error-constructor names remain stable. HTTP errors preserve strict status/proper
 rules and recognize genuine cross-realm Errors. ETag and freshness likewise
 provide explicit legacy entries to preserve existing validators and 304 behavior.
 
-The [current verification record](../scripts/accepts-conformance/verification.json)
+The [current verification record](../scripts/range-parser-conformance/verification.json)
 covers original upstream suites, generated regressions and actual callers.
 The complete offline integration gate passes 246 HTTP and six Functions Framework
-startup checks on Node and Bun. Forty exact archives pass 851 tests per installed
+startup checks on Node and Bun. Forty exact archives pass 865 tests per installed
 runtime, HTTP/callable adapters and TypeScript consumers. Package-specific
 conformance records retain earlier failures, intentional differences and benchmarks.
 
 These HTTP packages remain unreleased. [Functions Framework](../packages/vfunctions-framework)
-and helpers including `vrange-parser` and `vvary` still retain upstream runtime.
+and helpers including `vvary` still retain upstream runtime. `vrange-parser` now independently implements the 2.0 API and an explicit legacy adapter for send/Express.
 Completing those rewrites, packaging a consumer release and verifying app adoption
 remain separate work.
 

@@ -486,7 +486,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vhttp-errors](packages/vhttp-errors) | http-errors 2.0.1 | Independent native-Error construction; one dependency, strict statuses, safe own properties, subclass and cross-realm identity preservation. |
 | [vetag](packages/vetag) | etag 2.0.0 | Independent current SHA-256 tags plus explicit legacy validators; strict metadata and cross-realm byte views. |
 | [vfresh](packages/vfresh) | fresh 3.0.0 | Independent current freshness/precondition/range APIs, strict tags and explicit HTTP compatibility. |
-| [vrange-parser](packages/vrange-parser) | range-parser 1.2.1 | Complete numeric syntax, safe bounds, oversized suffixes, and stable combined-range ordering. |
+| [vrange-parser](packages/vrange-parser) | range-parser 2.0.0; legacy 1.2 callers | Independent strict decimal scanner, current status/result API, formatter and stable merging. Explicit legacy entry preserves Express/send contracts. 117 upstream tests plus generated bounds/header checks. [Isolated measurements](packages/vrange-parser/bench/README.md). |
 | [vmime-db](packages/vmime-db) | mime-db 1.54.0 | Immutable records and extension arrays, prototype-free dictionaries, precise types, and a verified data snapshot. |
 | [vmime-types](packages/vmime-types) | mime-types 3.0.2 | Correct charset parameter recognition, immutable mappings, and prepared default Content-Type strings. |
 | [vsend](packages/vsend) | send 1.2.1 | Strong conditional checks, GET-only ranges, validated option snapshots, and guarded file-stream cleanup. |
@@ -3966,20 +3966,11 @@ replace old shared-process claims. Release and adoption remain pending.
 
 ## vrange-parser
 
-**Parsing and ordering:** rejects partial numeric parses and malformed members,
-clamps huge decimal values before arithmetic, normalizes range units, and treats
-an oversized suffix as the entire nonempty representation. Combining includes
-contained members when choosing the group's original input position.
+The runtime is independently written against range-parser 2.0.0. It retains valid ranges alongside malformed/unsatisfiable status bits, validates complete decimal syntax without unsafe arithmetic, and provides public formatting and stable combining. Unlike upstream's parser, range units must be HTTP tokens. Public combining rejects unsafe or sparse input and captures getter values once.
 
-**Compatibility:** retains ranges with a `type` property, `-1` for no selected
-bytes, and `-2` for malformed syntax. Sizes must be safe non-negative integers.
-Malformed members invalidate the entire header; reversed/out-of-bounds intervals
-remain unsatisfiable. Empty representations still return `-1`.
+Express and send explicitly import `/legacy`, preserving their existing result arrays, error codes and strict whole-header rejection. All 117 current upstream tests pass on Node/Bun, with 14 local tests, 5,000 mixed-header comparisons, a 2,000-case byte-set model, HTTP callers, packed installs and TypeScript consumers.
 
-**Evidence and performance:** eight tests include a 2,000-case byte-set model.
-Real Express responses cover 206, 416, oversized suffixes, and malformed-range
-fallback. Benchmarks were 5–16% faster on Node and **15–34% slower on Bun**.
-[Full API, tests, and measurements](packages/vrange-parser/README.md).
+[API and compatibility](packages/vrange-parser/README.md), [isolated-process measurements](packages/vrange-parser/bench/README.md). Earlier mixed-process measurements are historical and superseded.
 
 ## vmime-db
 

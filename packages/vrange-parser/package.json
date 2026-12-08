@@ -1,6 +1,6 @@
 {
   "name": "vrange-parser",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "description": "Strict HTTP byte ranges with safe bounds and stable combining",
   "type": "commonjs",
   "main": "index.js",
@@ -10,13 +10,21 @@
       "types": "./index.d.ts",
       "default": "./index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./legacy": {
+      "types": "./legacy.d.ts",
+      "default": "./legacy.js"
+    }
   },
   "files": [
     "index.js",
     "index.d.ts",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "legacy.js",
+    "legacy.d.ts",
+    "ranges.cjs",
+    "PROVENANCE.json"
   ],
   "engines": {
     "node": ">=24"

@@ -15,7 +15,7 @@ const etag = require('vetag/legacy');
 const fresh = require('vfresh/legacy');
 const mime = require('vmime-types');
 const finished = require('von-finished');
-const range = require('vrange-parser');
+const range = require('vrange-parser/legacy');
 const statuses = require('vstatuses/legacy');
 
 const contentHeaders = ['Content-Encoding', 'Content-Language', 'Content-Length', 'Content-Range', 'Content-Type'];

@@ -3,7 +3,7 @@ import bodyParser = require('vbody-parser');
 import serveStatic = require('vserve-static');
 import send = require('vsend');
 import accepts = require('vaccepts');
-import rangeParser = require('vrange-parser');
+import rangeParser = require('vrange-parser/legacy');
 import type { SerializeOptions } from 'vcookie';
 
 /** Create an Express 5-style application backed entirely by VPM packages. */

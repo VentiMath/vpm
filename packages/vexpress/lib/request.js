@@ -5,7 +5,7 @@ const accepts = require("vaccepts"),
   parse = require("vparseurl"),
   proxy = require("vproxy-addr");
 const typeis = require("vtype-is/legacy"),
-  range = require("vrange-parser"),
+  range = require("vrange-parser/legacy"),
   fresh = require("vfresh/legacy");
 const request = (module.exports = Object.create(IncomingMessage.prototype));
 request.header = request.get = function (name) {

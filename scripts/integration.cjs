@@ -119,7 +119,7 @@ const targets = {
   'http-errors': { pkg: 'vhttp-errors', versions: /^2\./ },
   etag: { pkg: 'vetag', entry: 'legacy.js', versions: /^1\.8\./ },
   fresh: { pkg: 'vfresh', entry: 'legacy.js', versions: /^2\./ },
-  'range-parser': { pkg: 'vrange-parser', versions: /^1\.2\./ },
+  'range-parser': { pkg: 'vrange-parser', entry: 'legacy.js', versions: /^1\.2\./ },
   'mime-db': { pkg: 'vmime-db', versions: /^1\.54\./ },
   'mime-types': { pkg: 'vmime-types', versions: /^3\./ },
   send: { pkg: 'vsend', versions: /^1\.2\.1$/ },

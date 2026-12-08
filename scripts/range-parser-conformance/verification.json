@@ -1,0 +1,36 @@
+{
+  "checkedOn": "2026-12-08",
+  "upstream": "range-parser 2.0.0",
+  "implementation": "independent",
+  "tests": {
+    "upstreamNode": 117,
+    "upstreamBun": 117,
+    "localNode": 14,
+    "localBun": 14,
+    "generatedCurrentHeaders": 5000,
+    "generatedLegacyByteSets": 2000,
+    "httpPerRuntime": 246,
+    "frameworkStartupPerRuntime": 6,
+    "httpArchives": {
+      "packages": 40,
+      "testsPerRuntimePerInstall": 864,
+      "installs": [
+        "npm",
+        "bun"
+      ],
+      "types": "TS7",
+      "note": "The fixture-hash assertion was added after this archive run; it is included in the subsequent combined range/Vary archive gate."
+    }
+  },
+  "sourceSHA256": {
+    "index.js": "843baca58b9f94a1a0b878d7a98b62a237162363d54d1538eaa2950edd813cfe",
+    "ranges.cjs": "fbe980d266346242def616abfd3bdf89c486dc6b2d9a7bd33136e334051e6e92",
+    "legacy.js": "d0e58eaccc3b2b9551ac94dbc1e06dd16cdd56827223da0fcc80b1f05d58e8f3",
+    "package.json": "61b3cfd0d46aaa456f6027ff8c929b5b57b1a5d42d0ed931924fc4b195f0e6fe"
+  },
+  "benchmarks": [
+    "../../packages/vrange-parser/bench/node24-process.json",
+    "../../packages/vrange-parser/bench/bun-process.json"
+  ],
+  "publication": "Built, not released or adopted."
+}

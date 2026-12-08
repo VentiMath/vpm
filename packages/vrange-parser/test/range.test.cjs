@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const parse = require('..');
+const parse = require((process.env.VPM_RANGE_PARSER_ENTRY || '..') + '/legacy');
 const upstream = require('./fixtures/range-parser-1.2.1.cjs');
 
 function ranges(...pairs) { const result = pairs.map(([start, end]) => ({ start, end })); result.type = 'bytes'; return result; }
