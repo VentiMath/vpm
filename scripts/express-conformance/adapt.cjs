@@ -19,5 +19,5 @@ module.exports = function adapt(root) {
   replace('res.cookie', '/option expires is invalid/', '/expires must be a valid Date/');
   replace('res.cookie', '/option maxAge is invalid/', '/maxAge must be a safe integer/');
   replace('res.cookie', '/option priority is invalid/', '/invalid priority/');
-  replace('res.vary', '/field.*required/', '/field must be a string or an array/');
+  replace('res.vary', '/field.*required/', '/fields must be an array/');
 };
