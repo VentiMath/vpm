@@ -79,6 +79,19 @@ Bun passes 1,255 with the six existing runtime exclusions. Making Express
 acceptance mandatory in the archive gate catches this class of integration miss
 before pushing.
 
+A further December 9 transport check found that Supertest 6.3.4 tests Node's
+private `_handle` before closing its temporary HTTP server. Bun 1.4.4 has no
+`_handle`: a direct probe confirmed the original helper left its server listening
+after the request completed. [dependencies.cjs](dependencies.cjs) copies only
+Supertest into the disposable Bun test installation and changes that one guard
+to the public `server.listening` property. The probe then observes a closed
+server. Both unchanged Express and VPM use that same transport fixture; Node
+keeps its unmodified fixture, and no assertion or exclusion changes. The prior
+intermittent wrong-response failures are retained in the [transport record](transport-verification.json);
+the server leak is established, but causation of every prior mismatch is not.
+Full acceptance failures are retained while remaining archive checks finish;
+any such failure still fails the entire gate. There are no automatic retries.
+
 The [route-compiler verification record](path-rewrite-verification.json) adds the
 independent vpath-to-regexp compiler, the CI-discovered redirect/Router diagnostic
 fixes and the completed offline backend gate to the earlier rewrite evidence.

@@ -1,0 +1,77 @@
+{
+  "checkedOn": "2026-12-09",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.4.4"
+  ],
+  "confirmedDefect": "Supertest 6.3.4 tests private server._handle before closing its ephemeral server. Bun has no _handle; the direct probe left the original server listening and observed the corrected copy closed.",
+  "change": "A disposable Bun-only copy uses server.listening. Applied equally to upstream and VPM; Node and all test expectations remain unchanged.",
+  "regressionProbe": {
+    "originalStillListening": true,
+    "correctedStillListening": false
+  },
+  "controlRunsWithoutCorrection": [
+    {
+      "passes": 1255,
+      "pending": 6,
+      "failures": 0
+    },
+    {
+      "passes": 1255,
+      "pending": 6,
+      "failures": 0
+    },
+    {
+      "passes": 1255,
+      "pending": 6,
+      "failures": 0
+    },
+    {
+      "passes": 1255,
+      "pending": 6,
+      "failures": 0
+    }
+  ],
+  "withCorrection": {
+    "control": {
+      "passes": 1255,
+      "pending": 6,
+      "failures": 0
+    },
+    "firstVpm": {
+      "passes": 1253,
+      "pending": 6,
+      "failures": 2,
+      "failuresObserved": [
+        "res.format canonicalized MIME types: missing Vary header",
+        "app.router PURGE: expected 200, got 404"
+      ]
+    }
+  },
+  "additionalChecks": {
+    "constantPathRequests": {
+      "bareHttp": 3000,
+      "upstreamExpress": 3000,
+      "vexpress": 3000,
+      "mismatches": 0
+    },
+    "varyingPathRequests": {
+      "upstreamExpress": 3000,
+      "vexpress": 3000,
+      "mismatches": 0
+    }
+  },
+  "finalArchiveRun": {
+    "result": "passed",
+    "packages": 40,
+    "testsPerRuntimePerInstaller": 936,
+    "expressNode": 1261,
+    "expressBun": 1255,
+    "existingBunExclusions": 6,
+    "installers": [
+      "npm",
+      "Bun"
+    ]
+  },
+  "remainingConcern": "Intermittent wrong responses persist in some Bun full-suite runs. The corrected server leak does not prove the cause of all mismatches. A previous unchanged-upstream mismatch is preserved in parseurl-verification.json. No retry, delay or added exclusion is built into the gate. Full acceptance failures are now aggregated so other archive checks can finish, then fail the whole gate."
+}

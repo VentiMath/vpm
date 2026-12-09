@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),asse
 const root=path.resolve(__dirname,'../..'),temporary=fs.mkdtempSync(path.join(os.tmpdir(),'vpm-http-archives-'));
 const run=(bin,args,cwd=temporary,env={})=>execFileSync(bin,args,{cwd,encoding:'utf8',timeout:180000,maxBuffer:12*1024*1024,env:{...process.env,npm_config_cache:temporary+'/npm-cache',BUN_INSTALL_CACHE_DIR:temporary+'/bun-cache',...env}});
 try{
- const archives={},visiting=new Set();
+ const archives={},visiting=new Set(),acceptanceFailures=[];
  function pack(name){
   if(archives[name])return archives[name];assert(!visiting.has(name),'cyclic package closure');visiting.add(name);
   const source=root+'/packages/'+name,metadata=JSON.parse(fs.readFileSync(source+'/package.json'));
@@ -80,7 +80,10 @@ try{
    run(runtime,['--input-type=module','-e',`import finished from ${JSON.stringify(finishedEntry+'/index.js')};import {createRequire} from 'node:module';import assert from 'node:assert/strict';assert.equal(finished,createRequire(import.meta.url)(${JSON.stringify(finishedEntry)}));assert.equal(finished.isFinished({writableEnded:true}),true);`],dir);
    run(runtime,['--input-type=module','-e',`import first from ${JSON.stringify(firstEntry+'/index.js')};import {createRequire} from 'node:module';import assert from 'node:assert/strict';assert.equal(first,createRequire(import.meta.url)(${JSON.stringify(firstEntry)}));const h=first([]);h.cancel();`],dir);
    run(runtime,['escape-html.mjs'],dir);
-   process.stdout.write(run(runtime,[__dirname+'/run.cjs'],dir,env));
+   // Retain full-suite failures while completing the independent archive,
+   // caller and type checks. A failure still makes the whole gate fail below.
+   try { process.stdout.write(run(runtime,[__dirname+'/run.cjs'],dir,env)); }
+   catch(error) { acceptanceFailures.push({runtime,consumer:dir,output:String(error.stdout||error.message)}); }
    process.stdout.write(run(runtime,[__dirname+'/callers.cjs'],dir,env));
    if(process.argv.includes('--acceptance'))process.stdout.write(run(runtime,[root+'/scripts/router-conformance/run.cjs','--current'],dir,env));
    process.stdout.write(run(runtime,[runtime==='node'?'--test':'test',root+'/packages/vrouter/test/router.test.cjs',root+'/packages/vexpress/test/express.test.cjs',root+'/packages/vexpress/test/startup.test.cjs',root+'/packages/vpath-to-regexp/test/path.test.cjs',root+'/packages/vpath-to-regexp/test/upstream.test.cjs',root+'/packages/vparseurl/test/parse.test.cjs',root+'/packages/vparseurl/test/upstream.test.cjs',root+'/packages/vsend/test/send.test.cjs',root+'/packages/vserve-static/test/static.test.cjs',root+'/packages/vms/test/ms.test.cjs',root+'/packages/vdebug/test/debug.test.cjs',root+'/packages/vstatuses/test/status.test.cjs',root+'/packages/vhttp-errors/test/errors.test.cjs',root+'/packages/vencodeurl/test/encode.test.cjs',root+'/packages/vescape-html/test/escape.test.cjs',root+'/packages/vetag/test/etag.test.cjs',root+'/packages/vfresh/test/fresh.test.cjs',root+'/packages/vee-first/test/first.test.cjs',root+'/packages/von-finished/test/finished.test.cjs',root+'/packages/vfinalhandler/test/handler.test.cjs',root+'/packages/vfinalhandler/test/http.test.cjs',root+'/packages/vcontent-type/test/content-type.test.cjs',root+'/packages/vmedia-typer/test/media.test.cjs',root+'/packages/vmedia-typer/test/current.test.cjs',root+'/packages/vtype-is/test/type-is.test.cjs',root+'/packages/vtype-is/test/current.test.cjs',root+'/packages/vnegotiator/test/negotiator.test.cjs',root+'/packages/vaccepts/test/accepts.test.cjs',root+'/packages/vrange-parser/test/range.test.cjs',root+'/packages/vrange-parser/test/current.test.cjs',root+'/packages/vvary/test/vary.test.cjs',root+'/packages/vvary/test/current.test.cjs',root+'/packages/vcontent-disposition/test/content-disposition.test.cjs',root+'/packages/vcontent-disposition/test/current.test.cjs'],dir,env));
@@ -91,5 +94,6 @@ try{
   }
   const platform=require('../platform-types.cjs'),config=platform.configuration(['vexpress','vrouter','vpath-to-regexp','vparseurl','vsend','vserve-static','vms','vdebug','vstatuses','vhttp-errors','vencodeurl','vescape-html','vetag','vfresh','vee-first','von-finished','vfinalhandler','vcontent-type','vmedia-typer','vtype-is','vnegotiator','vaccepts','vrange-parser','vvary','vcontent-disposition'].map(name=>dir+'/'+name+'.cts'));platform.clean(platform.compile(config));
  }
- console.log(Object.keys(archives).length+' VPM HTTP archives: fresh/frozen npm+Bun, both runtime regression suites and real caller adapters, ESM/CJS identity and TS7 consumers pass.');
+  console.log(Object.keys(archives).length+' VPM HTTP archives: fresh/frozen npm+Bun, both runtime regression suites and real caller adapters, ESM/CJS identity and TS7 consumers pass.');
+  if(acceptanceFailures.length)throw new Error('Full Express acceptance failed (other archive checks completed): '+JSON.stringify(acceptanceFailures,null,2));
 }finally{fs.rmSync(temporary,{recursive:true,force:true});}
