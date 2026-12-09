@@ -12,6 +12,7 @@ export interface CookieAttributes {
   maxAge?: number;
   domain?: string;
   path?: string;
+  /** Current stringifySetCookie requires UTC years 1601–9999. */
   expires?: Date;
   httpOnly?: boolean;
   secure?: boolean;

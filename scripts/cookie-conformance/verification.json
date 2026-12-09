@@ -1,0 +1,56 @@
+{
+  "checkedOn": "2026-12-09",
+  "upstream": "cookie 2.0.2",
+  "implementation": "independent",
+  "tests": {
+    "upstreamControlNode": 63752,
+    "upstreamControlBun": 63752,
+    "vpmNode": 63752,
+    "vpmBun": 63752,
+    "localNode": 24,
+    "localBun": 24,
+    "skipped": 0,
+    "httpPerRuntime": 246,
+    "frameworkStartupPerRuntime": 6,
+    "httpArchives": {
+      "packages": 40,
+      "testsPerRuntimePerInstall": 936,
+      "installs": [
+        "npm fresh/ci",
+        "Bun fresh/frozen"
+      ],
+      "runtimes": [
+        "Node 24.22.1",
+        "Bun 1.4.4"
+      ],
+      "expressAcceptance": {
+        "node": 1261,
+        "bun": 1255,
+        "existingBunExclusions": 6
+      },
+      "types": "TypeScript 7 installed consumers pass",
+      "browser": "19 paired debug console/storage observations per installer"
+    },
+    "rootInstall": "Frozen Bun lockfile: 493 installs across 317 packages, unchanged.",
+    "publicTypes": "197 runtime declaration packages compile in NodeNext and bundler modes.",
+    "broaderMediaArchives": "npm and Bun archives: Node/Bun CommonJS and ESM consumers, exact files/dependencies, and TypeScript 7.1.0-beta CJS/ESM without ambient platform types pass."
+  },
+  "sourceSHA256": {
+    "index.js": "48266fd3dd94a14f37bd222ff8bd7434f5e9d57f2b058d319f0b644ed68897f3",
+    "package.json": "a58e2d90943ba6002ab144df086e1208d23bc946a17073ad96737f03af0df2c6",
+    "cookies.cjs": "0b166f6c2e80cf0bcf90beeabba53a1a6ff451a320a5499f2a65d90293c04c48"
+  },
+  "benchmarks": [
+    "../../packages/vcookie/bench/node24-process.json",
+    "../../packages/vcookie/bench/bun-process.json"
+  ],
+  "publication": "Built, not released or adopted.",
+  "upstreamExpectations": {
+    "unchanged": 63752,
+    "adapted": 0,
+    "snapshots": 68
+  },
+  "harnessRepair": "Bun requires pretty-format via createRequire; named ESM import failed. Both unchanged upstream controls and VPM pass after the test-only repair.",
+  "initialRegressionsFixed": "Legacy domain/path string conversion and numeric age coercion, current empty attribute omission and omitted-value encoder bypass are explicitly covered before final tests and benchmarks.",
+  "expressIntermittency": "The full final archive run passed. Earlier Bun runs returned unrelated unexpected HTTP responses; the verified Supertest server leak is repaired, but the remaining intermittency is not claimed resolved. See ../express-conformance/transport-verification.json."
+}

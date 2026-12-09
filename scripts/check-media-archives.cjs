@@ -297,10 +297,15 @@ try {
       assert.deepEqual(entries.sort(), ['LICENSE', 'README.md', 'PROVENANCE.json', 'index.d.ts', 'index.js', 'package.json',
         ...['application', 'express', 'request', 'response', 'utils', 'view', 'handlers'].map(file => 'lib/' + file + '.js')].sort());
     }
-    if (['vjwa', 'vread-package-up', 'vminimist', 'vforwarded', 'vonce', 'vmerge-descriptors', 'vcookie', 'vcookie-signature'].includes(name)) {
+    if (['vjwa', 'vread-package-up', 'vminimist', 'vforwarded', 'vonce', 'vmerge-descriptors', 'vcookie-signature'].includes(name)) {
       assert.equal(metadata.dependencies, undefined);
       const entries = run('tar', ['-tzf', packed]).trim().split('\n').filter(file => !file.endsWith('/')).map(file => file.replace(/^package\//, ''));
       assert.deepEqual(entries.sort(), ['LICENSE', 'README.md', 'PROVENANCE.json', 'index.d.ts', 'index.js', 'package.json'].sort());
+    }
+    if (name === 'vcookie') {
+      assert.equal(metadata.dependencies, undefined);
+      const entries = run('tar', ['-tzf', packed]).trim().split('\n').filter(file => !file.endsWith('/')).map(file => file.replace(/^package\//, ''));
+      assert.deepEqual(entries.sort(), ['LICENSE','README.md','PROVENANCE.json','index.js','index.d.ts','cookies.cjs','package.json'].sort());
     }
     if (name === 'vcontent-disposition') {
       assert.equal(metadata.dependencies, undefined);

@@ -5,7 +5,8 @@ const { readFileSync } = require('node:fs');
 const { createHash } = require('node:crypto');
 const { resolve } = require('node:path');
 const vm = require('node:vm');
-const cookie = require('..');
+const entry = process.env.VPM_COOKIE_ENTRY || resolve(__dirname, '..');
+const cookie = require(entry);
 const legacy = require('./fixtures/cookie-0.7.2.cjs');
 const v1 = require('./fixtures/cookie-1.1.1.cjs');
 const modern = () => import('./fixtures/cookie-2.0.1.mjs');
@@ -295,7 +296,7 @@ test('long headers, duplicate runs and percent-encoded Unicode round-trip', () =
 });
 
 test('CommonJS and native ESM expose all six functions', async () => {
-  const esm = await import('../index.js');
+  const esm = await import(require('node:url').pathToFileURL(entry+'/index.js').href);
   for (const name of ['parse', 'serialize', 'parseCookie', 'stringifyCookie', 'parseSetCookie', 'stringifySetCookie']) assert.equal(esm[name], cookie[name]);
   assert.equal(esm.default, cookie);
   assert.equal(Object.isFrozen(cookie), true);

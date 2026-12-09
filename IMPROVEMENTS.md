@@ -506,7 +506,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vmerge-descriptors](packages/vmerge-descriptors) | merge-descriptors 2.0.0 | Symbol descriptors, explicit object/boolean contracts, and handling of source keys removed during copying. |
 | [vcookie-signature](packages/vcookie-signature) | cookie-signature 1.2.2 | Compatible HMAC signatures, fixed-size timing-safe verification buffers, early malformed-input rejection, and self-contained key types. |
 | [vvary](packages/vvary) | vary 2.0.0; legacy 1.1 callers | Independent current parse/format/append/response APIs plus explicit Express/CORS legacy entry. Header safety, input snapshots, no-op write avoidance and set-based large-list merging. [Isolated measurements](packages/vvary/bench/README.md). |
-| [vcookie](packages/vcookie) | cookie 0.7.2 / 2.0.1 | Isolated cookie maps, single-read attributes, genuine Date serialization, safe integer ages, and modern APIs alongside Express compatibility. |
+| [vcookie](packages/vcookie) | cookie 2.0.2; Express legacy 0.7.2 | Independent current and legacy APIs; isolated maps, single-read attributes, genuine Dates, current expiry bounds and safe integer ages. Complete current upstream suite passes unchanged. [Isolated measurements](packages/vcookie/bench/README.md). |
 | [vcontent-disposition](packages/vcontent-disposition) | content-disposition 3.1.0; Express 5.3.0 caller | Independent parser and formatter; current extended-key normalization, isolated maps, single-read options and duplicate-name safeguards. Full upstream acceptance with five documented expectation changes. [Isolated measurements](packages/vcontent-disposition/bench/README.md). |
 | [vbody-parser](packages/vbody-parser) | body-parser 2.4.0 | Compressed-request abort handling, safe form bounds, validated option snapshots, nonmutating callback errors, and an entirely VPM dependency tree. |
 | [vundici-types](packages/vundici-types) | undici-types 6.21.0 | Four Fetch signature fixes, complete original API coverage, and a focused web-types entry point. |
@@ -4877,66 +4877,24 @@ All 78 current upstream tests pass unchanged on Node and Bun. Local tests cover 
 
 ## vcookie
 
-**Consumer and baselines:** Express 5.3.0 calls `cookie` 0.7.2's `serialize` for
-`res.cookie()` and `res.clearCookie()`. `vcookie` preserves that wire format and
-also implements the four modern APIs from `cookie` 2.0.1: `parseCookie`,
-`stringifyCookie`, `parseSetCookie`, and `stringifySetCookie`. Both upstream and
-VPM have zero runtime dependencies. Cookie signing uses the separate
-[`vcookie-signature`](packages/vcookie-signature) replacement in the shared gate.
+Independent implementation of cookie **2.0.2**'s four APIs plus **0.7.2**'s
+Express-facing parse/serialize contract. The legacy adapter retains attribute
+coercion and encoding; current serialization keeps explicit types and expiration
+years 1601–9999. Both retain safe ages, isolated maps, single-read attributes and
+intrinsic Date handling. Scans stay within field boundaries even for many bare
+attributes. Missing Set-Cookie values do not invoke a custom encoder.
 
-**Verified improvements:** fresh null-prototype request maps retain names such
-as `__proto__` and avoid the mutable shared prototype used by current upstream.
-Serialization reads each field once, preventing getters from swapping validated
-values for unchecked output. Captured Date methods accept genuine cross-realm
-Dates without trusting overridden formatting methods or spoofed objects.
-Safe-integer checks prevent imprecise/infinite ages. The modern API requires
-explicit strings, booleans and callbacks; built-in errors do not echo secrets.
-Tests reproduce the current-upstream getter/date behavior; these are configuration
-hardening improvements, not a claim of a demonstrated remote vulnerability.
+24 local regressions and all **63,752 unchanged upstream tests** pass on Node
+24 and Bun, including 68 snapshots. The 40-package HTTP archive gate now runs
+936 tests per runtime and installer, actual callers, the full Express acceptance
+suite and strict TypeScript consumers. These packages remain unreleased.
 
-**Compatibility:** legacy and modern parsing retain their different quote,
-duplicate and custom-decoder-error contracts. Modern serialization retains
-2.0.1's broader characters and encoding; the legacy adapter preserves 0.7.2's
-stricter characters and `encodeURIComponent`, and its attribute coercion: a
-falsy attribute is omitted, flags are truthy checks and `maxAge` is coerced and
-floored, so `res.cookie(name, value, { domain: null, secure: 1 })` behaves as it
-does upstream instead of failing the response. A 328-case differential against
-0.7.2 `serialize` differs only for unsafe ages and array-valued domain/path. The
-modern serializer rejects numeric strings, truthy nonboolean flags and fractional
-ages. Both reject nonstring encoder/decoder results, spoofed Dates and unsafe
-ages. The package README lists the complete differences.
-
-**Evidence:** 22 focused tests include 1,500 generated headers, all byte values,
-Unicode, malformed inputs, prototype isolation, getter substitution, Date
-spoofing and CJS/ESM imports. At this package’s introduction the shared gate ran
-**153 HTTP checks** on Node 24
-and Bun, including real Express plain/Unicode/JSON/signed cookies, custom
-encoding, attributes, age conversion, clearing and invalid-cookie responses.
-Installed npm/Bun archives pass Node/Bun imports and strict TypeScript 7 without
-platform ambient types. At that point all **29 runtime packages** had self-contained types.
-
-**Measurements:** macOS arm64, Node 24.22.1 / Bun 1.4.0, nine alternating-order
-samples per case on 2026-10-27. Median nanoseconds per call:
-
-| Case | Baseline | Node upstream → VPM | Bun upstream → VPM |
-| --- | --- | ---: | ---: |
-| Express-style serialize with path | 0.7.2 | 148 → 148 | 111 → 111 |
-| Serialize all attributes | 0.7.2 | 687 → 655 | 288 → 294 |
-| Parse five cookies, legacy | 0.7.2 | 482 → 536 | 328 → 376 |
-| Parse five cookies, modern | 2.0.1 | 473 → 535 | 350 → 353 |
-| Stringify Set-Cookie, plain | 2.0.1 | 81 → 89 | 74 → 59 |
-| Stringify Cookie, five values | 2.0.1 | 418 → 409 | 255 → 168 |
-
-Express's usual serialization is essentially tied. Legacy parsing costs more
-in every measured case: about 1–11% on Node and 11–22% on Bun. Modern Node
-parsing generally costs more too; modern Bun serialization shows the largest
-improvements. These results do not establish an application-level speedup.
-Near-parity values should be treated as noise, not claimed as wins.
-
-[Full API, tradeoffs and all benchmark cases](packages/vcookie/README.md),
-[Node samples](packages/vcookie/bench/node24.json),
-[Bun samples](packages/vcookie/bench/bun14.json), and
-[verified source provenance](packages/vcookie/PROVENANCE.json).
+[API and intentional differences](packages/vcookie/README.md),
+[verification](scripts/cookie-conformance/verification.json), and
+[current isolated-process measurements](packages/vcookie/bench/README.md).
+Parsing and several modern serializers remain slower; the measurements do not
+establish an application speedup. Older mixed-process results describe the
+replaced runtime only.
 
 ## vcontent-disposition
 
