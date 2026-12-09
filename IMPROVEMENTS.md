@@ -507,7 +507,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vcookie-signature](packages/vcookie-signature) | cookie-signature 1.2.2 | Compatible HMAC signatures, fixed-size timing-safe verification buffers, early malformed-input rejection, and self-contained key types. |
 | [vvary](packages/vvary) | vary 2.0.0; legacy 1.1 callers | Independent current parse/format/append/response APIs plus explicit Express/CORS legacy entry. Header safety, input snapshots, no-op write avoidance and set-based large-list merging. [Isolated measurements](packages/vvary/bench/README.md). |
 | [vcookie](packages/vcookie) | cookie 0.7.2 / 2.0.1 | Isolated cookie maps, single-read attributes, genuine Date serialization, safe integer ages, and modern APIs alongside Express compatibility. |
-| [vcontent-disposition](packages/vcontent-disposition) | content-disposition 2.0.1 / 3.0.0 | Isolated parameter maps, strict input contracts, case-insensitive duplicate checks, and faster filename creation and long quoted parsing. |
+| [vcontent-disposition](packages/vcontent-disposition) | content-disposition 3.1.0; Express 5.3.0 caller | Independent parser and formatter; current extended-key normalization, isolated maps, single-read options and duplicate-name safeguards. Full upstream acceptance with five documented expectation changes. [Isolated measurements](packages/vcontent-disposition/bench/README.md). |
 | [vbody-parser](packages/vbody-parser) | body-parser 2.4.0 | Compressed-request abort handling, safe form bounds, validated option snapshots, nonmutating callback errors, and an entirely VPM dependency tree. |
 | [vundici-types](packages/vundici-types) | undici-types 6.21.0 | Four Fetch signature fixes, complete original API coverage, and a focused web-types entry point. |
 | [vnode-types](packages/vnode-types) | @types/node 22.20.5 | Complete Node 22 declarations using VPM web types, a smaller loaded compiler graph, and compatibility for legacy Node type references. |
@@ -4940,151 +4940,24 @@ Near-parity values should be treated as noise, not claimed as wins.
 
 ## vcontent-disposition
 
-**Consumer and baseline:** Express 5.3.0 uses `content-disposition` 2.0.1 in
-`res.download()` and `res.attachment()`. The current 3.0.0 release is also retained
-as an exact source fixture and benchmark baseline. Both upstream and VPM have
-zero runtime dependencies. VPM keeps CommonJS and named ESM imports on Node 24+.
+Independent implementation of all five **3.1.0** APIs, retaining verified
+Express 5.3.0 attachment/download callers. Parsed parameter maps have direct
+null prototypes, first empty values survive, and decoded extended parameters
+normalize to their base name. Formatting preserves VPM's duplicate rejection
+and explicit-extended-value precedence; values and options are captured once.
 
-**Correctness:** direct null-prototype parameter maps prevent the shared-ancestor
-interference reproduced in both upstream versions. Invalid primitive inputs,
-parameter values and options fail explicitly, without coercion or input contents
-in VPM-generated errors. Formatting rejects case-insensitive duplicate names,
-ignores inherited properties, and gives explicitly encoded values precedence over
-automatic encoding even when their names use different casing. Option/value
-getters are read once. Exports are immutable.
+25 local regression tests and all 244 upstream cases pass on Node 24 and Bun.
+The five documented expectation changes cover one redacted validation error,
+two explicit-extended-value cases and two duplicate rejections. No parser cases
+are adapted or skipped. Full Express acceptance, actual HTTP callers, strict
+TypeScript consumers and npm/Bun archive installs verify caller integration.
 
-Malformed Latin-1 escapes no longer override a valid ordinary fallback, and an
-already-extended parameter name cannot gain another `*` through automatic
-encoding. **These two fixes already exist in upstream 3.0.0** and are carried
-forward, not claimed as unique VPM improvements. Parsing otherwise retains
-upstream's lenient recovery; it is not a strict syntax validator or path sanitizer.
-Normal valid filename output and lone-surrogate `URIError` behavior are preserved.
-
-**Evidence:** 23 package tests include 15,000 generated parser cases against
-3.0.0, 5,000 formatter comparisons with the previous VPM implementation,
-1,134 standard/custom-name parsing cases, byte/Unicode encoding, malformed
-inputs, 2,496 multipart scan-boundary/recovery comparisons, single-read getters
-across parameter-map sizes, all 528 standard-name casings, 6,012 additional
-dense/sparse/malformed-value comparisons, long quoted values,
-prototype isolation, and CJS/ESM exports. At this package’s follow-up, the shared Node/Bun gate
-ran **151 HTTP checks**, including real Express downloads and attachments with
-Unicode, quotes, percent sequences, and control characters, HEAD/ranges, and
-completion callbacks. Installed archives are checked with npm, Bun, Node, and
-strict TypeScript 7. At the performance follow-up on 2026-10-27 the full suite
-passed **455 tests on Node 24**, with **454 passing and one existing skip on Bun**.
-At that point all **28 runtime packages** had self-contained declarations.
-
-**Case folding and dense escape runs:** standard names are recognized in every
-ASCII casing directly in the header, while custom names retain full Unicode
-lowercasing. Consecutive escapes decode as a run from the original header;
-searches between runs stay bounded to the current value. Validation, first-value
-and extended-value rules, and independent null-prototype maps remain intact.
-
-In nine-sample, paired comparisons on Node 24.22.1 / Bun 1.4.0 (2026-10-27),
-standard mixed-case parsing takes about **22% / 38% less time than `475b3ea`**,
-and consecutive dense escapes take about **66% / 74% less time**. The expanded
-20-case corpus retains sparse/plain long-value gains but exposes remaining dense
-overhead against upstream and a roughly 7% Node regression for escapes separated
-by single literal characters. No application-level speedup is established;
-Express uses `create()` for its downloads/attachments, rather than this parser.
-
-[Current results, full samples, provenance, and remaining costs](packages/vcontent-disposition/README.md#case-folding-and-dense-escape-runs).
-
-**Multipart parsing follow-up (`475b3ea`, historical measurements):** reuses standard lowercase parameter-name
-literals and decodes very short quoted fields while finding the closing quote.
-The direct scan is limited to fewer than 32 remaining code units; longer fields
-and discarded duplicates retain span searches. Validation, lenient recovery,
-duplicate and extended-value rules, and fresh null-prototype maps remain intact.
-
-Three fresh processes per runtime compare current VPM with the exact
-`2097f39` source and both upstream baselines. Nine samples rotate execution order;
-the table reports median process medians in nanoseconds.
-
-| Multipart case | Node previous → now | Bun previous → now |
-| --- | ---: | ---: |
-| plain fields | 310 → 304 | 480 → 192 |
-| short escapes | 424 → 322 | 628 → 197 |
-| 31-character suffix | 419 → 414 | 660 → 281 |
-| 32-character suffix | 422 → 370 | 699 → 287 |
-| 127-character suffix | 426 → 376 | 698 → 296 |
-| 128-character suffix | 425 → 374 | 581 → 294 |
-| 8 KiB sparse escapes | 814 → 764 | 977 → 731 |
-| 8 KiB plain | 746 → 696 | 868 → 631 |
-
-The original short escaped multipart benchmark now takes 6–7% less
-time than upstream 2.0.1 and 7–8% less than 3.0.0 on Node 24.
-This removes the previously recorded 21–22% overhead for that case without
-weakening validation or sharing result maps. Mixed-case names, long dense
-escapes, and unfinished values retain costs; the full table discloses them.
-
-[Current multipart results, all six runs, two whole-API runs, and commands](packages/vcontent-disposition/README.md#multipart-parsing-follow-up).
-
-**First performance follow-up (`2097f39`, historical measurements):** removes the temporary array/set for two-parameter
-formatting, returns directly for a single parameter, uses exact matching for standard type/name literals,
-skips no-op string replacements, and copies multipart escapes directly. Custom
-names retain full validation; all duplicate, own-property and snapshot rules
-remain. Parsing keeps fresh null-prototype maps and the existing recovery rules,
-while separating type-only parsing and avoiding an empty-map duplicate lookup.
-
-Three fresh processes per runtime, each with nine alternating samples of
-50,000 calls, compare the exact previous VPM source with the optimized source.
-Median process medians in nanoseconds, **VPM `bf6666b` → VPM `2097f39`**:
-
-| Case | Node 24 | Bun 1.4 |
-| --- | ---: | ---: |
-| parse type only | 64 → 56 | 44 → 38 |
-| parse short filename | 175 → 164 | 191 → 123 |
-| parse multipart | 378 → 378 | 412 → 293 |
-| format ASCII | 105 → 72 | 64 → 52 |
-| format quoted | 217 → 116 | 107 → 79 |
-| format Unicode | 281 → 205 | 190 → 137 |
-| format fallback pair | 238 → 131 | 152 → 76 |
-| format multipart pair | 413 → 182 | 296 → 101 |
-| format custom pair | 228 → 194 | 147 → 118 |
-| format many fields | 648 → 495 | 405 → 370 |
-
-Standard single-/two-parameter formatting beat upstream in the separate
-2.0.1 and 3.0.0 comparisons. Short unquoted Node parsing was near parity with
-both versions; Node multipart parsing still took 21% and 22% more time,
-respectively.
-Mixed-case/custom parsing, escaped quoted values and larger Bun formatting maps
-do not all improve uniformly; the full table reports those costs. Long unescaped
-quoted parsing retains its substantial gain, and all correctness checks remain.
-No application-throughput gain is claimed.
-
-[Complete follow-up tables, all ten recorded runs, and reproducible commands](packages/vcontent-disposition/README.md#performance-follow-up).
-
-**Initial implementation measurements:** the following historical results are
-from commit `bf6666b`; see the follow-up above for current behavior.
-
-**Performance:** nine warmed, alternating-order samples of 50,000 calls,
-sequentially on Node 24.22.1 and Bun 1.4.0 (2026-10-27). Nanoseconds per call,
-**upstream 2.0.1 → VPM**:
-
-| Case | Node | Bun |
-| --- | ---: | ---: |
-| create ASCII | 155 → 83 | 99 → 50 |
-| create quoted | 315 → 224 | 184 → 125 |
-| create Unicode | 614 → 411 | 385 → 270 |
-| parse short filename | 152 → 175 | 189 → 195 |
-| parse 4 KiB quoted | 20,345 → 381 | 23,787 → 482 |
-| parse multipart | 299 → 362 | 396 → 423 |
-| format fallback pair | 182 → 233 | 104 → 151 |
-| decode Latin-1 short | 135 → 101 | 171 → 141 |
-| decode Latin-1 sparse | 1,405 → 137 | 1,458 → 175 |
-
-Header creation and long quoted parsing improved; short parsing and general
-formatting have regressions shown above and in the complete tables. These are
-utility microbenchmarks, not end-to-end download throughput measurements.
-The package README includes every case and a separate 3.0.0 comparison.
-[Harness](packages/vcontent-disposition/bench/compare.cjs),
-[Node / 2.0.1 samples](packages/vcontent-disposition/bench/node24-v2.json),
-[Bun / 2.0.1 samples](packages/vcontent-disposition/bench/bun14-v2.json),
-[Node / 3.0.0 samples](packages/vcontent-disposition/bench/node24-v3.json),
-and [Bun / 3.0.0 samples](packages/vcontent-disposition/bench/bun14-v3.json)
-record runtime versions, source hashes, and all samples.
-
-[Full API, compatibility choices, measurements, and provenance](packages/vcontent-disposition/README.md).
+[API and supported differences](packages/vcontent-disposition/README.md),
+[conformance evidence](scripts/content-disposition-conformance/verification.json),
+and [isolated-process measurements](packages/vcontent-disposition/bench/README.md).
+Earlier mixed-process benchmark files describe the replaced runtime, not this
+implementation. Finished runtime; a combined HTTP consumer release and app
+adoption remain separate work.
 
 ## vbody-parser
 

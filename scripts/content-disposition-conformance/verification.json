@@ -1,0 +1,31 @@
+{
+  "checkedOn": "2026-12-09",
+  "upstream": "content-disposition 3.1.0",
+  "implementation": "independent",
+  "tests": {
+    "upstreamControlNode": 244,
+    "upstreamControlBun": 244,
+    "vpmNode": 244,
+    "vpmBun": 244,
+    "localNode": 25,
+    "localBun": 25,
+    "skipped": 0,
+    "httpPerRuntime": 246,
+    "frameworkStartupPerRuntime": 6
+  },
+  "sourceSHA256": {
+    "index.js": "23f1525960d0e471f23cac177625b7a758eab2c890bc158715866a9bf58312c2",
+    "package.json": "c92fe1ea92f34009d7496a798f9f1233b97dbd849c2ce2f443b0f3e85b119531",
+    "headers.cjs": "c1b3c3e073729255fb56283027fefad2bf1d8de982bb88f7735c8f58cb7049c0"
+  },
+  "benchmarks": [
+    "../../packages/vcontent-disposition/bench/node24-process.json",
+    "../../packages/vcontent-disposition/bench/bun-process.json"
+  ],
+  "publication": "Built, not released or adopted.",
+  "upstreamExpectations": {
+    "unchanged": 239,
+    "adapted": 5,
+    "details": "One private validation error, two explicit-extended-value precedence cases and two duplicate-name rejections. All parsing assertions unchanged; --unadapted has exactly those five failures."
+  }
+}

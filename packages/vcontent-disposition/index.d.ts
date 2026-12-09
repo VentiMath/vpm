@@ -18,7 +18,7 @@ export interface ParseOptions {
 export interface FormatOptions extends ParseOptions {}
 /** Create a header; path handling belongs to the caller. */
 export declare function create(filename?: string, options?: CreateOptions | null): string;
-/** Lenient parsing with first-value recovery and extended-value precedence. */
+/** Lenient parsing with first-value recovery; decoded extended values replace their raw keys. */
 export declare function parse(header: string, options?: ParseOptions | null): ContentDisposition;
 export declare function format(disposition: { type: string; parameters?: Readonly<Record<string, string>> | null }, options?: FormatOptions | null): string;
 /** Encode UTF-8. Lone UTF-16 surrogates throw URIError. */
