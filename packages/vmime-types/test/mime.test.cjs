@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const mime = require('..');
+const mime = require(process.env.VPM_MIME_TYPES_ENTRY || path.resolve(__dirname, '..'));
 const upstream = require('./upstream.cjs');
 const db = JSON.parse(fs.readFileSync(path.join(__dirname, '../../vmime-db/db.json'), 'utf8'));
 

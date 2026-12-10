@@ -1,158 +1,104 @@
 # vmime-types
 
-MIME lookup and Content-Type helpers with immutable mappings and correct charset
-parameter recognition for valid media-type syntax. A counterpart to
-`mime-types` 3.0.2 for Node.js 24+ and Bun, with one runtime dependency:
-[`vmime-db`](../vmime-db).
-
-## Use
+Independent MIME lookup and Content-Type helpers targeting `mime-types` 3.0.2.
+Supports Node 24+ and Bun, with one runtime dependency: the pinned, immutable
+[`vmime-db`](../vmime-db) standards dataset. The executable lookup, table
+construction and header scanner are written in house.
 
 ```js
 const mime = require('vmime-types');
-
-mime.lookup('assets/app.js');       // 'text/javascript'
-mime.contentType('json');           // 'application/json; charset=utf-8'
-mime.extension('image/jpeg');       // 'jpg'
-mime.charset('text/html');          // 'UTF-8'
-mime.lookup('file.unknown');        // false
-mime.contentType('text/html; CHARSET=ascii'); // unchanged; no duplicate charset
+mime.lookup('assets/app.js');                 // 'text/javascript'
+mime.contentType('json');                    // 'application/json; charset=utf-8'
+mime.extension('image/jpeg');                // 'jpg'
+mime.charset('text/html');                   // 'UTF-8'
+mime.lookup('file.unknown');                 // false
+mime.contentType('text/html; CHARSET=ascii'); // unchanged
 ```
 
-ES modules can use `import mime from 'vmime-types'`. TypeScript declarations are
-included and require no separate types package.
+ES modules support default and named imports, for example
+`import mime, { lookup } from 'vmime-types'`. TypeScript declarations are included.
 
 ## API
 
 | Export | Behavior |
 | --- | --- |
-| `lookup(pathOrExtension)` | Looks up the final extension; accepts bare or dotted extensions and paths. Returns a type or `false`. |
-| `contentType(typeOrExtension)` | Resolves an extension or parses a type, appending its default charset if no charset parameter is present. Returns a header or `false`. |
-| `charset(type)` / `charsets.lookup(type)` | Returns the catalog default charset, or `UTF-8` for other valid `text/*` types, or `false`. It does not return an explicit parameter's value. |
+| `lookup(pathOrExtension)` | Resolves the final extension of a path, bare extension or dotted extension; returns a type or `false`. |
+| `contentType(typeOrExtension)` | Resolves an extension or preserves a type, appending the default charset when absent; returns a header or `false`. |
+| `charset(type)` / `charsets.lookup(type)` | Returns the catalog default charset, or `UTF-8` for a leading `text/*` type, or `false`. Does not return an explicit parameter's value. |
 | `extension(type)` | Returns the first associated extension, or `false`. |
 | `types` | Readonly extension → preferred type dictionary. |
 | `extensions` | Readonly type → readonly extension array dictionary. |
 
-All functions return `false` for non-string inputs without coercing them.
-Unknown, syntactically valid types are preserved by `contentType()`.
-Type/extension matching is case-insensitive; emitted explicit types and existing
-parameters retain their original spelling and spacing.
+Non-string and empty inputs return `false` without coercion. Matching is
+case-insensitive; explicit header spelling and spacing are preserved.
+`lookup()` retains native platform path behavior, including dotfiles and trailing
+separators. It does not parse URLs, remove query strings or inspect file contents.
+`contentType()` treats any string containing `/` as a media type, matching upstream.
 
-`lookup()` retains upstream's native platform path behavior, including dotfiles,
-trailing separators, and the final extension. It does not parse URLs, remove
-queries/fragments, or inspect file contents. Use `lookup()` for paths;
-`contentType()` treats a string containing `/` as a media type, matching upstream's
-input dispatch.
+## Compatibility and differences
 
-## Improvements and deliberate differences
+All 1,239 extension choices and defaults for 2,522 types match 3.0.2 with
+`mime-db` 1.54.0. This includes `.js` → `text/javascript`, `.xml` →
+`application/xml` and `.mp4` → `video/mp4`. Older MIME datasets are not the target.
+An independent integer ranking preserves the current registration-tree, registry,
+media-family and length preferences, including equal-score tie order.
 
-- Charset names are recognized as whole, case-insensitive parameter names.
-  `text/html; CHARSET=ascii` no longer receives a second charset.
-- Quoted strings, escapes, and semicolons are parsed. `text/html; note="charset"`
-  and `text/html; note="a; charset=ascii"` receive the missing default charset;
-  neither note counts as a charset parameter.
-- `charset()`, `extension()`, and explicit-type `contentType()` parse the
-  entire input when it is valid media-type syntax. Malformed parameters,
-  unterminated quotes, whitespace around `=`, extra trailing text, and duplicate
-  charset parameters fall back to upstream's behavior: the leading type is read
-  and the original string is passed through. Express 5 passes every
-  `res.set('Content-Type', value)` through `contentType()`, so rejecting such
-  input would emit a `false` header. Empty semicolon-separated members and
-  space/tab OWS are valid. Other duplicate parameter names remain unchanged.
-- Tables, extension arrays, helper aliases, and exported methods are immutable.
-  Consumers needing custom mappings must keep their own overrides. Dictionaries
-  have null prototypes. The internal upstream `_extensionConflicts` diagnostic
-  is omitted; it is not part of the supported API.
-- Extension conflicts use exactly upstream 3.0.2's scoring and tie break, with
-  each candidate score calculated once. Temporary legacy comparison work is
-  removed. Known default Content-Type strings are prepared once; bare and dotted
-  extensions have a direct lookup path.
+For structurally valid headers, `contentType()` recognizes whole, case-insensitive
+charset parameter names. `CHARSET=ascii` does not get a duplicate charset;
+`note="charset"` and `note="a; charset=ascii"` do get the missing default.
+The scanner handles quoted pairs and empty semicolon-separated members in linear
+time, without shared regular-expression state.
 
-Parameter handling follows [HTTP media-type and parameter syntax in RFC
-9110](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.3.1). This parses
-structure; it does not check the meaning of arbitrary parameters or whether a
-claimed type matches a file. Charset labels are preserved without registry validation.
+Malformed parameter syntax intentionally retains the previous VPM/upstream
+recovery: read the leading type, then append its default unless the original
+string contains the case-sensitive substring `charset`. This includes malformed
+quotes, whitespace around `=`, trailing junk and duplicate charset parameters.
+It is compatibility behavior, not header validation. `charset()` and `extension()`
+only need the leading type. Express sends tolerated Content-Type values through
+these helpers, so stricter rejection would change its responses.
 
-Every current mapping and default matches `mime-types` 3.0.2 with `mime-db`
-1.54.0, including `.js` → `text/javascript`, `.xml` → `application/xml`, and
-`.mp4` → `video/mp4`. This is not a promise to preserve older `mime-types` 2.x
-or `mime` 1.x mapping choices.
+Dictionaries, extension arrays, aliases and exports are immutable. Keep custom
+mappings separately. The private upstream `_extensionConflicts` diagnostic is
+omitted. No upstream executable source is shipped; the unchanged standards data
+remains attributed in `vmime-db`.
 
-## Validation
+## Verification and performance
 
-Nine tests cover all 1,239 extension choices, all 2,522 types with ordinary header
-variants, 4,000 generated paths, quoted-parameter combinations, malformed inputs,
-and mutation attempts. Comparisons use the unchanged upstream source and scoring
-with the exact pinned data snapshot, loaded separately for isolation.
+The [conformance gate](../../scripts/mime-types-conformance/README.md) runs all
+47 upstream tests unchanged on Node and Bun. Fourteen local tests cover every
+mapping and type, 4,000 generated paths, quoted/malformed parameters, every ASCII
+casing of `charset`, independent catalog ownership, immutable tables and native
+ESM/CommonJS identity. The five database tests separately verify its data snapshot.
 
-The repository's [integration gate](../../scripts/integration.cjs) aliases this
-package into ventimath's pinned Cloud Functions upgrade target (Functions Framework 5.0.2,
-firebase-functions 7.4.0, Express 5.3.0, send 1.2.1, serve-static 2.2.1) and runs
-real HTTP checks on Node and Bun in CI. It covers static content types, GET/HEAD,
-byte ranges, `sendFile`, `res.type()`, `res.set('Content-Type')` with syntax
-upstream tolerated, and JSON parsing. The `mime-types` 2.1.35 copy under
-`form-data`, which is never loaded at runtime, is reported as not covered.
+The HTTP integration gate exercises Express 5.3.0, send 1.2.1, accepts and type-is
+through static files, GET/HEAD, ranges, typed responses and JSON parsing. Exact
+archives are installed with npm and Bun, then checked on both runtimes and with
+TypeScript. These checks do not assert compatibility for the older MIME 2.x copy
+under form-data or that VentiMath has adopted this unreleased HTTP stack.
 
-## Performance
+[Process-isolated benchmarks](bench/README.md) report lookup and startup costs,
+including slower cases, source hashes and identical-code controls. These are
+microbenchmarks; no application throughput or memory gain is claimed.
 
-From the repository root:
+## Local installation
 
-```sh
-node packages/vmime-types/bench/compare.cjs
-bun packages/vmime-types/bench/compare.cjs
-node packages/vmime-types/bench/startup.cjs
-bun packages/vmime-types/bench/startup.cjs
-```
-
-One local run on October 26, 2026. Cells are **mime-types / vmime-types** in median
-nanoseconds per call: seven alternating samples of 50,000 calls after warmup,
-checking equal outputs and consuming results. The baseline is unchanged 3.0.2
-with the same data. Startup measures first require, including the database, in
-11 fresh processes per implementation with warm filesystem caches; process
-creation and fixture preparation are excluded.
-
-| Workload | Node 24.22.1 | Bun 1.4.0 |
-| --- | ---: | ---: |
-| Bare extension lookup | 84 / 27 | 151 / 18 |
-| Dotted extension lookup | 90 / 61 | 172 / 88 |
-| Full path lookup | 136 / 153 | 187 / 180 |
-| Content-Type from extension | 182 / 41 | 258 / 21 |
-| Content-Type from plain type | 103 / 25 | 86 / 14 |
-| Content-Type with parameters | 119 / 195 | 124 / 255 |
-| Default charset | 77 / 47 | 62 / 33 |
-| Default extension | 71 / 45 | 57 / 37 |
-| First require (milliseconds) | 7.403 / 7.457 | 10.149 / 6.686 |
-
-The common `send` operation, `contentType(extension)`, was about **4.4× faster
-on Node and 12.3× faster on Bun**. Full parsing made parameterized headers
-**63–105% slower**, and full-path lookup was **13% slower on Node**. Database
-freezing and prepared headers add initialization work and storage; startup was
-roughly unchanged on Node in this run. Results vary across runtimes and machines.
-No application throughput, latency, memory, or general security gain is claimed.
-
-## Install from this repository
-
-Run `bun pm pack` in `packages/vmime-db` and `packages/vmime-types`. In the
-consuming project's manifest:
+This package is not released yet. Pack `packages/vmime-db` and
+`packages/vmime-types` with `bun pm pack`, then install both local archives:
 
 ```json
 {
   "dependencies": {
-    "vmime-types": "file:/absolute/path/to/vpm/packages/vmime-types/vmime-types-0.1.0.tgz"
+    "vmime-types": "file:/absolute/path/vmime-types-3.0.2.tgz"
   },
   "overrides": {
-    "vmime-db": "file:/absolute/path/to/vpm/packages/vmime-db/vmime-db-0.1.0.tgz"
+    "vmime-db": "file:/absolute/path/vmime-db-0.1.0.tgz"
   }
 }
 ```
 
-Then run `bun install`. Workspace references are rewritten to exact `0.1.0`
-dependencies in the archive. Neither package has been published by VPM to a
-registry; the override resolves the unpublished transitive dependency locally.
+## Provenance
 
-## Origin and license
-
-Derived from [`mime-types` 3.0.2 at commit
-29a0302](https://github.com/jshttp/mime-types/tree/29a0302d799933a45384892df0722f3c5bb1b033).
-Source, scoring, and original license are preserved as test fixtures. Data
-provenance is documented in [`vmime-db`](../vmime-db). MIT licensed, with upstream
-notices preserved in [LICENSE](LICENSE).
+[PROVENANCE.json](PROVENANCE.json) pins the 3.0.2 compatibility target and its
+integrity, unchanged upstream test fixtures and the 1.54.0 dataset hash. Runtime
+code is independent; upstream code exists only as test controls. MIT licensed;
+upstream notices remain in [LICENSE](LICENSE).

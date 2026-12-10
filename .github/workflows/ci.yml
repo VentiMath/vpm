@@ -1451,6 +1451,9 @@ jobs:
       - run: npm --prefix scripts/cookie-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/cookie-conformance/run.cjs --upstream
       - run: node scripts/cookie-conformance/run.cjs
+      - run: npm --prefix scripts/mime-types-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/mime-types-conformance/run.cjs --upstream
+      - run: node scripts/mime-types-conformance/run.cjs
       - run: node scripts/ms-conformance/run.cjs --upstream
       - run: node scripts/ms-conformance/run.cjs
       - run: npm --prefix scripts/debug-conformance ci --ignore-scripts --no-audit --no-fund
@@ -2493,6 +2496,9 @@ jobs:
       - run: npm --prefix scripts/cookie-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun scripts/cookie-conformance/run.cjs --upstream
       - run: bun scripts/cookie-conformance/run.cjs
+      - run: npm --prefix scripts/mime-types-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun scripts/mime-types-conformance/run.cjs --upstream
+      - run: bun scripts/mime-types-conformance/run.cjs
       - run: bun scripts/ms-conformance/run.cjs --upstream
       - run: bun scripts/ms-conformance/run.cjs
       - run: npm --prefix scripts/debug-conformance ci --ignore-scripts --no-audit --no-fund

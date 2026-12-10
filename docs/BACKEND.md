@@ -21,21 +21,22 @@ The independently implemented HTTP runtime now includes [Express 5.3.0](../packa
 [media-typer 2.0.0](../packages/vmedia-typer), [type-is 3.0.0](../packages/vtype-is),
 [negotiator 1.1.0](../packages/vnegotiator), [accepts 2.0.0](../packages/vaccepts),
 [range-parser 2.0.0](../packages/vrange-parser), [vary 2.0.0](../packages/vvary),
-[content-disposition 3.1.0](../packages/vcontent-disposition) and [cookie 2.0.2](../packages/vcookie). Statuses supplies its current API
+[content-disposition 3.1.0](../packages/vcontent-disposition), [cookie 2.0.2](../packages/vcookie)
+and [mime-types 3.0.2](../packages/vmime-types). Statuses supplies its current API
 and an explicit 2.0.2 compatibility entry so existing HTTP reason phrases and
 error-constructor names remain stable. HTTP errors preserve strict status/property
 rules and recognize genuine cross-realm Errors. ETag and freshness likewise
 provide explicit legacy entries to preserve existing validators and 304 behavior.
 
-The [current verification record](../scripts/cookie-conformance/verification.json)
+The [current verification record](../scripts/mime-types-conformance/verification.json)
 covers original upstream suites, generated regressions and actual callers.
 The complete offline integration gate passes 246 HTTP and six Functions Framework
-startup checks on Node and Bun. Forty exact archives pass 936 tests per installed
+startup checks on Node and Bun. Forty exact archives pass 950 tests per installed
 runtime, HTTP/callable adapters and TypeScript consumers. Package-specific
 conformance records retain earlier failures, intentional differences and benchmarks.
 
 These HTTP packages remain unreleased. [Functions Framework](../packages/vfunctions-framework)
-and helpers including `vmime-types` still
+and helpers including `vcookie-signature` and `vmerge-descriptors` still
 retain upstream runtime. Range parsing and Vary now provide current APIs plus
 explicit legacy adapters for send, Express and CORS.
 Completing those rewrites, packaging a consumer release and verifying app adoption

@@ -1,5 +1,9 @@
 import mime = require('vmime-types');
-import defaultImport from 'vmime-types';
+import defaultImport, { lookup, contentType, charsets } from 'vmime-types';
+const namedType: string | false = lookup('json');
+const namedHeader: string | false = contentType('html');
+const namedCharset: string | false = charsets.lookup('text/plain');
+void [namedType, namedHeader, namedCharset];
 const type: string | false = mime.lookup('path/file.json');
 const header: string | false = defaultImport.contentType('json');
 const extension: string | false = mime.extension('application/json');

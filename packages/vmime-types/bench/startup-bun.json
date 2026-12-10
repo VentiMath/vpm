@@ -1,0 +1,421 @@
+{
+  "recordedAt": "2026-12-10T19:17:17.167Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "hashes": {
+    "index.js": "252bb23f23e58badfd23bc90351765369aad6955f98113a00d909fd98a52b59c",
+    "catalog.cjs": "aea7f1ec8d5c476b2ec8fc73369b145f0f2d76ae0461ee84a4986d0438b75031",
+    "header.cjs": "a05401e55115fe5a45e08b496847b441bb0cac02f5bce5b0d5a84a60c590e98a",
+    "package.json": "bbe66063fa4b644da3c3a4671da9c5e2b5524a1f36fb0a9ac535c3e5b9a2d4da",
+    "bench/startup.cjs": "ef3880496670b4fad46c4c909694d3d8e546f14762622fdb92df6260b20ecfbe",
+    "../vmime-db/index.js": "e632be90e922790c7470c21c3b7b6e106cb33796965aa09304429d7b30cb2be4",
+    "../vmime-db/db.json": "96b8a5746867c832ab56743c05e46e73c9facb04879677df0b356f20496cb6cd",
+    "test/fixtures/mime-types-3.0.2/index.js": "7de0cc894fd1d45cc9e4d0b5ad76d00aca6cb04966bed947bdfbf7d710c61c06",
+    "test/fixtures/mime-types-3.0.2/mimeScore.js": "4f5d57657dc1180bd282485edf8bc95ebaecd405bdb405f4c279ab8d51374e43",
+    "../../scripts/mime-types-conformance/package-lock.json": "e974c4e10b75c7b0a8269571566ea35b7285b7b20bd65814f1d2b1c344167e7f"
+  },
+  "methodology": "One first require per fresh process including catalog loading; 20 balanced comparison pairs and 10 identical-upstream control pairs. No process startup time is included. Filesystem caches are warm; no samples are trimmed. These measurements do not include application initialization.",
+  "pairs": [
+    {
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "nanoseconds": 4000166,
+        "pid": 45619
+      },
+      "vpm": {
+        "nanoseconds": 4082957.9999999995,
+        "pid": 45622
+      }
+    },
+    {
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "nanoseconds": 4034917,
+        "pid": 45624
+      },
+      "upstream": {
+        "nanoseconds": 3294750.0000000005,
+        "pid": 45626
+      }
+    },
+    {
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "nanoseconds": 3133874.9999999995,
+        "pid": 45629
+      },
+      "vpm": {
+        "nanoseconds": 3592959.0000000005,
+        "pid": 45631
+      }
+    },
+    {
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "nanoseconds": 3582124.9999999995,
+        "pid": 45633
+      },
+      "upstream": {
+        "nanoseconds": 3329250,
+        "pid": 45636
+      }
+    },
+    {
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "nanoseconds": 3395832.9999999995,
+        "pid": 45638
+      },
+      "vpm": {
+        "nanoseconds": 4083541.9999999995,
+        "pid": 45640
+      }
+    },
+    {
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "nanoseconds": 3371915.9999999986,
+        "pid": 45643
+      },
+      "upstream": {
+        "nanoseconds": 3379791.000000001,
+        "pid": 45645
+      }
+    },
+    {
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "nanoseconds": 3226625.0000000005,
+        "pid": 45647
+      },
+      "vpm": {
+        "nanoseconds": 3629167.0000000005,
+        "pid": 45650
+      }
+    },
+    {
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "nanoseconds": 3833500.000000001,
+        "pid": 45652
+      },
+      "upstream": {
+        "nanoseconds": 3212541.999999999,
+        "pid": 45654
+      }
+    },
+    {
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "nanoseconds": 3648749.9999999986,
+        "pid": 45657
+      },
+      "vpm": {
+        "nanoseconds": 4217958.000000001,
+        "pid": 45659
+      }
+    },
+    {
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "nanoseconds": 3640957.9999999995,
+        "pid": 45661
+      },
+      "upstream": {
+        "nanoseconds": 3376125,
+        "pid": 45663
+      }
+    },
+    {
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "nanoseconds": 3195916.9999999995,
+        "pid": 45666
+      },
+      "vpm": {
+        "nanoseconds": 3449750,
+        "pid": 45668
+      }
+    },
+    {
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "nanoseconds": 3776667,
+        "pid": 45670
+      },
+      "upstream": {
+        "nanoseconds": 3417208.9999999995,
+        "pid": 45673
+      }
+    },
+    {
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "nanoseconds": 3326791.9999999995,
+        "pid": 45675
+      },
+      "vpm": {
+        "nanoseconds": 3736250,
+        "pid": 45677
+      }
+    },
+    {
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "nanoseconds": 3720332.999999999,
+        "pid": 45680
+      },
+      "upstream": {
+        "nanoseconds": 3337291.9999999995,
+        "pid": 45682
+      }
+    },
+    {
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "nanoseconds": 3174749.9999999995,
+        "pid": 45684
+      },
+      "vpm": {
+        "nanoseconds": 4130000.000000001,
+        "pid": 45686
+      }
+    },
+    {
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "nanoseconds": 3469500,
+        "pid": 45689
+      },
+      "upstream": {
+        "nanoseconds": 3131042.000000001,
+        "pid": 45691
+      }
+    },
+    {
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "nanoseconds": 2998459.0000000005,
+        "pid": 45693
+      },
+      "vpm": {
+        "nanoseconds": 3744541.999999999,
+        "pid": 45695
+      }
+    },
+    {
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "nanoseconds": 4059040.9999999986,
+        "pid": 45698
+      },
+      "upstream": {
+        "nanoseconds": 3073125.000000001,
+        "pid": 45700
+      }
+    },
+    {
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "nanoseconds": 3152792,
+        "pid": 45702
+      },
+      "vpm": {
+        "nanoseconds": 3683750,
+        "pid": 45705
+      }
+    },
+    {
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "nanoseconds": 3410582.999999999,
+        "pid": 45707
+      },
+      "upstream": {
+        "nanoseconds": 3062624.9999999986,
+        "pid": 45709
+      }
+    },
+    {
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "nanoseconds": 3047166.000000001,
+        "pid": 45711
+      },
+      "vpm": {
+        "nanoseconds": 3364958.999999999,
+        "pid": 45714
+      }
+    },
+    {
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "nanoseconds": 3387416,
+        "pid": 45716
+      },
+      "upstream": {
+        "nanoseconds": 3468375,
+        "pid": 45718
+      }
+    },
+    {
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "nanoseconds": 3594458.0000000014,
+        "pid": 45721
+      },
+      "vpm": {
+        "nanoseconds": 3143541,
+        "pid": 45723
+      }
+    },
+    {
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "nanoseconds": 3135833.000000002,
+        "pid": 45725
+      },
+      "upstream": {
+        "nanoseconds": 3398541,
+        "pid": 45727
+      }
+    },
+    {
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "nanoseconds": 3276416.9999999986,
+        "pid": 45730
+      },
+      "vpm": {
+        "nanoseconds": 3196291.9999999995,
+        "pid": 45732
+      }
+    },
+    {
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "nanoseconds": 3131666.9999999995,
+        "pid": 45734
+      },
+      "upstream": {
+        "nanoseconds": 3158583,
+        "pid": 45737
+      }
+    },
+    {
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "nanoseconds": 3383208,
+        "pid": 45739
+      },
+      "vpm": {
+        "nanoseconds": 3509832.9999999986,
+        "pid": 45741
+      }
+    },
+    {
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "nanoseconds": 3539875.0000000005,
+        "pid": 45743
+      },
+      "upstream": {
+        "nanoseconds": 3244958.0000000005,
+        "pid": 45746
+      }
+    },
+    {
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "nanoseconds": 3974249.9999999995,
+        "pid": 45748
+      },
+      "vpm": {
+        "nanoseconds": 3101916,
+        "pid": 45750
+      }
+    },
+    {
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "nanoseconds": 3065250,
+        "pid": 45752
+      },
+      "upstream": {
+        "nanoseconds": 3427792,
+        "pid": 45754
+      }
+    }
+  ],
+  "summary": {
+    "upstream_ms": 3.2606875000000004,
+    "vpm_ms": 3.7282914999999996,
+    "median_change_pct": 12.391764658264192,
+    "control_median_change_pct": -2.3898561417380226,
+    "comparison_range_pct": [
+      -0.2330025732361074,
+      32.08187105958908
+    ],
+    "control_range_pct": [
+      -21.94965087752405,
+      10.429133168327498
+    ]
+  }
+}

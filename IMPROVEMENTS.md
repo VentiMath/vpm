@@ -488,7 +488,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vfresh](packages/vfresh) | fresh 3.0.0 | Independent current freshness/precondition/range APIs, strict tags and explicit HTTP compatibility. |
 | [vrange-parser](packages/vrange-parser) | range-parser 2.0.0; legacy 1.2 callers | Independent strict decimal scanner, current status/result API, formatter and stable merging. Explicit legacy entry preserves Express/send contracts. 117 upstream tests plus generated bounds/header checks. [Isolated measurements](packages/vrange-parser/bench/README.md). |
 | [vmime-db](packages/vmime-db) | mime-db 1.54.0 | Immutable records and extension arrays, prototype-free dictionaries, precise types, and a verified data snapshot. |
-| [vmime-types](packages/vmime-types) | mime-types 3.0.2 | Correct charset parameter recognition, immutable mappings, and prepared default Content-Type strings. |
+| [vmime-types](packages/vmime-types) | mime-types 3.0.2 | Independent runtime preserving all 1,239 extension mappings; exact charset parameters, immutable tables, prepared headers and named ESM exports. 47 upstream tests. [Isolated measurements](packages/vmime-types/bench/README.md). |
 | [vsend](packages/vsend) | send 1.2.1 | Strong conditional checks, GET-only ranges, validated option snapshots, and guarded file-stream cleanup. |
 | [vserve-static](packages/vserve-static) | serve-static 2.2.1 | Redirects preserve shared URL caches, configuration is validated and snapshotted at startup, and generated responses clear incompatible headers. |
 | [vcontent-type](packages/vcontent-type) | content-type 3.1.1 | Independent parser, formatter and slice validators; isolated parameter maps, validated inputs and span-based quoted values. |
@@ -3992,27 +3992,24 @@ work; startup measurements and a manual data-update procedure are documented.
 
 ## vmime-types
 
-**Header correctness:** recognizes charset parameter names case-insensitively
-and parses quoted values and escapes. Uppercase `CHARSET=ascii` no longer causes
-a duplicate default; `note="charset"` no longer suppresses a missing default.
-Malformed media types and parameters fall back to upstream's prefix handling,
-since Express 5 passes every `res.set('Content-Type')` value through
-`contentType()`. Shared mappings and exported methods are immutable.
+**Independent runtime:** lookup, table construction and header scanning are now
+written in house, targeting mime-types 3.0.2. The attributed mime-db 1.54.0 data
+is unchanged. All 1,239 preferred extensions and defaults for 2,522 types match
+upstream; integer ranking preserves its current preference and tie order.
 
-**Compatibility and implementation:** preserves all 1,239 extension choices and
-the default charset/extension data from 3.0.2 with database 1.54.0. Scoring runs
-once per candidate, with upstream tie-breaking intact. Default Content-Type
-strings are prepared once. Immutable exports are an
-intentional difference; older MIME package mappings are not the baseline.
+**Preserved correctness improvements:** valid headers recognize whole charset
+parameter names case-insensitively, including quoted values and escapes.
+`CHARSET=ascii` does not cause a duplicate default; `note="charset"` does not
+suppress one. Malformed headers retain the established Express-compatible
+recovery. Tables, extension arrays and exports remain immutable. Native named
+ESM exports now share identity with CommonJS exports.
 
-**Evidence and performance:** nine tests cover every type and extension, 4,000
-generated paths, quoted parameters, invalid syntax, and mutation attempts.
-The integration gate serves static files, `sendFile`, typed responses, and JSON
-through it in Express 5.3.0 on Node and Bun. Content-Type from an
-extension measured about **4.4× faster on Node and 12.3× faster on Bun**;
-parameterized headers were **63–105% slower**, and full-path lookup was **13%
-slower on Node**. These are microbenchmarks, not application throughput results.
-[Full API, validation, benchmarks, and installation](packages/vmime-types/README.md).
+**Evidence:** 47 upstream tests unchanged on Node and Bun; 14 package regressions,
+4,000 generated paths, all mappings and types, 60,000 comparisons per runtime
+against the prior VPM implementation, actual HTTP callers and installed archives.
+[Current isolated benchmarks](packages/vmime-types/bench/README.md) supersede the
+older mixed-process numbers and record parameterized-header and startup costs.
+[API and provenance](packages/vmime-types/README.md). Built, not released.
 
 ## vsend
 

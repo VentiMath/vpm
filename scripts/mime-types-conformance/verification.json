@@ -1,0 +1,67 @@
+{
+  "checkedOn": "2026-12-10",
+  "upstream": "mime-types 3.0.2 / mime-db 1.54.0",
+  "implementation": "independent",
+  "tests": {
+    "upstreamControlNode": 47,
+    "upstreamControlBun": 47,
+    "vpmNode": 47,
+    "vpmBun": 47,
+    "upstreamSkipped": 0,
+    "upstreamAdaptedAssertions": 0,
+    "diagnosticAdapter": "Test-only empty _extensionConflicts list suppresses the upstream non-asserting console diagnostic; assertions unchanged.",
+    "localNode": 14,
+    "localBun": 14,
+    "databaseTestsPerRuntime": 5,
+    "extensionMappings": 1239,
+    "types": 2522,
+    "generatedPaths": 4000,
+    "previousRuntimeDifferential": {
+      "commit": "0bdd348075cd1932a5b6bdb79733412fd33da0ef",
+      "seed": 4291,
+      "headers": 20000,
+      "comparisonsPerRuntime": 60000,
+      "reproduce": "node scripts/mime-types-conformance/previous.cjs (also Bun)"
+    },
+    "httpPerRuntime": 246,
+    "frameworkStartupPerRuntime": 6,
+    "httpArchives": {
+      "packages": 40,
+      "testsPerRuntimePerInstall": 950,
+      "installs": [
+        "npm fresh/ci",
+        "Bun fresh/frozen"
+      ],
+      "runtimes": [
+        "Node 24.22.1",
+        "Bun 1.4.4"
+      ],
+      "upstreamMimeTestsPerRuntimePerInstall": 47,
+      "expressAcceptance": {
+        "node": 1261,
+        "bun": 1255,
+        "existingBunExclusions": 6
+      },
+      "types": "TypeScript 7 installed consumers, including named MIME exports, pass.",
+      "browser": "19 paired debug console/storage observations per installer"
+    },
+    "rootInstall": "Frozen Bun lockfile: 493 installs across 317 packages, unchanged.",
+    "publicTypes": "197 runtime declaration packages compile in NodeNext and bundler modes.",
+    "broaderMediaArchives": "npm/Bun installs pass Node/Bun CommonJS and ESM consumers, exact files/dependencies, TypeScript 7.1.0-beta CJS/ESM without ambient platform types."
+  },
+  "sourceSHA256": {
+    "index.js": "252bb23f23e58badfd23bc90351765369aad6955f98113a00d909fd98a52b59c",
+    "catalog.cjs": "aea7f1ec8d5c476b2ec8fc73369b145f0f2d76ae0461ee84a4986d0438b75031",
+    "header.cjs": "a05401e55115fe5a45e08b496847b441bb0cac02f5bce5b0d5a84a60c590e98a",
+    "package.json": "bbe66063fa4b644da3c3a4671da9c5e2b5524a1f36fb0a9ac535c3e5b9a2d4da"
+  },
+  "benchmarks": [
+    "../../packages/vmime-types/bench/node24-process.json",
+    "../../packages/vmime-types/bench/bun-process.json",
+    "../../packages/vmime-types/bench/startup-node24.json",
+    "../../packages/vmime-types/bench/startup-bun.json"
+  ],
+  "publication": "Built, not released or adopted.",
+  "initialArchiveFailure": "One Node/installed-Bun Express acceptance run received four wrong responses, including unrelated local HTML. All MIME, local HTTP, caller/type and broader archive checks passed. A controlled reproduction established Supertest always dialed IPv4 even for an IPv6 server sharing its port with an IPv4 listener.",
+  "transportRepair": "Separate fixture correction connects using the actual bound family. Both original Express controls and installed VPM acceptance pass; two req.ip expectations use the exact IPv6 client address. See ../express-conformance/transport-verification.json. No retries or exclusions added."
+}
