@@ -73,5 +73,14 @@
       "Bun"
     ]
   },
-  "remainingConcern": "Intermittent wrong responses persist in some Bun full-suite runs. The corrected server leak does not prove the cause of all mismatches. A previous unchanged-upstream mismatch is preserved in parseurl-verification.json. No retry, delay or added exclusion is built into the gate. Full acceptance failures are now aggregated so other archive checks can finish, then fail the whole gate."
+  "remainingConcern": "Intermittent wrong responses persist in some Bun full-suite runs. The corrected server leak does not prove the cause of all mismatches. A previous unchanged-upstream mismatch is preserved in parseurl-verification.json. No retry, delay or added exclusion is built into the gate. Full acceptance failures are now aggregated so other archive checks can finish, then fail the whole gate.",
+  "addressFamilyFollowup": {
+    "checkedOn": "2026-12-10",
+    "initialArchiveResult": "All 950 local regressions, MIME upstream tests, types, debug browser checks and callers passed per runtime/installer; one Node/Bun-installed Express acceptance run had four wrong responses, including an unrelated local application HTML page.",
+    "reproduction": "On this macOS host, a default Node IPv6 wildcard listener successfully shares a port with an IPv4 loopback listener. 127.0.0.1 reaches the unrelated marker; ::1 reaches the expected marker.",
+    "correction": "Disposable Supertest uses the bound server family on both runtimes. Two exact req.ip assertions use ::1 rather than mapped IPv4 in their shared expected-address helper, equally for original Express and VPM.",
+    "regression": "transport.cjs passes on Node 24.22.1 and Bun 1.4.4: original wrong-server response, corrected IPv6, explicit IPv4 and automatic server cleanup.",
+    "finalVerification": "See the current MIME verification record for the completed archive acceptance results.",
+    "limitation": "Explains a reproduced transport defect; does not prove the cause of every historical wrong response."
+  }
 }

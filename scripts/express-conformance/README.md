@@ -82,15 +82,25 @@ before pushing.
 A further December 9 transport check found that Supertest 6.3.4 tests Node's
 private `_handle` before closing its temporary HTTP server. Bun 1.4.4 has no
 `_handle`: a direct probe confirmed the original helper left its server listening
-after the request completed. [dependencies.cjs](dependencies.cjs) copies only
-Supertest into the disposable Bun test installation and changes that one guard
-to the public `server.listening` property. The probe then observes a closed
-server. Both unchanged Express and VPM use that same transport fixture; Node
-keeps its unmodified fixture, and no assertion or exclusion changes. The prior
-intermittent wrong-response failures are retained in the [transport record](transport-verification.json);
-the server leak is established, but causation of every prior mismatch is not.
-Full acceptance failures are retained while remaining archive checks finish;
-any such failure still fails the entire gate. There are no automatic retries.
+after the request completed. [dependencies.cjs](dependencies.cjs) uses the public
+`server.listening` guard on Bun in a disposable Supertest copy.
+
+On December 10 the full archive gate received an unrelated local application's
+HTML in one request. A controlled reproduction established a second transport
+fault: on macOS a default IPv6 listener and an IPv4-only listener can occupy the
+same port, while Supertest always connected to `127.0.0.1`. The fixture now uses
+`::1` for an IPv6 server and `127.0.0.1` for IPv4, equally for upstream and VPM.
+The two upstream `req.ip` cases keep exact address assertions; their shared
+expected-address helper is adjusted from mapped IPv4 to `::1` for this transport.
+No public Express behavior or test exclusion is changed.
+
+`node scripts/express-conformance/transport.cjs` (also Bun) reproduces the wrong
+server with original Supertest, verifies the corrected server, checks explicit
+IPv4 and verifies ephemeral cleanup. The [transport record](transport-verification.json)
+retains the earlier failures and the new evidence. This establishes the address
+mismatch, but cannot identify every older failure retroactively. Full acceptance
+failures still fail the archive gate after the remaining checks finish. No retries
+or delay-based workarounds are built into the gate.
 
 The [route-compiler verification record](path-rewrite-verification.json) adds the
 independent vpath-to-regexp compiler, the CI-discovered redirect/Router diagnostic

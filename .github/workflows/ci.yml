@@ -1398,6 +1398,7 @@ jobs:
       - run: npm --prefix scripts/https-proxy-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/https-proxy-conformance/run.cjs
       - run: npm --prefix scripts/express-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/express-conformance/transport.cjs
       - run: npm --prefix scripts/send-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/ms-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/statuses-conformance/run.cjs --upstream
@@ -2443,6 +2444,7 @@ jobs:
       - run: npm --prefix scripts/https-proxy-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun scripts/https-proxy-conformance/run.cjs
       - run: npm --prefix scripts/express-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun scripts/express-conformance/transport.cjs
       - run: npm --prefix scripts/send-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/ms-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun scripts/statuses-conformance/run.cjs --upstream
