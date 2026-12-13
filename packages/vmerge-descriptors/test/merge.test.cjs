@@ -4,7 +4,8 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { createHash } = require('node:crypto');
 const { resolve } = require('node:path');
-const merge = require('..');
+const entry = process.env.VPM_MERGE_ENTRY || resolve(__dirname, '..');
+const merge = require(entry);
 const upstream = require('./fixtures/merge-descriptors-2.0.0.cjs');
 
 test('unmodified fixture matches its verified source hash', () => {
@@ -163,5 +164,45 @@ test('generated descriptor combinations match upstream for string-only sources',
 });
 
 test('CJS and native ESM expose the same frozen callable default', async () => {
-  const esm = await import('../index.js'); assert.equal(esm.default, merge); assert.equal(Object.isFrozen(merge), true);
+  const esm = await import(require('node:url').pathToFileURL(resolve(entry, 'index.js')).href);
+  assert.equal(esm.default, merge);
+  assert.equal(Object.isFrozen(merge), true);
+});
+
+test('preservation is checked at each key even when earlier definitions create later keys', () => {
+  const later = Symbol('later');
+  const reads = [];
+  const source = new Proxy({ a: 1, [later]: 2 }, {
+    getOwnPropertyDescriptor(object, key) {
+      reads.push(key);
+      return Reflect.getOwnPropertyDescriptor(object, key);
+    },
+  });
+  const target = new Proxy({}, {
+    defineProperty(object, key, descriptor) {
+      if (key === 'a') Object.defineProperty(object, later, { value: 'retained' });
+      return Reflect.defineProperty(object, key, descriptor);
+    },
+  });
+  merge(target, source, false);
+  assert.equal(target[later], 'retained');
+  assert.deepEqual(reads, ['a']);
+});
+
+test('a failed proxy definition stops before reading later keys', () => {
+  const reads = [];
+  const source = new Proxy({ first: 1, stop: 2, last: 3 }, {
+    getOwnPropertyDescriptor(object, key) {
+      reads.push(key);
+      return Reflect.getOwnPropertyDescriptor(object, key);
+    },
+  });
+  const destination = new Proxy({}, {
+    defineProperty(object, key, descriptor) {
+      return key !== 'stop' && Reflect.defineProperty(object, key, descriptor);
+    },
+  });
+  assert.throws(() => merge(destination, source), TypeError);
+  assert.deepEqual(reads, ['first', 'stop']);
+  assert.deepEqual(Reflect.ownKeys(destination), ['first']);
 });

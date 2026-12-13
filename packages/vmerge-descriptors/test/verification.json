@@ -1,0 +1,28 @@
+{
+  "checkedOn": "2026-12-13",
+  "target": "merge-descriptors 2.0.0",
+  "implementation": "independent",
+  "testedOn": [
+    "Node 24.22.1",
+    "Bun 1.4.4"
+  ],
+  "testsPerRuntime": {
+    "local": 19,
+    "upstreamControl": 7,
+    "upstreamOnVpm": 7,
+    "skipped": 0,
+    "generated": 1000
+  },
+  "fixtureAdapter": "Seven original AVA cases mapped to node:assert. Exact native Bun TypeError text for readonly property redefinition is checked for both implementations.",
+  "sourceSHA256": {
+    "index.js": "99a72c5d322267f11df948a6867f44a8dc0284f8286fabca72936a8eb47eb277",
+    "index.d.ts": "f52415ed38bda0f92d8703a362148c5b0f9aa632e3ece8837010400f4f0ae068",
+    "package.json": "a74391b5b6e9ab795847e0c25094b03db8e00bd32fa6e740997d9a9e97b58c9b",
+    "PROVENANCE.json": "89f878abc4f81b1c023237d29b9d0568cd6fea6e6477e209183c7763bf0e823f"
+  },
+  "benchmarks": [
+    "../bench/node24-process.json",
+    "../bench/bun-process.json"
+  ],
+  "publication": "Unreleased"
+}

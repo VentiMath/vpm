@@ -503,7 +503,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vjs-cookie](packages/vjs-cookie) | js-cookie 3.0.8; app 3.0.5 | Independent zero-dependency browser cookie API. Safe prototype-named data, own-only attributes, explicit invalid expiry/control-character rejection, converter/default snapshots and live reads. Unchanged Amplify CookieStorage, native browser path/expiry, types and exact archives verified. [Measurements](packages/vjs-cookie/bench/results/README.md). [Published js-cookie-3.0.8](https://github.com/VentiMath/vpm/releases/tag/js-cookie-3.0.8); public URLs, original-name overrides, source hashes and fresh/frozen installs verified. App adoption remains separate. |
 | [vqs](packages/vqs) | qs 6.17.0 | Zero runtime dependencies, native percent encoding, validated numeric limits, no parameter-limit wraparound, and wide-array serialization without variadic calls. |
 | [vonce](packages/vonce) | once 1.4.0 | Private call state, read-only status, descriptor-safe callback metadata, symbol support, and removal of wrappy. |
-| [vmerge-descriptors](packages/vmerge-descriptors) | merge-descriptors 2.0.0 | Symbol descriptors, explicit object/boolean contracts, and handling of source keys removed during copying. |
+| [vmerge-descriptors](packages/vmerge-descriptors) | merge-descriptors 2.0.0 | Independent runtime with symbol support, ordered proxy operations and live property descriptors. [Benchmarks](packages/vmerge-descriptors/bench/README.md). |
 | [vcookie-signature](packages/vcookie-signature) | cookie-signature 1.2.2 | Independent HMAC implementation, strict base64 validation and fixed-size digest comparison. |
 | [vvary](packages/vvary) | vary 2.0.0; legacy 1.1 callers | Independent current parse/format/append/response APIs plus explicit Express/CORS legacy entry. Header safety, input snapshots, no-op write avoidance and set-based large-list merging. [Isolated measurements](packages/vvary/bench/README.md). |
 | [vcookie](packages/vcookie) | cookie 2.0.2; Express legacy 0.7.2 | Independent current and legacy APIs; isolated maps, single-read attributes, genuine Dates, current expiry bounds and safe integer ages. Complete current upstream suite passes unchanged. [Isolated measurements](packages/vcookie/bench/README.md). |
@@ -4750,11 +4750,10 @@ whitespace-only case is essentially tied. Corrected tab output is timed without
 an upstream speed ratio. These parser measurements do not establish application
 throughput. [Contract, full tables and all six runs](packages/vforwarded/README.md).
 
-## vonce and vmerge-descriptors
+## vonce
 
-`vonce` targets `once` 1.4.0, called by Express's `app.listen()`; it removes the
-`wrappy` 1.0.2 dependency. `vmerge-descriptors` targets 2.0.0, used to build Express
-application functions. Both replacements have zero runtime dependencies.
+`vonce` targets `once` 1.4.0, called by Express's `app.listen()`. It removes the
+`wrappy` 1.0.2 dependency.
 
 **Callback correctness:** upstream's metadata copier can overwrite the wrapper's
 `called`, `value` and strict-error fields. VPM keeps state in closures and exposes
@@ -4766,37 +4765,17 @@ Frozen wrappers still execute. Prototype installation remains an explicit opt-in
 and refuses conflicting own methods. Mutable wrapper state, reset attempts,
 metadata getter timing and descriptor flattening intentionally change.
 
-**Descriptor completeness:** VPM copies own symbol keys, including nonenumerable
-ones, as well as strings. It requires object/function endpoints and boolean
-overwrite values and skips keys removed before their descriptor is read. Getter
-non-execution, descriptor flags and shallow references were already strengths
-of upstream and remain intact. Native errors and proxy effects still apply; a
-failed merge may have already copied earlier properties.
-
-**Verification:** 35 focused tests, including 1,000 generated comparisons for each
-package, pass on Node 24.22.1 and Bun 1.4.0. The shared gate checks real Express startup success/error paths and a symbol
-getter copied into an application. Proxy-order, symbol-snapshot and overlapping
-typed-array regressions protect the optimized enumeration paths. Isolated npm/Bun archives pass Node/Bun CJS/ESM
-consumers and TypeScript 7.1 with no platform ambient declarations.
+The [vonce suite](packages/vonce/README.md) covers callback behavior, including
+1,000 generated comparisons and Express startup success and error paths.
 
 **Initial performance, 2026-10-27:** nine alternating-order samples compare unmodified
 upstream fixtures. `vonce` construction cases take 8.2–11.5× upstream on Node and
 2.6–3.2× on Bun: about 0.48–0.89 µs and 0.21–0.39 µs extra, respectively. Cached
 calls are comparable. Read-only status and safe descriptor copying have a real
-creation cost, though Express creates this callback at startup. `vmerge-descriptors`
-is within about 6% on Bun's nonempty cases; ordinary Node copies take 10–26% more
-time, while the Express-like 50-method function mixin is essentially unchanged.
-Node's empty/skip-only cases take 2.9×/3.5× upstream (36/647 ns extra). These are
-correctness, API and dependency improvements; no blanket performance win is claimed.
+creation cost, though Express creates this callback at startup.
 
-**Enumeration optimization, 2026-10-28:** three fresh processes per runtime now
-compare upstream, exact VPM sources from `7744a9e`, and the optimized source, with
-twelve samples in all six implementation orders. Ordinary callback metadata uses
-enumerable string keys plus a symbol snapshot. Ordinary Node descriptor merges
-use separate name/symbol enumeration; proxies keep one `Reflect.ownKeys` trap,
-and Bun retains native combined enumeration for descriptor merging. Built-in
-`node:util.types.isProxy` makes this distinction without an external dependency.
-Neither callback-state protection nor sequential descriptor semantics changed.
+The October 28 optimization preserves callback state and captures enumerable
+string keys and symbols before copying ordinary metadata.
 
 The original five `vonce` construction cases take **10–30% less time on Node and
 19–37% less on Bun** than previous VPM. Retained wrappers improve **25–35% / 34–37%**;
@@ -4805,17 +4784,20 @@ unchanged. Read-only accessors still carry a real cost: first-run creation plus
 first call takes **451 ns versus 44 ns upstream on Node**, and **215 versus 121 ns
 on Bun**. This reduces, but does not eliminate, the construction gap.
 
-Node descriptor string copies/replacement/function mixins take **7–19% less time**,
-and skipping existing fields **63–65% less**, than previous VPM. String copies are
-now within about **1–9% of upstream** and the function mixin within **1–2%**. The
-accessor/hidden-property case regresses **5–7%** (43 ns in run 1); all-symbol and
-mixed-symbol cases regress **4–11% / 2–8%**. These costs remain documented rather
-than weakening symbol or descriptor handling. Bun's nonempty cases stay within
-about 2% of previous VPM. Both package READMEs link all three full runs and the
-previous source snapshots, alongside their compatibility contracts.
+## vmerge-descriptors
 
-[vonce API and samples](packages/vonce/README.md),
-[vmerge-descriptors API and samples](packages/vmerge-descriptors/README.md).
+The independent 2.0.0 runtime captures own string and symbol keys before any
+write, then reads descriptors one at a time. This preserves getters without
+invoking them, respects overlapping typed-array views and skips keys deleted by
+earlier definitions. A proxy sees one ordered enumeration. With overwrite
+disabled, preserving a destination key also avoids the source descriptor trap.
+
+VPM Express uses this general path for proxy sources and unusual prototype
+chains. Ordinary app creation uses its own specialized copy path.
+[Verification](packages/vmerge-descriptors/README.md) covers seven upstream
+cases, 19 local tests and eight Express startup cases. The
+[process benchmarks](packages/vmerge-descriptors/bench/README.md) measure the
+helper directly.
 
 ## vcookie-signature
 

@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-27",
+  "checkedOn": "2026-12-13",
   "sources": [
     {
       "package": "merge-descriptors",
@@ -11,5 +11,18 @@
       "fixture": "test/fixtures/merge-descriptors-2.0.0.cjs",
       "sha256": "ab8b36ec38b7c0e870e702af942c3f694c9915dbdb63e4d1b1cb774df8ba9d74"
     }
-  ]
+  ],
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Express application mixins with ordered own descriptors, symbol keys and overwrite policies.",
+    "remainingWork": "Combined HTTP release and VentiMath adoption remain separate."
+  },
+  "runtimeCodeSource": "Independent VentiMath runtime using ECMAScript property operations. Upstream code is retained only as test controls.",
+  "upstreamTestFixture": {
+    "url": "https://codeload.github.com/sindresorhus/merge-descriptors/tar.gz/b497f611ec85031e00c2f3cdbb327a550028a7bf",
+    "path": "test.js",
+    "archiveSHA256": "7b21a64becf0acff992ebf7644f26b5aa1549f165cb4696059a5a2a8d8160a18",
+    "fixture": "test/fixtures/upstream-tests.txt",
+    "sha256": "caa0a4f1b82c7f0b699fcca736b65527edb3254b3209555a6b85b3d7d41c6ede"
+  }
 }

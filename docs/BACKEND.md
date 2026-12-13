@@ -22,22 +22,24 @@ The independently implemented HTTP runtime now includes [Express 5.3.0](../packa
 [negotiator 1.1.0](../packages/vnegotiator), [accepts 2.0.0](../packages/vaccepts),
 [range-parser 2.0.0](../packages/vrange-parser), [vary 2.0.0](../packages/vvary),
 [content-disposition 3.1.0](../packages/vcontent-disposition), [cookie 2.0.2](../packages/vcookie),
-[mime-types 3.0.2](../packages/vmime-types) and
-[cookie-signature 1.2.2](../packages/vcookie-signature). Statuses supplies its current API
+[mime-types 3.0.2](../packages/vmime-types),
+[cookie-signature 1.2.2](../packages/vcookie-signature) and
+[merge-descriptors 2.0.0](../packages/vmerge-descriptors). Statuses supplies its current API
 and an explicit 2.0.2 compatibility entry so existing HTTP reason phrases and
 error-constructor names remain stable. HTTP errors preserve strict status/property
 rules and recognize genuine cross-realm Errors. ETag and freshness likewise
 provide explicit legacy entries to preserve existing validators and 304 behavior.
 
-The [current verification record](../scripts/mime-types-conformance/verification.json)
-covers original upstream suites, generated regressions and actual callers.
+The [signed cookie](../packages/vcookie-signature/test/verification.json) and
+[descriptor](../packages/vmerge-descriptors/test/verification.json) records cover
+the original suites and additional regression cases.
 The complete offline integration gate passes 246 HTTP and six Functions Framework
-startup checks on Node and Bun. Forty exact archives pass 950 tests per installed
+startup checks on Node and Bun. Forty exact archives pass 1,007 tests per installed
 runtime, HTTP/callable adapters and TypeScript consumers. Package-specific
 conformance records retain earlier failures, intentional differences and benchmarks.
 
 These HTTP packages remain unreleased. [Functions Framework](../packages/vfunctions-framework)
-and helpers including `vmerge-descriptors` and `vonce` still
+and helpers including `vonce` and `vforwarded` still
 retain upstream runtime. Range parsing and Vary now provide current APIs plus
 explicit legacy adapters for send, Express and CORS.
 Completing those rewrites, packaging a consumer release and verifying app adoption
