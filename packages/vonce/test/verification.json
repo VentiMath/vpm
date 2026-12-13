@@ -1,0 +1,29 @@
+{
+  "checkedOn": "2026-12-13",
+  "target": "once 1.4.0",
+  "implementation": "independent",
+  "testedOn": [
+    "Node 24.22.1",
+    "Bun 1.4.4"
+  ],
+  "testsPerRuntime": {
+    "local": 21,
+    "upstreamControl": 4,
+    "upstreamOnVpm": 4,
+    "skipped": 0,
+    "generated": 1000,
+    "intentionalDifferencesOnVpm": 1
+  },
+  "fixtureAdapter": "All four original tap cases run on both implementations. Three agree. The fourth requires writable onceError upstream. VPM checks precisely that mismatch and separately enforces the read-only property.",
+  "sourceSHA256": {
+    "index.js": "aa5b7045a0eb820214fd92bf5e4d6be2680c8c7b43d6797649d8e2a73f404946",
+    "index.d.ts": "64a8bd4af8a6d80a2c81b05a62acca215619f6a6e777fbe4faf2c4f44f253752",
+    "package.json": "3cc076937d840fb992f1b031a54c2cb4630831951420165abf91ae887a3cdee4",
+    "PROVENANCE.json": "ea72b82b9dfd42f2f88a12a9abbf90bb81862fa0d1edc4eb12cfe99fda6c0ac8"
+  },
+  "benchmarks": [
+    "../bench/node24-process.json",
+    "../bench/bun-process.json"
+  ],
+  "publication": "Unreleased"
+}

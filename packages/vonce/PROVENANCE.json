@@ -1,6 +1,6 @@
 {
   "license": "ISC",
-  "checkedOn": "2026-10-27",
+  "checkedOn": "2026-12-13",
   "sources": [
     {
       "package": "once",
@@ -20,5 +20,18 @@
       "fixture": "test/fixtures/wrappy-1.0.2.cjs",
       "sha256": "153453c4d84a3c2f13589c37055a7daff61d48475dcce554f7eedad15fc7b3e5"
     }
-  ]
+  ],
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Express listen callbacks, strict and ordinary wrappers, metadata, and opt-in Function.prototype methods.",
+    "remainingWork": "Combined HTTP release and VentiMath adoption remain separate."
+  },
+  "runtimeCodeSource": "Independent VentiMath runtime. The once and wrappy fixtures and upstream tests are used only for comparison.",
+  "upstreamTestFixture": {
+    "url": "https://codeload.github.com/isaacs/once/tar.gz/0e614d9f5a7e6f0305c625f6b581f6d80b33b8a6",
+    "path": "test/once.js",
+    "archiveSHA256": "84937ca8526ee65649ff8d17183c24759139e3f028dd3d83f085141e39e6a4a2",
+    "fixture": "test/fixtures/upstream-tests.txt",
+    "sha256": "67c01e291c2882629cbe02038dc809db5bc0c2b3f2142a900f334594bb0b7dd5"
+  }
 }

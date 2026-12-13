@@ -502,7 +502,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vnanoid](packages/vnanoid) | nanoid 6.0.2; app 3.3.11 | Independent secure and non-secure identifiers, platform cryptography, unbiased custom alphabets, explicit invalid-input rejection and independently owned random bytes. Unchanged PostCSS 8.5.8 caller, browser crypto, types and exact archives verified. [Measurements](packages/vnanoid/bench/results/README.md); non-secure generation preserves one fresh draw per symbol with fixed-length caller optimization. [Before/after](packages/vnanoid/bench/non-secure/README.md). Release/adoption remain separate. |
 | [vjs-cookie](packages/vjs-cookie) | js-cookie 3.0.8; app 3.0.5 | Independent zero-dependency browser cookie API. Safe prototype-named data, own-only attributes, explicit invalid expiry/control-character rejection, converter/default snapshots and live reads. Unchanged Amplify CookieStorage, native browser path/expiry, types and exact archives verified. [Measurements](packages/vjs-cookie/bench/results/README.md). [Published js-cookie-3.0.8](https://github.com/VentiMath/vpm/releases/tag/js-cookie-3.0.8); public URLs, original-name overrides, source hashes and fresh/frozen installs verified. App adoption remains separate. |
 | [vqs](packages/vqs) | qs 6.17.0 | Zero runtime dependencies, native percent encoding, validated numeric limits, no parameter-limit wraparound, and wide-array serialization without variadic calls. |
-| [vonce](packages/vonce) | once 1.4.0 | Private call state, read-only status, descriptor-safe callback metadata, symbol support, and removal of wrappy. |
+| [vonce](packages/vonce) | once 1.4.0 | Independent callback wrapper with private state, descriptor-preserving metadata and no wrappy dependency. |
 | [vmerge-descriptors](packages/vmerge-descriptors) | merge-descriptors 2.0.0 | Independent runtime with symbol support, ordered proxy operations and live property descriptors. [Benchmarks](packages/vmerge-descriptors/bench/README.md). |
 | [vcookie-signature](packages/vcookie-signature) | cookie-signature 1.2.2 | Independent HMAC implementation, strict base64 validation and fixed-size digest comparison. |
 | [vvary](packages/vvary) | vary 2.0.0; legacy 1.1 callers | Independent current parse/format/append/response APIs plus explicit Express/CORS legacy entry. Header safety, input snapshots, no-op write avoidance and set-based large-list merging. [Isolated measurements](packages/vvary/bench/README.md). |
@@ -4752,37 +4752,16 @@ throughput. [Contract, full tables and all six runs](packages/vforwarded/README.
 
 ## vonce
 
-`vonce` targets `once` 1.4.0, called by Express's `app.listen()`. It removes the
-`wrappy` 1.0.2 dependency.
+Express supplies the same callback to the listening and error paths. `vonce`
+consumes its callback before invoking it. Reentrancy, a later server error or
+a synchronous exception cannot trigger another call. Frozen wrappers still
+work, and callback decorations cannot spoof the result. Strict wrappers keep
+their original diagnostic even if a caller tries to overwrite `onceError`.
 
-**Callback correctness:** upstream's metadata copier can overwrite the wrapper's
-`called`, `value` and strict-error fields. VPM keeps state in closures and exposes
-read-only status, so decorations cannot suppress a callback or forge its cached
-result. It preserves first-call receivers, arguments, results, synchronous failure,
-reentrancy and Promise identity. Enumerable string and symbol metadata retains
-its descriptors without invoking accessors or treating `__proto__` as a setter.
-Frozen wrappers still execute. Prototype installation remains an explicit opt-in
-and refuses conflicting own methods. Mutable wrapper state, reset attempts,
-metadata getter timing and descriptor flattening intentionally change.
-
-The [vonce suite](packages/vonce/README.md) covers callback behavior, including
-1,000 generated comparisons and Express startup success and error paths.
-
-**Initial performance, 2026-10-27:** nine alternating-order samples compare unmodified
-upstream fixtures. `vonce` construction cases take 8.2–11.5× upstream on Node and
-2.6–3.2× on Bun: about 0.48–0.89 µs and 0.21–0.39 µs extra, respectively. Cached
-calls are comparable. Read-only status and safe descriptor copying have a real
-creation cost, though Express creates this callback at startup.
-
-The October 28 optimization preserves callback state and captures enumerable
-string keys and symbols before copying ordinary metadata.
-
-The original five `vonce` construction cases take **10–30% less time on Node and
-19–37% less on Bun** than previous VPM. Retained wrappers improve **25–35% / 34–37%**;
-100 hidden metadata properties improve about **93% / 92%**. Cached-call code is
-unchanged. Read-only accessors still carry a real cost: first-run creation plus
-first call takes **451 ns versus 44 ns upstream on Node**, and **215 versus 121 ns
-on Bun**. This reduces, but does not eliminate, the construction gap.
+[Verification](packages/vonce/README.md) includes all four original cases,
+the intentional read-only difference and 1,000 generated comparisons.
+[Benchmarks](packages/vonce/bench/README.md) separate construction from cached
+calls. Read-only status accessors have a measurable cost at creation.
 
 ## vmerge-descriptors
 

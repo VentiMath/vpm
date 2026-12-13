@@ -5,7 +5,8 @@ const { readFileSync } = require('node:fs');
 const { createHash } = require('node:crypto');
 const { resolve } = require('node:path');
 const { spawnSync } = require('node:child_process');
-const once = require('..');
+const entry = process.env.VPM_ONCE_ENTRY || resolve(__dirname, '..');
+const once = require(entry);
 const upstream = require('./fixtures/load-once.cjs');
 
 test('unmodified once and wrappy fixtures match verified source hashes', () => {
@@ -161,7 +162,7 @@ test('invalid callbacks are rejected at construction, without coercion', () => {
 });
 
 function child(body) {
-  const file = resolve(__dirname, '..');
+  const file = entry;
   const output = spawnSync(process.execPath, ['-e', "'use strict'; const assert = require('node:assert/strict'); const once = require(" + JSON.stringify(file) + ');\n' + body], { encoding: 'utf8' });
   assert.equal(output.status, 0, output.stderr || output.stdout);
 }
@@ -204,7 +205,53 @@ test('generated ordinary callback invocations agree with upstream', () => {
 });
 
 test('CJS and ESM expose the same callable default and named helpers', async () => {
-  const esm = await import('../index.js');
+  const esm = await import(require('node:url').pathToFileURL(resolve(entry, 'index.js')).href);
   assert.equal(esm.default, once); assert.equal(esm.strict, once.strict); assert.equal(esm.proto, once.proto);
   assert.equal(Object.isFrozen(once), true);
+});
+
+test('entry to a callable proxy consumes the callback before its apply trap', () => {
+  let entered = 0;
+  for (const factory of [once, once.strict]) {
+    const error = new Error('proxy failed');
+    const callback = new Proxy(() => 1, {
+      apply() {
+        entered++;
+        assert.equal(wrapped.called, true);
+        assert.equal(wrapped.value, undefined);
+        if (factory === once) assert.equal(wrapped(), undefined);
+        else assert.throws(wrapped, { message: wrapped.onceError });
+        throw error;
+      },
+    });
+    const wrapped = factory(callback);
+    assert.throws(wrapped, e => e === error);
+    if (factory === once) assert.equal(wrapped(), undefined);
+    else assert.throws(wrapped, { message: wrapped.onceError });
+  }
+  assert.equal(entered, 2);
+});
+
+test('strict repeat errors have a stable read-only message and independent stacks', () => {
+  const wrapped = once.strict(function ready() { return 3; });
+  assert.throws(() => { wrapped.onceError = 'replacement'; }, TypeError);
+  assert.equal(Reflect.deleteProperty(wrapped, 'onceError'), false);
+  assert.equal(wrapped(), 3);
+  let first;
+  assert.throws(wrapped, error => { first = error; return error.message === wrapped.onceError; });
+  assert.throws(wrapped, error => error !== first && error.message === "ready shouldn't be called more than once");
+});
+
+test('proto restores a deleted helper without redefining a locked sibling', () => {
+  child(`
+    once.proto();
+    const installed = Function.prototype.once;
+    Object.defineProperty(Function.prototype, 'once', { configurable: false });
+    delete Function.prototype.onceStrict;
+    once.proto();
+    assert.equal(Function.prototype.once, installed);
+    const fn = (() => 1).onceStrict();
+    assert.equal(fn(), 1);
+    assert.throws(fn);
+  `);
 });

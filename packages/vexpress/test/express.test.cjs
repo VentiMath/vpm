@@ -278,3 +278,21 @@ test('redirect defaults to 302 with no arguments and preserves strict explicit s
     assert.equal((await get('/invalid-status')).status, 500);
   });
 });
+
+test('listen ignores forged callback status and reports successful startup only once', async () => {
+  const calls = [];
+  const onReady = Object.assign(function (error) { calls.push([this, error]); }, {
+    called: true, value: 'skipped', apply: 'decoration',
+  });
+  const server = app().listen(0, '127.0.0.1', onReady);
+  try {
+    await require('node:events').once(server, 'listening');
+    server.emit('error', new Error('late error'));
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0][0], server);
+    // Bun passes null on success. Node omits the error argument.
+    assert.ok(calls[0][1] === undefined || calls[0][1] === null);
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+  }
+});

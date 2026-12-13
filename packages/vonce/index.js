@@ -1,67 +1,71 @@
 'use strict';
-
-// Derived from once (ISC); see LICENSE and PROVENANCE.json.
+// Copyright (c) 2026 VentiMath. ISC licensed.
 const { isProxy } = require('node:util').types;
+
+function decorate(source, target, keys) {
+  for (let i = 0; i < keys.length; i++) {
+    const key = keys[i];
+    if (key === 'onceError' || Object.hasOwn(target, key)) continue;
+    const field = Reflect.getOwnPropertyDescriptor(source, key);
+    if (field?.enumerable) Object.defineProperty(target, key, field);
+  }
+}
+
+function make(pending, strictMode) {
+  if (typeof pending !== 'function') throw new TypeError('callback must be a function');
+
+  let result;
+  function invoke() {
+    const run = pending;
+    if (run !== undefined) {
+      // Consume the callback before user code runs, including a proxy apply trap.
+      // A synchronous throw leaves the result empty and the callback consumed.
+      pending = undefined;
+      result = Reflect.apply(run, this, arguments);
+    } else if (strictMode) {
+      throw new Error(invoke.onceError);
+    }
+    return result;
+  }
+
+  Object.defineProperty(invoke, 'called', { get: () => pending === undefined, enumerable: true });
+  Object.defineProperty(invoke, 'value', { get: () => result, enumerable: true });
+  if (strictMode) {
+    const name = pending.name;
+    const label = typeof name === 'string' && name.length ? name : 'Function wrapped with `once`';
+    Object.defineProperty(invoke, 'onceError', {
+      value: label + " shouldn't be called more than once", enumerable: true,
+    });
+  }
+
+  // A proxy controls its key order. Ordinary callbacks can skip hidden names.
+  if (isProxy(pending)) {
+    decorate(pending, invoke, Reflect.ownKeys(pending));
+  } else {
+    decorate(pending, invoke, Object.keys(pending));
+    decorate(pending, invoke, Object.getOwnPropertySymbols(pending));
+  }
+  return invoke;
+}
+
+function once(callback) { return make(callback, false); }
+function strict(callback) { return make(callback, true); }
+
+function normalMethod() { return once(this); }
+function strictMethod() { return strict(this); }
+
+function proto() {
+  const target = Function.prototype;
+  const missing = Object.create(null);
+  for (const [name, method] of [['once', normalMethod], ['onceStrict', strictMethod]]) {
+    const descriptor = Object.getOwnPropertyDescriptor(target, name);
+    if (!descriptor) missing[name] = { value: method, configurable: true };
+    else if (descriptor.value !== method) throw new TypeError('Function.prototype already has once or onceStrict');
+  }
+  Object.defineProperties(target, missing);
+}
+
 module.exports = once;
 module.exports.strict = strict;
 module.exports.proto = proto;
 Object.freeze(once);
-
-function once(fn) { return wrap(fn, false); }
-function strict(fn) { return wrap(fn, true); }
-
-function wrap(fn, strictMode) {
-  if (typeof fn !== 'function') throw new TypeError('callback must be a function');
-  let called = false;
-  let value;
-  let message;
-  if (strictMode) {
-    const name = fn.name;
-    message = (typeof name === 'string' && name ? name : 'Function wrapped with `once`') + " shouldn't be called more than once";
-  }
-  function wrapped() {
-    if (called) {
-      if (strictMode) throw new Error(message);
-      return value;
-    }
-    called = true;
-    value = Reflect.apply(fn, this, arguments);
-    return value;
-  }
-  Object.defineProperty(wrapped, 'called', { enumerable: true, get() { return called; } });
-  Object.defineProperty(wrapped, 'value', { enumerable: true, get() { return value; } });
-  if (strictMode) Object.defineProperty(wrapped, 'onceError', { enumerable: true, value: message });
-
-  // Copy enumerable decorations without invoking accessors or treating
-  // __proto__ as a setter. State and function-intrinsic properties are reserved.
-  // Ordinary callbacks need only enumerable names, and Node can use its cached
-  // enumeration here. A proxy must keep one ownKeys trap and the original
-  // descriptor-read order. Capture symbols before copying any metadata.
-  const proxy = isProxy(fn);
-  const keys = proxy ? Reflect.ownKeys(fn) : Object.keys(fn);
-  if (!proxy) {
-    const symbols = Object.getOwnPropertySymbols(fn);
-    for (let i = 0; i < symbols.length; i++) keys.push(symbols[i]);
-  }
-  for (const key of keys) {
-    if (key === 'called' || key === 'value' || key === 'onceError' || Object.hasOwn(wrapped, key)) continue;
-    const descriptor = Object.getOwnPropertyDescriptor(fn, key);
-    if (descriptor?.enumerable) Object.defineProperty(wrapped, key, descriptor);
-  }
-  return wrapped;
-}
-
-function onceMethod() { return once(this); }
-function strictMethod() { return strict(this); }
-function proto() {
-  const first = Object.getOwnPropertyDescriptor(Function.prototype, 'once');
-  const second = Object.getOwnPropertyDescriptor(Function.prototype, 'onceStrict');
-  if (first?.value === onceMethod && second?.value === strictMethod) return;
-  if ((first && first.value !== onceMethod) || (second && second.value !== strictMethod)) {
-    throw new TypeError('Function.prototype already has once or onceStrict');
-  }
-  Object.defineProperties(Function.prototype, {
-    once: { value: onceMethod, configurable: true },
-    onceStrict: { value: strictMethod, configurable: true },
-  });
-}
