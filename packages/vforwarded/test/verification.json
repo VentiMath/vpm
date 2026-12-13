@@ -1,0 +1,28 @@
+{
+  "checkedOn": "2026-12-13",
+  "target": "forwarded 0.2.0",
+  "implementation": "independent",
+  "testedOn": [
+    "Node 24.22.1",
+    "Bun 1.4.4"
+  ],
+  "testsPerRuntime": {
+    "local": 19,
+    "upstreamControl": 9,
+    "upstreamOnVpm": 9,
+    "skipped": 0,
+    "generated": 29531
+  },
+  "fixtureAdapter": "All nine original Mocha cases run on both implementations with node:assert/strict and isDeepStrictEqual. The generated count combines 10,000 seeded fields with all 19,531 fields of length zero to six over a five-character alphabet.",
+  "sourceSHA256": {
+    "index.js": "2cefee8742c4f8feb75894b3c6178e9d636e3bef5ca34f55242b66cf775e57ea",
+    "index.d.ts": "27457b30ed71e1f17da81a93f865c6d9a1eae2a68662538ba7bd0fb5187fed02",
+    "package.json": "7ee8216958da0d9601369ce22389fe6fb761f44f5614ce0231f50794d27a4745",
+    "PROVENANCE.json": "ee30d9236956c2cd10de9e6d6375385a13ef391ce94198e00f52826f70d9baad"
+  },
+  "benchmarks": [
+    "../bench/node24-process.json",
+    "../bench/bun-process.json"
+  ],
+  "publication": "Unreleased"
+}

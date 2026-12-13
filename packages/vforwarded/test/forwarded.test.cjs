@@ -4,7 +4,8 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { createHash } = require('node:crypto');
 const { resolve } = require('node:path');
-const forwarded = require('..');
+const entry = process.env.VPM_FORWARDED_ENTRY || resolve(__dirname, '..');
+const forwarded = require(entry);
 const upstream = require('./fixtures/forwarded-0.2.0.cjs');
 const request = header => ({ headers: header === undefined ? {} : { 'x-forwarded-for': header }, socket: { remoteAddress: '127.0.0.1' } });
 const reference = header => ['127.0.0.1', ...header.split(',').map(value => value.replace(/^[ \t]+|[ \t]+$/g, '')).filter(Boolean).reverse()];
@@ -125,7 +126,39 @@ test('10,000 generated headers agree with upstream or the whitespace reference',
 });
 
 test('CJS and ESM expose the same frozen callable export', async () => {
-  const esm = await import('../index.js');
+  const esm = await import(require('node:url').pathToFileURL(resolve(entry, 'index.js')).href);
   assert.equal(esm.default, forwarded);
   assert.equal(Object.isFrozen(forwarded), true);
+});
+
+test('all short combinations of separators, padding and data match a split reference', () => {
+  let checked = 0;
+  function visit(s) {
+    assert.deepEqual(forwarded(request(s)), reference(s), JSON.stringify(s));
+    checked++;
+    if (s.length < 6) for (const c of ['a', 'b', ',', ' ', '\t']) visit(s + c);
+  }
+  visit('');
+  assert.equal(checked, 19531);
+});
+
+test('transport access cannot replace an already observed header', () => {
+  const headers = Object.create(null);
+  headers['x-forwarded-for'] = 'a, b, c';
+  const req = {
+    headers,
+    get socket() {
+      headers['x-forwarded-for'] = 'd, e';
+      return { remoteAddress: 'peer' };
+    },
+  };
+  assert.deepEqual(forwarded(req), ['peer', 'c', 'b', 'a']);
+  assert.deepEqual(forwarded(req), ['peer', 'e', 'd']);
+});
+
+test('invalid fields stop before reading the transport', () => {
+  assert.throws(() => forwarded({
+    headers: { 'x-forwarded-for': false },
+    get socket() { throw new Error('unexpected socket read'); },
+  }), { name: 'TypeError', message: 'x-forwarded-for must be a string' });
 });

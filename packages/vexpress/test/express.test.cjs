@@ -296,3 +296,19 @@ test('listen ignores forged callback status and reports successful startup only 
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+test('req.ip and req.ips stop at the first untrusted hop after blank and tab-padded entries', async () => {
+  const a = app();
+  a.set('trust proxy', ['loopback', '10.0.0.0/8']);
+  a.get('/', (req, res) => res.json({ ip: req.ip, ips: req.ips }));
+  await serve(a, async get => {
+    const headers = { 'X-Forwarded-For': '192.0.2.100, \t198.51.100.7\t, ,\t,\t10.0.0.1' };
+    const response = await get('/', { headers });
+    assert.deepEqual(JSON.parse(response.text), {
+      ip: '198.51.100.7', ips: ['198.51.100.7', '10.0.0.1'],
+    });
+    a.set('trust proxy', false);
+    const direct = await get('/', { headers });
+    assert.deepEqual(JSON.parse(direct.text), { ip: '127.0.0.1', ips: [] });
+  });
+});

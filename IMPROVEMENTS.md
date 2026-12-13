@@ -473,7 +473,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vpath-to-regexp](packages/vpath-to-regexp) | path-to-regexp 8.4.2 | Span-based parsing, isolated compiled tokens, lossless parameter names, less decoding allocation, and validated route configuration. |
 | [vproxy-addr](packages/vproxy-addr) | proxy-addr 2.0.8 | Single-pass candidate parsing, private numeric trust rules, direct mapped-address matching, complete zero prefixes, and strict configuration snapshots. |
 | [vipaddr](packages/vipaddr) | ipaddr.js 1.9.1 / 2.5.0 | Single-pass parsing, bounded integer CIDR matching, isolated address state, direct mapped conversion, and preservation of IPv4-compatible IPv6 bits. |
-| [vforwarded](packages/vforwarded) | forwarded 0.2.0 | Correct tab whitespace, a single output array, snapshotted request fields, own-header lookup, and explicit invalid-input errors. |
+| [vforwarded](packages/vforwarded) | forwarded 0.2.0 | Independent socket-first extraction with single reads, own-header lookup and HTTP space/tab handling. |
 | [vee-first](packages/vee-first) | ee-first 1.1.1 | Once-only event dispatch, registration rollback, and cleanup under reentrant event hooks. |
 | [von-finished](packages/von-finished) | on-finished 2.4.2 | Private callback queues, async resources released after dispatch, and more reliable socket-listener cleanup. |
 | [vparseurl](packages/vparseurl) | parseurl 1.3.3 | Private caches, frozen-request support, cache keys isolated from mutable results, and explicit invalidation. |
@@ -4718,37 +4718,17 @@ on both runtimes. [Full tables, all six runs, API and compatibility](packages/vi
 
 ## vforwarded
 
-**Consumer and baseline:** `forwarded` 0.2.0 is a dependency of `proxy-addr` 2.0.8,
-used by Express 5.3.0 for `req.ip`, `req.ips`, and trust-proxy evaluation. Both
-upstream and VPM have zero runtime dependencies.
+Express reads `req.ip` and `req.ips` through `vproxy-addr`. The parser reads
+the own, lowercase header once and chooses the socket before falling back to
+the connection. It skips empty entries, trims HTTP spaces and tabs, and keeps
+opaque text inside each entry. A single entry goes straight into the result.
+For longer lists only the header entries are reversed in place. The caller
+decides which hops to trust.
 
-**Behavior:** VPM trims HTTP spaces and tabs, skips empty entries, and preserves
-socket-first/reverse-header order. It snapshots request fields, avoids upstream’s
-double read of a present socket, ignores inherited header values, and rejects
-nonstring header/address values without coercion. Undefined socket addresses,
-opaque address text, mutable fresh arrays, frozen requests, and legacy connection
-fallback remain supported. IP validity and proxy trust remain the caller’s job.
-Tab handling, inherited headers, accessor read counts, and malformed-input errors
-are intentional compatibility changes, documented with the package API.
-
-**Implementation and verification:** native comma searches skip complete tokens;
-a single result array replaces a temporary list and concatenation. Sixteen tests
-include 10,000 generated inputs, long chains, whitespace, getter/proxy behavior,
-and source-integrity checks. Eleven added HTTP checks exercise the actual
-proxy-addr/Express path under disabled, unrestricted, hop-count and subnet trust,
-including IPv4-mapped IPv6, tab-separated proxies, untrusted-hop boundaries and
-repeated header lines. npm/Bun archive installations pass CJS/ESM runtime and TypeScript 7 consumers
-without platform ambient declarations.
-
-**Performance, 2026-10-28:** three fresh processes on Node 24.22.1 and Bun 1.4.0,
-with twelve alternating-order samples per case, show one-/two-address parsing
-using **40–62% less time on Node and 16–52% less on Bun**. Missing/empty headers
-use **72–77% / 28–55% less**. Native searches improve the 16 KiB opaque-token case
-by about **78% / 96%**. Bun’s 100-entry chain takes **6–11% more time** (125 ns in
-run 1); its three-entry case varies from 12% faster to 7% slower. Node’s long
-whitespace-only case is essentially tied. Corrected tab output is timed without
-an upstream speed ratio. These parser measurements do not establish application
-throughput. [Contract, full tables and all six runs](packages/vforwarded/README.md).
+[Verification](packages/vforwarded/README.md) covers the original nine cases,
+29,531 generated header strings and a loopback Express trust test.
+[Benchmarks](packages/vforwarded/bench/README.md) cover absent and populated
+headers, short and long chains and the legacy transport fallback.
 
 ## vonce
 

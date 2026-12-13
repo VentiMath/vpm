@@ -370,7 +370,7 @@ try {
       assert.deepEqual(entries.sort(), ['LICENSE', 'README.md', 'PROVENANCE.json', 'index.d.ts', 'index.js', 'regex.cjs', 'package.json'].sort());
     }
     if (name === 'vproxy-addr') {
-      assert.deepEqual(metadata.dependencies, { vforwarded: '0.1.0', vipaddr: '0.1.0' });
+      assert.deepEqual(metadata.dependencies, { vforwarded: '0.2.0', vipaddr: '0.1.0' });
       const entries = run('tar', ['-tzf', packed]).trim().split('\n').filter(file => !file.endsWith('/')).map(file => file.replace(/^package\//, ''));
       assert.deepEqual(entries.sort(), ['LICENSE', 'README.md', 'PROVENANCE.json', 'index.d.ts', 'index.js', 'package.json'].sort());
     }

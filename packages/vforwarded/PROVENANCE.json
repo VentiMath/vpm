@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-28",
+  "checkedOn": "2026-12-13",
   "sources": [
     {
       "package": "forwarded",
@@ -11,5 +11,18 @@
       "fixture": "test/fixtures/forwarded-0.2.0.cjs",
       "sha256": "4ca8df355d325042545f4a522017926ec460fcb836f10174f2c80bbc4d47aa69"
     }
-  ]
+  ],
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Socket-first request address extraction for proxy-addr and Express req.ip and req.ips.",
+    "remainingWork": "Combined HTTP release and VentiMath adoption remain separate."
+  },
+  "runtimeCodeSource": "Independent VentiMath parser using forward field scans and in-place hop ordering. Upstream code is confined to test controls.",
+  "upstreamTestFixture": {
+    "url": "https://codeload.github.com/jshttp/forwarded/tar.gz/93d2f4c185edd14cb023632c0b216a9f08646ff1",
+    "path": "test/test.js",
+    "archiveSHA256": "0696da8b38e3c8fe53256e3bfbd08cf6d7c06565988900ce3333de28d8793754",
+    "fixture": "test/fixtures/upstream-tests.txt",
+    "sha256": "5cec3ef54020939494752ee93ab0f452c6be2e1e510afbc07ab58253e568737b"
+  }
 }
