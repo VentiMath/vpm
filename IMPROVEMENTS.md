@@ -504,7 +504,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vqs](packages/vqs) | qs 6.17.0 | Zero runtime dependencies, native percent encoding, validated numeric limits, no parameter-limit wraparound, and wide-array serialization without variadic calls. |
 | [vonce](packages/vonce) | once 1.4.0 | Private call state, read-only status, descriptor-safe callback metadata, symbol support, and removal of wrappy. |
 | [vmerge-descriptors](packages/vmerge-descriptors) | merge-descriptors 2.0.0 | Symbol descriptors, explicit object/boolean contracts, and handling of source keys removed during copying. |
-| [vcookie-signature](packages/vcookie-signature) | cookie-signature 1.2.2 | Compatible HMAC signatures, fixed-size timing-safe verification buffers, early malformed-input rejection, and self-contained key types. |
+| [vcookie-signature](packages/vcookie-signature) | cookie-signature 1.2.2 | Independent HMAC implementation, strict base64 validation and fixed-size digest comparison. |
 | [vvary](packages/vvary) | vary 2.0.0; legacy 1.1 callers | Independent current parse/format/append/response APIs plus explicit Express/CORS legacy entry. Header safety, input snapshots, no-op write avoidance and set-based large-list merging. [Isolated measurements](packages/vvary/bench/README.md). |
 | [vcookie](packages/vcookie) | cookie 2.0.2; Express legacy 0.7.2 | Independent current and legacy APIs; isolated maps, single-read attributes, genuine Dates, current expiry bounds and safe integer ages. Complete current upstream suite passes unchanged. [Isolated measurements](packages/vcookie/bench/README.md). |
 | [vcontent-disposition](packages/vcontent-disposition) | content-disposition 3.1.0; Express 5.3.0 caller | Independent parser and formatter; current extended-key normalization, isolated maps, single-read options and duplicate-name safeguards. Full upstream acceptance with five documented expectation changes. [Isolated measurements](packages/vcontent-disposition/bench/README.md). |
@@ -4819,50 +4819,17 @@ previous source snapshots, alongside their compatibility contracts.
 
 ## vcookie-signature
 
-**Consumer and baseline:** Express 5.3.0 uses `cookie-signature` 1.2.2 to sign
-cookies before `vcookie` serializes their attributes. `vcookie-signature` keeps
-its `sign(value, secret)` / `unsign(input, secret)` contract, HMAC-SHA256 algorithm,
-standard unpadded base64 format, and string-or-false verification result.
-Both versions have zero external runtime dependencies.
+The independent 1.2.2 implementation keeps the Express signed-cookie format,
+including Unicode, dots, binary keys and valid empty strings. It validates
+the 43-character base64 suffix, including the padding bits, before decoding.
+Both correct and incorrect canonical tags use native timing-safe comparison
+of two 32-byte digests. Payload hashing still scales with input length.
 
-**Verified changes:** verification compares only the 43-byte encoded signature
-using native `timingSafeEqual`, avoiding upstream's two comparison buffers that
-include the entire payload. Public format failures reject before payload hashing;
-invalid key configuration still throws. Exact encoded bytes preserve rejection
-of padding, base64 aliases, nonzero padding bits and Unicode truncation attempts.
-Signing slices the known padding character instead of using a regex. Genuine
-CryptoKeys pass through `KeyObject.from`; host restrictions/deprecations on
-non-extractable conversion still apply. Exports are frozen and structural key
-types compile without Node/DOM declarations. Upstream already compares safely;
-this is an allocation/efficiency improvement, not stronger cryptography.
-
-**Evidence:** 12 focused tests include an RFC 4231 known-answer vector, 1,000
-generated values, cross-verification with unmodified upstream, signature/payload
-tampering, malformed input, native keys and offsets, CJS/ESM, and instrumentation
-confirming 43-byte comparison buffers for both matches and mismatches. Real
-Express signed-cookie bytes are checked against an unaliased fixture, and HTTP
-verification rejects tampering and padding.
-
-**Measurements:** macOS arm64, Node 24.22.1 / Bun 1.4.0, 2026-10-27, nine
-alternating-order samples. Median nanoseconds per call:
-
-| Case | Node upstream → VPM | Bun upstream → VPM |
-| --- | ---: | ---: |
-| Sign short, string key | 1,532 → 1,479 | 827 → 779 |
-| Verify short, string key | 1,779 → 1,664 | 1,123 → 1,005 |
-| Verify Unicode | 1,994 → 1,762 | 1,143 → 1,106 |
-| Verify 4 KiB | 6,092 → 3,534 | 5,110 → 3,314 |
-| Verify 64 KiB stress case | 93,251 → 31,682 | 58,539 → 35,487 |
-
-Short verification takes about **6% / 11% less time**, and 4 KiB verification
-**42% / 35% less**. Node KeyObject signing is effectively tied. Large malformed
-inputs benefit from skipping payload work; 64 KiB cases are stress inputs, not
-representative browser cookies. No application throughput gain is established.
-
-[API, limitations and all cases](packages/vcookie-signature/README.md),
-[Node samples](packages/vcookie-signature/bench/node24.json),
-[Bun samples](packages/vcookie-signature/bench/bun14.json),
-[provenance](packages/vcookie-signature/PROVENANCE.json).
+[Tests and compatibility](packages/vcookie-signature/README.md) cover the five
+original cases, 1,000 generated comparisons, a known-answer HMAC vector,
+mutable keys, alias rejection and both package entry styles.
+[Isolated benchmarks](packages/vcookie-signature/bench/README.md) compare the
+actual upstream 1.2.2 implementation with VPM in separate processes.
 
 ## vvary
 

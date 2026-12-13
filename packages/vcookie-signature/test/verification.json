@@ -1,0 +1,28 @@
+{
+  "checkedOn": "2026-12-13",
+  "target": "cookie-signature 1.2.2",
+  "implementation": "independent",
+  "testedOn": [
+    "Node 24.22.1",
+    "Bun 1.4.4"
+  ],
+  "testsPerRuntime": {
+    "local": 14,
+    "upstreamControl": 5,
+    "upstreamOnVpm": 5,
+    "skipped": 0,
+    "generated": 1000
+  },
+  "fixtureAdapter": "Original five synchronous Mocha cases in a disposable realm with should assertions mapped to node:assert.",
+  "sourceSHA256": {
+    "index.js": "cafc0b7c5d8c369d11fcb88ffbe37379a2b48dd4794a79852c374903c289ae83",
+    "index.d.ts": "de63965d9e3453e43d2d3db7aed226fb1be9492e786281b19f6b67d27ba477f9",
+    "package.json": "cf56d30b89c512e38a090b7b01a52f42b17224884d8775280861d307f50841c7",
+    "PROVENANCE.json": "8d977bf9b081aba2c861cfcad1212931d20ab7803f772600d6da203c22569087"
+  },
+  "benchmarks": [
+    "../bench/node24-process.json",
+    "../bench/bun-process.json"
+  ],
+  "publication": "Unreleased"
+}

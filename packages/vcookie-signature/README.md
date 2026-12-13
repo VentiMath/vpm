@@ -1,6 +1,6 @@
 # vcookie-signature
 
-A compatible replacement for `cookie-signature` 1.2.2. Signs and verifies cookie
+An independent implementation of `cookie-signature` 1.2.2. Signs and verifies cookie
 values with native HMAC-SHA256, preserving existing signatures and the familiar
 `sign` / `unsign` API. Zero external runtime dependencies, CommonJS and native
 ESM imports, and self-contained TypeScript declarations.
@@ -22,16 +22,17 @@ or implement sessions. Express adds its own `s:` prefix outside this API.
 
 ## What changes
 
-- Verification compares only the **43-byte encoded signature** with native
+- Verification compares only the **32-byte binary digest** with native
   `crypto.timingSafeEqual`. Upstream reconstructs and UTF-8 encodes two copies
   of the entire `value.signature` for comparison. Payload hashing remains
   proportional to payload size; comparison buffers no longer are.
-- Missing delimiters, wrong signature lengths, and non-ASCII signature text
+- Missing delimiters, wrong lengths, noncanonical padding bits and invalid characters
   reject before hashing the payload. Invalid argument/key configuration still
   throws even when the signed input is malformed.
-- Exact encoded-byte comparison preserves rejection of padded base64, URL-safe
-  substitutions and nonzero padding bits. It never relies on permissive base64
-  decoding or truncates Unicode characters into matching ASCII bytes.
+- Before base64 decoding, a fixed-length check enforces the standard alphabet
+  and the two zero padding bits in the last character. The decoder alone would
+  accept whitespace and URL-safe aliases. Unicode input cannot be silently
+  truncated to matching bytes.
 - Signing removes SHA-256's known single padding character with `slice`, avoiding
   a general-purpose regular-expression replacement.
 - The exports are frozen, so replacing the public `sign` property cannot change
@@ -55,90 +56,39 @@ belongs to the caller.
 
 Genuine CryptoKeys are converted through `KeyObject.from` instead of passed
 directly to the deprecated `createHmac` overload. Non-extractable CryptoKey
-conversion follows the host runtime's policy; Node 24.22.1 and Bun 1.4.0 currently
+conversion follows the host runtime's policy; Node 24.22.1 and Bun 1.4.4 currently
 accept it with a deprecation warning. String, byte and KeyObject inputs avoid
 that path. Keys and results are not cached. TypeScript key interfaces are
 structural descriptions; native crypto remains responsible for authenticity.
 
 ## Verification
 
-12 focused tests include an independent
-[RFC 4231 HMAC-SHA256 vector](https://www.rfc-editor.org/rfc/rfc4231.html#section-4.2),
-1,000 generated values, upstream cross-verification, tampering at every signature
-position, malformed/base64 alias rejection, Unicode truncation attempts, empty
-and dotted values, byte-view offsets, cross-realm arrays, native key objects,
-invalid keys and CJS/ESM exports. An instrumented test verifies that valid-format
-matches and mismatches both reach native `timingSafeEqual` with 43-byte buffers,
-including a 100,000-character value.
+The five [upstream cases](test/fixtures/upstream-tests.txt) run against both
+the original package and VPM. A test-only adapter supplies the original Mocha
+and should assertions in a separate realm. Fourteen additional tests check an
+[RFC 4231 vector](https://www.rfc-editor.org/rfc/rfc4231.html#section-4.2),
+1,000 generated cases, every signature position and final character, mutable
+keys, byte offsets, malformed input, native key types and CJS/ESM identity.
+Instrumentation checks that both matches and mismatches compare exactly 32
+bytes even for a 100,000-character payload.
 
-The shared gate aliases Express's signing calls to VPM and verifies real HTTP
-cookies, including tampered and padded signatures, through Express 5.3.0,
-Functions Framework 5.0.2 and Firebase Functions 7.4.0 on Node and Bun. Signature expectations
-also use an unaliased upstream fixture. Packed archives install under npm and
-Bun, pass Node/Bun CJS/ESM checks, and compile with strict TypeScript 7.1 without
-Node, Undici or DOM ambient types.
+The HTTP archive tests run these cases through npm and Bun installations.
+The shared integration suite compares actual Express signed Set-Cookie output
+with the pinned upstream signer.
 
 ```sh
 node --test packages/vcookie-signature/test/*.test.cjs
-bun test packages/vcookie-signature/test
-bun run typecheck
-node scripts/integration.cjs
-bun scripts/integration.cjs
-node scripts/check-media-archives.cjs
+bun test packages/vcookie-signature/test/*.test.cjs
 ```
 
-Current shared coverage is recorded in the [central integration gate description](../../IMPROVEMENTS.md#the-integration-gate).
-
-## Benchmarks
-
-Recorded 2026-10-27 on macOS arm64 with Node 24.22.1 and Bun 1.4.0, against the
-unmodified 1.2.2 fixture. Nine alternating-order samples, equal-output checks,
-whole-corpus and per-case warmup, and consumed results. Medians are nanoseconds
-per call; lower is better. Ordinary cases use 10,000 calls per sample, 4 KiB
-cases 5,000 and 64 KiB cases 1,000.
-
-Short verification takes about **6% less time on Node and 11% less on Bun**;
-4 KiB verification takes **42% / 35% less**. Short signing improvements are
-smaller, and Node KeyObject signing is effectively tied. The 64 KiB inputs are
-stress cases, not representative browser cookie sizes. Large malformed inputs
-show the effect of skipping payload work, not normal authentication throughput.
-These are microbenchmarks; no application speedup is established.
-
-| Case | Node upstream → VPM | Bun upstream → VPM |
-| --- | ---: | ---: |
-| sign short, string key | 1532 → 1479 | 827 → 779 |
-| sign short, KeyObject | 1476 → 1479 | 693 → 608 |
-| sign Unicode | 1600 → 1523 | 812 → 720 |
-| sign 4 KiB | 3357 → 3309 | 3056 → 2982 |
-| verify short, string key | 1779 → 1664 | 1123 → 1005 |
-| verify short, KeyObject | 1747 → 1686 | 1002 → 878 |
-| verify Unicode | 1994 → 1762 | 1143 → 1106 |
-| verify 4 KiB | 6092 → 3534 | 5110 → 3314 |
-| verify 64 KiB | 93251 → 31682 | 58539 → 35487 |
-| reject wrong key | 1886 → 1726 | 1085 → 1011 |
-| reject malformed short | 2074 → 1204 | 1079 → 416 |
-| reject malformed 64 KiB | 88761 → 937 | 57116 → 388 |
-
-[Harness](bench/compare.cjs), [Node samples](bench/node24.json) and
-[Bun samples](bench/bun14.json) include hashes, runtime versions, all samples,
-counts and checksums. Reproduce sequentially from the repository root:
-
-```sh
-OUTPUT=/tmp/vcookie-signature-node.json node packages/vcookie-signature/bench/compare.cjs
-OUTPUT=/tmp/vcookie-signature-bun.json bun packages/vcookie-signature/bench/compare.cjs
-```
+[Benchmark results and controls](bench/README.md) cover signing, verification
+and rejection. See the [verification record](test/verification.json).
 
 ## Distribution and provenance
 
-VPM packages currently install from the workspace or packed archives; this change
-does not publish to npm or alter application installations. Run `bun pm pack
---ignore-scripts` in `packages/vcookie-signature`, then install the resulting archive with npm
-or Bun. Archives contain only source, declarations, metadata, README, license and
-provenance. Test fixtures and benchmarks stay in the repository.
-
-Derived from [`cookie-signature`](https://www.npmjs.com/package/cookie-signature) under MIT; original copyright notices are retained in
-[LICENSE](LICENSE). [Provenance](PROVENANCE.json) records the exact release commit,
-registry archive integrity and SHA-256 fixture hash. The archive was verified
-against npm's SHA-512 integrity before extracting the unmodified comparison
-fixture; its license is also retained beside it. No upstream development
-dependencies are installed by this package.
+The package is available in the workspace and as a local archive via
+`bun pm pack --ignore-scripts`. A combined HTTP release is pending.
+The independent runtime uses only platform modules. [Provenance](PROVENANCE.json)
+records the upstream package, source revision and fixture hashes. The original
+source and test suite are comparison fixtures excluded from the archive.
+MIT license and attribution are retained in [LICENSE](LICENSE).

@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-27",
+  "checkedOn": "2026-12-13",
   "sources": [
     {
       "package": "cookie-signature",
@@ -11,5 +11,18 @@
       "fixture": "test/fixtures/cookie-signature-1.2.2.cjs",
       "sha256": "6e749929d9d289d7ee635eeff67cbdf6f11c2859bc867f576b164a1fe54e6cb4"
     }
-  ]
+  ],
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Express signed-cookie wire format, native HMAC keys and canonical verification.",
+    "remainingWork": "Combined HTTP release and VentiMath adoption remain separate."
+  },
+  "runtimeCodeSource": "VentiMath runtime using native crypto and strict base64 validation. Upstream code is retained only as test controls.",
+  "upstreamTestFixture": {
+    "url": "https://codeload.github.com/tj/node-cookie-signature/tar.gz/b7bd4cb9500bfa5e696143f51d61e5f24f7a625d",
+    "path": "test/index.js",
+    "archiveSHA256": "84ba2f05228cc12557976c8d0b66a500d4b2486dd0b091698fb793886806d468",
+    "fixture": "test/fixtures/upstream-tests.txt",
+    "sha256": "d0338eac91338c1a3d4aaeeab355498356d5040cd4a9ed65a2016d25e1712dea"
+  }
 }

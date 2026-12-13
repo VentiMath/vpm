@@ -5,7 +5,8 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const signature = require('..');
+const entry = process.env.VPM_SIGNATURE_ENTRY || path.resolve(__dirname, '..');
+const signature = require(entry);
 const upstream = require('./fixtures/cookie-signature-1.2.2.cjs');
 const secret = 'test-only-secret';
 
@@ -122,13 +123,13 @@ test('all canonical signatures compare fixed-size signatures through native timi
     } };
     return require(name);
   } };
-  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '../index.js'), 'utf8'), context);
+  vm.runInNewContext(fs.readFileSync(path.join(entry, 'index.js'), 'utf8'), context);
   const value = 'x'.repeat(100000);
   const signed = exports.sign(value, secret);
   assert.equal(exports.unsign(signed, secret), value);
   assert.equal(exports.unsign(signed, 'wrong'), false);
   assert.equal(exports.unsign('invalid', secret), false);
-  assert.deepEqual(calls, [[43, 43], [43, 43]]);
+  assert.deepEqual(calls, [[32, 32], [32, 32]]);
 });
 
 test('deterministic generated values retain upstream signatures and verification results', () => {
@@ -147,7 +148,32 @@ test('deterministic generated values retain upstream signatures and verification
 });
 
 test('CJS and ESM expose the same immutable functions', async () => {
-  const esm = await import('../index.js');
+  const esm = await import(require('node:url').pathToFileURL(path.join(entry, 'index.js')).href);
   assert.equal(esm.sign, signature.sign); assert.equal(esm.unsign, signature.unsign);
   assert.equal(esm.default, signature); assert.equal(Object.isFrozen(signature), true);
+});
+
+test('only canonical final characters reach native binary comparison', () => {
+  const secret = 'test-key';
+  const signed = signature.sign('a.b.雪', secret);
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  for (const c of alphabet) {
+    const attempt = signed.slice(0, -1) + c;
+    assert.equal(signature.unsign(attempt, secret), c === signed.at(-1) ? 'a.b.雪' : false);
+  }
+  const seen = new Set();
+  for (let i = 0; i < 512; i++) {
+    const value = String(i), sample = upstream.sign(value, secret);
+    seen.add(sample.at(-1));
+    assert.equal(signature.unsign(sample, secret), value);
+  }
+  assert.equal(seen.size, 16);
+});
+
+test('verification reads the current key bytes on every call', () => {
+  const bytes = Buffer.from('a test key');
+  const old = signature.sign('payload', bytes);
+  bytes[0] ^= 1;
+  assert.equal(signature.unsign(old, bytes), false);
+  assert.equal(signature.sign('payload', bytes), upstream.sign('payload', bytes));
 });
