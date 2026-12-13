@@ -96,7 +96,9 @@ No public Express behavior or test exclusion is changed.
 
 `node scripts/express-conformance/transport.cjs` (also Bun) reproduces the wrong
 server with original Supertest, verifies the corrected server, checks explicit
-IPv4 and verifies ephemeral cleanup. The [transport record](transport-verification.json)
+IPv4 and verifies ephemeral cleanup. The two servers bind to `127.0.0.1` and
+`::1` explicitly, since an IPv6 wildcard can claim the IPv4 port on Bun/Linux.
+The [transport record](transport-verification.json)
 retains the earlier failures and the new evidence. This establishes the address
 mismatch, but cannot identify every older failure retroactively. Full acceptance
 failures still fail the archive gate after the remaining checks finish. No retries

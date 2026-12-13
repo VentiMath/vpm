@@ -13,7 +13,9 @@ async function run() {
   const target = http.createServer((request, response) => response.end('expected IPv6'));
   try {
     foreign.listen(0, '127.0.0.1'); await once(foreign, 'listening');
-    target.listen({ port: foreign.address().port, host: '::', ipv6Only: true });
+    // Wildcard IPv6 can also claim IPv4 on Bun/Linux. Distinct loopback
+    // addresses exercise the same wrong-family request without that ambiguity.
+    target.listen(foreign.address().port, '::1');
     await once(target, 'listening');
     assert.equal(target.address().family, 'IPv6');
     assert.equal((await original(target).get('/')).text, 'unrelated IPv4');
