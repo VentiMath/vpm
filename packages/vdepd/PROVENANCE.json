@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-28",
+  "checkedOn": "2026-12-14",
   "source": {
     "package": "depd",
     "version": "2.0.0",
@@ -28,7 +28,68 @@
       "file": "test/fixtures/upstream.browserify.js.txt",
       "upstreamPath": "test/browserify.js",
       "sha256": "01b315a97698e5bc1ad7bab39f48ef65c20203cd025e60d3637847ceb9ea6b64"
+    },
+    {
+      "file": "test/fixtures/upstream/fixtures/libs/cool.js.txt",
+      "upstreamPath": "test/fixtures/libs/cool.js",
+      "sha256": "0ef6f2313fb346d13b01a618d4888e344628bb8e456d5ebf3fdaf2fb384f5162"
+    },
+    {
+      "file": "test/fixtures/upstream/fixtures/libs/index.js.txt",
+      "upstreamPath": "test/fixtures/libs/index.js",
+      "sha256": "04ae679eb5e8f8b168c9077586d04b314b9d31e557540cf2d1f8bfd89af888cc"
+    },
+    {
+      "file": "test/fixtures/upstream/fixtures/libs/multi.js.txt",
+      "upstreamPath": "test/fixtures/libs/multi.js",
+      "sha256": "6f03f45cbb3bcad5dc069aaf024676f5434d4b0b79e8ce4c8402858c1ec2a667"
+    },
+    {
+      "file": "test/fixtures/upstream/fixtures/libs/my.js.txt",
+      "upstreamPath": "test/fixtures/libs/my.js",
+      "sha256": "e6d1011a47c0c0d6207a0aec9ec1e7071abe5bbf04f3729c9f6c0a32847453f0"
+    },
+    {
+      "file": "test/fixtures/upstream/fixtures/libs/new.js.txt",
+      "upstreamPath": "test/fixtures/libs/new.js",
+      "sha256": "d3924d5a66336a07446b57ef250e42d85ecf5b9d01f560b03bd3af1ccbea7c14"
+    },
+    {
+      "file": "test/fixtures/upstream/fixtures/libs/old.js.txt",
+      "upstreamPath": "test/fixtures/libs/old.js",
+      "sha256": "e421894605c1736a37cd5756a3cd260acb98dc2edeaadbb279bef1107bd705b5"
+    },
+    {
+      "file": "test/fixtures/upstream/fixtures/libs/strict.js.txt",
+      "upstreamPath": "test/fixtures/libs/strict.js",
+      "sha256": "b9cdc99d6782e64c21938e7bb020291e8aa5081a78d076da4bb35a9b48ed2d35"
+    },
+    {
+      "file": "test/fixtures/upstream/fixtures/libs/thing.js.txt",
+      "upstreamPath": "test/fixtures/libs/thing.js",
+      "sha256": "b45a18e01038f827d2693c51f16a06dbea04497eb70b4aabbdfe85dd04df761d"
+    },
+    {
+      "file": "test/fixtures/upstream/fixtures/libs/trace.js.txt",
+      "upstreamPath": "test/fixtures/libs/trace.js",
+      "sha256": "994e083b0ff0fdd4800e5b8297b0da8071653f390d0300d010bb66040dfbbb3c"
+    },
+    {
+      "file": "test/fixtures/upstream/fixtures/script.js.txt",
+      "upstreamPath": "test/fixtures/script.js",
+      "sha256": "4d77650ca50d7c832d59970be6a2bd4423065abacc2654e3deb094e8c1b92498"
+    },
+    {
+      "file": "test/fixtures/upstream/support/capture-stderr.js.txt",
+      "upstreamPath": "test/support/capture-stderr.js",
+      "sha256": "644a0215d6b8a06e7674b107e93192aadc8dfb100e77e990f893699ae4c5a674"
     }
   ],
-  "tests": "Upstream suites retained for contract reference, not run verbatim. Focused tests cover public behavior, parity, and intentional differences; no claim of full upstream-suite equivalence."
+  "tests": "Original Node suite run against both targets with built-in test helpers. Bun has different eval, inferred function and owner labels, recorded in test/upstream.test.cjs. Browserify suite retained for reference. Browser behavior checked separately.",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Direct warnings for Express and Router, function and property wrappers, and a browser entry.",
+    "remainingWork": "Combined HTTP release and VentiMath adoption remain separate."
+  },
+  "runtimeCodeSource": "VPM implementation. The pinned depd sources and helpers are test fixtures only."
 }

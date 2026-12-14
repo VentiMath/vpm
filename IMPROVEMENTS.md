@@ -469,7 +469,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vcors](packages/vcors) | cors 2.8.5 / 2.8.6 | Compiled static policies, isolated RegExp state, once-only callbacks, dynamic denial cache variation, validated headers, coherent preflight framing, and one dependency instead of two. |
 | [vexpress](packages/vexpress) | express 5.3.0 | Entirely VPM dependency tree, exact binary-view responses, coherent framing, validated settings/registration, nonmutating options, once-only view completion, and specialized response paths. |
 | [vrouter](packages/vrouter) | router 2.3.0 | Isolated RegExp state, prototype-safe parameters, atomic handler registration, single-read thenables, and pathname-only dispatch. |
-| [vdepd](packages/vdepd) | depd 2.0.0 | Private warning state, transparent function/constructor wrappers, correct inherited property writes, and safer stack capture. |
+| [vdepd](packages/vdepd) | depd 2.0.0 | Private warning state, transparent function/constructor wrappers, receiver-aware property writes, named function owners and cited eval callers. |
 | [vpath-to-regexp](packages/vpath-to-regexp) | path-to-regexp 8.4.2 | Span-based parsing, isolated compiled tokens, lossless parameter names, less decoding allocation, and validated route configuration. |
 | [vproxy-addr](packages/vproxy-addr) | proxy-addr 2.0.8 | Independent compiler with merged intervals, binary search, direct mapped-address handling and socket-first hop selection. |
 | [vipaddr](packages/vipaddr) | ipaddr.js 1.9.1 / 2.5.0 | Independent network-word implementation with strict validation, isolated address state, indexed CIDR pairs and preserved IPv6 bits. |
@@ -4522,61 +4522,24 @@ replace the historical three-way speed claims. Release/adoption are separate.
 
 ## vdepd
 
-**Caller and dependencies:** replaces `depd` 2.0.0 in Express 5.3.0 redirect
-warnings and router 2.2.0 thenable warnings. Both versions have zero runtime
-dependencies. `vrouter` now incorporates the thenable check directly; the pinned
-upstream fixture retains `is-promise` solely for comparison.
+Independent, dependency-free implementation of **depd 2.0.0**. Express 5.3.0
+uses direct warnings for redirect arguments. Router 2.3.0 uses them for
+promise-like parameters and handlers. Deprecation sites and callers both
+participate in deduplication. The warning policy and history stay private.
 
-**Correctness and implementation:** warning policy and deduplication are private,
-with frozen, detachable public methods. Proxy wrappers remove generated code and
-retain function arity/name, statics, normal construction, classes, native
-constructors and subclasses. Data-property setters create an own property on a
-child instead of changing the prototype's shared value. Property installation
-uses one definition instead of a preliminary conversion followed by wrapping.
-Native Node call-site capture leaves global Error hooks untouched. Short Node
-captures expand when the caller or trace requires more frames. Bun and the older Node
-fallback restore descriptors in `finally` and retain compact frame data.
+The wrapper uses a Proxy to preserve constructors, statics and receivers without
+generating source code. An inherited data write leaves sibling instances alone.
+Function properties report their owner by default, and wrapping avoids reading
+custom name getters. Node retains the enclosing location of anonymous evaluated
+code. Bun's stack capture restores the runtime hooks in a `finally` block.
 
-**Compatibility:** namespace/message warnings, per-deprecation-and-caller
-suppression, environment/process policy snapshots, listener precedence, stderr
-and the browser no-op entry are preserved. Intentional differences include
-strict string namespaces, no mutable underscore internals, standard Error
-constructor identity, corrected prototype writes, and engine-dependent stack
-labels without receiver-type inference. Installed accessors throw for blocked
-receiver writes even through `Reflect.set`. Trace depth is capped at 200. Bun
-still requires mutable data properties for Error hooks and eagerly formats new
-Errors;
-Node 24's native path also works with an immutable throwing formatter. These are
-wrapper and diagnostic improvements, not an application security claim.
-
-**Verification:** 48 package tests on Node 24; 46 on Bun with two V8-specific
-skips. Thirty tests apply the same public contract to upstream and VPM. Tests
-also cover prototype/receiver writes, constructors, metadata, strict namespaces,
-private state, deep callers, throwing capture, hook restoration and browser
-behavior. Original upstream suites are retained as reference, not counted as run.
-The shared HTTP gate exercises Express/router warning behavior. npm/Bun archive installs verify eight-file contents,
-CJS/ESM, browser conditions/bundling, and TypeScript 7 without ambient platform
-types. See [current verification](#current-verification) for shared coverage.
-
-**Performance, 2026-10-28:** three fresh processes each on Node 24.22.1 and
-Bun 1.4.0, with twelve alternating-order samples per case and matching source
-hashes. Function-wrapper creation takes **39–40% less time on both runtimes**;
-property-wrapper creation takes **48% less on Node and 17–20% less on Bun**.
-Suppressed direct warnings take **24–25% less on Node** and are approximately
-unchanged on Bun. Already-warned direct calls improve **18–19% on Bun**, but take
-**1–7% more on Node**, up to 0.54 µs extra. First plain stderr output including
-factory creation improves **12–13% / 5–7%**.
-
-The constructor-preserving Proxy makes suppressed wrapped calls **10–14% slower
-on Node** (up to 7.4 ns extra) and **6.3–7.4× on Bun** (up to 99.2 ns extra).
-First event delivery including factory creation takes **10–12% more on Node**
-(up to 2.83 µs); Bun factory creation takes **9–10% more** (up to 0.35 µs).
-Already-warned wrapped function calls vary up to 4% slower on Node (0.35 µs).
-Express/router use direct warnings rather than wrappers; normal nondeprecated
-calls do not enter this warning path. These are diagnostic microbenchmarks,
-with stderr captured in memory, not HTTP throughput measurements.
-
-[API, compatibility and full benchmark evidence](packages/vdepd/README.md).
+[Verification](packages/vdepd/test/verification.json) includes both controls,
+all 89 upstream Node cases per target and the documented Bun stack differences.
+Repeated direct calls took 8.5% less time on Node and 14.6% less on Bun.
+Factory time increased 7.5% and 10.4% respectively. Suppressed function
+calls cost 92 ns versus 15 ns on Bun due to the constructor-preserving Proxy.
+See the [package contract](packages/vdepd/README.md) and
+[isolated measurements](packages/vdepd/bench/README.md).
 
 ## vpath-to-regexp
 

@@ -1,0 +1,38 @@
+{
+  "checkedOn": "2026-12-14",
+  "target": "depd 2.0.0",
+  "implementation": "independent",
+  "testedOn": [
+    "Node 24.22.1",
+    "Bun 1.4.4"
+  ],
+  "checksPerRuntime": {
+    "node": {
+      "local": 52,
+      "skipped": 0
+    },
+    "bun": {
+      "local": 50,
+      "skipped": 2
+    },
+    "upstreamControl": 89,
+    "upstreamOnVpm": 89
+  },
+  "fixtureAdapter": "Original Node cases in two isolated runners. No behavioral assertion changes on Node. Bun checks its eval URL and anonymous location labels, and the upstream control lacks the function owner. The Browserify suite is reference only.",
+  "runtimeExceptions": "Only V8 supports the immutable-hook and --disallow-code-generation-from-strings probes. Both are skipped on Bun.",
+  "sourceSHA256": {
+    "PROVENANCE.json": "28eb00a6b7ffb4afcfbff7d903b965b7863a432fc34e7693b3b27c925f36310e",
+    "browser.js": "51e5b141260323a2db802f5a7c323ba33a4c129ad515c07d2477812c633631ea",
+    "index.d.ts": "811cb6a107f5ec3eb5a0f014a8142936b9f3811661c29636380a8b0f313d2026",
+    "index.js": "3277a06d343646d33c4306a2785d63cf9488df8c7572caeb69f6149d4deab14d",
+    "package.json": "751d32808ce49b1694a2703298397430d7c351c97d44833c769f5590913bd01c",
+    "test/depd.test.cjs": "cf99546ebe4fa3093f4c83b95dcebf7f6d85ac9f94534b0c445adae32fc4225a",
+    "test/upstream.test.cjs": "023fc10cbce24256a95761e634449336db6c5897b04c1f7c9b32760ad79666b0",
+    "validate.cjs": "2b1d0aca7b18a926b72e17e6b1b591d98b0ebeeadf1ca499f94eee62560fce77"
+  },
+  "benchmarks": [
+    "../bench/node24-process.json",
+    "../bench/bun-process.json"
+  ],
+  "publication": "Unreleased"
+}

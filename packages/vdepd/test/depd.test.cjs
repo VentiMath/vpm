@@ -5,7 +5,8 @@ const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
-const depd = require('..');
+const entry = process.env.VPM_DEPD_ENTRY || path.resolve(__dirname, '..');
+const depd = require(entry);
 const upstream = require('./fixtures/depd-2.0.0.cjs');
 const library = require('./fixtures/library.cjs');
 
@@ -300,7 +301,7 @@ test('warning is marked before listeners run, including when Node listeners thro
   } finally { process.removeListener('deprecation', listener); }
 });
 test('Node native stack capture works with a throwing, immutable Error hook', { skip: !!process.versions.bun || !require('node:util').getCallSites }, () => {
-  const source = `const assert=require('node:assert/strict'); const depd=require(${JSON.stringify(require.resolve('..'))});
+  const source = `const assert=require('node:assert/strict'); const depd=require(${JSON.stringify(require.resolve(entry))});
     const hook=()=>{throw Error('hook called')}; Object.defineProperty(Error,'prepareStackTrace',{value:hook,writable:false,configurable:false});
     Object.defineProperty(Error,'stackTraceLimit',{value:0,writable:false,configurable:false});
     let count=0;process.on('deprecation',e=>{assert.match(e.stack,/deprecated/);count++});
@@ -310,13 +311,13 @@ test('Node native stack capture works with a throwing, immutable Error hook', { 
   assert.equal(result.status, 0, result.stderr);
 });
 test('wrapping works when string code generation is disabled', { skip: !!process.versions.bun }, () => {
-  const source = `const depd=require(${JSON.stringify(require.resolve('..'))}); process.env.NO_DEPRECATION='*'; const f=depd('test').function(function(a){return a+1}); if(f(2)!==3)throw Error('wrong result');`;
+  const source = `const depd=require(${JSON.stringify(require.resolve(entry))}); process.env.NO_DEPRECATION='*'; const f=depd('test').function(function(a){return a+1}); if(f(2)!==3)throw Error('wrong result');`;
   const result = spawnSync(process.execPath, ['--disallow-code-generation-from-strings', '-e', source], { encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
 });
 test('legacy capture restores exact descriptors even when capture throws', () => {
   const source = `const assert=require('node:assert/strict'); const util=require('node:util');util.getCallSites=undefined;
-    const depd=require(${JSON.stringify(require.resolve('..'))}); delete Error.prepareStackTrace;
+    const depd=require(${JSON.stringify(require.resolve(entry))}); delete Error.prepareStackTrace;
     const before=Object.getOwnPropertyDescriptor(Error,'stackTraceLimit'); const original=Error.captureStackTrace;
     Error.captureStackTrace=()=>{throw Error('capture failed')};assert.throws(()=>depd('test'),/capture failed/);
     assert.equal(Object.hasOwn(Error,'prepareStackTrace'),false);assert.deepEqual(Object.getOwnPropertyDescriptor(Error,'stackTraceLimit'),before);
@@ -325,18 +326,74 @@ test('legacy capture restores exact descriptors even when capture throws', () =>
   assert.equal(result.status, 0, result.stderr);
 });
 test('browser entry is dependency-free and validates without wrapping or mutation', () => {
-  const browser = require('../browser');
+  const browser = require(path.join(entry, 'browser.js'));
   const warn = browser('test'), fn = x => x, obj = { x: 1 }, before = Object.getOwnPropertyDescriptor(obj, 'x');
   assert.equal(warn('x'), undefined); assert.equal(warn.function(fn), fn);
   warn.property(obj, 'x'); assert.deepEqual(Object.getOwnPropertyDescriptor(obj, 'x'), before);
   assert.throws(() => browser(''), TypeError); assert.throws(() => warn.function(1), TypeError);
   assert.throws(() => warn.property({}, 'x'), TypeError);
-  assert.doesNotMatch(fs.readFileSync(path.join(__dirname, '../browser.js'), 'utf8'), /node:|process\./);
+  assert.doesNotMatch(fs.readFileSync(path.join(entry, 'browser.js'), 'utf8'), /node:|process\./);
 });
 test('vendored comparison and reference files match their provenance hashes', () => {
-  const provenance = require('../PROVENANCE.json');
+  const provenance = require(path.join(entry, 'PROVENANCE.json'));
   for (const fixture of provenance.fixtures) {
     const bytes = fs.readFileSync(path.join(__dirname, '..', fixture.file));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), fixture.sha256, fixture.file);
   }
+});
+
+test('function diagnostics name the owner and do not evaluate name accessors', () => {
+  function Container() {}
+  Container.legacy = 1;
+  const warn = depd('api');
+  warn.property(Container, 'legacy');
+  let reads = 0;
+  const compute = Object.defineProperty(value => value, 'name', {
+    get() { reads++; throw Error('getter called'); },
+  });
+  compute.option = true;
+  warn.property(compute, 'option');
+  const wrapped = warn.function(compute);
+  const messages = events(() => {
+    assert.equal(Container.legacy, 1);
+    assert.equal(compute.option, true);
+    assert.equal(wrapped(123), 123);
+  }).map(event => event.message);
+  assert.equal(reads, 0);
+  assert.deepEqual(messages.slice(0, 2), ['Container.legacy', 'option']);
+  assert.match(messages[2], /^<anonymous@/);
+});
+
+test('ES module default shares the CommonJS entry', async () => {
+  const { pathToFileURL } = require('node:url');
+  assert.equal((await import(pathToFileURL(require.resolve(entry)).href)).default, depd);
+});
+
+test('Express warns once per deprecated redirect argument at each caller', () => {
+  const express = require(process.env.VPM_EXPRESS_ENTRY || '../../vexpress');
+  const end = new Error('stop after the warnings');
+  const res = { location() { throw end; } };
+  const received = events(() => {
+    for (let n = 0; n < 3; n++) {
+      assert.throws(() => express.response.redirect.call(res, '301', null), error => error === end);
+    }
+    assert.throws(() => express.response.redirect.call(res, 301, '/ok'), error => error === end);
+  });
+  assert.deepEqual(received.map(error => [error.namespace, error.message]), [
+    ['express', 'Provide a url argument'], ['express', 'Url must be a string'], ['express', 'Status must be a number'],
+  ]);
+});
+
+test('an accessor stack depth is never called by the capture adapter', () => {
+  const source = `
+    const assert = require('node:assert/strict');
+    const depd = require(${JSON.stringify(require.resolve(entry))});
+    let calls = 0;
+    Object.defineProperty(Error, 'stackTraceLimit', {get() { calls++; return 3; }, configurable: true});
+    if (process.versions.bun) assert.throws(() => depd('test'), /stack hooks/);
+    else depd('test')('direct');
+    assert.equal(calls, 0);
+  `;
+  const result = spawnSync(process.execPath, ['-e', source], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
 });

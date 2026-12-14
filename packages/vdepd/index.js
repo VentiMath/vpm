@@ -39,6 +39,18 @@ function depd(name) {
         expanded = true;
       }
     }
+    // V8 reports an empty script name for evaluated code. Two expressions
+    // can share a line and column but originate in different callers.
+    if (!caller.scriptName) {
+      if (!expanded && (listeners || traced || i + 1 >= stack.length)) {
+        stack = capture();
+        expanded = true;
+      }
+      const originFrame = stack[i + 1];
+      const label = originFrame ? locationKey(originFrame) + ', <anonymous>' : '<anonymous>';
+      caller = { ...caller, scriptName: label };
+      stack[i] = caller;
+    }
     const key = locationKey(depSite) + '\n' + locationKey(caller);
     if (warned.has(key)) return;
     warned.add(key);
@@ -62,7 +74,7 @@ function depd(name) {
 
   deprecate.function = function wrapFunction(fn, message) {
     if (typeof fn !== 'function') throw new TypeError('argument fn must be a function');
-    const site = { ...(capture(3)[1] || unknown), functionName: fn.name };
+    const site = { ...(capture(3)[1] || unknown), functionName: message ? '' : functionLabel(fn) };
     const wrapped = new Proxy(fn, {
       apply(target, receiver, args) {
         warn(message, site);
@@ -78,7 +90,8 @@ function depd(name) {
 
   deprecate.property = function wrapProperty(object, key, message) {
     const descriptor = propertyDescriptor(object, key);
-    const site = { ...(capture(3)[1] || unknown), functionName: String(key) };
+    const owner = !message && typeof object === 'function' ? functionLabel(object) : '';
+    const site = { ...(capture(3)[1] || unknown), functionName: owner ? owner + '.' + String(key) : String(key) };
     const replacement = { configurable: true, enumerable: descriptor.enumerable };
     if ('value' in descriptor) {
       let value = descriptor.value;
@@ -109,6 +122,12 @@ function depd(name) {
   return Object.freeze(deprecate);
 }
 
+function functionLabel(fn) {
+  // Installing a warning must not invoke a user-defined name getter.
+  const name = Object.getOwnPropertyDescriptor(fn, 'name')?.value;
+  return typeof name === 'string' ? name : '';
+}
+
 function contains(list, name) {
   if (!list) return false;
   const lower = name.toLowerCase();
@@ -116,7 +135,7 @@ function contains(list, name) {
 }
 
 function stackDepth() {
-  const limit = Error.stackTraceLimit;
+  const limit = Object.getOwnPropertyDescriptor(Error, 'stackTraceLimit')?.value;
   return typeof limit === 'number' && !Number.isNaN(limit) ? Math.min(200, Math.max(10, Math.trunc(limit))) : 10;
 }
 function capture(maxDepth) {

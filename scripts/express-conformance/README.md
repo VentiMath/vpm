@@ -174,7 +174,7 @@ the local Express failures as well as passing controls. Install
 
 ## Listener and proxy coverage (2026-12-13)
 
-The 40-archive check runs 1,429 tests across 50 files for each combination of
+The 40-archive check initially ran 1,429 tests across 50 files for each combination of
 installer (npm or Bun) and runtime (Node 24 or Bun). It resolves `vonce` through
 the installed `vexpress` package, then `vproxy-addr` and its `vforwarded` and
 `vipaddr` dependencies along the same path. All four are included in the
@@ -188,3 +188,12 @@ IPv6, mapped and compatible addresses. The address and proxy suites also
 run their pinned npm controls alongside the VPM cases.
 The installed suite also needs the pinned `scripts/statuses-conformance`
 fixture for the status table comparison.
+
+## Warning coverage (2026-12-14)
+
+The installed check resolves `vdepd` from both Express and Router and confirms
+that they share one module. The suite covers deprecated redirect arguments,
+parameter and handler warnings, and the original 89 cases against each target
+in isolated processes. Only the V8-specific stack-hook and code generation
+checks are skipped on Bun. The package and browser entries also run through
+the [archive gate](../check-media-archives.cjs).

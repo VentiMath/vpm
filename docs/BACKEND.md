@@ -25,8 +25,8 @@ The independently implemented HTTP runtime now includes [Express 5.3.0](../packa
 [mime-types 3.0.2](../packages/vmime-types),
 [cookie-signature 1.2.2](../packages/vcookie-signature),
 [merge-descriptors 2.0.0](../packages/vmerge-descriptors), [once 1.4.0](../packages/vonce),
-[forwarded 0.2.0](../packages/vforwarded), [ipaddr.js 2.5.0](../packages/vipaddr) and
-[proxy-addr 2.0.8](../packages/vproxy-addr). Statuses supplies its current API
+[forwarded 0.2.0](../packages/vforwarded), [ipaddr.js 2.5.0](../packages/vipaddr),
+[proxy-addr 2.0.8](../packages/vproxy-addr) and [depd 2.0.0](../packages/vdepd). Statuses supplies its current API
 and an explicit 2.0.2 compatibility entry so existing HTTP reason phrases and
 error-constructor names remain stable. HTTP errors preserve strict status/property
 rules and recognize genuine cross-realm Errors. ETag and freshness likewise
@@ -36,12 +36,13 @@ The [signed cookie](../packages/vcookie-signature/test/verification.json),
 [descriptor](../packages/vmerge-descriptors/test/verification.json),
 [callback](../packages/vonce/test/verification.json),
 [forwarded address](../packages/vforwarded/test/verification.json),
-[IP address](../packages/vipaddr/test/verification.json) and
-[proxy policy](../packages/vproxy-addr/test/verification.json) records cover
+[IP address](../packages/vipaddr/test/verification.json),
+[proxy policy](../packages/vproxy-addr/test/verification.json) and
+[warning](../packages/vdepd/test/verification.json) records cover
 the original suites and additional regression cases.
 The complete offline integration gate passes 246 HTTP and six Functions Framework
-startup checks on Node and Bun. Forty exact archives pass 1,429 tests per installed
-runtime, HTTP/callable adapters and TypeScript consumers. Package-specific
+startup checks on Node and Bun. Forty exact archives exercise both runtimes with
+package tests, HTTP/callable adapters and TypeScript consumers. Package-specific
 conformance records retain earlier failures, intentional differences and benchmarks.
 
 These HTTP packages remain unreleased. [Functions Framework](../packages/vfunctions-framework)
