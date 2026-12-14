@@ -1,138 +1,120 @@
 'use strict';
+// Copyright (c) 2026 VentiMath. MIT licensed.
 
-// Scanners return null on invalid input; validation does not construct errors or
-// address instances. IPv4 retains inet_aton forms outside strict decimal mode.
-function ipv4(input, strict = false) {
-  if (typeof input !== 'string' || input.length === 0) return null;
-  const values = [];
-  let start = 0;
-  while (start < input.length) {
-    if (values.length === 4) return null;
-    let end = input.indexOf('.', start);
-    if (end === -1) end = input.length;
-    if (end === start) return null;
-    let index = start;
+// Work in the unsigned 32-bit domain. -1 is outside it, including for broadcast.
+function digit(code) {
+  if (code >= 48 && code <= 57) return code - 48;
+  const lower = code | 32;
+  return lower >= 97 && lower <= 102 ? lower - 87 : -1;
+}
+
+function ipv4(text, decimalOnly = false, start = 0, end = text.length) {
+  let packed = 0;
+  let remaining = 32;
+  while (start < end) {
     let base = 10;
-    if (input.charCodeAt(index) === 48 && end - start > 1) {
-      if (strict) return null;
-      const next = input.charCodeAt(index + 1) | 32;
-      if (next === 120) { base = 16; index += 2; }
-      else { base = 8; index++; }
-    }
-    if (index === end) return null;
-    let value = 0;
-    for (; index < end; index++) {
-      const code = input.charCodeAt(index);
-      let digit = code - 48;
-      if (digit < 0 || digit > 9) {
-        const lower = code | 32;
-        digit = lower >= 97 && lower <= 102 ? lower - 87 : -1;
+    if (text.charCodeAt(start) === 48 && start + 1 < end && text.charCodeAt(start + 1) !== 46) {
+      if (decimalOnly) return -1;
+      if ((text.charCodeAt(start + 1) | 32) === 120) {
+        base = 16;
+        start += 2;
+      } else {
+        base = 8;
       }
-      if (digit < 0 || digit >= base) return null;
-      value = value * base + digit;
-      if (value > 0xffffffff) return null;
     }
-    values.push(value);
-    if (end === input.length) break;
-    start = end + 1;
-    if (start === input.length) return null;
+    const digits = start;
+    let number = 0;
+    while (start < end) {
+      const code = text.charCodeAt(start);
+      if (code === 46) break;
+      const n = digit(code);
+      if (n < 0 || n >= base) return -1;
+      number = number * base + n;
+      if (number > 0xffffffff) return -1;
+      start++;
+    }
+    if (start === digits) return -1;
+    if (start === end) {
+      // inet_aton assigns all remaining bytes to the last component.
+      if (decimalOnly && remaining !== 8) return -1;
+      return number <= (0xffffffff >>> (32 - remaining)) ? packed + number : -1;
+    }
+    if (remaining === 8 || number > 255) return -1;
+    remaining -= 8;
+    packed += (number << remaining) >>> 0;
+    start++;
   }
-  const count = values.length;
-  if (strict && count !== 4) return null;
-  for (let i = 0; i < count - 1; i++) if (values[i] > 255) return null;
-  const tail = values[count - 1];
-  if (tail >= 2 ** (8 * (5 - count))) return null;
-  if (count === 4) return values;
-  values.pop();
-  for (let shift = 8 * (4 - count); shift >= 0; shift -= 8) values.push((tail >>> shift) & 255);
-  return values;
+  return -1;
 }
 
 function validZone(zone) {
-  return typeof zone === 'string' && zone.length > 0 && !/[^A-Za-z0-9_.~-]/.test(zone);
+  return typeof zone === 'string' && zone.length > 0 && !/[^a-zA-Z0-9_.~-]/.test(zone);
 }
 
-function ipv6(input) {
-  if (typeof input !== 'string' || input.length < 2) return null;
-  let end = input.indexOf('%');
-  let zoneId;
-  if (end === -1) end = input.length;
-  else {
-    zoneId = input.slice(end + 1);
-    if (!validZone(zoneId)) return null;
-  }
-  if (end < 2) return null;
-  const parts = [];
-  let compressed = -1;
-  let index = 0;
-  if (input.charCodeAt(0) === 58) {
-    if (input.charCodeAt(1) !== 58) return null;
-    compressed = 0;
-    index = 2;
-  }
-  while (index < end) {
-    if (parts.length === 8) return null;
-    const start = index;
-    let value = 0;
-    let digits = 0;
-    let dotted = false;
-    while (index < end && input.charCodeAt(index) !== 58) {
-      const code = input.charCodeAt(index);
-      if (code === 46) {
-        if (parts.length > 6) return null;
-        const bytes = ipv4(input.slice(start, end), true);
-        if (bytes === null) return null;
-        parts.push((bytes[0] << 8) | bytes[1], (bytes[2] << 8) | bytes[3]);
-        index = end;
-        dotted = true;
-        break;
-      }
-      const lower = code | 32;
-      const digit = code >= 48 && code <= 57 ? code - 48 : lower >= 97 && lower <= 102 ? lower - 87 : -1;
-      if (digit < 0 || digit > 15 || ++digits > 4) return null;
-      value = (value << 4) | digit;
-      index++;
+// Read one side of the compression marker. A dotted suffix occupies two
+// groups, and is legal only at the absolute end of the address.
+function groups(text, begin, end, addressEnd, output, at) {
+  if (begin === end) return at;
+  let value = 0, first = begin;
+  for (let i = begin; i <= end; i++) {
+    const code = i === end ? 58 : text.charCodeAt(i);
+    if (code === 58) {
+      if (i === first || at === 8) return -1;
+      output[at++] = value;
+      value = 0;
+      first = i + 1;
+    } else if (code === 46) {
+      if (end !== addressEnd || at > 6) return -1;
+      const tail = ipv4(text, true, first, end);
+      if (tail < 0) return -1;
+      output[at++] = tail >>> 16;
+      output[at++] = tail & 65535;
+      return at;
+    } else {
+      const n = digit(code);
+      if (n < 0 || i - first >= 4) return -1;
+      value = value * 16 + n;
     }
-    // A dotted tail already appended its two groups.
-    if (dotted) break;
-    if (digits === 0) return null;
-    parts.push(value);
-    if (index === end) break;
-    index++;
-    if (index < end && input.charCodeAt(index) === 58) {
-      if (compressed !== -1) return null;
-      compressed = parts.length;
-      index++;
-    } else if (index === end) return null;
   }
-  if (compressed === -1) {
-    if (parts.length !== 8) return null;
+  return at;
+}
+
+function ipv6(text) {
+  if (typeof text !== 'string' || text.length < 2) return null;
+  const percent = text.indexOf('%');
+  const end = percent < 0 ? text.length : percent;
+  if (end < 2 || end > 45) return null;
+  const zoneId = percent < 0 ? undefined : text.slice(percent + 1);
+  if (percent >= 0 && !validZone(zoneId)) return null;
+
+  const parts = new Array(8);
+  const gap = text.indexOf('::');
+  if (gap < 0) {
+    if (groups(text, 0, end, end, parts, 0) !== 8) return null;
   } else {
-    const missing = 8 - parts.length;
-    if (missing < 1) return null;
-    const length = parts.length;
-    parts.length = 8;
-    for (let i = length - 1; i >= compressed; i--) parts[i + missing] = parts[i];
-    for (let i = compressed; i < compressed + missing; i++) parts[i] = 0;
+    const left = groups(text, 0, gap, end, parts, 0);
+    if (left < 0 || left === 8) return null;
+    const used = groups(text, gap + 2, end, end, parts, left);
+    if (used < 0 || used >= 8) return null;
+    const right = 8 - (used - left);
+    parts.copyWithin(right, left, used);
+    parts.fill(0, left, right);
   }
   return { parts, zoneId };
 }
 
-function cidr(input, max) {
-  if (typeof input !== 'string') return null;
-  const slash = input.lastIndexOf('/');
-  if (slash < 1 || slash === input.length - 1) return null;
-  let prefix = 0;
-  for (let i = slash + 1; i < input.length; i++) {
-    const digit = input.charCodeAt(i) - 48;
-    if (digit < 0 || digit > 9) return null;
-    prefix = prefix * 10 + digit;
-    if (prefix > max) return null;
+function cidr(text, limit) {
+  if (typeof text !== 'string') return null;
+  const slash = text.indexOf('/');
+  if (slash <= 0 || slash + 1 === text.length) return null;
+  let bits = 0;
+  for (let i = slash + 1; i < text.length; i++) {
+    const n = text.charCodeAt(i) - 48;
+    if (n < 0 || n > 9) return null;
+    bits = bits * 10 + n;
+    if (bits > limit) return null;
   }
-  return { address: input.slice(0, slash), prefix };
+  return { host: text.slice(0, slash), bits };
 }
 
-exports.ipv4 = ipv4;
-exports.ipv6 = ipv6;
-exports.validZone = validZone;
-exports.cidr = cidr;
+module.exports = { ipv4, ipv6, validZone, cidr };

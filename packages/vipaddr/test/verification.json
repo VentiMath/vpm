@@ -1,0 +1,37 @@
+{
+  "checkedOn": "2026-12-13",
+  "target": "ipaddr.js 2.5.0",
+  "implementation": "independent",
+  "testedOn": [
+    "Node 24.22.1",
+    "Bun 1.4.4"
+  ],
+  "testsPerRuntime": {
+    "local": 23,
+    "upstreamControl": 67,
+    "upstreamOnVpm": 67,
+    "skipped": 0
+  },
+  "additionalChecks": {
+    "generatedRoundTrips": 20000,
+    "subnetComparisons": 5000,
+    "rangeComparisons": 3000,
+    "allPrefixLengths": 162,
+    "singleBitBoundaries": 160
+  },
+  "fixtureAdapter": "Shared suite for the ipaddr.js 2.5.0 control and VPM. Seven explicit assertion differences on VPM cover bounds, compatible IPv6 bits and family, and error text. All 67 cases run on each. One comment omitted.",
+  "sourceSHA256": {
+    "index.js": "608d782202bb2d6f70da07f09792f718cc6a59ed970126f663088b8489aac5d3",
+    "index.d.ts": "8868eef36ab678416a007c583caa5fa50d8e6be7b742a94787d2b99eeddd3fd4",
+    "package.json": "2a7370561dc3b4fcf39bd47a5cbd10721d170a79a8205ffe49fb5c9d55f88f7f",
+    "PROVENANCE.json": "f456f95b73075fd9ce9c97a45c8b83dfe3b1feb8cc6160c07b221ce1be167b64",
+    "test/upstream.test.cjs": "bcae27128fe74e0843f9a6a4e0aa51c08030f51e28f8c0294696f3993fd0f59e",
+    "lib/parse.js": "7a487d89838fbe37b72e47bf21984931192a42291be025cd7bc077950c1ca5f1",
+    "lib/ranges.json": "dd0d38ff5719c511b9b27beb9e5d02de8fcf8662900accdda1b3999d58ac7cab"
+  },
+  "benchmarks": [
+    "../bench/node24-process.json",
+    "../bench/bun-process.json"
+  ],
+  "publication": "Unreleased"
+}

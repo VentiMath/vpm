@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-28",
+  "checkedOn": "2026-12-13",
   "sources": [
     {
       "package": "ipaddr.js",
@@ -25,7 +25,7 @@
     "url": "https://raw.githubusercontent.com/whitequark/ipaddr.js/dc55282780d8702bac31ef012ca52e4a77fbca1f/test/ipaddr.test.js",
     "sha256": "6b7999b3dea70c5d1adc5d44179075cea4e86f2fade8ad3aa9d52cb76d068d94",
     "adaptedAs": "test/upstream.test.cjs",
-    "changes": "Module path; fully validating family predicates; preserve IPv4-compatible IPv6 bits and family; error wording; one comment removed. All 67 tests retained."
+    "changes": "Shared suite for the ipaddr.js 2.5.0 control and VPM. Seven explicit assertion differences on VPM cover bounds, compatible IPv6 bits and family, and error text. All 67 cases run on each. One comment omitted."
   },
   "caller": {
     "package": "proxy-addr",
@@ -35,5 +35,16 @@
     "integrity": "sha512-5nnx0yGyVUcY6t9RnWcARWtwT9F1D8O9rt08htPvnd49W1IgZtmLkhu9WfMzQj1cFxjHIO6connUNVW5k7AVyQ==",
     "fixture": "test/fixtures/proxy-addr-2.0.8.cjs",
     "sha256": "aa7efd29bbd61cbcc1bdafde9e674db28ead077864f33bfad3cdd19bb5a3778c"
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "IPv4 and IPv6, CIDRs, subnet operations, classification and legacy proxy-addr 2.0.8 usage.",
+    "remainingWork": "Combined HTTP release and VentiMath adoption remain separate."
+  },
+  "runtimeCodeSource": "Independent VentiMath parsers and network-word implementation. The static range table preserves upstream data. Original implementations are test controls only.",
+  "rangeData": {
+    "file": "lib/ranges.json",
+    "source": "ipaddr.js 2.5.0 SpecialRanges, in original precedence order",
+    "sha256": "dd0d38ff5719c511b9b27beb9e5d02de8fcf8662900accdda1b3999d58ac7cab"
   }
 }

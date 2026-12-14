@@ -89,7 +89,7 @@ const targets = {
   depd: { pkg: 'vdepd', versions: /^2\.0\.0$/ },
   'path-to-regexp': { pkg: 'vpath-to-regexp', versions: /^8\.4\.2$/ },
   'proxy-addr': { pkg: 'vproxy-addr', versions: /^2\.0\.8$/ },
-  'ipaddr.js': { pkg: 'vipaddr', versions: /^1\.9\.1$/ },
+  'ipaddr.js': { pkg: 'vipaddr', versions: /^(?:1\.9\.1|2\.5\.0)$/ },
   forwarded: { pkg: 'vforwarded', versions: /^0\.2\.0$/ },
   once: { pkg: 'vonce', versions: /^1\.4\.0$/ },
   'merge-descriptors': { pkg: 'vmerge-descriptors', versions: /^2\.0\.0$/ },

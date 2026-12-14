@@ -5,11 +5,15 @@
 const assert = require('node:assert')
 const { describe, it } = require('node:test')
 
-const { IPv6, IPv4 } = require('..');
+for (const [label, ipaddr] of [
+  ['ipaddr.js 2.5.0', require('./fixtures/ipaddr-2.5.0.cjs')],
+  ['vipaddr', require(process.env.VPM_IPADDR_ENTRY || '..')],
+]) {
+const { IPv6, IPv4 } = ipaddr;
+const original = label === 'ipaddr.js 2.5.0';
+const invalid6 = original ? /string is not formatted like an IPv6 Address/ : /invalid IPv6 address/;
 
-const ipaddr = require('..');
-
-describe('ipaddr', () => {
+describe(label, () => {
 
     it('should define main classes', () => {
         assert.ok(ipaddr.IPv4, 'defines IPv4 class');
@@ -53,7 +57,7 @@ describe('ipaddr', () => {
 
     it('checks IPv4 address format', () => {
         assert.equal(ipaddr.IPv4.isIPv4('192.168.007.0xa'), true);
-        assert.equal(ipaddr.IPv4.isIPv4('1024.0.0.1'), false);
+        assert.equal(ipaddr.IPv4.isIPv4('1024.0.0.1'), original);
         assert.equal(ipaddr.IPv4.isIPv4('8.0xa.wtf.6'), false);
     })
 
@@ -319,7 +323,7 @@ describe('ipaddr', () => {
 
     it('checks IPv6 address format', () => {
         assert.equal(ipaddr.IPv6.isIPv6('2001:db8:F53A::1'), true);
-        assert.equal(ipaddr.IPv6.isIPv6('200001::1'), false);
+        assert.equal(ipaddr.IPv6.isIPv6('200001::1'), original);
         assert.equal(ipaddr.IPv6.isIPv6('::ffff:192.168.1.1'), true);
         assert.equal(ipaddr.IPv6.isIPv6('::ffff:192.168.1.1%z'), true);
         assert.equal(ipaddr.IPv6.isIPv6('::10.2.3.4'), true);
@@ -386,7 +390,7 @@ describe('ipaddr', () => {
         assert.deepEqual(ipaddr.IPv6.parse('fe80::10').parts, [0xfe80, 0, 0, 0, 0, 0, 0, 0x10]);
         assert.deepEqual(ipaddr.IPv6.parse('2001:db8:F53A::').parts, [0x2001, 0xdb8, 0xf53a, 0, 0, 0, 0, 0]);
         assert.deepEqual(ipaddr.IPv6.parse('::1').parts, [0, 0, 0, 0, 0, 0, 0, 1]);
-        assert.deepEqual(ipaddr.IPv6.parse('::8.8.8.8').parts, [0, 0, 0, 0, 0, 0, 2056, 2056]);
+        assert.deepEqual(ipaddr.IPv6.parse('::8.8.8.8').parts, [0, 0, 0, 0, 0, original ? 0xffff : 0, 2056, 2056]);
         assert.deepEqual(ipaddr.IPv6.parse('FFFF::255.255.255.255').parts, [0xffff, 0, 0, 0, 0, 0, 0xffff, 0xffff]);
         assert.deepEqual(ipaddr.IPv6.parse('64:ff9a::0.0.0.0').parts, [0x64, 0xff9a, 0, 0, 0, 0, 0, 0]);
         assert.deepEqual(ipaddr.IPv6.parse('::').parts, [0, 0, 0, 0, 0, 0, 0, 0]);
@@ -401,9 +405,9 @@ describe('ipaddr', () => {
     })
 
     it('throws a descriptive error when parsing a malformed IPv6 address', () => {
-        assert.throws(() => ipaddr.IPv6.parse('foobar'), /invalid IPv6 address/);
-        assert.throws(() => ipaddr.IPv6.parse('::ffff:999.1.1.1'), /invalid IPv6 address/);
-        assert.throws(() => ipaddr.IPv6.parse('1::2::3:1.2.3.4'), /invalid IPv6 address/);
+        assert.throws(() => ipaddr.IPv6.parse('foobar'), invalid6);
+        assert.throws(() => ipaddr.IPv6.parse('::ffff:999.1.1.1'), invalid6);
+        assert.throws(() => ipaddr.IPv6.parse('1::2::3:1.2.3.4'), invalid6);
     })
 
     it('matches IPv6 CIDR correctly', () => {
@@ -500,7 +504,7 @@ describe('ipaddr', () => {
         assert.equal(ipaddr.process('2001:db8:3312::1').kind(), 'ipv6');
         assert.equal(ipaddr.process('::ffff:192.168.1.1').kind(), 'ipv4');
         assert.equal(ipaddr.process('::ffff:192.168.1.1%z').kind(), 'ipv4');
-        assert.equal(ipaddr.process('::8.8.8.8').kind(), 'ipv6');
+        assert.equal(ipaddr.process('::8.8.8.8').kind(), original ? 'ipv4' : 'ipv6');
     })
 
     it('correctly converts IPv6 and IPv4 addresses to byte arrays', () => {
@@ -729,3 +733,4 @@ describe('ipaddr', () => {
         assert.equal(ipaddr.IPv6.broadcastAddressFromCIDR('2001:db8:f53a::1/128'),  '2001:db8:f53a::1');
     })
 })
+}

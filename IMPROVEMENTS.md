@@ -472,7 +472,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vdepd](packages/vdepd) | depd 2.0.0 | Private warning state, transparent function/constructor wrappers, correct inherited property writes, and safer stack capture. |
 | [vpath-to-regexp](packages/vpath-to-regexp) | path-to-regexp 8.4.2 | Span-based parsing, isolated compiled tokens, lossless parameter names, less decoding allocation, and validated route configuration. |
 | [vproxy-addr](packages/vproxy-addr) | proxy-addr 2.0.8 | Single-pass candidate parsing, private numeric trust rules, direct mapped-address matching, complete zero prefixes, and strict configuration snapshots. |
-| [vipaddr](packages/vipaddr) | ipaddr.js 1.9.1 / 2.5.0 | Single-pass parsing, bounded integer CIDR matching, isolated address state, direct mapped conversion, and preservation of IPv4-compatible IPv6 bits. |
+| [vipaddr](packages/vipaddr) | ipaddr.js 1.9.1 / 2.5.0 | Independent network-word implementation with strict validation, isolated address state, indexed CIDR pairs and preserved IPv6 bits. |
 | [vforwarded](packages/vforwarded) | forwarded 0.2.0 | Independent socket-first extraction with single reads, own-header lookup and HTTP space/tab handling. |
 | [vee-first](packages/vee-first) | ee-first 1.1.1 | Once-only event dispatch, registration rollback, and cleanup under reentrant event hooks. |
 | [von-finished](packages/von-finished) | on-finished 2.4.2 | Private callback queues, async resources released after dispatch, and more reliable socket-listener cleanup. |
@@ -4661,60 +4661,17 @@ throughput results. [Contract, full tables and all six runs](packages/vproxy-add
 
 ## vipaddr
 
-**Consumer and baselines:** `proxy-addr` 2.0.8, used by Express for client-address
-and proxy-trust evaluation, pins `ipaddr.js` 1.9.1. VPM also implements and compares
-against current `ipaddr.js` 2.5.0. All three address libraries have zero runtime
-dependencies. Together with `vforwarded`, this supplies the two dependencies
-used by `vproxy-addr`.
+The address parser supports the legacy forms used by proxy-addr and the
+2.5.0 API. Each address stores one or four private 32-bit words. CIDR matching
+counts shared high bits. Numeric prefix bounds are checked before matching,
+and user-provided iterators cannot redirect a CIDR tuple. Only IPv6 addresses
+with the mapped marker are converted to IPv4.
 
-**Correctness:** numeric prefix lengths must be finite integers within the
-family's bounds. Both upstream releases can return true for an unrelated subnet
-with NaN/negative lengths, and infinite lengths can keep a match loop running.
-VPM rejects those inputs before matching. Constructors validate integer parts and
-bytes before bitwise conversion, snapshot their input, and store private address
-state; mutating exposed arrays cannot alter a later subnet decision. Custom
-range matching considers own keys, and built-in range tables are frozen.
-IPv4-compatible IPv6 text such as `::192.0.2.1` keeps its actual bits and family;
-2.5.0 instead inserts the IPv4-mapped marker. Only true mapped `/96` addresses
-are converted to IPv4.
-
-**Implementation and compatibility:** scanners replace repeated parsing and
-exception-based validation. Mapped-address checks and conversions work on numeric
-parts. IPv6 formatting finds the longest zero run directly, and subnet-mask
-helpers use numeric operations. VPM preserves validated legacy IPv4 number forms
-from 2.5.0, while strict decimal predicates remain available. Intentional changes
-include full validation in the low-level parsers/family predicates, strict dotted
-IPv6 tails, a documented ASCII zone grammar, copied read-only state properties,
-precise numeric prefix contracts, and base-class instances from static factories.
-JSON output retains the familiar address shape; own-property reflection changes.
-The 2.5.0 special-range snapshot is classification data, not a live registry or
-trust policy. Both global and instance `subnetMatch` are implemented, including
-custom fallback sentinels. Types cover the complete runtime API without ambient
-platform declarations.
-
-**Verification:** 87 tests combine all 67 adapted 2.5.0 tests with 20 focused
-checks. Independent checks include 20,000 byte/address round trips, ASCII syntax
-substitutions against Node, all 162 valid subnet masks, 5,000 generated subnet
-operations checked with BigInt arithmetic, and 3,000 range classifications.
-Nine HTTP checks exercise the proxy-addr interface through Express, covering
-mapped/native/compatible IPv6, subnet boundaries and malformed proxy addresses.
-Archive checks cover the
-eight-file package, npm/Bun installs, Node/Bun CJS/ESM imports and TypeScript 7
-consumers without platform types. See [current verification](#current-verification) for shared coverage.
-
-**Performance, 2026-10-28:** three fresh processes each on Node 24.22.1 and Bun
-1.4.0 use twelve order-balanced samples per case against both verified releases.
-Versus the caller's pinned 1.9.1, IPv4 parsing takes **77–78% less time on Node and
-82–83% less on Bun**; IPv6 parsing takes about **92% / 90% less**. Unchanged
-proxy-addr trust functions take **59–89% / 80–92% less time** across IPv4, native
-IPv6 and mapped inputs. The 2.5.0 comparison also shows substantial gains.
-These are isolated operations and compiled trust calls, not measured HTTP
-throughput. Constructors retain a cost for validation and copying: **33–40%
-more time on Node and 53–100% more on Bun versus 1.9.1**. Parsed-address matching
-is also a little slower on Node (roughly 1–2 ns); Bun's IPv6 matching is slower
-than 1.9.1 but faster than 2.5.0. Byte-array conversion now validates and combines
-bytes directly, avoiding an intermediate array, and is faster than both releases
-on both runtimes. [Full tables, all six runs, API and compatibility](packages/vipaddr/README.md).
+[Verification](packages/vipaddr/test/verification.json) includes all 67
+upstream cases on both implementations, round trips and independent subnet
+arithmetic. The [contract](packages/vipaddr/README.md) lists the intentional
+differences and the shared range data. [Benchmarks](packages/vipaddr/bench/README.md)
+measure parsing, classification and address operations.
 
 ## vforwarded
 

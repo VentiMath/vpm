@@ -6,7 +6,8 @@ const { runInNewContext } = require('node:vm');
 const { readFileSync } = require('node:fs');
 const { createHash } = require('node:crypto');
 const path = require('node:path');
-const ip = require('..');
+const entry = process.env.VPM_IPADDR_ENTRY || path.resolve(__dirname, '..');
+const ip = require(entry);
 const { IPv4, IPv6 } = ip;
 const current = require('./fixtures/ipaddr-2.5.0.cjs');
 const legacy = require('./fixtures/ipaddr-1.9.1.cjs');
@@ -353,7 +354,46 @@ test('JSON preserves address shape, exported bindings have CJS/ESM identity', as
   assert.deepEqual(JSON.parse(JSON.stringify(IPv4.parse('1.2.3.4'))), { octets: [1, 2, 3, 4] });
   assert.deepEqual(JSON.parse(JSON.stringify(IPv6.parse('::1%en0'))), { parts: [0, 0, 0, 0, 0, 0, 0, 1], zoneId: 'en0' });
   assert.equal(Object.isFrozen(ip), true);
-  const esm = await import('../index.js');
+  const esm = await import(require('node:url').pathToFileURL(path.join(entry, 'index.js')).href);
   assert.equal(esm.default, ip);
   for (const key of Object.keys(ip)) assert.equal(esm[key], ip[key]);
+});
+
+test('tuple matches use the two indexed entries, including across realms', () => {
+  const address = ip.parse('192.0.2.9');
+  const outside = ip.parse('203.0.113.7');
+  const pair = [outside, 24];
+  pair[Symbol.iterator] = function* () { yield address; yield 0; };
+  assert.equal(address.match(pair), false);
+  assert.equal(ip.subnetMatch(address, { outside: pair }), 'unicast');
+  const list = [pair];
+  list[Symbol.iterator] = function* () { yield [address, 32]; };
+  assert.equal(ip.subnetMatch(address, { outside: list }), 'unicast');
+});
+
+test('a changing tuple is read once and a forged prototype cannot supply network bits', () => {
+  let reads = 0;
+  const host = ip.parse('::1');
+  const other = ip.parse('::2');
+  const pair = [host, 128];
+  Object.defineProperty(pair, '0', { get() { return ++reads === 1 ? other : host; } });
+  assert.equal(host.subnetMatch({ trap: pair }), 'unicast');
+  assert.equal(reads, 1);
+  const fake = Object.create(IPv6.prototype);
+  assert.throws(() => host.match(fake, 0), TypeError);
+  assert.throws(() => ip.subnetMatch(fake, {}), TypeError);
+});
+
+test('every single-bit difference changes the answer at exactly one prefix boundary', () => {
+  for (const n of [4, 16]) {
+    const bytes = new Uint8Array(n).fill(255);
+    const full = ip.fromByteArray(bytes);
+    for (let bit = 0; bit < n * 8; bit++) {
+      const altered = bytes.slice();
+      altered[bit >> 3] ^= 128 >> (bit & 7);
+      const other = ip.fromByteArray(altered);
+      assert.ok(full.match(other, bit));
+      assert.equal(full.match(other, bit + 1), false);
+    }
+  }
 });
