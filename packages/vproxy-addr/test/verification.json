@@ -1,0 +1,36 @@
+{
+  "checkedOn": "2026-12-13",
+  "target": "proxy-addr 2.0.8",
+  "implementation": "independent",
+  "testedOn": [
+    "Node 24.22.1",
+    "Bun 1.4.4"
+  ],
+  "testsPerRuntime": {
+    "local": 20,
+    "upstreamControl": 88,
+    "upstreamOnVpm": 88,
+    "skipped": 0
+  },
+  "additionalChecks": {
+    "allPrefixLengths": 162,
+    "mappedPrefixesBelow96": 96,
+    "generatedCandidates": 7140,
+    "generatedRequests": 3000,
+    "ruleOrderComparisons": 2000,
+    "shuffledPolicySize": 518
+  },
+  "fixtureAdapter": "Both control and VPM run the same cases with node:test, node:assert and native deepStrictEqual. No behavior assertions changed.",
+  "sourceSHA256": {
+    "index.js": "68642d0434ccc03b625431cf118c1d503a030647ea8bf788350e12f26846437e",
+    "index.d.ts": "75a2591e5b10e877db7d853aa0e6c4a2cfc3400515222b6916c61dd4e1624dab",
+    "package.json": "9eb7280df49d7a0138eb9fde0f530f1e7c7e240ca7da5ad919c682ea393b248f",
+    "PROVENANCE.json": "8ead35e7447e70a36f1d15f22ac28abf32a1a47a09d64f2f9db47c4917d60dd8",
+    "test/upstream.test.cjs": "714a107c4013604b5a653dc4f2169585c3185d9caf156fc5d8c9370d6ffb24cc"
+  },
+  "benchmarks": [
+    "../bench/node24-process.json",
+    "../bench/bun-process.json"
+  ],
+  "publication": "Unreleased"
+}

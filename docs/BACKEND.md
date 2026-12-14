@@ -25,7 +25,8 @@ The independently implemented HTTP runtime now includes [Express 5.3.0](../packa
 [mime-types 3.0.2](../packages/vmime-types),
 [cookie-signature 1.2.2](../packages/vcookie-signature),
 [merge-descriptors 2.0.0](../packages/vmerge-descriptors), [once 1.4.0](../packages/vonce),
-[forwarded 0.2.0](../packages/vforwarded) and [ipaddr.js 2.5.0](../packages/vipaddr). Statuses supplies its current API
+[forwarded 0.2.0](../packages/vforwarded), [ipaddr.js 2.5.0](../packages/vipaddr) and
+[proxy-addr 2.0.8](../packages/vproxy-addr). Statuses supplies its current API
 and an explicit 2.0.2 compatibility entry so existing HTTP reason phrases and
 error-constructor names remain stable. HTTP errors preserve strict status/property
 rules and recognize genuine cross-realm Errors. ETag and freshness likewise
@@ -33,16 +34,18 @@ provide explicit legacy entries to preserve existing validators and 304 behavior
 
 The [signed cookie](../packages/vcookie-signature/test/verification.json),
 [descriptor](../packages/vmerge-descriptors/test/verification.json),
-[callback](../packages/vonce/test/verification.json) and
-[forwarded address](../packages/vforwarded/test/verification.json) records cover
+[callback](../packages/vonce/test/verification.json),
+[forwarded address](../packages/vforwarded/test/verification.json),
+[IP address](../packages/vipaddr/test/verification.json) and
+[proxy policy](../packages/vproxy-addr/test/verification.json) records cover
 the original suites and additional regression cases.
 The complete offline integration gate passes 246 HTTP and six Functions Framework
-startup checks on Node and Bun. Forty exact archives pass 1,232 tests per installed
+startup checks on Node and Bun. Forty exact archives pass 1,429 tests per installed
 runtime, HTTP/callable adapters and TypeScript consumers. Package-specific
 conformance records retain earlier failures, intentional differences and benchmarks.
 
 These HTTP packages remain unreleased. [Functions Framework](../packages/vfunctions-framework)
-and helpers including `vproxy-addr` still
+and the request parsing packages `vqs`, `vraw-body` and `vbody-parser` still
 retain upstream runtime. Range parsing and Vary now provide current APIs plus
 explicit legacy adapters for send, Express and CORS.
 Completing those rewrites, packaging a consumer release and verifying app adoption

@@ -3,7 +3,11 @@
 
 const { describe, it } = require('node:test')
 var assert = require('node:assert')
-var proxyaddr = require('..')
+for (const [label, proxyaddr] of [
+  ['proxy-addr 2.0.8', require('./fixtures/load.cjs')()],
+  ['vproxy-addr', require(process.env.VPM_PROXY_ADDR_ENTRY || '..')],
+]) {
+describe(label, function () {
 
 describe('proxyaddr(req, trust)', function () {
   describe('arguments', function () {
@@ -620,6 +624,9 @@ describe('proxyaddr.compile(trust) IPv4-mapped IPv6 subnets', function () {
   })
 })
 
+})
+}
+
 function createReq (socketAddr, headers) {
   return {
     connection: {
@@ -630,11 +637,7 @@ function createReq (socketAddr, headers) {
 }
 
 function strictDeepEqual (actual, expected, message) {
-  if (assert.deepStrictEqual) {
-    assert.deepStrictEqual(actual, expected, message)
-  } else {
-    assert.deepStrictEqual(actual, expected, message)
-  }
+  assert.deepStrictEqual(actual, expected, message)
 }
 
 function all () { return true }

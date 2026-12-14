@@ -5,8 +5,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { runInNewContext } = require('node:vm');
-const proxy = require('..');
-const ip = require('vipaddr');
+const entry = process.env.VPM_PROXY_ADDR_ENTRY || path.resolve(__dirname, '..');
+const proxy = require(entry);
+const ip = require('node:module').createRequire(path.join(entry, 'package.json'))('vipaddr');
 const upstream = require('./fixtures/load.cjs')();
 const withLeaves = require('./fixtures/load.cjs')(true);
 const request = (peer, header) => ({ socket: { remoteAddress: peer }, headers: header === undefined ? {} : { 'x-forwarded-for': header } });
@@ -232,8 +233,58 @@ test('named ranges and overlapping lists do not depend on rule order', () => {
 
 test('frozen CommonJS export has matching default and named ESM imports', async () => {
   assert.equal(Object.isFrozen(proxy), true);
-  const esm = await import('../index.js');
+  const esm = await import(require('node:url').pathToFileURL(path.join(entry, 'index.js')).href);
   assert.equal(esm.default, proxy);
   assert.equal(esm.compile, proxy.compile);
   assert.equal(esm.all, proxy.all);
+});
+
+test('shuffled mixed policies preserve every unrelated gap and both outer boundaries', () => {
+  const rules = [];
+  for (let i = 0; i < 256; i += 2) {
+    rules.push('10.' + i + '.192.0/18', '::ffff:10.' + i + '.0.1/112');
+    rules.push('2001:db8:' + i.toString(16) + '::1/128', '2001:db8:' + i.toString(16) + '::/48');
+  }
+  // Include duplicates, nested prefixes and the top and bottom of both domains.
+  rules.push('0.0.0.0', '255.255.255.255', '::', 'ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff',
+    '10.0.0.0/16', '2001:db8::/48');
+  for (let i = rules.length - 1; i > 0; --i) {
+    const j = random() % (i + 1);
+    [rules[i], rules[j]] = [rules[j], rules[i]];
+  }
+  const trust = proxy.compile(rules);
+  for (let i = 0; i < 256; i++) {
+    const expected = i % 2 === 0;
+    assert.equal(trust('10.' + i + '.0.0'), expected);
+    assert.equal(trust('::ffff:10.' + i + '.255.255'), expected);
+    assert.equal(trust('2001:db8:' + i.toString(16) + '::'), expected);
+    assert.equal(trust('2001:db8:' + i.toString(16) + ':ffff:ffff:ffff:ffff:ffff'), expected);
+  }
+  for (const host of ['0.0.0.0', '255.255.255.255', '::', 'ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff']) {
+    assert.equal(trust(host), true, host);
+  }
+  for (const host of ['0.0.0.1', '255.255.255.254', '::1', 'ffff:ffff:ffff:ffff:ffff:ffff:ffff:fffe']) {
+    assert.equal(trust(host), false, host);
+  }
+});
+
+test('compilation rejects invalid proxy lengths without reading any entry', () => {
+  for (const size of [null, '1', -1, 2 ** 32, 1.5, Infinity, NaN]) {
+    const policy = new Proxy([], { get(_, key) {
+      assert.equal(key, 'length');
+      return size;
+    } });
+    assert.throws(() => proxy.compile(policy), { name: 'TypeError', message: 'invalid trust array length' });
+  }
+});
+
+test('repeated alias compilation does not contaminate later policies', () => {
+  const restricted = proxy.compile(['loopback', 'uniquelocal']);
+  const wide = proxy.compile(['loopback', 'uniquelocal', '0.0.0.0/0', '::/0']);
+  for (const policy of [restricted, proxy.compile(['loopback', 'uniquelocal'])]) {
+    for (const host of ['203.0.113.7', '2001:db8::2']) {
+      assert.equal(policy(host), false);
+      assert.equal(wide(host), true);
+    }
+  }
 });

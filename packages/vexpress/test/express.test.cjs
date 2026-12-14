@@ -312,3 +312,18 @@ test('req.ip and req.ips stop at the first untrusted hop after blank and tab-pad
     assert.deepEqual(JSON.parse(direct.text), { ip: '127.0.0.1', ips: [] });
   });
 });
+
+test('Express selects the first untrusted proxy across mixed mapped and native address chains', async () => {
+  const a = app().set('trust proxy', ['loopback', '10.0.0.0/8', '2001:db8:55::/48']);
+  a.get('/', (req, res) => res.json({ ip: req.ip, ips: req.ips }));
+  await serve(a, async get => {
+    const read = async chain => JSON.parse((await get('/', { headers: { 'x-forwarded-for': chain } })).text);
+    const last = '2001:db8:55::7';
+    const mapped = '::ffff:10.0.0.1';
+    assert.deepEqual(await read('192.0.2.5, ' + mapped + ', ' + last),
+      { ip: '192.0.2.5', ips: ['192.0.2.5', mapped, last] });
+    for (const unknown of ['::10.0.0.1', '2001:db8:56::1', 'opaque']) {
+      assert.deepEqual(await read('192.0.2.5, ' + unknown + ', ' + last), { ip: unknown, ips: [unknown, last] });
+    }
+  });
+});

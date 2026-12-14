@@ -172,16 +172,19 @@ records this combined gate, current upstream acceptance, isolated benchmarks and
 the local Express failures as well as passing controls. Install
 `scripts/type-is-conformance` before running the shared package tests.
 
-## Listener and forwarded-address coverage (2026-12-13)
+## Listener and proxy coverage (2026-12-13)
 
-The 40-archive check runs 1,075 tests across 46 files for each combination of
+The 40-archive check runs 1,429 tests across 50 files for each combination of
 installer (npm or Bun) and runtime (Node 24 or Bun). It resolves `vonce` through
-the installed `vexpress` package and `vforwarded` through its installed
-`vproxy-addr` dependency. The TypeScript check includes both leaf consumers.
+the installed `vexpress` package, then `vproxy-addr` and its `vforwarded` and
+`vipaddr` dependencies along the same path. All four are included in the
+TypeScript consumer checks.
 
 The [callback tests](../../packages/vonce/test/verification.json) check the
 intentional difference in `onceError` mutability. The [address tests](../../packages/vforwarded/test/verification.json)
 include the full original suite. Express listens on loopback for a decorated
-startup callback and for a request with space- and tab-padded proxy hops.
+startup callback and for requests with space- and tab-padded hops, native
+IPv6, mapped and compatible addresses. The address and proxy suites also
+run their pinned npm controls alongside the VPM cases.
 The installed suite also needs the pinned `scripts/statuses-conformance`
 fixture for the status table comparison.

@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-28",
+  "checkedOn": "2026-12-13",
   "source": {
     "package": "proxy-addr",
     "version": "2.0.8",
@@ -14,7 +14,7 @@
     "url": "https://raw.githubusercontent.com/jshttp/proxy-addr/a11ad82545698af5c33e59f3ed0b52eab79bf610/test/test.js",
     "sha256": "56662e5b71b1e31e03694a26e996918bc633e3a7116fe1aa136f0d76152ee43d",
     "adaptedAs": "test/upstream.test.cjs",
-    "changes": "Use node:test, node:assert and native deepStrictEqual; no behavior assertions changed."
+    "changes": "Both control and VPM run the same cases with node:test, node:assert and native deepStrictEqual. No behavior assertions changed."
   },
   "comparisonDependencies": [
     {
@@ -29,5 +29,11 @@
       "fixture": "../vipaddr/test/fixtures/ipaddr-1.9.1.cjs",
       "provenance": "../vipaddr/PROVENANCE.json"
     }
-  ]
+  ],
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Express proxy trust configuration, ordered request chains and compiled IPv4, mapped and native IPv6 policies.",
+    "remainingWork": "Combined HTTP release and VentiMath adoption remain separate."
+  },
+  "runtimeCodeSource": "Independent VentiMath range compiler and hop traversal using vforwarded and vipaddr. Original proxy-addr and npm dependencies are test controls only."
 }

@@ -471,7 +471,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vrouter](packages/vrouter) | router 2.3.0 | Isolated RegExp state, prototype-safe parameters, atomic handler registration, single-read thenables, and pathname-only dispatch. |
 | [vdepd](packages/vdepd) | depd 2.0.0 | Private warning state, transparent function/constructor wrappers, correct inherited property writes, and safer stack capture. |
 | [vpath-to-regexp](packages/vpath-to-regexp) | path-to-regexp 8.4.2 | Span-based parsing, isolated compiled tokens, lossless parameter names, less decoding allocation, and validated route configuration. |
-| [vproxy-addr](packages/vproxy-addr) | proxy-addr 2.0.8 | Single-pass candidate parsing, private numeric trust rules, direct mapped-address matching, complete zero prefixes, and strict configuration snapshots. |
+| [vproxy-addr](packages/vproxy-addr) | proxy-addr 2.0.8 | Independent compiler with merged intervals, binary search, direct mapped-address handling and socket-first hop selection. |
 | [vipaddr](packages/vipaddr) | ipaddr.js 1.9.1 / 2.5.0 | Independent network-word implementation with strict validation, isolated address state, indexed CIDR pairs and preserved IPv6 bits. |
 | [vforwarded](packages/vforwarded) | forwarded 0.2.0 | Independent socket-first extraction with single reads, own-header lookup and HTTP space/tab handling. |
 | [vee-first](packages/vee-first) | ee-first 1.1.1 | Once-only event dispatch, registration rollback, and cleanup under reentrant event hooks. |
@@ -4609,55 +4609,18 @@ not application throughput. Consumer publication and adoption remain separate.
 
 ## vproxy-addr
 
-**Caller and dependencies:** replaces `proxy-addr` 2.0.8 in Express 5.3.0's
-client-address and trust-proxy path. Its two direct dependencies, `vforwarded`
-and `vipaddr`, have no dependencies of their own. The complete tree is VPM.
+Express uses this package to select the client behind trusted proxies. The
+compiler takes a snapshot of the configured networks, merges overlapping
+ranges and searches a separate set of intervals for each address family.
+Mapped addresses participate in IPv4 policies. Short mapped prefixes grant
+no trust. A custom predicate still receives the original hop text and index
+in socket-first order.
 
-**Caller specialization:** uses vipaddr's validated public parsers once per
-candidate, without constructing address objects. Compilation converts IPv4
-rules to private numeric masks/network values and prepares IPv6 full/partial-word
-comparisons. Mapped policies and candidates become IPv4 numbers directly;
-family separation avoids repeated conversion and irrelevant rule checks. This
-removes repeated parsing, defensive state copying and prefix validation from the
-request path while retaining the standalone address package's contract.
-
-**Behavior:** all 88 upstream behavior tests, including 2.0.8's mapped-prefix
-security safeguards, pass unchanged. VPM adds valid `/0` prefixes and zero
-netmasks: IPv4/mapped and native IPv6 remain separate families. Short mapped
-prefixes below 96 grant no trust. Configuration arrays use single reads of their
-length/entries, reject inherited or nonstring entries, and produce an isolated
-private policy. Prefixes consume the full suffix. Accidental falsy policies to
-`all`, such as false or zero, throw instead of becoming unrestricted extraction;
-omitted/null trust retains extraction semantics. Callback order, truthiness,
-first-untrusted inclusion, unavailable socket addresses and original address text
-are preserved. Dependency-level parsing/header changes are documented separately.
-
-**Verification:** 105 package tests include all 162 prefix lengths, exact subnet
-boundaries and adjacent addresses, 7,140 generated BigInt comparisons, every
-short mapped prefix, 3,000 generated request/policy comparisons against both
-baseline callers, and 2,000 rule-order checks. Ten proxy-trust HTTP checks contribute to
-the shared Express/Functions Framework gate on Node and Bun. npm/Bun
-archives cover CJS/ESM imports, six-file contents, rewritten VPM dependency
-versions and TypeScript 7 consumers without ambient platform types. See [current verification](#current-verification) for shared coverage.
-
-**Performance, 2026-10-28:** three processes each on Node 24.22.1 and Bun 1.4.0 compare the
-original caller/dependencies, the original caller with VPM dependencies, and
-`vproxy-addr` with those same VPM dependencies. Compared with the second baseline,
-single IPv4/IPv6/mapped-candidate trust checks take **46–53% less time on Node and
-49–59% less on Bun**. Three-trusted-proxy traversal takes **43–44% less on Node and
-36–41% less on Bun**; 100-hop traversal takes **47–48% / about 44% less**. The
-100-rule case takes **88% / 81–87% less**, eliminating the previous standalone
-`vipaddr` caller regression for that case. Compilation takes **42–53% / 10–51%
-less** across the six measured policies. Relative to original upstream with
-original dependencies, three-trusted-proxy traversal takes **81–82% / 83–85%
-less**, including the earlier dependency improvements.
-
-Empty policies, invalid candidates, callbacks, unavailable sockets and
-extraction-only paths show small or inconsistent changes against the VPM-dependency
-baseline. Node extraction is up to 7% slower (9 ns extra); Bun's empty policy is
-up to 12% slower (1.2 ns), unavailable socket up to 7% slower (3.4 ns), and
-callback up to 2% slower (1.5 ns). These are isolated operations, not HTTP
-throughput results. [Contract, full tables and all six runs](packages/vproxy-addr/README.md).
+[Tests](packages/vproxy-addr/test/verification.json) include all 88 original
+cases on both stacks, independently checked prefix boundaries and a 518-rule
+policy with duplicates and gaps. See the [compatibility notes](packages/vproxy-addr/README.md)
+for zero prefixes and validation, and the [measurements](packages/vproxy-addr/bench/README.md)
+for separate compilation, lookup and selection results.
 
 ## vipaddr
 

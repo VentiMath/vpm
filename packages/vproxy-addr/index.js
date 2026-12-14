@@ -1,137 +1,179 @@
 'use strict';
-
-// Derived from proxy-addr (MIT); see LICENSE and PROVENANCE.json.
+// Copyright (c) 2026 VentiMath. MIT licensed.
 const forwarded = require('vforwarded');
 const { IPv4, IPv6 } = require('vipaddr');
-const parse4 = IPv4.parser;
-const parse6 = IPv6.parser;
-const named = {
-  loopback: ['127.0.0.0/8', '::1/128'],
-  linklocal: ['169.254.0.0/16', 'fe80::/10'],
-  uniquelocal: ['10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', 'fc00::/7'],
-};
+const read4 = IPv4.parser;
+const read6 = IPv6.parser;
+
+const aliases = new Map([
+  ['loopback', ['127.0.0.0/8', '::1/128']],
+  ['linklocal', ['169.254.0.0/16', 'fe80::/10']],
+  ['uniquelocal', ['10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', 'fc00::/7']],
+]);
+
+function width(suffix, max) {
+  if (suffix.length && !/[^0-9]/.test(suffix)) {
+    const bits = Number(suffix);
+    if (bits <= max) return bits;
+  } else if (max === 32 && (suffix.includes('.') || /^0x/i.test(suffix))) {
+    const parts = read4(suffix);
+    if (parts) {
+      const bits = new IPv4(parts).prefixLengthFromSubnetMask();
+      if (bits !== null) return bits;
+    }
+  }
+  throw new TypeError('invalid range on address in trust configuration');
+}
+
+function ipv4Number(bytes) {
+  return bytes[0] * 0x1000000 + (bytes[1] << 16) + (bytes[2] << 8) + bytes[3];
+}
+
+function mappedNumber(parts) {
+  if (parts[5] !== 0xffff || (parts[0] | parts[1] | parts[2] | parts[3] | parts[4])) return -1;
+  return parts[6] * 65536 + parts[7];
+}
+
+function interval4(number, bits) {
+  const size = 2 ** (32 - bits);
+  const start = number - number % size;
+  return { start, end: start + size - 1 };
+}
+
+function interval6(parts, bits) {
+  const start = [], end = [];
+  for (let i = 0; i < 8; i++) {
+    const n = Math.min(16, Math.max(0, bits - 16 * i));
+    const host = 65535 >>> n;
+    start.push(parts[i] & ~host);
+    end.push(parts[i] | host);
+  }
+  return { start, end };
+}
+
+function addNetwork(rule, four, six) {
+  const slash = rule.indexOf('/');
+  const host = slash < 0 ? rule : rule.slice(0, slash);
+  const v6 = host.includes(':');
+  const address = v6 ? read6(host) : read4(host);
+  if (address === null) throw new TypeError('invalid IP address in trust configuration');
+  const size = v6 ? 128 : 32;
+  const bits = slash < 0 ? size : width(rule.slice(slash + 1), size);
+  if (!v6) {
+    four.push(interval4(ipv4Number(address), bits));
+    return;
+  }
+  const number = mappedNumber(address.parts);
+  if (number < 0) {
+    six.push(interval6(address.parts, bits));
+  } else if (bits >= 96) {
+    // Shorter mapped prefixes lack the complete marker and grant no trust.
+    four.push(interval4(number, bits - 96));
+  }
+}
+
+const compare4 = (a, b) => a - b;
+function compare6(a, b) {
+  for (let i = 0; i < 8; i++) {
+    if (a[i] !== b[i]) return a[i] - b[i];
+  }
+  return 0;
+}
+
+// Convert overlapping CIDRs into disjoint, ordered intervals. A lookup can
+// discard half the remaining policy after each endpoint comparison.
+function lookup(ranges, compare) {
+  if (!ranges.length) return null;
+  if (ranges.length > 1) {
+    ranges.sort((a, b) => compare(a.start, b.start));
+    let last = 0;
+    for (let i = 1; i < ranges.length; i++) {
+      const active = ranges[last], next = ranges[i];
+      if (compare(active.end, next.start) < 0) ranges[++last] = next;
+      else if (compare(active.end, next.end) < 0) active.end = next.end;
+    }
+    ranges.length = last + 1;
+  }
+  if (ranges.length === 1) {
+    const { start, end } = ranges[0];
+    return value => compare(start, value) <= 0 && compare(value, end) <= 0;
+  }
+  return value => {
+    let lo = 0, hi = ranges.length;
+    while (lo < hi) {
+      const middle = lo + Math.floor((hi - lo) / 2);
+      const range = ranges[middle];
+      if (compare(value, range.start) < 0) hi = middle;
+      else if (compare(value, range.end) > 0) lo = middle + 1;
+      else return true;
+    }
+    return false;
+  };
+}
+
+function compile(configuration) {
+  if (configuration == null) throw new TypeError('argument is required');
+  const four = [], six = [];
+  function add(rule) {
+    if (typeof rule !== 'string') throw new TypeError('trust entries must be strings');
+    const expansion = aliases.get(rule);
+    if (expansion) {
+      for (let i = 0; i < expansion.length; i++) addNetwork(expansion[i], four, six);
+    } else addNetwork(rule, four, six);
+  }
+
+  if (typeof configuration === 'string') {
+    add(configuration);
+  } else {
+    if (!Array.isArray(configuration)) throw new TypeError('unsupported trust argument');
+    const count = configuration.length;
+    if (!Number.isInteger(count) || count < 0 || count > 0xffffffff) throw new TypeError('invalid trust array length');
+    for (let i = 0; i < count; i++) {
+      if (!Object.hasOwn(configuration, i)) throw new TypeError('trust entries must be own strings');
+      add(configuration[i]);
+    }
+  }
+
+  const contains4 = lookup(four, compare4);
+  const contains6 = lookup(six, compare6);
+  if (!contains4 && !contains6) return () => false;
+  return candidate => {
+    if (typeof candidate !== 'string') return false;
+    if (candidate.includes(':')) {
+      const parsed = read6(candidate);
+      if (!parsed) return false;
+      const address = mappedNumber(parsed.parts);
+      return address < 0
+        ? contains6 !== null && contains6(parsed.parts)
+        : contains4 !== null && contains4(address);
+    }
+    if (!contains4) return false;
+    const octets = read4(candidate);
+    return octets !== null && contains4(ipv4Number(octets));
+  };
+}
+
+function all(request, policy) {
+  if (request == null) throw new TypeError('req argument is required');
+  const chain = forwarded(request);
+  if (policy == null) return chain;
+  const accepts = typeof policy === 'function' ? policy : compile(policy);
+  // The next hop is reachable only through a trusted current hop. Leave the
+  // first untrusted one in the result and never test the furthest address.
+  let reached = 0;
+  while (reached + 1 < chain.length && accepts(chain[reached], reached)) reached++;
+  if (reached + 1 < chain.length) chain.length = reached + 1;
+  return chain;
+}
+
+function proxyaddr(request, policy) {
+  if (request == null) throw new TypeError('req argument is required');
+  if (policy == null) throw new TypeError('trust argument is required');
+  const path = all(request, policy);
+  return path[path.length - 1];
+}
 
 module.exports = proxyaddr;
 module.exports.all = all;
 module.exports.compile = compile;
-Object.freeze(module.exports);
-
-function proxyaddr(request, trust) {
-  if (request == null) throw new TypeError('req argument is required');
-  if (trust == null) throw new TypeError('trust argument is required');
-  const addresses = all(request, trust);
-  return addresses[addresses.length - 1];
-}
-
-function all(request, trust) {
-  if (request == null) throw new TypeError('req argument is required');
-  const addresses = forwarded(request);
-  if (trust == null) return addresses;
-  if (typeof trust !== 'function') trust = compile(trust);
-  // Keep the first untrusted hop, and never ask whether the furthest is trusted.
-  for (let i = 0; i < addresses.length - 1; i++) {
-    if (!trust(addresses[i], i)) { addresses.length = i + 1; break; }
-  }
-  return addresses;
-}
-
-function packed4(parts) {
-  return (parts[0] << 24) | (parts[1] << 16) | (parts[2] << 8) | parts[3];
-}
-function mapped(parts) {
-  return parts[0] === 0 && parts[1] === 0 && parts[2] === 0 && parts[3] === 0 && parts[4] === 0 && parts[5] === 0xffff;
-}
-function matches4(value, ranges) {
-  for (let i = 0; i < ranges.length; i += 2) if ((value & ranges[i]) === ranges[i + 1]) return true;
-  return false;
-}
-function matches6(parts, ranges) {
-  next: for (const range of ranges) {
-    for (let i = 0; i < range.whole; i++) if (parts[i] !== range.parts[i]) continue next;
-    if (range.shift === 16 || (parts[range.whole] >>> range.shift) === range.partial) return true;
-  }
-  return false;
-}
-function rangeError() { throw new TypeError('invalid range on address in trust configuration'); }
-
-function prefix(text, max) {
-  if (text.length === 0) return null;
-  let bits = 0;
-  for (let i = 0; i < text.length; i++) {
-    const digit = text.charCodeAt(i) - 48;
-    if (digit < 0 || digit > 9) return null;
-    bits = bits * 10 + digit;
-    if (bits > max) return null;
-  }
-  return bits;
-}
-
-function addRule(note, v4, v6) {
-  const slash = note.indexOf('/');
-  const address = slash === -1 ? note : note.slice(0, slash);
-  const is6 = address.includes(':');
-  const parsed = is6 ? parse6(address) : parse4(address);
-  if (parsed === null) throw new TypeError('invalid IP address in trust configuration');
-  const parts = is6 ? parsed.parts : parsed;
-  let bits = is6 ? 128 : 32;
-  if (slash !== -1) {
-    const suffix = note.slice(slash + 1);
-    bits = prefix(suffix, bits);
-    if (bits === null && !is6 && (suffix.includes('.') || /^0x/i.test(suffix))) {
-      // Netmasks are configuration, so using the public address helper here
-      // keeps contiguity validation shared without adding per-hop objects.
-      const mask = parse4(suffix);
-      if (mask !== null) bits = new IPv4(mask).prefixLengthFromSubnetMask();
-    }
-    if (bits === null) return rangeError();
-  }
-  if (!is6 || mapped(parts)) {
-    // A mapped prefix shorter than /96 does not cover the marker. Preserve
-    // 2.0.8's safeguard: it grants no trust to either address family.
-    if (is6) { if (bits < 96) return; bits -= 96; }
-    const value = is6 ? (parts[6] << 16) | parts[7] : packed4(parts);
-    const mask = bits === 0 ? 0 : -1 << (32 - bits);
-    v4.push(mask, value & mask);
-  } else {
-    const whole = bits >>> 4;
-    const shift = 16 - (bits & 15);
-    v6.push({ parts, whole, shift, partial: shift === 16 ? 0 : parts[whole] >>> shift });
-  }
-}
-
-function compile(value) {
-  if (value == null) throw new TypeError('argument is required');
-  const v4 = [], v6 = [];
-  function add(note) {
-    if (typeof note !== 'string') throw new TypeError('trust entries must be strings');
-    if (Object.hasOwn(named, note)) {
-      for (const subnet of named[note]) addRule(subnet, v4, v6);
-    } else addRule(note, v4, v6);
-  }
-  if (typeof value === 'string') add(value);
-  else if (Array.isArray(value)) {
-    const length = value.length;
-    if (!Number.isInteger(length) || length < 0 || length > 0xffffffff) throw new TypeError('invalid trust array length');
-    for (let i = 0; i < length; i++) {
-      if (!Object.hasOwn(value, i)) throw new TypeError('trust entries must be own strings');
-      add(value[i]);
-    }
-  } else throw new TypeError('unsupported trust argument');
-  if (v4.length === 0 && v6.length === 0) return trustNone;
-  return function trust(address) {
-    if (typeof address !== 'string') return false;
-    if (!address.includes(':')) {
-      if (v4.length === 0) return false;
-      const parts = parse4(address);
-      return parts !== null && matches4(packed4(parts), v4);
-    }
-    const result = parse6(address);
-    if (result === null) return false;
-    const parts = result.parts;
-    // Canonicalize mapped candidates without allocating another address.
-    return mapped(parts)
-      ? matches4((parts[6] << 16) | parts[7], v4)
-      : matches6(parts, v6);
-  };
-}
-function trustNone() { return false; }
+Object.freeze(proxyaddr);
