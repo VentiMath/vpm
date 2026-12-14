@@ -414,7 +414,12 @@ try {
     }
     if (['vraw-body', 'vbytes'].includes(name)) {
       const entries = run('tar', ['-tzf', packed]).trim().split('\n').filter(file => !file.endsWith('/')).map(file => file.replace(/^package\//, ''));
-      assert.deepEqual(entries.sort(), ['LICENSE', 'README.md', 'index.d.ts', 'index.js', 'package.json'].sort());
+      const files = ['LICENSE', 'README.md', 'index.d.ts', 'index.js', 'package.json'];
+      if (name === 'vbytes') {
+        assert.equal(metadata.dependencies, undefined);
+        files.push('PROVENANCE.json');
+      }
+      assert.deepEqual(entries.sort(), files.sort());
     }
   }
   // Node packages may depend on browser packages without React peers

@@ -3,7 +3,8 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { createHash } = require('node:crypto');
 const { readFileSync } = require('node:fs');
-const bytes = require('..');
+const entry = process.env.VPM_BYTES_ENTRY || '..';
+const bytes = require(entry);
 const upstream = require('./fixtures/bytes-3.1.2.cjs');
 const factors = [1, 1024, 1048576, 1073741824, 1099511627776, 1125899906842624];
 const units = ['b', 'kb', 'mb', 'gb', 'tb', 'pb'];
@@ -133,6 +134,62 @@ test('format options are validated without implicit coercion or inherited keys',
 
 test('frozen CommonJS and native ESM entry points share the API', async () => {
   assert.equal(Object.isFrozen(bytes), true);
-  const esm = await import('../index.js');
+  const esm = await import(require('node:url').pathToFileURL(require.resolve(entry)).href);
   assert.equal(esm.default, bytes); assert.equal(esm.parse, bytes.parse); assert.equal(esm.format, bytes.format);
+});
+
+test('only ASCII unit spellings and spaces pass the complete grammar', () => {
+  for (let code = 0; code <= 65535; code++) {
+    const c = String.fromCharCode(code);
+    if (' kKmMgGtTpP'.includes(c)) continue;
+    // A digit makes a longer decimal integer. Every other character is junk.
+    if (code >= 48 && code <= 57) continue;
+    let accepted = false;
+    try { bytes.parse('2' + c + 'B'); accepted = true; }
+    catch (error) { assert.ok(error instanceof TypeError); }
+    assert.equal(accepted, false, 'accepted U+' + code.toString(16));
+  }
+  for (const invalid of ['1k', '1 bB', '1kb b', '2kb\t', '2\u00a0kb', '1Kb', '2. b', '9'.repeat(5000) + 'MB!']) {
+    assert.throws(() => bytes.parse(invalid), TypeError);
+  }
+});
+
+test('boundaries stay exact across each power of 1024, for both signs', () => {
+  for (const [i, unit] of units.entries()) {
+    const factor = BigInt(factors[i]);
+    const precision = i * 10 + 1;
+    const scale = 10n ** BigInt(precision);
+    for (const boundary of [1n, factor, 9007199254740991n]) {
+      for (const delta of [-1n, 0n, 1n]) {
+        const numerator = boundary * scale / factor + delta;
+        const text = (numerator / scale) + '.' + String(numerator % scale).padStart(precision, '0') + unit;
+        assert.equal(bytes.parse(text), Number(boundary - (delta < 0n ? 1n : 0n)));
+        const rounded = boundary + (delta > 0n ? 1n : 0n);
+        if (rounded > 9007199254740991n) assert.throws(() => bytes.parse('-' + text), RangeError);
+        else assert.equal(bytes.parse('-' + text), -Number(rounded));
+      }
+    }
+  }
+});
+
+test('body parser and raw stream limits agree at an exact decimal boundary', async () => {
+  const { Readable } = require('node:stream');
+  const body = require(process.env.VPM_BODY_PARSER_ENTRY || '../../vbody-parser');
+  const raw = require(process.env.VPM_RAW_BODY_ENTRY || '../../vraw-body');
+  const limit = '0.99999999999999999999kb';
+  assert.throws(() => body.json({ limit: '1mb!' }), TypeError);
+  assert.throws(() => raw(Readable.from([]), { limit: '1mb!' }), TypeError);
+  for (const size of [1023, 1024]) {
+    const chunk = Buffer.alloc(size, 65);
+    const stream = Readable.from([chunk]);
+    const promise = raw(stream, { limit });
+    const tooLarge = e => e.status === 413 && e.limit === 1023;
+    if (size === 1023) assert.deepEqual(await promise, chunk);
+    else await assert.rejects(promise, tooLarge);
+    const req = Readable.from([chunk]);
+    req.headers = { 'content-type': 'application/octet-stream', 'content-length': String(size) };
+    const parsed = new Promise((resolve, reject) => body.raw({ limit })(req, {}, e => e ? reject(e) : resolve(req.body)));
+    if (size === 1023) assert.deepEqual(await parsed, chunk);
+    else await assert.rejects(parsed, tooLarge);
+  }
 });

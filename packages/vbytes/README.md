@@ -2,7 +2,8 @@
 
 Byte-size parsing and formatting for Node.js 24+ and Bun, with zero runtime
 dependencies. A VPM counterpart to `bytes` 3.1.2 with complete-input parsing,
-exact decimal scaling, and validated formatting options.
+exact decimal scaling, and validated formatting options. An ASCII scanner handles
+integer request limits without allocating substrings or a regex match.
 
 ```js
 const bytes = require('vbytes');
@@ -46,9 +47,8 @@ a `null` parse result as unlimited. Returning `null` for a newly rejected size
 could therefore disable a configured limit. `vbytes` throws before `raw-body`
 reads a stream, including when its callback API is used. `body-parser` 2.4.0
 rejects malformed limits when middleware is constructed. Missing limits retain
-the caller's existing default/unlimited behavior; this package does not impose
-a default. Numeric `Infinity` is rejected; callers that deliberately want no
-limit must use their consumer's supported omission/null convention.
+the caller's existing behavior. Calling `vbytes.parse(Infinity)` directly throws.
+The VPM middleware handles numeric limits, including `Infinity`, separately.
 
 Code that previously checked `parse(value) === null` for invalid input must
 instead catch the exception. This package is not a fully behavior-compatible
@@ -93,23 +93,25 @@ bun packages/vbytes/bench/compare.cjs
 Tests compare ordinary behavior with a pinned, unmodified `bytes` 3.1.2 source
 fixture, exercise intentional differences, check 12,000 generated decimal sizes
 against a full-precision rational oracle, and compare 30,000 generated formatting
-results. The shared HTTP gate substitutes `vbytes` into real `body-parser` and
+results. The 30 original cases run against both targets with explicit error
+expectations for malformed inputs, hexadecimal limits and invalid output units.
+Each UTF-16 code unit is considered in the suffix position. Both body readers
+accept 1,023 bytes and reject 1,024 for `0.99999999999999999999kb`.
+The shared HTTP gate substitutes `vbytes` into real `body-parser` and
 `raw-body` consumers, with exact/over-limit JSON and binary bodies, chunked
 requests, UTF-8 byte counts, gzip expansion, malformed limits, and omitted limits.
 The archive gate installs actual tarballs with npm and Bun and checks CJS, ESM,
 and TypeScript 7 consumers independently of workspace links.
 
-See the [central comparison](../../IMPROVEMENTS.md#vbytes) for measured timings
-and tradeoffs. No application throughput improvement has been established.
+See the [verification record](test/verification.json) and [isolated timings](bench/README.md). No application throughput improvement has been established.
 
 ## Installation and origin
 
 This package is currently part of the VPM workspace. To consume it outside the
 workspace, run `bun pm pack` in `packages/vbytes` and install the resulting
-`vbytes-0.1.0.tgz` with npm or Bun. This does not imply npm publication or native
+`vbytes-3.1.2.tgz` with npm or Bun. This does not imply npm publication or native
 VPM registry support. Test fixtures and benchmarks are excluded from the archive.
 
 The API and comparison baseline come from
 [bytes 3.1.2](https://github.com/visionmedia/bytes.js/tree/9ddc13b6c66e0cb293616fba246e05db4b6cef4d).
-`test/fixtures/UPSTREAM.json` records its npm integrity, release commit, and
-source digest. Upstream MIT notices are retained in `LICENSE`.
+[PROVENANCE.json](PROVENANCE.json) records npm integrity and the source and test hashes. Upstream MIT notices are retained in `LICENSE`.

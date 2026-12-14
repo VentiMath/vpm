@@ -1,0 +1,29 @@
+{
+  "license": "MIT",
+  "checkedOn": "2026-12-14",
+  "source": {
+    "package": "bytes",
+    "version": "3.1.2",
+    "gitHead": "9ddc13b6c66e0cb293616fba246e05db4b6cef4d",
+    "tarball": "https://registry.npmjs.org/bytes/-/bytes-3.1.2.tgz",
+    "integrity": "sha512-/Nf7TyzTx6S3yRJObOAV7956r8cr2+Oj8AC5dt8wSP3BQAoeX58NoHyCU8P8zGkNXStjTSi6fzO6F0pBdcYbEg==",
+    "fixture": "test/fixtures/bytes-3.1.2.cjs",
+    "sha256": "893fcbbbe962dc00e40dc2e4b20e76e92d874dd257345003c6575d940e91a37f"
+  },
+  "upstreamTests": {
+    "url": "https://github.com/visionmedia/bytes.js/tree/9ddc13b6c66e0cb293616fba246e05db4b6cef4d/test",
+    "sha256": {
+      "byte-format.js": "fc25012ee4ed7b2c24cdf2d4a6b5244603815f0ee2c8c611544e6574de039f63",
+      "byte-parse.js": "638dfa22d1762edaa1e350d198ea8406a35a1d90e2c79f9630de576aecfef5e1",
+      "bytes.js": "05fc3de4d882bfbdd420814fa836a04d7b3ddf2ab9c3310b83cb2ca57fbd2167"
+    },
+    "adaptedAs": "test/upstream.test.cjs",
+    "changes": "Node test runner and dual targets. Assert explicit errors for invalid supplied limits, hexadecimal strings and unknown format units on VPM."
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Size parsing and formatting for HTTP middleware and raw request streams.",
+    "remainingWork": "Combined HTTP release and VentiMath adoption remain separate."
+  },
+  "runtimeCodeSource": "VPM implementation. The pinned bytes source and tests are comparison fixtures only."
+}

@@ -1,0 +1,39 @@
+{
+  "checkedOn": "2026-12-14",
+  "target": "bytes 3.1.2",
+  "implementation": "independent",
+  "testedOn": [
+    "Node 24.22.1",
+    "Bun 1.4.4"
+  ],
+  "testsPerRuntime": {
+    "local": 16,
+    "upstreamControl": 30,
+    "upstreamOnVpm": 30,
+    "skipped": 0
+  },
+  "additionalChecks": {
+    "generatedDecimalParses": 12000,
+    "generatedFormats": 30000,
+    "byteBoundaryChecks": 108,
+    "unitCodeSpace": 65536,
+    "bodyReaders": [
+      "vraw-body",
+      "vbody-parser"
+    ]
+  },
+  "fixtureAdapter": "The pinned control retains the original results. VPM requires explicit errors for invalid supplied limits, hexadecimal strings and unsupported output units.",
+  "sourceSHA256": {
+    "PROVENANCE.json": "8db50990d597d1a337b4c6eec9819d7246a55dbecd85c058cff2a0bed01bb59c",
+    "index.d.ts": "2b6e7aecd04322b293ea51a3982b626027dd8b044f2cbd92ded2f82aac34e043",
+    "index.js": "af677d94b9e2208cb9b1b73f59be35b3be35995dd61bb4d58e15e4313967eacd",
+    "package.json": "4dc04c556eea22c025a738e3c891e09dbac3374655b444b536c563ed602a280a",
+    "test/bytes.test.cjs": "848e7287e4eac1f0260ab38b0c17513fe1412dda6bd08ae4ec5af32a0be308e2",
+    "test/upstream.test.cjs": "0d4f802185b46eb050d1c3c1f51f270ed8b07c537f7f2c39b838e1979e032ca3"
+  },
+  "benchmarks": [
+    "../bench/node24-process.json",
+    "../bench/bun-process.json"
+  ],
+  "publication": "Unreleased"
+}

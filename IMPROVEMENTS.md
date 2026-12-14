@@ -496,7 +496,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vtype-is](packages/vtype-is) | type-is 3.0.0 | Independent compiled parameter matching with own-value validation; explicit 2.1.0 caller adapter. |
 | [vnegotiator](packages/vnegotiator) | negotiator 1.1.0 | Independent ranking, compatible quality values, parameter specificity, stable duplicate ordering, and one parse per offered value. |
 | [vaccepts](packages/vaccepts) | accepts 2.0.0 | Validated offers even without Accept, distinct empty-header behavior, coherent replacement headers, and VPM negotiation throughout. |
-| [vbytes](packages/vbytes) | bytes 3.1.2 | Complete-input parsing that fails explicitly on invalid limits, exact decimal scaling, validated format options, and literal group separators. |
+| [vbytes](packages/vbytes) | bytes 3.1.2 | Single-pass integer limits, exact decimal scaling, explicit errors for malformed input and literal group separators. |
 | [viconv-lite](packages/viconv-lite) | iconv-lite 0.7.3 | Complete encoding tables, corrected multibyte/UTF-7 chunk boundaries, safer option and stream lifecycles, and removal of safer-buffer. |
 | [vraw-body](packages/vraw-body) | raw-body 3.0.2 | Premature-close settlement, strict byte counts, earlier length rejection, controlled chunk/decoder errors, and an entirely VPM dependency tree. |
 | [vnanoid](packages/vnanoid) | nanoid 6.0.2; app 3.3.11 | Independent secure and non-secure identifiers, platform cryptography, unbiased custom alphabets, explicit invalid-input rejection and independently owned random bytes. Unchanged PostCSS 8.5.8 caller, browser crypto, types and exact archives verified. [Measurements](packages/vnanoid/bench/results/README.md); non-secure generation preserves one fresh draw per symbol with fixed-length caller optimization. [Before/after](packages/vnanoid/bench/non-secure/README.md). Release/adoption remain separate. |
@@ -4184,65 +4184,25 @@ microbenchmarks do not establish application throughput gains.
 
 ## vbytes
 
-**Parsing and request limits:** replaces prefix parsing with complete decimal
-syntax and rejects unsupported units, trailing junk, exponents and hex. Upstream
-parses `100kbjunk` as 100 bytes and `1e3` as 1 byte. Invalid supplied values now
-throw; only null/undefined return null. This distinction is deliberate:
-`raw-body` 3.0.2 interprets null as unlimited, so returning null for a newly
-rejected value could disable a limit. Both callback and promise callers must
-allow for a synchronous validation exception. Ordinary `100kb`-style limits
-retain their power-of-1024 meaning.
+Independent implementation of **bytes 3.1.2**, used for string limits by
+`vraw-body` and `vbody-parser`. Common integer sizes are read directly from
+the input without a regular expression or substring allocation. Decimal sizes
+round down exactly after scaling, using at most 50 digits for big-integer work.
+Both readers accept 1,023 bytes and reject 1,024 for `0.99999999999999999999kb`.
 
-**Numeric correctness:** decimal strings scale exactly before rounding down to
-whole bytes, including beyond binary floating-point precision. For example,
-`0.99999999999999999999kb` produces 1023 instead of 1024. BigInt calculations
-use at most 50 fractional digits; input scanning remains linear. Parsed integers
-must fit within ±`Number.MAX_SAFE_INTEGER`. Numeric inputs retain their value,
-including fractions, but non-finite/out-of-range inputs throw. Bare decimal
-strings and explicit B suffixes now follow the same flooring rule as other
-units; upstream instead truncates bare decimal strings toward zero.
+Missing input returns `null`. Malformed supplied limits throw so a bad value
+cannot silently become an unlimited body or a truncated integer prefix.
+This includes hexadecimal strings, trailing junk, and invalid units.
+Formatting validates own options, inserts separators literally and trims
+trailing zeros even after an internal zero. See [the contract](packages/vbytes/README.md).
 
-**Formatting:** fixes trailing zeros after internal decimal zeros (`1.0100`),
-treats dollar signs in thousands separators literally, and rejects invalid units
-such as `constructor` instead of returning `NaNconstructor`. Option values are
-validated, only own properties are read, and each is read once. Null option
-values use defaults; `decimalPlaces: null` therefore uses 2 instead of upstream's
-coerced 0. Scientific notation is retained without grouping its exponent.
-Frozen exports and self-contained declarations are included. Both packages have
-zero runtime dependencies; this change does not shrink the dependency count.
-
-**Compatibility and evidence:** malformed sizes, unsupported format options,
-inherited options, unsafe counts, and decimal edge cases deliberately change.
-Consumers checking for a null invalid result must migrate to exception handling.
-Tests include 12,000 generated rational-oracle parses, 30,000 generated formatting
-comparisons, and a pinned, unmodified upstream fixture with source provenance.
-The shared HTTP gate substitutes `vbytes` into real `body-parser` and
-`raw-body` calls: exact/over-limit JSON and binary requests, chunked framing,
-UTF-8 byte lengths, gzip expansion, invalid limits, and omitted limits. The
-archive gate installs packed packages through npm and Bun, runs both runtimes
-with CJS/ESM, and compiles TypeScript 7 without platform declarations.
-
-**Measured performance:** a sequential Node 24.22.1 / Bun 1.4.0 run on
-2026-10-26 used seven alternating samples of 50,000 calls after warmup. Values
-are median nanoseconds per call; the benchmark checks equal results first.
-
-| Case | Node upstream → VPM | Bun upstream → VPM |
-| --- | ---: | ---: |
-| Numeric parsing | 8 → 9 | 7 → 7 |
-| Bare integer strings | 64 → 84 | 39 → 65 |
-| Body-limit strings | 134 → 136 | 97 → 120 |
-| Decimal unit strings | 158 → 180 | 91 → 156 |
-| Decimal PB strings | 149 → 230 | 94 → 203 |
-| Default formatting | 288 → 137 | 266 → 100 |
-| Fixed-decimal formatting | 144 → 175 | 245 → 110 |
-| Explicit-unit formatting | 291 → 287 | 252 → 180 |
-| Grouped formatting | 625 → 296 | 514 → 208 |
-
-Default/grouped formatting took approximately **52–62% less time**. Parsing
-regressed in these samples, most visibly the exact fractional PB path (54% more
-time on Node, 116% more on Bun); fixed-decimal formatting took 21% longer on
-Node. These are microbenchmarks, not an application throughput result. Source,
-commands, and the error contract are in [the package README](packages/vbytes).
+[Tests](packages/vbytes/test/verification.json) run 30 upstream cases against
+each implementation with explicit expectations for the differences above,
+12,000 rational comparisons and 30,000 formatting comparisons.
+[Isolated benchmarks](packages/vbytes/bench/README.md) show 75.5% less time
+on Node and 63.3% less on Bun for common string limits. Fixed-decimal formatting
+took 20.8% longer on Node. Exact fractional petabyte parsing took 18.4% longer
+on Bun. These timings measure individual operations.
 
 ## viconv-lite
 

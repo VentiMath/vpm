@@ -1,6 +1,5 @@
 'use strict';
 
-const syntax = /^([+-]?)(\d+)(?:\.(\d+))?(?: *(b|kb|mb|gb|tb|pb))?(?![\s\S])/i;
 const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
 const factors = [1, 1024, 1048576, 1073741824, 1099511627776, 1125899906842624];
 const maximum = Number.MAX_SAFE_INTEGER;
@@ -21,42 +20,85 @@ function parse(value) {
   return parseString(value);
 }
 
-function parseString(value) {
-  // Only outer ASCII spaces are ignored. Line breaks and tabs are not syntax.
-  let start = 0, end = value.length;
-  while (value.charCodeAt(start) === 32) start++;
-  while (end > start && value.charCodeAt(end - 1) === 32) end--;
-  const match = syntax.exec(value.slice(start, end));
-  if (!match) throw new TypeError('invalid byte size');
-  const index = match[4] === undefined ? 0 : units.indexOf(match[4].toUpperCase());
-  const factor = factors[index];
-  let magnitude = Number(match[2]) * factor;
-  if (!Number.isSafeInteger(magnitude)) throw new RangeError('byte size exceeds the safe integer range');
-  const fraction = match[3];
-  if (fraction !== undefined) {
-    // A multiple of 1 / 2**n has at most n decimal places. Later digits can
-    // change whether a remainder exists, but cannot change its integer part.
-    // Bound BigInt work to 50 decimal digits even for arbitrarily long input.
-    const head = fraction.slice(0, index * 10);
-    let partial = 0, remainder = false;
-    if (head.length) {
-      const product = Number(head) * factor;
-      if (head.length <= 15 && Number.isSafeInteger(product)) {
-        const divisor = 10 ** head.length;
-        partial = Math.floor(product / divisor);
-        remainder = product % divisor !== 0;
-      } else {
-        const numerator = BigInt(head) * BigInt(factor);
-        const divisor = 10n ** BigInt(head.length);
-        partial = Number(numerator / divisor);
-        remainder = numerator % divisor !== 0n;
-      }
-    }
-    magnitude += partial;
-    if (match[1] === '-' && (remainder || /[1-9]/.test(fraction.slice(head.length)))) magnitude++;
-    if (!Number.isSafeInteger(magnitude)) throw new RangeError('byte size exceeds the safe integer range');
+function unitIndex(code) {
+  switch (code | 32) {
+    case 107: return 1; // k
+    case 109: return 2; // m
+    case 103: return 3; // g
+    case 116: return 4; // t
+    case 112: return 5; // p
+    default: throw new TypeError('invalid byte size');
   }
-  return match[1] === '-' ? -magnitude : magnitude;
+}
+
+function parseString(value) {
+  // Read the whole limit, including the suffix, before checking its range.
+  // Integer limits like 100kb need no substrings or regular expression match.
+  let pos = 0;
+  while (value.charCodeAt(pos) === 32) pos++;
+  const sign = value.charCodeAt(pos);
+  const negative = sign === 45;
+  if (negative || sign === 43) pos++;
+  const start = pos;
+  let whole = 0;
+  while (pos < value.length) {
+    const digit = value.charCodeAt(pos) - 48;
+    if (digit < 0 || digit > 9) break;
+    whole = whole * 10 + digit;
+    pos++;
+  }
+  if (pos === start) throw new TypeError('invalid byte size');
+
+  let from = 0, to = 0;
+  if (value.charCodeAt(pos) === 46) {
+    from = ++pos;
+    while (pos < value.length) {
+      const digit = value.charCodeAt(pos) - 48;
+      if (digit < 0 || digit > 9) break;
+      pos++;
+    }
+    to = pos;
+    if (from === to) throw new TypeError('invalid byte size');
+  }
+  while (value.charCodeAt(pos) === 32) pos++;
+  let index = 0;
+  if (pos < value.length) {
+    if ((value.charCodeAt(pos) | 32) !== 98) index = unitIndex(value.charCodeAt(pos++));
+    if ((value.charCodeAt(pos++) | 32) !== 98) throw new TypeError('invalid byte size');
+    while (value.charCodeAt(pos) === 32) pos++;
+    if (pos !== value.length) throw new TypeError('invalid byte size');
+  }
+
+  let magnitude = whole * factors[index];
+  if (from) magnitude += fractionalBytes(value, from, to, index, negative);
+  if (!Number.isSafeInteger(magnitude)) throw new RangeError('byte size exceeds the safe integer range');
+  return negative ? -magnitude : magnitude;
+}
+
+// A byte boundary in a 2^n unit has at most n decimal places. Later
+// digits can only change whether rounding a negative size needs one more
+// byte. Never convert more than 50 digits, even for very long inputs.
+function fractionalBytes(text, from, to, index, negative) {
+  const end = Math.min(to, from + index * 10);
+  let carry = false;
+  if (negative) {
+    for (let i = end; i < to; i++) {
+      if (text.charCodeAt(i) !== 48) { carry = true; break; }
+    }
+  }
+  if (from === end) return Number(carry);
+  const digits = text.slice(from, end);
+  const factor = factors[index];
+  if (digits.length <= 15) {
+    const product = Number(digits) * factor;
+    if (Number.isSafeInteger(product)) {
+      const divisor = 10 ** digits.length;
+      return Math.floor(product / divisor) + Number(carry || (negative && product % divisor !== 0));
+    }
+  }
+  const product = BigInt(digits) * BigInt(factor);
+  const divisor = 10n ** BigInt(digits.length);
+  return Number(product / divisor) + Number(carry || (negative && product % divisor !== 0n));
 }
 
 function own(options, name) {

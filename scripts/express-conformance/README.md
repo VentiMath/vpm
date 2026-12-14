@@ -197,3 +197,14 @@ parameter and handler warnings, and the original 89 cases against each target
 in isolated processes. Only the V8-specific stack-hook and code generation
 checks are skipped on Bun. The package and browser entries also run through
 the [archive gate](../check-media-archives.cjs).
+
+## Request limit coverage (2026-12-14)
+
+Resolve `vbytes` through both `vbody-parser` and `vraw-body` under the installed
+Express package. Both must resolve the same library. Verify rejection of malformed
+limits and check a decimal just below one kilobyte through each actual reader.
+The original 30 cases run against bytes and VPM with documented error contracts.
+
+Both npm and Bun frozen installs passed 1,559 package tests on Node and 1,557
+on Bun with two V8-only skips across 54 files. The separate Express suite
+passed 1,261 cases on Node and 1,255 on Bun with six pending and no failures.
