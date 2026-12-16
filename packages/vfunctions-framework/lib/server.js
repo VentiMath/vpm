@@ -1,120 +1,40 @@
-// Modified for VPM; see PROVENANCE.json for changes and upstream sources.
-"use strict";
-// Copyright 2019 Google LLC
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//      http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.getServer = getServer;
-const createBodyParser = require("./body_parser");
-const express = require("vexpress");
-const http = require("http");
-const onFinished = require("von-finished");
-const invoker_1 = require("./invoker");
-const pubsub_middleware_1 = require("./pubsub_middleware");
-const cloud_event_to_background_event_1 = require("./middleware/cloud_event_to_background_event");
-const background_event_to_cloud_event_1 = require("./middleware/background_event_to_cloud_event");
-const timeout_1 = require("./middleware/timeout");
-const function_wrappers_1 = require("./function_wrappers");
-const async_local_storage_1 = require("./async_local_storage");
-const execution_context_1 = require("./execution_context");
-const options_1 = require("./options");
-function markExecutionFinished(err, res) {
-    res.locals.functionExecutionFinished = true;
-}
-/**
- * Creates and configures an Express application and returns an HTTP server
- * which will run it.
- * @param userFunction - User's function
- * @param options - The configured Function Framework options
- * @return HTTP server
- */
-function getServer(userFunction, options) {
-    // App to use for function executions.
-    const app = express();
-    // Express middleware
-    // Set request-specific values in the very first middleware.
-    app.use((req, res, next) => {
-        (0, invoker_1.setLatestRes)(res);
-        res.locals.functionExecutionFinished = false;
-        if (options.signatureType !== 'http' && req.method !== 'POST') {
-            res.status(404).end();
-            return;
-        }
-        next();
-    });
-    // Select one checked parser instead of traversing five parser layers.
-    app.use(createBodyParser());
-    app.enable('trust proxy'); // To respect X-Forwarded-For header.
-    // Disable Express 'x-powered-by' header:
-    // http://expressjs.com/en/advanced/best-practice-security.html#at-a-minimum-disable-x-powered-by-header
-    app.disable('x-powered-by');
-    // Disable Express eTag response header
-    app.set('etag', false);
-    // Get execution context.
-    app.use(execution_context_1.executionContextMiddleware);
-    // Store execution context to async local storge.
-    if (options_1.logExecutionIdSupported) {
-        app.use(async_local_storage_1.asyncLocalStorageMiddleware);
-    }
-    if (options.signatureType === 'event' ||
-        options.signatureType === 'cloudevent') {
-        // If a Pub/Sub subscription is configured to invoke a user's function directly, the request body
-        // needs to be marshalled into the structure that wrapEventFunction expects. This unblocks local
-        // development with the Pub/Sub emulator
-        app.use(pubsub_middleware_1.legacyPubSubEventMiddleware);
-    }
-    if (options.signatureType === 'event') {
-        app.use(cloud_event_to_background_event_1.cloudEventToBackgroundEventMiddleware);
-    }
-    if (options.signatureType === 'cloudevent') {
-        app.use(background_event_to_cloud_event_1.backgroundEventToCloudEventMiddleware);
-    }
-    if (options.ignoredRoutes !== null) {
-        // Ignored routes is a configuration option that allows requests to specific paths to be prevented
-        // from invoking the user's function. An empty string indicates that no routes should be filtered.
-        if (options.ignoredRoutes.trim() !== '') {
-            // Any non-empty string is the used a route expression to return 404 for.
-            app.use(options.ignoredRoutes, (req, res) => {
-                res.status(404).send(null);
-            });
-        }
-    }
-    else if (options.signatureType === 'http') {
-        // We configure some default ignored routes, only for HTTP functions.
-        app.use(['/favicon.ico', '/robots.txt'], (req, res) => {
-            // Neither crawlers nor browsers attempting to pull the icon find the body
-            // contents particularly useful, so we filter these requests out from invoking
-            // the user's function by default.
-            res.status(404).send(null);
-        });
-    }
-    if (options.signatureType === 'http') {
-        app.use((req, res, next) => {
-            onFinished(res, markExecutionFinished);
-            next();
-        });
-    }
-    const timeoutMilliseconds = options.timeoutMilliseconds;
-    if (timeoutMilliseconds > 0) {
-        app.use((0, timeout_1.timeoutMiddleware)(timeoutMilliseconds));
-    }
-    // Set up the routes for the user's function
-    const requestHandler = (0, function_wrappers_1.wrapUserFunction)(userFunction, options.signatureType);
-    if (options.signatureType === 'http') {
-        app.all('/{*splat}', requestHandler);
-    }
-    else {
-        app.post('/{*splat}', requestHandler);
-    }
-    return http.createServer(app);
-}
+'use strict';
+
+const { createServer } = require('node:http');
+const express = require('vexpress');
+const finished = require('von-finished');
+const { asyncLocalStorageMiddleware } = require('./async_local_storage');
+const { executionContextMiddleware } = require('./execution_context');
+const { wrapUserFunction } = require('./function_wrappers');
+const { timeoutMiddleware } = require('./middleware/timeout');
+const bodyReader = require('./body_parser');
+
+function complete(_error, response) { response.locals.functionExecutionFinished = true; }
+
+exports.getServer = (handler, options) => {
+  const { signatureType = 'http', ignoredRoutes, timeoutMilliseconds } = options;
+  const isHttp = signatureType === 'http';
+  const app = express();
+  app.enable('trust proxy');
+  app.disable('etag');
+  app.disable('x-powered-by');
+  app.use((req, res, next) => {
+    if (!isHttp && req.method !== 'POST') return res.status(404).end();
+    res.locals.functionExecutionFinished = false;
+    if (isHttp) finished(res, complete);
+    next();
+  });
+  app.use(bodyReader(), executionContextMiddleware, asyncLocalStorageMiddleware);
+  if (!isHttp) {
+    app.use(require('./pubsub_middleware').legacyPubSubEventMiddleware);
+    app.use(signatureType === 'event'
+      ? require('./middleware/cloud_event_to_background_event').cloudEventToBackgroundEventMiddleware
+      : require('./middleware/background_event_to_cloud_event').backgroundEventToCloudEventMiddleware);
+  }
+  const exclude = ignoredRoutes == null ? (isHttp && ['/favicon.ico', '/robots.txt']) : ignoredRoutes.trim();
+  if (exclude) app.use(exclude, (_req, res) => res.status(404).end());
+  if (timeoutMilliseconds) app.use(timeoutMiddleware(timeoutMilliseconds));
+  const route = isHttp ? 'all' : 'post';
+  app[route]('/{*splat}', wrapUserFunction(handler, signatureType));
+  return createServer(app);
+};

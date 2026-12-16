@@ -3,7 +3,7 @@
 VPM covers the documented HTTP, Firebase and Google client APIs used by
 VentiMath. Express 5.3.0, Router 2.3.0 and their request readers have independent
 runtimes. The HTTP stack retains the attributed MIME catalog and character
-mapping data. The Functions Framework still contains upstream runtime code.
+mapping data. The Functions Framework runtime is independently implemented.
 These HTTP and cloud packages are unreleased and have not been adopted by the
 Functions app.
 
@@ -57,8 +57,8 @@ on Node and 1,661 on Bun with three runtime-specific skips, plus HTTP/callable a
 TypeScript consumers. Package-specific
 conformance records retain earlier failures, intentional differences and benchmarks.
 
-The next backend milestone is the independent
-[Functions Framework](../packages/vfunctions-framework) runtime. A consumer
+The [Functions Framework](../packages/vfunctions-framework) runtime passes the
+5.0.2 and 5.0.5 suites on both runtimes. A consumer
 release and application adoption checks remain separate work. Range parsing
 and Vary provide current APIs plus legacy adapters for send, Express and CORS.
 

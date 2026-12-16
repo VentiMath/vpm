@@ -1,28 +1,11 @@
-// Modified for VPM; see PROVENANCE.json for changes and upstream sources.
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.executionContextMiddleware = void 0;
-const FUNCTION_EXECUTION_ID_HEADER_KEY = 'function-execution-id';
-const TRACE_CONTEXT_HEADER_KEY = 'X-Cloud-Trace-Context';
-const TRACE_CONTEXT_PATTERN = /^(?<traceId>\w+)\/(?<spanId>\d+)(?:;o=(?<options>.+))?$/;
-function generateExecutionId() {
-    const timestampPart = Date.now().toString(36).slice(-6);
-    const randomPart = Math.random().toString(36).slice(-6);
-    return timestampPart + randomPart;
-}
-const executionContextMiddleware = (req, res, next) => {
-    let executionId = req.header(FUNCTION_EXECUTION_ID_HEADER_KEY);
-    if (!executionId) {
-        executionId = generateExecutionId();
-    }
-    req.executionId = executionId;
-    const cloudTraceContext = req.header(TRACE_CONTEXT_HEADER_KEY);
-    if (cloudTraceContext) {
-        const match = cloudTraceContext.match(TRACE_CONTEXT_PATTERN);
-        if (match?.groups) {
-            req.spanId = match.groups.spanId;
-        }
-    }
-    next();
+'use strict';
+
+const { randomUUID } = require('node:crypto');
+
+exports.executionContextMiddleware = (request, _response, next) => {
+  request.executionId = request.header('function-execution-id') || randomUUID().slice(-12);
+  const trace = request.header('X-Cloud-Trace-Context');
+  const match = trace && /^\w+\/([0-9]+)(?:;o=.+)?$/.exec(trace);
+  if (match) request.spanId = match[1];
+  next();
 };
-exports.executionContextMiddleware = executionContextMiddleware;

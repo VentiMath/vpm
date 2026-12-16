@@ -1,67 +1,47 @@
-// Modified for VPM; see PROVENANCE.json for changes and upstream sources.
-"use strict";
-// Copyright 2019 Google LLC
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//      http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.CE_SERVICE = exports.EventConversionError = void 0;
-exports.isBinaryCloudEvent = isBinaryCloudEvent;
-exports.getBinaryCloudEventContext = getBinaryCloudEventContext;
-/**
- * Custom exception class to represent errors during event conversions.
- */
-class EventConversionError extends Error {
+'use strict';
+
+class EventConversionError extends Error {}
+
+// Protocol names are data. Build both indexes from the same event families
+// so a conversion can always find its inverse, except for the legacy aliases.
+const byCloud = new Map();
+const byBackground = new Map();
+function family(service, cloud, legacy, verbs) {
+  for (const [oldVerb, newVerb] of Object.entries(verbs)) {
+    const record = { service: service + '.googleapis.com', type: cloud + newVerb, eventType: legacy + oldVerb };
+    byCloud.set(record.type, record);
+    byBackground.set(record.eventType, record);
+  }
 }
-exports.EventConversionError = EventConversionError;
-// CloudEvent service names.
-exports.CE_SERVICE = {
-    FIREBASE_AUTH: 'firebaseauth.googleapis.com',
-    FIREBASE_DB: 'firebasedatabase.googleapis.com',
-    FIREBASE: 'firebase.googleapis.com',
-    FIRESTORE: 'firestore.googleapis.com',
-    PUBSUB: 'pubsub.googleapis.com',
-    STORAGE: 'storage.googleapis.com',
-};
-/**
- * Checks whether the incoming request is a CloudEvents event in binary content
- * mode. This is verified by checking the presence of required headers.
- *
- * {@link https://github.com/cloudevents/spec/blob/main/http-protocol-binding.md#3-http-message-mapping}
- *
- * @param req - Express request object
- * @return True if the request is a CloudEvents event in binary content mode,
- *     false otherwise.
- */
+const mutations = { create: 'created', update: 'updated', delete: 'deleted', write: 'written' };
+family('firestore', 'google.cloud.firestore.document.v1.', 'providers/cloud.firestore/eventTypes/document.', mutations);
+family('firebasedatabase', 'google.firebase.database.ref.v1.', 'providers/google.firebase.database/eventTypes/ref.', mutations);
+family('firebase', 'google.firebase.analytics.log.v1.', 'providers/google.firebase.analytics/eventTypes/event.', { log: 'written' });
+family('firebaseauth', 'google.firebase.auth.user.v1.', 'providers/firebase.auth/eventTypes/user.', { create: 'created', delete: 'deleted' });
+family('storage', 'google.cloud.storage.object.v1.', 'google.storage.object.', {
+  archive: 'archived', finalize: 'finalized', delete: 'deleted', metadataUpdate: 'metadataUpdated',
+});
+family('pubsub', 'google.cloud.pubsub.topic.v1.', 'google.pubsub.topic.', { publish: 'messagePublished' });
+byBackground.set('providers/cloud.storage/eventTypes/object.change', byBackground.get('google.storage.object.finalize'));
+byBackground.set('providers/cloud.pubsub/eventTypes/topic.publish', byBackground.get('google.pubsub.topic.publish'));
+
 function isBinaryCloudEvent(req) {
-    return !!(req.header('ce-type') &&
-        req.header('ce-specversion') &&
-        req.header('ce-source') &&
-        req.header('ce-id'));
+  return ['specversion', 'id', 'type', 'source'].every(name => req.header('ce-' + name));
 }
-/**
- * Returns a CloudEvents context from the given CloudEvents request. Context
- * attributes are retrieved from request headers.
- *
- * @param req - Express request object
- * @return CloudEvents context
- */
 function getBinaryCloudEventContext(req) {
-    const context = {};
-    for (const name in req.headers) {
-        if (name.startsWith('ce-')) {
-            const attributeName = name.substring('ce-'.length);
-            context[attributeName] = req.header(name);
-        }
-    }
-    return context;
+  const entries = Object.keys(req.headers).filter(key => key.startsWith('ce-'));
+  return Object.fromEntries(entries.map(key => [key.slice(3), req.header(key)]));
 }
+
+const messageType = 'type.googleapis.com/google.pubsub.v1.PubsubMessage';
+function authFields(data, forward) {
+  if (!data?.metadata) return data;
+  const names = forward
+    ? { createdAt: 'createTime', lastSignedInAt: 'lastSignInTime' }
+    : { createTime: 'createdAt', lastSignInTime: 'lastSignedInAt' };
+  return { ...data, metadata: Object.fromEntries(Object.entries(data.metadata)
+    .map(([key, value]) => [Object.hasOwn(names, key) ? names[key] : key, value])) };
+}
+
+module.exports = { EventConversionError, isBinaryCloudEvent, getBinaryCloudEventContext,
+  byCloud, byBackground, authFields, messageType };

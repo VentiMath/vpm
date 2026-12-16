@@ -13,11 +13,15 @@ node scripts/framework-conformance/run.cjs
 bun scripts/framework-conformance/run.cjs
 ```
 
-All **105 tests** pass on Node 24 and Bun 1.4.0, with **no assertion changes or
+All **105 tests** pass on Node 24 and Bun 1.4.4, with **no assertion changes or
 skips**. The suite covers configuration, registration, CJS/ESM loading, execution
 context, logging, HTTP functions, callback/promise events, binary/structured
 CloudEvents, legacy Google conversions and Pub/Sub emulator delivery. It runs in
 CI alongside the package's additional regression tests.
+
+To run the 106 tests at the 5.0.5 target, set `VPM_FRAMEWORK_SUITE` to the
+local GitHub source archive for tag `v5.0.5` when running the same commands.
+The runner checks its pinned SHA-256 before extraction.
 
 The runner verifies and extracts the archive into a temporary directory and
 transpiles its tests with the workspace's TypeScript 7 compiler. Only compiled
@@ -34,7 +38,7 @@ serving and TypeScript consumers under npm and Bun. This does not assert that a
 Google-hosted deployment or the separate external conformance harness was run.
 
 For an unchanged published implementation, append `--upstream`. Node passes all
-105 tests. Bun 1.4.0 passes 81 and fails 24: request-domain lookup breaks event
+105 tests. Bun 1.4.4 passes 81 and fails 24: request-domain lookup breaks event
 callbacks and deferred synchronous throws escape the wrapper. VPM fixes those
 paths instead of skipping their tests.
 

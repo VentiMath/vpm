@@ -1,0 +1,64 @@
+{
+  "checkedOn": "2026-12-16",
+  "target": "@google-cloud/functions-framework 5.0.5",
+  "implementation": "independent",
+  "testedOn": [
+    "Node 24.22.1",
+    "Bun 1.4.4"
+  ],
+  "localTestsPerRuntime": 65,
+  "additionalChecks": {
+    "appUpstream": 105,
+    "currentUpstream": 106,
+    "http": 246,
+    "startup": 6,
+    "archiveInstallers": [
+      "npm",
+      "Bun"
+    ]
+  },
+  "notes": [
+    "Includes an idle timeout after two requests on one TCP connection.",
+    "The Bun 5.0.2 control throws on CloudEvents, so Bun timings are HTTP-only."
+  ],
+  "sourceSHA256": {
+    "PROVENANCE.json": "4b68575536a9f3c749019c01ae2ecd639431b292f84232fb14ba337d9dbae86d",
+    "index.d.ts": "8e4e17274d9daa38c6179f299da20e133ea3aa2c41ca2747a2e99f018fd42b43",
+    "index.js": "b3fc15932b0b1c2a86a1e4a6e430f90573c3a8056d69410dc6e47b885a2bf382",
+    "lib/async_local_storage.js": "7cb9d53acfb3f32fb98092943d02e20356540dacc94d6830b8169e0b7b58dec9",
+    "lib/body_parser.js": "82dbe942dedfd008f6ad1a423bd35cde565460106bcf88daea919075d3f4d51d",
+    "lib/cloud_events.js": "d49241e1c7d4c5c23a5782c203a3c0ebe92c09428a3ae2290dd2f034afcaf90f",
+    "lib/execution_context.js": "ab8373f47d47bdf1e6847d0dc7c27b3f97ae3ef663b0e0df6bee34051ec472ab",
+    "lib/function_registry.js": "984c943122eb776840da21f35b191a25e07e8e1d3c344fef96f7e204982e171a",
+    "lib/function_wrappers.js": "29c21683219873f0276c6478dd60f136d58d3496d61d6a7375c35e981ab1c517",
+    "lib/index.js": "4435e6620d9575347d1b376096e1062bf67cb4c782b2e593c6d41d546564aa42",
+    "lib/invoker.js": "b392c00582cbb5ec896302d96bdc39eefae2b44f1c3a4917ec106da35d249b62",
+    "lib/loader.js": "028500136803f3fe36f9968c5442ca97b9b6b58e7deb0d77421db219e2e2454a",
+    "lib/logger.js": "3fb9e8eeba5d34c76a2ef0a5d39137a49806d9e06a1508a487cc00eecd776452",
+    "lib/main.js": "4f2f3e1763fe8adeee9fb0ffccb9688b26ffa3478372d90006fb9470d2fd2a4a",
+    "lib/middleware/background_event_to_cloud_event.js": "e10db2988f6e58df5c160cf0add468c34698e7e7eeb06df195ee75dd5c1a0e4b",
+    "lib/middleware/cloud_event_to_background_event.js": "4a36f764450169b89d7aaaace4a362ea440da5e4d42e9661968a18255b1ce0fe",
+    "lib/middleware/timeout.js": "01b9de7a8acf9a5c06bc43f43c2c347870fa2a8259006e1574096a64a3f78690",
+    "lib/options.js": "6b4f9e1a3f19803bac2d864cc25fb0ee86c0d9ea870de01e91d3409c8fda3950",
+    "lib/pubsub_middleware.js": "19255579ce55c2c439d5467ed08008c52164667d687730292cffa94eadc48ddf",
+    "lib/server.js": "ae1b3bd49d4fb9d59de32b7b6d5f4a0f28f504e78e2a9802221ff6c7f7c0edf7",
+    "lib/testing.js": "0a127e1556fd79a3c0f215285413234bb72c1c1e8a3779f3003f17a423adbd62",
+    "lib/types.js": "e9047a4e0f7e3ae15f78c8ad9fcee6eb69c2760663914a91491d44af67617934",
+    "package.json": "dae37ef44e2ea4c597dcaa26bf8c32872af8d5c637806dab263ee6e66060b5f8",
+    "test/dispatch.test.cjs": "648a3b27c5d7ba3c80fceb71d5b510c1ed31674859a199e18f2f2bdb86e5f1f4",
+    "test/framework.test.cjs": "211aaef56a405b22cf9c2f8cfc7b53fae8c373d5ae8a42a2eafa7dfd1d21465b",
+    "test/types.ts": "4674a1159501d1cbbb6ccfa269bb639eb0623796d13833a3b1111bf351ad31ec",
+    "testing.d.ts": "72fc74a5df73c5fed36f5a610198743ea0b595d949ec70e65ab127ba4ab08819",
+    "testing.js": "2164dbfc935cd0fdfc1218463970f113253f336e692b7509727d70f8439a6d07"
+  },
+  "benchmarks": [
+    {
+      "file": "bench/bun-process.json",
+      "sha256": "cfcda4b9e150c7b07a9f1233c7d964ad158b1d35e54ee7684cc01fc185085b46"
+    },
+    {
+      "file": "bench/node24-process.json",
+      "sha256": "7f8738b5a17764525c3dc33bd1d1720e2c5cfe3982155901e352b4338b013443"
+    }
+  ]
+}

@@ -463,7 +463,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vjsonwebtoken](packages/vjsonwebtoken) | jsonwebtoken 9.0.3 | Two dependencies, finite claim/time validation, reliable callbacks, direct HMAC key import and bounded public-key reuse. |
 | [vjws](packages/vjws) | jws 4.0.1 | Exact byte payloads, UTF-8 headers, canonical compact parsing, algorithm agreement, bounded header reuse and linear stream collection using vjwa. |
 | [vjwa](packages/vjwa) | jwa 2.0.1 | Zero dependencies, native ECDSA signature format, canonical encodings, explicit key/algorithm matching and bounded public-key reuse. |
-| [vfunctions-framework](packages/vfunctions-framework) | @google-cloud/functions-framework 5.0.2 | Entirely VPM runtime tree, portable types, isolated request context, exact buffer-view logging, thenable handling, Bun event support, and corrected timeout lifecycle. |
+| [vfunctions-framework](packages/vfunctions-framework) | @google-cloud/functions-framework 5.0.5 | Independent VPM runtime, portable types, isolated request context, exact buffer-view logging, thenable handling, Bun event support, and corrected timeout lifecycle. |
 | [vread-package-up](packages/vread-package-up) | read-package-up 11.0.0 | Zero dependencies for raw manifest lookup, explicit boundaries, descriptor checks and cleanup, strict UTF-8, and errors without source contents. |
 | [vminimist](packages/vminimist) | minimist 1.2.8 | Coherent transitive aliases, boolean-alias fixes, own-property configuration, reserved positional arrays, validated snapshots, and non-variadic argument tails. |
 | [vcors](packages/vcors) | cors 2.8.5 / 2.8.6 | Compiled static policies, isolated RegExp state, once-only callbacks, dynamic denial cache variation, validated headers, coherent preflight framing, and one dependency instead of two. |
@@ -3399,205 +3399,19 @@ benchmarks, not deployed authentication throughput or startup measurements.
 
 ## vfunctions-framework
 
-Replaces Functions Framework 5.0.2 with an entirely VPM stack. Five direct
-dependencies replace seven; the pinned upstream installed graph has 126 external
-package instances, including types and the CloudEvents SDK, versus 42 external
-VPM packages. Public declarations describe CloudEvent envelopes and structural
-HTTP interfaces without installing either SDK or ambient Express types.
+An independent runtime implements HTTP, CloudEvent and legacy event handlers,
+registration, CLI loading, logging and testing with five direct VPM dependencies.
+The request-local cancellation path preserves the server's keep-alive timer
+when the connection is reused. Event callbacks capture their invocation
+context even when the runtime leaves the process-wide domain unset.
 
-**Verified changes:** synchronous async-context initialization isolates concurrent
-first requests; exact Buffer/Uint8Array views prevent logging surrounding bytes;
-JSON scalars and invalid label fields no longer crash context logging. Stream
-interception preserves encodings and is idempotent. HTTP wrappers catch thenables
-and cross-realm promises, and event callbacks bind to the captured request domain.
-The latter plus explicit synchronous error capture fixes all 24 failures
-reproduced against the published upstream package on Bun 1.4.0.
-
-Registration validates handlers, target lookup uses own properties, and event
-conversion tables exclude inherited entries. Non-POST event requests return 404
-before conversion. Idle-timeout cancellation follows response completion rather
-than request-body completion; listeners and socket timeouts are cleaned up.
-Timeout input is bounded to valid integer seconds. Global middleware avoids
-unnecessary wildcard route capture.
-
-**Coverage:** 63 package tests, all 105 upstream tests on both runtimes, the
-shared 245-request Firebase/HTTP gate, CLI startup and installed npm/Bun archive
-checks. The separate upstream hosted/external conformance harness was not run.
-The [API guide](packages/vfunctions-framework/README.md) documents retained
-framework defaults, timeout semantics, structural type limits and compatibility.
-
-**Further HTTP work, 2026-10-28:** exact known ASCII media types are now classified
-once, with ASCII-only optional whitespace and own-header lookup. The checked
-body reader still validates the original header's complete parameters and charset,
-framing, compression and limits. Unknown or malformed media types retain the
-fully checked raw-parser fallback. Differential tests compare these decisions
-against the original five-parser VPM chain, including non-ASCII whitespace,
-invalid parameters, inherited headers and malformed lengths.
-
-Internal event adapters receive the captured request domain directly, avoiding
-the request-to-domain map while retaining domain-bound callbacks. Public handler
-argument counts and concurrent event contexts are tested. The server reuses its
-completion callback and omits the timeout middleware when timeout is disabled;
-active timeout cancellation and cleanup remain unchanged.
-
-The [steady-state harness](packages/vfunctions-framework/bench/steady.cjs) uses
-four isolated server processes and a shared checked client. It compares upstream,
-the original VPM runtime (`119f04c`), the first HTTP optimization (`f4e1f06`) and
-the current runtime. Each workload receives 10,000 warmup requests per server,
-then eight balanced blocks of 1,000 requests per variant. Server CPU is measured
-separately from client CPU; the small per-block IPC control cost is included.
-Three reports provide 24 measured blocks per variant and workload. Identical-code
-calibrations run `f4e1f06` in both the before and after processes. The
-[manual benchmark workflow](.github/workflows/framework-benchmarks.yml) saves all
-samples and source hashes as artifacts; verified baseline archives are in the
-repository. These warmed round trips are a different measurement from the earlier
-fresh-process runs.
-
-**Linux results, 2026-10-28:** [workflow run 40799052313](https://github.com/VentiMath/vpm/actions/runs/40799052313)
-measured runtime commit `3bba23c` on separate Node 24.22.1 and Bun 1.4.0 workers.
-Node ran on AMD EPYC 9V45; Bun ran on Intel Xeon Platinum 8370C. The
-[eight retained reports](packages/vfunctions-framework/bench/results/steady)
-contain all six comparison runs and both identical-code calibrations. Their
-source, harness, fixture and lockfile hashes identify the measured inputs.
-
-These are median paired changes in HTTP round-trip time across the 24 blocks;
-negative means faster. “Previous VPM” is `f4e1f06`. Different runner hardware
-precludes comparing absolute Node and Bun timings.
-
-| Request | Node vs upstream | Node vs previous VPM | Bun vs upstream | Bun vs previous VPM |
-| --- | ---: | ---: | ---: | ---: |
-| GET | −4.3% | +4.8% | −16.2% | −7.6% |
-| Deep path | −10.6% | −1.7% | −14.5% | +1.0% |
-| JSON | −14.2% | −4.6% | −14.8% | −3.4% |
-| Form | −9.8% | −0.4% | −7.4% | +3.5% |
-| JSON, mixed-case type and charset | −3.5% | −4.8% | −5.9% | −2.9% |
-| Form, mixed-case type and charset | +11.4% | +7.4% | −12.6% | −2.2% |
-| Async JSON | −13.6% | −7.3% | −6.6% | +5.0% |
-| CloudEvent | −13.4% | −6.6% | Not comparable | −0.01% |
-
-**Measurement limits and remaining gaps:** the originally flagged Node JSON
-charset and Bun JSON cases have faster medians in this run. However, identical
-code produced apparent round-trip changes ranging from **−18.0% to +15.5% on
-Node**, and **−6.0% to +13.2% on Bun**, across workloads. These ranges describe
-the calibration; they are not confidence intervals or proof that a measured
-slowdown is harmless. Even separate CI workers did not provide enough stability
-to certify every reported difference as an implementation effect.
-
-Node forms with mixed-case type/charset retain an observed **11.4% gap against
-upstream**. Their three report medians were −4.3%, +26.4% and +11.4%; against
-previous VPM they were +16.8%, +21.6% and −7.9%. The other slower comparisons
-against previous VPM are Node GET, Bun deep paths, Bun forms and Bun async JSON,
-as shown above. Against original VPM `119f04c`, the remaining slower round-trip
-medians are Node GET (+2.6%), Node form charset (+1.0%) and Node async JSON
-(+3.6%); all Bun medians are lower.
-
-Server CPU is a separate metric, not request latency. For example, Node JSON
-uses 15.8% less measured server CPU than previous VPM, while Node form charset
-uses 14.0% more; its identical-code CPU calibration itself differed by 15.6%.
-The [summary script](packages/vfunctions-framework/bench/summarize-steady.cjs)
-reproduces every wall/CPU comparison, per-report median and calibration result.
-The changes remove identifiable redundant work and pass the correctness gates,
-but these results do **not** establish a universal HTTP speedup or resolution of
-every performance flag. Further tuning of the remaining flags needs repeatable
-profiling on controlled hardware.
-
-<details>
-<summary>Earlier startup and HTTP measurements, including the reported regressions</summary>
-
-**Initial performance, 2026-10-28:** pooled medians of 21 fresh-process samples per
-implementation (three reports, seven alternating pairs each), Node 24.22.1 and
-Bun 1.4.0 on macOS arm64. Startup includes package loading, option parsing, real
-handler loading and server readiness; process launch and fixture creation are
-excluded. OS filesystem caches are warm.
-
-| Startup operation | Node upstream → VPM (ms) | Bun upstream → VPM (ms) |
-| --- | ---: | ---: |
-| CJS handler, listening | 73.03 → 53.24 | 62.03 → 51.19 |
-| CJS handler, first response | 80.74 → 61.19 | 70.59 → 63.67 |
-| ESM handler, listening | 71.66 → 50.56 | 54.25 → 46.35 |
-| ESM handler, first response | 80.11 → 58.87 | 61.76 → 53.74 |
-
-Listening takes **27–29% less time on Node** and **15–18% less on Bun** in the
-pooled medians. First response takes **24–27% less on Node** and **10–13% less on
-Bun**. Bun CJS startup varies substantially between reports; these are local
-measurements, not deployed cold-start guarantees.
-
-Each HTTP sample includes 200 warmups and 1,000 checked sequential keep-alive
-round trips. The client and server run in the same process.
-
-| HTTP workload | Node upstream → VPM (µs/request) | Bun upstream → VPM (µs/request) |
-| --- | ---: | ---: |
-| GET | 158.15 → 157.22 | 111.56 → 107.76 |
-| Deep path with query | 148.66 → 146.39 | 107.39 → 101.90 |
-| JSON body | 161.23 → 162.58 | 127.01 → 116.25 |
-| Form body | 167.52 → 160.25 | 123.84 → 126.62 |
-| Structured CloudEvent | 155.20 → 149.76 | No valid upstream comparison |
-
-HTTP differences are small and variable. Node JSON is about **1% slower** and
-Bun forms about **2% slower** in the pooled medians. Some per-report comparisons
-change direction, so no general request-throughput improvement is claimed. Bun
-event timing is omitted because the unchanged upstream handler fails; VPM event
-correctness is covered by the passing conformance suite.
-
-[The harness and six raw reports](packages/vfunctions-framework/bench) retain
-all samples, runtime information, the installed dependency snapshot, harness
-hashes and hashes of the complete VPM source tree and consumer lockfile.
-
-**HTTP optimization follow-up, 2026-10-28:** the initial Bun form result above
-is a pooling artifact: VPM was faster in each of the three original reports.
-Node JSON also changed direction between reports. Those measurements did not
-establish a stable 1–2% HTTP penalty.
-
-The implementation now dispatches directly to one checked body parser instead
-of traversing five parser middleware layers. The original header still passes
-through VPM's media-type, charset, encoding and size checks; raw-body capture,
-form bounds and malformed-input handling remain intact. HTTP handlers returning
-ordinary values, including `res.json(...)`, no longer allocate unnecessary
-promises. Actual promises and custom thenables retain rejection handling,
-once-read getters, deferred invocation and first-settlement behavior. Captured
-thenable state is kept outside the common event-invocation callback.
-
-The [follow-up harness](packages/vfunctions-framework/bench/optimize.cjs) compares
-upstream 5.0.2, the unchanged VPM runtime from `119f04c`, and the optimized runtime
-with the same installed dependencies. Three reports per runtime each use all six
-execution orders: **18 samples per variant and workload**. HTTP warmup/request
-counts and startup boundaries are unchanged. Comparisons take the median of
-within-round ratios, preserving pairing rather than dividing independently
-pooled medians. The [six follow-up reports](packages/vfunctions-framework/bench/results/optimized)
-retain every sample and source hash; the [previous-runtime fixture](packages/vfunctions-framework/bench/fixtures)
-contains the verified archive.
-
-Elapsed-time changes below use those paired ratios; **negative is faster**.
-"Previous" is the unchanged VPM runtime, not upstream.
-
-| HTTP workload | Node vs upstream | Node vs previous | Bun vs upstream | Bun vs previous |
-| --- | ---: | ---: | ---: | ---: |
-| GET | -2.4% | -1.3% | -4.8% | +2.2% |
-| Deep path with query | -3.6% | -1.2% | -0.2% | +6.0% |
-| JSON body | -1.6% | -0.9% | +1.6% | -5.0% |
-| Form body | -3.3% | +2.3% | -10.0% | -8.1% |
-| JSON, mixed-case type and charset | +2.4% | +0.9% | -1.7% | +4.5% |
-| Form, mixed-case type and charset | -0.9% | -6.0% | -7.4% | +1.6% |
-| Async JSON handler | -3.3% | +0.1% | -5.7% | +2.1% |
-| Structured CloudEvent | -3.6% | +4.0% | — | — |
-
-The original Node JSON and Bun form workloads are ahead of upstream in these
-medians, but the results do **not** establish a universal HTTP speedup. Node JSON
-is 0.8–2.7% faster than upstream across the three report medians. Bun form results
-range from 16.3% faster to 9.9% slower, making the pooled paired 10% reduction an
-unstable estimate. Bun shows substantial run-to-run drift throughout this set.
-Remaining upstream gaps include Node JSON with a charset parameter (+2.4%) and
-Bun plain JSON (+1.6%). Some comparisons with the previous VPM runtime also
-regress, including Node forms and CloudEvents and Bun deep paths; they remain
-visible above. These small local results do not justify removing correctness
-checks or claiming production throughput gains.
-
-Startup remains ahead of upstream in all paired medians: listening takes
-29–31% less time on Node and 10–17% less on Bun; first response takes about 28%
-less on Node and 7–16% less on Bun. Compared with previous VPM, the paired startup
-medians are 0.7–6.4% lower. Startup and HTTP raw samples remain available together.
-
-</details>
+The [verification record](packages/vfunctions-framework/test/verification.json)
+covers 65 local tests, both upstream suites (105 for 5.0.2 and 106 for 5.0.5)
+and 246 HTTP and six startup cases per runtime. The
+[request measurements](packages/vfunctions-framework/bench/README.md)
+include launch-order controls and identify where the 5.0.2 control fails on Bun.
+See the [API guide](packages/vfunctions-framework/README.md) for compatibility
+and timeout semantics.
 
 ## vread-package-up
 

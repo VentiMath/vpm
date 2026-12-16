@@ -418,3 +418,39 @@ test('CLI starts an exported function and reports startup errors', async () => {
     assert.equal((await child(['--source=' + tmp, '--target=missing'])).code, 1);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
+
+test('finish leaves the server keep-alive timer in charge of a reused socket', async () => {
+  await withServer((req, res) => res.end('ok'), { timeoutMilliseconds: 5000 }, async server => {
+    server.keepAliveTimeout = 180;
+    server.keepAliveTimeoutBuffer = 0;
+    // Observe the server's close directly. HTTP agents can apply a shorter
+    // client deadline or decline to reuse short-lived keep-alive sockets.
+    const socket = require('node:net').connect(server.address().port, '127.0.0.1');
+    let timer;
+    try {
+      await new Promise((resolve, reject) => {
+        let replies = '';
+        let second = false;
+        const send = () => socket.write('GET / HTTP/1.1\r\nHost: localhost\r\nConnection: keep-alive\r\n\r\n');
+        timer = setTimeout(() => reject(new Error('server did not retire idle socket')), 2400);
+        socket.once('connect', send);
+        socket.once('error', reject);
+        socket.on('data', data => {
+          replies += data;
+          if (!second && replies.endsWith('ok')) { second = true; send(); }
+        });
+        socket.once('end', () => {
+          if ((replies.match(/HTTP\/1\.1 200/g) || []).length === 2) resolve();
+          else reject(new Error('connection closed without completing both requests'));
+        });
+      });
+    } finally { clearTimeout(timer); socket.destroy(); }
+  });
+});
+
+test('response completion never resets a server-owned idle timer', () => {
+  const { res, timeouts } = timeoutPair();
+  res.writableFinished = true;
+  res.emit('finish');
+  assert.deepEqual(timeouts, [50]);
+});

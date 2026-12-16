@@ -1,5 +1,15 @@
 {
+  "checkedOn": "2026-12-16",
+  "license": "Apache-2.0",
   "upstream": {
+    "name": "@google-cloud/functions-framework",
+    "version": "5.0.5",
+    "repository": "https://github.com/GoogleCloudPlatform/functions-framework-nodejs",
+    "license": "Apache-2.0",
+    "tarball": "https://registry.npmjs.org/@google-cloud/functions-framework/-/functions-framework-5.0.5.tgz",
+    "integrity": "sha512-/w+OB1MxJux1uO9KRud4CRPLouaB7bZcy0v6STfFVh7yqafZ1L5coWIpseoKPLUgyNfawyoEfE2mEBDRZNGL2w=="
+  },
+  "appControl": {
     "name": "@google-cloud/functions-framework",
     "version": "5.0.2",
     "repository": "https://github.com/GoogleCloudPlatform/functions-framework-nodejs",
@@ -11,25 +21,13 @@
     "url": "https://codeload.github.com/GoogleCloudPlatform/functions-framework-nodejs/tar.gz/refs/tags/v5.0.2",
     "sha256": "3fc549395bd2d7e8e92aecf9692ac67cd912b6776ceebeb21bd63bce2cb7110e"
   },
-  "changes": [
-    "Replace runtime dependencies with five VPM packages; provide portable public declarations without the CloudEvents SDK or @types/express.",
-    "Initialize request context synchronously to prevent concurrent first-request races.",
-    "Handle cross-realm promises and thenables; validate registered handlers and own-property export lookup.",
-    "Correct buffer-view logging boundaries, scalar JSON handling and write encodings.",
-    "Track timeout completion using response lifecycle; validate timer bounds.",
-    "Use native dynamic import and remove wildcard routing from global middleware.",
-    "Capture request domains for event completion and explicitly catch synchronous invocation errors on Bun.",
-    "Return 404 before body conversion for unsupported event methods; check own conversion-table members.",
-    "Make logging interception idempotent and report the actual ephemeral CLI port.",
-    "Dispatch each request to one checked VPM body parser instead of traversing five parser middleware layers; retain original-header validation and raw-body capture.",
-    "Avoid promise allocation for ordinary HTTP handler return values while retaining native/foreign promises, once-read thenable getters and deferred, once-only settlement.",
-    "Classify known ASCII media types once while retaining full original-header parameter/charset checks, framing validation and the checked fallback for other types.",
-    "Pass captured domains directly to internal event adapters, preserve public handler arguments, reuse completion callbacks, and omit the disabled timeout layer."
-  ],
+  "currentTestFixture": {
+    "url": "https://codeload.github.com/GoogleCloudPlatform/functions-framework-nodejs/tar.gz/refs/tags/v5.0.5",
+    "sha256": "d7693ff231f18415888b7817d7d4cca02f97ed22d390feeb0daa04c1318c553d"
+  },
   "implementation": {
-    "kind": "upstream-derived with focused modifications",
-    "replacementStatus": "independent runtime rewrite pending",
-    "targetScope": "The documented application-facing API is implemented and tested over VPM dependencies, but the shipped runtime retains upstream implementation. Functional conformance is not proof of an independent rewrite.",
-    "remainingWork": "Independently implement the app-used runtime, check the dependency closure under the same requirement, and rerun caller/conformance and packed-install gates before an all-in-house consumer release."
+    "kind": "independent",
+    "targetScope": "HTTP and event registration, loading, CLI, testing, execution context, idle timeouts, logging and Google event conversions used by the Node framework.",
+    "remainingWork": "Release and application adoption."
   }
 }

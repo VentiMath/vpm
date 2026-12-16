@@ -1,215 +1,59 @@
-// Modified for VPM; see PROVENANCE.json for changes and upstream sources.
-"use strict";
-// Copyright 2021 Google LLC
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//      http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.wrapUserFunction = void 0;
-// eslint-disable-next-line n/no-deprecated-api
-const domain = require("domain");
-const { isPromise } = require("node:util/types");
-const logger_1 = require("./logger");
-const invoker_1 = require("./invoker");
-const cloud_events_1 = require("./cloud_events");
-/**
- * Get a completion handler that can be used to signal completion of an event function.
- * @param res - The response object of the request the completion handler is for
- * @returns An OnDoneCallback for the provided request.
- */
-const getOnDoneCallback = (res, invocationDomain) => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    return invocationDomain.bind((err, result) => {
-        if (res.locals.functionExecutionFinished) {
-            console.log('Ignoring extra callback call');
-        }
-        else {
-            res.locals.functionExecutionFinished = true;
-            (0, invoker_1.sendResponse)(result, err, res);
-        }
-    });
-};
-/**
- * Helper function to parse a CloudEvent object from an HTTP request.
- * @param req - An Express HTTP request
- * @returns A CloudEvent parsed from the request
- */
-const parseCloudEventRequest = (req) => {
-    let cloudEvent = req.body;
-    if ((0, cloud_events_1.isBinaryCloudEvent)(req)) {
-        cloudEvent = (0, cloud_events_1.getBinaryCloudEventContext)(req);
-        cloudEvent.data = req.body;
-    }
-    // Populate the traceparent header.
-    if (req.header('traceparent')) {
-        cloudEvent.traceparent = req.header('traceparent');
-    }
-    return cloudEvent;
-};
-/**
- * Helper function to background event context and data payload object from an HTTP
- * request.
- * @param req - An Express HTTP request
- * @returns The data payload and event context parsed from the request
- */
-const parseBackgroundEvent = (req) => {
-    const event = req.body;
-    const data = event.data;
-    let context = event.context;
-    if (context === undefined) {
-        // Support legacy events and CloudEvents in structured content mode, with
-        // context properties represented as event top-level properties.
-        // Context is everything but data.
-        context = event;
-        // Clear the property before removing field so the data object
-        // is not deleted.
-        context.data = undefined;
-        delete context.data;
-    }
-    return { data, context };
-};
+'use strict';
 
-// Keep captured thenable state outside the shared invocation callback. Ordinary
-// event handlers return undefined and should not allocate that closure context.
-function catchRejection(ret, errorHandler) {
-    if (isPromise(ret)) {
-        Promise.resolve(ret).catch(errorHandler);
-    }
-    else {
-        const then = ret.then;
-        if (typeof then === 'function') {
-            Promise.resolve({
-                then(resolve, reject) { Reflect.apply(then, ret, [resolve, reject]); },
-            }).catch(errorHandler);
-        }
-    }
+const domain = require('node:domain');
+const { isBinaryCloudEvent, getBinaryCloudEventContext } = require('./cloud_events');
+const { sendResponse } = require('./invoker');
+const { sendCrashResponse } = require('./logger');
+
+function eventArguments(req, legacy) {
+  if (legacy) {
+    const { data, context, ...attributes } = req.body;
+    return [data, context === undefined ? attributes : context];
+  }
+  const event = isBinaryCloudEvent(req)
+    ? { ...getBinaryCloudEventContext(req), data: req.body }
+    : req.body;
+  const traceparent = req.header('traceparent');
+  return [traceparent ? { ...event, traceparent } : event];
 }
-/**
- * Wraps the provided function into an Express handler function with additional
- * instrumentation logic.
- * @param execute - Runs user's function
- * @return An Express handler function
- */
-const wrapHttpFunction = (execute, eventHandler = false) => {
-    return (req, res) => {
-        const d = domain.create();
-        const errorHandler = (err) => {
-            if (res.locals.functionExecutionFinished) {
-                console.error(`Exception from a finished function: ${err}`);
-            }
-            else {
-                res.locals.functionExecutionFinished = true;
-                (0, logger_1.sendCrashResponse)({ err, res });
-            }
-        };
-        // Catch unhandled errors originating from this request.
-        d.on('error', errorHandler);
-        d.run(() => {
-            process.nextTick(() => {
-                try {
-                    // Pass the captured domain directly to internal event
-                    // adapters. Public HTTP handlers retain exactly two args.
-                    const ret = eventHandler ? execute(req, res, d) : execute(req, res);
-                    // Ordinary return values (including res.json()) need no
-                    // promises. Preserve native/foreign promises and read a
-                    // custom thenable's getter once before deferred assimilation.
-                    if (ret !== null && (typeof ret === 'object' || typeof ret === 'function')) {
-                        catchRejection(ret, errorHandler);
-                    }
-                } catch (error) { errorHandler(error); }
-            });
-        });
-    };
-};
-/**
- * Wraps an async CloudEvent function in an express RequestHandler.
- * @param userFunction - User's function
- * @return An Express handler function that invokes the user function
- */
-const wrapCloudEventFunction = (userFunction) => {
-    const httpHandler = (req, res, invocationDomain) => {
-        const callback = getOnDoneCallback(res, invocationDomain);
-        const cloudEvent = parseCloudEventRequest(req);
-        Promise.resolve()
-            .then(() => userFunction(cloudEvent))
-            .then(result => callback(null, result), err => callback(err, undefined));
-    };
-    return wrapHttpFunction(httpHandler, true);
-};
-/**
- * Wraps callback style CloudEvent function in an express RequestHandler.
- * @param userFunction - User's function
- * @return An Express handler function that invokes the user function
- */
-const wrapCloudEventFunctionWithCallback = (userFunction) => {
-    const httpHandler = (req, res, invocationDomain) => {
-        const callback = getOnDoneCallback(res, invocationDomain);
-        const cloudEvent = parseCloudEventRequest(req);
-        return userFunction(cloudEvent, callback);
-    };
-    return wrapHttpFunction(httpHandler, true);
-};
-/**
- * Wraps an async event function in an express RequestHandler.
- * @param userFunction - User's function
- * @return An Express handler function that invokes the user function
- */
-const wrapEventFunction = (userFunction) => {
-    const httpHandler = (req, res, invocationDomain) => {
-        const callback = getOnDoneCallback(res, invocationDomain);
-        const { data, context } = parseBackgroundEvent(req);
-        Promise.resolve()
-            .then(() => userFunction(data, context))
-            .then(result => callback(null, result), err => callback(err, undefined));
-    };
-    return wrapHttpFunction(httpHandler, true);
-};
-/**
- * Wraps a callback style event function in an express RequestHandler.
- * @param userFunction - User's function
- * @return An Express handler function that invokes the user function
- */
-const wrapEventFunctionWithCallback = (userFunction) => {
-    const httpHandler = (req, res, invocationDomain) => {
-        const callback = getOnDoneCallback(res, invocationDomain);
-        const { data, context } = parseBackgroundEvent(req);
-        return userFunction(data, context, callback);
-    };
-    return wrapHttpFunction(httpHandler, true);
-};
-/**
- * Wraps a user function with the provided signature type in an express
- * RequestHandler.
- * @param userFunction User's function.
- * @return An Express handler function that invokes the user function.
- */
-const wrapUserFunction = (userFunction, signatureType) => {
-    if (typeof userFunction !== 'function') throw new TypeError('Function handler must be callable');
-    switch (signatureType) {
-        case 'http':
-            return wrapHttpFunction(userFunction);
-        case 'event':
-            // Callback style if user function has more than 2 arguments.
-            if (typeof userFunction === 'function' && userFunction.length > 2) {
-                return wrapEventFunctionWithCallback(userFunction);
-            }
-            return wrapEventFunction(userFunction);
-        case 'cloudevent':
-            if (typeof userFunction === 'function' && userFunction.length > 1) {
-                // Callback style if user function has more than 1 argument.
-                return wrapCloudEventFunctionWithCallback(userFunction);
-            }
-            return wrapCloudEventFunction(userFunction);
-        default: throw new TypeError('Invalid function signature type');
+
+// Inspect only once. In particular, don't let a custom thenable call back
+// synchronously, settle twice, or override the receiver via its own .call.
+function observe(result, failed) {
+  if (result == null) return;
+  const then = result.then;
+  if (typeof then !== 'function') return;
+  Promise.resolve({ then: (resolve, reject) => Reflect.apply(then, result, [resolve, reject]) }).catch(failed);
+}
+
+exports.wrapUserFunction = (handler, signature) => {
+  const http = signature === 'http';
+  const legacy = signature === 'event';
+  const callback = handler.length > (legacy ? 2 : 1);
+  return (req, res) => {
+    const scope = domain.create();
+    const active = () => !res.locals.functionExecutionFinished && !res.writableEnded && !res.destroyed;
+    function failed(err) {
+      if (!active()) return console.error('Exception from a finished function', err);
+      res.locals.functionExecutionFinished = true;
+      sendCrashResponse({ err, res, statusHeader: http ? 'crash' : 'error' });
     }
+    scope.on('error', failed);
+    scope.run(() => {
+      try {
+        if (http) return observe(handler(req, res), failed);
+        const args = eventArguments(req, legacy);
+        const done = scope.bind((error, result) => {
+          if (!active()) return;
+          res.locals.functionExecutionFinished = true;
+          sendResponse(result, error, res);
+        });
+        if (callback) {
+          observe(handler(...args, done), failed);
+        } else {
+          Promise.resolve(handler(...args)).then(result => done(null, result), failed);
+        }
+      } catch (error) { failed(error); }
+    });
+  };
 };
-exports.wrapUserFunction = wrapUserFunction;

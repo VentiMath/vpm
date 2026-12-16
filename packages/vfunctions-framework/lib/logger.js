@@ -1,164 +1,57 @@
-// Modified for VPM; see PROVENANCE.json for changes and upstream sources.
-"use strict";
-// Copyright 2019 Google LLC
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//      http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.EXECUTION_CONTEXT_SPAN_ID_KEY = exports.EXECUTION_CONTEXT_LABELS_KEY = void 0;
-exports.sendCrashResponse = sendCrashResponse;
-exports.loggingHandlerAddExecutionContext = loggingHandlerAddExecutionContext;
-exports.splitArgs = splitArgs;
-exports.getModifiedData = getModifiedData;
-const types_1 = require("./types");
-const async_local_storage_1 = require("./async_local_storage");
-const buffer_1 = require("buffer");
-exports.EXECUTION_CONTEXT_LABELS_KEY = 'logging.googleapis.com/labels';
-exports.EXECUTION_CONTEXT_SPAN_ID_KEY = 'logging.googleapis.com/spanId';
-const SEVERITY = 'severity';
-/**
- * Logs an error message and sends back an error response to the incoming
- * request.
- * @param err - Error to be logged and sent
- * @param res - Express response object
- * @param callback - A function to be called synchronously
- */
-function sendCrashResponse({ err, res, callback, silent = false, statusHeader = 'crash', statusOverride = 500, }) {
-    if (!silent) {
-        console.error(err?.stack || err);
-    }
-    // If user function has already sent response headers, the response with
-    // error message cannot be sent. This check is done inside the callback,
-    // right before sending the response, to make sure that no concurrent
-    // execution sends the response between the check and 'send' call below.
-    if (res && !res.headersSent) {
-        res.set(types_1.FUNCTION_STATUS_HEADER_FIELD, statusHeader);
-        if (process.env.NODE_ENV !== 'production') {
-            res.status(statusOverride);
-            res.send((err?.message || err) + '');
-        }
-        else {
-            res.sendStatus(statusOverride);
-        }
-    }
-    if (callback) {
-        callback();
-    }
+'use strict';
+
+const context = require('./async_local_storage');
+const labelsKey = 'logging.googleapis.com/labels';
+const spanKey = 'logging.googleapis.com/spanId';
+const installed = new WeakSet();
+
+function splitArgs([first, second]) {
+  if (typeof first === 'function') return { cb: first };
+  return Buffer.isEncoding(first) ? { encoding: first, cb: second } : {};
 }
+
+function getModifiedData(data, encoding, stderr = false, invocation = context.getCurrentContext()) {
+  if (!invocation) return data;
+  const text = ArrayBuffer.isView(data)
+    ? Buffer.from(data.buffer, data.byteOffset, data.byteLength).toString()
+    : Buffer.from(data, encoding).toString();
+  let record;
+  try { record = JSON.parse(text.replace(/\x1b\[[\d;]*m/g, '')); } catch {}
+  const structured = record && typeof record === 'object' && !Array.isArray(record);
+  if (!structured) record = { message: text };
+  const metadata = record[labelsKey];
+  const labels = metadata && typeof metadata === 'object' && !Array.isArray(metadata) ? metadata : {};
+  labels.execution_id = invocation.executionId;
+  record[labelsKey] = labels;
+  if (invocation.spanId) record[spanKey] ??= invocation.spanId;
+  if (structured && stderr) record.severity ??= 'ERROR';
+  return JSON.stringify(record) + '\n';
+}
+
 function loggingHandlerAddExecutionContext() {
-    interceptStdoutWrite();
-    interceptStderrWrite();
+  for (const stream of [process.stdout, process.stderr]) {
+    const write = stream.write;
+    if (installed.has(write)) continue;
+    function withContext(chunk, ...args) {
+      const invocation = context.getCurrentContext();
+      if (!invocation) return Reflect.apply(write, this, [chunk, ...args]);
+      const { encoding, cb } = splitArgs(args);
+      return Reflect.apply(write, this, [getModifiedData(chunk, encoding, stream === process.stderr, invocation), 'utf8', cb]);
+    }
+    installed.add(withContext);
+    stream.write = withContext;
+  }
 }
-const interceptedWrites = new WeakSet();
-function interceptStdoutWrite() {
-    const originalStdoutWrite = process.stdout.write;
-    if (interceptedWrites.has(originalStdoutWrite)) return;
-    process.stdout.write = (data, ...args) => {
-        const originalArgs = args.slice();
-        const { encoding, cb } = splitArgs(args);
-        const modifiedData = getModifiedData(data, encoding);
-        return originalStdoutWrite.apply(process.stdout, modifiedData === data ? [data, ...originalArgs] : [modifiedData, 'utf8', cb]);
-    };
-    interceptedWrites.add(process.stdout.write);
+
+function sendCrashResponse({ err, res, callback, silent, statusHeader = 'crash', statusOverride = 500 }) {
+  if (!silent) console.error(err?.stack ?? err);
+  if (res && !res.headersSent && !res.destroyed) {
+    res.set('x-google-status', statusHeader);
+    if (process.env.NODE_ENV === 'production') res.sendStatus(statusOverride);
+    else res.status(statusOverride).send(String(err?.message ?? err));
+  }
+  callback?.();
 }
-function interceptStderrWrite() {
-    const originalStderrWrite = process.stderr.write;
-    if (interceptedWrites.has(originalStderrWrite)) return;
-    process.stderr.write = (data, ...args) => {
-        const originalArgs = args.slice();
-        const { encoding, cb } = splitArgs(args);
-        const modifiedData = getModifiedData(data, encoding, true);
-        return originalStderrWrite.apply(process.stderr, modifiedData === data ? [data, ...originalArgs] : [modifiedData, 'utf8', cb]);
-    };
-    interceptedWrites.add(process.stderr.write);
-}
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function splitArgs(args) {
-    let encoding, cb;
-    if (args.length > 0 &&
-        (buffer_1.Buffer.isEncoding(args[0]) || typeof args[0] === 'undefined')) {
-        encoding = args[0];
-        args.shift();
-    }
-    if (args.length > 0 && typeof args[0] === 'function') {
-        cb = args[0];
-    }
-    return { encoding: encoding, cb: cb };
-}
-function getModifiedData(data, encoding, stderr = false) {
-    const currentContext = (0, async_local_storage_1.getCurrentContext)();
-    if (!currentContext) {
-        return data;
-    }
-    const { isJSON, processedData } = processData(data, encoding);
-    let dataWithContext;
-    if (isJSON) {
-        dataWithContext = getJSONWithContext(processedData, currentContext);
-        if (stderr && !(SEVERITY in dataWithContext)) {
-            dataWithContext[SEVERITY] = 'ERROR';
-        }
-    }
-    else {
-        dataWithContext = getTextWithContext(processedData, currentContext);
-    }
-    return JSON.stringify(dataWithContext) + '\n';
-}
-function getTextWithContext(data, context) {
-    return {
-        message: data,
-        [exports.EXECUTION_CONTEXT_LABELS_KEY]: { execution_id: context.executionId },
-        [exports.EXECUTION_CONTEXT_SPAN_ID_KEY]: context.spanId,
-    };
-}
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function getJSONWithContext(json, context) {
-    if (Object.hasOwn(json, exports.EXECUTION_CONTEXT_LABELS_KEY) &&
-        json[exports.EXECUTION_CONTEXT_LABELS_KEY] !== null &&
-        typeof json[exports.EXECUTION_CONTEXT_LABELS_KEY] === 'object' &&
-        !Array.isArray(json[exports.EXECUTION_CONTEXT_LABELS_KEY])) {
-        json[exports.EXECUTION_CONTEXT_LABELS_KEY]['execution_id'] = context.executionId;
-    }
-    else {
-        json[exports.EXECUTION_CONTEXT_LABELS_KEY] = { execution_id: context.executionId };
-    }
-    if (!(exports.EXECUTION_CONTEXT_SPAN_ID_KEY in json)) {
-        json[exports.EXECUTION_CONTEXT_SPAN_ID_KEY] = context.spanId;
-    }
-    return json;
-}
-function processData(data, encoding) {
-    let decodedData;
-    try {
-        if (data instanceof Uint8Array) {
-            decodedData = buffer_1.Buffer.from(data.buffer, data.byteOffset, data.byteLength).toString();
-        }
-        else {
-            decodedData = buffer_1.Buffer.from(data, encoding).toString();
-        }
-    }
-    catch (e) {
-        // Failed to decode, treat it as simple text.
-        return { isJSON: false, processedData: data };
-    }
-    // strip any leading ANSI color codes from the decoded data
-    // to parse colored JSON objects correctly
-    decodedData = decodedData.replace(/\x1b[[(?);]{0,2}(;?\d)*./g, '');
-    try {
-        const parsed = JSON.parse(decodedData);
-        return parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed)
-            ? { isJSON: true, processedData: parsed }
-            : { isJSON: false, processedData: decodedData };
-    }
-    catch (e) {
-        return { isJSON: false, processedData: decodedData };
-    }
-}
+
+module.exports = { getModifiedData, splitArgs, loggingHandlerAddExecutionContext, sendCrashResponse,
+  EXECUTION_CONTEXT_LABELS_KEY: labelsKey, EXECUTION_CONTEXT_SPAN_ID_KEY: spanKey };

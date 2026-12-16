@@ -9,9 +9,9 @@ const { createHash } = require('node:crypto');
 const { spawnSync } = require('node:child_process');
 const { compiler } = require('../platform-types.cjs');
 const root = path.resolve(__dirname, '../..');
-const archive = path.join(__dirname, 'functions-framework-5.0.2.tar.gz');
+const archive = process.env.VPM_FRAMEWORK_SUITE || path.join(__dirname, 'functions-framework-5.0.2.tar.gz');
 const provenance = require('../../packages/vfunctions-framework/PROVENANCE.json');
-assert.equal(createHash('sha256').update(fs.readFileSync(archive)).digest('hex'), provenance.upstreamTestFixture.sha256);
+assert.equal(createHash('sha256').update(fs.readFileSync(archive)).digest('hex'), (process.env.VPM_FRAMEWORK_SUITE ? provenance.currentTestFixture : provenance.upstreamTestFixture).sha256);
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'vframework-conformance-'));
 const upstream = process.argv.includes('--upstream');
 try {

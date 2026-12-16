@@ -1,0 +1,2570 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-16T10:41:28.745Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/consumers/package-lock.json": "17d7a1c0f399918a757948f746574a27ba61f6bc00b23ef713ed999d74b28a15",
+    "../vaccepts/PROVENANCE.json": "14a34a2443146c61800ae1a79344aa8727c4b368f8f3eb342054295f126d0256",
+    "../vaccepts/index.js": "2c1179a188e92e5c48b71075887413e077543a9190da820fc09c4e07244ada0f",
+    "../vaccepts/package.json": "fbee752e49fe7201ca339395539f8c119547ef09d7782a89708620f692597907",
+    "../vbody-parser/PROVENANCE.json": "50832f59dc4b501073a80124fc4bc81c215f79129b14f300000f12a6b625b44c",
+    "../vbody-parser/index.js": "dacbc09421e0226c247a4db2580ed02e46e06074fdbfc6e8255af563152a6565",
+    "../vbody-parser/lib": "a5998f6f13eaa447afd227e3d5aac3684d7a9812aa9efa6c2792f8cf7d519cc4",
+    "../vbody-parser/package.json": "d657f7a081b4d72e4d69f025df13d1e96c38db42071516400bab64c3c89d8f2a",
+    "../vbytes/PROVENANCE.json": "8db50990d597d1a337b4c6eec9819d7246a55dbecd85c058cff2a0bed01bb59c",
+    "../vbytes/index.js": "af677d94b9e2208cb9b1b73f59be35b3be35995dd61bb4d58e15e4313967eacd",
+    "../vbytes/package.json": "4dc04c556eea22c025a738e3c891e09dbac3374655b444b536c563ed602a280a",
+    "../vcontent-disposition/PROVENANCE.json": "1ef9dccc67f4e57c2b6b03e875ad58eb2a6d8484f15e6ae9acc0abfe5f85d4a7",
+    "../vcontent-disposition/headers.cjs": "c1b3c3e073729255fb56283027fefad2bf1d8de982bb88f7735c8f58cb7049c0",
+    "../vcontent-disposition/index.js": "23f1525960d0e471f23cac177625b7a758eab2c890bc158715866a9bf58312c2",
+    "../vcontent-disposition/package.json": "c92fe1ea92f34009d7496a798f9f1233b97dbd849c2ce2f443b0f3e85b119531",
+    "../vcontent-type/PROVENANCE.json": "7c6d6065e2fd94945ea428bea8e6cde6685dd5c285d9d67ee23ee82893fbb453",
+    "../vcontent-type/index.js": "2177101301cec227575405c5ddee6e16d073e5e8ef290c056a5eeaea0d4be9a3",
+    "../vcontent-type/package.json": "9a9f6a04e04dabb0dcd89887fc85ec31e8c8320878708f534a3f86993dbd5a61",
+    "../vcookie-signature/PROVENANCE.json": "8d977bf9b081aba2c861cfcad1212931d20ab7803f772600d6da203c22569087",
+    "../vcookie-signature/index.js": "cafc0b7c5d8c369d11fcb88ffbe37379a2b48dd4794a79852c374903c289ae83",
+    "../vcookie-signature/package.json": "cf56d30b89c512e38a090b7b01a52f42b17224884d8775280861d307f50841c7",
+    "../vcookie/PROVENANCE.json": "464b62a2abea3ccf00f4a3c7fc9626d1cc58ffb3bab854eaf4eb2c26cd1832d4",
+    "../vcookie/cookies.cjs": "0b166f6c2e80cf0bcf90beeabba53a1a6ff451a320a5499f2a65d90293c04c48",
+    "../vcookie/index.js": "48266fd3dd94a14f37bd222ff8bd7434f5e9d57f2b058d319f0b644ed68897f3",
+    "../vcookie/package.json": "a58e2d90943ba6002ab144df086e1208d23bc946a17073ad96737f03af0df2c6",
+    "../vdebug/PROVENANCE.json": "93ab2badf6d65c3af26ab47b817423fad70d43e74f7d03ea0cbe4434677aa85e",
+    "../vdebug/browser.js": "e29452faf08b677b9dcfd3a070d860e940a7b967218bb2a09401bbe694de039a",
+    "../vdebug/common.js": "d4f9ba98177fe4a7296b84feb1c51a0c3f66db17506bd2a47d189dc4c4db1592",
+    "../vdebug/index.js": "66923c52fb641308431454fadbde5ed12c1b4386d32ed094ab7912a6550715cf",
+    "../vdebug/node.js": "33a5cc7bc8d9524d62d89171b23dc18e3adfb25a7d2da4989d4b8436e1f1cc8d",
+    "../vdebug/package.json": "c8e16d1a8859baa37c5269bbaacc81ec1878395d7ca08508193f59018f240535",
+    "../vdepd/PROVENANCE.json": "28eb00a6b7ffb4afcfbff7d903b965b7863a432fc34e7693b3b27c925f36310e",
+    "../vdepd/browser.js": "51e5b141260323a2db802f5a7c323ba33a4c129ad515c07d2477812c633631ea",
+    "../vdepd/index.js": "3277a06d343646d33c4306a2785d63cf9488df8c7572caeb69f6149d4deab14d",
+    "../vdepd/package.json": "751d32808ce49b1694a2703298397430d7c351c97d44833c769f5590913bd01c",
+    "../vdepd/validate.cjs": "2b1d0aca7b18a926b72e17e6b1b591d98b0ebeeadf1ca499f94eee62560fce77",
+    "../vee-first/PROVENANCE.json": "0b1e5f4f90a5f1e724c3cc74b5ef7790ed72e1991dc9011f07ed238dbee86bf9",
+    "../vee-first/index.js": "1f0df8e1feea8d59f42fc27e65b120e06a3c23c92c699301d098225333664b88",
+    "../vee-first/package.json": "9adac36f74d2ba42291d78767c860fb6e83049223975bdb15460cd61d39654af",
+    "../vencodeurl/PROVENANCE.json": "adc7d27fb651f29fe2438f5a4a658973806b0c7f6b6742741589a558c27bb723",
+    "../vencodeurl/index.js": "cc9ebcc4b04f94fc70a3e3bb367a7cde0e543af0b002653d8acef1948cbfd53c",
+    "../vencodeurl/legacy.js": "546a1f6c70de88bf5d04ba7f0d9b63c082747d18f5375d7858354a871970aec7",
+    "../vencodeurl/package.json": "f41c259c86a94b0130105cca3ca4810258375eac1cf4db3044fa3742e977c8c1",
+    "../vescape-html/PROVENANCE.json": "df4b51755b890353901c1bc35e6dee49d9c3d77298cdae0f5af3895d0348b12a",
+    "../vescape-html/index.js": "3f5fe75a8df49b41cd615ddf7706a74b462fa075a696cc8a39a4cfb2b517841e",
+    "../vescape-html/package.json": "fd596c02e107d8cc64fd7afbfbc95bfb11c3634336952952ad205ca9fa111069",
+    "../vetag/PROVENANCE.json": "9d8d911a7e19f3afc69fb38e3738a14e2817d07842bca90f389c94c75ea2be05",
+    "../vetag/core.cjs": "de4a7c51526d711d16ebf2a15f773e997e42cdc1ee43b899e33c0c9885b5ad10",
+    "../vetag/index.js": "0e4384ff53d958087e6762ad87efa5b788a10a15f4b03554e0261c5720c143fd",
+    "../vetag/legacy.js": "c6ec3b3dc35a058fdccdfb89b5488134612b2aa48628e33b57598fa30f811602",
+    "../vetag/package.json": "bc9b026bcfd704e241d0007dcb3a6cb21d6d338ab982fbdc3a1efa31c295965f",
+    "../vexpress/PROVENANCE.json": "d1132888dc8939f38902c006af306ff7d25263cffe4d7369abbd9fdb38f62bc7",
+    "../vexpress/index.js": "4d2f5afc192178c5b0dc418d2da5826d52a8b6998771b011aede7fdba9118140",
+    "../vexpress/lib": "edca11af6108937a4b8c8a8ab36e71188fac103ba6ab7214d103581dccd37304",
+    "../vexpress/package.json": "d12c822c8fc16949aa958ea8b9265fa8f266d99175458ac27ef88ad4577da17e",
+    "../vfinalhandler/PROVENANCE.json": "39e1eaef363ee54ea15c832998ce1268ece9d3698f70f1d7e5825487125b1a38",
+    "../vfinalhandler/index.js": "214eb271993e413b31784f4394b18d31a3e5596c69daddb95a5bd053ac87fd83",
+    "../vfinalhandler/package.json": "d3ad060a6b735d663d990c49d18033118191718834fdf9f6937070af38e1ce77",
+    "../vfinalhandler/response.cjs": "50ed66d637013f4d823de619d18d7a3260efa4b475b8278bdb3eca667c49fb3f",
+    "../vforwarded/PROVENANCE.json": "ee30d9236956c2cd10de9e6d6375385a13ef391ce94198e00f52826f70d9baad",
+    "../vforwarded/index.js": "2cefee8742c4f8feb75894b3c6178e9d636e3bef5ca34f55242b66cf775e57ea",
+    "../vforwarded/package.json": "7ee8216958da0d9601369ce22389fe6fb761f44f5614ce0231f50794d27a4745",
+    "../vfresh/PROVENANCE.json": "1bdad5e6b06ceb69a92fe459f006c153875a016875b214b9f3c7c9a5b44bb8b2",
+    "../vfresh/dates.cjs": "49bf3dc0f8aed502b86d60be765e74c9d3aa6a2ad96600598c133e568e08b603",
+    "../vfresh/index.js": "cc63e1d3776a4b3096c32ff1e58710d2f25b2d6abe6be87eb00e5ae6695303aa",
+    "../vfresh/legacy.js": "dfd6de538e61d34072a7bd2d0ce778e451e6a0bf41288fc39c62488d5c0c79b9",
+    "../vfresh/package.json": "6a6e6104656277cde2d45fdf9e192c23a630c57eda4fb6dae8672718c7d66e96",
+    "../vfresh/tags.cjs": "62b270ccf1f28cb6601178db643a7178135761d65c78648339651243c91c8a6e",
+    "../vhttp-errors/PROVENANCE.json": "8c583f0bc010e49074bd6a3795f1dd4df459d559487ad15072cd09aa08470a0b",
+    "../vhttp-errors/index.js": "719af8d4e0c214d1b4d31a57b606a5c364ba084764ae9edacd90545b47c188ea",
+    "../vhttp-errors/package.json": "881bf25f7c28cd933fd899ef2e74706a1046172832e4760e987f4ae818721367",
+    "../viconv-lite/PROVENANCE.json": "0cca3120fbb9bcac5a223836c9356d2876a981cde9cae91db076721c64c23f3a",
+    "../viconv-lite/encodings": "b908605521c47191121f6cde7e974b3df64fef56a3d9eee63c20652e63077b48",
+    "../viconv-lite/index.js": "1bf0bfdaabf3fc40eb38b85e2c848c592907b223f3d64e969526124401be7daf",
+    "../viconv-lite/lib": "d109a4aea14bb49608bcd540f20d198ca4b1e6d76ac816c065ea469e1fe690f2",
+    "../viconv-lite/package.json": "5b7e40c9cb1c3fa9859846e3b49fe3c38878c3245915531bc3f19d856bac0ae7",
+    "../vipaddr/PROVENANCE.json": "f456f95b73075fd9ce9c97a45c8b83dfe3b1feb8cc6160c07b221ce1be167b64",
+    "../vipaddr/index.js": "608d782202bb2d6f70da07f09792f718cc6a59ed970126f663088b8489aac5d3",
+    "../vipaddr/lib": "42ea971c8b5afc31187fd471ec1b36633f85ccc00ca943c2d218af82a2721779",
+    "../vipaddr/package.json": "2a7370561dc3b4fcf39bd47a5cbd10721d170a79a8205ffe49fb5c9d55f88f7f",
+    "../vmedia-typer/PROVENANCE.json": "aa91307848ee5dde3b1d2212894d9cac74f109e1c1529049c7603daa98698baf",
+    "../vmedia-typer/index.js": "f46b1f1a398038a750535f8e34fd031cc3b89cde30d813f78ce1e9b6b71407ac",
+    "../vmedia-typer/legacy.js": "335cd17eeebfa6e6efdfb6a92ae0d168ebed6c36c3438d28a9d28220a84b18d6",
+    "../vmedia-typer/names.cjs": "ba93982c9fba4e0002af7fc237a1ad5b37bd744b59eddcd277b02ada8431935c",
+    "../vmedia-typer/package.json": "9346d017c4e6f02e68fe616660c9f3706ea25c37f7fd6069305eb1f009123dd7",
+    "../vmerge-descriptors/PROVENANCE.json": "89f878abc4f81b1c023237d29b9d0568cd6fea6e6477e209183c7763bf0e823f",
+    "../vmerge-descriptors/index.js": "99a72c5d322267f11df948a6867f44a8dc0284f8286fabca72936a8eb47eb277",
+    "../vmerge-descriptors/package.json": "a74391b5b6e9ab795847e0c25094b03db8e00bd32fa6e740997d9a9e97b58c9b",
+    "../vmime-db/db.json": "96b8a5746867c832ab56743c05e46e73c9facb04879677df0b356f20496cb6cd",
+    "../vmime-db/index.js": "e632be90e922790c7470c21c3b7b6e106cb33796965aa09304429d7b30cb2be4",
+    "../vmime-db/package.json": "965990bac9f9dccba99cc2611a49330b3deb989f365d9c07ef1cad72f33b83d0",
+    "../vmime-db/provenance.json": "1f7eb905cf992728e4dd51f25b256f184f7099277b641f477fded1f2beeb2595",
+    "../vmime-types/PROVENANCE.json": "f6d4790839e21f75cfbc3e9ef9d53996a63546fc952932ee6dde8959065e6854",
+    "../vmime-types/catalog.cjs": "aea7f1ec8d5c476b2ec8fc73369b145f0f2d76ae0461ee84a4986d0438b75031",
+    "../vmime-types/header.cjs": "a05401e55115fe5a45e08b496847b441bb0cac02f5bce5b0d5a84a60c590e98a",
+    "../vmime-types/index.js": "252bb23f23e58badfd23bc90351765369aad6955f98113a00d909fd98a52b59c",
+    "../vmime-types/package.json": "bbe66063fa4b644da3c3a4671da9c5e2b5524a1f36fb0a9ac535c3e5b9a2d4da",
+    "../vminimist/PROVENANCE.json": "99346c21db49a89649fca700a95b790aad183879a257accee035591a0df9b599",
+    "../vminimist/index.js": "0b78d0334cb25db7595b9148c85f223e6c138323ef2dbb2687fda7c2bc659ebb",
+    "../vminimist/package.json": "c5e7de2a0f15fad59686bc566c81b9c86daca894040610538e4c518c117d0b2b",
+    "../vms/PROVENANCE.json": "d43e5bd058e5641522b0bd44ce6aafa3bdf649247c9c3152b1a64f17692fb6da",
+    "../vms/index.js": "cba239bf130f7c605e6a6bcf1ce6ef02a4918af94b87c2ed9eca70740627b49a",
+    "../vms/package.json": "5bed95a6429a5cc46648f9a3ed2749b501be226f88202e241fe5b0422f2f3555",
+    "../vnegotiator/PROVENANCE.json": "84761114da21a69143a45ec338c9e3d03695d8fd7a38d06a1874d3028a54100b",
+    "../vnegotiator/index.js": "0ff1cdf6b88a483c69f2f17cc134e9c8689f91df706b9824155937f0f9898f3c",
+    "../vnegotiator/package.json": "24110c4f8759a271ea53bca63d78740845a8ee8cc417c98c35b7e68bf0affed8",
+    "../vnegotiator/preferences.cjs": "d40699f7b3ede8272159fccf8a9896492c04c2be6eaeffa9edcc4db65a4ed684",
+    "../von-finished/PROVENANCE.json": "14880444f3e2ac80c3133c2a6d7a2bc777762a2b877ccde8798e2e381e7fbf48",
+    "../von-finished/index.js": "06f66153df6de7381ae015dec611a7cf8f32f2cc779b0114cb0c15d666fe68a3",
+    "../von-finished/package.json": "dcbf622681fc5ea2f63050de6fe9decd1c14352c661ea5b8bebde7b3adadbc30",
+    "../vonce/PROVENANCE.json": "ea72b82b9dfd42f2f88a12a9abbf90bb81862fa0d1edc4eb12cfe99fda6c0ac8",
+    "../vonce/index.js": "aa5b7045a0eb820214fd92bf5e4d6be2680c8c7b43d6797649d8e2a73f404946",
+    "../vonce/package.json": "3cc076937d840fb992f1b031a54c2cb4630831951420165abf91ae887a3cdee4",
+    "../vparseurl/PROVENANCE.json": "a0e629c69067eabcbf53c87ce681d561349a24775484cc50bf921ac3c0877722",
+    "../vparseurl/index.js": "db216d0e8a40f9150ed1218c7b90f716d2c24499e775d0873739227d721114c1",
+    "../vparseurl/package.json": "de59f2b9bf5abce4009ba9d4f4bb00221b4011e5d2c84a4824e010dfa2a51812",
+    "../vpath-to-regexp/PROVENANCE.json": "e83d48157b481d2204ffb56844c132f7c447048d71cc1bf4c531433bbea7b9c6",
+    "../vpath-to-regexp/index.js": "3a2a7d3a20e0d198e70062541a03d27416a40d3f2e45acdf1324e13016049637",
+    "../vpath-to-regexp/package.json": "008dc956e07f5ad09afa1a46e88642ab573ecea581383a149b800c7e2233f430",
+    "../vpath-to-regexp/regex.cjs": "4105f93e02880218786c4d3dd8772493756341f6b8857b7b3c346affca38bea5",
+    "../vproxy-addr/PROVENANCE.json": "8ead35e7447e70a36f1d15f22ac28abf32a1a47a09d64f2f9db47c4917d60dd8",
+    "../vproxy-addr/index.js": "68642d0434ccc03b625431cf118c1d503a030647ea8bf788350e12f26846437e",
+    "../vproxy-addr/package.json": "9eb7280df49d7a0138eb9fde0f530f1e7c7e240ca7da5ad919c682ea393b248f",
+    "../vqs/PROVENANCE.json": "53ec704c8de1d7956618c20085d8ecc3bdfb5b8e2e2f2a4bb01627d662a63f49",
+    "../vqs/index.js": "c5e01fa462f01ebb311073ae2837d12d89a808853a6bca57960d67cf6d1cbf48",
+    "../vqs/lib": "9e8b257e97d27bcf22590540ee8fc16af0ba0f1912334762c27a8fa0b452f489",
+    "../vqs/package.json": "44cebd45f55a836577d7be72599d34968beb66b6ff92402528d8a0a9ad86d76d",
+    "../vrange-parser/PROVENANCE.json": "bc99500bed10601846fc7686531725a86ae9540f9f65335a0d8c4ab5998aa3e8",
+    "../vrange-parser/index.js": "843baca58b9f94a1a0b878d7a98b62a237162363d54d1538eaa2950edd813cfe",
+    "../vrange-parser/legacy.js": "d0e58eaccc3b2b9551ac94dbc1e06dd16cdd56827223da0fcc80b1f05d58e8f3",
+    "../vrange-parser/package.json": "61b3cfd0d46aaa456f6027ff8c929b5b57b1a5d42d0ed931924fc4b195f0e6fe",
+    "../vrange-parser/ranges.cjs": "fbe980d266346242def616abfd3bdf89c486dc6b2d9a7bd33136e334051e6e92",
+    "../vraw-body/PROVENANCE.json": "9986c52d8f59e68a1538d9527b5619ea217fbe936ddb20d1eab546623236fc67",
+    "../vraw-body/index.js": "185aad1d8fc676dbd582d69fe71841d0157f9042bb44ea7de6c8e8d8fcfba6d7",
+    "../vraw-body/package.json": "1a79bc8a3fc21de0e00bd2ac87a489c6462af653c1632526e0dcebbd5ac3ac45",
+    "../vread-package-up/PROVENANCE.json": "8298bc636c14133cf3492e3b6bd1e37e27289f1c4fdab1437f2b94d4c4f1f83b",
+    "../vread-package-up/index.js": "7b02fad91ea438419516af28309ae9fbadb6128d4d24ab25e8bcefe58cdfa212",
+    "../vread-package-up/package.json": "0bd4ee857f3a0d26e7c07944cb6988a0d48ba0fc12345d8370de117ae711285c",
+    "../vrouter/PROVENANCE.json": "c8e0eeba5b483f746228608d94c858cdb4b4372c61d85018d4df7565c2874506",
+    "../vrouter/index.js": "551bb794f6f830ed0d1e3c7df59313ac34bd8f8b31257d4dfe236e2386880aed",
+    "../vrouter/lib": "9c5ce3f62ec644ae5a5ab8671bb06648f7f74386eaf3df2e5b6d844bdd8d0a14",
+    "../vrouter/package.json": "125c31fb898b3c0a5ccd729231e4f21f1d4d38be647331a4299a00a67ecf0d9d",
+    "../vsend/PROVENANCE.json": "9de7d589d356b8c558598a8c7f6b27ada320dba9a4a118833cb346e17a7bb3c5",
+    "../vsend/conditions.cjs": "7496046dc041d7a730b81c54c7c1b432ddb459f8c9bb2b5804e8765d670a96c2",
+    "../vsend/index.js": "e0f343c2b4ea1922c774d537a01c6b5a35f9cbe436313b0013b7f8fee00bef4b",
+    "../vsend/options.cjs": "429a6edcd1a4d2e196a15ace27b18606a976f10593d2489396c2d21a87f93a3e",
+    "../vsend/package.json": "f79d33b5b30840c93cd0afd151fec48cd17abf4943c2385bb06820f99555fbdb",
+    "../vserve-static/PROVENANCE.json": "36a86cf39dc55f5098f4cde11a0d59563a4292c10f1f4eda044dcc8cf5770bcf",
+    "../vserve-static/index.js": "531f3c691ba1714ab1ab3b635a3271b7bb953c7589a2b01b6afb11bca74b4a1c",
+    "../vserve-static/package.json": "efde5b7da58bbfcd7412f48f3e0bfd5b6570119c61490c43a10d5b61df1204ed",
+    "../vserve-static/responses.cjs": "084cca4b6c5f573df0e9618c380dbeef38f951b542bb0b296d41517ef286fae4",
+    "../vstatuses/PROVENANCE.json": "ee5b42691bbebbf72c63e9473c6fc3ec9879af004ca2b341340a03db5edec983",
+    "../vstatuses/codes.json": "aef573d9e4a1857fc574aa954d2d01095d711f37e1f6c042cf8feab416cebe17",
+    "../vstatuses/index.js": "1845349827aec2f8eee949e1c693d14864477eec02fbe2039ed32412c8065754",
+    "../vstatuses/legacy.js": "88bd4bce7d3c00128852aa2151ad60334d7debe5e3f3ebeba409aec3873875f7",
+    "../vstatuses/package.json": "8a11590b02f2e3197ef0a7c17bef24877599c75c2b5c9e4bd14bc9c902d0871e",
+    "../vtype-is/PROVENANCE.json": "890c4462c990803953ed89427c6d9a6050f54d590210fffe7d0e21c18ca2e389",
+    "../vtype-is/index.js": "93006d5d2b1925e764948a206e7dccb668af550a59e4817f090ec299fd5d998f",
+    "../vtype-is/legacy.js": "9497999f4b49902a06a43545f99b912851acadb84156863806d7894ea3538afd",
+    "../vtype-is/matching.cjs": "25c49ccc1ab53c93a045912796c86f2c61270e5bc5efec34f73b4c216c91b63e",
+    "../vtype-is/package.json": "bf39f0adafd7745204a6d7510c052ded35b66c4576064b4df9d43a3af2376412",
+    "../vvary/PROVENANCE.json": "c3dd5f1215480f832df30971108d9a54f44d31de8aad26e4a2cf093eb0185d35",
+    "../vvary/fields.cjs": "c94c3460d9723e52e4c77737192bf339fc7c3c653bc6121262a735cc705f95fa",
+    "../vvary/index.js": "e2bead7dfde77e46ab3be94f3a6d371692ed70c39eaf31b09b5d383b3b2e67bb",
+    "../vvary/legacy.js": "05daf298e6c3e95a68c02921703f4a10a35e3f1f552b52baaccc744d2eec5d48",
+    "../vvary/package.json": "202bb1d2509e34cbf6dbbab7e1035570bf2099521640f2c6bf35fc4a144ae84c",
+    "PROVENANCE.json": "4b68575536a9f3c749019c01ae2ecd639431b292f84232fb14ba337d9dbae86d",
+    "bench/requests.cjs": "ef89050bfdd830e01f8617b2fc45ef86cc590f7c9de3b6a48254e6ea6dd62e18",
+    "bench/workloads.cjs": "5a7a231f35d8c3a6af2202bcc723d5950ae0007b4d21b5254961b1e6579f11e9",
+    "index.js": "b3fc15932b0b1c2a86a1e4a6e430f90573c3a8056d69410dc6e47b885a2bf382",
+    "lib": "21e968096befc4cc43d243bcec0989e1341e9854adb5690382cae77fd6e90c2d",
+    "package.json": "dae37ef44e2ea4c597dcaa26bf8c32872af8d5c637806dab263ee6e66060b5f8",
+    "testing.js": "2164dbfc935cd0fdfc1218463970f113253f336e692b7509727d70f8439a6d07"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 2559,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "http-get",
+            "iterations": 197,
+            "samples": [
+              64288.913705583785,
+              64504.65482233513,
+              75170.05076142123,
+              69126.48223350242,
+              63397.629441624296,
+              82434.43147208112,
+              73689.5076142133,
+              73083.3350253808,
+              53395.091370558235,
+              67637.90355329937,
+              54413.27918781738,
+              44684.644670050904
+            ]
+          },
+          {
+            "case": "http-deep-path",
+            "iterations": 179,
+            "samples": [
+              66389.89944134126,
+              57222.530726257086,
+              75975.32402234666,
+              83273.044692737,
+              150598.22905027878,
+              142868.94972067024,
+              107101.95530726248,
+              81395.94972066989,
+              82843.57541899414,
+              159508.15083798888,
+              71996.50837988839,
+              94979.05027932912
+            ]
+          },
+          {
+            "case": "http-json",
+            "iterations": 73,
+            "samples": [
+              108728.31506849376,
+              96866.43835616388,
+              94418.94520548025,
+              95554.7945205481,
+              95488.01369862915,
+              115944.6438356155,
+              87141.54794520317,
+              87773.97260274009,
+              157255.712328768,
+              432166.0958904113,
+              104663.80821917919,
+              104321.34246575329
+            ]
+          },
+          {
+            "case": "http-form",
+            "iterations": 108,
+            "samples": [
+              110781.63888888808,
+              81167.4444444453,
+              114829.8611111108,
+              93040.12037036997,
+              93064.04629629654,
+              102980.7129629624,
+              99292.43518518483,
+              81099.14814814879,
+              100459.11111110948,
+              90191.74074074112,
+              98149.30555555706,
+              88860.3425925933
+            ]
+          },
+          {
+            "case": "http-json-charset",
+            "iterations": 97,
+            "samples": [
+              94052.83505154714,
+              95295.5360824738,
+              106512.4536082491,
+              111592.7835051564,
+              81118.97938144382,
+              88767.18556700897,
+              112458.76288659798,
+              94584.61855670113,
+              94117.69072164941,
+              104395.61855669922,
+              76064.86597938249,
+              81076.03092783384
+            ]
+          },
+          {
+            "case": "http-form-charset",
+            "iterations": 108,
+            "samples": [
+              95913.58333333304,
+              94374.9999999968,
+              93315.19444444642,
+              109983.02777778059,
+              88955.62962963292,
+              101621.90740740478,
+              102152.77777777593,
+              99543.59259259289,
+              104978.00925926033,
+              100095.29629629738,
+              85667.43518518386,
+              97934.02777777963
+            ]
+          },
+          {
+            "case": "http-async-json",
+            "iterations": 93,
+            "samples": [
+              110058.68817204417,
+              105648.75268816836,
+              123659.49462365544,
+              99637.54838709946,
+              99484.76344086356,
+              109443.09677419155,
+              116552.41935483892,
+              90117.82795698641,
+              119744.18279569656,
+              107609.76344086122,
+              96788.52688172214,
+              109219.53763440748
+            ]
+          }
+        ],
+        "checksum": 17464
+      },
+      "vpm": {
+        "pid": 2604,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "http-get",
+            "iterations": 197,
+            "samples": [
+              91195.00507614214,
+              77953.25888324865,
+              74372.46192893416,
+              79842.00507614222,
+              73309.43654822333,
+              74607.8680203045,
+              65576.14213197966,
+              88151.64974619298,
+              64083.756345177724,
+              64000.63451776635,
+              51934.4365482234,
+              67775.80203045685
+            ]
+          },
+          {
+            "case": "http-deep-path",
+            "iterations": 179,
+            "samples": [
+              68446.69832402203,
+              74169.92737430189,
+              70084.26256983228,
+              60418.53072625719,
+              72860.33519553089,
+              66588.4581005583,
+              81743.94413407812,
+              62528.86592178787,
+              66489.98882681556,
+              66626.631284916,
+              63309.59217877075,
+              67335.65921787654
+            ]
+          },
+          {
+            "case": "http-json",
+            "iterations": 73,
+            "samples": [
+              67699.76712328645,
+              52672.94520547706,
+              56938.917808220016,
+              98580.47945205464,
+              81920.65753424587,
+              85619.86301369933,
+              72083.32876712432,
+              66409.24657534152,
+              92923.50684931803,
+              112993.15068493354,
+              78437.21917808194,
+              88803.6438356148
+            ]
+          },
+          {
+            "case": "http-form",
+            "iterations": 108,
+            "samples": [
+              82592.59259259327,
+              71762.34259259218,
+              91581.01851851876,
+              78315.97222222114,
+              73917.82407407383,
+              64202.54629629577,
+              87213.73148148147,
+              95205.24074074038,
+              67609.57407407499,
+              86515.43518518396,
+              113738.42592592642,
+              78823.29629629751
+            ]
+          },
+          {
+            "case": "http-json-charset",
+            "iterations": 97,
+            "samples": [
+              97050.690721648,
+              65645.18556700998,
+              78715.2061855677,
+              109357.82474226921,
+              81272.34020618565,
+              63143.47422680511,
+              69511.16494845327,
+              87047.2474226803,
+              87267.60824742293,
+              67454.47422680317,
+              86463.05154639101,
+              97076.03092783288
+            ]
+          },
+          {
+            "case": "http-form-charset",
+            "iterations": 108,
+            "samples": [
+              89441.35185185198,
+              75303.24074074061,
+              63395.833333334784,
+              83253.47222222279,
+              117786.25925925915,
+              89496.91666666653,
+              101455.62962962997,
+              100524.68518518431,
+              65757.72222222271,
+              77755.7870370376,
+              107311.73148148114,
+              90593.3611111112
+            ]
+          },
+          {
+            "case": "http-async-json",
+            "iterations": 93,
+            "samples": [
+              73428.76344086186,
+              78018.37634408628,
+              87809.13978494858,
+              70362.45161290486,
+              89346.33333333344,
+              79575.26881720638,
+              74219.52688171939,
+              63168.46236559188,
+              77325.26881720274,
+              77015.68817204438,
+              75293.0107526882,
+              67604.83870968079
+            ]
+          }
+        ],
+        "checksum": 14496
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 3598,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "http-get",
+            "iterations": 206,
+            "samples": [
+              50770.63106796121,
+              72980.37864077663,
+              55878.237864077695,
+              65574.43203883492,
+              66329.08737864078,
+              61968.038834951534,
+              67441.74757281567,
+              62068.36407766999,
+              50471.88349514552,
+              70199.02912621366,
+              54662.21359223311,
+              75021.23786407753
+            ]
+          },
+          {
+            "case": "http-deep-path",
+            "iterations": 129,
+            "samples": [
+              69536.49612403067,
+              48669.57364341072,
+              55691.534883721026,
+              84221.89922480656,
+              55243.86046511683,
+              47482.88372092981,
+              62802.97674418519,
+              66711.55813953452,
+              58158.91472868172,
+              65691.53488372163,
+              61854.65116279054,
+              63810.07751937971
+            ]
+          },
+          {
+            "case": "http-json",
+            "iterations": 96,
+            "samples": [
+              73756.94791666613,
+              58187.06250000005,
+              64207.0312499996,
+              72856.33333333289,
+              71394.96875000025,
+              87102.00000000038,
+              74901.4791666672,
+              79328.56250000004,
+              74965.70833333275,
+              104384.97916666615,
+              75407.98958333283,
+              56753.468750000495
+            ]
+          },
+          {
+            "case": "http-form",
+            "iterations": 117,
+            "samples": [
+              74189.8119658119,
+              96529.91452991341,
+              80194.09401709576,
+              88819.44444444469,
+              89891.3846153846,
+              96680.91452991404,
+              69705.1282051269,
+              96985.40170940108,
+              85888.53846153819,
+              60580.4786324782,
+              85332.6153846146,
+              89063.74358974404
+            ]
+          },
+          {
+            "case": "http-json-charset",
+            "iterations": 112,
+            "samples": [
+              69220.98214285808,
+              67177.45535714366,
+              108917.0446428572,
+              85008.9285714282,
+              66684.15178571406,
+              106117.5624999992,
+              81251.49107142907,
+              63498.883928569885,
+              91576.26785714156,
+              94013.39285714374,
+              81448.28571428571,
+              78826.63392857126
+            ]
+          },
+          {
+            "case": "http-form-charset",
+            "iterations": 129,
+            "samples": [
+              76009.04651162778,
+              112842.37984496172,
+              107094.64341085344,
+              61102.713178293685,
+              102539.07751937964,
+              84537.79069767479,
+              74010.33333333318,
+              99227.39534883737,
+              88147.93798449698,
+              65623.06201550383,
+              107226.74418604774,
+              79870.15503876095
+            ]
+          },
+          {
+            "case": "http-async-json",
+            "iterations": 148,
+            "samples": [
+              68513.51351351266,
+              86860.35810810793,
+              62152.58783783697,
+              69358.6689189174,
+              80554.05405405423,
+              85428.49324324171,
+              94598.81756756535,
+              81879.22297297273,
+              78581.92567567658,
+              82222.12837837733,
+              90080.2364864855,
+              80092.06081081212
+            ]
+          }
+        ],
+        "checksum": 17376
+      },
+      "upstream": {
+        "pid": 5452,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "http-get",
+            "iterations": 206,
+            "samples": [
+              69055.21844660187,
+              68678.59708737856,
+              69157.76699029139,
+              51745.3446601944,
+              67986.24271844675,
+              61814.32038834945,
+              55294.296116504855,
+              79319.57766990291,
+              48343.849514562964,
+              64935.67961165029,
+              64355.58252427184,
+              62192.76213592236
+            ]
+          },
+          {
+            "case": "http-deep-path",
+            "iterations": 129,
+            "samples": [
+              60876.28682170513,
+              66993.8682170541,
+              68337.53488372132,
+              103234.82170542599,
+              107642.44186046555,
+              78395.67441860514,
+              55813.31007751871,
+              55638.891472868156,
+              83299.74418604671,
+              91656.65116279079,
+              66803.29457364323,
+              64452.8449612398
+            ]
+          },
+          {
+            "case": "http-json",
+            "iterations": 96,
+            "samples": [
+              94616.3229166667,
+              70721.79166666714,
+              132541.66666666715,
+              71666.23958333199,
+              62882.812499999825,
+              85114.58333333148,
+              91151.47916666663,
+              87772.56250000202,
+              64023.86458333354,
+              67063.80208333467,
+              123279.52083333333,
+              88968.31250000048
+            ]
+          },
+          {
+            "case": "http-form",
+            "iterations": 117,
+            "samples": [
+              116950.49572649506,
+              145525.29059829196,
+              216964.7435897433,
+              174476.49572649712,
+              192900.64102564135,
+              856658.4700854705,
+              150752.13675213608,
+              87625.71794871788,
+              126508.19658119677,
+              73824.0769230762,
+              103637.11111111108,
+              106513.88888888902
+            ]
+          },
+          {
+            "case": "http-json-charset",
+            "iterations": 112,
+            "samples": [
+              108650.66964285777,
+              89353.79464285883,
+              129077.74999999942,
+              106548.73214285691,
+              136487.3482142863,
+              95276.41071428507,
+              88909.23214285758,
+              111470.23214285566,
+              75438.25000000074,
+              80037.94642857136,
+              73120.16964285662,
+              107011.52678571394
+            ]
+          },
+          {
+            "case": "http-form-charset",
+            "iterations": 129,
+            "samples": [
+              128276.48837209163,
+              146447.34883721013,
+              118239.6666666651,
+              122539.7286821699,
+              197891.47286821896,
+              109248.38759689897,
+              133349.16279069684,
+              116140.18604650977,
+              121897.28682170433,
+              140142.4418604655,
+              164920.2248062,
+              115284.56589147294
+            ]
+          },
+          {
+            "case": "http-async-json",
+            "iterations": 148,
+            "samples": [
+              78994.65540540588,
+              118967.33783783943,
+              110698.75675675453,
+              109246.89864864868,
+              80456.36486486741,
+              128433.83783783915,
+              120456.36486486481,
+              126530.40540540687,
+              103218.74999999943,
+              140331.92567567743,
+              89329.10810811004,
+              141448.1959459439
+            ]
+          }
+        ],
+        "checksum": 12448
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 7330,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "http-get",
+            "iterations": 150,
+            "samples": [
+              82552.50000000009,
+              244683.33333333323,
+              146741.9399999998,
+              86296.11333333363,
+              73665.27333333352,
+              95959.16666666692,
+              87353.05999999998,
+              79520.83333333311,
+              170023.33333333352,
+              210924.7266666667,
+              170075.83333333323,
+              200719.44666666698
+            ]
+          },
+          {
+            "case": "http-deep-path",
+            "iterations": 182,
+            "samples": [
+              154369.50549450528,
+              114533.87912087883,
+              127295.32967033006,
+              119565.01648351675,
+              209271.0659340656,
+              73819.36813186797,
+              116291.89560439554,
+              242008.01098901127,
+              896876.1483516475,
+              112396.97802197777,
+              159867.67032967028,
+              321316.851648352
+            ]
+          },
+          {
+            "case": "http-json",
+            "iterations": 102,
+            "samples": [
+              123896.65686274544,
+              205055.55882352925,
+              498883.1666666654,
+              267031.8627450971,
+              331457.92156862764,
+              930483.2549019612,
+              102558.8235294119,
+              136053.92156862575,
+              119956.29411764603,
+              104443.21568627402,
+              169503.67647058886,
+              126973.45098039183
+            ]
+          },
+          {
+            "case": "http-form",
+            "iterations": 76,
+            "samples": [
+              183183.1184210542,
+              198585.52631578612,
+              506904.6052631584,
+              155264.26315789434,
+              204981.9078947322,
+              212217.64473684263,
+              147865.13157894445,
+              96527.40789473875,
+              106402.96052631464,
+              88237.93421052679,
+              128749.46052631672,
+              113699.56578947064
+            ]
+          },
+          {
+            "case": "http-json-charset",
+            "iterations": 35,
+            "samples": [
+              302436.885714282,
+              346638.11428572447,
+              454655.9714285649,
+              354594.02857143554,
+              314445.2285714319,
+              222876.1999999993,
+              242899.99999999575,
+              337715.48571428086,
+              282573.8285714189,
+              254349.99999998973,
+              254545.22857142883,
+              277280.97142856184
+            ]
+          },
+          {
+            "case": "http-form-charset",
+            "iterations": 50,
+            "samples": [
+              391745.0000000008,
+              575032.4999999976,
+              273506.6800000004,
+              839147.4999999991,
+              570050.0000000012,
+              148882.4999999997,
+              105369.17999999788,
+              124190.81999999433,
+              119276.68000000267,
+              70264.99999999942,
+              99569.1600000009,
+              155061.6600000012
+            ]
+          },
+          {
+            "case": "http-async-json",
+            "iterations": 99,
+            "samples": [
+              95004.63636363702,
+              171611.11111111246,
+              649917.92929293,
+              645359.010101011,
+              77572.38383838382,
+              455826.6060606075,
+              196131.73737373776,
+              205066.9191919198,
+              200609.01010100852,
+              109515.98989898992,
+              96585.02020202014,
+              90713.80808081078
+            ]
+          }
+        ],
+        "checksum": 14129
+      },
+      "vpm": {
+        "pid": 9426,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "http-get",
+            "iterations": 150,
+            "samples": [
+              88863.33333333331,
+              71373.6133333335,
+              63983.60666666652,
+              105673.05333333327,
+              82577.77999999993,
+              68346.38666666667,
+              81710.83333333324,
+              68798.60666666673,
+              52116.106666666536,
+              73578.88666666667,
+              58486.66666666683,
+              49693.059999999605
+            ]
+          },
+          {
+            "case": "http-deep-path",
+            "iterations": 182,
+            "samples": [
+              82680.86263736254,
+              63468.17582417568,
+              64720.24175824182,
+              71531.13186813153,
+              67324.86263736301,
+              97383.47252747255,
+              67901.78571428619,
+              71200.77472527455,
+              70310.21428571381,
+              70249.54395604425,
+              70200.32417582443,
+              72920.10439560468
+            ]
+          },
+          {
+            "case": "http-json",
+            "iterations": 102,
+            "samples": [
+              65303.921568628015,
+              86118.47058823648,
+              111804.33333333448,
+              71948.1176470588,
+              71620.50980392165,
+              110984.88235294259,
+              75408.90196078492,
+              79010.21568627316,
+              70460.37254901964,
+              100447.70588235321,
+              59194.441176469256,
+              67950.98039215726
+            ]
+          },
+          {
+            "case": "http-form",
+            "iterations": 76,
+            "samples": [
+              76303.18421052463,
+              66656.80263158062,
+              80245.61842105234,
+              66534.53947368343,
+              76163.38157894713,
+              86364.02631578963,
+              85978.07894736769,
+              68059.21052631747,
+              80142.55263157708,
+              57626.092105261996,
+              80760.9605263158,
+              120714.90789473597
+            ]
+          },
+          {
+            "case": "http-json-charset",
+            "iterations": 35,
+            "samples": [
+              78233.31428571692,
+              71951.19999999925,
+              85807.14285714229,
+              93614.28571428405,
+              95334.51428570905,
+              81514.28571428108,
+              149305.9714285729,
+              110947.62857142735,
+              69625.00000000287,
+              74188.08571428599,
+              78524.99999999703,
+              59614.285714288984
+            ]
+          },
+          {
+            "case": "http-form-charset",
+            "iterations": 50,
+            "samples": [
+              141307.49999999805,
+              83469.15999999964,
+              110074.99999999709,
+              82891.66000000024,
+              73618.34000000272,
+              138207.50000000317,
+              194742.50000000212,
+              95376.66000000172,
+              127015.00000000122,
+              121617.50000000211,
+              167705.81999999649,
+              123389.16000000155
+            ]
+          },
+          {
+            "case": "http-async-json",
+            "iterations": 99,
+            "samples": [
+              108840.07070707312,
+              78830.383838384,
+              109593.01010101204,
+              87156.56565656827,
+              84566.50505050592,
+              75827.02020202058,
+              112086.28282828053,
+              91306.39393939565,
+              84444.02020202026,
+              105340.48484848399,
+              109022.72727272441,
+              96496.2121212112
+            ]
+          }
+        ],
+        "checksum": 14351
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 11141,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "http-get",
+            "iterations": 75,
+            "samples": [
+              54498.89333333355,
+              54017.78666666663,
+              57110.55999999947,
+              71031.6666666669,
+              42466.106666666594,
+              75105.55999999952,
+              61561.66666666649,
+              50665.55999999991,
+              53766.66666666628,
+              55087.77333333303,
+              115726.66666666692,
+              65797.22666666612
+            ]
+          },
+          {
+            "case": "http-deep-path",
+            "iterations": 189,
+            "samples": [
+              65922.3968253969,
+              64014.32804232797,
+              57039.68253968294,
+              55691.359788359776,
+              64790.12169312147,
+              50761.24338624352,
+              53751.322751323314,
+              81730.82010582025,
+              60211.41798941792,
+              50848.105820106204,
+              65835.53968254011,
+              55355.38095238107
+            ]
+          },
+          {
+            "case": "http-json",
+            "iterations": 133,
+            "samples": [
+              96960.52631578963,
+              89043.85714285745,
+              95123.74436090176,
+              70027.56390977452,
+              96796.05263157893,
+              79698.30827067667,
+              72447.68421052622,
+              99136.90977443685,
+              75638.15789473709,
+              69316.72932330798,
+              98854.63909774403,
+              81763.15789473693
+            ]
+          },
+          {
+            "case": "http-form",
+            "iterations": 133,
+            "samples": [
+              91434.84210526332,
+              81849.62406015012,
+              72948.93233082823,
+              96328.63157894702,
+              66826.44360902267,
+              76891.91729323319,
+              92108.39097744426,
+              94858.082706767,
+              67299.49624060227,
+              90348.68421052575,
+              93430.45112782111,
+              70390.03759398537
+            ]
+          },
+          {
+            "case": "http-json-charset",
+            "iterations": 115,
+            "samples": [
+              86785.13913043548,
+              77454.70434782597,
+              94925.73043478091,
+              89221.7391304356,
+              84934.782608697,
+              96354.70434782686,
+              96693.11304347977,
+              81692.75652173936,
+              79517.39130434679,
+              107016.66086956524,
+              88489.13043478245,
+              70896.7391304332
+            ]
+          },
+          {
+            "case": "http-form-charset",
+            "iterations": 134,
+            "samples": [
+              96278.91791044714,
+              80808.14925373244,
+              108118.16417910463,
+              80097.94776119382,
+              100126.86567164287,
+              81996.89552238784,
+              51601.9925373135,
+              87790.11194029925,
+              86719.83582089456,
+              90074.31343283445,
+              109765.54477612006,
+              92786.69402984878
+            ]
+          },
+          {
+            "case": "http-async-json",
+            "iterations": 99,
+            "samples": [
+              96008.0000000018,
+              77839.22222222258,
+              97736.11111111015,
+              75353.94949495226,
+              113289.97979798159,
+              87308.92929292847,
+              86362.78787879187,
+              74392.25252525343,
+              111725.16161616042,
+              91213.38383838611,
+              86639.31313131255,
+              79048.40404040497
+            ]
+          }
+        ],
+        "checksum": 17669
+      },
+      "upstream": {
+        "pid": 11264,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "http-get",
+            "iterations": 75,
+            "samples": [
+              53013.89333333342,
+              100563.89333333376,
+              94041.6666666662,
+              50436.666666666955,
+              68367.77333333355,
+              79468.3333333334,
+              65063.33333333334,
+              65785,
+              82562.22666666644,
+              103735.56000000007,
+              81527.22666666705,
+              61467.78666666705
+            ]
+          },
+          {
+            "case": "http-deep-path",
+            "iterations": 189,
+            "samples": [
+              80460.97883597894,
+              81166.44444444451,
+              76384.69841269817,
+              81648.8095238092,
+              77586.857142857,
+              90747.13227513226,
+              70671.95767195751,
+              86856.7037037039,
+              73548.05820105871,
+              79805.77777777793,
+              86421.07936507983,
+              111234.56613756604
+            ]
+          },
+          {
+            "case": "http-json",
+            "iterations": 133,
+            "samples": [
+              96651.63157894784,
+              95162.27819548838,
+              92989.97744360889,
+              102741.22556390971,
+              62366.23308270686,
+              87249.37593984933,
+              72309.52631579028,
+              77011.59398496208,
+              68828.9473684214,
+              84379.69924812092,
+              84779.13533834579,
+              70584.90225563903
+            ]
+          },
+          {
+            "case": "http-form",
+            "iterations": 133,
+            "samples": [
+              244928.57142857084,
+              554446.428571429,
+              302741.22556391073,
+              234640.66165413562,
+              192381.89473684254,
+              240320.1729323308,
+              213467.42105263154,
+              181030.38345864668,
+              152867.16541353278,
+              160590.84962405977,
+              122011.90225563811,
+              184081.142857143
+            ]
+          },
+          {
+            "case": "http-json-charset",
+            "iterations": 115,
+            "samples": [
+              99752.53913043479,
+              100122.46956521663,
+              93263.77391304327,
+              107998.5478260863,
+              90711.23478260946,
+              74159.41739130413,
+              111197.0956521754,
+              97779.34782608533,
+              86467.02608695863,
+              109521.3826086958,
+              100931.15652173804,
+              76594.9217391331
+            ]
+          },
+          {
+            "case": "http-form-charset",
+            "iterations": 134,
+            "samples": [
+              101322.44776119519,
+              117770.83582089642,
+              104743.4701492536,
+              114444.96268656838,
+              122355.71641791303,
+              99034.82089552158,
+              132577.73134328157,
+              108288.2462686559,
+              104222.63432835972,
+              120858.82835820946,
+              118026.11940298285,
+              123140.54477611983
+            ]
+          },
+          {
+            "case": "http-async-json",
+            "iterations": 99,
+            "samples": [
+              114053.44444444447,
+              115393.93939393917,
+              96458.33333333388,
+              118606.47474747447,
+              102033.25252525082,
+              94646.88888888902,
+              126444.44444444474,
+              110299.24242424239,
+              102833.75757575818,
+              110084.17171716806,
+              108305.55555555358,
+              100433.08080808268
+            ]
+          }
+        ],
+        "checksum": 12640
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 11398,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "http-get",
+            "iterations": 198,
+            "samples": [
+              78691.91919191899,
+              55878.15656565654,
+              65315.237373737305,
+              53047.13636363635,
+              59783.45959595967,
+              61881.10101010096,
+              56479.1666666665,
+              44147.72727272717,
+              79909.09090909091,
+              69649.41414141397,
+              65450.75757575757,
+              80272.93939393946
+            ]
+          },
+          {
+            "case": "http-deep-path",
+            "iterations": 174,
+            "samples": [
+              72734.91379310367,
+              82561.54022988465,
+              80272.0287356325,
+              68036.87931034446,
+              77846.02298850576,
+              74399.42528735589,
+              86258.37931034487,
+              86334.53448275848,
+              69488.98275862084,
+              88808.90804597657,
+              79772.98850574702,
+              91779.93678160965
+            ]
+          },
+          {
+            "case": "http-json",
+            "iterations": 124,
+            "samples": [
+              97689.8548387101,
+              224272.177419354,
+              153128.35483870818,
+              94385.0806451623,
+              89932.79032258046,
+              164383.06451613017,
+              76620.9677419353,
+              86049.72580645248,
+              99831.32258064451,
+              68203.62903225934,
+              97213.70967741904,
+              102080.31451612816
+            ]
+          },
+          {
+            "case": "http-form",
+            "iterations": 86,
+            "samples": [
+              151828.4883720938,
+              114411.33720930254,
+              90705.41860464959,
+              126947.67441860487,
+              127083.33720930241,
+              114252.43023255769,
+              91678.30232558234,
+              109657.45348837148,
+              125496.60465116218,
+              90874.03488372063,
+              104866.27906976896,
+              114406.48837209359
+            ]
+          },
+          {
+            "case": "http-json-charset",
+            "iterations": 19,
+            "samples": [
+              477598.684210534,
+              384712.7368421034,
+              454405.68421051797,
+              600918.8421052698,
+              417353.0526315852,
+              614524.1578947447,
+              490627.15789473016,
+              444804.8421052614,
+              592385.9473684244,
+              343557.05263158743,
+              553484.6315789477,
+              514640.3684210494
+            ]
+          },
+          {
+            "case": "http-form-charset",
+            "iterations": 90,
+            "samples": [
+              68956.02222221998,
+              75595.83333333346,
+              103803.7000000006,
+              105143.52222222037,
+              96310.18888888624,
+              96774.53333333688,
+              115784.72222222443,
+              102986.57777778115,
+              72933.79999999968,
+              116253.24444444737,
+              81338.8888888868,
+              95892.58888888959
+            ]
+          },
+          {
+            "case": "http-async-json",
+            "iterations": 115,
+            "samples": [
+              87496.73913043411,
+              88251.4521739129,
+              74469.93043478236,
+              73292.03478261067,
+              101588.77391304486,
+              93078.26086956677,
+              78678.26086956325,
+              110340.21739130327,
+              96303.62608695973,
+              68220.65217391196,
+              104848.19130434794,
+              71497.10434782521
+            ]
+          }
+        ],
+        "checksum": 17255
+      },
+      "vpm": {
+        "pid": 11500,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "http-get",
+            "iterations": 198,
+            "samples": [
+              70086.28282828267,
+              53066.50000000019,
+              67890.35858585864,
+              81383.83838383826,
+              58527.565656565675,
+              75807.66161616148,
+              67925.7121212122,
+              101695.91414141435,
+              64957.0707070706,
+              81563.33838383839,
+              66916.45454545456,
+              59656.353535353555
+            ]
+          },
+          {
+            "case": "http-deep-path",
+            "iterations": 174,
+            "samples": [
+              74938.9367816089,
+              88104.40804597679,
+              68643.44252873534,
+              96372.60919540212,
+              71715.75287356359,
+              88232.75862068943,
+              75179.83333333312,
+              62977.72988505745,
+              79091.47701149448,
+              80120.4482758622,
+              73721.02298850563,
+              84303.16091954049
+            ]
+          },
+          {
+            "case": "http-json",
+            "iterations": 124,
+            "samples": [
+              107671.03225806486,
+              78110.5483870966,
+              100559.14516128943,
+              92764.11290322483,
+              91153.22580645068,
+              119444.55645161249,
+              115952.95967741997,
+              76010.74999999926,
+              136550.73387096653,
+              80775.54032258062,
+              119431.79032258036,
+              97557.79032258077
+            ]
+          },
+          {
+            "case": "http-form",
+            "iterations": 86,
+            "samples": [
+              83739.33720930266,
+              137966.56976744227,
+              122245.6395348831,
+              89144.87209302363,
+              130098.83720930204,
+              117307.66279069835,
+              109505.32558139415,
+              107072.67441860621,
+              108133.72093023085,
+              117153.58139534855,
+              85515.02325581381,
+              86823.15116279137
+            ]
+          },
+          {
+            "case": "http-json-charset",
+            "iterations": 19,
+            "samples": [
+              79287.26315788625,
+              120629.3684210538,
+              121653.52631578379,
+              98149.10526316261,
+              74903.5263157973,
+              81967.10526316277,
+              87982.42105264141,
+              108146.94736841613,
+              85278.52631578084,
+              103442.9473684213,
+              76929.84210526495,
+              116296.0526315888
+            ]
+          },
+          {
+            "case": "http-form-charset",
+            "iterations": 90,
+            "samples": [
+              120183.8000000003,
+              100207.86666666735,
+              118696.28888888808,
+              95657.86666666756,
+              143377.77777777772,
+              106331.48888888779,
+              96402.77777777758,
+              134610.64444444573,
+              104118.52222222125,
+              86943.98888888676,
+              91106.47777777862,
+              118213.88888888831
+            ]
+          },
+          {
+            "case": "http-async-json",
+            "iterations": 115,
+            "samples": [
+              95147.82608695659,
+              93967.03478260741,
+              105737.67826087098,
+              84176.08695652075,
+              99836.60000000031,
+              94016.30434782893,
+              108158.33043478288,
+              89736.95652173615,
+              126963.0434782614,
+              83324.64347826237,
+              123972.82608695685,
+              89996.37391304492
+            ]
+          }
+        ],
+        "checksum": 13344
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 11588,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "http-get",
+            "iterations": 131,
+            "samples": [
+              71400.7633587786,
+              66683.52671755732,
+              77732.51145038156,
+              87569.0152671756,
+              66284.99236641223,
+              68683.8396946562,
+              83725.82442748077,
+              74068.38931297726,
+              60372.137404580135,
+              72129.45801526718,
+              88527.35114503815,
+              65533.71755725205
+            ]
+          },
+          {
+            "case": "http-deep-path",
+            "iterations": 145,
+            "samples": [
+              81449.13793103427,
+              81464.07586206947,
+              81773.55862068891,
+              90827.01379310382,
+              72333.04827586208,
+              97114.08275862077,
+              73854.6000000003,
+              88432.18620689672,
+              79480.75172413814,
+              64575.00000000013,
+              91117.24137931105,
+              69333.6206896549
+            ]
+          },
+          {
+            "case": "http-json",
+            "iterations": 109,
+            "samples": [
+              114464.8256880736,
+              93155.96330275227,
+              84343.6513761475,
+              103237.38532110107,
+              90349.38532110068,
+              86835.24770642238,
+              95975.91743119348,
+              94743.11926605503,
+              89175.4587155968,
+              94670.87155963288,
+              104302.7522935772,
+              86921.25688073513
+            ]
+          },
+          {
+            "case": "http-form",
+            "iterations": 107,
+            "samples": [
+              106181.07476635683,
+              82114.10280373711,
+              104267.52336448457,
+              117107.0841121491,
+              94777.25233644964,
+              102951.32710280298,
+              115941.58878504789,
+              96536.99065420496,
+              102581.00000000029,
+              129837.22429906597,
+              78629.67289719707,
+              107386.68224298934
+            ]
+          },
+          {
+            "case": "http-json-charset",
+            "iterations": 87,
+            "samples": [
+              115517.71264367775,
+              79629.79310344775,
+              91598.18390804535,
+              109022.98850574598,
+              91195.87356321815,
+              79908.04597701147,
+              103543.10344827689,
+              92137.44827586155,
+              104919.05747126478,
+              92220.31034482825,
+              91931.03448275916,
+              113961.20689655041
+            ]
+          },
+          {
+            "case": "http-form-charset",
+            "iterations": 97,
+            "samples": [
+              89807.13402062046,
+              87312.27835051427,
+              91818.73195876206,
+              113452.7422680422,
+              84586.3402061869,
+              138102.65979381508,
+              77811.42268041296,
+              102618.1237113408,
+              96592.78350515482,
+              113761.5979381449,
+              93636.16494845504,
+              89737.54639175202
+            ]
+          },
+          {
+            "case": "http-async-json",
+            "iterations": 153,
+            "samples": [
+              81696.89542483907,
+              108595.04575163336,
+              80806.37254901898,
+              117109.2091503257,
+              92254.62745098115,
+              99955.8823529423,
+              97975.2156862756,
+              101020.69934640704,
+              100568.35947712374,
+              86921.01960784438,
+              98327.07189542477,
+              92993.18954248329
+            ]
+          }
+        ],
+        "checksum": 17312
+      },
+      "upstream": {
+        "pid": 11590,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "http-get",
+            "iterations": 131,
+            "samples": [
+              57578.88549618342,
+              91807.8854961833,
+              71201.01526717564,
+              82794.84732824407,
+              130931.93893129774,
+              86105.91603053438,
+              58986.32061068673,
+              78498.0916030535,
+              76398.54198473299,
+              70097.01526717549,
+              94644.40458015262,
+              74053.7480916033
+            ]
+          },
+          {
+            "case": "http-deep-path",
+            "iterations": 145,
+            "samples": [
+              82486.77931034434,
+              112607.18620689643,
+              87566.95172413826,
+              96403.15862068998,
+              94643.10344827591,
+              67849.71034482765,
+              86815.80689655189,
+              70182.46896551742,
+              58440.51724137867,
+              96385.34482758681,
+              62388.793103448355,
+              62337.641379310204
+            ]
+          },
+          {
+            "case": "http-json",
+            "iterations": 109,
+            "samples": [
+              105028.2935779816,
+              85015.2935779815,
+              88819.57798165131,
+              87537.84403669681,
+              94894.11009174363,
+              76222.1009174315,
+              104257.26605504625,
+              81461.00917431153,
+              93432.33944954124,
+              82299.69724770686,
+              95626.14678898922,
+              95537.84403669852
+            ]
+          },
+          {
+            "case": "http-form",
+            "iterations": 107,
+            "samples": [
+              115146.02803738165,
+              110932.63551401833,
+              81183.79439252392,
+              106693.1495327111,
+              92128.89719626184,
+              98223.90654205486,
+              108416.28037383089,
+              110063.86915887857,
+              91506.61682242868,
+              100362.93457943921,
+              103773.36448598122,
+              100080.99065420555
+            ]
+          },
+          {
+            "case": "http-json-charset",
+            "iterations": 87,
+            "samples": [
+              88381.71264367692,
+              94428.63218390782,
+              91042.14942528582,
+              106125.48275862118,
+              74997.60919540154,
+              90057.9540229877,
+              111180.5517241386,
+              87418.10344827696,
+              84892.2413793091,
+              97099.62068965414,
+              99254.31034482778,
+              93254.793103448
+            ]
+          },
+          {
+            "case": "http-form-charset",
+            "iterations": 97,
+            "samples": [
+              98659.37113402219,
+              117916.23711340051,
+              95709.62886597775,
+              86815.7216494853,
+              110592.35051546463,
+              105061.85567010342,
+              110132.30927835008,
+              82232.39175257609,
+              104313.14432989706,
+              112169.67010309137,
+              89809.71134020628,
+              136630.15463917478
+            ]
+          },
+          {
+            "case": "http-async-json",
+            "iterations": 153,
+            "samples": [
+              91286.49019607811,
+              107974.67320261443,
+              102009.80392156613,
+              85402.50326797261,
+              104118.73202614444,
+              87149.77777777807,
+              105937.63398692851,
+              78537.58169934724,
+              96568.62745098099,
+              86944.98692810252,
+              66819.44444444467,
+              96890.52287581777
+            ]
+          }
+        ],
+        "checksum": 13536
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "http-get",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 66071.27918781724,
+          "vpmNs": 73840.94923857875,
+          "changePct": 11.759527204967668
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 64645.63106796106,
+          "vpmNs": 63821.39805825245,
+          "changePct": -1.2750018772994975
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 121350.55333333336,
+          "vpmNs": 70086.11000000012,
+          "changePct": -42.24491930623244
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 73918.05333333348,
+          "vpmNs": 56099.16666666625,
+          "changePct": -24.106271557657166
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 63598.169191919136,
+          "vpmNs": 67908.03535353542,
+          "changePct": 6.776714198502276
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 77448.31679389325,
+          "vpmNs": 71765.11068702288,
+          "changePct": -7.338062778038945
+        }
+      ]
+    },
+    {
+      "case": "http-deep-path",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 83058.31005586557,
+          "vpmNs": 66981.14525139627,
+          "changePct": -19.35647955473172
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 67665.70155038772,
+          "vpmNs": 62328.813953487865,
+          "changePct": -7.887138497966662
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 140832.41758241766,
+          "vpmNs": 70279.87912087902,
+          "changePct": -50.09680276222627
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 80813.71164021172,
+          "vpmNs": 58625.55026455043,
+          "changePct": -27.455936530232062
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 80022.50862068977,
+          "vpmNs": 77135.6551724138,
+          "changePct": -3.6075517976570604
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 84651.29310344812,
+          "vpmNs": 81456.60689655188,
+          "changePct": -3.773936687526047
+        }
+      ]
+    },
+    {
+      "case": "http-json",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 100593.89041095859,
+          "vpmNs": 80178.93835616391,
+          "changePct": -20.294425408335425
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 86443.57291666674,
+          "vpmNs": 74329.21354166666,
+          "changePct": -14.01418169824905
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 152778.7990196073,
+          "vpmNs": 73678.50980392186,
+          "changePct": -51.77438867387214
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 84579.41729323336,
+          "vpmNs": 85403.50751879718,
+          "changePct": 0.974338972692057
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 97451.78225806457,
+          "vpmNs": 99058.4677419351,
+          "changePct": 1.6486978961717025
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 91125.95871559627,
+          "vpmNs": 93913.41743119257,
+          "changePct": 3.0589074231810898
+        }
+      ]
+    },
+    {
+      "case": "http-form",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 95606.6759259268,
+          "vpmNs": 80707.9444444454,
+          "changePct": -15.583358941403313
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 136016.74358974438,
+          "vpmNs": 87353.99145299144,
+          "changePct": -35.77703071875491
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 151564.69736841938,
+          "vpmNs": 78222.86842105087,
+          "changePct": -48.3897835187116
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 202924.65789473703,
+          "vpmNs": 86099.15413533794,
+          "changePct": -57.57087629045057
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 114329.45930232565,
+          "vpmNs": 108819.5232558125,
+          "changePct": -4.819349343674418
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 102068.14953271022,
+          "vpmNs": 103609.42523364378,
+          "changePct": 1.510045697888951
+        }
+      ]
+    },
+    {
+      "case": "http-json-charset",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 94351.15463917528,
+          "vpmNs": 83867.69587628833,
+          "changePct": -11.111108075972753
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 100912.57142857098,
+          "vpmNs": 81349.88839285739,
+          "changePct": -19.385774000973367
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 292505.3571428504,
+          "vpmNs": 80019.64285713906,
+          "changePct": -72.64335818025378
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 98765.94347826006,
+          "vpmNs": 87637.13478260896,
+          "changePct": -11.26786046254975
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 484112.92105263204,
+          "vpmNs": 93065.76315790201,
+          "changePct": -80.77602164479637
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 92148.4712643669,
+          "vpmNs": 92178.8793103449,
+          "changePct": 0.03299896955506476
+        }
+      ]
+    },
+    {
+      "case": "http-form-charset",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 98738.81018518626,
+          "vpmNs": 89469.13425925926,
+          "changePct": -9.388077401926942
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 125408.10852713077,
+          "vpmNs": 86342.8643410859,
+          "changePct": -31.15049309398802
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 151972.08000000045,
+          "vpmNs": 122503.33000000182,
+          "changePct": -19.390897327981914
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 116107.89925373241,
+          "vpmNs": 88932.21268656684,
+          "changePct": -23.405544964497306
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 96542.36111111156,
+          "vpmNs": 105225.00555555453,
+          "changePct": 8.99361103717986
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 104687.50000000023,
+          "vpmNs": 92727.44845360855,
+          "changePct": -11.424526850284566
+        }
+      ]
+    },
+    {
+      "case": "http-async-json",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 108414.65053763436,
+          "vpmNs": 76154.34946236628,
+          "changePct": -29.75640369201711
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 114833.04729729699,
+          "vpmNs": 81216.63851351348,
+          "changePct": -29.274158942026784
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 183871.42424242513,
+          "vpmNs": 93901.30303030342,
+          "changePct": -48.93099707189992
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 109194.86363636082,
+          "vpmNs": 86974.12121212052,
+          "changePct": -20.34962239454734
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 87874.0956521735,
+          "vpmNs": 94582.06521739275,
+          "changePct": 7.633614338144623
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 93927.55882352954,
+          "vpmNs": 98151.14379085018,
+          "changePct": 4.496640837068799
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "http-get",
+      "upstream_ns": 69995,
+      "vpm_ns": 66954,
+      "change_pct": -12.7,
+      "upstream_first_pct": -15.2,
+      "vpm_first_pct": -12.7,
+      "process_range_pct": "11.8, -1.3, -42.2, -24.1",
+      "control_max_abs_pct": 7.3,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "http-deep-path",
+      "upstream_ns": 81936,
+      "vpm_ns": 64655,
+      "change_pct": -23.4,
+      "upstream_first_pct": -34.7,
+      "vpm_first_pct": -17.7,
+      "process_range_pct": "-19.4, -7.9, -50.1, -27.5",
+      "control_max_abs_pct": 3.8,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "http-json",
+      "upstream_ns": 93519,
+      "vpm_ns": 77254,
+      "change_pct": -17.2,
+      "upstream_first_pct": -36,
+      "vpm_first_pct": -6.5,
+      "process_range_pct": "-20.3, -14.0, -51.8, 1.0",
+      "control_max_abs_pct": 3.1,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "http-form",
+      "upstream_ns": 143791,
+      "vpm_ns": 83404,
+      "change_pct": -42.1,
+      "upstream_first_pct": -32,
+      "vpm_first_pct": -46.7,
+      "process_range_pct": "-15.6, -35.8, -48.4, -57.6",
+      "control_max_abs_pct": 4.8,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "http-json-charset",
+      "upstream_ns": 99839,
+      "vpm_ns": 82609,
+      "change_pct": -15.3,
+      "upstream_first_pct": -41.9,
+      "vpm_first_pct": -15.3,
+      "process_range_pct": "-11.1, -19.4, -72.6, -11.3",
+      "control_max_abs_pct": 80.8,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "http-form-charset",
+      "upstream_ns": 120758,
+      "vpm_ns": 89201,
+      "change_pct": -21.4,
+      "upstream_first_pct": -14.4,
+      "vpm_first_pct": -27.3,
+      "process_range_pct": "-9.4, -31.2, -19.4, -23.4",
+      "control_max_abs_pct": 11.4,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "http-async-json",
+      "upstream_ns": 112014,
+      "vpm_ns": 84095,
+      "change_pct": -29.5,
+      "upstream_first_pct": -39.3,
+      "vpm_first_pct": -24.8,
+      "process_range_pct": "-29.8, -29.3, -48.9, -20.3",
+      "control_max_abs_pct": 7.6,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

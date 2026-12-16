@@ -1,189 +1,62 @@
-// Modified for VPM; see PROVENANCE.json for changes and upstream sources.
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.backgroundEventToCloudEventMiddleware = exports.splitResource = void 0;
-const cloud_events_1 = require("../cloud_events");
-const cloud_event_to_background_event_1 = require("./cloud_event_to_background_event");
-// Maps GCF Event types to the equivalent CloudEventType
-const BACKGROUND_TO_CE_TYPE = Object.assign({
-    'providers/cloud.storage/eventTypes/object.change': 'google.cloud.storage.object.v1.finalized',
-    'providers/cloud.pubsub/eventTypes/topic.publish': 'google.cloud.pubsub.topic.v1.messagePublished',
-}, 
-// include the inverse of CE_TO_BACKGROUND_TYPE
-...Object.entries(cloud_event_to_background_event_1.CE_TO_BACKGROUND_TYPE).map(([a, b]) => ({ [b]: a })));
-// Maps background event services to their equivalent CloudEvent services.
-const SERVICE_BACKGROUND_TO_CE = {
-    'providers/cloud.firestore/': cloud_events_1.CE_SERVICE.FIRESTORE,
-    'providers/google.firebase.analytics/': cloud_events_1.CE_SERVICE.FIREBASE,
-    'providers/firebase.auth/': cloud_events_1.CE_SERVICE.FIREBASE_AUTH,
-    'providers/google.firebase.database/': cloud_events_1.CE_SERVICE.FIREBASE_DB,
-    'providers/cloud.pubsub/': cloud_events_1.CE_SERVICE.PUBSUB,
-    'providers/cloud.storage/': cloud_events_1.CE_SERVICE.STORAGE,
-    'google.pubsub': cloud_events_1.CE_SERVICE.PUBSUB,
-    'google.storage': cloud_events_1.CE_SERVICE.STORAGE,
-};
-/**
- * Maps CloudEvent service strings to regular expressions used to split a background
- * event resource string into CloudEvent resource and subject strings. Each regex
- * must have exactly two capture groups: the first for the resource and the second
- * for the subject.
- */
-const CE_SERVICE_TO_RESOURCE_RE = new Map([
-    [cloud_events_1.CE_SERVICE.FIREBASE, /^(projects\/[^/]+)\/(events\/[^/]+)$/],
-    [cloud_events_1.CE_SERVICE.FIREBASE_DB, /^projects\/[^/]\/(instances\/[^/]+)\/(refs\/.+)$/],
-    [
-        cloud_events_1.CE_SERVICE.FIRESTORE,
-        /^(projects\/[^/]+\/databases\/\(default\))\/(documents\/.+)$/,
-    ],
-    [cloud_events_1.CE_SERVICE.STORAGE, /^(projects\/[^/]\/buckets\/[^/]+)\/(objects\/.+)$/],
+'use strict';
+
+const { byBackground, EventConversionError, authFields, isBinaryCloudEvent } = require('../cloud_events');
+
+const parts = new Map([
+  ['storage.googleapis.com', ['buckets', 'objects']],
+  ['firestore.googleapis.com', ['databases', 'documents']],
+  ['firebasedatabase.googleapis.com', ['instances', 'refs']],
+  ['firebase.googleapis.com', [null, 'events']],
 ]);
-/**
- * Is this request a known GCF event that can be converted to a cloud event.
- * @param req - The express request object
- * @returns True if this request can be converted to a CloudEvent
- */
-const isConvertableBackgroundEvent = (req) => {
-    const { body } = req;
-    const context = 'context' in body ? body.context : body;
-    return (!(0, cloud_events_1.isBinaryCloudEvent)(req) &&
-        'data' in body &&
-        'eventType' in context &&
-        'resource' in context &&
-        Object.hasOwn(BACKGROUND_TO_CE_TYPE, context.eventType));
-};
-/**
- * Convert the given HTTP request into the GCF Background Event data / context format.
- * @param body - The express request object
- * @returns A marshalled background event
- */
-const getBackgroundEvent = (request) => {
-    let { context } = request.body;
-    const { data } = request.body;
-    if (!context) {
-        context = request.body;
-        context.data = undefined;
-        delete context.data;
-    }
-    return { context, data };
-};
-/**
- * Splits a background event's resource into a CloudEvent service, resource, and subject.
- * @param context - The GCF event context to parse
- * @returns The CloudEvent service, resource and subject fields for the given GCF event context
- */
-const splitResource = (context) => {
-    let service = '';
-    let resource = '';
-    let subject = '';
-    if (typeof context.resource === 'string') {
-        resource = context.resource;
-        service = '';
-    }
-    else if (context.resource !== undefined) {
-        resource = context.resource.name ?? '';
-        service = context.resource.service;
-    }
-    if (!service) {
-        for (const [backgroundService, ceService] of Object.entries(SERVICE_BACKGROUND_TO_CE)) {
-            if (context.eventType?.startsWith(backgroundService)) {
-                service = ceService;
-            }
-        }
-    }
-    if (!service) {
-        throw new cloud_events_1.EventConversionError(`Unable to find equivalent CloudEvent service for ${context.eventType}.`);
-    }
-    const regex = CE_SERVICE_TO_RESOURCE_RE.get(service);
-    if (regex) {
-        const match = resource.match(regex);
-        if (match) {
-            resource = match[1];
-            subject = match[2];
-        }
-        else {
-            throw new cloud_events_1.EventConversionError(`Resource string did not match expected format: ${resource}.`);
-        }
-    }
-    return {
-        service,
-        resource,
-        subject,
-    };
-};
+
+function splitResource({ eventType, resource }) {
+  const service = resource?.service || byBackground.get(eventType)?.service;
+  if (!service) throw new EventConversionError('Unknown event service for ' + eventType);
+  const path = typeof resource === 'string' ? resource : resource?.name ?? '';
+  const format = parts.get(service);
+  if (!format) return { service, resource: path, subject: '' };
+  const [group, child] = format;
+  const fields = path.split('/');
+  const cut = group ? 4 : 2;
+  if (fields[0] !== 'projects' || !fields[1] || (group && (fields[2] !== group || !fields[3])) ||
+      fields[cut] !== child || !fields[cut + 1]) {
+    throw new EventConversionError('Invalid resource for ' + service);
+  }
+  const start = group === 'instances' ? 2 : 0;
+  return { service, resource: fields.slice(start, cut).join('/'), subject: fields.slice(cut).join('/') };
+}
+
+function convert(body, context, type) {
+  const { service, resource, subject } = splitResource(context);
+  const event = {
+    specversion: '1.0', datacontenttype: 'application/json', type, time: context.timestamp,
+    id: context.eventId, source: '//' + service + '/' + resource, data: body.data,
+  };
+  if (subject) event.subject = subject;
+  if (service === 'pubsub.googleapis.com') {
+    const message = { ...body.data };
+    message.publishTime ||= event.time;
+    message.messageId ||= event.id;
+    event.data = { message };
+  } else if (service === 'firebaseauth.googleapis.com') {
+    event.data = authFields(body.data, true);
+    if (body.data?.uid) event.subject = 'users/' + body.data.uid;
+  } else if (service === 'firebasedatabase.googleapis.com') {
+    const region = body.domain === 'firebaseio.com' ? 'us-central1'
+      : /^([\w-]+)\.firebasedatabase\.app$/.exec(body.domain)?.[1];
+    if (!region) throw new EventConversionError('Invalid Firebase Database domain');
+    event.source = '//' + service + '/projects/_/locations/' + region + '/' + resource;
+  }
+  return event;
+}
+
 exports.splitResource = splitResource;
-/**
- * Express middleware to convert background GCF requests to Cloudevents. This enables functions
- * using the "cloudevent" signature type to accept requests from a background event producer.
- * @param req - Express request object
- * @param res - Express response object
- * @param next - Function used to pass control to the next middleware function in the stack
- */
-const backgroundEventToCloudEventMiddleware = (req, res, next) => {
-    if (isConvertableBackgroundEvent(req)) {
-        // eslint-disable-next-line prefer-const
-        let { context, data } = getBackgroundEvent(req);
-        const newType = BACKGROUND_TO_CE_TYPE[context.eventType ?? ''];
-        if (!newType) {
-            throw new cloud_events_1.EventConversionError(`Unable to find equivalent CloudEvent type for ${context.eventType}`);
-        }
-        // eslint-disable-next-line prefer-const
-        let { service, resource, subject } = (0, exports.splitResource)(context);
-        if (service === cloud_events_1.CE_SERVICE.PUBSUB) {
-            if (!data['publishTime']) {
-                data['publishTime'] = context.timestamp;
-            }
-            if (!data['messageId']) {
-                data['messageId'] = context.eventId;
-            }
-            // PubSub data is nested under the "message" key.
-            data = { message: data };
-        }
-        if (service === cloud_events_1.CE_SERVICE.FIREBASE_AUTH) {
-            if ('metadata' in data) {
-                // Some metadata are not consistent between CloudEvents and background events
-                const metadata = data.metadata;
-                data.metadata = {};
-                // eslint-disable-next-line prefer-const
-                for (let [k, v] of Object.entries(metadata)) {
-                    k = k === 'createdAt' ? 'createTime' : k;
-                    k = k === 'lastSignedInAt' ? 'lastSignInTime' : k;
-                    data.metadata[k] = v;
-                }
-                // Subject comes from the 'uid' field in the data payload.
-                if ('uid' in data) {
-                    subject = `users/${data.uid}`;
-                }
-            }
-        }
-        if (service === cloud_events_1.CE_SERVICE.FIREBASE_DB) {
-            const domain = req.body['domain'];
-            if (!domain) {
-                throw new cloud_events_1.EventConversionError(`Unable convert to ${cloud_events_1.CE_SERVICE.FIREBASE_DB} CloudEvent: invalid domain`);
-            }
-            let location = 'us-central1';
-            if (domain !== 'firebaseio.com') {
-                const match = domain.match(/^([\w-]+)\.firebasedatabase\.app$/);
-                if (!match) {
-                    throw new cloud_events_1.EventConversionError(`Unable convert to ${cloud_events_1.CE_SERVICE.FIREBASE_DB} CloudEvent: invalid domain`);
-                }
-                location = match[1];
-            }
-            resource = `projects/_/locations/${location}/${resource}`;
-        }
-        const cloudEvent = {
-            id: context.eventId,
-            time: context.timestamp,
-            specversion: '1.0',
-            datacontenttype: 'application/json',
-            type: newType,
-            source: `//${service}/${resource}`,
-            data,
-        };
-        if (subject) {
-            cloudEvent.subject = subject;
-        }
-        req.body = cloudEvent;
-    }
-    next();
+exports.backgroundEventToCloudEventMiddleware = (req, _res, next) => {
+  const body = req.body;
+  const context = body?.context ?? body;
+  const mapping = byBackground.get(context?.eventType);
+  if (mapping && Object.hasOwn(context, 'resource') && Object.hasOwn(body, 'data') && !isBinaryCloudEvent(req)) {
+    req.body = convert(body, context, mapping.type);
+  }
+  next();
 };
-exports.backgroundEventToCloudEventMiddleware = backgroundEventToCloudEventMiddleware;
