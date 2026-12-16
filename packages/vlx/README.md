@@ -31,8 +31,12 @@ equivalence, all possible TeX or a completed application deployment. See the
 Install the public release with no dependency overrides:
 
 ```sh
-bun add vlx@https://github.com/VentiMath/vpm/releases/download/vlx-0.3.2/vlx-0.3.2.tgz
+bun add vlx@https://github.com/VentiMath/vpm/releases/download/vlx-0.3.8/vlx-0.3.8.tgz
 ```
+
+**0.3.8** restores mounted formulas after a renderer retry. It also corrects
+unary signs after punctuation, row spacing, display fractions, macro boundaries
+and alignment gaps. See [equation layout](#equation-layout) for details.
 
 **0.3.2** copies partial selections as TeX. With the React components or
 `observeMath`, selecting the base and exponent of `n^6-1` copies `$n^6$`,
