@@ -4,7 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
-const qs = require('..');
+const entry = process.env.VPM_QS_ENTRY || path.resolve(__dirname, '..');
+const qs = require(entry);
 const upstream = require('./upstream.cjs');
 
 function outcome(implementation, method, input, options) {
@@ -21,9 +22,9 @@ test('baseline sources and licenses have pinned hashes; runtime has no external 
   for (const [file, hash] of Object.entries(provenance.sha256)) {
     assert.equal(createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'fixtures/upstream', file))).digest('hex'), hash, file);
   }
-  assert.equal(require('../package.json').dependencies, undefined);
-  for (const file of ['index.js', ...fs.readdirSync(path.join(__dirname, '../lib')).map(file => 'lib/' + file)]) {
-    for (const match of fs.readFileSync(path.join(__dirname, '..', file), 'utf8').matchAll(/require\(['"]([^'"]+)['"]\)/g)) {
+  assert.equal(require(path.join(entry, 'package.json')).dependencies, undefined);
+  for (const file of ['index.js', ...fs.readdirSync(path.join(entry, 'lib')).map(file => 'lib/' + file)]) {
+    for (const match of fs.readFileSync(path.join(entry, file), 'utf8').matchAll(/require\(['"]([^'"]+)['"]\)/g)) {
       assert.ok(match[1].startsWith('./'), 'unexpected dependency: ' + match[1]);
     }
   }
@@ -50,7 +51,7 @@ const parseOptions = [
   { charset: 'iso-8859-1', interpretNumericEntities: true, comma: true },
   { charsetSentinel: true, interpretNumericEntities: true }, { delimiter: /[;&]/ },
 ];
-test('parsing option matrix matches qs 6.17.0', () => {
+test('parsing option matrix matches qs 6.17.2', () => {
   const inputs = [
     '', 'a=1&b=2', 'a[]=x&a[]=y', 'a[0]=x&a[2]=y', 'a=x&a[b]=y&a=z',
     'a[b]=x&a=y&a=z&a[c]=q', 'a[b][c][d]=x', 'a[99]=x&a[0]=y',
@@ -123,7 +124,7 @@ test('prototype attacks cannot mutate prototypes, including object-form input', 
     assert.equal(Object.prototype.vqsPolluted, undefined);
     assert.equal(Object.getPrototypeOf(result), options.plainObjects ? null : Object.prototype);
     assert.ok(Object.hasOwn(result.safe, '__proto__'));
-    assert.equal(Object.getPrototypeOf(result.safe), Object.prototype);
+    assert.equal(Object.getPrototypeOf(result.safe), options.plainObjects ? null : Object.prototype);
     assert.equal(Object.getPrototypeOf(object.safe), Object.prototype);
   }
 });
@@ -173,7 +174,7 @@ const stringifyOptions = [
   { addQueryPrefix: true, delimiter: ';' }, { sort: (a, b) => b.localeCompare(a) },
   { serializeDate: date => String(date.valueOf()) }, { depth: 0 }, { depth: 2 },
 ];
-test('serialization option matrix matches qs 6.17.0', () => {
+test('serialization option matrix matches qs 6.17.2', () => {
   const shared = { a: 1 };
   const objects = [
     {}, { a: 1, b: true, c: null, d: undefined, e: '' }, { a: ['x', 'y'], b: [] },
@@ -239,7 +240,38 @@ test('large flat arrays serialize without exceeding the function argument limit'
 });
 
 test('named and default ESM exports share the CommonJS implementation', async () => {
-  const esm = await import('../index.js');
+  const esm = await import(require('node:url').pathToFileURL(require.resolve(entry)).href);
   assert.equal(esm.default, qs);
   for (const name of ['parse', 'stringify', 'formats']) assert.equal(esm[name], qs[name]);
+});
+
+test('encoded assignments in values stay in the value, including nested URLs', () => {
+  for (const input of ['q=%5B1%5D=2', 'role=guest%5D=admin', 'a=b[c]=d', 'a%5Bk=v%5D=w',
+    'next=/search?filter%5Bname%5D=x', 'a%5B0%5D=x&a[1]=y']) same('parse', input);
+  assert.deepEqual(qs.parse('q=%5B1%5D=2'), {q: '[1]=2'});
+});
+
+test('sparse conflicts preserve position and count values against the limit', () => {
+  for (const input of ['a[]=v&a[19]=x&a[0]=y', 'a[z]=o&a=p&a[y]=q&a[2]=keep&[a]=r',
+    'a[y]=v0&a=v1&a[2]=v2&a[]=v3', 'a[]=1,2,3,4']) {
+    for (const arrayLimit of [0, 1, 2, 20]) same('parse', input, {comma:true, arrayLimit});
+  }
+  assert.deepEqual(qs.parse('a[]=v&a[19]=x&a[0]=y', {throwOnLimitExceeded:true}), {a:['v','x','y']});
+});
+
+test('custom array results stay owned by their decoder', () => {
+  const result = Object.freeze(['a']);
+  assert.deepEqual(qs.parse('k=x&k=y&k=z', {decoder(s, _, charset, kind) {
+    return kind === 'key' ? s : result;
+  }}), {k: ['a','a','a']});
+  assert.deepEqual(result, ['a']);
+});
+
+test('Latin-1 entities, charset delimiters and filtered cycles match the current baseline', () => {
+  same('parse', 'x=%26%2365%3B%26%2355357%3B%26%2356489%3B%26%231114112%3B',
+    {charset:'iso-8859-1',interpretNumericEntities:true});
+  same('stringify', {a:1,b:2}, {charsetSentinel:true,delimiter:';'});
+  const item = {v:1};
+  item.self = item;
+  same('stringify', {item}, {filter: (key, value) => key.split('[').length > 2 ? undefined : value});
 });

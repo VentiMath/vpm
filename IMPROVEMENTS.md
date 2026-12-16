@@ -501,7 +501,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vraw-body](packages/vraw-body) | raw-body 3.0.2 | Premature-close settlement, strict byte counts, earlier length rejection, controlled chunk/decoder errors, and an entirely VPM dependency tree. |
 | [vnanoid](packages/vnanoid) | nanoid 6.0.2; app 3.3.11 | Independent secure and non-secure identifiers, platform cryptography, unbiased custom alphabets, explicit invalid-input rejection and independently owned random bytes. Unchanged PostCSS 8.5.8 caller, browser crypto, types and exact archives verified. [Measurements](packages/vnanoid/bench/results/README.md); non-secure generation preserves one fresh draw per symbol with fixed-length caller optimization. [Before/after](packages/vnanoid/bench/non-secure/README.md). Release/adoption remain separate. |
 | [vjs-cookie](packages/vjs-cookie) | js-cookie 3.0.8; app 3.0.5 | Independent zero-dependency browser cookie API. Safe prototype-named data, own-only attributes, explicit invalid expiry/control-character rejection, converter/default snapshots and live reads. Unchanged Amplify CookieStorage, native browser path/expiry, types and exact archives verified. [Measurements](packages/vjs-cookie/bench/results/README.md). [Published js-cookie-3.0.8](https://github.com/VentiMath/vpm/releases/tag/js-cookie-3.0.8); public URLs, original-name overrides, source hashes and fresh/frozen installs verified. App adoption remains separate. |
-| [vqs](packages/vqs) | qs 6.17.0 | Zero runtime dependencies, native percent encoding, validated numeric limits, no parameter-limit wraparound, and wide-array serialization without variadic calls. |
+| [vqs](packages/vqs) | qs 6.17.2 | Independent field and path parser with no runtime dependencies, native percent encoding, validated numeric limits, no parameter-limit wraparound, and wide-array serialization without variadic calls. |
 | [vonce](packages/vonce) | once 1.4.0 | Independent callback wrapper with private state, descriptor-preserving metadata and no wrappy dependency. |
 | [vmerge-descriptors](packages/vmerge-descriptors) | merge-descriptors 2.0.0 | Independent runtime with symbol support, ordered proxy operations and live property descriptors. [Benchmarks](packages/vmerge-descriptors/bench/README.md). |
 | [vcookie-signature](packages/vcookie-signature) | cookie-signature 1.2.2 | Independent HMAC implementation, strict base64 validation and fixed-size digest comparison. |
@@ -4372,86 +4372,17 @@ do not establish an application throughput or security improvement.
 
 ## vqs
 
-**Baseline and dependency reduction:** targets qs **6.17.0**, checked on
-2026-10-27 and pinned within Express 5.3.0 / body-parser 2.4.0's compatible
-ranges. Native Map, WeakMap and Object.defineProperty replace **two direct and
-18 distinct total external runtime dependencies**. The installable package has
-zero runtime dependencies and bundles its own declarations. The helper tree is
-retained only in an immutable, hash-checked test/benchmark fixture.
+The 6.17.2 implementation uses a separate field pass and path merge, with
+private overflow metadata for sparse and mixed arrays. An encoded bracket
+assignment inside a redirect URL remains part of the value. The serializer
+uses native UTF-8 escaping and explicit format rules. Both validate numeric
+limits before processing input. No runtime dependencies are required.
 
-**Correctness and explicit limits:** parse depth, arrayLimit and parameterLimit,
-and stringify depth, now reject NaN, negative/fractional/unsafe numbers and
-non-number values. Previously `parameterLimit: NaN` silently returned an empty
-object, while a fractional depth could permit more nesting than its stated value.
-Bounds at the uint32 split boundary no longer wrap to zero or a smaller count:
-`parse('a=1&b=2', { parameterLimit: 2 ** 32 })` returns both fields instead of `{}`.
-Serialization appends fields with a loop so wide arrays do not exceed the
-runtime's function argument-count limit; a 200,000-element array is tested.
-
-**Implementation:** native UTF-8 percent encoding preserves RFC3986, RFC1738 and
-WHATWG behavior, including U+FFFD for lone surrogates. An ASCII fast path skips
-encoding unchanged keys and values; malformed strings are repaired before the
-codec so they do not trigger a costly exception. Plain parse keys skip numeric
-index conversion, merge loops avoid per-field reduce callbacks, and tracking
-maps are allocated when needed. Query nesting, duplicate handling, conflict
-merging, custom encoders/decoders, filters, date handling, sparse arrays,
-Latin-1/entity behavior and prototype guards retain the 6.17.0 contract.
-
-**Compatibility:** invalid options now throw TypeError even for empty input.
-Use zero instead of negative arrayLimit, and omit a bound instead of supplying
-null or a non-number. Nonnegative safe integers and explicit Infinity remain
-supported; parse depth also accepts false as zero. Existing finite-limit overflow
-behavior is retained, including opt-in strictDepth and throwOnLimitExceeded.
-Limits count nesting/fields/array elements, not HTTP bytes. Unbounded or very deep
-inputs can still hit ordinary memory, string-size and recursion limits.
-
-The fixture upgrade from 6.16.1 also brings upstream's WHATWG format, recent
-prototype-copying and duplicate-limit fixes, filter-array copying and lone-surrogate
-corrections. Those are upstream improvements, not VPM inventions. Removing qs's
-helpers does not remove copies required by other dependencies, and no production
-throughput or security outcome is inferred.
-
-**Evidence:** 19 package tests include option matrices, 6,200 generated mixed-key
-parse comparisons, all 65,536 UTF-16 code units in all formats, astral characters,
-malformed escapes, custom hooks, shared/cyclic objects, ownership, prototype
-protection and bound checks. At this package's introduction on 2026-10-27, the
-full suite passed **411 tests on Node** and **410 with one existing async-hooks
-skip on Bun**. The shared gate then passed **138 HTTP checks on each runtime**,
-including extended queries and nested forms through
-Express/body-parser, charset sentinels, depth rejection and parameter limits.
-Both package managers install archives successfully; CJS/ESM runtime checks and
-strict TypeScript 7 consumers pass without ambient Node, Undici or DOM types.
-
-**Measurements:** 2026-10-27, macOS arm64, Node 24.22.1 / Bun 1.4.0. Values below
-are **upstream → VPM nanoseconds per call**, median of nine alternating 10,000-call
-samples after 5,000 warmup calls per implementation and case. The
-[benchmark](packages/vqs/bench/compare.cjs) asserts output parity before timing;
-[recorded samples and source hashes](packages/vqs/bench/results-2026-10-27.json)
-identify the exact implementations. The baseline uses the published CommonJS
-source with its actual dependencies, without substituting VPM helpers.
-
-| Case | Node ns/call | Bun ns/call |
-| --- | ---: | ---: |
-| parse / short flat | 1,281 → 1,182 | 774 → 717 |
-| parse / 20 fields | 9,020 → 8,097 | 5,846 → 5,479 |
-| parse / nested arrays | 5,444 → 4,975 | 4,437 → 3,910 |
-| parse / Unicode | 4,696 → 4,784 | 12,004 → 11,837 |
-| parse / repeated conflicts | 3,869 → 3,658 | 3,426 → 3,163 |
-| parse / strict limits | 5,168 → 4,881 | 4,749 → 4,481 |
-| stringify / short flat | 1,252 → 626 | 819 → 421 |
-| stringify / 20 fields | 9,876 → 2,659 | 6,921 → 1,739 |
-| stringify / nested arrays | 5,315 → 2,860 | 5,353 → 2,190 |
-| stringify / Unicode | 12,353 → 3,779 | 12,044 → 5,505 |
-| stringify / WHATWG | 27,912 → 11,241 | 16,306 → 9,089 |
-| stringify / lone surrogates | 1,110 → 450 | 498 → 383 |
-| stringify / 100 objects | 274,918 → 140,643 | 242,705 → 122,211 |
-| stringify / comma array | 6,657 → 1,997 | 3,977 → 1,600 |
-
-Serialization takes **46–73% less time on Node** and **23–75% less on Bun** across
-these cases. Parsing takes about **6–10% less on Node's other five cases**, while
-its Unicode case is **1.9% slower** (4,696 → 4,784 ns). Bun parsing takes **1–12%
-less time**. Small differences can vary between runs; these isolated warmed calls
-do not measure application startup, HTTP throughput or tail latency.
+The [checks](packages/vqs/test/verification.json) include 6,200 deterministic
+parses, every UTF-16 code unit in three formats and installed HTTP callers.
+[Isolated measurements](packages/vqs/bench/README.md) show lower times on both
+runtimes for repeated conflicts and Unicode serialization. Isolated surrogate
+repair takes 16% more time on Node and 25% more on Bun.
 
 ## vexpress
 

@@ -1,513 +1,321 @@
 'use strict';
 
-var numericLimit = require('./limit');
-var utils = require('./utils');
+const limit = require('./limit');
+const { charset, decode, flag } = require('./utils');
+const isList = Array.isArray;
+const owns = Object.hasOwn;
+const proto = Object.prototype;
+const indexPattern = /^(?:0|[1-9]\d*)$/;
+const record = x => x !== null && typeof x === 'object' &&
+  (isList(x) || Object.getPrototypeOf(x) === null || Object.getPrototypeOf(x) === proto);
 
-var has = Object.prototype.hasOwnProperty;
-var isArray = Array.isArray;
-var getPrototypeOf = Object.getPrototypeOf;
+function copy(value, plain, seen) {
+  if (!record(value)) return value;
+  if (seen.has(value)) return seen.get(value);
+  const out = isList(value) ? new Array(value.length) : (plain || Object.getPrototypeOf(value) === null) ? Object.create(null) : {};
+  seen.set(value, out);
+  for (const k of Object.keys(value)) {
+    Object.defineProperty(out, k, { value: copy(value[k], plain, seen), enumerable: true, configurable: true, writable: true });
+  }
+  return out;
+}
 
-var isPlainContainer = function isPlainContainer(value) {
-    if (!value || typeof value !== 'object') {
-        return false;
+function entities(text) {
+  return text.replace(/&#(\d+);/g, (_, n) => +n <= 0x10ffff ? String.fromCodePoint(+n) : '�').toWellFormed();
+}
+
+function dotted(text) {
+  let level = 0, result = '', start = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === '[') level++;
+    else if (text[i] === ']' && level) level--;
+    else if (!level && text[i] === '.') {
+      let end = i + 1;
+      while (end < text.length && text[end] !== '.' && text[end] !== '[' && text[end] !== ']') end++;
+      if (end === i + 1) continue;
+      result += text.slice(start, i) + '[' + text.slice(i + 1, end) + ']';
+      start = end;
+      i = end - 1;
     }
-    if (isArray(value)) {
-        return true;
+  }
+  return result + text.slice(start);
+}
+
+// Bracket assignments take priority, including names containing '='.
+function equals(field) {
+  const end = field.indexOf(']=');
+  if (end >= 0) return end + 1;
+  const at = field.indexOf('=');
+  if (at < 0 || field.indexOf('=', at + 1) < 0) return at;
+  const open = field.search(/\[|%5b/i);
+  if (open >= 0 && open < at) {
+    const close = field.search(/%5d=/i);
+    if (close >= 0) return close + 3;
+  }
+  return at;
+}
+
+function compact(root) {
+  const queue = [root], seen = new Set(queue);
+  for (const obj of queue) {
+    let count = 0;
+    const list = isList(obj);
+    for (const k of Object.keys(obj)) {
+      const item = obj[k];
+      if (list && !indexPattern.test(k)) delete obj[k];
+      if (list && indexPattern.test(k) && +k < 0xffffffff && item !== undefined) obj[count++] = item;
+      if (record(item) && !seen.has(item)) { seen.add(item); queue.push(item); }
     }
-    var proto = getPrototypeOf(value);
-    return proto === Object.prototype || proto === null;
-};
+    if (list) obj.length = count;
+  }
+  return root;
+}
 
-var emptyCopyOf = function emptyCopyOf(value) {
-    if (isArray(value)) {
-        var arr = [];
-        arr.length = value.length;
-        return arr;
-    }
-    return getPrototypeOf(value) === null ? { __proto__: null } : {};
-};
+module.exports = function parse(input, options) {
+  const o = options ?? {};
+  const depth = o.depth === false ? 0 : limit(o.depth, 5, 'depth');
+  const max = limit(o.arrayLimit, 20, 'arrayLimit');
+  const count = limit(o.parameterLimit, 1000, 'parameterLimit');
+  const plain = o.plainObjects === true;
+  const prototypes = plain || o.allowPrototypes === true;
+  const arrays = o.parseArrays !== false;
+  const empty = flag(o.allowEmptyArrays, 'allowEmptyArrays');
+  const escapedDots = flag(o.decodeDotInKeys, 'decodeDotInKeys');
+  const dots = o.allowDots ?? escapedDots;
+  const strict = o.throwOnLimitExceeded;
+  if (strict !== undefined && typeof strict !== 'boolean') throw new TypeError('`throwOnLimitExceeded` option must be a boolean');
+  const policy = o.duplicates === undefined ? 'combine' : o.duplicates;
+  if (!['combine', 'first', 'last'].includes(policy)) throw new TypeError('The duplicates option must be either combine, first, or last');
+  const custom = o.decoder;
+  if (custom != null && typeof custom !== 'function') throw new TypeError('Decoder has to be a function.');
+  let encoding = charset(o.charset);
+  const make = () => plain ? Object.create(null) : {};
+  const output = make();
+  if (input == null || input === '') return output;
+  const fields = Object.create(null);
+  let overflow, conflicts, pairs, needsCompaction = false;
 
-// `merge` and `compact` modify the containers they are given, so copy the caller's arrays and plain objects first
-var copyInput = function copyInput(input) {
-    var copies = new WeakMap();
-    var result = {};
-    var queue = [{ source: input, target: result }];
-
-    for (var i = 0; i < queue.length; ++i) {
-        var source = queue[i].source;
-        var target = queue[i].target;
-        var keys = Object.keys(source);
-        for (var j = 0; j < keys.length; ++j) {
-            var value = source[keys[j]];
-            // `target[key] =` would invoke the `__proto__` setter. `setProperty` stores that key as data.
-            if (isPlainContainer(value)) {
-                if (!copies.has(value)) {
-                    var copy = emptyCopyOf(value);
-                    copies.set(value, copy);
-                    queue[queue.length] = { source: value, target: copy };
-                }
-                utils.setProperty(target, keys[j], copies.get(value));
-            } else {
-                utils.setProperty(target, keys[j], value);
-            }
-        }
-    }
-
-    return result;
-};
-
-var defaults = {
-    allowDots: false,
-    allowEmptyArrays: false,
-    allowPrototypes: false,
-    allowSparse: false,
-    arrayLimit: 20,
-    charset: 'utf-8',
-    charsetSentinel: false,
-    comma: false,
-    decodeDotInKeys: false,
-    decoder: utils.decode,
-    delimiter: '&',
-    depth: 5,
-    duplicates: 'combine',
-    ignoreQueryPrefix: false,
-    interpretNumericEntities: false,
-    parameterLimit: 1000,
-    parseArrays: true,
-    plainObjects: false,
-    strictDepth: false,
-    strictMerge: true,
-    strictNullHandling: false,
-    throwOnLimitExceeded: false
-};
-
-var interpretNumericEntities = function (str) {
-    return str.replace(/&#(\d+);/g, function ($0, numberStr) {
-        return String.fromCharCode(parseInt(numberStr, 10));
-    });
-};
-
-var parseArrayValue = function (val, options, currentArrayLength) {
-    if (val && typeof val === 'string' && options.comma && val.indexOf(',') > -1) {
-        if (options.throwOnLimitExceeded) {
-            var commaCount = 0;
-            var commaIndex = val.indexOf(',');
-            while (commaIndex > -1) {
-                commaCount += 1;
-                if (commaCount >= options.arrayLimit) {
-                    throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
-                }
-                commaIndex = val.indexOf(',', commaIndex + 1);
-            }
-        }
-        return val.split(',');
-    }
-
-    if (
-        options.throwOnLimitExceeded
-        && currentArrayLength >= options.arrayLimit
-        && currentArrayLength > 0
-    ) {
-        throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
-    }
-
-    return val;
-};
-
-// This is what browsers will submit when the ✓ character occurs in an
-// application/x-www-form-urlencoded body and the encoding of the page containing
-// the form is iso-8859-1, or when the submitted form has an accept-charset
-// attribute of iso-8859-1. Presumably also with other charsets that do not contain
-// the ✓ character, such as us-ascii.
-var isoSentinel = 'utf8=%26%2310003%3B'; // encodeURIComponent('&#10003;')
-
-// These are the percent-encoded utf-8 octets representing a checkmark, indicating that the request actually is utf-8 encoded.
-var charsetSentinel = 'utf8=%E2%9C%93'; // encodeURIComponent('✓')
-
-var parseValues = function parseQueryStringValues(str, options) {
-    var obj = { __proto__: null };
-
-    var cleanStr = options.ignoreQueryPrefix ? str.replace(/^\?/, '') : str;
-    cleanStr = cleanStr.replace(/%5B/gi, '[').replace(/%5D/gi, ']');
-
-    // split coerces its count to uint32. Larger bounds exceed any JS string's
-    // possible field count and must not wrap to zero (or a tiny limit).
-    var limit = options.parameterLimit >= 0xFFFFFFFF ? void undefined : options.parameterLimit;
-    var parts = cleanStr.split(
-        options.delimiter,
-        options.throwOnLimitExceeded && typeof limit !== 'undefined' ? limit + 1 : limit
-    );
-
-    if (options.throwOnLimitExceeded && typeof limit !== 'undefined' && parts.length > limit) {
-        throw new RangeError('Parameter limit exceeded. Only ' + limit + ' parameter' + (limit === 1 ? '' : 's') + ' allowed.');
-    }
-
-    var skipIndex = -1; // Keep track of where the utf8 sentinel was found
-    var i;
-
-    var charset = options.charset;
-    if (options.charsetSentinel) {
-        for (i = 0; i < parts.length; ++i) {
-            if (parts[i].indexOf('utf8=') === 0) {
-                if (parts[i] === charsetSentinel) {
-                    charset = 'utf-8';
-                } else if (parts[i] === isoSentinel) {
-                    charset = 'iso-8859-1';
-                }
-                skipIndex = i;
-                i = parts.length; // The eslint settings do not allow break;
-            }
-        }
-    }
-
-    for (i = 0; i < parts.length; ++i) {
-        if (i === skipIndex) {
-            continue;
-        }
-        var part = parts[i];
-
-        var bracketEqualsPos = part.indexOf(']=');
-        var pos = bracketEqualsPos === -1 ? part.indexOf('=') : bracketEqualsPos + 1;
-
-        // `[]` belongs to the key, so look for it at the split point, not anywhere in the part
-        var isEmptyBracketKey = pos > 1 && part.slice(pos - 2, pos) === '[]';
-
-        var key;
-        var val;
-        if (pos === -1) {
-            key = options.decoder(part, defaults.decoder, charset, 'key');
-            val = options.strictNullHandling ? null : '';
-        } else {
-            key = options.decoder(part.slice(0, pos), defaults.decoder, charset, 'key');
-
-            if (key !== null) {
-                val = utils.maybeMap(
-                    parseArrayValue(
-                        part.slice(pos + 1),
-                        options,
-                        isArray(obj[key]) && (options.duplicates === 'combine' || isEmptyBracketKey) ? obj[key].length : 0
-                    ),
-                    function (encodedVal) {
-                        return options.decoder(encodedVal, defaults.decoder, charset, 'value');
-                    }
-                );
-            }
-        }
-
-        if (val && options.interpretNumericEntities && charset === 'iso-8859-1') {
-            val = utils.maybeMap(val, function (value) {
-                return value ? interpretNumericEntities(String(value)) : value;
-            });
-        }
-
-        if (isEmptyBracketKey) {
-            val = isArray(val) ? [val] : val;
-        }
-
-        if (options.comma && isArray(val) && val.length > options.arrayLimit) {
-            val = utils.combine([], val, options.arrayLimit, options.plainObjects, options.throwOnLimitExceeded);
-        }
-
-        if (key !== null) {
-            var existing = has.call(obj, key);
-            if (existing && (options.duplicates === 'combine' || isEmptyBracketKey)) {
-                obj[key] = utils.combine(
-                    obj[key],
-                    val,
-                    options.arrayLimit,
-                    options.plainObjects,
-                    options.throwOnLimitExceeded
-                );
-            } else if (!existing || options.duplicates === 'last') {
-                obj[key] = val;
-            }
-        }
-    }
-
+  function failArray() {
+    if (strict) throw new RangeError('Array limit exceeded. Only ' + max + ' element' + (max === 1 ? '' : 's') + ' allowed in an array.');
+  }
+  // Overflow is metadata, never a field that can collide with a form key.
+  function spill(list, length) {
+    failArray();
+    const obj = make();
+    for (const k of Object.keys(list)) obj[k] = list[k];
+    (overflow ??= new WeakMap()).set(obj, length);
     return obj;
-};
-
-var parseObject = function (chain, val, options, valuesParsed) {
-    var currentArrayLength = 0;
-    if (chain.length > 0 && chain[chain.length - 1] === '[]') {
-        var parentKey = chain.slice(0, -1).join('');
-        currentArrayLength = Array.isArray(val) && val[parentKey] ? val[parentKey].length : 0;
+  }
+  function append(target, value) {
+    if (isList(target)) {
+      if (target.length < max || (needsCompaction && Object.keys(target).length < max)) { target.push(value); return target; }
+      target = spill(target, target.length);
     }
-
-    var leaf = valuesParsed ? val : parseArrayValue(val, options, currentArrayLength);
-
-    for (var i = chain.length - 1; i >= 0; --i) {
-        var obj;
-        var root = chain[i];
-
-        if (root === '[]' && options.parseArrays) {
-            if (utils.isOverflow(leaf)) {
-                // leaf is already an overflow object, preserve it
-                obj = leaf;
-            } else {
-                obj = options.allowEmptyArrays && (leaf === '' || (options.strictNullHandling && leaf === null))
-                    ? []
-                    : utils.combine(
-                        [],
-                        leaf,
-                        options.arrayLimit,
-                        options.plainObjects,
-                        options.throwOnLimitExceeded
-                    );
-            }
-        } else {
-            obj = options.plainObjects ? { __proto__: null } : {};
-            var cleanRoot = root.charAt(0) === '[' && root.charAt(root.length - 1) === ']' ? root.slice(1, -1) : root;
-            var decodedRoot = options.decodeDotInKeys ? cleanRoot.replace(/%2E/gi, '.') : cleanRoot;
-            // Plain field names cannot create array indices.
-            var index = root !== decodedRoot && options.parseArrays ? parseInt(decodedRoot, 10) : NaN;
-            var isValidArrayIndex = !isNaN(index)
-                && root !== decodedRoot
-                && String(index) === decodedRoot
-                && index >= 0
-                && options.parseArrays;
-            if (!options.parseArrays && decodedRoot === '') {
-                obj = { 0: leaf };
-            } else if (isValidArrayIndex && index < options.arrayLimit) {
-                obj = [];
-                obj[index] = leaf;
-            } else if (isValidArrayIndex && options.throwOnLimitExceeded) {
-                throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
-            } else if (isValidArrayIndex) {
-                obj[index] = leaf;
-                utils.markOverflow(obj, index);
-            } else if (decodedRoot !== '__proto__') {
-                obj[decodedRoot] = leaf;
-            }
-        }
-
-        leaf = obj;
-    }
-
-    return leaf;
-};
-
-// Behaves like `key.replace(/\.([^.[]+)/g, '[$1]')`, but only rewrites a dot
-// that sits at bracket depth 0. A literal dot already inside a `[...]` segment
-// is left untouched instead of corrupting the key (e.g. "outer[a.b]"). (#617)
-var topLevelDotsToBrackets = function topLevelDotsToBrackets(key) {
-    var result = '';
-    var depth = 0;
-    for (var i = 0; i < key.length; i += 1) {
-        var cu = key.charCodeAt(i);
-        if (cu === 0x5B) { // '['
-            depth += 1;
-            result += '[';
-        } else if (cu === 0x5D) { // ']'
-            if (depth > 0) {
-                depth -= 1;
-            }
-            result += ']';
-        } else if (
-            cu === 0x2E // '.'
-            && depth === 0
-            && i + 1 < key.length
-            && key.charCodeAt(i + 1) !== 0x2E // not another '.'
-            && key.charCodeAt(i + 1) !== 0x5B // not '['
-        ) {
-            var start = i + 1;
-            var j = start;
-            while (j < key.length && key.charCodeAt(j) !== 0x2E && key.charCodeAt(j) !== 0x5B) {
-                j += 1;
-            }
-            result += '[' + key.slice(start, j) + ']';
-            i = j - 1;
-        } else {
-            result += key.charAt(i);
-        }
-    }
+    const at = overflow.get(target);
+    target[at] = value;
+    overflow.set(target, at + 1);
+    return target;
+  }
+  function sequence(items) {
+    if (items.length > max) return spill(items, items.length);
+    return items;
+  }
+  function conflict(first, second) {
+    const result = sequence([first, second]);
+    (conflicts ??= new WeakSet()).add(result);
     return result;
-};
-
-// Split a key like "a[b][c[]]" into ['a', '[b]', '[c[]]'] while preserving
-// qs parse semantics for depth/prototype guards.
-var splitKeyIntoSegments = function splitKeyIntoSegments(originalKey, options) {
-    var key = options.allowDots ? topLevelDotsToBrackets(originalKey) : originalKey;
-
-    // depth <= 0 keeps the whole key as one segment
-    if (options.depth <= 0) {
-        if (!options.plainObjects && has.call(Object.prototype, key)) {
-            if (!options.allowPrototypes) {
-                return;
-            }
+  }
+  function merge(left, right) {
+    const a = isList(left) || overflow?.has(left);
+    const b = isList(right) || overflow?.has(right);
+    if (!record(left)) {
+      if (!b) return record(right) ? conflict(left, right) : sequence([left, right]);
+      if (isList(right)) {
+        const joined = [left].concat(right);
+        if (joined.length !== Object.keys(joined).length) needsCompaction = true;
+        return Object.keys(joined).length > max ? spill(joined, joined.length) : joined;
+      }
+      const result = spill([left], 1);
+      return merge(result, right);
+    }
+    if (!record(right)) {
+      if (a) return append(left, right);
+      if (o.strictMerge !== false && conflicts?.has(left)) {
+        const indices = Object.keys(left).filter(k => indexPattern.test(k) && +k < 0xffffffff);
+        if (indices.length) {
+          if (indices.length >= max) failArray();
+          left[+indices.at(-1) + 1] = right;
+          return left;
         }
-
-        return [key];
+      }
+      if (o.strictMerge !== false || (right && typeof right === 'object')) return conflict(left, right);
+      if (right && right !== '__proto__' && (prototypes || !owns(proto, right))) left[right] = true;
+      return left;
     }
-
-    var segments = [];
-
-    // parent before the first '[' (may be empty if key starts with '[')
-    var first = key.indexOf('[');
-    var parent = first >= 0 ? key.slice(0, first) : key;
-    if (parent) {
-        if (!options.plainObjects && has.call(Object.prototype, parent)) {
-            if (!options.allowPrototypes) {
-                return;
-            }
+    if (typeof input !== 'string') {
+      pairs ??= new WeakMap();
+      if (pairs.get(left)?.has(right)) return left;
+      if (!pairs.has(left)) pairs.set(left, new WeakSet());
+      pairs.get(left).add(right);
+    }
+    const byIndex = a && b;
+    if ((!a && overflow?.has(right)) || (!b && overflow?.has(left))) (conflicts ??= new WeakSet()).add(left);
+    if (a && !b) {
+      if (isList(left)) {
+        const before = left;
+        left = make();
+        for (const i of Object.keys(before)) if (before[i] !== undefined && indexPattern.test(i)) left[i] = before[i];
+        if (conflicts?.has(before)) conflicts.add(left);
+      } else overflow.delete(left);
+    } else if (a && b && isList(left) && !isList(right)) {
+      if (conflicts?.has(left)) {
+        left = Object.assign(make(), left);
+        conflicts.add(left);
+        return merge(left, right);
+      }
+      left = spill(left, left.length);
+    }
+    for (const k of Object.keys(right)) {
+      if (k === '__proto__') {
+        if (typeof input !== 'string') Object.defineProperty(left, k, {value: right[k], writable: true, enumerable: true, configurable: true});
+        continue;
+      }
+      if (!owns(left, k)) {
+        left[k] = right[k];
+        if (a && b && !isList(left)) {
+          if (indexPattern.test(k)) overflow.set(left, Math.max(overflow.get(left), +k + 1));
+          else { overflow.delete(left); (conflicts ??= new WeakSet()).add(left); }
         }
-
-        segments[segments.length] = parent;
+      } else if (byIndex && !(record(left[k]) && record(right[k]))) {
+        left = append(left, right[k]);
+      } else left[k] = merge(left[k], right[k]);
     }
+    return left;
+  }
 
-    var n = key.length;
-    var open = first;
-    var collected = 0;
+  const read = (text, kind) => custom ? custom(text, decode, encoding, kind) : decode(text, null, encoding);
+  function convert(text) {
+    const val = read(text, 'value');
+    if (val === undefined) needsCompaction = true;
+    if (isList(val)) {
+      needsCompaction = true;
+      return val[Symbol.isConcatSpreadable] === false ? [val] : val.slice();
+    }
+    return o.interpretNumericEntities === true && encoding === 'iso-8859-1' && typeof val === 'string' ? entities(val) : val;
+  }
+  if (typeof input === 'string') {
+    const delimiter = typeof o.delimiter === 'string' || o.delimiter instanceof RegExp ? o.delimiter : '&';
+    const query = o.ignoreQueryPrefix && input[0] === '?' ? input.slice(1) : input;
+    const source = delimiter === '&' ? query : query.replace(/%5b/gi, '[').replace(/%5d/gi, ']');
+    const parts = source.split(delimiter, count >= 0xffffffff ? undefined : count + Number(!!strict));
+    if (strict && parts.length > count) throw new RangeError('Parameter limit exceeded. Only ' + count + ' parameter' + (count === 1 ? '' : 's') + ' allowed.');
+    let sentinel = -1;
+    if (o.charsetSentinel === true) {
+      sentinel = parts.findIndex(s => s.startsWith('utf8='));
+      const tag = parts[sentinel]?.toLowerCase();
+      if (tag === 'utf8=%e2%9c%93') encoding = 'utf-8';
+      if (tag === 'utf8=%26%2310003%3b') encoding = 'iso-8859-1';
+    }
+    for (let i = 0; i < parts.length; i++) {
+      if (i === sentinel) continue;
+      const field = parts[i];
+      const separator = equals(field);
+      let key = read(separator < 0 ? field : field.slice(0, separator), 'key');
+      if (key == null) continue;
+      if (typeof key !== 'string') key = String(key);
+      if (escapedDots) key = key.replace(/%2e/gi, '%2E');
+      const bracket = key.endsWith('[]');
+      const body = separator < 0 ? '' : field.slice(separator + 1);
+      let val;
+      if (separator < 0) val = o.strictNullHandling === true ? null : '';
+      else if (o.comma && body.includes(',')) {
+        const group = body.split(',').map(convert);
+        if (strict && group.length > max) failArray();
+        val = sequence(bracket ? [group] : group);
+      } else val = convert(body);
+      if (!owns(fields, key)) fields[key] = val;
+      else if (policy === 'combine' || bracket) {
+        let prior = fields[key];
+        if (!isList(prior) && !overflow?.has(prior)) prior = sequence([prior]);
+        if (isList(val) || overflow?.has(val)) {
+          if (isList(val) && val.length !== Object.keys(val).length && isList(prior)) prior = sequence(prior.concat(val));
+          else for (const k of Object.keys(val)) prior = append(prior, val[k]);
+        } else prior = append(prior, val);
+        fields[key] = prior;
+      } else if (policy === 'last') fields[key] = val;
+    }
+  } else {
+    const seen = new Map();
+    for (const key of Object.keys(input)) {
+      const v = input[key];
+      if (strict && isList(v) && key.endsWith('[]')) {
+        const existing = v[key.slice(0, -2)];
+        if (isList(existing) && existing.length >= max) failArray();
+      }
+      fields[key] = o.comma && typeof v === 'string' && v.includes(',') ? sequence(v.split(',')) : copy(v, plain, seen);
+    }
+    needsCompaction = true;
+  }
 
-    while (open >= 0 && collected < options.depth) {
-        var level = 1;
-        var i = open + 1;
-        var close = -1;
-
-        // balance nested '[' and ']' inside this bracket group using a nesting level counter
-        while (i < n && close < 0) {
-            var cu = key.charCodeAt(i);
-            if (cu === 0x5B) { // '['
-                level += 1;
-            } else if (cu === 0x5D) { // ']'
-                level -= 1;
-                if (level === 0) {
-                    close = i; // found matching close; loop will exit by condition
-                }
-            }
-            i += 1;
+  function literal(s) { return escapedDots ? s.replace(/%2e/gi, '.') : s; }
+  function insert(key, value) {
+    if (key === '__proto__' || (!prototypes && owns(proto, key))) return;
+    output[key] = owns(output, key) ? merge(output[key], value) : value;
+  }
+  for (const raw of Object.keys(fields)) {
+    if (!raw) continue;
+    const name = dots && raw.includes('.') ? dotted(raw) : raw;
+    let pos = name.indexOf('[');
+    let node = fields[raw];
+    if (pos < 0) { insert(literal(name), node); continue; }
+    const root = literal(name.slice(0, pos));
+    const path = [];
+    if (!depth) {
+      if (pos || !name.endsWith(']')) { insert(literal(name), node); continue; }
+      path.push(name.slice(1, -1));
+      pos = -1;
+    }
+    if (!prototypes && owns(proto, root)) continue;
+    while (pos >= 0) {
+      if (path.length >= depth) {
+        if (o.strictDepth === true) throw new RangeError('Input depth exceeded depth option of ' + depth + ' and strictDepth is true');
+        path.push(name.slice(pos));
+        break;
+      }
+      let end = pos + 1, level = 1;
+      while (end < name.length && level) {
+        if (name[end] === '[') level++;
+        if (name[end] === ']') level--;
+        end++;
+      }
+      path.push(level ? name.slice(pos) : name.slice(pos + 1, end - 1));
+      pos = name.indexOf('[', end);
+    }
+    if (!prototypes && path.some(k => owns(proto, k))) continue;
+    for (let i = path.length - 1; i >= 0; i--) {
+      const k = literal(path[i]);
+      if (k === '' && arrays) {
+        if (empty && (node === '' || (node === null && o.strictNullHandling))) node = [];
+        else if (!isList(node) && !overflow?.has(node)) node = sequence([node]);
+      } else if (arrays && indexPattern.test(k) && +k < 0xffffffff) {
+        if (+k >= max) {
+          const obj = make();
+          obj[k] = node;
+          node = spill(obj, +k + 1);
+        } else {
+          const list = [];
+          list[k] = node;
+          if (k !== '0') needsCompaction = true;
+          node = list;
         }
-
-        if (close < 0) {
-            // Unterminated group: wrap the raw remainder in one bracket pair so it stays
-            // a single literal segment (e.g. "[[]b" -> "[[]b]"); we do not infer missing ']'.
-            segments[segments.length] = '[' + key.slice(open) + ']';
-            return segments;
-        }
-
-        var seg = key.slice(open, close + 1);
-        // prototype guard for the content of this group
-        var content = seg.slice(1, -1);
-        if (!options.plainObjects && has.call(Object.prototype, content) && !options.allowPrototypes) {
-            return;
-        }
-
-        segments[segments.length] = seg;
-        collected += 1;
-
-        // find the next '[' after this balanced group
-        open = key.indexOf('[', close + 1);
+      } else {
+        const obj = make();
+        if (k !== '__proto__') obj[k || '0'] = node;
+        node = obj;
+      }
     }
-
-    if (open >= 0) {
-        if (options.strictDepth === true) {
-            throw new RangeError('Input depth exceeded depth option of ' + options.depth + ' and strictDepth is true');
-        }
-
-        segments[segments.length] = '[' + key.slice(open) + ']';
-    }
-
-    return segments;
-};
-
-var parseKeys = function parseQueryStringKeys(givenKey, val, options, valuesParsed) {
-    if (!givenKey) {
-        return;
-    }
-
-    var keys = splitKeyIntoSegments(givenKey, options);
-
-    if (!keys) {
-        return;
-    }
-
-    return parseObject(keys, val, options, valuesParsed);
-};
-
-var normalizeParseOptions = function normalizeParseOptions(opts) {
-    if (!opts) {
-        return defaults;
-    }
-
-    if (typeof opts.allowEmptyArrays !== 'undefined' && typeof opts.allowEmptyArrays !== 'boolean') {
-        throw new TypeError('`allowEmptyArrays` option can only be `true` or `false`, when provided');
-    }
-
-    if (typeof opts.decodeDotInKeys !== 'undefined' && typeof opts.decodeDotInKeys !== 'boolean') {
-        throw new TypeError('`decodeDotInKeys` option can only be `true` or `false`, when provided');
-    }
-
-    if (opts.decoder !== null && typeof opts.decoder !== 'undefined' && typeof opts.decoder !== 'function') {
-        throw new TypeError('Decoder has to be a function.');
-    }
-
-    if (typeof opts.charset !== 'undefined' && opts.charset !== 'utf-8' && opts.charset !== 'iso-8859-1') {
-        throw new TypeError('The charset option must be either utf-8, iso-8859-1, or undefined');
-    }
-
-    if (typeof opts.throwOnLimitExceeded !== 'undefined' && typeof opts.throwOnLimitExceeded !== 'boolean') {
-        throw new TypeError('`throwOnLimitExceeded` option must be a boolean');
-    }
-
-    var charset = typeof opts.charset === 'undefined' ? defaults.charset : opts.charset;
-
-    var duplicates = typeof opts.duplicates === 'undefined' ? defaults.duplicates : opts.duplicates;
-
-    if (duplicates !== 'combine' && duplicates !== 'first' && duplicates !== 'last') {
-        throw new TypeError('The duplicates option must be either combine, first, or last');
-    }
-
-    var allowDots = typeof opts.allowDots === 'undefined' ? opts.decodeDotInKeys === true ? true : defaults.allowDots : !!opts.allowDots;
-
-    return {
-        allowDots: allowDots,
-        allowEmptyArrays: typeof opts.allowEmptyArrays === 'boolean' ? !!opts.allowEmptyArrays : defaults.allowEmptyArrays,
-        allowPrototypes: typeof opts.allowPrototypes === 'boolean' ? opts.allowPrototypes : defaults.allowPrototypes,
-        allowSparse: typeof opts.allowSparse === 'boolean' ? opts.allowSparse : defaults.allowSparse,
-        arrayLimit: numericLimit(opts.arrayLimit, defaults.arrayLimit, 'arrayLimit'),
-        charset: charset,
-        charsetSentinel: typeof opts.charsetSentinel === 'boolean' ? opts.charsetSentinel : defaults.charsetSentinel,
-        comma: typeof opts.comma === 'boolean' ? opts.comma : defaults.comma,
-        decodeDotInKeys: typeof opts.decodeDotInKeys === 'boolean' ? opts.decodeDotInKeys : defaults.decodeDotInKeys,
-        decoder: typeof opts.decoder === 'function' ? opts.decoder : defaults.decoder,
-        delimiter: typeof opts.delimiter === 'string' || utils.isRegExp(opts.delimiter) ? opts.delimiter : defaults.delimiter,
-        // eslint-disable-next-line no-implicit-coercion, no-extra-parens
-        depth: numericLimit(opts.depth === false ? 0 : opts.depth, defaults.depth, 'depth'),
-        duplicates: duplicates,
-        ignoreQueryPrefix: opts.ignoreQueryPrefix === true,
-        interpretNumericEntities: typeof opts.interpretNumericEntities === 'boolean' ? opts.interpretNumericEntities : defaults.interpretNumericEntities,
-        parameterLimit: numericLimit(opts.parameterLimit, defaults.parameterLimit, 'parameterLimit'),
-        parseArrays: opts.parseArrays !== false,
-        plainObjects: typeof opts.plainObjects === 'boolean' ? opts.plainObjects : defaults.plainObjects,
-        strictDepth: typeof opts.strictDepth === 'boolean' ? !!opts.strictDepth : defaults.strictDepth,
-        strictMerge: typeof opts.strictMerge === 'boolean' ? !!opts.strictMerge : defaults.strictMerge,
-        strictNullHandling: typeof opts.strictNullHandling === 'boolean' ? opts.strictNullHandling : defaults.strictNullHandling,
-        throwOnLimitExceeded: typeof opts.throwOnLimitExceeded === 'boolean' ? opts.throwOnLimitExceeded : false
-    };
-};
-
-module.exports = function (str, opts) {
-    var options = normalizeParseOptions(opts);
-
-    if (str === '' || str === null || typeof str === 'undefined') {
-        return options.plainObjects ? { __proto__: null } : {};
-    }
-
-    var tempObj = typeof str === 'string' ? parseValues(str, options) : copyInput(str);
-    var obj = options.plainObjects ? { __proto__: null } : {};
-
-    // Iterate over the keys and setup the new object
-
-    var keys = Object.keys(tempObj);
-    for (var i = 0; i < keys.length; ++i) {
-        var key = keys[i];
-        var newObj = parseKeys(key, tempObj[key], options, typeof str === 'string');
-        obj = utils.merge(obj, newObj, options);
-    }
-
-    if (options.allowSparse === true) {
-        return obj;
-    }
-
-    return utils.compact(obj);
+    if (root) insert(root, node);
+    else for (const k of Object.keys(node)) insert(k, node[k]);
+  }
+  return needsCompaction && !o.allowSparse ? compact(output) : output;
 };

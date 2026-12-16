@@ -208,3 +208,9 @@ The original 30 cases run against bytes and VPM with documented error contracts.
 Both npm and Bun frozen installs passed 1,559 package tests on Node and 1,557
 on Bun with two V8-only skips across 54 files. The separate Express suite
 passed 1,261 cases on Node and 1,255 on Bun with six pending and no failures.
+
+## Query and form parsing
+
+The installed Express and body-parser copies must resolve the same `vqs`.
+Run its query, serialization and TypeScript checks against that installed
+package, including encoded bracket assignments and sparse conflicts.

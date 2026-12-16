@@ -1,8 +1,8 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { performance } = require('node:perf_hooks');
+const path = require('node:path');
 const upstream = require('../test/upstream.cjs');
-const vpm = require('..');
+const root = path.resolve(__dirname, '..');
 const flat = Object.fromEntries(Array.from({ length: 20 }, (_, i) => ['field' + i, 'value' + i]));
 const nested = { user: { name: 'Ada', address: { city: 'London', zip: '12345' } }, tags: ['math', 'code'], active: true };
 const unicode = { title: 'café 日本 💩'.repeat(20), message: 'hello & world = ?'.repeat(20) };
@@ -23,28 +23,15 @@ const cases = [
   ['stringify / 100 objects', 'stringify', large],
   ['stringify / comma array', 'stringify', { a: Array.from({ length: 20 }, (_, i) => 'item ' + i) }, { arrayFormat: 'comma' }],
 ];
-let sink = 0;
-function sample(implementation, method, input, options, count) {
-  const start = performance.now();
-  for (let i = 0; i < count; i++) {
-    const value = implementation[method](input, options);
-    sink += method === 'stringify' ? value.length : value !== null ? 1 : 0;
-  }
-  return (performance.now() - start) * 1e6 / count;
-}
-const results = [];
-for (const [name, method, input, options] of cases) {
-  assert.deepEqual(vpm[method](input, options), upstream[method](input, options), name);
-  for (const implementation of [upstream, vpm]) sample(implementation, method, input, options, 5000);
-  const values = [[], []];
-  for (let round = 0; round < 9; round++) {
-    for (const index of round % 2 ? [1, 0] : [0, 1]) {
-      values[index].push(sample([upstream, vpm][index], method, input, options, 10000));
-    }
-  }
-  const medians = values.map(list => Math.round(list.sort((a, b) => a - b)[4]));
-  results.push({ name, upstreamNs: medians[0], vpmNs: medians[1], changePercent: +(100 * (medians[1] / medians[0] - 1)).toFixed(1), samplesNs: values });
-  console.error(`${name}: ${medians[0]} → ${medians[1]} ns (${results.at(-1).changePercent}%)`);
-}
-assert.ok(sink > 0);
-console.log(JSON.stringify({ runtime: process.versions.bun ? 'Bun ' + process.versions.bun : 'Node ' + process.version, upstream: 'qs 6.17.0, published CommonJS sources and 18 pinned runtime dependencies', methodology: 'Median of 9 alternating samples of 10,000 calls; 5,000 warmup calls per implementation per case. Output parity asserted first.', results }, null, 2));
+require('../../../scripts/bench-process.cjs').run({
+  root, upstream: require.resolve('../test/upstream.cjs'), vpm: root,
+  cases: cases.map(([name, method, input, options]) => ({
+    name,
+    make(file) {
+      const lib = require(file);
+      return () => lib[method](input, options);
+    },
+    validate(result) { assert.deepEqual(result, upstream[method](input, options)); },
+  })),
+  files: ['index.js', 'lib', 'package.json', 'bench/compare.cjs', 'test/upstream.cjs', 'test/fixtures'],
+}).catch(error => { console.error(error); process.exitCode = 1; });

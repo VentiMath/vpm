@@ -1,384 +1,120 @@
 'use strict';
 
-var numericLimit = require('./limit');
-var utils = require('./utils');
-var formats = require('./formats');
-var has = Object.prototype.hasOwnProperty;
+const limit = require('./limit');
+const formats = require('./formats');
+const { charset, encode, flag } = require('./utils');
 
-var arrayPrefixGenerators = {
-    brackets: function brackets(prefix) {
-        return prefix + '[]';
-    },
-    comma: 'comma',
-    indices: function indices(prefix, key) {
-        return prefix + '[' + key + ']';
-    },
-    repeat: function repeat(prefix) {
-        return prefix;
+module.exports = function stringify(input, options) {
+  const opts = options ?? {};
+  const depth = limit(opts.depth, Infinity, 'depth');
+  const encoding = charset(opts.charset);
+  const format = opts.format === undefined ? formats.default : opts.format;
+  if (!Object.hasOwn(formats.formatters, format)) throw new TypeError('Unknown format option provided.');
+  const finish = formats.formatters[format];
+  const custom = opts.encoder;
+  if (custom != null && typeof custom !== 'function') throw new TypeError('Encoder has to be a function.');
+  const empty = flag(opts.allowEmptyArrays, 'allowEmptyArrays');
+  const protectDots = flag(opts.encodeDotInKeys, 'encodeDotInKeys');
+  const dots = opts.allowDots ?? protectDots;
+  const style = ['brackets', 'comma', 'indices', 'repeat'].includes(opts.arrayFormat) ? opts.arrayFormat : opts.indices === false ? 'repeat' : 'indices';
+  if (opts.commaRoundTrip !== undefined && typeof opts.commaRoundTrip !== 'boolean') {
+    throw new TypeError('`commaRoundTrip` must be a boolean, or absent');
+  }
+
+  const date = typeof opts.serializeDate === 'function' ? opts.serializeDate : d => Date.prototype.toISOString.call(d);
+  const filter = typeof opts.filter === 'function' ? opts.filter : null;
+  const selection = Array.isArray(opts.filter) ? opts.filter.filter(k => k != null) : null;
+  const sort = typeof opts.sort === 'function' ? opts.sort : null;
+  const root = filter ? filter('', input) : input;
+  if (!root || typeof root !== 'object') return '';
+  const output = [];
+  const active = new Set(), repeated = new Set();
+  const raw = opts.encode === false;
+  const encodeKey = !raw && opts.encodeValuesOnly !== true;
+  function render(value, kind) {
+    if (raw || (kind === 'key' && !encodeKey)) return finish(String(value));
+    return finish(custom ? custom(value, encode, encoding, kind, format) : encode(value, null, encoding, kind, format));
+  }
+  function nameOf(key, rootKey = false) {
+    return protectDots && (dots || rootKey) ? String(key).replaceAll('.', '%2E') : String(key);
+  }
+  function commaItem(item) {
+    if (item == null) return '';
+    if (item instanceof Date) return date(item);
+    if (Array.isArray(item)) {
+      if (active.has(item)) return '';
+      if (Object.hasOwn(item, 'join')) return String(item);
+      active.add(item);
+      const joined = item.map(commaItem).join(',');
+      active.delete(item);
+      return joined;
     }
-};
-
-var isArray = Array.isArray;
-var pushToArray = function (arr, valueOrArray) {
-    // A wide object/array must not exceed the engine's argument-count limit.
-    if (isArray(valueOrArray)) {
-        for (var i = 0; i < valueOrArray.length; i += 1) arr[arr.length] = valueOrArray[i];
-    } else {
-        arr[arr.length] = valueOrArray;
+    if (typeof item.toString === 'function' || typeof item[Symbol.toPrimitive] === 'function') return String(item);
+    const scalar = typeof item.valueOf === 'function' ? item.valueOf() : item;
+    return Object(scalar) === scalar ? Object.prototype.toString.call(item) : String(scalar);
+  }
+  function emit(prefix, original, level) {
+    let value = filter ? filter(prefix, original) : original;
+    if (value instanceof Date) value = date(value);
+    if (value === undefined) return;
+    if (value === null) {
+      if (opts.strictNullHandling === true) { output.push(render(prefix, 'key')); return; }
+      value = '';
     }
-};
-
-var toISO = Date.prototype.toISOString;
-
-var defaultFormat = formats['default'];
-var defaults = {
-    addQueryPrefix: false,
-    allowDots: false,
-    allowEmptyArrays: false,
-    arrayFormat: 'indices',
-    charset: 'utf-8',
-    charsetSentinel: false,
-    commaRoundTrip: false,
-    delimiter: '&',
-    depth: Infinity,
-    encode: true,
-    encodeDotInKeys: false,
-    encoder: utils.encode,
-    encodeValuesOnly: false,
-    filter: void undefined,
-    format: defaultFormat,
-    formatter: formats.formatters[defaultFormat],
-    // deprecated
-    indices: false,
-    serializeDate: function serializeDate(date) {
-        return toISO.call(date);
-    },
-    skipNulls: false,
-    strictNullHandling: false
-};
-
-var isNonNullishPrimitive = function isNonNullishPrimitive(v) {
-    return typeof v === 'string'
-        || typeof v === 'number'
-        || typeof v === 'boolean'
-        || typeof v === 'symbol'
-        || typeof v === 'bigint';
-};
-
-var sentinel = {};
-
-var stringify = function stringify(
-    object,
-    prefix,
-    generateArrayPrefix,
-    commaRoundTrip,
-    allowEmptyArrays,
-    strictNullHandling,
-    skipNulls,
-    encodeDotInKeys,
-    encoder,
-    filter,
-    sort,
-    allowDots,
-    serializeDate,
-    format,
-    formatter,
-    encodeValuesOnly,
-    charset,
-    sideChannel,
-    depth,
-    currentDepth
-) {
-    var obj = object;
-
-    if (currentDepth > depth) {
-        throw new RangeError('Input depth exceeded depth option of ' + depth);
+    if (typeof value !== 'object' || Buffer.isBuffer(value)) {
+      output.push(render(prefix, 'key') + '=' + render(value, 'value'));
+      return;
     }
-
-    var tmpSc = sideChannel;
-    var step = 0;
-    var findFlag = false;
-    while ((tmpSc = tmpSc.get(sentinel)) !== void undefined && !findFlag) {
-        // Where object last appeared in the ref tree
-        var pos = tmpSc.get(object);
-        step += 1;
-        if (typeof pos !== 'undefined') {
-            if (pos === step) {
-                throw new RangeError('Cyclic object value');
-            } else {
-                findFlag = true; // Break while
-            }
+    if (Array.isArray(value)) {
+      if (!value.length && !Object.keys(value).length) {
+        if (empty) output.push(render(prefix, 'key') + '[]');
+        return;
+      }
+      if (style === 'comma') {
+        const key = opts.commaRoundTrip && value.length === 1 ? prefix + '[]' : prefix;
+        const parts = value.map(commaItem);
+        const joined = parts.join(',');
+        if (filter) {
+          const changed = filter(key, joined);
+          if (changed !== joined) { emit(key, changed, level + 1); return; }
         }
-        if (typeof tmpSc.get(sentinel) === 'undefined') {
-            step = 0;
+        if (value.length === 1 && value[0] == null) {
+          if (opts.skipNulls) return;
+          if (opts.strictNullHandling) { output.push(render(key, 'key')); return; }
         }
+        const encoded = parts.map(v => render(v, 'value')).join(',');
+        output.push(render(key, 'key') + '=' + encoded);
+        return;
+      }
     }
-
-    obj = typeof filter === 'function' ? filter(prefix, obj) : obj;
-
-    if (obj instanceof Date) {
-        obj = serializeDate(obj);
-    } else if (generateArrayPrefix === 'comma' && isArray(obj)) {
-        obj = utils.maybeMap(obj, function (value) {
-            if (value instanceof Date) {
-                return serializeDate(value);
-            }
-            return value;
-        });
+    if (active.has(value)) {
+      // A filter may terminate recursion by dropping the next field.
+      if (!filter || repeated.has(value)) throw new RangeError('Cyclic object value');
+      repeated.add(value);
+      visit(value, prefix, level);
+      repeated.delete(value);
+      active.add(value);
+    } else visit(value, prefix, level);
+  }
+  function visit(value, prefix, level) {
+    active.add(value);
+    const keys = selection ? selection.slice() : Object.keys(value);
+    if (sort) keys.sort(sort);
+    const array = Array.isArray(value);
+    for (const name of keys) {
+      const item = value[name];
+      if (item === null && opts.skipNulls === true) continue;
+      if (level > depth) throw new RangeError('Input depth exceeded depth option of ' + depth);
+      let key;
+      if (level === 0) key = nameOf(name, true);
+      else if (array && style !== 'indices') key = prefix + (style === 'repeat' ? '' : '[]');
+      else key = dots && !array ? prefix + '.' + nameOf(name) : prefix + '[' + nameOf(name) + ']';
+      emit(key, item, level + 1);
     }
-
-    if (obj === null) {
-        if (strictNullHandling) {
-            return formatter(encoder && !encodeValuesOnly ? encoder(prefix, defaults.encoder, charset, 'key', format) : prefix);
-        }
-
-        obj = '';
-    }
-
-    if (isNonNullishPrimitive(obj) || utils.isBuffer(obj)) {
-        if (encoder) {
-            var keyValue = encodeValuesOnly ? prefix : encoder(prefix, defaults.encoder, charset, 'key', format);
-            return [formatter(keyValue) + '=' + formatter(encoder(obj, defaults.encoder, charset, 'value', format))];
-        }
-        return [formatter(prefix) + '=' + formatter(String(obj))];
-    }
-
-    var values = [];
-
-    if (typeof obj === 'undefined') {
-        return values;
-    }
-
-    var objKeys;
-    if (generateArrayPrefix === 'comma' && isArray(obj)) {
-        // we need to join elements in
-        if (encodeValuesOnly && encoder) {
-            obj = utils.maybeMap(obj, function (v) {
-                return v == null ? v : encoder(v, defaults.encoder, charset, 'value', format);
-            });
-        }
-        objKeys = [{ value: obj.length > 0 ? utils.toCoercible(obj).join(',') || null : void undefined }];
-    } else if (isArray(filter)) {
-        objKeys = filter;
-    } else {
-        var keys = Object.keys(obj);
-        objKeys = sort ? keys.sort(sort) : keys;
-    }
-
-    var encodedPrefix = String(prefix);
-
-    var adjustedPrefix = commaRoundTrip && isArray(obj) && obj.length === 1 ? encodedPrefix + '[]' : encodedPrefix;
-
-    if (allowEmptyArrays && isArray(obj) && obj.length === 0 && Object.keys(obj).length === 0) {
-        return formatter(encoder && !encodeValuesOnly ? encoder(adjustedPrefix, defaults.encoder, charset, 'key', format) : adjustedPrefix) + '[]';
-    }
-
-    for (var j = 0; j < objKeys.length; ++j) {
-        var key = objKeys[j];
-        var value = typeof key === 'object' && key && typeof key.value !== 'undefined'
-            ? key.value
-            : obj[key];
-
-        if (skipNulls && value === null) {
-            continue;
-        }
-
-        var encodedKey = allowDots && encodeDotInKeys ? String(key).replace(/\./g, '%2E') : String(key);
-        var keyPrefix = isArray(obj)
-            ? typeof generateArrayPrefix === 'function' ? generateArrayPrefix(adjustedPrefix, encodedKey) : adjustedPrefix
-            : adjustedPrefix + (allowDots ? '.' + encodedKey : '[' + encodedKey + ']');
-
-        sideChannel.set(object, step);
-        var valueSideChannel = new Map();
-        valueSideChannel.set(sentinel, sideChannel);
-        pushToArray(values, stringify(
-            value,
-            keyPrefix,
-            generateArrayPrefix,
-            commaRoundTrip,
-            allowEmptyArrays,
-            strictNullHandling,
-            skipNulls,
-            encodeDotInKeys,
-            generateArrayPrefix === 'comma' && encodeValuesOnly && isArray(obj) ? null : encoder,
-            filter,
-            sort,
-            allowDots,
-            serializeDate,
-            format,
-            formatter,
-            encodeValuesOnly,
-            charset,
-            valueSideChannel,
-            depth,
-            currentDepth + 1
-        ));
-    }
-
-    return values;
-};
-
-var normalizeStringifyOptions = function normalizeStringifyOptions(opts) {
-    if (!opts) {
-        return defaults;
-    }
-
-    if (typeof opts.allowEmptyArrays !== 'undefined' && typeof opts.allowEmptyArrays !== 'boolean') {
-        throw new TypeError('`allowEmptyArrays` option can only be `true` or `false`, when provided');
-    }
-
-    if (typeof opts.encodeDotInKeys !== 'undefined' && typeof opts.encodeDotInKeys !== 'boolean') {
-        throw new TypeError('`encodeDotInKeys` option can only be `true` or `false`, when provided');
-    }
-
-    if (opts.encoder !== null && typeof opts.encoder !== 'undefined' && typeof opts.encoder !== 'function') {
-        throw new TypeError('Encoder has to be a function.');
-    }
-
-    var charset = opts.charset || defaults.charset;
-    if (typeof opts.charset !== 'undefined' && opts.charset !== 'utf-8' && opts.charset !== 'iso-8859-1') {
-        throw new TypeError('The charset option must be either utf-8, iso-8859-1, or undefined');
-    }
-
-    var format = formats['default'];
-    if (typeof opts.format !== 'undefined') {
-        if (!has.call(formats.formatters, opts.format)) {
-            throw new TypeError('Unknown format option provided.');
-        }
-        format = opts.format;
-    }
-    var formatter = formats.formatters[format];
-
-    var filter = defaults.filter;
-    if (typeof opts.filter === 'function' || isArray(opts.filter)) {
-        filter = opts.filter;
-    }
-
-    var arrayFormat;
-    if (has.call(arrayPrefixGenerators, opts.arrayFormat)) {
-        arrayFormat = opts.arrayFormat;
-    } else if ('indices' in opts) {
-        arrayFormat = opts.indices ? 'indices' : 'repeat';
-    } else {
-        arrayFormat = defaults.arrayFormat;
-    }
-
-    if ('commaRoundTrip' in opts && typeof opts.commaRoundTrip !== 'boolean') {
-        throw new TypeError('`commaRoundTrip` must be a boolean, or absent');
-    }
-
-    var allowDots = typeof opts.allowDots === 'undefined' ? opts.encodeDotInKeys === true ? true : defaults.allowDots : !!opts.allowDots;
-
-    return {
-        addQueryPrefix: typeof opts.addQueryPrefix === 'boolean' ? opts.addQueryPrefix : defaults.addQueryPrefix,
-        allowDots: allowDots,
-        allowEmptyArrays: typeof opts.allowEmptyArrays === 'boolean' ? !!opts.allowEmptyArrays : defaults.allowEmptyArrays,
-        arrayFormat: arrayFormat,
-        charset: charset,
-        charsetSentinel: typeof opts.charsetSentinel === 'boolean' ? opts.charsetSentinel : defaults.charsetSentinel,
-        commaRoundTrip: !!opts.commaRoundTrip,
-        delimiter: typeof opts.delimiter === 'undefined' ? defaults.delimiter : opts.delimiter,
-        depth: numericLimit(opts.depth, defaults.depth, 'depth'),
-        encode: typeof opts.encode === 'boolean' ? opts.encode : defaults.encode,
-        encodeDotInKeys: typeof opts.encodeDotInKeys === 'boolean' ? opts.encodeDotInKeys : defaults.encodeDotInKeys,
-        encoder: typeof opts.encoder === 'function' ? opts.encoder : defaults.encoder,
-        encodeValuesOnly: typeof opts.encodeValuesOnly === 'boolean' ? opts.encodeValuesOnly : defaults.encodeValuesOnly,
-        filter: filter,
-        format: format,
-        formatter: formatter,
-        serializeDate: typeof opts.serializeDate === 'function' ? opts.serializeDate : defaults.serializeDate,
-        skipNulls: typeof opts.skipNulls === 'boolean' ? opts.skipNulls : defaults.skipNulls,
-        sort: typeof opts.sort === 'function' ? opts.sort : null,
-        strictNullHandling: typeof opts.strictNullHandling === 'boolean' ? opts.strictNullHandling : defaults.strictNullHandling
-    };
-};
-
-module.exports = function (object, opts) {
-    var obj = object;
-    var options = normalizeStringifyOptions(opts);
-
-    var objKeys;
-    var filter;
-
-    if (typeof options.filter === 'function') {
-        filter = options.filter;
-        obj = filter('', obj);
-    } else if (isArray(options.filter)) {
-        // a copy: `sort` below must not reorder the caller's array, and nested
-        // levels take their key order from the sorted copy
-        filter = options.filter.slice();
-        objKeys = filter;
-    }
-
-    var keys = [];
-
-    if (typeof obj !== 'object' || obj === null) {
-        return '';
-    }
-
-    var generateArrayPrefix = arrayPrefixGenerators[options.arrayFormat];
-    var commaRoundTrip = generateArrayPrefix === 'comma' && options.commaRoundTrip;
-
-    if (!objKeys) {
-        objKeys = Object.keys(obj);
-    }
-
-    if (options.sort) {
-        objKeys.sort(options.sort);
-    }
-
-    var sideChannel = new Map();
-    for (var i = 0; i < objKeys.length; ++i) {
-        var key = objKeys[i];
-
-        if (typeof key === 'undefined' || key === null) {
-            continue;
-        }
-
-        var value = obj[key];
-
-        if (options.skipNulls && value === null) {
-            continue;
-        }
-
-        var encodedKey = options.encodeDotInKeys ? String(key).replace(/\./g, '%2E') : String(key);
-
-        pushToArray(keys, stringify(
-            value,
-            encodedKey,
-            generateArrayPrefix,
-            commaRoundTrip,
-            options.allowEmptyArrays,
-            options.strictNullHandling,
-            options.skipNulls,
-            options.encodeDotInKeys,
-            options.encode ? options.encoder : null,
-            filter,
-            options.sort,
-            options.allowDots,
-            options.serializeDate,
-            options.format,
-            options.formatter,
-            options.encodeValuesOnly,
-            options.charset,
-            sideChannel,
-            options.depth,
-            0
-        ));
-    }
-
-    var joined = keys.join(options.delimiter);
-    var prefix = options.addQueryPrefix === true ? '?' : '';
-
-    if (options.charsetSentinel) {
-        if (options.charset === 'iso-8859-1') {
-            // encodeURIComponent('&#10003;'), the "numeric entity" representation of a checkmark
-            prefix += 'utf8=%26%2310003%3B' + options.delimiter;
-        } else {
-            // encodeURIComponent('✓')
-            prefix += 'utf8=%E2%9C%93' + options.delimiter;
-        }
-    }
-
-    return joined.length > 0 ? prefix + joined : '';
+    active.delete(value);
+  }
+  visit(root, '', 0);
+  if (!output.length) return '';
+  const sentinel = opts.charsetSentinel === true ? (encoding === 'utf-8' ? 'utf8=%E2%9C%93' : 'utf8=%26%2310003%3B') + (opts.delimiter ?? '&') : '';
+  return (opts.addQueryPrefix === true ? '?' : '') + sentinel + output.join(opts.delimiter ?? '&');
 };

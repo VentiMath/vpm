@@ -98,7 +98,7 @@ const targets = {
   cookie: { pkg: 'vcookie', versions: /^0\.7\.2$/ },
   'content-disposition': { pkg: 'vcontent-disposition', versions: /^2\.0\.1$/ },
   'body-parser': { pkg: 'vbody-parser', versions: /^2\.4\.0$/ },
-  qs: { pkg: 'vqs', versions: /^6\.17\.0$/ },
+  qs: { pkg: 'vqs', versions: /^6\.17\.[02]$/ },
   'iconv-lite': { pkg: 'viconv-lite', versions: /^0\.7\./ },
   'raw-body': { pkg: 'vraw-body', versions: /^3\.0\./ },
   bytes: { pkg: 'vbytes', versions: /^3\.1\./ },

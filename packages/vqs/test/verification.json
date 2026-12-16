@@ -1,0 +1,56 @@
+{
+  "checkedOn": "2026-12-15",
+  "target": "qs 6.17.2",
+  "implementation": "independent",
+  "testedOn": [
+    "Node 24.22.1",
+    "Bun 1.4.4"
+  ],
+  "localTestsPerRuntime": 23,
+  "additionalChecks": {
+    "generatedParses": 6200,
+    "utf16CodeUnits": 65536,
+    "formats": 3,
+    "upstreamNode": {
+      "parse": 927,
+      "stringify": 923
+    },
+    "adaptedNode": {
+      "parse": 893,
+      "stringify": 920
+    },
+    "installedCallers": [
+      "vexpress",
+      "vbody-parser"
+    ]
+  },
+  "notes": [
+    "The 6.17.2 external tape comparison uses zero for invalid negative array limits, omits invalid negative/null depth assertions and omits a private call-count assertion for utils.combine. Dedicated tests require invalid numeric limits to throw. Two stringify checks are skipped in both suites.",
+    "Bun has one identical mismatch on both sides. An engine-only assertion expects the V8 error text for assigning an inherited read-only property. Both throw TypeError.",
+    "One initial installed Bun Express check missed the sendFile abort callback. Query and form checks passed. A complete repeat passed both installs and both runtimes, with the six existing Bun Express exclusions."
+  ],
+  "sourceSHA256": {
+    "PROVENANCE.json": "53ec704c8de1d7956618c20085d8ecc3bdfb5b8e2e2f2a4bb01627d662a63f49",
+    "index.d.ts": "73a718a517324429d3b9155c0e32607c855a94e8becf6465c5c8ab885247076c",
+    "index.js": "c5e01fa462f01ebb311073ae2837d12d89a808853a6bca57960d67cf6d1cbf48",
+    "lib/formats.js": "7e3816a7dfac3c8cc51c320e1655d7a39a0c98d50472a7b28549620bc96bcee2",
+    "lib/limit.js": "72a6fb7ea5eab18a9579cad0de4c26f250581a5f2a8cc541db58a572e2283961",
+    "lib/parse.js": "7fe02f18e9ba66270d8320b613b61c6e5eb4dac28ff9b1a2bbd76a7d29eb595b",
+    "lib/stringify.js": "26a7c3fc21a8778f46ab13f5896b4bdfb2d28645ef86a3d9a55bd88b4381e72f",
+    "lib/utils.js": "e3aae3b2ba6665a7298069b3b8adb505819c460597b00afb5937220de0657fd6",
+    "package.json": "44cebd45f55a836577d7be72599d34968beb66b6ff92402528d8a0a9ad86d76d",
+    "test/query.test.cjs": "af147188d68aa0ffc7854372b6a63078bc52a12b8797dad502793b4225735fea",
+    "test/types.ts": "34beeaf3be7435dc1f601b660ecbcaa77909f24437dcfbdd0d85d3d4960d3745",
+    "test/upstream.cjs": "1b431ed66e82b4a630eb386a3c1df07cc7d99f203f940689dd3ff55ce843ee5b"
+  },
+  "benchmarks": [
+    {
+      "file": "bench/bun-process.json",
+      "sha256": "0db9322b047f8933a227f526c5ec1b27131017efa45868390b136c173932b2a7"
+    },
+    {
+      "file": "bench/node24-process.json",
+      "sha256": "29e9ab15c7f8946540815f29806638466a425929faff45a10a87c3de1a20123c"
+    }
+  ]
+}
