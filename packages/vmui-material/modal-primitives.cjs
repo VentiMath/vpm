@@ -50,7 +50,7 @@ function useModalLayer(p,root,paper,exited,enabled=true){
   };
   const key=event=>{
    if(!owner.current?.top()||event.defaultPrevented)return;
-   if(event.key==='Escape'){if(!current.current.disableEscapeKeyDown){event.stopPropagation();current.current.onClose?.(event,'escapeKeyDown');}}
+   if(event.key==='Escape'){if(event.isComposing||event.keyCode===229)return;if(!current.current.disableEscapeKeyDown){event.stopPropagation();current.current.onClose?.(event,'escapeKeyDown');}}
    else if(event.key==='Tab'&&!current.current.disableEnforceFocus){const items=tabbables(node),selected=doc.activeElement;if(!items.length){event.preventDefault();node.focus();}else if(event.shiftKey&&(selected===items[0]||selected===node)){event.preventDefault();items.at(-1).focus();}else if(!event.shiftKey&&(selected===items.at(-1)||selected===node)){event.preventDefault();items[0].focus();}}
   };
   doc.addEventListener('focusin',focus);doc.addEventListener('keydown',key);

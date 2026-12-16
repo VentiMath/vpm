@@ -33,6 +33,12 @@ let server,child,socket,sequence=0;const pending=new Map(),exceptions=[];
    const styles=[];for(const mode of ['light','dark'])for(const rtl of [false,true])for(const variables of [false,true])for(const custom of [false,true])for(const position of [false,true]){
     await evaluate('window.renderVariants('+JSON.stringify({mode,rtl,variables,custom,position})+');'+settle);await open();
     styles.push({mode,rtl,variables,custom,position,value:await evaluate(snap)});
+    if(kind==='vpm'&&!rtl&&!custom&&!position){
+     for(const init of [{isComposing:true},{keyCode:229}]){
+      await evaluate('document.activeElement.dispatchEvent(new KeyboardEvent("keydown",'+JSON.stringify({key:'Escape',bubbles:true,cancelable:true,...init})+'));'+settle);
+      assert.equal(await evaluate('window.popupControls.open'),true,'IME Escape leaves popover open');
+     }
+    }
     await press('Escape');assert.equal(await evaluate('window.popupControls.open'),false,'escape');assert.equal(await evaluate('document.activeElement.id'),'trigger','restore focus');
    }
    await evaluate('window.renderVariants({});'+settle);await open();

@@ -50,6 +50,12 @@ let server,child,socket,sequence=0;const pending=new Map(),exceptions=[];
    assert.equal(await evaluate('document.body.style.overflow'),'hidden');assert.equal(await evaluate('document.getElementById("main-dialog").parentNode===document.body'),true);
    await evaluate('window.saved=document.getElementById("first");window.saved.focus();window.saved.value="Unsaved draft";window.renderVariants({tick:4});window.dialogControls.setContent(true);'+settle);
    assert.equal(await evaluate('window.saved===document.getElementById("first")&&document.activeElement===window.saved&&window.saved.value==="Unsaved draft"'),true);
+   if(kind==='vpm'){
+    for(const init of [{isComposing:true},{keyCode:229}]){
+     await evaluate('window.saved.dispatchEvent(new KeyboardEvent("keydown",'+JSON.stringify({key:'Escape',bubbles:true,cancelable:true,...init})+'));'+settle);
+     assert.equal(await evaluate('window.dialogControls.open && document.activeElement===window.saved && window.saved.value==="Unsaved draft"'),true,'IME Escape preserves the dialog and draft');
+    }
+   }
    await evaluate('document.getElementById("last").focus()');await press('Tab');assert.equal(await evaluate('document.activeElement.id'),'first');await press('Tab',true);assert.equal(await evaluate('document.activeElement.id'),'last');
    await evaluate('document.getElementById("outside").focus();'+settle);assert.equal(await evaluate('document.getElementById("main-dialog").contains(document.activeElement)'),true);
    await evaluate('document.getElementById("nested-open").focus();document.getElementById("nested-open").click();'+settle);await wait('document.getElementById("nested-first")');// Keep autofocus stricter for VPM: upstream StrictMode can land outside the nested paper.
