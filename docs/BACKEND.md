@@ -1,6 +1,11 @@
 # Backend coverage
 
-VPM has implemented the documented application-used HTTP, Firebase and Google client APIs. **That does not mean the whole backend is independently rewritten or released.** The Firebase and Google application-facing rewrites are scoped implementations. Express 5.3.0 and Router 2.3.0 now have independent runtimes; Functions Framework and several HTTP dependencies still contain upstream-derived code. Their remaining rewrite work must be completed before an all-in-house backend release. These HTTP/cloud packages have not been adopted by VentiMath's Functions app.
+VPM covers the documented HTTP, Firebase and Google client APIs used by
+VentiMath. Express 5.3.0, Router 2.3.0 and their request readers have independent
+runtimes. The HTTP stack retains the attributed MIME catalog and character
+mapping data. The Functions Framework still contains upstream runtime code.
+These HTTP and cloud packages are unreleased and have not been adopted by the
+Functions app.
 
 The historical SDK consumption snapshot below is VentiMath main `a7ce009f`, checked November 17,
 2026, using `functions/package.json`, `functions/bun.lock` and actual source
@@ -27,7 +32,8 @@ The independently implemented HTTP runtime now includes [Express 5.3.0](../packa
 [merge-descriptors 2.0.0](../packages/vmerge-descriptors), [once 1.4.0](../packages/vonce),
 [forwarded 0.2.0](../packages/vforwarded), [ipaddr.js 2.5.0](../packages/vipaddr),
 [proxy-addr 2.0.8](../packages/vproxy-addr), [depd 2.0.0](../packages/vdepd),
-[bytes 3.1.2](../packages/vbytes), [qs 6.17.2](../packages/vqs), [raw-body 3.0.2](../packages/vraw-body) and
+[bytes 3.1.2](../packages/vbytes), [qs 6.17.2](../packages/vqs), [raw-body 3.0.2](../packages/vraw-body),
+[body-parser 2.4.0](../packages/vbody-parser) and
 [iconv-lite 0.7.3](../packages/viconv-lite). Statuses supplies its current API
 and an explicit 2.0.2 compatibility entry so existing HTTP reason phrases and
 error-constructor names remain stable. HTTP errors preserve strict status/property
@@ -40,21 +46,21 @@ The [signed cookie](../packages/vcookie-signature/test/verification.json),
 [forwarded address](../packages/vforwarded/test/verification.json),
 [IP address](../packages/vipaddr/test/verification.json),
 [proxy policy](../packages/vproxy-addr/test/verification.json),
-[warning](../packages/vdepd/test/verification.json) and
-[byte limit](../packages/vbytes/test/verification.json) records cover
+[warning](../packages/vdepd/test/verification.json),
+[byte limit](../packages/vbytes/test/verification.json),
+[request reader](../packages/vraw-body/test/verification.json) and
+[body parser](../packages/vbody-parser/test/verification.json) records cover
 the original suites and additional regression cases.
 The complete offline integration gate passes 246 HTTP and six Functions Framework
-startup checks on Node and Bun. The 40 installed archives pass 1,638 package tests
-on Node and 1,635 on Bun with three runtime-specific skips, plus HTTP/callable adapters and
+startup checks on Node and Bun. The 40 installed archives pass 1,664 package tests
+on Node and 1,661 on Bun with three runtime-specific skips, plus HTTP/callable adapters and
 TypeScript consumers. Package-specific
 conformance records retain earlier failures, intentional differences and benchmarks.
 
-These HTTP packages remain unreleased. [Functions Framework](../packages/vfunctions-framework)
-and `vbody-parser` still
-retain upstream runtime. Range parsing and Vary now provide current APIs plus
-explicit legacy adapters for send, Express and CORS.
-Completing those rewrites, packaging a consumer release and verifying app adoption
-remain separate work.
+The next backend milestone is the independent
+[Functions Framework](../packages/vfunctions-framework) runtime. A consumer
+release and application adoption checks remain separate work. Range parsing
+and Vary provide current APIs plus legacy adapters for send, Express and CORS.
 
 [Firebase Functions](../packages/vfirebase-functions),
 [Firebase Admin](../packages/vfirebase-admin),

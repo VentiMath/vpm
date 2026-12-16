@@ -11,11 +11,7 @@ module.exports = function adapt(root) {
     assert.equal(text.split(before).length - 1, count, 'unexpected upstream fixture: ' + file + ' / ' + before);
     fs.writeFileSync(target, text.split(before).join(after));
   }
-  for (const kind of ['json', 'raw', 'text', 'urlencoded']) {
-    replace('express.' + kind, '/TypeError: option verify must be function/', '/TypeError: verify must be a function or false/');
-  }
-  replace('express.json', "function parseError (str) {", "function parseError (str) {\n  if (str.trim() === '' || str.includes('#rue')) return 'JSON body must be an object or array'");
-  replace('express.urlencoded', '/TypeError: option parameterLimit must be a positive number/', '/TypeError: parameterLimit must be a safe integer >= 1 or Infinity/', 4);
+  replace('express.json', "function parseError (str) {", "function parseError (str) {\n  if (str.includes('#rue')) return 'JSON body must be an object or array'");
   replace('res.cookie', '/option expires is invalid/', '/expires must be a valid Date/');
   replace('res.cookie', '/option maxAge is invalid/', '/maxAge must be a safe integer/');
   replace('res.cookie', '/option priority is invalid/', '/invalid priority/');

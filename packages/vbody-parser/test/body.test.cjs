@@ -6,18 +6,20 @@ const path = require('node:path');
 const http = require('node:http');
 const zlib = require('node:zlib');
 const { createHash } = require('node:crypto');
-const parser = require('..');
+const entry = process.env.VPM_BODY_PARSER_ENTRY || path.resolve(__dirname, '..');
+const installed = require('node:module').createRequire(path.join(entry, 'package.json'));
+const parser = require(entry);
 const before = require('./upstream.cjs');
-const iconv = require('viconv-lite');
+const iconv = installed('viconv-lite');
 const { exchange, incoming, invoke } = require('./helpers.cjs');
 const jsonHeader = { 'content-type': 'application/json' };
 const formHeader = { 'content-type': 'application/x-www-form-urlencoded' };
 
 test('upstream provenance and the complete nine-dependency VPM boundary', () => {
-  for (const [file, hash] of Object.entries(require('../PROVENANCE.json').sha256)) {
+  for (const [file, hash] of Object.entries(installed('./PROVENANCE.json').source.sha256)) {
     assert.equal(createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'fixtures/body-parser-2.4.0', file))).digest('hex'), hash, file);
   }
-  const dependencies = require('../package.json').dependencies;
+  const dependencies = installed('./package.json').dependencies;
   assert.equal(Object.keys(dependencies).length, 9);
   for (const name of Object.keys(dependencies)) assert.match(name, /^v/);
   assert.throws(() => parser(), /individual middleware/);
@@ -65,6 +67,7 @@ test('construction accepts what body-parser accepts and rejects only unusable co
     for (const options of [false, 1, 'json', []]) assert.throws(() => factory(options), TypeError);
     // Unusable limits: upstream boots with these, then has no limit or a 1-byte one.
     for (const limit of [-1, NaN, '', '100kbjunk', '1e3', {}]) assert.throws(() => factory({ limit }));
+    for (const limit of ['8pb', -1, NaN]) assert.throws(() => factory({ limit }), RangeError);
     for (const verify of [1, 'false', {}]) assert.throws(() => factory({ verify }), TypeError);
     // body-parser 2.4.0 starts with all of these, so applications must too.
     for (const limit of [Infinity, 1e20, 0.5, 0, '1kb', 2048]) assert.doesNotThrow(() => factory({ limit }));
@@ -228,7 +231,7 @@ test('callback error stacks are resolved once and readable after freezing the wr
 });
 
 test('error stack overrides do not reevaluate the original stack', () => {
-  const { bodyError } = require('../lib/utils');
+  const { bodyError } = installed('./lib/utils');
   let reads = 0;
   const original = new Error('original');
   Object.defineProperty(original, 'stack', { get() { reads++; return 'original trace'; } });
@@ -243,7 +246,7 @@ test('error stack overrides do not reevaluate the original stack', () => {
 });
 
 test('non-string original stacks retain a captured wrapper trace', () => {
-  const { bodyError } = require('../lib/utils');
+  const { bodyError } = installed('./lib/utils');
   for (const stack of [undefined, null, 42, {}]) {
     const original = Object.freeze(Object.assign(new Error('fallback message'), { stack }));
     const error = bodyError(400, original);
@@ -340,10 +343,77 @@ test('custom type callback errors use next once; exceptions from next propagate'
 });
 
 test('default, named and parser subpath exports resolve to identical factories', async () => {
-  const esm = await import('../index.js'); assert.equal(esm.default, parser);
+  const esm = await import(require('node:url').pathToFileURL(path.join(entry, 'index.js')).href); assert.equal(esm.default, parser);
   for (const name of ['json', 'raw', 'text', 'urlencoded']) {
     assert.equal(esm[name], parser[name]);
-    assert.equal(require('vbody-parser/' + name), parser[name]);
-    assert.equal((await import('vbody-parser/' + name)).default, parser[name]);
+    assert.equal(installed('vbody-parser/' + name), parser[name]);
+    assert.equal((await import(require('node:url').pathToFileURL(installed.resolve('vbody-parser/' + name)).href)).default, parser[name]);
   }
+});
+
+test('verification captures the original bytes for each Functions request before parsing', async () => {
+  const save = (req, _res, bytes) => { req.rawBody = bytes; };
+  const handlers = [
+    [parser.json({ verify: save, type: () => true }), '{"x":1}', { x: 1 }],
+    [parser.urlencoded({ verify: save, extended: true }), 'x[y]=1', { x: { y: '1' } }],
+    [parser.text({ verify: save }), 'héllo', 'héllo'],
+    [parser.raw({ verify: save, type: '*/*' }), 'raw', Buffer.from('raw')],
+  ];
+  for (const [index, [handle, input, parsed]] of handlers.entries()) {
+    const type = ['application/json', 'application/x-www-form-urlencoded', 'text/plain', 'application/other'][index];
+    for (const compressed of [false, true]) {
+      const bytes = Buffer.from(input);
+      const wire = compressed ? zlib.gzipSync(bytes) : bytes;
+      const req = incoming({ 'content-type': type, 'content-encoding': compressed ? 'gzip' : 'identity',
+        'content-length': String(wire.length) });
+      const error = await invoke(handle, req, source => {
+        const view = Buffer.alloc(3);
+        for (let offset = 0; offset < wire.length; offset += 3) {
+          const used = wire.copy(view, 0, offset, offset + 3);
+          // Only reuse after a synchronous listener has consumed the bytes.
+          source.write(compressed ? Buffer.from(view.subarray(0, used)) : view.subarray(0, used));
+        }
+        source.end();
+      });
+      assert.ifError(error);
+      assert.deepEqual(req.body, parsed);
+      assert.deepEqual(req.rawBody, bytes);
+    }
+  }
+});
+
+test('strict scalar rejection keeps values out of diagnostic text and skips the reviver', async () => {
+  let calls = 0;
+  const parserForRequest = parser.json({ reviver() { calls++; } });
+  const req = incoming({ ...jsonHeader, 'content-length': '8' });
+  const failure = await invoke(parserForRequest, req, req => req.end('"secret"'));
+  assert.equal(calls, 0);
+  assert.equal(failure.type, 'entity.parse.failed');
+  assert.equal(failure.body, '"secret"');
+  assert.doesNotMatch(failure.message, /secret/);
+  assert.doesNotMatch(failure.stack, /secret/);
+});
+
+test('throwing metadata getters cannot prevent verification error delivery', async () => {
+  const original = new Error('bad signature');
+  const broken = () => { throw new Error('metadata access'); };
+  Object.defineProperties(original, {
+    extra: { enumerable: true, get: broken }, stack: { get: broken }, status: { get: broken },
+  });
+  const req = incoming({ ...jsonHeader, 'content-length': '2' });
+  const error = await invoke(parser.json({ verify() { throw original; } }), req, req => req.end('{}'));
+  assert.equal(error.status, 403);
+  assert.equal(error.cause, original);
+  assert.equal(error.type, 'entity.verify.failed');
+  assert.match(error.stack, /bad signature/);
+});
+
+test('repeated form requests do not share field limits or parsed bodies', async () => {
+  const handle = parser.urlencoded({ parameterLimit: 2, extended: true });
+  const results = await Promise.all(['x=1&x=2', 'a=1&b=2&c=3', 'x[y]=4'].map(async text => {
+    const req = incoming({ ...formHeader, 'content-length': String(text.length) });
+    const error = await invoke(handle, req, req => req.end(text));
+    return error ? [error.status, error.type] : req.body;
+  }));
+  assert.deepEqual(results, [{ x: ['1', '2'] }, [413, 'parameters.too.many'], { x: { y: '4' } }]);
 });

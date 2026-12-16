@@ -99,7 +99,7 @@ original thrown value retained as `cause`. Valid custom HTTP statuses and
 error types survive; frozen errors and primitive throws are supported.
 The middleware does not mutate the original error. Parse/verify failures also
 include the decoded text or verification Buffer as `body`.
-On Bun and Node versions with native stack accessors, the original stack is
+On Node 24 and Bun, the original stack is
 resolved and cached on first access to the wrapper's `stack`. This avoids
 unnecessary or repeated formatting while retaining the
 original trace, writable stack overrides, and a
@@ -107,8 +107,7 @@ captured wrapper trace when the original stack is not a string. Error logging
 that reads `stack` still performs the necessary formatting. Changes to the
 original stack before its first read are visible; later changes do not alter the
 cached wrapper stack.
-Older Node/V8 versions that materialize stack descriptors eagerly retain a
-single eager copy, avoiding a second formatting cost on those runtimes.
+Additional enumerable data fields are copied without invoking their getters.
 
 Compressed reads observe abort/error/premature-close events on the original
 request and stop the owned decoder. Readers attach before piping begins, and
@@ -120,7 +119,7 @@ The middleware does not destroy the application-owned request socket.
 
 ## Compatibility and improvements
 
-The baseline is **body-parser 2.4.0**, used by the repository's Express 5.3.0 /
+This independent runtime targets **body-parser 2.4.0** in the Express 5.3.0 /
 Functions Framework 5.0.2 consumer fixture.
 
 - Form parameter limits no longer wrap through a signed 32-bit conversion.
@@ -157,20 +156,18 @@ of unusable limits/charsets and one accepted uppercase form charset. New or
 disappearing differences fail the gate. This measures factory acceptance;
 request behavior and option snapshots have separate middleware tests.
 
-From the repository root:
+Run these checks from the repository root.
 
 ```sh
 node --test packages/vbody-parser/test/*.test.cjs
 bun test packages/vbody-parser/test/body.test.cjs
 npm run typecheck
 npm --prefix scripts/consumers ci --ignore-scripts
-node scripts/integration.cjs
-bun scripts/integration.cjs
+node scripts/integration-offline.cjs
+bun scripts/integration-offline.cjs
 node scripts/check-media-archives.cjs
 node packages/vbody-parser/bench/compare.cjs
 bun packages/vbody-parser/bench/compare.cjs
-node packages/vbody-parser/bench/errors.cjs
-bun packages/vbody-parser/bench/errors.cjs
 ```
 
 Focused tests cover all four parsers, option snapshots, form bounds, compressed
@@ -183,13 +180,18 @@ substitutes this package into real Express and Functions Framework callers.
 Archive checks install with both package managers, exercise CJS/ESM on both
 runtimes, and compile TypeScript consumers without ambient Node, Undici or DOM types.
 
-See [the central comparison](../../IMPROVEMENTS.md#vbody-parser) for dated HTTP
-measurements, raw samples and the limitations of those measurements.
+The [test record](test/verification.json) reports 273 of 277 active upstream
+checks passing unchanged, with four more pending in the original suite. The
+four differences check scalar JSON error messages or stacks. Strict mode keeps
+the 400 response and `entity.parse.failed` type. The error's `body` still
+contains the input, so avoid logging that field.
+
+The [HTTP measurements](bench/README.md) compare nine workloads in isolated
+processes. Older results in `bench/` describe the earlier implementation.
 
 ## Provenance and license
 
-Derived from [body-parser 2.4.0](https://github.com/expressjs/body-parser/tree/b4744d739e1e2e5257f2ddac31eed191aa5152a4),
-by Jonathan Ong, Douglas Christopher Wilson and contributors, under MIT.
-[PROVENANCE.json](PROVENANCE.json) records the source archive, integrity, source
-hashes and changes. VPM modifications copyright 2026 VentiMath. Original notices
-are retained in [LICENSE](LICENSE). Tests and benchmarks are excluded from archives.
+[PROVENANCE.json](PROVENANCE.json) identifies the MIT-licensed upstream test
+control, its source hashes and the original suite. The installed JavaScript
+is independently implemented. Original notices are preserved in
+[LICENSE](LICENSE). Tests, fixtures and benchmarks stay out of the archives.

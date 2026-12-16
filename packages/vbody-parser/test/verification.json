@@ -1,0 +1,72 @@
+{
+  "checkedOn": "2026-12-16",
+  "target": "body-parser 2.4.0",
+  "implementation": "independent",
+  "testedOn": [
+    "Node 24.22.1",
+    "Bun 1.4.4"
+  ],
+  "localTestsPerRuntime": 26,
+  "additionalChecks": {
+    "originalSuite": {
+      "perRuntime": true,
+      "control": 277,
+      "vpm": 273,
+      "pendingOnBoth": 4,
+      "differences": 4
+    },
+    "construction": {
+      "comparisons": 1666,
+      "matching": 1600,
+      "invalidRejectedEarly": 65,
+      "acceptedUppercaseCharset": 1
+    },
+    "benchmarksPerRuntime": 9,
+    "expressUnadaptedNode": {
+      "total": 1261,
+      "passed": 1253,
+      "strictJsonDiagnostics": 4,
+      "cookieDiagnostics": 3,
+      "varyDiagnostics": 1
+    },
+    "integrationPerRuntime": {
+      "http": 246,
+      "startup": 6
+    }
+  },
+  "notes": [
+    "Strict scalar JSON input fails with a fixed diagnostic. The four upstream assertions expect fragments of request text in the exception message or stack.",
+    "A first upstream-only Node control run reported one inconsistent 413 assertion in the form byte-limit case. The complete control rerun passed all active cases.",
+    "Invalid configurations fail before request handling. Out-of-range byte counts preserve RangeError."
+  ],
+  "sourceSHA256": {
+    "PROVENANCE.json": "50832f59dc4b501073a80124fc4bc81c215f79129b14f300000f12a6b625b44c",
+    "index.d.ts": "6ac05b4f24ef23d4e7e95c0c948ffe09f40c96e1d31a7bbb199db3c5c7ab1182",
+    "index.js": "dacbc09421e0226c247a4db2580ed02e46e06074fdbfc6e8255af563152a6565",
+    "lib/read.js": "eb38173e69bc0d38b823c13c00f93f9499835a231caf1c60acb8be228b61385d",
+    "lib/types/json.js": "6d1fada8fa7c63d8ddd9c73d9b2787b5e6880fbe9f677a869852c2a95fb2e59a",
+    "lib/types/raw.js": "a7504a2a736c0aed495d4adfa7da7041bd11c52d58e0ad3106badbe5c244730f",
+    "lib/types/text.js": "c068f2545e340147af1cae3a333e9c4858533cbfebf78a0e7567ea2a4f73e6cd",
+    "lib/types/urlencoded.js": "1c7b94e0cc2ce7c2dfa55be3dcdc4793c0a645ec0b0460f8c946c0eea76e9491",
+    "lib/utils.js": "068f1ea85366f732b1c897381c19b8d1cf72914272cc07862542fad0b78badc8",
+    "package.json": "d657f7a081b4d72e4d69f025df13d1e96c38db42071516400bab64c3c89d8f2a",
+    "test/body.test.cjs": "715cecfc5e51abe7130782e1779186169402b1ca7eb57bdbf6741ad491060e26",
+    "test/helpers.cjs": "a19e63fe839a3869f4fe54c7dee2027e26148f8450e90f15f3965632d031ba3b",
+    "test/types.ts": "0e11d8f23187bfbe6471bd36a2767fdceac60b0645a7d410b26d946e56bd53f1",
+    "test/upstream.cjs": "8a45ad6c3c7ed7b44c9ca1c09919414cadbdc0a4d8e5d80d5022773e13940440",
+    "types/json.d.ts": "b797eafbd664c7bebde567b14a4ea3ac1d34ae0ad6e7f4d1b16cb766f63749b1",
+    "types/raw.d.ts": "fa0810300431f0d55524f40a24723ac43c55f1dfa655fd841acc3146082b08cd",
+    "types/text.d.ts": "25736077f3b2edf12940b27356637b4827c72f8be47983bd1af158b1a8b46969",
+    "types/urlencoded.d.ts": "381f7bd79390657d9c67594a864868ac7c0b5598490be4caba2150b1e8bc13ce"
+  },
+  "benchmarks": [
+    {
+      "file": "bench/bun-process.json",
+      "sha256": "3058cbf240357d317940f384c8531f1c52592a117031cf449f0ef0bad3b7eb7b"
+    },
+    {
+      "file": "bench/node24-process.json",
+      "sha256": "ae20184b07606d66211f76180d88d2f0a73c68dc9c983bfc6439864a0bd90637"
+    }
+  ]
+}

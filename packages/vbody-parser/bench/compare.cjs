@@ -2,23 +2,18 @@
 // A complete HTTP request/response comparison against the locked stock tree.
 const assert = require('node:assert/strict');
 const http = require('node:http');
-const fs = require('node:fs');
 const path = require('node:path');
-const { createHash } = require('node:crypto');
 const { createRequire } = require('node:module');
-const { performance } = require('node:perf_hooks');
 const { gzipSync } = require('node:zlib');
-const root = path.resolve(__dirname, '../../..');
-const from = createRequire(path.join(root, 'scripts/consumers/package.json'));
-const upstream = from('body-parser');
+const root = path.resolve(__dirname, '..');
+const from = createRequire(path.resolve(root, '../../scripts/consumers/package.json'));
 assert.equal(from('body-parser/package.json').version, '2.4.0');
-const vpm = require('..');
 const json = size => JSON.stringify({ title: 'café', data: 'x'.repeat(size) });
 const small = json(1024), large = json(65536);
 const cases = [
   ['JSON / 1 KiB', 'json', {}, small, 'application/json'],
   ['JSON / 64 KiB', 'json', {}, large, 'application/json'],
-  ['JSON / verify', 'json', { verify(_req, _res, bytes) { assert.equal(bytes[0], 123); } }, small, 'application/json'],
+  ['JSON / verify', 'json', { verify(req, _res, bytes) { req.rawBody = bytes; } }, small, 'application/json'],
   ['JSON / gzip 64 KiB', 'json', {}, gzipSync(large), 'application/json', 'gzip'],
   ['form / flat', 'urlencoded', {}, 'name=Ada&city=London&tags=math&tags=code', 'application/x-www-form-urlencoded'],
   ['form / nested', 'urlencoded', { extended: true }, 'user[name]=Ada&user[address][city]=London&tags[]=math&tags[]=code', 'application/x-www-form-urlencoded'],
@@ -26,8 +21,6 @@ const cases = [
   ['raw / 64 KiB', 'raw', {}, Buffer.alloc(65536, 120), 'application/octet-stream'],
   ['JSON / malformed', 'json', {}, '{"broken":}', 'application/json'],
 ];
-const rounds = 9, count = 1000, warmup = 1000;
-let sink = 0;
 async function endpoint(middleware) {
   const server = http.createServer((req, res) => middleware(req, res, error => {
     res.statusCode = error?.status || 200;
@@ -35,6 +28,7 @@ async function endpoint(middleware) {
     res.end(JSON.stringify(error ? { type: error.type } : {
       length: Buffer.isBuffer(req.body) ? req.body.length : JSON.stringify(req.body).length,
       first: Buffer.isBuffer(req.body) ? req.body[0] : null,
+      saved: req.rawBody?.length,
     }));
   }));
   await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
@@ -52,47 +46,52 @@ function request(endpoint, body, type, encoding) {
     req.on('error', reject); req.end(body);
   });
 }
-async function sample(endpoint, body, type, encoding, count, expected) {
-  const start = performance.now();
-  for (let i = 0; i < count; i++) {
-    const result = await request(endpoint, body, type, encoding);
-    assert.deepEqual(result, expected); sink += result[1].length;
-  }
-  return (performance.now() - start) * 1000 / count;
+
+const listeners = [];
+const primitives = ['vbytes', 'vcontent-type', 'vdebug', 'vhttp-errors', 'viconv-lite', 'von-finished',
+  'vqs', 'vraw-body', 'vtype-is', 'vms', 'vstatuses', 'vee-first', 'vmedia-typer', 'vmime-types', 'vmime-db'];
+const sources = primitives.flatMap(name => {
+  const base = path.resolve(root, '..', name);
+  return require('node:fs').readdirSync(base)
+    .filter(file => /\.(?:c?js|json)$/.test(file) || file === 'lib' || file === 'encodings')
+    .map(file => '../' + name + '/' + file);
+});
+
+function expected(kind, input, encoding, options) {
+  if (input === '{"broken":}') return [400, JSON.stringify({ type: 'entity.parse.failed' })];
+  let value;
+  if (kind === 'json') value = JSON.parse(encoding ? large : input);
+  else if (kind === 'urlencoded') {
+    value = options.extended ? { user: { name: 'Ada', address: { city: 'London' } }, tags: ['math', 'code'] } :
+      { name: 'Ada', city: 'London', tags: ['math', 'code'] };
+  } else value = input;
+  return [200, JSON.stringify({
+    length: kind === 'raw' ? value.length : JSON.stringify(value).length,
+    first: kind === 'raw' ? 120 : null,
+    saved: options.verify ? Buffer.byteLength(input) : undefined,
+  })];
 }
-async function main() {
-  const results = [];
-  for (const [name, method, options, body, type, encoding] of cases) {
-    const endpoints = [];
-    try {
-      for (const implementation of [upstream, vpm]) endpoints.push(await endpoint(implementation[method](options)));
-      const expected = await request(endpoints[0], body, type, encoding);
-      assert.deepEqual(await request(endpoints[1], body, type, encoding), expected, name);
-      for (const target of endpoints) await sample(target, body, type, encoding, warmup, expected);
-      const samples = [[], []];
-      for (let round = 0; round < rounds; round++) {
-        for (const index of round % 2 ? [1, 0] : [0, 1]) {
-          samples[index].push(await sample(endpoints[index], body, type, encoding, count, expected));
-        }
-      }
-      const medians = samples.map(values => [...values].sort((a, b) => a - b)[Math.floor(rounds / 2)]);
-      const result = { name, upstreamUs: +medians[0].toFixed(2), vpmUs: +medians[1].toFixed(2),
-        changePercent: +(100 * (medians[1] / medians[0] - 1)).toFixed(1), samplesUs: samples };
-      results.push(result);
-      console.error(`${name}: ${result.upstreamUs} → ${result.vpmUs} µs (${result.changePercent}%)`);
-    } finally {
-      for (const { server, agent } of endpoints) {
-        agent.destroy(); server.closeAllConnections(); await new Promise(resolve => server.close(resolve));
-      }
-    }
-  }
-  assert.ok(sink > 0);
-  const sha256 = file => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
-  const source = Object.fromEntries(['index.js', 'lib/read.js', 'lib/utils.js', ...['json', 'raw', 'text', 'urlencoded'].map(name => `lib/types/${name}.js`)]
-    .map(file => [file, sha256(path.join(__dirname, '..', file))]));
-  console.log(JSON.stringify({ date: new Date().toISOString(), runtime: process.versions.bun ? 'Bun ' + process.versions.bun : 'Node ' + process.version,
-    upstream: 'body-parser 2.4.0 and its complete stock dependency tree in scripts/consumers',
-    consumerLockSha256: sha256(path.join(root, 'scripts/consumers/package-lock.json')), sourceSha256: source,
-    methodology: `Local HTTP, one keep-alive connection per implementation. Median of ${rounds} alternating samples of ${count} sequential requests; ${warmup} warmup requests per implementation per case. Parsed results consumed and response parity checked on every request. Includes HTTP, parsing, small response serialization and assertion overhead; not isolated parser speed or application throughput.`, results }, null, 2));
-}
-main().catch(error => { console.error(error); process.exitCode = 1; });
+
+require('../../../scripts/bench-process.cjs').run({
+  root, upstream: from.resolve('body-parser'), vpm: root,
+  files: ['package.json', 'index.js', 'lib', 'bench/compare.cjs', '../../scripts/consumers/package-lock.json', ...sources],
+  cases: cases.map(([name, kind, options, input, type, encoding]) => {
+    const target = expected(kind, input, encoding, options);
+    return {
+      name, async: true,
+      async make(file) {
+        const listener = await endpoint(require(file)[kind](options));
+        listeners.push(listener);
+        return () => request(listener, input, type, encoding);
+      },
+      validate(value) { assert.deepEqual(value, target); },
+    };
+  }),
+  async cleanup() {
+    await Promise.all(listeners.map(({ server, agent }) => new Promise(resolve => {
+      agent.destroy();
+      server.closeAllConnections();
+      server.close(resolve);
+    })));
+  },
+}).catch(error => { console.error(error); process.exitCode = 1; });

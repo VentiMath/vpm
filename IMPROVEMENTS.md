@@ -4256,7 +4256,7 @@ pass. Exact packed installs are checked on npm/Bun.
 [Current benchmarks](packages/vexpress/bench/README.md) use isolated processes,
 balanced implementation order and identical-source controls. Earlier startup and
 three-way figures apply to the retired implementation. This is a completed package
-runtime, not a published or adopted backend release; dependency rewrite work remains.
+runtime. Publication and application adoption remain separate steps.
 
 ## vrouter
 
@@ -4457,140 +4457,18 @@ adoption remain separate work.
 
 ## vbody-parser
 
-**Correctness and lifecycle:** replaces body-parser 2.4.0's signed 32-bit form
-parameter conversion with a floored count. `parameterLimit: 2 ** 32` retains
-both fields in `a=1&b=2`. Numeric strings, truthy flags, falsy type/verify and
-Infinity limits follow body-parser 2.4.0's option coercions. Negative bounds,
-partially parsed limit strings and unusable default charsets fail at construction;
-NaN and empty limit strings are already rejected by both implementations.
-Configured default charset names are case-insensitive, including form defaults.
-Type arrays are copied and option snapshots are stable,
-including empty lists and lists containing invalid patterns or unknown extensions.
-The fallback matcher retains its private copy instead of rereading the caller's
-mutable array; regression tests exercise all four parser factories.
+The independent 2.4.0 middleware shares configuration, decompression and
+error handling across JSON, forms, text and raw requests. Inflated byte limits
+apply before verification and text decoding. The Functions Framework's
+verification hook receives the original bytes. Abort and close paths detach
+the decoder without destroying the request socket.
 
-Compressed reads register the body reader before starting the pipe and observe
-abort/error/premature-close events on the original request. They stop the owned
-decoder and settle once when that request fails. This closes a gap where a
-decoder could wait for input after the source had disconnected. Cleanup removes
-the middleware's subscriptions and specific decoder pipe. Read failures drain
-an open request; aborted/destroyed requests settle immediately.
+Across 1,666 factory settings, 1,600 match upstream. VPM rejects 65 unusable
+configurations early and accepts an uppercase form charset. Four upstream
+request assertions differ only in the strict JSON scalar diagnostic. Express
+now runs its original verifier, parameter limit and whitespace assertions.
 
-Verifier and parser errors are wrapped without modifying the thrown object,
-including frozen errors, strings, null and undefined. The original value becomes
-`cause`, with valid custom statuses and error metadata retained. On Bun and Node
-versions with native stack accessors, the original stack is resolved and cached
-on first read, avoiding eager formatting when a
-handler only needs status/type. Native Error/SyntaxError identity, writable stack
-overrides, frozen-wrapper reads and a captured fallback trace remain supported.
-Changes to the original stack before the first read are visible; subsequent
-changes do not alter the cached trace. Strict JSON
-scalar rejection uses a direct SyntaxError instead of allocating and reparsing
-a body-sized placeholder to manufacture an engine-specific error message.
-
-**Compatibility:** retains the four JSON/raw/text/form factories and explicit
-parser subpaths, byte limits after inflation, charset decoding, synchronous
-verification, revivers, nested forms and gzip/deflate/Brotli support. Zstandard
-is available when the runtime supplies it, as upstream already supports.
-The checked-in [construction differential](scripts/check-body-options.cjs)
-compares 1,632 single-option configurations plus 34 extended form-depth cases
-against the independently installed upstream tree. Node 24 and Bun each match
-in 1,600 cases; 65 explicit early rejections and one accepted uppercase form
-charset account for the remaining 66. CI rejects unexpected changes to either
-side. This is construction coverage, not exhaustive request-behavior parity.
-Callback-error identity and exact messages/stacks are not preserved; the original
-is available through `cause`. Internal `lib/*` exports are excluded. The default
-byte limit remains 100 KiB. Applications still control request timeouts and
-validation of parsed data.
-
-**Dependencies and evidence:** nine direct dependencies remain nine, all VPM
-packages; the complete external tree contains fifteen packages. No new runtime
-primitive is needed. Twenty-two focused tests cover normal upstream behavior,
-limits, option mutation, charsets, corrupt/truncated compression, frozen/primitive
-callback failures, lazy stack reads/overrides/fallbacks, real client disconnects,
-cleanup and exports. Middleware
-differential tests share VPM primitives; the benchmark below uses the full stock
-upstream dependency tree. At the vbody-parser follow-up on 2026-10-27, the full
-suite passed **432 tests on Node** and **431
-with one existing async-hooks skip on Bun**. The shared gate then passed **141 HTTP
-checks on each runtime**, including this replacement in Express and Functions
-Framework. Archive installations with npm and Bun pass runtime CJS/ESM and
-strict TypeScript 7 checks without ambient Node, Undici or DOM types.
-
-**Initial measurements (commit 20181c4):** 2026-10-27, macOS arm64, Node 24.22.1 / Bun 1.4.0. The
-[benchmark](packages/vbody-parser/bench/compare.cjs) sends sequential localhost
-HTTP requests over keep-alive connections, consumes parsed results and checks
-response parity on every request. Each value is the median of nine alternating
-samples of 1,000 requests, after 1,000 warmups per implementation and case.
-Values are **upstream → VPM microseconds per complete request/response**;
-they include HTTP, parsing, a small response and assertion overhead.
-[Node samples](packages/vbody-parser/bench/node24.json) and
-[Bun samples](packages/vbody-parser/bench/bun14.json) record the source and
-consumer-lock hashes. The upstream side is body-parser 2.4.0 with its complete
-locked dependency tree, without VPM substitutions.
-
-| Case | Node µs/request | Bun µs/request |
-| --- | ---: | ---: |
-| JSON / 1 KiB | 83.10 → 73.27 | 72.14 → 72.44 |
-| JSON / 64 KiB | 256.64 → 259.25 | 223.94 → 214.16 |
-| JSON / verify | 72.02 → 71.34 | 71.07 → 72.20 |
-| JSON / gzip 64 KiB | 283.38 → 274.32 | 347.17 → 353.28 |
-| form / flat | 74.61 → 75.91 | 74.38 → 72.45 |
-| form / nested | 75.00 → 72.87 | 75.81 → 75.30 |
-| text / UTF-8 13 KiB | 158.01 → 156.36 | 115.32 → 106.07 |
-| raw / 64 KiB | 100.83 → 94.06 | 106.50 → 101.54 |
-| JSON / malformed | 87.34 → 89.81 | 85.72 → 92.07 |
-
-Results are mixed: successful cases range from **11.8% faster to 1.7% slower on
-Node**, and **8.0% faster to 1.8% slower on Bun**. Malformed JSON is **2.8% slower
-on Node and 7.4% slower on Bun**, with an additional error wrapper preserving the
-original exception. This comparison does not isolate the cost of any one change.
-An initial shorter run had noisier results, including Bun slowdowns that did not
-repeat in the longer run; its [Node](packages/vbody-parser/bench/node24-short.json)
-and [Bun](packages/vbody-parser/bench/bun14-short.json) samples are retained.
-These initial figures predate the stack optimization below. No broad speedup,
-production throughput improvement or security outcome is established. The
-demonstrated benefits include configuration, error and stream lifecycle
-correctness and a fully VPM dependency tree.
-
-**Error-stack follow-up:** the previous wrapper allocated a native Error and
-immediately read/formatted the original stack before copying it. Retaining an
-independent native error and its `cause` is useful; eagerly formatting that trace
-is unnecessary for handlers that only return status/type. The updated wrapper
-resolves the original trace once, when `stack` is read. It retains its own captured
-trace as a fallback rather than substituting a plain object for a native Error.
-Older V8 versions eagerly materialize stack descriptors, making this approach
-more expensive. They retain a single eager copy. The focused Node 20.20.2
-comparison is essentially unchanged: **13.882 → 13.851 µs** without reading
-the trace and **13.765 → 13.688 µs** with a stack read.
-[Node 20 samples](packages/vbody-parser/bench/errors-node20.json) record that
-compatibility path; no Node 20 speedup is claimed.
-
-The [focused benchmark](packages/vbody-parser/bench/errors.cjs) uses an exact,
-hash-checked copy of the previous helper from 20181c4 and fresh native JSON parse
-failures. Nine alternating 10,000-operation samples follow 5,000 warmups per case.
-On Node 24.22.1, parse-and-wrap without reading the trace improves from **15.232
-to 6.828 µs (55.2%)**; Bun 1.4.0 improves from **3.939 to 2.975 µs (24.5%)**.
-When the complete trace is read, Node changes **13.690 → 14.405 µs (5.2% slower)**
-and Bun **4.041 → 4.400 µs (8.9% slower)**. Formatting work is deferred, not
-eliminated for logging. [Node samples](packages/vbody-parser/bench/errors-node24.json)
-and [Bun samples](packages/vbody-parser/bench/errors-bun14.json) record source
-hashes and every sample. These are isolated error-path measurements, not HTTP
-or logging I/O measurements.
-
-The complete HTTP benchmark was rerun on the final implementation with the same
-method and all nine cases. Malformed JSON now measures **96.60 → 89.83 µs on
-Node (7.0% less time)** and **78.38 → 77.34 µs on Bun (1.3% less)** relative to
-stock body-parser in the same run. The Bun difference is close to parity; earlier
-exploratory runs showed larger gains that did not persist. Successful cases range
-from **12.3% faster to 0.9% slower on Node**, and **3.3% faster to 3.5% slower on
-Bun**. HTTP timings vary across runs, so absolute timings from different runs
-should not be compared as an isolated effect of this change.
-[Final Node HTTP samples](packages/vbody-parser/bench/node24-lazy-stack.json) and
-[final Bun HTTP samples](packages/vbody-parser/bench/bun14-lazy-stack.json) include
-all results and source hashes. This supports removing the previously measured
-malformed-JSON regression, while retaining the error and lifecycle fixes; it does
-not establish a general application speedup.
+[Compatibility](packages/vbody-parser/README.md) · [Tests](packages/vbody-parser/test/verification.json) · [HTTP measurements](packages/vbody-parser/bench/README.md)
 
 ## vundici-types and vnode-types
 

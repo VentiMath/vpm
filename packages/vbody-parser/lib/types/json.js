@@ -1,31 +1,22 @@
-'use strict'
-// Derived from body-parser, © 2014 Jonathan Ong, © 2014–2015 Douglas Christopher Wilson.
-// VPM modifications © 2026 VentiMath. MIT licensed; see LICENSE.
-const debug = require('vdebug')('body-parser:json')
-const read = require('../read')
-const { normalizeOptions, optionsObject } = require('../utils')
-const firstNonWhitespace = /[^\x20\x09\x0a\x0d]/
+'use strict';
 
-module.exports = function json (options) {
-  options = optionsObject(options)
-  const normalized = normalizeOptions(options, 'application/json')
-  const { reviver: requestedReviver, strict: requestedStrict } = options
-  // As in body-parser: strict unless exactly false; JSON.parse ignores a
-  // non-function reviver.
-  const strict = requestedStrict !== false
-  const reviver = typeof requestedReviver === 'function' ? requestedReviver : undefined
-  const isValidCharset = charset => charset.startsWith('utf-')
-  if (!isValidCharset(normalized.defaultCharset)) throw new TypeError('JSON defaultCharset must be a UTF charset')
-  const readOptions = { ...normalized, isValidCharset }
-  function parse (body) {
-    if (!body.length) return {}
-    if (strict && body[0] !== '{' && body[0] !== '[') {
-      const index = body.search(firstNonWhitespace)
-      if (body[index] !== '{' && body[index] !== '[') {
-        throw new SyntaxError('JSON body must be an object or array')
+const middleware = require('../read');
+
+function utf(charset) { return charset.startsWith('utf-'); }
+
+module.exports = function json(options) {
+  const { strict, reviver } = options ?? {};
+  function parse(text) {
+    if (text === '') return {};
+    if (strict !== false && text[0] !== '{' && text[0] !== '[') {
+      const first = text.search(/[^\t\n\r ]/);
+      // Let JSON.parse diagnose whitespace-only input. Reject scalar roots
+      // before a reviver can run, without echoing request text in the message.
+      if (first !== -1 && text[first] !== '{' && text[first] !== '[') {
+        throw new SyntaxError('JSON body must be an object or array');
       }
     }
-    return JSON.parse(body, reviver)
+    return JSON.parse(text, reviver);
   }
-  return function jsonParser (req, res, next) { read(req, res, next, parse, debug, readOptions) }
-}
+  return middleware('json', 'application/json', options, parse, utf);
+};

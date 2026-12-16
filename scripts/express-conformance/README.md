@@ -16,7 +16,7 @@ bun scripts/express-conformance/run.cjs --upstream --all-runtime-tests
 
 `--upstream` runs the original implementation and original assertions.
 `--unadapted` runs vexpress with original assertions, intentionally exposing the
-19 documented expectation differences. `--all-runtime-tests` re-enables six tests
+eight documented expectation differences. `--all-runtime-tests` re-enables six tests
 that fail on Bun 1.4.0 with both implementations. `OUTPUT` writes the full Mocha
 JSON report. Mocha writes its report synchronously to a temporary file, avoiding
 pipe truncation during forced process exit on Bun/Linux. Tests require local HTTP ports; the runner removes its temporary
@@ -31,18 +31,17 @@ The runner redirects only the package entry and tests' private-utils import to
 vexpress. `NODE_PATH` makes isolated template-engine dependencies visible.
 The original source remains available inside the fixture and carries its MIT license.
 
-[adapt.cjs](adapt.cjs) changes assertions for 17 existing VPM differences:
-five strict JSON diagnostic expectations, four verify-option error messages,
-four form-limit diagnostics, three cookie-option
-diagnostics and one Vary diagnostic. All are error-message or strict-JSON
-diagnostics; no adapted assertion changes which requests succeed. Fractional
-`parameterLimit` values, `*/html` Accept ranges and `.5` quality values behave as
-upstream and run with their original assertions.
+[adapt.cjs](adapt.cjs) adjusts eight diagnostic expectations. Four check
+strict JSON scalar errors, three check invalid cookie options and one checks
+Vary. All request outcomes retain the original assertions. The verifier,
+form-limit and whitespace-only diagnostics now match the original suite.
+Fractional `parameterLimit` values, `*/html` Accept ranges and `.5` quality
+values also run with the original assertions.
 
 Every source replacement checks its expected occurrence count. Tests are not
 allowed to fail and errors are not swallowed. On Node 24, both the unmodified
 upstream control and adapted vexpress run pass all 1,261 tests. The unadapted
-vexpress run passes 1,244 and fails the 17 expectations listed above.
+vexpress run passes 1,253 and fails the eight expectations listed above.
 
 [runtime.cjs](runtime.cjs) marks six cases pending on Bun after reproducing the
 same failures against unchanged Express: two overlong filesystem paths, three
@@ -225,3 +224,8 @@ The installed `vraw-body` suite reads through the exact path resolved from
 `vbody-parser`. It exercises producer buffer reuse, length and byte limits,
 incremental decoding, aborts and async context. Its declarations are compiled
 against the same installed dependency tree.
+
+The installed `vbody-parser` suite runs through the copy selected by Express.
+Both install managers exercise the JSON, raw, text and form subpaths, the
+Functions raw-byte hook and decoder teardown on disconnect. The 40-package
+suite now passes 1,664 tests on Node and 1,661 on Bun with three skips.
