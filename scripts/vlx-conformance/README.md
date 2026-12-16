@@ -167,7 +167,7 @@ defaults remain live. The preloaded identity regression fails on r5. Chrome also
 (80 HTML writes across the first 20 updates) and a memoization-only repair
 (four writes from one lazy remount): both lose focus and scroll. The complete
 fix passes with zero writes. Hydration preserves server nodes, and a missing
-glyph chunk reaches the application error boundary. These run for clean
+glyph chunk preserves source until a new preload succeeds. These run for clean
 archives and the release checker, including published-URL installs.
 
 The DOM regression check asserts zero computed-style reads for fitting/hidden

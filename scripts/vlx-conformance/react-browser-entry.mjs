@@ -21,6 +21,7 @@ function Paper({tick,tex,label}){
   h('div',{'data-case':'text',style:{width:240}},h(MathText,{source:`Find $${tex}$ and $x^2$.`})),
  );
 }
+window.retryMath=preloadMath;
 window.mountMath=async()=>{
  if(new URLSearchParams(location.search).has('preloaded'))await preloadMath();
  flushSync(()=>root.render(paper()));

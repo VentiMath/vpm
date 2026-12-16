@@ -27,7 +27,15 @@ let server,child,socket,loaded,denyGlyph=false,sequence=0;const pending=new Map(
  await evaluate(`window.htmlWrites=0;const descriptor=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
   Object.defineProperty(Element.prototype,'innerHTML',{...descriptor,set(value){window.htmlWrites++;return descriptor.set.call(this,value);}});true`);
  await evaluate('window.mountMath().then(()=>true)');
- if(denyGlyph){await wait('document.querySelector("[data-load-error]")');assert.equal(await evaluate('document.querySelectorAll("math").length'),0);await evaluate('window.unmountMath();true');continue;}
+ if(denyGlyph){
+  await wait('document.querySelector("[data-case=text]")?.textContent.startsWith("Find $")');
+  assert.equal(await evaluate('document.querySelectorAll("math").length'),0);
+  assert.equal(await evaluate('document.querySelector("[data-load-error]")'),null);
+  denyGlyph=false;
+  await evaluate('window.retryMath().then(()=>true)');
+  await wait('document.querySelectorAll("math").length===4');
+  await evaluate('window.unmountMath();true');continue;
+ }
  await wait('document.querySelectorAll("math").length===4 && document.querySelector("[data-case=display] [tabindex]")');
  for(const file of chunks.glyph)assert(requests.includes('/'+file),'Math must request deferred glyphs');
  assert.equal(await evaluate('window.htmlWrites'),0,'Initial math mounts without HTML insertion');
