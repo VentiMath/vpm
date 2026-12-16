@@ -1,5 +1,5 @@
 'use strict';
-const React=require('react'),{styled,useTheme,useThemeProps}=require('./theme.cjs'),{ButtonBase}=require('./buttons.cjs'),{SvgIcon}=require('./text.cjs'),{alpha}=require('vmui-system');
+const React=require('react'),{styled,useTheme,useThemeProps}=require('./theme.cjs'),{ButtonBase}=require('./buttons.cjs'),{SvgIcon}=require('./text.cjs'),{tint,sum}=require('./tint.cjs');
 const h=React.createElement,empty=Object.freeze({}),cap=s=>s[0].toUpperCase()+s.slice(1),join=(...v)=>v.filter(Boolean).join(' ');
 const globals=new Set(['active','disabled','selected','focusVisible']);
 const utility=(name,slot)=>globals.has(slot)?'Mui-'+slot:'Mui'+name+'-'+slot;
@@ -62,22 +62,20 @@ function usePagination(props={}){
 function navigationIcon(name,d){const C=React.forwardRef((props,ref)=>h(SvgIcon,{...props,ref},h('path',{d})));C.displayName=name;return C;}
 const Previous=navigationIcon('PreviousPage','M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z'),Next=navigationIcon('NextPage','m8.6 7.4 1.4-1.4 6 6-6 6-1.4-1.4 4.6-4.6z');
 const First=navigationIcon('FirstPage','M6 6h2v12H6zm12.4 1.4L17 6l-6 6 6 6 1.4-1.4-4.6-4.6z'),Last=navigationIcon('LastPage','M16 6h2v12h-2zM5.6 7.4 7 6l6 6-6 6-1.4-1.4 4.6-4.6z');
-const tint=(c,a)=>/var\(|calc\(/.test(c+String(a))?`rgb(from ${c} r g b / ${a})`:alpha(c,a);
-const sum=(a,b)=>typeof a==='number'&&typeof b==='number'?a+b:`calc(${a} + ${b})`;
 function itemMetrics(theme,s,ellipsis){
  const p=theme.vars?.palette||theme.palette,size=s.size,small=size==='small',large=size==='large',diameter=small?26:large?40:32;
  return {...(theme.typography.body2||{fontFamily:theme.typography.fontFamily,fontWeight:theme.typography.fontWeightRegular,fontSize:'0.875rem',lineHeight:1.43,letterSpacing:'0.01071em'}),borderRadius:s.shape==='rounded'?theme.shape.borderRadius:diameter/2,textAlign:'center',boxSizing:'border-box',minWidth:diameter,height:ellipsis?'auto':diameter,padding:'0 '+(small?4:large?10:6)+'px',margin:'0 '+(small?1:3)+'px',color:p.text.primary,...(large?{fontSize:theme.typography.pxToRem?.(15)||'0.9375rem'}:{})};
 }
 function itemOverrides({ownerState:s},o){return [o.root,o['size'+cap(s.size)],o[s.variant],o[s.shape],o[s.type==='page'?'page':s.type.endsWith('ellipsis')?'ellipsis':['first','last'].includes(s.type)?'firstLast':'previousNext'],s.color!=='standard'&&o['color'+cap(s.color)],s.color!=='standard'&&o[s.variant+cap(s.color)]];}
 const ItemRoot=styled(ButtonBase,{name:'MuiPaginationItem',slot:'Root',overridesResolver:itemOverrides})(({theme,ownerState:s})=>{
- const p=theme.vars?.palette||theme.palette,black=p.common?.black||'#000',dark=theme.palette.mode==='dark',a={hover:tint(p.text.primary,dark?.08:.04),selected:tint(p.text.primary,dark?.16:.08),focus:tint(p.text.primary,.12),disabledOpacity:.38,disabledBackground:tint(p.text.primary,.12),activatedOpacity:dark?.24:.12,selectedOpacity:dark?.16:.08,hoverOpacity:dark?.08:.04,focusOpacity:.12,...p.action},sel=a.selectedOpacity,hover=a.hoverOpacity,focus=a.focusOpacity;
+ const p=theme.vars?.palette||theme.palette,black=p.common?.black||'#000',dark=theme.palette.mode==='dark',textTint=amount=>tint(p.text.primary,amount,p.text.primaryChannel),a={hover:textTint(dark?.08:.04),selected:textTint(dark?.16:.08),focus:textTint(.12),disabledOpacity:.38,disabledBackground:textTint(.12),activatedOpacity:dark?.24:.12,selectedOpacity:dark?.16:.08,hoverOpacity:dark?.08:.04,focusOpacity:.12,...p.action},sel=a.selectedOpacity,hover=a.hoverOpacity,focus=a.focusOpacity;
  const base={...itemMetrics(theme,s,false),transition:transition(theme,['color','background-color'],'short'),
  '&.Mui-focusVisible':{backgroundColor:a.focus},'&.Mui-disabled':{opacity:a.disabledOpacity},'&:hover':{backgroundColor:a.hover,'@media (hover: none)':{backgroundColor:'transparent'}},
- '&.Mui-selected':{backgroundColor:a.selected,'&:hover':{backgroundColor:tint(p.text.primary,sum(sel,hover)),'@media (hover: none)':{backgroundColor:a.selected}},'&.Mui-focusVisible':{backgroundColor:tint(p.text.primary,sum(sel,focus))},'&.Mui-disabled':{opacity:1,color:a.disabled,backgroundColor:a.selected}}};
- if(s.variant==='outlined'){base.border='1px solid '+(p.PaginationItem?.outlinedBorder||tint(theme.vars&&p.common?.onBackground?p.common.onBackground:dark?(p.common?.white||'#fff'):black,.23));base['&.Mui-selected']['&.Mui-disabled'].borderColor=a.disabledBackground;}
+ '&.Mui-selected':{backgroundColor:a.selected,'&:hover':{backgroundColor:textTint(sum(sel,hover)),'@media (hover: none)':{backgroundColor:a.selected}},'&.Mui-focusVisible':{backgroundColor:textTint(sum(sel,focus))},'&.Mui-disabled':{opacity:1,color:a.disabled,backgroundColor:a.selected}}};
+ if(s.variant==='outlined'){base.border='1px solid '+(p.PaginationItem?.outlinedBorder||tint(theme.vars&&p.common?.onBackground?p.common.onBackground:dark?(p.common?.white||'#fff'):black,.23,p.common?.onBackgroundChannel));base['&.Mui-selected']['&.Mui-disabled'].borderColor=a.disabledBackground;}
  const color=Object.hasOwn(p,s.color)&&s.color!=='standard'?p[s.color]:null;
- if(color){const selected=base['&.Mui-selected'];
-  if(s.variant==='outlined')Object.assign(selected,{color:color.main,border:'1px solid '+tint(color.main,.5),backgroundColor:tint(color.main,a.activatedOpacity),'&:hover':{backgroundColor:tint(color.main,sum(a.activatedOpacity,focus)),'@media (hover: none)':{backgroundColor:'transparent'}},'&.Mui-focusVisible':{backgroundColor:tint(color.main,sum(a.activatedOpacity,focus))}});
+ if(color){const colorTint=amount=>tint(color.main,amount,color.mainChannel),selected=base['&.Mui-selected'];
+  if(s.variant==='outlined')Object.assign(selected,{color:color.main,border:'1px solid '+colorTint(.5),backgroundColor:colorTint(a.activatedOpacity),'&:hover':{backgroundColor:colorTint(sum(a.activatedOpacity,focus)),'@media (hover: none)':{backgroundColor:'transparent'}},'&.Mui-focusVisible':{backgroundColor:colorTint(sum(a.activatedOpacity,focus))}});
   else Object.assign(selected,{color:color.contrastText,backgroundColor:color.main,'&:hover':{backgroundColor:color.dark,'@media (hover: none)':{backgroundColor:color.main}},'&.Mui-focusVisible':{backgroundColor:color.dark}});
  }
  return base;

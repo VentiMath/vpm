@@ -13,7 +13,7 @@ const classes=(name,keys,custom=empty)=>keys.filter(Boolean).map(key=>join(utili
 const resolve=(p,state)=>typeof p==='function'?p(state):p||empty;
 function useRefs(a,b){return React.useMemo(()=>node=>{const refs=[a,b],clean=refs.map(ref=>typeof ref==='function'?ref(node):ref&&(ref.current=node));return()=>refs.forEach((ref,i)=>{if(typeof clean[i]==='function')clean[i]();else if(typeof ref==='function')ref(null);else if(ref)ref.current=null;});},[a,b]);}
 const palette=theme=>theme.vars?.palette||theme.palette;
-const tint=(color,alpha)=>`rgb(from ${color} r g b / ${alpha})`;
+const {tint,sum}=require('./tint.cjs');
 const ListRoot=styled('ul',{name:'MuiList',slot:'Root',overridesResolver:({ownerState:s},o)=>[o.root,s.dense&&o.dense,!s.disablePadding&&o.padding,s.subheader&&o.subheader]})(({ownerState:s})=>({listStyle:'none',margin:0,padding:0,position:'relative',...(!s.disablePadding?{paddingTop:s.subheader?0:8,paddingBottom:8}:{})}));
 const List=React.forwardRef(function List(input,ref){
  const p=useThemeProps({props:input,name:'MuiList'}),{component='ul',dense=false,disablePadding=false,subheader,children,classes:custom,className,...rest}=p;
@@ -24,7 +24,7 @@ const ItemRoot=styled(ButtonBase,{name:'MuiMenuItem',slot:'Root',overridesResolv
  const p=palette(theme),selected=p.action.selectedOpacity??.08,hover=p.action.hoverOpacity??.04,focus=p.action.focusOpacity??.12;
  return {...theme.typography.body1,display:'flex',justifyContent:'flex-start',alignItems:'center',position:'relative',textDecoration:'none',boxSizing:'border-box',whiteSpace:'nowrap',minHeight:s.dense?32:48,paddingTop:6,paddingBottom:6,...(!s.disableGutters?{paddingLeft:16,paddingRight:16}:{}),
  '&:hover':{textDecoration:'none',backgroundColor:p.action.hover,'@media (hover: none)':{backgroundColor:'transparent'}},
- '&.Mui-selected':{backgroundColor:tint(p.primary.main,selected),'&.Mui-focusVisible':{backgroundColor:tint(p.primary.main,`calc(${selected} + ${focus})`)},'&:hover':{backgroundColor:tint(p.primary.main,`calc(${selected} + ${hover})`),'@media (hover: none)':{backgroundColor:tint(p.primary.main,selected)}}},
+ '&.Mui-selected':{backgroundColor:tint(p.primary.main,selected,p.primary.mainChannel),'&.Mui-focusVisible':{backgroundColor:tint(p.primary.main,sum(selected,focus),p.primary.mainChannel)},'&:hover':{backgroundColor:tint(p.primary.main,sum(selected,hover),p.primary.mainChannel),'@media (hover: none)':{backgroundColor:tint(p.primary.main,selected,p.primary.mainChannel)}}},
  '&.Mui-focusVisible':{backgroundColor:p.action.focus},'&.Mui-disabled':{opacity:p.action.disabledOpacity??.38},
  '& + .MuiDivider-root':{marginTop:8,marginBottom:8},'& + .MuiDivider-inset':{marginLeft:52},'& .MuiListItemText-root':{marginTop:0,marginBottom:0},'& .MuiListItemText-inset':{paddingLeft:36},'& .MuiListItemIcon-root':{minWidth:36},
  ...(s.divider?{borderBottom:'1px solid '+p.divider,backgroundClip:'padding-box'}:{}),
@@ -42,7 +42,7 @@ const ListButtonRoot=styled(ButtonBase,{name:'MuiListItemButton',slot:'Root',ove
  return {display:'flex',flexGrow:1,justifyContent:'flex-start',alignItems:s.alignItems,position:'relative',textDecoration:'none',minWidth:0,boxSizing:'border-box',textAlign:'left',paddingTop:s.dense?4:8,paddingBottom:s.dense?4:8,...(!s.disableGutters?{paddingLeft:16,paddingRight:16}:{}),
  transition:theme.transitions?.create?.('background-color',{duration:theme.transitions.duration.shortest})||'background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms',
  '&:hover':{textDecoration:'none',backgroundColor:p.action.hover,'@media (hover: none)':{backgroundColor:'transparent'}},
- '&.Mui-selected':{backgroundColor:tint(p.primary.main,selected),'&.Mui-focusVisible':{backgroundColor:tint(p.primary.main,`calc(${selected} + ${focus})`)},'&:hover':{backgroundColor:tint(p.primary.main,`calc(${selected} + ${hover})`),'@media (hover: none)':{backgroundColor:tint(p.primary.main,selected)}}},
+ '&.Mui-selected':{backgroundColor:tint(p.primary.main,selected,p.primary.mainChannel),'&.Mui-focusVisible':{backgroundColor:tint(p.primary.main,sum(selected,focus),p.primary.mainChannel)},'&:hover':{backgroundColor:tint(p.primary.main,sum(selected,hover),p.primary.mainChannel),'@media (hover: none)':{backgroundColor:tint(p.primary.main,selected,p.primary.mainChannel)}}},
  '&.Mui-focusVisible':{backgroundColor:p.action.focus},'&.Mui-disabled':{opacity:p.action.disabledOpacity??.38},
  ...(s.divider?{borderBottom:'1px solid '+p.divider,backgroundClip:'padding-box'}:{})};
 });

@@ -860,6 +860,14 @@ The first isolated Autocomplete measurements do not establish a speed difference
 beyond same-code controls on Node 24 or Bun 1.4.4. All process samples are retained;
 functional independence and caller correctness are the demonstrated result.
 
+### Palette tints
+
+Button borders, hovered and selected controls, list items and pagination use
+ordinary alpha colors for concrete palettes. CSS-variable themes read the
+palette's RGB channels and opacity variables so switching schemes updates the
+tints without relative color syntax. Arbitrary CSS colors such as `currentColor`
+without a corresponding channel still require relative color support.
+
 ### Table sorting and numbered pagination
 
 `TableSortLabel`, `PaginationItem`, `Pagination`, and `usePagination` are independently

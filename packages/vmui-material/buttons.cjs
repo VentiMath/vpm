@@ -36,9 +36,7 @@ function color(theme, name) {
   const p = palette(theme);
   return Object.hasOwn(p, name) ? p[name] : fallbackPalette[name];
 }
-// Relative color replaces the alpha channel instead of multiplying an existing
-// alpha (text.primary is already translucent). CSS-variable opacity stays live.
-const tint = (value, opacity) => `rgb(from ${value} r g b / ${opacity})`;
+const { tint, sum } = require("./tint.cjs");
 const defaults = (props, name) => {
   const resolved = system.useThemeProps({ props, name, themeId: "$$material" });
   let result = resolved;
@@ -410,7 +408,7 @@ const ButtonRoot = styled(ButtonBase, {
     transition:
       "background-color 250ms, box-shadow 250ms, border-color 250ms, color 250ms",
     width: p.fullWidth ? "100%" : undefined,
-    "&:hover": { backgroundColor: tint(main, a.hoverOpacity ?? 0.04) },
+    "&:hover": { backgroundColor: tint(main, a.hoverOpacity ?? 0.04, c?.mainChannel) },
     "&.Mui-disabled": { color: a.disabled || fallbackPalette.action.disabled },
     "&.Mui-focusVisible": {
       outline: "2px solid currentColor",
@@ -419,10 +417,10 @@ const ButtonRoot = styled(ButtonBase, {
   };
   if (p.variant === "outlined")
     Object.assign(style, {
-      border: "1px solid " + tint(main, 0.5),
+      border: "1px solid " + tint(main, 0.5, c?.mainChannel),
       padding: small ? "3px 9px" : large ? "7px 21px" : "5px 15px",
       "&:hover": {
-        backgroundColor: tint(main, a.hoverOpacity ?? 0.04),
+        backgroundColor: tint(main, a.hoverOpacity ?? 0.04, c?.mainChannel),
         borderColor: main,
       },
       "&.Mui-disabled": {
@@ -609,6 +607,7 @@ const IconRoot = styled(ButtonBase, {
         : tint(
             main === "inherit" ? "currentColor" : main,
             a.hoverOpacity ?? 0.04,
+            c?.mainChannel || a.activeChannel,
           ),
     },
     "&.Mui-disabled": { backgroundColor: "transparent", color: a.disabled },
@@ -908,8 +907,10 @@ const ToggleRoot = styled(ButtonBase, {
   overridesResolver: overrides,
 })(({ theme, ownerState: p }) => {
   const a = palette(theme).action || fallbackPalette.action,
+    role = color(theme, p.color),
+    channel = role?.mainChannel || palette(theme).text?.primaryChannel,
     main =
-      color(theme, p.color)?.main ||
+      role?.main ||
       palette(theme).text?.primary ||
       fallbackPalette.text.primary;
   return {
@@ -925,17 +926,15 @@ const ToggleRoot = styled(ButtonBase, {
           : "0.875rem",
     textTransform: "uppercase",
     color: a.active,
-    "&:hover": { backgroundColor: tint(main, a.hoverOpacity ?? 0.04) },
+    "&:hover": { backgroundColor: tint(main, a.hoverOpacity ?? 0.04, channel) },
     "&.Mui-selected": {
       color: main,
-      backgroundColor: tint(main, a.selectedOpacity ?? 0.08),
+      backgroundColor: tint(main, a.selectedOpacity ?? 0.08, channel),
       "&:hover": {
         backgroundColor: tint(
           main,
-          typeof a.selectedOpacity === "string" ||
-            typeof a.hoverOpacity === "string"
-            ? `calc(${a.selectedOpacity ?? 0.08} + ${a.hoverOpacity ?? 0.04})`
-            : (a.selectedOpacity ?? 0.08) + (a.hoverOpacity ?? 0.04),
+          sum(a.selectedOpacity ?? 0.08, a.hoverOpacity ?? 0.04),
+          channel,
         ),
       },
     },
