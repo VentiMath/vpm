@@ -1,0 +1,23 @@
+{
+  "upstream": {
+    "name": "keycode",
+    "version": "2.2.1",
+    "repository": "https://github.com/timoxley/keycode",
+    "integrity": "sha512-Rdgz9Hl9Iv4QKi8b0OlCRQEzp4AgVxyCtz5S/+VIHezDmrDhkp2N2TqBWOLz0/gbeREXOOiI9/4b8BY9uw2vFg=="
+  },
+  "checked": "2026-12-16",
+  "license": "MIT",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Key names and aliases, numeric codes, keyboard event lookup and isEventKey."
+  },
+  "source": "Original implementation based on the public API, app call sites and black-box behavior. npm packages are test and benchmark controls only.",
+  "changes": [
+    "Modern key-only events recognize Escape and navigation keys. Escape during text composition is ignored.",
+    "Read-only lookup tables have no inherited keys."
+  ],
+  "caller": {
+    "revision": "02a36d12c6847e658519256c0254352021191f02",
+    "path": "MessengerPanel document keydown handler"
+  }
+}

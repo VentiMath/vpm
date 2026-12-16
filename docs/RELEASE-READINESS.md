@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 16, 2026 the workspace has **291 package folders**. GitHub has
+As of December 16, 2026 the workspace has **292 package folders**. GitHub has
 **24 release families** with 64 published revisions and archives for **95 distinct
-package folders**. The other 196 folders have no published archive. Each family
+package folders**. The other 197 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -11,6 +11,8 @@ Material React Table, translations and Scrumboard drag handling. The
 `vhello-pangea-dnd` revisions continue the original `dnd` family. Similarly,
 the v-prefixed and earlier Material React Table and PNG tags each count as
 one family. [Installation](INSTALLATION.md) lists the current pins.
+
+`vkeycode` covers the Messenger panel’s Escape handler. It is unpublished and has no runtime dependencies.
 
 `visexe` and `vwhich` add two independently built, unpublished build-tool
 packages. Their current and app-pinned lookup contracts pass; the unchanged
