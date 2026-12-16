@@ -23,5 +23,8 @@ async function launch(chrome,profile){
  const child=spawn(chrome,['--headless=new','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-first-run','--no-default-browser-check','--no-proxy-server','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe']});
  try{return {child,port:await waitForPort(child,path.join(profile,'DevToolsActivePort'))};}
  catch(error){if(child.pid&&child.exitCode===null&&child.signalCode===null){const ended=new Promise(r=>child.once('exit',r));child.kill('SIGKILL');await ended;}throw error;}
+ // Chrome helpers may inherit stderr and outlive the browser. Keep draining
+ // diagnostics, but only the browser itself should hold the test process open.
+ finally{child.stderr?.unref?.();}
 }
 module.exports=launch;module.exports.waitForPort=waitForPort;
