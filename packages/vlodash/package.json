@@ -1,0 +1,51 @@
+{
+  "name": "vlodash",
+  "version": "4.18.1",
+  "description": "Collection, settings, text and timing helpers for VentiMath callers",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./isEqual": {
+      "import": {
+        "types": "./isEqual.d.mts",
+        "default": "./isEqual.mjs"
+      },
+      "require": {
+        "types": "./isEqual.d.cts",
+        "default": "./isEqual.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "*.cjs",
+    "*.mjs",
+    "*.mts",
+    "*.cts",
+    "README.md",
+    "PROVENANCE.json",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vlodash"
+  }
+}

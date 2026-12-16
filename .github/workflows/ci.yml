@@ -33,6 +33,9 @@ jobs:
       - run: npm --prefix scripts/keycode-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/keycode-conformance/check.cjs
       - run: node --test packages/vkeycode/test/*.test.cjs
+      - run: npm --prefix scripts/lodash-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/lodash-conformance/check.cjs
+      - run: node --test packages/vlodash/test/*.test.cjs
       - run: npm --prefix scripts/statuses-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/consumers ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/motion-utils-conformance ci --ignore-scripts --no-audit --no-fund
@@ -1495,6 +1498,8 @@ jobs:
       - run: bun install --frozen-lockfile --ignore-scripts
       - run: npm --prefix scripts/keycode-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun scripts/keycode-conformance/check.cjs
+      - run: npm --prefix scripts/lodash-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun scripts/lodash-conformance/check.cjs
       - run: npm --prefix scripts/statuses-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/consumers ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/motion-utils-conformance ci --ignore-scripts --no-audit --no-fund

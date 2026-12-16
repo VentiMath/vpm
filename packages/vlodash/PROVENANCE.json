@@ -1,0 +1,23 @@
+{
+  "upstream": {
+    "name": "lodash",
+    "version": "4.18.1",
+    "repository": "https://github.com/lodash/lodash",
+    "integrity": "sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q=="
+  },
+  "checked": "2026-12-16",
+  "license": "MIT",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "23 observed helpers including the numeric times wrapper, default and named imports and the isEqual subpath for application code. No wrapper chaining or mixins."
+  },
+  "source": "Original implementation based on the public API, app call sites and black-box behavior. npm packages are test and benchmark controls only.",
+  "changes": [
+    "Data writes ignore inherited inputs and reject prototype traversal before creating a path.",
+    "Map equality keeps key and value roles distinct. Text truncation respects grapheme boundaries."
+  ],
+  "caller": {
+    "revision": "02a36d12c6847e658519256c0254352021191f02",
+    "path": "Settings and themes, Messenger and navigation, forms, notifications, charts, FuseSearch and the deep comparison hook. Also compared with app-pinned lodash 4.17.21."
+  }
+}

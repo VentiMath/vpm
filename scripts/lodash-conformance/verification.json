@@ -1,0 +1,16 @@
+{
+  "checkedOn": "2026-12-16",
+  "appSource": "02a36d12c6847e658519256c0254352021191f02",
+  "package": "vlodash",
+  "versionsCompared": ["4.17.21", "4.18.1"],
+  "directCallerFiles": 81,
+  "helpers": 23,
+  "comparisonsPerRuntime": 10752,
+  "runtimes": ["Node 24.22.1", "Bun 1.4.4"],
+  "checks": [
+    "Fresh local archive installs with npm and Bun, comparison suite on both runtimes",
+    "TypeScript 7.1.0-beta baseline and isolated site source with direct imports switched to the packed vlodash and vkeycode declarations",
+    "Chrome browser bundle using the packed package and settings merge, navigation model, and setIn caller bodies, plus debounce, search normalization, and numeric times probes"
+  ],
+  "scope": "The site check used local dependency fixtures. No app adoption, global Lodash replacement or third-party compatibility is implied."
+}

@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 16, 2026 the workspace has **292 package folders**. GitHub has
+As of December 16, 2026 the workspace has **293 package folders**. GitHub has
 **24 release families** with 64 published revisions and archives for **95 distinct
-package folders**. The other 197 folders have no published archive. Each family
+package folders**. The other 198 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -13,6 +13,8 @@ the v-prefixed and earlier Material React Table and PNG tags each count as
 one family. [Installation](INSTALLATION.md) lists the current pins.
 
 `vkeycode` covers the Messenger panel’s Escape handler. It is unpublished and has no runtime dependencies.
+
+`vlodash` covers the site’s direct imports, including `vlodash/isEqual`. It is unpublished. Keep third-party Lodash resolution separate until those callers are verified.
 
 `visexe` and `vwhich` add two independently built, unpublished build-tool
 packages. Their current and app-pinned lookup contracts pass; the unchanged
