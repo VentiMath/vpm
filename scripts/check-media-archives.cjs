@@ -415,10 +415,9 @@ try {
     if (['vraw-body', 'vbytes'].includes(name)) {
       const entries = run('tar', ['-tzf', packed]).trim().split('\n').filter(file => !file.endsWith('/')).map(file => file.replace(/^package\//, ''));
       const files = ['LICENSE', 'README.md', 'index.d.ts', 'index.js', 'package.json'];
-      if (name === 'vbytes') {
-        assert.equal(metadata.dependencies, undefined);
-        files.push('PROVENANCE.json');
-      }
+      files.push('PROVENANCE.json');
+      if (name === 'vbytes') assert.equal(metadata.dependencies, undefined);
+      else assert.deepEqual(Object.keys(metadata.dependencies).sort(), ['vbytes', 'vhttp-errors', 'viconv-lite']);
       assert.deepEqual(entries.sort(), files.sort());
     }
   }

@@ -1,0 +1,46 @@
+{
+  "checkedOn": "2026-12-16",
+  "target": "raw-body 3.0.2",
+  "implementation": "independent",
+  "testedOn": [
+    "Node 24.22.1",
+    "Bun 1.4.4"
+  ],
+  "localTestsPerRuntime": 33,
+  "additionalChecks": {
+    "node": 33,
+    "bun": 32,
+    "bunSkipped": 1,
+    "originalSuite": {
+      "control": 54,
+      "vpm": 51,
+      "differences": 3,
+      "perRuntime": true
+    },
+    "benchmarksPerRuntime": 9
+  },
+  "notes": [
+    "The original suite uses two EventEmitter-only sources without pause or unpipe. Modern stream zero length input is tested separately.",
+    "An infinite source exceeding its declared length returns 400 immediately before it can exceed the larger body limit.",
+    "Bun skips the Node-specific AsyncResource destroy hook assertion."
+  ],
+  "sourceSHA256": {
+    "PROVENANCE.json": "9986c52d8f59e68a1538d9527b5619ea217fbe936ddb20d1eab546623236fc67",
+    "index.d.ts": "812ea22df31e533fc0b44d6830d3a614abb71ab6274852890cb27cc3e49faec5",
+    "index.js": "185aad1d8fc676dbd582d69fe71841d0157f9042bb44ea7de6c8e8d8fcfba6d7",
+    "package.json": "1a79bc8a3fc21de0e00bd2ac87a489c6462af653c1632526e0dcebbd5ac3ac45",
+    "test/body.test.cjs": "8d87588f7d7b4e2e32e3ba76c211b953c062446a8addc55e3a2b599bcf401687",
+    "test/types.ts": "7dfa3dceb31f2557fb63d7794671f44fb2e29f16932443cb4676ef15a7a44658",
+    "test/upstream.cjs": "23b5b10014bb82f1682e6f509b71e76f45e86278405f6585ab2eb98bbea61f04"
+  },
+  "benchmarks": [
+    {
+      "file": "bench/bun-process.json",
+      "sha256": "70bbe4d0ce5b5da0eb4cfb748d42a39896c5d7ed7da3dc01b969a7d1ec358e30"
+    },
+    {
+      "file": "bench/node24-process.json",
+      "sha256": "c6ef74551a3c88f2918107766d5373371aafa476eef759eb9051f7d7cf880111"
+    }
+  ]
+}

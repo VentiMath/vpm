@@ -220,3 +220,8 @@ package, including encoded bracket assignments and sparse conflicts.
 Resolve `viconv-lite` from the installed body-parser and raw-body packages.
 Require one shared implementation and test the archive against all public
 encoding names and the type consumers. Source fixtures stay in the test tree.
+
+The installed `vraw-body` suite reads through the exact path resolved from
+`vbody-parser`. It exercises producer buffer reuse, length and byte limits,
+incremental decoding, aborts and async context. Its declarations are compiled
+against the same installed dependency tree.

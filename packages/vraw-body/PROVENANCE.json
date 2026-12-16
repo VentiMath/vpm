@@ -1,0 +1,28 @@
+{
+  "license": "MIT",
+  "checkedOn": "2026-12-16",
+  "source": {
+    "package": "raw-body",
+    "version": "3.0.2",
+    "gitHead": "4cf8e0a2591802e01f05f93e39a6a5b3610a183c",
+    "tarball": "https://registry.npmjs.org/raw-body/-/raw-body-3.0.2.tgz",
+    "integrity": "sha512-K5zQjDllxWkf7Z5xJdV0/B0WTNqx6vxG70zJE4N0kBs4LovmEYWJzQGxC9bS9RAKu3bgM40lrd5zoLJ12MQ5BA==",
+    "fixture": "test/fixtures/raw-body-3.0.2.cjs",
+    "sha256": "e1c1ff9152ec1f5cf1ef1c2b853d6723e93ba13e4e9f1f15f9c6b2026a39a1cb"
+  },
+  "upstreamTests": {
+    "url": "https://github.com/stream-utils/raw-body/tree/4cf8e0a2591802e01f05f93e39a6a5b3610a183c/test",
+    "sha256": {
+      "flowing.js": "cb4a85d30f88e20d208a729c70b685fe866e428297de704bd411bcd9fa435e85",
+      "http.js": "320966b8582aab401080cdb7e3af778290a9ba6916864f30f530a775415bfab0",
+      "http2.js": "9ca542d09b235c4453efca8e731a158c77b87551a2e9875ced12fa214288dd11",
+      "index.js": "e205dcd425a0346361a5832f5330dda3481ff770d57675071d2dd5fa7f47cecb",
+      "native.js": "744396b7a2c389f587063f47b504ab77e65918c652bcdaf4519f6fe9b3748db9"
+    }
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Node request streams, byte limits and incremental text decoding used by body-parser 2.4.0.",
+    "remainingWork": "Consumer release and adoption are separate."
+  }
+}

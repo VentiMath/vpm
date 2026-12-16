@@ -7,9 +7,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { createHash } = require('node:crypto');
-const body = require('..');
+const entry = process.env.VPM_RAW_BODY_ENTRY || path.resolve(__dirname, '..');
+const body = require(entry);
 const upstream = require('./upstream.cjs');
-const iconv = require('viconv-lite');
+const iconv = require('node:module').createRequire(path.join(entry, 'package.json'))('viconv-lite');
 const events = ['aborted', 'close', 'data', 'end', 'error'];
 const turn = () => new Promise(resolve => setImmediate(resolve));
 function clean(stream) { for (const event of events) assert.equal(stream.listenerCount(event), 0, event); }
@@ -313,4 +314,52 @@ test('unreachable numeric limits mean no limit and fractions floor, as raw-body 
     await assert.rejects(outcome(upstream, chunks, { limit }), { status: 413, type: 'entity.too.large' });
   }
   for (const limit of [NaN, -1]) assert.throws(() => body(new PassThrough(), { limit }), RangeError);
+});
+
+test('captures streamed views before a producer reuses or detaches their backing store', async () => {
+  for (const length of [undefined, 6]) {
+    const source = new PassThrough();
+    const output = body(source, { length });
+    const bytes = new Uint8Array([33, 97, 98, 99, 33]);
+    source.emit('data', bytes.subarray(1, 4));
+    bytes.set([100, 101, 102], 1);
+    source.emit('data', bytes.subarray(1, 4));
+    structuredClone(bytes.buffer, { transfer: [bytes.buffer] });
+    source.emit('end');
+    assert.deepEqual(await output, Buffer.from('abcdef'));
+    clean(source);
+  }
+});
+
+test('counts actual view bytes and does not allocate the declared total up front', async () => {
+  const bytes = new Uint8Array([1, 2, 3]);
+  Object.defineProperty(bytes, 'byteLength', { value: 1 });
+  await assert.rejects(body(Readable.from([bytes]), { limit: 2 }), { status: 413, received: 3 });
+  await assert.rejects(outcome(body, [Buffer.alloc(1)], { length: Number.MAX_SAFE_INTEGER }),
+    { status: 400, type: 'request.size.invalid', received: 1 });
+});
+
+test('failures in source cleanup cannot replace a read failure', async () => {
+  const source = new PassThrough();
+  const result = body(source);
+  const failure = new Error('original');
+  source.unpipe = source.pause = () => { throw new Error('cleanup'); };
+  source.emit('error', failure);
+  await assert.rejects(result, error => error === failure);
+  clean(source);
+});
+
+test('irregular chunk sizes preserve all bytes with and without a declared length', async () => {
+  const data = Buffer.alloc(180013);
+  for (let i = 0; i < data.length; i++) data[i] = (i * 73) & 255;
+  const pieces = [];
+  for (let i = 0; i < data.length;) {
+    const end = i + 1 + (i * 79 % 223);
+    pieces.push(data.subarray(i, end));
+    i = end;
+  }
+  for (const length of [undefined, data.length]) {
+    assert.deepEqual(await outcome(body, pieces, { length, limit: data.length }), data);
+  }
+  assert.equal(await outcome(body, [], { length: 0, encoding: true }), '');
 });

@@ -1,189 +1,167 @@
-/*!
- * Derived from raw-body, MIT licensed.
- * Copyright(c) 2013-2014 Jonathan Ong
- * Copyright(c) 2014-2022 Douglas Christopher Wilson
- * VPM modifications Copyright (c) 2026 VentiMath
- */
 'use strict';
 
 const { AsyncResource } = require('node:async_hooks');
-const { isUint8Array } = require('node:util').types;
+const { types } = require('node:util');
 const bytes = require('vbytes');
-const createError = require('vhttp-errors');
-const iconv = require('viconv-lite');
-const emptyOptions = Object.freeze({});
+const httpError = require('vhttp-errors');
+const codecs = require('viconv-lite');
+const byteCount = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(Uint8Array.prototype), 'byteLength').get;
 
 module.exports = getRawBody;
 
-function getRawBody(stream, options, callback) {
-  if (stream === undefined) throw new TypeError('argument stream is required');
-  if (stream === null || typeof stream !== 'object' || typeof stream.on !== 'function' ||
-      typeof stream.removeListener !== 'function' || typeof stream.pause !== 'function' || typeof stream.unpipe !== 'function') {
-    throw new TypeError('argument stream must be a Node.js readable stream');
+function getRawBody(source, options, callback) {
+  if (source === undefined) throw new TypeError('argument stream is required');
+  if (source === null || typeof source !== 'object' || typeof source.on !== 'function' || typeof source.removeListener !== 'function' ||
+      typeof source.unpipe !== 'function' || typeof source.pause !== 'function') {
+    throw new TypeError('argument stream must be a stream');
   }
-  if (typeof options === 'function') { callback = options; options = undefined; }
-  if (callback !== undefined && typeof callback !== 'function') throw new TypeError('argument callback must be a function');
-  if (options === true || typeof options === 'string') options = { encoding: options };
-  if (options != null && (typeof options !== 'object' || Array.isArray(options))) throw new TypeError('options must be an object, encoding, or callback');
-  const opts = options ?? emptyOptions;
-  const requestedEncoding = opts.encoding;
-  const encoding = requestedEncoding === true ? 'utf-8' : requestedEncoding;
-  if (encoding != null && encoding !== false && (typeof encoding !== 'string' || encoding.length === 0)) {
-    throw new TypeError('encoding must be a nonempty string, boolean, or null');
+  if (typeof options === 'function') {
+    callback = options;
+    options = null;
   }
-  const requestedLimit = opts.limit;
-  const limit = count(typeof requestedLimit === 'string' ? bytes.parse(requestedLimit) : numericLimit(requestedLimit), 'limit');
-  const requestedLength = opts.length;
-  if (typeof requestedLength === 'string' && !/^[0-9]+$/.test(requestedLength)) {
-    throw new TypeError('length must contain only decimal digits');
+  const settings = configure(options);
+  if (callback === undefined) {
+    if (typeof Promise !== 'function') throw new TypeError('argument callback is required');
+    return new Promise((resolve, reject) => consume(source, settings, (error, value) => {
+      if (error) reject(error);
+      else resolve(value);
+    }));
   }
-  const length = count(typeof requestedLength === 'string' ? Number(requestedLength) : requestedLength, 'length');
-
-  if (callback) {
-    const resource = new AsyncResource('vraw-body', { requireManualDestroy: true });
-    readStream(stream, encoding, length, limit, (error, body) => {
-      try { resource.runInAsyncScope(callback, null, error, body); }
-      finally { resource.emitDestroy(); }
-    });
-    return;
-  }
-  return new Promise((resolve, reject) => {
-    readStream(stream, encoding, length, limit, (error, body) => error ? reject(error) : resolve(body));
+  if (typeof callback !== 'function') throw new TypeError('argument callback must be a function');
+  const context = new AsyncResource('vraw-body', { requireManualDestroy: true });
+  consume(source, settings, (error, value) => {
+    try { context.runInAsyncScope(callback, null, error, value); }
+    finally { context.emitDestroy(); }
   });
 }
 
-// raw-body compares byte counts with any numeric limit. A limit no byte count
-// can exceed (Infinity, or beyond the safe range) is unlimited, and a positive
-// fraction behaves as its integer part. NaN and negative limits still throw.
-function numericLimit(value) {
-  if (typeof value !== 'number') return value;
-  if (value > Number.MAX_SAFE_INTEGER) return null;
-  return value > 0 && !Number.isInteger(value) ? Math.floor(value) : value;
+function configure(input) {
+  if (input === true || typeof input === 'string') input = { encoding: input };
+  if (input != null && (typeof input !== 'object' || Array.isArray(input))) {
+    throw new TypeError('expected options or an encoding');
+  }
+  let { length = null, limit = null, encoding = null } = input ?? {};
+  if (typeof length === 'string' && /^[0-9]+$/.test(length)) length = Number(length);
+  if (length !== null && (!Number.isSafeInteger(length) || length < 0)) {
+    throw new TypeError('length must be a non-negative safe integer');
+  }
+  if (typeof limit === 'string') limit = bytes.parse(limit);
+  if (limit !== null) {
+    if (typeof limit !== 'number') throw new TypeError('expected a byte limit');
+    if (!(limit >= 0)) throw new RangeError('limit must be non-negative');
+    limit = limit > Number.MAX_SAFE_INTEGER ? null : Math.floor(limit);
+  }
+  if (encoding === true) encoding = 'utf-8';
+  if (encoding !== false && encoding != null && !(typeof encoding === 'string' && encoding)) {
+    throw new TypeError('expected a nonempty encoding name or a boolean');
+  }
+  return { length, limit, encoding };
 }
 
-function count(value, name) {
-  if (value == null) return null;
-  if (typeof value !== 'number') throw new TypeError(name + ' must be a byte count');
-  if (!Number.isSafeInteger(value) || value < 0) throw new RangeError(name + ' must be a nonnegative safe integer');
-  return value;
+// Only grow for bytes actually delivered. The first allocation can use a small
+// length hint. Subsequent growth is geometric, including for one-byte writes.
+function append(buffer, offset, chunk, size, length) {
+  if (!buffer || buffer.length < size) {
+    const hint = buffer ? Math.min(buffer.length * 2, length ?? Infinity) : Math.min(length ?? 0, 65536);
+    const next = Buffer.allocUnsafe(Math.max(size, hint));
+    if (offset) next.set(buffer.subarray(0, offset));
+    buffer = next;
+  }
+  buffer.set(chunk, offset);
+  return buffer;
 }
 
-function readStream(stream, encoding, length, limit, callback) {
-  let complete = false;
-  let synchronous = true;
+function consume(source, { length, limit, encoding }, deliver) {
   let received = 0;
+  let buffer;
   let decoder;
-  let chunks;
   let text = '';
+  let done = false;
+  let starting = true;
+  let registered = 0;
+  const events = ['error', 'aborted', 'close', 'end', 'data'];
+  const handlers = [fail, abort, abort, end, data];
 
-  if (limit !== null && length !== null && length > limit) {
-    return finish(createError(413, 'request entity too large', { expected: length, length, limit, type: 'entity.too.large' }));
-  }
-  // A declared length is already known to fit the limit, so it is the tighter
-  // bound when present. Infinity represents a deliberately unbounded read.
-  const maximum = length === null ? (limit === null ? Infinity : limit) : length;
-  const state = stream._readableState;
-  if (stream.readableEncoding || (state && (state.encoding || state.decoder))) {
-    return finish(createError(500, 'stream encoding should not be set', { type: 'stream.encoding.set' }));
-  }
-  if (stream.aborted) return onAborted();
-  if (stream.readable === false || stream.destroyed || stream.readableEnded || stream.closed) {
-    return finish(createError(500, 'stream is not readable', { type: 'stream.not.readable' }));
-  }
-  try {
-    decoder = encoding ? iconv.getDecoder(encoding) : null;
-  } catch (error) {
-    return finish(/^Encoding not recognized: /.test(error.message)
-      ? createError(415, 'specified encoding unsupported', { encoding, type: 'encoding.unsupported' }) : error);
-  }
-  if (!decoder) chunks = [];
-
-  // Register data last: a stream may begin flowing as soon as it is observed.
-  // Check completion between registrations for reentrant EventEmitter hooks.
-  try {
-    if (!observe('aborted', onAborted) || !observe('close', onAborted) ||
-        !observe('error', onError) || !observe('end', onEnd) || !observe('data', onData)) return;
-  } catch (error) {
-    return finish(error);
-  }
-  synchronous = false;
-
-  function observe(event, listener) {
-    stream.on(event, listener);
-    if (complete) { cleanup(); return false; }
-    return true;
+  function complete(error, value) {
+    if (done) return;
+    done = true;
+    // A newListener hook can finish the read before on() actually installs
+    // the listener. Wait for registration to unwind before removing it.
+    if (starting) process.nextTick(cleanup, error, value);
+    else cleanup(error, value);
   }
 
-  function finish(error, body) {
-    if (complete) return;
-    complete = true;
-    cleanup();
+  function cleanup(error, value) {
+    for (let i = registered - 1; i >= 0; i--) {
+      try { source.removeListener(events[i], handlers[i]); } catch (failure) { error ??= failure; }
+    }
     if (error) {
-      // Keep HTTP sockets usable for an error response. The caller owns draining
-      // or destroying the source; modern streams provide unpipe themselves.
-      stream.unpipe();
-      stream.pause();
+      try { source.unpipe(); } catch {}
+      try { source.pause(); } catch {}
     }
-    if (synchronous) process.nextTick(callback, error, body);
-    else callback(error, body);
+    deliver(error, error ? undefined : value);
   }
 
-  function onAborted() {
-    if (complete) return;
-    finish(createError(400, 'request aborted', {
-      code: 'ECONNABORTED', expected: length, length, received, type: 'request.aborted',
-    }));
+  function fail(error) { complete(error); }
+  function abort() {
+    fail(httpError(400, 'request aborted', { code: 'ECONNABORTED', type: 'request.aborted', expected: length, length, received }));
   }
-
-  function onError(error) { finish(error); }
-
   function mismatch() {
-    return createError(400, 'request size did not match content length', {
-      expected: length, length, received, type: 'request.size.invalid',
-    });
+    fail(httpError(400, 'request size did not match content length', { type: 'request.size.invalid', expected: length, length, received }));
   }
-
-  function onData(chunk) {
-    if (complete) return;
-    // This native check includes Buffer and cross-realm Uint8Array, without a
-    // second brand check or accepting objects that merely inherit Buffer.prototype.
-    if (!isUint8Array(chunk)) {
-      return finish(createError(500, 'stream must emit byte buffers', {
-        type: typeof chunk === 'string' ? 'stream.encoding.set' : 'stream.chunk.invalid',
-      }));
+  function encoded() {
+    fail(httpError(500, 'stream encoding should not be set', { type: 'stream.encoding.set' }));
+  }
+  function data(chunk) {
+    if (done) return;
+    if (!types.isUint8Array(chunk)) {
+      if (typeof chunk === 'string') return encoded();
+      return fail(httpError(500, 'stream must emit byte buffers', { type: 'stream.chunk.invalid' }));
     }
-    received += chunk.byteLength;
-    if (received > maximum) {
-      // Preserve limit-error precedence if this chunk crosses both bounds.
-      return finish(limit !== null && received > limit
-        ? createError(413, 'request entity too large', { limit, received, type: 'entity.too.large' })
-        : mismatch());
+    const offset = received;
+    received += byteCount.call(chunk);
+    if (limit !== null && received > limit) {
+      return fail(httpError(413, 'request entity too large', { type: 'entity.too.large', limit, received }));
     }
+    if (length !== null && received > length) return mismatch();
+    if (offset === received) return;
     try {
       if (decoder) text += decoder.write(chunk);
-      else chunks.push(chunk);
-    } catch (error) { return finish(error); }
+      else buffer = append(buffer, offset, chunk, received, length);
+    } catch (error) { fail(error); }
   }
-
-  function onEnd() {
-    if (complete) return;
-    if (length !== null && received !== length) return finish(mismatch());
-    let body;
+  function end() {
+    if (done) return;
+    if (length !== null && received !== length) return mismatch();
+    let output;
     try {
-      // Retain the independent Buffer result, even for a one-chunk body. The
-      // already tracked byte count avoids Buffer.concat's extra counting pass.
-      body = decoder ? text + (decoder.end() || '') : Buffer.concat(chunks, received);
-    } catch (error) { return finish(error); }
-    finish(null, body);
+      if (decoder) output = text + (decoder.end() || '');
+      else if (!received) output = Buffer.alloc(0);
+      else output = received === buffer.length ? buffer : Buffer.from(buffer.subarray(0, received));
+    } catch (error) { return fail(error); }
+    complete(null, output);
   }
 
-  function cleanup() {
-    chunks = decoder = null;
-    text = '';
-    stream.removeListener('aborted', onAborted);
-    stream.removeListener('close', onAborted);
-    stream.removeListener('error', onError);
-    stream.removeListener('end', onEnd);
-    stream.removeListener('data', onData);
-  }
+  try {
+    if (length !== null && limit !== null && length > limit) {
+      return fail(httpError(413, 'request entity too large', { type: 'entity.too.large', expected: length, length, limit }));
+    }
+    if (source.readableEncoding || source._readableState?.encoding || source._readableState?.decoder) return encoded();
+    if (source.aborted) return abort();
+    if (source.readable === false || source.destroyed || source.readableEnded || source.closed) {
+      return fail(httpError(500, 'stream is not readable', { type: 'stream.not.readable' }));
+    }
+    if (encoding) {
+      try { decoder = codecs.getDecoder(encoding); }
+      catch (error) {
+        if (!/^Encoding not recognized: /.test(error.message)) throw error;
+        return fail(httpError(415, 'specified encoding unsupported', { type: 'encoding.unsupported', encoding }));
+      }
+    }
+    while (!done && registered < events.length) {
+      const i = registered++;
+      source.on(events[i], handlers[i]);
+    }
+  } catch (error) { fail(error); }
+  finally { starting = false; }
 }

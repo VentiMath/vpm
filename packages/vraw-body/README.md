@@ -37,8 +37,9 @@ options throw synchronously in both APIs, before reading or attaching listeners.
 
 Limits and lengths always count input bytes, including when returning a string.
 The caller controls the read timeout and should set a suitable limit for untrusted
-bodies. The result Buffer has independent storage; emitted input chunks must
-remain unchanged until the read completes. All VPM codec aliases, streaming
+bodies. Binary input is copied as it arrives. A producer can reuse a view after the
+data listener returns. Allocation starts with the first nonempty chunk and a
+length hint capped at 64 KiB. All VPM codec aliases, streaming
 decoders and BOM behavior are retained.
 
 The source must implement the modern Node readable-stream methods `on`,
@@ -48,7 +49,7 @@ Do not call `setEncoding` on the source. WHATWG streams and raw-body 4's
 
 ## Errors and ownership
 
-Own listeners and retained body data are cleared on every completion. Errors
+Each read removes its own listeners when it settles. Errors
 unpipe and pause the stream, preserving the caller's ability to send an HTTP
 response. The caller remains responsible for draining or destroying the source.
 The package does not destroy the request socket or remove unrelated listeners.
@@ -69,11 +70,10 @@ their identity and may lack HTTP metadata; the declarations reflect that.
 
 ## Compatibility and improvements
 
-The compatibility target is **raw-body 3.0.2**, used by body-parser 2.4.0 in the
+This independent implementation targets **raw-body 3.0.2**, used by body-parser 2.4.0 in the
 Express 5.3.0 / Functions Framework 5.0.2 consumer fixture. As checked on
-2026-10-26, raw-body 4.0.0 is available; it requires Node 22+, changes the CommonJS
-entry point and uses TextDecoder by default. It is outside body-parser's declared
-3.x range. Comparisons here concern 3.0.2, not every current upstream release.
+2026-12-16, VentiMath Functions resolves this exact version. Version 4 uses
+TextDecoder by default and is outside body-parser’s declared 3.x range.
 
 - A premature close rejects instead of leaving the callback or Promise pending.
 - A body exceeding its declared length fails as soon as the excess arrives.
@@ -85,60 +85,19 @@ entry point and uses TextDecoder by default. It is outside body-parser's declare
 - Modern stream methods replace `unpipe` and its Node 0.8 compatibility logic.
   Three direct dependencies are all VPM packages: `vbytes`, `vhttp-errors` and
   `viconv-lite`. Including `vstatuses`, the complete external tree has four packages.
-- Buffer assembly reuses the recorded byte count without an extra counting pass,
-  while preserving independent result storage.
-- The hot path uses one native Uint8Array check (including Buffer), validates
-  numeric limits once, and compares received bytes against a precomputed bound.
-  Strict string parsing, early length rejection, and limit-error precedence remain.
+- Binary assembly grows geometrically for fragmented requests. Empty chunks
+  consume no extra storage. Limits use the native byte count of the view.
 
-Intentional differences include strict options/encoding types, removal of old
-EventEmitter-only streams and string chunks, earlier rejection of oversized
-declared bodies, and the new premature-close/chunk errors. No application-wide
-speedup or security outcome is inferred from these changes.
+## Verification
 
-## Verification and provenance
+The [test record](test/verification.json) covers Node 24 and Bun. Of 54 original
+checks, 51 pass unchanged. Two pass plain EventEmitters, including one sending
+strings. Modern byte streams support zero-length reads. The third expects 413
+after a false length is exceeded. VPM returns 400 as soon as that length is
+exceeded, with 413 taking precedence when the same chunk crosses both bounds.
 
-Run from the repository root:
-
-```sh
-node --test packages/vraw-body/test/*.test.cjs
-bun test packages/vraw-body/test/body.test.cjs
-node packages/vraw-body/bench/compare.cjs
-bun packages/vraw-body/bench/compare.cjs
-npm run typecheck
-node scripts/integration.cjs
-node scripts/check-media-archives.cjs
-```
-
-For a same-run comparison with the initial VPM implementation:
-
-```sh
-git show 5873356:packages/vraw-body/index.js > /tmp/vraw-body-before.cjs
-node packages/vraw-body/bench/compare.cjs --baseline /tmp/vraw-body-before.cjs
-bun packages/vraw-body/bench/compare.cjs --baseline /tmp/vraw-body-before.cjs
-```
-
-This compares upstream, the previous VPM source and the current implementation,
-rotating their execution order. The previous VPM source resolves the same VPM
-dependencies as the current source. The dated results in `bench/` record fresh
-process measurements, runtime versions and source hashes.
-
-Tests compare successful Buffer/string, callback/Promise and encoding behavior
-against an immutable upstream fixture, then exercise documented differences,
-real file streams, byte boundaries, failure cleanup, and async context. The
-integration gate aliases vraw-body into real HTTP consumers on Node and Bun.
-Installed-archive checks cover both package managers, both module systems and
-TypeScript 7 consumers without ambient Node/DOM types. The async_hooks destruction
-assertion runs on Node; Bun does not implement those hooks.
-
-[Central improvements](../../IMPROVEMENTS.md#vraw-body) records measured results
-and tradeoffs. The benchmark measures whole PassThrough reads with alternating
-samples, rather than treating an asynchronous call as completed work.
-
-Based on [raw-body 3.0.2](https://github.com/stream-utils/raw-body/tree/4cf8e0a2591802e01f05f93e39a6a5b3610a183c),
-MIT licensed, copyright Jonathan Ong and Douglas Christopher Wilson. Original
-notices are preserved in LICENSE. `test/fixtures/UPSTREAM.json` records source
-hashes and npm archive integrity. The comparison loader reuses pinned upstream
-bytes 3.1.2, http-errors 2.0.1 (its modern branches), iconv-lite 0.7.3 and unpipe
-1.0.0; no VPM implementation enters that baseline. Fixtures and benchmarks are
-excluded from installable archives.
+Run `node --test packages/vraw-body/test/*.test.cjs` or
+`bun test packages/vraw-body/test/*.test.cjs` from the repository root.
+The [process benchmarks](bench/README.md) include assembly and decoding.
+[Provenance](PROVENANCE.json) identifies the test-only control. Its fixture
+hashes and licenses stay outside the installed runtime.
