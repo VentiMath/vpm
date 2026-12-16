@@ -100,3 +100,11 @@ test("bad inputs reject without poisoning the one-pattern cache", () => {
   assert.throws(() => highlight({ text: "a", query: "/[/" }), SyntaxError);
   assert.deepEqual(plain({ text: "a", query: "a" }), [["a", true]]);
 });
+
+test("path suffixes are text and literal mode never reuses a pattern", () => {
+  assert.deepEqual(plain({ text: "/problems/amc", query: "/problems/amc" }), [["/problems/amc", true]]);
+  const input = { text: "/a./i", query: "/a./i" };
+  assert.deepEqual(plain(input), [["/", false], ["a.", true], ["/i", false]]);
+  assert.deepEqual(plain({ ...input, literal: true }), [["/a./i", true]]);
+  assert.equal(plain(input)[1][0], "a.");
+});

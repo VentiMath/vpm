@@ -971,7 +971,7 @@ function BodyCell({ table, cell }) {
       table.options.enableFilterMatchHighlighting &&
       typeof q === "string" &&
       q.trim()
-        ? highlight({ text: raw, query: q }).map((x) =>
+        ? highlight({ text: raw, query: q, literal: true }).map((x) =>
             x.match
               ? h("mark", { key: x.key }, x.text)
               : h(React.Fragment, { key: x.key }, x.text),

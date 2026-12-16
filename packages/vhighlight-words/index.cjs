@@ -1,13 +1,14 @@
 "use strict";
 // This cache holds only the last search pattern, never document text or chunks.
-let previousQuery, previousExact, previousPattern;
-function patternFor(query, exact) {
+let previousQuery, previousExact, previousLiteral, previousPattern;
+function patternFor(query, exact, literal) {
   if (typeof query !== "string" && !(query instanceof RegExp))
     throw new TypeError("query must be a string or RegExp");
   if (
     typeof query === "string" &&
     query === previousQuery &&
-    exact === previousExact
+    exact === previousExact &&
+    literal === previousLiteral
   )
     return previousPattern;
   let source, flags;
@@ -18,9 +19,11 @@ function patternFor(query, exact) {
     const terms = query.trim();
     if (!terms) return null;
     const end = terms.lastIndexOf("/");
-    if (terms[0] === "/" && end > 0) {
+    const suffix = terms.slice(end + 1);
+    if (!literal && terms[0] === "/" && end > 0 && /^[dgimsuvy]*$/.test(suffix) &&
+        new Set(suffix).size === suffix.length && !(suffix.includes("u") && suffix.includes("v"))) {
       source = terms.slice(1, end);
-      flags = terms.slice(end + 1);
+      flags = suffix;
     } else {
       // Keep tab/newline semantics: upstream separates terms on spaces only.
       const words = exact ? [terms] : terms.split(/ +/);
@@ -34,15 +37,16 @@ function patternFor(query, exact) {
   if (typeof query === "string") {
     previousQuery = query;
     previousExact = exact;
+    previousLiteral = literal;
     previousPattern = pattern;
   }
   return pattern;
 }
-function highlightWords({ text, query, clipBy, matchExactly = false }) {
+function highlightWords({ text, query, clipBy, matchExactly = false, literal = false }) {
   if (typeof text !== "string") throw new TypeError("text must be a string");
   if (clipBy != null && (!Number.isSafeInteger(clipBy) || clipBy < 0))
     throw new RangeError("clipBy must be a nonnegative safe integer");
-  const pattern = patternFor(query, Boolean(matchExactly));
+  const pattern = patternFor(query, Boolean(matchExactly), Boolean(literal));
   const chunks = [];
   const add = (start, end, match) =>
     chunks.push({

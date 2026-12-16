@@ -7,6 +7,8 @@ export declare namespace HighlightWords {
   interface Options {
     text: string;
     query: string | RegExp;
+    /** Treat slash-delimited strings as ordinary search terms. */
+    literal?: boolean;
     clipBy?: number | null;
     matchExactly?: boolean;
   }

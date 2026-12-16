@@ -70,3 +70,14 @@ test("unsupported rendering features fail explicitly", () => {
   ])
     assert.throws(() => draw({ [flag]: true }), /outside/);
 });
+
+test("a restored search highlights literal URL paths even when they resemble patterns", () => {
+  for (const q of ["/problems/amc", "/a./i", "/[/", "//"]) {
+    const html = draw({
+      data: [{ name: q }],
+      initialState: { globalFilter: q },
+      enableFilterMatchHighlighting: true,
+    });
+    assert.ok(html.includes(`<mark>` + q + "</mark>"), q);
+  }
+});

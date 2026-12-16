@@ -62,3 +62,5 @@ npm/Bun installs, frozen locks, CJS/ESM and TypeScript 7 NodeNext/Bundler consum
 Included in the [Material React Table release](../../docs/INSTALLATION.md#material-react-table),
 with its dependency URL pinned by the widget. Application adoption remains
 separate from publication.
+
+Use `literal: true` for user-entered filters. It keeps slash-delimited strings as text even when they look like patterns. An explicit `RegExp` still requests pattern matching. Invalid flag suffixes such as the one in `/problems/amc` are treated as text in either mode.
