@@ -3,6 +3,8 @@ import {createRoot,hydrateRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
 import {renderToString} from 'react-dom/server';
 import * as D from '@hello-pangea/dnd';
+window.draws={};
+function count(id){window.draws[id]=(window.draws[id]||0)+1;return id;}
 const h=React.createElement;let root,change,options={};
 const initial=()=>[{id:'A',cards:['a','b','c']},{id:'B',cards:['d','e']},{id:'C',cards:[]}];
 function Board(){
@@ -16,9 +18,9 @@ function Board(){
    else{const from=next.find(l=>l.id===source.droppableId),to=next.find(l=>l.id===destination.droppableId);const [v]=from.cards.splice(source.index,1);to.cards.splice(destination.index,0,v);}
    return next;
   });
- }},h(D.Droppable,{droppableId:'columns',direction:'horizontal',type:'list'},provided=>h('div',{ref:provided.innerRef,...(options.omit?{}:provided.droppableProps),className:'columns'},lists.map((list,index)=>h(D.Draggable,{key:list.id,draggableId:list.id,index},(p,s)=>h('section',{ref:p.innerRef,...p.draggableProps,...p.dragHandleProps,'data-test':'col-'+list.id,className:'column'},
+ }},h(D.Droppable,{droppableId:'columns',direction:'horizontal',type:'list'},provided=>h('div',{ref:provided.innerRef,...(options.omit?{}:provided.droppableProps),className:'columns'},lists.map((list,index)=>h(D.Draggable,{key:list.id,draggableId:list.id,index},(p,s)=>h('section',{ref:p.innerRef,...p.draggableProps,...p.dragHandleProps,'data-test':'col-'+count(list.id),className:'column'},
  h('header',{...p.dragHandleProps,'data-test':'header-'+list.id},list.id,h('button',{onClick:()=>window.clicks++},'Edit column')),
- h('div',{className:'scroll','data-test':'scroll-'+list.id},h(D.Droppable,{droppableId:list.id,type:'card',direction:'vertical',isDropDisabled:list.id==='B'&&disabled},q=>h('div',{ref:q.innerRef,...(options.omit?{}:q.droppableProps),className:'cards','data-test':'list-'+list.id},list.cards.map((card,i)=>h(D.Draggable,{draggableId:card,index:i,key:card,isDragDisabled:options.disabled&&card==='a'},(r,s)=>h('div',{ref:r.innerRef,...r.draggableProps,...r.dragHandleProps,className:'card','data-test':card,'data-dragging':String(s.isDragging)},h('span',null,card),h('button',{'data-test':'button-'+card,onClick:()=>window.clicks++},'Open '+card)))),q.placeholder))),
+ h('div',{className:'scroll','data-test':'scroll-'+list.id},h(D.Droppable,{droppableId:list.id,type:'card',direction:'vertical',isDropDisabled:list.id==='B'&&disabled},q=>h('div',{ref:q.innerRef,...(options.omit?{}:q.droppableProps),className:'cards','data-test':'list-'+list.id},list.cards.map((card,i)=>h(D.Draggable,{draggableId:card,index:i,key:card,isDragDisabled:options.disabled&&card==='a'},(r,s)=>h('div',{ref:r.innerRef,...r.draggableProps,...r.dragHandleProps,className:'card','data-test':count(card),'data-dragging':String(s.isDragging)},h('span',null,card),h('button',{'data-test':'button-'+card,onClick:()=>window.clicks++},'Open '+card)))),q.placeholder))),
  h('button',null,'Add card')))),provided.placeholder,h('button',null,'Add list'))));
 }
 const style=document.createElement('style');style.textContent='body{margin:20px;font:16px sans-serif}.columns{display:flex;align-items:flex-start;gap:12px;width:740px}.column{width:220px;flex-shrink:0;background:#eee;border:1px solid #bbb;box-sizing:border-box}header{height:42px;padding:6px;box-sizing:border-box;display:flex;justify-content:space-between}.scroll{height:180px;overflow:auto}.cards{display:flex;flex-direction:column;gap:8px;min-height:160px;padding:10px;box-sizing:border-box}.card{padding:4px 8px;background:white;border:1px solid black;box-sizing:border-box;min-height:48px;display:flex;flex-direction:column;flex-shrink:0}.card:nth-child(3n){min-height:62px}.card button{height:20px}';document.head.append(style);

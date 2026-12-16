@@ -27,7 +27,7 @@ function visibleRect(node) {
   return r;
 }
 function createStore(id) {
-  const idle = { drag: null, offsets: new Map(), announcement: '', revision: 0 };
+  const idle = { drag: null, zones: new Map(), offsets: new Map(), announcement: '', revision: 0 };
   let state = idle, drag = null, pending = null, frame = null, cleanup = [], clickCleanup = null;
   const listeners = new Set(), items = new Map(), drops = new Map();
   const store = {
@@ -136,17 +136,35 @@ function createStore(id) {
     } catch (error) { const current = drag; drag = null; owners.delete(doc); clear(); if (current) publish(); throw error; }
   }
   function publish(announcement = state.announcement) {
-    const offsets = new Map();
+    // Only the active card observes the pointer. A column's placeholder and
+    // snapshot depend on home/over membership, never on pointer coordinates.
+    const zones = new Map(), offsets = new Map();
+    if (drag) {
+      const home = drag.source.droppableId, over = drag.destination?.droppableId;
+      for (const id of new Set([home, over])) {
+        if (id == null) continue;
+        const prior = state.zones.get(id);
+        zones.set(id, prior && prior.box === drag.box && (prior.destination?.droppableId === id) === (over === id)
+          ? prior : { box: drag.box, margins: drag.margins, draggableId: drag.draggableId,
+            source: drag.source, destination: drag.destination });
+      }
+    }
     if (drag?.destination) {
       const dest = drops.get(drag.destination.droppableId);
       if (dest?.node) {
         const horizontal = dest.props.direction === 'horizontal', css = drag.win.getComputedStyle(dest.node);
         const amount = horizontal ? drag.box.width + drag.margins.left + drag.margins.right + number(css.columnGap)
           : drag.box.height + drag.margins.top + drag.margins.bottom + number(css.rowGap);
-        members(dest.id).forEach((item, i) => { if (i >= drag.destination.index) offsets.set(item.id, horizontal ? { x: amount, y: 0 } : { x: 0, y: amount }); });
+        const x = horizontal ? amount : 0, y = horizontal ? 0 : amount;
+        const offset = { x, y };
+        members(dest.id).forEach((item, i) => {
+          if (i < drag.destination.index) return;
+          const prior = state.offsets.get(item.id);
+          offsets.set(item.id, prior?.x === x && prior.y === y ? prior : offset);
+        });
       }
     }
-    state = { drag: drag ? { ...drag } : null, offsets, announcement, revision: state.revision + 1 }; emit();
+    state = { drag: drag ? { ...drag } : null, zones, offsets, announcement, revision: state.revision + 1 }; emit();
   }
   function updateDestination(destination) {
     if (!drag) return;
@@ -176,11 +194,26 @@ function createStore(id) {
     const oldSlot = horizontal ? drag.box.width + drag.margins.left + drag.margins.right + number(css.columnGap)
       : drag.box.height + drag.margins.top + drag.margins.bottom + number(css.rowGap);
     const sourceIsFixed = dest.id === drag.source.droppableId && drag.win.getComputedStyle(drag.item.node).position === 'fixed';
-    const index = peers.findIndex(item => {
+    const afterPointer = item => {
       const r = baseRect(item.node);
       const restored = sourceIsFixed && item.props.index > drag.source.index ? oldSlot : 0;
       return position <= (horizontal ? r.left + r.width / 2 : r.top + r.height / 2) + restored;
-    });
+    };
+    // The board lays out cards in a single, ordered flex track. Search live
+    // midpoints so scrolling and height changes are visible during the drag.
+    let index;
+    if (css.display === 'flex' && css.flexWrap === 'nowrap' &&
+        css.flexDirection === (horizontal ? 'row' : 'column') &&
+        (!horizontal || css.direction === 'ltr') && css.writingMode === 'horizontal-tb' &&
+        peers.every(item => item.node.parentElement === dest.node)) {
+      let end = peers.length;
+      index = 0;
+      while (index < end) {
+        const middle = (index + end) >>> 1;
+        if (afterPointer(peers[middle])) end = middle;
+        else index = middle + 1;
+      }
+    } else index = peers.findIndex(afterPointer);
     updateDestination({ droppableId: dest.id, index: index < 0 ? peers.length : index });
   }
   function schedule() {

@@ -19,6 +19,19 @@ let server,child,socket,seq=0;const requests=new Map(),exceptions=[],checks=[];
  const pointerStart=async test=>{const p=await geo(test);await mouse('mouseMoved',p);await mouse('mousePressed',p);await mouse('mouseMoved',{x:p.x+7,y:p.y+7});await wait(80);return p;};
  const ended=async()=>{await until('window.results.length===1');await wait(80);return evaluate('window.results[0]');};
  await send('Runtime.enable');await send('Emulation.setFocusEmulationEnabled',{enabled:true});await send('Emulation.setDeviceMetricsOverride',{width:1000,height:750,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port});await until('!!window.mount');
+ if(variant==='vpm'){
+  await evaluate('window.mount()');
+  const start=await pointerStart('a');
+  await evaluate('window.draws={}');
+  for(const dx of [10,13,16]){
+   await mouse('mouseMoved',{x:start.x+dx,y:start.y+7});
+   await evaluate('new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))');
+  }
+  const draws=await evaluate('window.draws');
+  assert.ok(draws.a>=3,JSON.stringify(draws));
+  assert.deepEqual(Object.keys(draws),['a'],JSON.stringify(draws));
+  await press('Escape');await ended();
+ }
  await evaluate('window.mount({strict:true})');await focus('a');await press(' ');await press('ArrowDown');await press(' ');let r=await ended();assert.deepEqual(r.destination,{droppableId:'A',index:1});assert.deepEqual(await evaluate('window.order[0].cards'),['b','a','c']);checks.push('keyboard same-list and StrictMode');
  await evaluate('window.mount()');await focus('a');await press(' ');await press('ArrowRight');await press(' ');r=await ended();assert.equal(r.destination.droppableId,'B');assert.equal(r.type,'card');await until('document.activeElement?.getAttribute("data-test")==="a"');checks.push('keyboard cross-list and focus return');
  await evaluate('window.mount()');await focus('header-A');await press(' ');await press('ArrowRight');await press(' ');r=await ended();assert.deepEqual(r.destination,{droppableId:'columns',index:1});assert.equal(r.type,'list');checks.push('nested column handles');
