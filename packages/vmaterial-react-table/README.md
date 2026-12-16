@@ -60,13 +60,14 @@ end-to-end check. Synthetic equivalents are retained in public CI.
 identical peers, isolated processes, balanced order and identical-source controls.
 They do not measure browser interaction latency or application performance.
 
-Install the [Material React Table 3.2.1 r3 release](https://github.com/VentiMath/vpm/releases/tag/material-react-table-3.2.1-r3)
-under the existing `material-react-table` dependency name. Its internal VPM
-URLs are pinned; no overrides are required. See the
+Install [vmaterial-react-table 3.2.1 r5](https://github.com/VentiMath/vpm/releases/tag/vmaterial-react-table-3.2.1-r5)
+as `vmaterial-react-table` with the shared vmui-material 9.5.0 r4 pins. Its five
+helpers resolve through their pinned release URLs. See the
 [installation recipe](../../docs/INSTALLATION.md#material-react-table).
-Application adoption and its visual acceptance remain separate work. The
-[Table-only release](https://github.com/VentiMath/vpm/releases/tag/table-9.3.1)
-remains available for callers keeping upstream MRT.
+
+Restored search strings are literal, so paths such as `/problems/amc` highlight
+as typed. Grade ranges sort numerically even when the first row has no grade.
+Shift-clicking another column retains the existing sort priority.
 
 ### VPM Material integration
 

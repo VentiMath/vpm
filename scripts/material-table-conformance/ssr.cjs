@@ -73,6 +73,27 @@ for (const api of [control, candidate]) {
     /Custom toolbar/,
   );
 }
+// Persisted filters are plain text, including the leading and trailing path separators.
+const literal = run(candidate, {
+  data: [{ id: "contest", name: "/problems/amc" }],
+  columns: [{ accessorKey: "name", header: "Name" }],
+  initialState: { globalFilter: "/problems/amc" },
+  enableFilterMatchHighlighting: true,
+});
+assert.match(literal, /<mark>\/problems\/amc<\/mark>/);
+const grades = run(candidate, {
+  data: [
+    { id: "missing", name: "Unassigned" },
+    { id: "upper", grade: "10–12" },
+    { id: "middle", grade: "6–8" },
+  ],
+  columns: [
+    { accessorKey: "grade", header: "Grades", sortUndefined: "last" },
+    { accessorKey: "name", header: "Name" },
+  ],
+  initialState: { sorting: [{ id: "grade", desc: false }] },
+});
+assert.match(grades, /6–8.*10–12.*Unassigned/s);
 assert.throws(() => run(candidate, { enableEditing: true }), /outside/);
 assert.throws(
   () =>
@@ -87,5 +108,5 @@ assert.throws(
   /Nested headers/,
 );
 console.log(
-  "Node/Bun SSR: resolved pagination defaults, caller toolbar visibility, sorted pagination, escaped values, empty data and custom toolbar pass both controls; unsupported editing/nesting reject.",
+  "Node/Bun SSR: resolved pagination defaults, caller toolbar visibility, sorted pagination, escaped values, empty data and custom toolbar pass both controls. VPM also checks literal path searches and grade sorting with missing values. Unsupported editing/nesting reject.",
 );
