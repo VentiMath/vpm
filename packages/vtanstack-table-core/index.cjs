@@ -446,15 +446,29 @@ function build(options, legacy) {
             "string"
               ? "asc"
               : "desc";
+          // Optional columns often begin with a blank or an 'All' label.
+          // Inspect values once per filtered model, outside the comparator.
+          let inferredRows, inferredFn;
           c.getAutoSortingFn = c.getAutoSortFn = () => {
-            const value = table.getCoreRowModel().flatRows[0]?.getValue(id);
-            return value instanceof Date
-              ? sortFns.datetime
-              : typeof value === "string"
-                ? /\d/.test(value)
-                  ? sortFns.alphanumeric
-                  : sortFns.text
-                : sortFns.basic;
+            const rows = table.getFilteredRowModel().flatRows;
+            if (inferredRows === rows) return inferredFn;
+            let fn = sortFns.basic;
+            for (const row of rows) {
+              const value = row.getValue(id);
+              if (value == null || value === "") continue;
+              if (value instanceof Date) {
+                fn = sortFns.datetime;
+                break;
+              }
+              if (typeof value !== "string") break;
+              if (/\d/.test(value)) {
+                fn = sortFns.alphanumeric;
+                break;
+              }
+              fn = sortFns.text;
+            }
+            inferredRows = rows;
+            return (inferredFn = fn);
           };
           c.getSortingFn = c.getSortFn = () => {
             const value = columnDef.sortFn ?? columnDef.sortingFn;
@@ -498,11 +512,10 @@ function build(options, legacy) {
                   ? "desc"
                   : "asc";
             writeSlice("sorting", (old) => {
-              const next =
-                multi && c.getCanMultiSort()
-                  ? old.filter((x) => x.id !== id)
-                  : [];
-              if (order) next.push({ id, desc: order === "desc" });
+              const next = multi && c.getCanMultiSort() ? old.slice() : [];
+              const index = next.findIndex((rule) => rule.id === id);
+              if (order) next[index < 0 ? next.length : index] = { id, desc: order === "desc" };
+              else if (index >= 0) next.splice(index, 1);
               return next.slice(
                 -(
                   table.options.maxMultiSortColCount ?? Number.MAX_SAFE_INTEGER

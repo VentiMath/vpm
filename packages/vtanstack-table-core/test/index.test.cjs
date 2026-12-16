@@ -167,3 +167,23 @@ test("explicit first/last ordering keeps multiple absent values stable", () => {
       );
     }
 });
+
+test("grade ranges sort numerically after missing or nonnumeric grades", () => {
+  const t = make({
+    columns: [{ accessorKey: "grade", sortUndefined: "last" }],
+    data: [{}, { grade: "10–12" }, { grade: "6–8" }],
+  });
+  const values = () => t.getRowModel().rows.map(r => r.getValue("grade"));
+  t.setSorting([{ id: "grade", desc: false }]);
+  assert.deepEqual(values(), ["6–8", "10–12", undefined]);
+  t.setOptions(o => ({ ...o, data: [{ grade: "All" }, { grade: "10–12" }, { grade: "6–8" }] }));
+  assert.ok(values().indexOf("6–8") < values().indexOf("10–12"));
+  t.setOptions(o => ({ ...o, data: [{ grade: 11 }, { grade: 5 }] }));
+  assert.deepEqual(values(), [5, 11]);
+});
+test("shift toggling an existing sort retains its priority", () => {
+  const t = make();
+  t.setSorting([{ id: "name", desc: false }, { id: "price", desc: true }]);
+  t.getColumn("name").toggleSorting(true, true);
+  assert.deepEqual(t.getState().sorting, [{ id: "name", desc: true }, { id: "price", desc: true }]);
+});
