@@ -1,0 +1,18 @@
+{
+  "name": "vmobile-detect",
+  "version": "1.4.5",
+  "description": "Offline mobile browser classification for choosing scroll behavior",
+  "type": "commonjs",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "index.d.ts", "LICENSE", "PROVENANCE.json", "README.md"],
+  "sideEffects": false,
+  "engines": { "node": ">=24" },
+  "vpm": { "platform": "browser" },
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/VentiMath/vpm.git", "directory": "packages/vmobile-detect" }
+}
