@@ -51,6 +51,14 @@ function layoutInner(ast,options={}){
  const child=(a,extra={})=>layout(a,{display,font,bold,...extra});
  switch(ast.kind){
   case 'symbol':{
+   if(['≪','≫','∝'].includes(ast.text)){
+    // Stroke the three relations missing from the compact outline set.
+    const path=ast.text==='∝'?'M .89 -.44 C .56 -.7 .48 .13 .19 -.03 C -.01 -.14 .08 -.56 .3 -.47 C .53 -.4 .62 .13 .89 -.05':
+     ast.text==='≪'?'M .57 -.53 L .09 -.25 L .57 .03 M .92 -.53 L .44 -.25 L .92 .03':
+     'M .08 -.53 L .56 -.25 L .08 .03 M .43 -.53 L .91 -.25 L .43 .03';
+    const ink=E('path',{d:path,fill:'none',stroke:'currentColor',strokeWidth:bold?'.08':'.055'});
+    return box(1,.57,.07,selectable?selectable(ink,options.selectionText||ast.text,1,.57,.07):ink,E('mo',null,T(ast.text)));
+   }
    const style=font||((/^[a-zA-Zα-ωϕϵϑς]$/u.test(ast.text))?'italic':'normal');
    const b=glyph(ast.text,ast.large&&display&&!bold?'-largeop':weight(style),options.selectionText||ast.text);
    const identifier=ast.class==='ord'&&/^[\p{L}]$/u.test(ast.text);
@@ -121,9 +129,28 @@ function layoutInner(ast,options={}){
     for(let i=0;i<boxes.length;i++){if(i)y+=Math.max(.2,boxes[i-1].d)+.4+Math.max(.7,boxes[i].h)+(gaps[i-1]||0);svg=A(svg,move(boxes[i],0,y));h=Math.max(h,Math.max(.7,boxes[i].h)-y);d=Math.max(d,y+Math.max(.2,boxes[i].d));}
     return box(w,h,d,svg,E('mtable',{columnalign:'left'},boxes.map(b=>E('mtr',null,E('mtd',null,b.mml)))));
    }
-   const boxes=ast.children.map(a=>child(a));let w=0,h=0,d=0,svg=S(),mml=S();
+   const boxes=ast.children.map(a=>a.kind==='middle'?null:child(a));
+   if(boxes.includes(null)){
+    const span={h:0,d:0};
+    for(const b of boxes)if(b){span.h=Math.max(span.h,b.h);span.d=Math.max(span.d,b.d);}
+    for(const [i,b] of boxes.entries())if(!b){
+     const c=ast.children[i].text,mark=fence(c,span);
+     mark.mml=E('mo',{stretchy:'true'},T(c==='.'?'':c));boxes[i]=mark;
+    }
+   }
+  let w=0,h=0,d=0,svg=S(),mml=S();
    const type=a=>a.kind==='scripts'?type(a.base):a.class||(a.operator||a.kind==='operator'?'op':'ord');
-   const types=ast.children.map(type);for(let i=0;i<types.length;i++)if(types[i]==='bin'&&(!i||['bin','rel','open'].includes(types[i-1])||i===types.length-1||['rel','close','punct'].includes(types[i+1])))types[i]='ord';
+   const types=ast.children.map(type);
+   // Classify signs by neighbouring atoms. Explicit glue has width, but
+   // cannot supply an operand or change a unary sign into subtraction.
+   let previous=-1;
+   for(let i=0;i<types.length;i++){
+    if(ast.children[i].kind==='space')continue;
+    if(types[previous]==='bin'&&['rel','close','punct'].includes(types[i]))types[previous]='ord';
+    if(types[i]==='bin'&&(previous<0||['bin','rel','open','punct','op'].includes(types[previous])))types[i]='ord';
+    previous=i;
+   }
+   if(types[previous]==='bin')types[previous]='ord';
    for(let i=0;i<boxes.length;i++){
     const b=boxes[i],left=types[i-1],right=types[i];let space=0;
     if(ast.kind!=='textrow'&&i&&left!=='open'&&right!=='close')space=left==='rel'||right==='rel'?.278:left==='bin'||right==='bin'?.222:left==='punct'||left==='op'||right==='op'?.167:0;
@@ -169,6 +196,10 @@ function layoutInner(ast,options={}){
   case 'color':{const b=child(ast.body);b.svg=E('g',{color:ast.color},b.svg);b.mml=E('mstyle',{mathcolor:ast.color},b.mml);return b;}
   case 'decoration':{
    const b=child(ast.body),style=ast.style;
+   if(style==='dot'){
+    const w=Math.max(b.w,.16);
+    return box(w,b.h+.23,b.d,[move(b,(w-b.w)/2),E('ellipse',{cx:n(w/2),cy:n(-b.h-.16),rx:'.065',ry:'.065'})],E('mover',{accent:'true'},b.mml,E('mo',null,T('˙'))));
+   }
    if(style==='cancel')return box(b.w,b.h+.025,b.d+.025,[b.svg,E('path',{d:`M 0 ${n(b.d)} L ${n(b.w)} ${n(-b.h)}`,fill:'none',stroke:'currentColor',strokeWidth:'.05'})],E('menclose',{notation:'updiagonalstrike'},b.mml));
    if(style==='tilde'||style==='widetilde'){
     const w=Math.max(b.w,.35),y=-b.h-.14;
@@ -193,12 +224,14 @@ function layoutInner(ast,options={}){
   case 'table':{
    const tags=ast.rowTags?.map(tag=>{if(!tag)return null;const b=child(tag.body),label=tag.star?b:joinTag(b);if(semantic)label.svg=semantic({kind:'tabletag'},label.svg);return label;});
    const tagWidth=tags?.some(Boolean)?1+Math.max(...tags.map(b=>b?.w||0)):0;
+   const paired=ast.name==='split'||ast.name.startsWith('align');
+   const full=paired||/^(gather|equation)/.test(ast.name);
    const cols=ast.align.length,widths=Array(cols).fill(0),heights=[],depths=[],rows=[];
    for(const [r,row] of ast.rows.entries()){
     let col=0;heights[r]=.7;depths[r]=.2;rows[r]=[];
     for(const entry of row){
      const span=entry.kind==='row'&&entry.children.length===1&&entry.children[0].kind==='multicolumn'?entry.children[0]:null;
-     const b=child(span?span.body:entry,{display:false}),count=span?span.span:1;
+     const b=child(span?span.body:entry,{display:full}),count=span?span.span:1;
      if(semantic)b.svg=semantic({kind:'cell',row:r,col,count},b.svg);
      if(col+count>cols)throw new VlxError('TEX','Too many array cells');
      rows[r].push({b,col,count,spec:span?.spec,align:span?span.spec.match(/[lcr]/)[0]:ast.align[col]});
@@ -206,7 +239,7 @@ function layoutInner(ast,options={}){
     }
    }
    if(tags)for(let r=0;r<rows.length;r++)if(tags[r]){heights[r]=Math.max(heights[r],tags[r].h);depths[r]=Math.max(depths[r],tags[r].d);}
-   const gap=/^align/.test(ast.name)?.35:.7,pad=.3,gaps=Array.from({length:cols+1},(_,c)=>ast.gaps?.[c]??(c===0||c===cols?pad:gap)),rowAfter=rows.map((_,r)=>ast.rowAfter?.[r]||0);
+   const gap=paired?.35:.7,pad=.3,gaps=Array.from({length:cols+1},(_,c)=>ast.gaps?.[c]??(c===0||c===cols?pad:paired&&c%2===0?2:gap)),rowAfter=rows.map((_,r)=>ast.rowAfter?.[r]||0);
    const between=(col,count)=>gaps.slice(col+1,col+count).reduce((a,b)=>a+b,0);
    for(const row of rows)for(const {b,col,count}of row)if(count>1){const available=widths.slice(col,col+count).reduce((a,b)=>a+b,0)+between(col,count);if(b.w>available){const extra=(b.w-available)/count;for(let c=col;c<col+count;c++)widths[c]+=extra;}}
    const positions=[gaps[0]];for(let c=0;c<cols;c++)positions.push(positions[c]+widths[c]+gaps[c+1]);
@@ -232,7 +265,7 @@ function layoutInner(ast,options={}){
      svg=A(svg,E('path',{d:`M ${n(x)} ${n(boundaries[r])} V ${n(boundaries[r+1])}`,fill:'none',stroke:'currentColor',strokeWidth:'.06',...(char===':'?{strokeDasharray:'.14 .14',strokeDashoffset:n(boundaries[r]-top)}:{})}));
     }
    }
-   const b=box(totalW+tagWidth,-top,top+totalH,svg,E('mtable',{columnspacing:gaps.slice(1,cols).map(x=>n(x)+'em').join(' '),rowspacing:rowAfter.slice(0,-1).map(x=>n(.3+x)+'em').join(' '),columnalign:ast.align.map(x=>({l:'left',r:'right',c:'center'}[x])).join(' ')},mml));
+   const b=box(totalW+tagWidth,-top,top+totalH,svg,E('mtable',{...(full?{displaystyle:'true'}:{}),columnspacing:gaps.slice(1,cols).map(x=>n(x)+'em').join(' '),rowspacing:rowAfter.slice(0,-1).map(x=>n(.3+x)+'em').join(' '),columnalign:ast.align.map(x=>({l:'left',r:'right',c:'center'}[x])).join(' ')},mml));
    const delim={pmatrix:['(',')'],bmatrix:['[',']'],Bmatrix:['{','}'],vmatrix:['|','|'],Vmatrix:['‖','‖'],cases:['{','.']}[ast.name];
    if(!delim){if(ast.name==='smallmatrix')return box(b.w*.7,b.h*.7,b.d*.7,move(b,0,0,.7),E('mstyle',{scriptlevel:1},b.mml));return b;}
    const l=fence(delim[0],b),r=fence(delim[1],b);return box(l.w+b.w+r.w,Math.max(b.h,l.h,r.h),Math.max(b.d,l.d,r.d),[l.svg,move(b,l.w),move(r,l.w+b.w)],E('mrow',null,E('mo',null,T(delim[0])),b.mml,E('mo',null,T(delim[1]==='.'?'':delim[1]))));

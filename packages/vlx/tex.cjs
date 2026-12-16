@@ -4,17 +4,18 @@ const symbols={alpha:'α',beta:'β',gamma:'γ',delta:'δ',epsilon:'ϵ',varepsilo
 Object.assign(symbols,{cong:'≅',sim:'∼',simeq:'≃',nmid:'∤',nparallel:'∦',leqslant:'⩽',geqslant:'⩾',nsim:'≁',ncong:'≇',dots:'…',triangle:'△',ell:'ℓ',leqq:'≦',geqq:'≧',colon:':',bullet:'•',varnothing:'∅',mapsto:'↦',iff:'⇔',Longrightarrow:'⟹',Longleftrightarrow:'⟺',lnot:'¬',mid:'∣',subsetneq:'⊊',setminus:'∖','|':'‖'});
 Object.assign(symbols,{o:'ø',O:'Ø',yen:'¥',S:'§',blacksquare:'■',Im:'ℑ',Re:'ℜ',odot:'⊙',star:'⋆',diamond:'⋄',bigtriangleup:'△',otimes:'⊗',oplus:'⊕',square:'□',Box:'□',Diamond:'◇',blacklozenge:'⧫',diamondsuit:'♢',heartsuit:'♡',measuredangle:'∡',bot:'⊥',top:'⊤',dagger:'†',longrightarrow:'⟶',longleftarrow:'⟵',longmapsto:'⟼',backslash:'\\',wedge:'∧',vee:'∨',ast:'∗',bigcirc:'◯',bigstar:'★',boxdot:'⊡',vdash:'⊢',ni:'∋',varDelta:'Δ',lt:'<',gt:'>',natural:'♮',sharp:'♯',flat:'♭',downarrow:'↓',uparrow:'↑',frown:'⌢',dotsc:'…',dotsb:'⋯',lbrace:'{',rbrace:'}',lbrack:'[',rbrack:']',lvert:'|',rvert:'|',lVert:'‖',rVert:'‖'});
 // Prefer dedicated negated glyphs; other single symbols use an explicit strike.
+Object.assign(symbols,{ll:'≪',gg:'≫',propto:'∝'});
 const negated={'=':'≠','∼':'≁','≃':'≄','≅':'≇','≈':'≉','≡':'≢','∈':'∉','∣':'∤','∥':'∦','≤':'≰','≥':'≱','<':'≮','>':'≯','⊂':'⊄','⊃':'⊅','⊆':'⊈','⊇':'⊉','→':'↛','←':'↚','↔':'↮','⇒':'⇏','⇐':'⇍','⇔':'⇎'};
 const fonts={mathrm:'normal',mathit:'italic',mathbf:'bold',mathbb:'double-struck',mathcal:'calligraphic',mathscr:'script',mathsf:'sans-serif',mathtt:'monospace'};
 const functions='sin cos tan sec csc cot sinh cosh tanh log ln exp min max lim limsup liminf sup inf gcd det deg ker arg dim arcsin arccos arctan'.split(' ');
-const decorations='boxed underline overline overarc arc overgroup bar vec tilde widetilde cancel overrightarrow overleftarrow overleftrightarrow hat widehat underbrace overbrace'.split(' ');
-const classify=c=>/[=<>≤≥≠≈≡∈∉⊂⊆⊃⊇→←↔⇒⇐⇔⊥∥≅∼≃∣∤∦⩽⩾≁≄≇≉≢≰≱≮≯⊄⊅⊈⊉↛↚↮⇏⇍⇎≦≧↦⟹⟺⊊⊢∋⟶⟵⟼]/u.test(c)?'rel':/[+−×÷±∓⋅∪∩∧∨⊙⋆⋄△⊗⊕⊡◯∗]/u.test(c)?'bin':/[([{⟨⌈⌊]/u.test(c)?'open':/[)\]}⟩⌉⌋]/u.test(c)?'close':/[,;:]/.test(c)?'punct':'ord';
+const decorations='dot boxed underline overline overarc arc overgroup bar vec tilde widetilde cancel overrightarrow overleftarrow overleftrightarrow hat widehat underbrace overbrace'.split(' ');
+const classify=c=>/[:≪≫∝=<>≤≥≠≈≡∈∉⊂⊆⊃⊇→←↔⇒⇐⇔⊥∥≅∼≃∣∤∦⩽⩾≁≄≇≉≢≰≱≮≯⊄⊅⊈⊉↛↚↮⇏⇍⇎≦≧↦⟹⟺⊊⊢∋⟶⟵⟼]/u.test(c)?'rel':/[+−×÷±∓⋅∪∩∧∨⊙⋆⋄△⊗⊕⊡◯∗∖∘]/u.test(c)?'bin':/[([{⟨⌈⌊]/u.test(c)?'open':/[)\]}⟩⌉⌋]/u.test(c)?'close':/[,;:]/.test(c)?'punct':'ord';
 function parseMath(source,options={}){
  if(typeof source!=='string')throw new TypeError('TeX must be a string');
  if(source.length>16384)throw new VlxError('LIMIT','At most 16384 TeX characters are supported');
  // Reject damaged string escapes before whitespace handling can hide them.
  if(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(source))throw new VlxError('TEX','Unexpected control character in TeX');
- source=require('./macros.cjs').expand(source,new Set([...(options.equations?['label','ref','eqref','notag','nonumber']:[]),...Object.keys(symbols),...Object.keys(fonts),...functions,...decorations,...'newline mathbin mathrel mathord mathopen mathclose mathpunct mathinner cal Bbb textrm textcircled cfrac choose stackrel overset underset rule boldsymbol char Im Re bigoplus bigotimes not phantom hphantom vphantom binom dbinom tbinom textit textsl textbf texttt textsc emph vspace pmod bmod mod implies bigwedge bigvee bigcup bigcap iint iiint tt rm bf it displaystyle textstyle scriptstyle scriptscriptstyle multicolumn over tag hspace makebox limits nolimits big bigl bigr bigm Big Bigl Bigr Bigm bigg biggl biggr biggm Bigg Biggl Biggr Biggm substack frac dfrac tfrac sqrt left right begin end text mbox operatorname mathrm mathit mathbf mathbb boxed underline overline overarc arc color textcolor enclose sum prod int sin cos tan log ln exp min max lim arcsin arccos arctan quad qquad'.split(' ')]));
+ source=require('./macros.cjs').expand(source,new Set([...(options.equations?['label','ref','eqref','notag','nonumber']:[]),...Object.keys(symbols),...Object.keys(fonts),...functions,...decorations,...'newline mathbin mathrel mathord mathopen mathclose mathpunct mathinner cal Bbb textrm textcircled cfrac choose stackrel overset underset rule boldsymbol char Im Re bigoplus bigotimes not phantom hphantom vphantom binom dbinom tbinom textit textsl textbf texttt textsc emph vspace pmod bmod mod implies bigwedge bigvee bigcup bigcap iint iiint tt rm bf it displaystyle textstyle scriptstyle scriptscriptstyle multicolumn over tag hspace makebox limits nolimits big bigl bigr bigm Big Bigl Bigr Bigm bigg biggl biggr biggm Bigg Biggl Biggr Biggm substack frac dfrac tfrac sqrt left middle right begin end text mbox operatorname mathrm mathit mathbf mathbb boxed underline overline overarc arc color textcolor enclose sum prod int sin cos tan log ln exp min max lim arcsin arccos arctan quad qquad'.split(' ')]));
  let i=0,count=0,depth=0,activeStop=()=>false;
  const fail=message=>{throw new VlxError('TEX',message,{start:i})};
  const node=value=>{if(++count>4096)throw new VlxError('LIMIT','Expression has too many nodes');return value};
@@ -22,15 +23,16 @@ function parseMath(source,options={}){
  function word(){i++;const match=/^[a-zA-Z]+/.exec(source.slice(i));if(match){i+=match[0].length;return match[0]}return source[i++]||'';}
  function raw(){skip();if(source[i]!=='{')fail('Expected a braced argument');const start=++i;let nesting=1;while(i<source.length){const c=source[i++];if(c==='\\'){i++;continue;}if(c==='{')nesting++;if(c==='}'&&!--nesting)return source.slice(start,i-1);}fail('Unclosed argument');}
  function group(){skip();if(++depth>64)throw new VlxError('LIMIT','Expression nesting exceeds 64 levels');try{if(source[i]!=='{')return atom(true);i++;const result=row(()=>source[i]==='}');if(source[i]!=='}')fail('Unclosed group');i++;return result;}finally{depth--;}}
- function delimiter(){skip();let c=source[i++];if(c==='\\'){i--;const name=word();c=symbols[name]||({'{':'{','}':'}','|':'‖'}[name]);}if(!c||!'()[]{}|‖⟨⟩⌈⌉⌊⌋.'.includes(c))fail('Unsupported delimiter');return c;}
+ function delimiter(){skip();let c=source[i++];if(c==='\\'){i--;const name=word();c=symbols[name]||({'{':'{','}':'}','|':'‖'}[name]);}if(c==='<')c='⟨';if(c==='>')c='⟩';if(!c||!'()[]{}|‖⟨⟩⌈⌉⌊⌋.'.includes(c))fail('Unsupported delimiter');return c;}
  function dimension(value){
   const m=/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*(em|ex|pt|mm|cm|in)$/.exec(value.trim());
   if(!m)fail('Unsupported dimension');const result=Number(m[1])*{em:1,ex:.43,pt:.1,mm:.28452756,cm:2.8452756,in:7.227}[m[2]];
   if(Math.abs(result)>64)throw new VlxError('LIMIT','Dimension exceeds 64em');return result;
  }
  function bracket(){skip();if(source[i]!=='[')return;const start=++i;while(i<source.length&&source[i]!==']')i++;if(source[i]!==']')fail('Unclosed optional argument');return source.slice(start,i++);}
+ function endFence(){return /^\\right(?![a-zA-Z])/.test(source.slice(i));}
  function table(name){
-  const supported=['array','tabular','matrix','pmatrix','bmatrix','Bmatrix','vmatrix','Vmatrix','aligned','align','align*','gathered','gather','gather*','equation','equation*','smallmatrix','cases'];if(!supported.includes(name))fail('Unsupported environment '+name);
+  const supported=['array','tabular','matrix','pmatrix','bmatrix','Bmatrix','vmatrix','Vmatrix','split','aligned','align','align*','gathered','gather','gather*','equation','equation*','smallmatrix','cases'];if(!supported.includes(name))fail('Unsupported environment '+name);
   skip();let spec=['array','tabular'].includes(name)?(source[i]==='{'?raw():source[i++]||''):'';
   const gaps={};let plain='',column=0;
   for(let k=0;k<spec.length;){
@@ -54,14 +56,21 @@ function parseMath(source,options={}){
    if(i>=source.length)fail('Unclosed environment '+name);
    cells.push(row(()=>source[i]==='&'||source.startsWith('\\\\',i)||source.startsWith('\\end',i)));
    if(source[i]==='&'){i++;continue;}
-   if(source.startsWith('\\\\',i)){i+=2;rows.push(cells);cells=[];continue;}
+   if(source.startsWith('\\\\',i)){i+=2;
+    const spacing=bracket();
+    if(spacing!==undefined){
+     const gap=(rowAfter[rows.length]||0)+dimension(spacing);
+     if(gap>64||gap<-.3)throw new VlxError('LIMIT','Row spacing would overlap cells or exceed 64em');
+     rowAfter[rows.length]=gap;
+    }
+    rows.push(cells);cells=[];continue;}
    if(!source.startsWith('\\end',i))fail('Expected an array separator');
   }
   if(!rows.length)fail('Empty arrays are not supported');
   const spanOf=cell=>cell.kind==='row'&&cell.children.length===1&&cell.children[0].kind==='multicolumn'?cell.children[0].span:1;
   const columns=Math.max(...rows.map(r=>r.reduce((n,cell)=>n+spanOf(cell),0)));if(columns>32||rows.length>128)throw new VlxError('LIMIT','Array is too large');
   if(spec.replace(/[^lcr]/g,'').length!==columns&&['array','tabular'].includes(name))fail('Array cells must match the column specification');
-  const align=spec?spec.replace(/[^lcr]/g,'').split(''):Array.from({length:columns},(_,c)=>/^align/.test(name)?(c%2?'l':'r'):name==='cases'?'l':'c');
+  const align=spec?spec.replace(/[^lcr]/g,'').split(''):Array.from({length:columns},(_,c)=>name==='split'||/^align/.test(name)?(c%2?'l':'r'):name==='cases'?'l':'c');
   if(rows.some(r=>r.length>columns))fail('Too many array cells');
   return node({kind:'table',name,rows,align,spec,rules,gaps,rowAfter});
  }
@@ -85,7 +94,7 @@ function parseMath(source,options={}){
    if(command==='Bbb')return node({kind:'font',font:'mathbb',body:group()});
    // AMS implication includes thick spaces on both sides of the relation.
    if(command==='implies')return node({kind:'symbol',text:'⟹',class:'rel',padding:.278});
-   if(Object.hasOwn(symbols,command))return node({kind:'symbol',text:symbols[command],class:classify(symbols[command])});
+   if(Object.hasOwn(symbols,command))return node({kind:'symbol',text:symbols[command],class:command==='colon'?'punct':classify(symbols[command])});
    if(command==='not'){
     let body=group();while(body.kind==='row'&&body.children.length===1)body=body.children[0];
     if(body.kind!=='symbol')fail('Negation requires a single mathematical symbol');
@@ -95,7 +104,8 @@ function parseMath(source,options={}){
    if(['binom','dbinom','tbinom'].includes(command))return node({kind:'binomial',numerator:group(),denominator:group(),style:command});
    if(['frac','dfrac','tfrac','cfrac'].includes(command))return node({kind:'fraction',numerator:group(),denominator:group(),style:command});
    if(command==='sqrt'){skip();let index;if(source[i]==='['){i++;index=row(()=>source[i]===']');if(source[i]!==']')fail('Unclosed root index');i++;}return node({kind:'root',body:group(),index});}
-   if(command==='left'){const left=delimiter();const body=row(()=>source.startsWith('\\right',i));if(!source.startsWith('\\right',i))fail('Missing right delimiter');i+=6;return node({kind:'fenced',left,right:delimiter(),body});}
+   if(command==='middle'&&activeStop===endFence)return node({kind:'middle',text:delimiter(),class:'rel'});
+   if(command==='left'){const left=delimiter();const body=row(endFence);if(!endFence())fail('Missing right delimiter');i+=6;return node({kind:'fenced',left,right:delimiter(),body});}
    if(command==='begin')return table(raw());
    if(command==='hspace')return node({kind:'space',width:dimension(raw())});
    if(command==='makebox'){const width=bracket(),align=width===undefined?'c':bracket()||'c';if(!['l','c','r'].includes(align))fail('Unsupported box alignment');return node({kind:'fixedbox',width:width===undefined?undefined:dimension(width),align,body:textGroup()});}

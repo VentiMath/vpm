@@ -59,6 +59,12 @@ test('all historical outline geometry and semantics remain identical with a sele
   for(const f of ['width','height','baseline'])assert.equal(r[f],c[f],c.name+' '+f);
   for(const f of ['svg','mathml','html']){
    host.innerHTML=r[f];host.querySelectorAll('.vlx-select').forEach(e=>e.remove());host.querySelectorAll('[data-vlx-tex]').forEach(e=>e.replaceWith(...e.childNodes));
+   // The r6 aligned control predates explicit display style in MathML.
+   if(['aligned','align environment'].includes(c.name)&&f!=='svg'){
+    const table=host.querySelector('mtable');
+    assert.equal(table.getAttribute('displaystyle'),'true');
+    table.removeAttribute('displaystyle');
+   }
    assert.equal(digest(canonical(host.firstElementChild)),c[f],c.name+' '+f);
   }
  }}finally{dom.window.close()}

@@ -466,3 +466,12 @@ limits. Live-scene integration and physical-device acceptance remain separate.
 VLX and the handwritten-page caller share the independent `vresvg` engine.
 PNG APIs retain their `VlxError` contract. Release archives pin all VPM runtime
 dependencies; earlier archives are immutable.
+
+### Equation layout
+
+Equation, alignment, gather and split cells use display math. Matrix and array
+cells keep text style. A row separator can carry an optional length such as
+`\\[4pt]`. Extra spacing is bounded to 64 em and negative adjustments may
+remove at most the standard 0.3 em gap. Alignment pairs have a 2 em gutter.
+The parser recognizes `\middle` within a paired fence, angle delimiters,
+`\dot`, `\ll`, `\gg` and `\propto`.
