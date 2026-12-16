@@ -1,68 +1,49 @@
 'use strict';
-const { Buffer } = require('node:buffer');
-const { finished } = require('node:stream');
 
-function transformOptions(options) {
-  const copy = { ...options };
-  // This option selects the codec's endianness, not Node's input-string codec.
-  delete copy.defaultEncoding;
-  return copy;
-}
-
-function collect(stream, callback, binary) {
-  if (typeof callback !== 'function') throw new TypeError('collect requires a callback');
+function collect(done) {
+  if (typeof done !== 'function') throw new TypeError('Expected a callback');
   const chunks = [];
-  const onData = chunk => chunks.push(chunk);
-  const cleanup = finished(stream, { readable: true, writable: false }, error => {
-    cleanup();
-    stream.removeListener('data', onData);
-    if (error) { chunks.length = 0; callback(error); return; }
-    let output;
-    try { output = binary ? Buffer.concat(chunks) : chunks.join(''); }
-    catch (failure) { callback(failure); return; }
-    callback(null, output);
-  });
-  stream.on('data', onData);
-  return stream;
+  const data = value => chunks.push(value);
+  const end = () => finish(null);
+  const closed = () => finish(new Error('Conversion stream closed before end'));
+  const finish = error => {
+    this.off('data', data).off('error', finish).off('end', end).off('close', closed);
+    if (error) done(error);
+    else done(null, this.decoding ? chunks.join('') : Buffer.concat(chunks));
+  };
+  return this.once('end', end).once('close', closed).once('error', finish).on('data', data);
 }
 
-module.exports = function (streamModule) {
-  class IconvLiteEncoderStream extends streamModule.Transform {
-    constructor(conv, options) {
-      super({ ...transformOptions(options), decodeStrings: false, encoding: undefined });
-      this.conv = conv;
-    }
-    _transform(chunk, encoding, done) {
-      if (typeof chunk !== 'string') return done(new TypeError('Iconv encoding stream needs strings as its input.'));
-      try { const output = this.conv.write(chunk); if (output?.length) this.push(output); }
-      catch (error) { done(error); return; }
-      done();
-    }
-    _flush(done) {
-      try { const output = this.conv.end(); if (output?.length) this.push(output); }
-      catch (error) { done(error); return; }
-      done();
-    }
-    collect(callback) { return collect(this, callback, true); }
+module.exports = function enable(api, { Transform }) {
+  function conversion(decoding) {
+    return class Conversion extends Transform {
+      constructor(codec, options) {
+        const config = {...options};
+        delete config.encoding;
+        delete config.defaultEncoding;
+        if (!decoding) config.decodeStrings = false;
+        super(config);
+        this.codec = codec;
+        this.decoding = decoding;
+        if (decoding) this.setEncoding('utf8');
+      }
+      _transform(value, _, next) {
+        if (decoding ? !(value instanceof Uint8Array) : typeof value !== 'string') {
+          return next(new TypeError(decoding ? 'Iconv decoding stream needs buffers as its input' : 'Iconv encoding stream needs strings as its input'));
+        }
+        let result;
+        try { result = this.codec.write(value); } catch (e) { return next(e); }
+        next(null, result);
+      }
+      _flush(next) {
+        let tail;
+        try { tail = this.codec.end(); } catch (e) { return next(e); }
+        next(null, tail);
+      }
+      collect(callback) { return collect.call(this, callback); }
+    };
   }
-  class IconvLiteDecoderStream extends streamModule.Transform {
-    constructor(conv, options) {
-      super({ ...transformOptions(options), encoding: 'utf8' });
-      this.conv = conv;
-      this.encoding = 'utf8';
-    }
-    _transform(chunk, encoding, done) {
-      if (!(chunk instanceof Uint8Array)) return done(new TypeError('Iconv decoding stream needs buffers as its input.'));
-      try { const output = this.conv.write(chunk); if (output?.length) this.push(output, 'utf8'); }
-      catch (error) { done(error); return; }
-      done();
-    }
-    _flush(done) {
-      try { const output = this.conv.end(); if (output?.length) this.push(output, 'utf8'); }
-      catch (error) { done(error); return; }
-      done();
-    }
-    collect(callback) { return collect(this, callback, false); }
-  }
-  return { IconvLiteEncoderStream, IconvLiteDecoderStream };
+  api.IconvLiteEncoderStream = conversion(false);
+  api.IconvLiteDecoderStream = conversion(true);
+  api.supportsStreams = true;
 };

@@ -214,3 +214,9 @@ passed 1,261 cases on Node and 1,255 on Bun with six pending and no failures.
 The installed Express and body-parser copies must resolve the same `vqs`.
 Run its query, serialization and TypeScript checks against that installed
 package, including encoded bracket assignments and sparse conflicts.
+
+## Request character decoding
+
+Resolve `viconv-lite` from the installed body-parser and raw-body packages.
+Require one shared implementation and test the archive against all public
+encoding names and the type consumers. Source fixtures stay in the test tree.

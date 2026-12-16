@@ -5,7 +5,8 @@ const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { Readable } = require('node:stream');
-const iconv = require('..');
+const entry = process.env.VPM_ICONV_ENTRY || path.resolve(__dirname, '..');
+const iconv = require(entry);
 const upstream = require('./upstream.cjs');
 upstream.getCodec('utf8');
 const names = Object.keys(upstream.encodings).filter(name => !name.startsWith('_') && upstream.encodingExists(name));
@@ -27,8 +28,8 @@ function collect(stream, chunks) {
 }
 
 test('upstream fixtures and every retained data table have verified provenance', () => {
-  const root = path.join(__dirname, '..');
-  const provenance = require('../PROVENANCE.json');
+  const root = entry;
+  const provenance = require(path.join(entry, 'PROVENANCE.json'));
   const baseline = require('./fixtures/UPSTREAM.json');
   for (const [file, digest] of Object.entries(baseline.files)) {
     assert.equal(createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'fixtures', file))).digest('hex'), digest, file);
@@ -38,7 +39,7 @@ test('upstream fixtures and every retained data table have verified provenance',
     assert.equal(digest, record.sha256, file);
     if (file.startsWith('encodings/tables/') || /(?:-data(?:-generated)?\.js|types\/encodings\.d\.ts)$/.test(file)) assert.equal(digest, record.upstreamSha256, file);
   }
-  assert.equal(require('../package.json').dependencies, undefined);
+  assert.equal(require(path.join(entry, 'package.json')).dependencies, undefined);
 });
 
 test('every supported upstream encoding and alias preserves ordinary conversions', () => {
@@ -72,7 +73,13 @@ test('multibyte tables agree for a corpus containing every pair of bytes', () =>
   const bytes = Buffer.alloc(65536 * 2);
   for (let i = 0; i < 65536; i++) { bytes[i * 2] = i >> 8; bytes[i * 2 + 1] = i & 255; }
   for (const encoding of ['shiftjis', 'eucjp', 'gbk', 'gb18030', 'cp949', 'cp950', 'big5hkscs']) {
-    assert.equal(iconv.decode(bytes, encoding), upstream.decode(bytes, encoding), encoding);
+    const reference = upstream.decode(bytes, encoding);
+    if (encoding === 'gb18030') {
+      // Four-byte pointers above U+10FFFF produce two low surrogates upstream.
+      const invalid = /(?<![\ud800-\udbff])[\udc00-\udfff]{2}/g;
+      assert.equal(reference.match(invalid).length, 277);
+      assert.equal(iconv.decode(bytes, encoding), reference.replace(invalid, '�'));
+    } else assert.equal(iconv.decode(bytes, encoding), reference, encoding);
   }
 });
 
@@ -256,9 +263,54 @@ test('stream conversion errors reach collect and invalid collectors fail explici
 });
 
 test('CommonJS and ESM expose equivalent conversion APIs and aliases', async () => {
-  const esm = await import('../index.js');
+  const esm = await import(require.resolve(entry));
   assert.equal(esm.default, iconv);
   for (const name of ['encode', 'decode', 'encodingExists', 'getCodec', 'getEncoder', 'getDecoder', 'encodeStream', 'decodeStream', 'enableStreamingAPI', 'IconvLiteEncoderStream', 'IconvLiteDecoderStream']) assert.equal(esm[name], iconv[name]);
   assert.equal(iconv.toEncoding, iconv.encode); assert.equal(iconv.fromEncoding, iconv.decode);
   assert.equal(iconv.supportsStreams, true);
+});
+
+test('the shipped alias and single-byte maps reproduce the pinned catalog', () => {
+  assert.equal(fs.readFileSync(path.join(entry, 'encodings/catalog.json'), 'utf8'), require('./catalog.cjs')());
+  assert.equal(names.length, 414);
+});
+
+test('GB18030 ends at the maximum scalar, including across chunk boundaries', () => {
+  const last = Buffer.from('e3329a35', 'hex');
+  assert.equal(iconv.decode(last, 'gb18030'), '\u{10ffff}');
+  assert.deepEqual(iconv.encode('\u{10ffff}', 'gb18030'), last);
+  for (const hex of ['e3329a36', 'fe39fe39']) {
+    const bytes = Buffer.from(hex, 'hex');
+    assert.equal(upstream.decode(bytes, 'gb18030').isWellFormed(), false);
+    for (let cut = 0; cut <= 4; cut++) {
+      assert.equal(decodeChunks(iconv, 'gb18030', [bytes.subarray(0, cut),bytes.subarray(cut)]), '�');
+    }
+  }
+});
+
+test('variable-width readers own incomplete bytes and do not mutate input', () => {
+  for (const [key, value] of [['gb18030','💩'],['big5hkscs','Ê̄'],['utf16be','字'],['utf32le','龍']]) {
+    const bytes = iconv.encode(value, key);
+    const expected = Buffer.from(bytes);
+    const d = iconv.getDecoder(key);
+    const head = d.write(bytes.subarray(0,1));
+    bytes[0] = 0;
+    assert.equal(head + d.write(bytes.subarray(1)) + (d.end() || ''), value);
+    assert.deepEqual(bytes.subarray(1), expected.subarray(1));
+  }
+});
+
+test('UCS-4 defaults are explicit and never recurse', () => {
+  const options = {addBOM:false,defaultEncoding:'ucs4be'};
+  assert.deepEqual(iconv.encode('中', 'ucs4', options), Buffer.from('00004e2d','hex'));
+  assert.throws(() => iconv.getDecoder('utf16', options), TypeError);
+});
+
+test('reverse maps choose the first allowed byte sequence, including EUC-JP extensions', () => {
+  const bmp = Array.from({length:65536}, (_, i) => String.fromCharCode(i)).join('');
+  for (const key of ['shiftjis','eucjp','cp936','gbk','gb18030','cp949','cp950','big5hkscs']) {
+    const actual = iconv.encode(bmp, key);
+    assert.ok(actual.equals(upstream.encode(bmp, key)), key);
+  }
+  assert.equal(iconv.encode('№','eucjp').toString('hex'), '8fa2f1');
 });

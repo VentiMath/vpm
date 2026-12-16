@@ -15,7 +15,7 @@ declare namespace iconv {
   export type ByteBuffer = typeof globalThis extends { Buffer: { alloc(size: number): infer B } } ? B : Bytes;
   export interface DecodeOptions {
     stripBOM?: boolean | (() => void);
-    defaultEncoding?: 'utf16le' | 'utf16be' | 'utf-16le' | 'utf-16be' | 'utf32le' | 'utf32be' | 'utf-32le' | 'utf-32be';
+    defaultEncoding?: 'utf16le' | 'utf16be' | 'utf-16le' | 'utf-16be' | 'utf32le' | 'utf32be' | 'utf-32le' | 'utf-32be' | 'ucs4be' | 'ucs4le' | 'ucs-4be' | 'ucs-4le';
   }
   export interface EncodeOptions {
     addBOM?: boolean;

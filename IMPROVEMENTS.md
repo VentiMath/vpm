@@ -4206,76 +4206,17 @@ on Bun. These timings measure individual operations.
 
 ## viconv-lite
 
-**Encoding coverage and dependency:** preserves all 414 supported encoding names
-and aliases from iconv-lite 0.7.3, all 81 single-byte mapping tables, and all
-multibyte data. `safer-buffer` is replaced by native Node/Bun Buffer APIs, reducing
-the external dependency count from one to zero. This is a derivative with
-targeted changes; the upstream mapping tables are retained byte for byte. The
-published npm archive and its integrity were checked against all 27 fixture files.
+Independent codecs target iconv-lite 0.7.3. The archive includes a generated
+alias catalog, MIT character tables and no runtime dependencies. UTF-16/32
+detectors copy their pending input. GB18030 and Big5 decoders retain
+supplementary characters and combining pairs at chunk boundaries. A GB18030
+pointer beyond U+10FFFF now produces one replacement character. EUC-JP encoding
+resolves duplicate mappings by byte order, including three-byte extensions.
 
-**Chunk correctness:** GB18030 decoding can lose a low surrogate, and Big5
-decoding can lose a combining character, when the final byte arrives separately.
-Output allocations now include pending input. Encoder allocations likewise
-include pending surrogate and sequence state. UTF-7 and IMAP UTF-7 remember
-whether shifted content preceded a terminator in another chunk, avoiding spurious
-`+`/`&` output. CESU-8 incomplete endings no longer prepend a literal `0`, and
-flushing resets their state. UTF-16BE buffers a split surrogate pair until complete.
-
-**Ownership and streams:** automatic UTF-16/32 detection owns the input bytes it
-retains and ignores empty chunks. Options are copied before encoders or streams
-can modify them, permitting frozen objects and preventing later caller changes
-from altering in-flight decoding. Stream collection completes once, removes its
-listeners, and reports premature closure. Codec `defaultEncoding` is kept
-separate from the native Transform option of the same name.
-
-**Compatibility:** ordinary encoding/decoding results and the extension hooks
-remain. Top-level encoding requires strings, decoding requires Buffer/Uint8Array,
-and encoding names require strings; deprecated coercions are rejected. BOM options
-are validated, only own enumerable options are copied, and recursive automatic
-encoding defaults are rejected. Custom alias cycles throw. Corrected malformed
-endings and chunk boundaries intentionally change output. Encoding hooks and
-codec caches remain mutable; cached aliases must be cleared after definition
-changes. Declarations work with TypeScript 7 without loading platform types and
-infer native Buffer when the caller already has Node declarations.
-The vraw-body type checks subsequently exposed an `any` inference through
-`Buffer.prototype`; inference now uses `Buffer.alloc`'s return type, with
-regression assertions for both packages.
-
-**Evidence:** ordinary differential checks cover every supported alias. Exhaustive
-single-byte tests exercise every byte and all 65,536 UTF-16 code units across
-81 tables; multibyte tests cover a corpus containing every byte pair in seven
-encodings. There are 3,200 generated malformed/chunked comparisons, split/BOM
-matrices, stream lifecycle tests, and installed archive checks. The shared HTTP
-gate exercises this package through real `body-parser` and
-`raw-body`, including deliberately split GB18030, Big5 and UTF-7 bodies.
-
-**Measured performance:** sequential local Node 24.22.1 / Bun 1.4.0 measurements
-on 2026-10-26; median nanoseconds/call from seven alternating 50,000-call samples
-after warmup. UTF-8/UTF-16LE use short strings; UTF-16BE/UTF-32BE and legacy-codec
-cases use longer text. The [benchmark](packages/viconv-lite/bench/compare.cjs)
-defines all inputs and checks equal results before timing.
-
-| Case | Node upstream → VPM | Bun upstream → VPM |
-| --- | ---: | ---: |
-| UTF-8 encode | 172 → 161 | 216 → 208 |
-| UTF-8 decode | 314 → 307 | 182 → 174 |
-| UTF-16LE encode | 181 → 140 | 100 → 94 |
-| UTF-16LE decode | 313 → 283 | 129 → 119 |
-| UTF-16BE encode | 1,254 → 241 | 911 → 348 |
-| UTF-16BE decode | 2,160 → 2,419 | 1,859 → 1,862 |
-| UTF-32BE encode | 11,457 → 5,905 | 8,502 → 6,123 |
-| UTF-32BE decode | 4,723 → 4,707 | 3,772 → 3,763 |
-| Windows-1251 encode | 863 → 874 | 427 → 423 |
-| Windows-1251 decode | 1,039 → 1,072 | 707 → 710 |
-| GB18030 encode | 2,791 → 2,798 | 2,574 → 2,420 |
-| GB18030 decode | 2,951 → 2,953 | 2,340 → 2,299 |
-| Alias lookup | 132 → 130 | 143 → 140 |
-
-Native byte swapping makes UTF-16BE encoding take **81% less time on Node and
-62% less on Bun**. Reading UTF-32 input code units directly takes **48% / 28%
-less time**. Correct surrogate buffering costs **12% more time for UTF-16BE
-decoding on Node**. Small differences in other rows may be measurement noise;
-these microbenchmarks do not establish application throughput improvements.
+The [verification record](packages/viconv-lite/test/verification.json) covers
+all 414 names, 81 single-byte tables, multibyte decoding, reverse mappings
+and intentional compatibility differences. The [benchmarks](packages/viconv-lite/bench/README.md)
+separate whole-buffer conversion from the split JSON path used by HTTP readers.
 
 ## vraw-body
 

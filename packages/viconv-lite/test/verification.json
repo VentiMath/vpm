@@ -1,0 +1,64 @@
+{
+  "checkedOn": "2026-12-15",
+  "target": "iconv-lite 0.7.3",
+  "implementation": "independent",
+  "testedOn": [
+    "Node 24.22.1",
+    "Bun 1.4.4"
+  ],
+  "localTestsPerRuntime": 23,
+  "additionalChecks": {
+    "publicAliasesAndNames": 414,
+    "singleByteMaps": 81,
+    "codeUnitsPerMap": 65536,
+    "multibyteReverseMaps": 8,
+    "bytePairCorpora": 7,
+    "malformedChunkCases": 3200,
+    "externalMochaPerRuntime": {
+      "control": {
+        "passed": 148,
+        "pending": 184
+      },
+      "vpm": {
+        "passed": 135,
+        "differences": 13,
+        "pending": 6
+      }
+    },
+    "callers": [
+      "vraw-body",
+      "vbody-parser"
+    ]
+  },
+  "notes": [
+    "Comparisons used 43694e28291d3b0cb3a452c77be40c4fd3a4bd85. The native iconv oracle is absent and optional test enumeration differs because VPM stores the mapping data separately.",
+    "Eight code-page variants plus the canonicalization test expect numeric names. Two conversion tests expect implicit coercion. VPM requires text, bytes and string names. The two other differences inspect private factory counts and a private GB18030 search function.",
+    "GB18030 pointers above U+10FFFF decode to one replacement character. On the 65,536-pair corpus this corrects 277 sequences producing two trailing surrogates upstream. Other decoded text matches exactly."
+  ],
+  "sourceSHA256": {
+    "PROVENANCE.json": "0cca3120fbb9bcac5a223836c9356d2876a981cde9cae91db076721c64c23f3a",
+    "encodings/catalog.json": "31f1b68994d010089ccec6a99118db735c8c5c8e02b4137733712a3a5deb5bb9",
+    "index.d.ts": "b2b4eec09aeb7fc1ebf09a98c56dc5aa259bb77eb4c663de080becaf343b7d93",
+    "index.js": "1bf0bfdaabf3fc40eb38b85e2c848c592907b223f3d64e969526124401be7daf",
+    "lib/index.js": "496b119d34cb51c71f5f2dd65a206167179da40fac3d3c41782ec2ec5949db19",
+    "lib/options.js": "4e0d92be60d7ec0f630bb4f7adbb64c6b28971d654b205b12fcb074cfeb2d6c2",
+    "lib/streams.js": "ec905605efbea6d26c31b43b78c282d5961ca20302925cc67815adcc0ec25e40",
+    "lib/tables.js": "31c06906ade5bee338b63639c70b7bb1eeb035f9d7697dcb730056855dc73b0d",
+    "lib/unicode.js": "3fdee0868082159cc1370a2ab4dfcf901420814d47571f4ccec7f4ee7fa7f2cd",
+    "package.json": "5b7e40c9cb1c3fa9859846e3b49fe3c38878c3245915531bc3f19d856bac0ae7",
+    "test/catalog.cjs": "b41d677cdc519f19acc2e5e7b94a57f7f256d875d25026c7b6e6eec6b56f73d8",
+    "test/iconv.test.cjs": "231e0727af2e2f4698f3d96cb039afdcd381b57281da5a19109a607416985c53",
+    "test/types.ts": "9011fd2d711a451a942f5dcb3157b469d735edd4d508dd8dbad71d01e7da1e3a",
+    "test/upstream.cjs": "17ca76a6a78cda75e7ef4a194c31321e62723c84ba98895509480611f223acc1"
+  },
+  "benchmarks": [
+    {
+      "file": "bench/bun-process.json",
+      "sha256": "5480b20ab28b8834d1a107aa4fadc50f79e2e94f3d099591774854278e49ef6e"
+    },
+    {
+      "file": "bench/node24-process.json",
+      "sha256": "148f965520e79ac28a8f04f4ea38ba4a698d7b038d1b22d44da264b2e134c18e"
+    }
+  ]
+}
