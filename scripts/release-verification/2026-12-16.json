@@ -1,0 +1,78 @@
+{
+  "checkedOn": "2026-12-16",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.4.4",
+    "React 19.3.1"
+  ],
+  "publicAssets": "All 51 files downloaded from the public release URLs matched the staged bytes. Each checksumsSha256 is the SHA-256 digest of the corresponding SHA256SUMS file.",
+  "verification": [
+    "Fresh npm and Bun installs from the public URLs for all five releases.",
+    "All 27 VPM site pins installed together in an isolated Bun consumer with a frozen lockfile. Node and Bun resolved 34 VPM packages and 42 pinned dependency edges with a shared Material instance.",
+    "36 checks passed on each runtime against the combined public install. The checks used the translation, VLX spacing, highlighting, table core and Material tint suites with imports redirected to the installed packages.",
+    "Table SSR checked literal /problems/amc highlighting and grade order with a missing first grade. Browser checks exercised selection and sorting.",
+    "VLX browser and rendering verification, Scrumboard keyboard and pointer checks, and translation engine and React SSR comparisons passed.",
+    "Material checked 61 contract groups on both Node and Bun and 58 production and 7 development Chrome groups on the staged archives. Browser checks resumed on those bytes after installing the missing test fixture and fixing inherited Chrome diagnostics. The r3 and r4 resolver maps match byte for byte."
+  ],
+  "releases": [
+    {
+      "tag": "vlx-0.3.8",
+      "previousTag": "vlx-0.3.7",
+      "sourceCommit": "dcad23e76f16b258b05f5c532725608e4a03029d",
+      "fixes": [
+        "Renderer download recovery",
+        "Equation spacing, sizing and notation"
+      ],
+      "archives": 3,
+      "assets": 6,
+      "checksumsSha256": "dbdfc8f4702ba6a8f8cde1624d7ba7899bbf69af307cf51172a8ca27a2096f90"
+    },
+    {
+      "tag": "vhello-pangea-dnd-18.0.1-r2",
+      "previousTag": "dnd-18.0.1",
+      "sourceCommit": "5151a017f44dcb4d5860f5dea663fe08f84defde",
+      "fixes": [
+        "Scrumboard drag render isolation"
+      ],
+      "archives": 1,
+      "assets": 4,
+      "checksumsSha256": "24cd2835130fff7220d0e64e49c35693618a0c1487dd06b74713e7e02c7a02d3"
+    },
+    {
+      "tag": "vreact-i18next-18.0.1-r2",
+      "previousTag": "vreact-i18next-18.0.1",
+      "sourceCommit": "91371e42452ca184e3fb227ebd84515880a0110b",
+      "fixes": [
+        "Explicitly undefined translation values"
+      ],
+      "archives": 2,
+      "assets": 5,
+      "checksumsSha256": "9b8c35f40c81c1e99e07da8cd93b83247772f8faaae032618aa33ed49edc801b"
+    },
+    {
+      "tag": "vmui-material-9.5.0-r4",
+      "previousTag": "vmui-material-9.5.0-r3",
+      "sourceCommit": "91371e42452ca184e3fb227ebd84515880a0110b",
+      "fixes": [
+        "Escape during IME composition",
+        "Material theme tints without relative colors"
+      ],
+      "archives": 22,
+      "assets": 27,
+      "checksumsSha256": "f563195075cf449262dcb1d427b618c215ac11add1384e84144cee2463162fc8"
+    },
+    {
+      "tag": "vmaterial-react-table-3.2.1-r5",
+      "previousTag": "vmaterial-react-table-3.2.1-r4",
+      "sourceCommit": "b25f4988cedf521b43cec15ca49cc5157a22ec95",
+      "fixes": [
+        "Literal searches and restored filters",
+        "Grade sorting and shift-click priority"
+      ],
+      "archives": 6,
+      "assets": 9,
+      "checksumsSha256": "408e43f672b3de1eef914f54c007b7004e175a32cdfb816e0a8fd0aa731d66d3"
+    }
+  ]
+}

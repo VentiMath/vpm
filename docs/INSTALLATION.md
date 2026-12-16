@@ -10,14 +10,16 @@ assets in the same release. No VPM name falls back to an npm registry package.
 | Package | Direct dependency URL |
 | --- | --- |
 | `vnotistack` | `https://github.com/VentiMath/vpm/releases/download/vnotistack-3.0.2/vnotistack-3.0.2.tgz` |
-| `vi18next` | `https://github.com/VentiMath/vpm/releases/download/vreact-i18next-18.0.1/vi18next-27.1.1.tgz` |
-| `vreact-i18next` | `https://github.com/VentiMath/vpm/releases/download/vreact-i18next-18.0.1/vreact-i18next-18.0.1.tgz` |
+| `vi18next` | `https://github.com/VentiMath/vpm/releases/download/vreact-i18next-18.0.1-r2/vi18next-27.1.1.tgz` |
+| `vreact-i18next` | `https://github.com/VentiMath/vpm/releases/download/vreact-i18next-18.0.1-r2/vreact-i18next-18.0.1.tgz` |
 | `vreact-hook-form` | `https://github.com/VentiMath/vpm/releases/download/vreact-hook-form-7.92.0/vreact-hook-form-7.92.0.tgz` |
 | `vhookform-resolvers` | `https://github.com/VentiMath/vpm/releases/download/vreact-hook-form-7.92.0/vhookform-resolvers-7.0.6.tgz` |
 | `vzod` | `https://github.com/VentiMath/vpm/releases/download/vreact-hook-form-7.92.0/vzod-4.6.7.tgz` |
 | `vdate-fns` | `https://github.com/VentiMath/vpm/releases/download/vdate-fns-4.4.0/vdate-fns-4.4.0.tgz` |
 
 Use both translation pins together so initialization and hooks share one engine.
+With r2, an explicitly undefined interpolation value renders as blank. Omitting
+the key entirely preserves the placeholder.
 Keep explicit English fallback, key separator and interpolation settings. Resource
 bundles and hooks are supported; rich-text components and network plugins are not.
 The form stack uses `vhookform-resolvers/zod` and adopts Zod 4 error/default
@@ -66,22 +68,23 @@ fresh/frozen npm/Bun installs under `vpngjs` and exact published bytes.
 
 ## Material React Table
 
-[vmaterial-react-table 3.2.1 r4](https://github.com/VentiMath/vpm/releases/tag/vmaterial-react-table-3.2.1-r4)
+[vmaterial-react-table 3.2.1 r5](https://github.com/VentiMath/vpm/releases/tag/vmaterial-react-table-3.2.1-r5)
 contains the independent widget and its five VPM data helpers. Import and install
 it as `vmaterial-react-table`:
 
 ```json
 {
   "dependencies": {
-    "vmaterial-react-table": "https://github.com/VentiMath/vpm/releases/download/vmaterial-react-table-3.2.1-r4/vmaterial-react-table-3.2.1.tgz"
+    "vmaterial-react-table": "https://github.com/VentiMath/vpm/releases/download/vmaterial-react-table-3.2.1-r5/vmaterial-react-table-3.2.1.tgz"
   }
 }
 ```
 
-Merge the release's full `consumer-package.json`: it pins the six table packages
-and all 22 shared [Material packages](#material) from `vmui-material-9.5.0-r2`.
-The table declares Material and Emotion as peers, so take those 22 pins from the
-current Material revision's manifest instead; one revision must supply all 22.
+Use the 22 shared [Material packages](#material) from `vmui-material-9.5.0-r4`.
+The widget pins its five helper packages automatically. The release's
+`consumer-package.json` also lists the helpers for callers that import them directly.
+Revision 5 treats saved searches as literal text, sorts grade ranges numerically
+across blank rows and keeps the order of shift-clicked sort keys.
 Runtime imports, public types and peers all use VPM names. React and React DOM
 remain application peers; npm Material and Emotion are not required by this
 widget. Original-name resolver mappings are only for unchanged third-party
@@ -107,7 +110,7 @@ caches and frozen locks, compare all six packages to their archives, and run
 React 19.3.1, Node/Bun SSR, CJS/ESM, strict TypeScript 7 and Chrome controls.
 
 ```sh
-node scripts/pack-material-table-release.cjs --ref COMMIT_SHA --tag vmaterial-react-table-3.2.1-r4 --out /absolute/path/to/empty-output
+node scripts/pack-material-table-release.cjs --ref COMMIT_SHA --tag vmaterial-react-table-3.2.1-r5 --out /absolute/path/to/empty-output
 node scripts/check-material-table-release.cjs /absolute/path/to/output
 node scripts/check-material-table-release.cjs /absolute/path/to/output --published
 ```
@@ -298,14 +301,14 @@ install the public URLs with fresh caches and only the single caller override.
 
 ## Scrumboard drag and drop
 
-The [DND 18.0.1 release](https://github.com/VentiMath/vpm/releases/tag/dnd-18.0.1)
+The [vhello-pangea-dnd 18.0.1 r2 release](https://github.com/VentiMath/vpm/releases/tag/vhello-pangea-dnd-18.0.1-r2)
 provides `vhello-pangea-dnd` for the application's nested column/card lists.
-Keep the existing import name and replace only the dependency location:
+Install it under the same VPM name used in your imports.
 
 ```json
 {
   "dependencies": {
-    "@hello-pangea/dnd": "https://github.com/VentiMath/vpm/releases/download/dnd-18.0.1/vhello-pangea-dnd-18.0.1.tgz"
+    "vhello-pangea-dnd": "https://github.com/VentiMath/vpm/releases/download/vhello-pangea-dnd-18.0.1-r2/vhello-pangea-dnd-18.0.1.tgz"
   }
 }
 ```
@@ -321,10 +324,10 @@ its scope. See the [contract and browser evidence](../packages/vhello-pangea-dnd
 
 The release includes the archive, consumer-package.json, release-manifest.json
 and SHA256SUMS. Source files are checked against the committed snapshot, and
-public installs are verified from fresh npm/Bun caches using the alias above.
+public installs are verified from fresh npm and Bun caches.
 
 ```sh
-node scripts/pack-dnd-release.cjs --ref COMMIT_SHA --tag dnd-18.0.1 --out /absolute/path/to/empty-output
+node scripts/pack-dnd-release.cjs --ref COMMIT_SHA --tag vhello-pangea-dnd-18.0.1-r2 --out /absolute/path/to/empty-output
 node scripts/check-dnd-release.cjs /absolute/path/to/output
 node scripts/check-dnd-release.cjs /absolute/path/to/output --published
 ```
@@ -332,11 +335,11 @@ node scripts/check-dnd-release.cjs /absolute/path/to/output --published
 ## VLX math rendering
 
 **VentiLaTeX (VLX)**, pronounced **“Vee Ell Ex,”** is VentiMath's independent math
-renderer. The [VLX release](https://github.com/VentiMath/vpm/releases/tag/vlx-0.3.7)
+renderer. The [VLX release](https://github.com/VentiMath/vpm/releases/tag/vlx-0.3.8)
 provides its `vlx` package for frontend math and backend pictures:
 
 ```sh
-bun add vlx@https://github.com/VentiMath/vpm/releases/download/vlx-0.3.7/vlx-0.3.7.tgz
+bun add vlx@https://github.com/VentiMath/vpm/releases/download/vlx-0.3.8/vlx-0.3.8.tgz
 ```
 
 Import browser rendering from `vlx` and its optional DOM lifecycle from `vlx/dom`.
@@ -378,6 +381,10 @@ lists in problem pictures and preserves apostrophes/closing quotes across inline
 math boundaries. These are presentation fixes; source records are unchanged.
 
 Application-side confirmation reports VLX 0.3.6 deployed at `fa274faf`; native resvg is removed.
+**0.3.8** lets mounted math recover when `preloadMath()` succeeds after a failed
+renderer download. It also corrects sign spacing, row gaps, display fractions,
+aligned equations and macro boundaries.
+
 **0.3.7 adds Napkin’s `\implies`, `\bigwedge` and `\bigvee`**, with shared
 SVG/MathML/React rendering and structural TeX copying. App repinning remains separate.
 **0.3.6 supplies the renderer performance update**, preserving decoded pixels and
@@ -391,7 +398,7 @@ An npm registry mirror is planned for the same implementation and versioned API,
 including its licenses and provenance. GitHub Release archives remain the current
 installation source; the npm mirror has not been published.
 
-VLX is an original API, so **0.3.7 is its own version**, not a claim of KaTeX or
+VLX is an original API, so **0.3.8 is its own version**, not a claim of KaTeX or
 MathJax version compatibility. The app must adapt its rendering calls rather than
 aliasing those packages to VLX. Keep existing legacy source normalization, list
 handling, figure descriptions and text-on-error behavior. See the
@@ -402,13 +409,13 @@ Commit the app's package.json and bun.lock together and use
 it does not change or deploy the application. Actual reader/browser acceptance
 remains recorded separately from the automated Chrome checks.
 
-The release includes `vlx-0.3.7.tgz`, `vresvg-2.6.2.tgz`, `vpngjs-7.0.0.tgz`,
+The release includes `vlx-0.3.8.tgz`, `vresvg-2.6.2.tgz`, `vpngjs-7.0.0.tgz`,
 `consumer-package.json`, `release-manifest.json` and `SHA256SUMS`. The manifest
 records the committed source and exact archive/source hashes. Assets are
 immutable; revisions get new tags and URLs.
 
 ```sh
-node scripts/pack-vlx-release.cjs --ref COMMIT_SHA --tag vlx-0.3.7 --out /absolute/path/to/empty-output
+node scripts/pack-vlx-release.cjs --ref COMMIT_SHA --tag vlx-0.3.8 --out /absolute/path/to/empty-output
 node scripts/check-vlx-release.cjs /absolute/path/to/output
 # After publication:
 node scripts/check-vlx-release.cjs /absolute/path/to/output --published
@@ -845,13 +852,13 @@ upstream `@resvg/resvg-js`; it contains no native resvg addon or platform binari
 The version 2.6.2 identifies the API baseline, not reused upstream implementation.
 
 For the Functions problem-picture and handwritten-page cutover together, use
-these two packages from [VLX 0.3.7](https://github.com/VentiMath/vpm/releases/tag/vlx-0.3.7):
+these two packages from [VLX 0.3.8](https://github.com/VentiMath/vpm/releases/tag/vlx-0.3.8):
 
 ```json
 {
   "dependencies": {
-    "vlx": "https://github.com/VentiMath/vpm/releases/download/vlx-0.3.7/vlx-0.3.7.tgz",
-    "vresvg": "https://github.com/VentiMath/vpm/releases/download/vlx-0.3.7/vresvg-2.6.2.tgz"
+    "vlx": "https://github.com/VentiMath/vpm/releases/download/vlx-0.3.8/vlx-0.3.8.tgz",
+    "vresvg": "https://github.com/VentiMath/vpm/releases/download/vlx-0.3.8/vresvg-2.6.2.tgz"
   }
 }
 ```
@@ -876,7 +883,7 @@ inputs and external services stubbed. The handwritten API covers
 
 ## Material
 
-`vmui-material-9.5.0-r3` packages the 100 documented controls, app-used theme
+`vmui-material-9.5.0-r4` packages the 100 documented controls, app-used theme
 factories and all 22 runtime dependencies. Use the release's
 `consumer-package.json` to pin the **VPM names**, including existing VPM Emotion,
 Floating UI and transition dependencies, to one coherent release closure:
@@ -884,16 +891,15 @@ Floating UI and transition dependencies, to one coherent release closure:
 ```json
 {
   "dependencies": {
-    "vmui-material": "https://github.com/VentiMath/vpm/releases/download/vmui-material-9.5.0-r3/vmui-material-9.5.0.tgz"
+    "vmui-material": "https://github.com/VentiMath/vpm/releases/download/vmui-material-9.5.0-r4/vmui-material-9.5.0.tgz"
   }
 }
 ```
 
-Revision r3 gives Popper's `transition` children their `TransitionProps` and
-exit lifecycle. On r2 the unchanged npm MUI X date pickers opened a popup whose
-calendar stayed invisible. Only `vmui-material` changes; the other 21 archives
-carry the same files with r3 dependency URLs, so move all 22 pins together. The
-resolver mappings are unchanged from r2.
+Revision 4 keeps dialogs and popovers open when Escape cancels IME composition.
+Buttons, selected list items and pagination can use standard theme tints without
+relative CSS colors. The Popper transition support used by date pickers remains
+in place. Update all 22 pins together.
 
 The excerpt shows the main package only. Merge the complete consumer manifest
 when the app already directly installs VPM styling packages; this keeps theme

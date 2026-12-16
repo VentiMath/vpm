@@ -7,6 +7,21 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## December 16 release pins
+
+VentiMath main at `323c9a5d` still resolves the earlier revisions in the left column.
+The [installation guide](INSTALLATION.md) gives the new URLs.
+
+| Pinned in VentiMath | Verified release | What to check |
+| --- | --- | --- |
+| `vlx-0.3.7` | `vlx-0.3.8` | Retry a blocked renderer import and check equation layout. Update the site and Functions, including the sibling `vresvg` URL. |
+| `dnd-18.0.1` | `vhello-pangea-dnd-18.0.1-r2` | Drag cards across Scrumboard columns and check keyboard focus. |
+| `vreact-i18next-18.0.1` | `vreact-i18next-18.0.1-r2` | Use both translation pins and check greetings with optional names. |
+| `vmui-material-9.5.0-r3` | `vmui-material-9.5.0-r4` | Update all 22 pins. Check Escape during IME composition and tints on selected or hovered controls. The resolver maps are unchanged. |
+| `vmaterial-react-table-3.2.1-r4` | `vmaterial-react-table-3.2.1-r5` | Use Material r4 peers. Check saved path searches and multi-column grade sorting. |
+
+[Published asset checks and source commits](../scripts/release-verification/2026-12-16.json)
+
 ## VLX application verification
 
 Application-side confirmation reports VLX 0.3.6 merged and deployed at `fa274faf`.
@@ -14,9 +29,9 @@ It uses the shared in-house `vresvg` for problem pictures and handwritten pages;
 native resvg is removed. Renderer performance and memory evidence are recorded
 [in vresvg](../packages/vresvg/bench/README.md).
 
-VLX 0.3.7 adds Napkin’s implication and large logical operators. It is a new
-release, not an app adoption claim. Existing authored formulas retain their
-layout; new commands share the SVG, MathML, direct React and copy paths.
+VLX 0.3.7 adds Napkin’s implication and large logical operators. VentiMath main
+uses this version for both the site and Functions. The commands share the SVG,
+MathML, direct React and copy paths.
 
 The earlier application-side report for PR #455 at `b7d73475` verifies the 0.3.2 release
 assets against SHA256SUMS. At that review point, the PR changed only the
