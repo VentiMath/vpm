@@ -165,3 +165,13 @@ test("clones inherit current language and either share or fork resource updates"
   });
   assert.equal(read, "Changed");
 });
+
+test("optional names leave no placeholder when explicitly undefined", async () => {
+  const x = await make({ greeting: "Welcome back, {{name}}", missing: "{{user.name}}" });
+  assert.equal(x.t("greeting", { name: undefined }), "Welcome back, ");
+  assert.equal(x.t("greeting", { name: undefined, interpolation: { defaultVariables: { name: "Guest" } } }), "Welcome back, ");
+  assert.equal(x.t("greeting", { interpolation: { defaultVariables: { name: "Guest" } } }), "Welcome back, Guest");
+  assert.equal(x.t("greeting"), "Welcome back, {{name}}");
+  assert.equal(x.t("missing", { user: {} }), "{{user.name}}");
+  for (const name of [false, 0, ""]) assert.equal(x.t("greeting", { name }), "Welcome back, " + name);
+});

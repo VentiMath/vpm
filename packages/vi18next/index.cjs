@@ -416,7 +416,9 @@ class I18n extends Events {
       const format = comma < 0 ? undefined : key.slice(comma + 1).trim();
       if (comma >= 0) key = key.slice(0, comma).trim();
       let value = get(data, key, ".");
-      if (value === undefined) value = get(o.defaultVariables, key, ".");
+      // An explicitly supplied but absent name overrides a default. A
+      // missing variable still leaves its placeholder for later interpolation.
+      if (value === undefined) value = own(options, key) ? "" : get(o.defaultVariables, key, ".");
       if (value !== undefined && format)
         value = this._format(value, format, lng, options);
       out +=
