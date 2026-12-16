@@ -10,12 +10,33 @@ function MathProvider({children,scrollLabel,loadingFallback}){
  const value=React.useMemo(()=>({...parent,...(scrollLabel===undefined?{}:{scrollLabel}),...(loadingFallback===undefined?{}:{loadingFallback})}),[parent,scrollLabel,loadingFallback]);
  return React.createElement(Defaults.Provider,{value},children);
 }
-function preloadMath(){return pending||(pending=import('./react-renderer.mjs').then(module=>{resolved=module.default;return module;}));}
-// Keep the same component and Suspense boundary before and after loading. A
-// lazy-to-direct component switch would remount math on the next parent update.
-function Loaded(props){
- const Renderer=resolved||React.use(preloadMath()).default;
- return React.createElement(Renderer,props);
+const waiting=new Set();
+function subscribe(fn){waiting.add(fn);return ()=>waiting.delete(fn);}
+function snapshot(){return resolved;}
+function load(){
+ if(!pending)pending=import('./react-renderer.mjs').then(module=>{
+  resolved=module.default;
+  for(const notify of waiting)notify();
+  return {Renderer:resolved};
+ },cause=>{
+  pending=undefined;
+  return {error:new VlxError('LOAD','Could not load math renderer',{cause})};
+ });
+ return pending;
+}
+function Unavailable({error,props}){
+ const Renderer=React.useSyncExternalStore(subscribe,snapshot,snapshot);
+ if(Renderer)return React.createElement(Renderer,props);
+ const source=props.source??props.tex;
+ const {fallback}=props;
+ return typeof fallback==='function'?fallback(error,source):fallback===undefined?source:fallback;
+}
+// Pass the attempt through Suspense. React may replay the suspended child
+// many times. Only a new caller can start a fresh download after failure.
+function Loaded({attempt,props}){
+ const result=resolved?null:React.use(attempt);
+ const Renderer=resolved||result.Renderer;
+ return Renderer?React.createElement(Renderer,props):React.createElement(Unavailable,{error:result.error,props});
 }
 function component(mode){
  return function VentiLaTeX({loadingFallback,...props}){
@@ -30,13 +51,13 @@ function component(mode){
   },[source]);
   if(plain!==null)return React.createElement('span',{className:props.className,style:props.style},plain);
   const fallback=loading===undefined?React.createElement('span',null,source):loading;
-  return React.createElement(React.Suspense,{fallback},React.createElement(Loaded,{...props,scrollLabel:label,mode}));
+  return React.createElement(React.Suspense,{fallback},React.createElement(Loaded,{attempt:resolved?null:load(),props:{...props,scrollLabel:label,mode}}));
  };
 }
 exports.InlineMath=component('inline');
 exports.DisplayMath=component('display');
 exports.MathText=component('text');
-exports.preloadMath=()=>preloadMath().then(()=>undefined);
+exports.preloadMath=async()=>{const result=await load();if(result.error)throw result.error.cause;};
 exports.MathProvider=MathProvider;
 
 const Document=component('document');

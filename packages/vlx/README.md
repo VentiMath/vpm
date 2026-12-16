@@ -212,6 +212,10 @@ Update both [release pins](../../docs/INSTALLATION.md#handwritten-writeup-pictur
 for the performance update. Deployment and application verification of the new
 revision remain separate; native handwriting is still faster.
 
+A failed renderer download uses the formula fallback (source by default).
+`preloadMath()` rejects with the transport error. Calling it again or rendering
+new math starts another attempt. A successful retry restores mounted formulas.
+
 ## Automatic equation references (0.2.0)
 
 Render one complete reference scope with `renderDocument`, or with

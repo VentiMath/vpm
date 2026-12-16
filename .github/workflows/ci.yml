@@ -1010,7 +1010,7 @@ jobs:
       - run: node scripts/dnd-conformance/archives.cjs
       - run: node scripts/vlx-conformance/check-lock.cjs
       - run: npm --prefix scripts/vlx-conformance ci --ignore-scripts --no-audit --no-fund
-      - run: node --test scripts/vlx-conformance/dom.test.cjs scripts/vlx-conformance/selection.test.cjs scripts/vlx-conformance/launch-chrome.test.cjs
+      - run: node --test scripts/vlx-conformance/dom.test.cjs scripts/vlx-conformance/retry.test.cjs scripts/vlx-conformance/selection.test.cjs scripts/vlx-conformance/launch-chrome.test.cjs
       - run: node scripts/vlx-conformance/build-font.cjs --check
       - run: node scripts/vlx-conformance/raster.cjs
       - run: node scripts/build-resvg-wasm.cjs --check --download
@@ -2077,7 +2077,7 @@ jobs:
       - run: node scripts/dnd-conformance/archives.cjs
       - run: node scripts/vlx-conformance/check-lock.cjs
       - run: npm --prefix scripts/vlx-conformance ci --ignore-scripts --no-audit --no-fund
-      - run: node --test scripts/vlx-conformance/dom.test.cjs scripts/vlx-conformance/selection.test.cjs scripts/vlx-conformance/launch-chrome.test.cjs
+      - run: node --test scripts/vlx-conformance/dom.test.cjs scripts/vlx-conformance/retry.test.cjs scripts/vlx-conformance/selection.test.cjs scripts/vlx-conformance/launch-chrome.test.cjs
       - run: node scripts/vlx-conformance/build-font.cjs --check
       - run: bun scripts/vlx-conformance/raster.cjs
       - run: bun test packages/vresvg/test/*.test.cjs
