@@ -7,7 +7,7 @@ dependencies**: the board owns a small external store instead of a Redux and
 React Redux layer, and the runtime needs no Babel helpers.
 
 ```jsx
-import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
+import { DragDropContext, Droppable, Draggable } from 'vhello-pangea-dnd';
 
 <DragDropContext onDragEnd={saveOrder}>
   <Droppable droppableId="cards" type="card">
@@ -29,8 +29,7 @@ import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
 </DragDropContext>
 ```
 
-Keep the existing import name by installing the VPM archive under
-`@hello-pangea/dnd`. See [installation](../../docs/INSTALLATION.md). The consumer
+Use the `vhello-pangea-dnd` release pin directly. See [installation](../../docs/INSTALLATION.md). The consumer
 owns data changes: `onDragEnd` receives the original source and destination,
 index, draggable ID, list type, movement mode, reason and `combine: null`.
 Canceled and outside drops have no destination. Reorder data synchronously in
@@ -86,11 +85,15 @@ during a drag are not established. Items should retain stable IDs through a
 drag. VentiMath's existing nested buttons remain interactive, so use a visible
 non-button drag area or a dedicated handle for pointer dragging.
 
+During pointer movement, the dragged card follows the pointer. Other cards
+subscribe to changes in their own displacement, and columns watch for a change
+in drag membership. The Chrome test counts renders across three pointer moves.
+
 ## Evidence
 
 [Paired conformance checks](../../scripts/dnd-conformance/README.md) compare the
 pinned upstream with VPM on Node 24, Bun, React 19.1/19.2 and native Chrome. Exact
-archive installs check aliases without overrides, frozen locks, CJS/ESM identity,
+archive installs with React 19.3.1 check direct VPM imports, frozen locks, CJS/ESM identity,
 SSR/hydration and TypeScript 7 using the app's nested-column/card type shape.
 Browser tests use real keyboard, mouse and touch input and assert results, focus,
 preview spacing, scrolling, disabled behavior, cancellation and teardown.

@@ -2,7 +2,7 @@
 
 Pins `@hello-pangea/dnd` 18.0.1 and React 19.1.0/19.2.4. VentiMath main's
 `BoardView`, `BoardList`, `BoardCard`, `BoardListHeader` and reorder types establish
-the supported scope; the app retains `@hello-pangea/dnd` imports when aliased.
+the supported scope. The packed consumer installs and imports `vhello-pangea-dnd` directly with React 19.3.1.
 
 ```sh
 npm --prefix scripts/dnd-conformance ci --ignore-scripts

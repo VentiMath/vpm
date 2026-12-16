@@ -7,7 +7,7 @@ const root=path.resolve(__dirname,'..');
 const names=['vhello-pangea-dnd'];
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 function build({ref,tag,out}) {
- assert.match(tag,/^dnd-\d+\.\d+\.\d+(?:-[a-z0-9.-]+)?$/);
+ assert.match(tag,/^vhello-pangea-dnd-\d+\.\d+\.\d+(?:-[a-z0-9.-]+)?$/);
  assert.ok(out,'An output directory is required');out=path.resolve(out);
  fs.mkdirSync(out,{recursive:true});assert.equal(fs.readdirSync(out).length,0,'Output must be empty; existing release assets are never overwritten');
  const commit=execFileSync('git',['rev-parse','--verify',ref+'^{commit}'],{cwd:root,encoding:'utf8'}).trim();
@@ -45,7 +45,8 @@ function build({ref,tag,out}) {
    manifest.packages.push({name,version:published.version,asset:assets[name],url:base+'/'+assets[name],sha256:hash(fs.readFileSync(archive)),dependencies:published.dependencies||{},sourceFiles});
   }
   const top=manifest.packages.find(p=>p.name==='vhello-pangea-dnd');
-  fs.writeFileSync(path.join(out,'consumer-package.json'),JSON.stringify({dependencies:{'@hello-pangea/dnd':top.url}},null,2)+'\n');
+  assert.ok(tag===top.name+'-'+top.version||tag.startsWith(top.name+'-'+top.version+'-'),'Tag must match package');
+  fs.writeFileSync(path.join(out,'consumer-package.json'),JSON.stringify({dependencies:{[top.name]:top.url}},null,2)+'\n');
   fs.writeFileSync(path.join(out,'release-manifest.json'),JSON.stringify(manifest,null,2)+'\n');
   const checksums=[...manifest.packages.map(p=>[p.asset,p.sha256]),...['release-manifest.json','consumer-package.json'].map(file=>[file,hash(fs.readFileSync(path.join(out,file)))])];
   fs.writeFileSync(path.join(out,'SHA256SUMS'),checksums.map(([file,digest])=>digest+'  '+file).join('\n')+'\n');
@@ -54,4 +55,4 @@ function build({ref,tag,out}) {
  } finally {fs.rmSync(temp,{recursive:true,force:true});}
 }
 module.exports={build};
-if(require.main===module){const args=process.argv.slice(2);const take=name=>args[args.indexOf(name)+1];assert.ok(args.includes('--ref')&&args.includes('--tag')&&args.includes('--out'),'Usage: node scripts/pack-dnd-release.cjs --ref COMMIT --tag dnd-VERSION --out EMPTY_DIRECTORY');build({ref:take('--ref'),tag:take('--tag'),out:take('--out')});}
+if(require.main===module){const args=process.argv.slice(2);const take=name=>args[args.indexOf(name)+1];assert.ok(args.includes('--ref')&&args.includes('--tag')&&args.includes('--out'),'Usage: node scripts/pack-dnd-release.cjs --ref COMMIT --tag vhello-pangea-dnd-VERSION --out EMPTY_DIRECTORY');build({ref:take('--ref'),tag:take('--tag'),out:take('--out')});}

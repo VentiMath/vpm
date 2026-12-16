@@ -7,7 +7,7 @@ async function build(consumer,destination,production=false){
   for(const variant of ['upstream','vpm']){
    const entry=consumer?path.join(consumer,'browser-entry.mjs'):path.join(__dirname,'entry.mjs');
    const result=await Bun.build({entrypoints:[entry],format:consumer?'esm':'cjs',target:consumer?'browser':'node',define:consumer||production?{'process.env.NODE_ENV':'"production"'}:{},plugins:[{name:'DND controls',setup(b){
-    b.onResolve({filter:/^@hello-pangea\/dnd$/},()=>({path:variant==='vpm'?(consumer && consumer!==__dirname && consumer!==path.join(__dirname,'current')?require.resolve('@hello-pangea/dnd',{paths:[consumer]}):path.join(root,'packages/vhello-pangea-dnd/index.mjs')):require.resolve('@hello-pangea/dnd',{paths:[__dirname]})}));
+    b.onResolve({filter:/^@hello-pangea\/dnd$/},()=>({path:variant==='vpm'?(consumer && consumer!==__dirname && consumer!==path.join(__dirname,'current')?require.resolve('vhello-pangea-dnd',{paths:[consumer]}):path.join(root,'packages/vhello-pangea-dnd/index.mjs')):require.resolve('@hello-pangea/dnd',{paths:[__dirname]})}));
     b.onResolve({filter:/^react(?:-dom)?(?:\/|$)/},({path:specifier})=>consumer?{path:require.resolve(specifier,{paths:[consumer]})}:{path:specifier,external:true});
    }}]});if(!result.success)throw Error(result.logs.join('\n'));await Bun.write(path.join(folder,variant+(consumer?'.mjs':'.cjs')),result.outputs[0]);
   }
