@@ -1,0 +1,30 @@
+{
+  "name": "vfirebase-firestore-types",
+  "version": "3.0.5",
+  "description": "Firestore web declarations for live queries, registration transactions and batched preferences",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.d.ts",
+    "PROVENANCE.json"
+  ],
+  "license": "MIT",
+  "vpm": {
+    "kind": "types",
+    "upstream": "@firebase/firestore-types@3.0.5",
+    "typescript": ">=7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vfirebase-firestore-types"
+  },
+  "dependencies": {
+    "vfirebase-app-types": "workspace:*"
+  }
+}

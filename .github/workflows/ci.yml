@@ -46,6 +46,7 @@ jobs:
       - run: node --test packages/vfirebase-component/test/*.test.cjs
       - run: node --test packages/vfirebase-util/test/*.test.cjs
       - run: node scripts/firebase-client-conformance/archives.cjs util component app app-compat
+      - run: node scripts/firebase-client-conformance/declarations.cjs firestore-types
       - run: node scripts/firebase-client-conformance/declarations.cjs storage-types
       - run: node scripts/firebase-client-conformance/declarations.cjs auth-types
       - run: node scripts/firebase-client-conformance/declarations.cjs app-types

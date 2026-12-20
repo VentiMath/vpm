@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 19, 2026 the workspace has **302 package folders**. GitHub has
+As of December 19, 2026 the workspace has **303 package folders**. GitHub has
 **26 release families** with 66 published revisions and archives for **97 distinct
-package folders**. The other 205 folders have no published archive. Each family
+package folders**. The other 206 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -34,6 +34,8 @@ Application adoption is pending.
 `vfirebase-auth-types` covers web and native sign-in contracts in the compatibility SDK. Pin `vfirebase-app-types` with it, then check the application compiler paths for both entries and the private subpath. Runtime Auth and signed-in testing remain separate work.
 
 `vfirebase-storage-types` covers compatibility uploads and task snapshots. Pin `vfirebase-app-types` with it. Frontend compiler checks cover the boarding-pass workflow. Firebase still provides object storage and authorization.
+
+`vfirebase-firestore-types` covers the web calls used by result pages, subscriptions, WARML registration and tag preferences. Pin `vfirebase-app-types` with it. The compiler fixture routes compatibility imports directly through the service declarations. Runtime data access still comes from the web SDK. This scope is separate from the Admin SDK.
 
 `vfirebase-logger` covers logging for Firebase clients. App and compat callbacks pass in Chrome. A signed-out smoke test with Firebase 12.10.0 also initialized Auth and constructed a Firestore document reference. Verify the signed-in site with one shared logger before broad adoption.
 

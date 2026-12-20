@@ -1,0 +1,29 @@
+{
+  "upstream": {
+    "name": "@firebase/firestore-types",
+    "repository": "https://github.com/firebase/firebase-js-sdk",
+    "version": "3.0.5",
+    "integrity": "sha512-dbdMAQkMd5dwWc48eupz/Y6/E9ruat3+gY5lhVKscvvT/HnDBEEMzJW38zdKhgdnglZHGk2vUsJMOHAphMHGMA=="
+  },
+  "comparison": {
+    "version": "3.0.3",
+    "integrity": "sha512-hD2jGdiWRxB/eZWF89xcK9gF8wvENDJkzpVFb4aGkzfEaKxVRD1kjz1t1Wj8VZEp2LCB53Yx1zD8mrhQu87R6Q=="
+  },
+  "checked": "2026-12-19",
+  "license": "Apache-2.0",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Web compatibility document and collection reads, query listeners, transactions, batches, timestamps and field transforms. Admin and server Firestore clients are separate."
+  },
+  "changes": [
+    "Document reads admit missing results. Query rows retain their known data and model types.",
+    "Converters retain their model across reads, listeners, transactions and writes.",
+    "Merge field masks and whole-document merge flags cannot be combined.",
+    "The Firestore app property uses the client type instead of accepting arbitrary members."
+  ],
+  "source": "Original TypeScript declarations based on public signatures and consumer usage. The upstream packages are compiler controls only.",
+  "caller": {
+    "revision": "53f16b1e0ac5905aec09a9b5fe06ffcce7df82d0",
+    "path": "Firebase 12.10.0 compatibility SDK declarations and frontend firestore consumers"
+  }
+}

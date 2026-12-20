@@ -68,7 +68,11 @@ function verify(dir, id, upstream, label) {
     clean(result);
     const paths = result.files.map((f) => f.replaceAll("\\", "/"));
     const prefix = upstream ? "@firebase/" : "vfirebase-";
-    for (const entry of new Set([id, "app-types"])) {
+    // Both Firestore controls type the app as any and load no app module.
+    // VPM checks that edge too, using the same client as the other services.
+    const expected =
+      upstream && id === "firestore-types" ? [id] : [id, "app-types"];
+    for (const entry of new Set(expected)) {
       assert.ok(
         paths.some((f) => f.endsWith("/" + prefix + entry + "/index.d.ts")),
         "missing " + entry,
@@ -93,7 +97,7 @@ function verify(dir, id, upstream, label) {
   );
 }
 function check(id) {
-  const suite = ["app-types", "auth-types", "storage-types"];
+  const suite = ["app-types", "auth-types", "storage-types", "firestore-types"];
   assert.ok(suite.includes(id));
   // Install the declarations in dependency order. The SDK check must load
   // each installed service from the same consumer, without npm fallbacks.

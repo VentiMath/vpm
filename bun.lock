@@ -453,6 +453,13 @@
       "name": "vfirebase-component",
       "version": "0.7.6",
     },
+    "packages/vfirebase-firestore-types": {
+      "name": "vfirebase-firestore-types",
+      "version": "3.0.5",
+      "dependencies": {
+        "vfirebase-app-types": "workspace:*",
+      },
+    },
     "packages/vfirebase-functions": {
       "name": "vfirebase-functions",
       "version": "7.4.0",
@@ -2256,6 +2263,8 @@
     "vfirebase-auth-types": ["vfirebase-auth-types@workspace:packages/vfirebase-auth-types"],
 
     "vfirebase-component": ["vfirebase-component@workspace:packages/vfirebase-component"],
+
+    "vfirebase-firestore-types": ["vfirebase-firestore-types@workspace:packages/vfirebase-firestore-types"],
 
     "vfirebase-functions": ["vfirebase-functions@workspace:packages/vfirebase-functions"],
 

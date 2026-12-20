@@ -1,4 +1,4 @@
-import firebase from "@firebase/app-compat";
+import firebase from "./compat-entry.js";
 import "@firebase/auth-compat";
 import "@firebase/database-compat";
 import "@firebase/firestore-compat";
@@ -40,4 +40,38 @@ export async function uploadBoardingPass(
   const path = `trip-uploads/${tripId}/${filename}`;
   await bucket.ref(path).put(file, { contentType: file.type });
   await update({ boardingPassOutboundPath: path });
+}
+
+const db = firebase.firestore(app);
+const ranks: firebase.firestore.Query = db
+  .collection("placements")
+  .orderBy("rank")
+  .limit(20);
+export const unwatch = ranks.onSnapshot(
+  (page) => page.docs.map((row) => row.data()),
+  (err) => err.code,
+);
+export function edit(id: string) {
+  const form = db.collection("registration").doc(id);
+  return db.runTransaction(async (tx) => {
+    const stored = await tx.get(form);
+    if (!stored.exists) throw new Error("Missing registration");
+    const next = Number(stored.data()?.version) + 1;
+    const stamp = firebase.firestore.FieldValue.serverTimestamp();
+    tx.update(form, { version: next, updatedAt: stamp });
+    tx.set(form.collection("versions").doc(), {
+      version: next,
+      changedAt: stamp,
+    });
+    return next;
+  });
+}
+export async function prefer(tag: string) {
+  const prefs: firebase.firestore.CollectionReference =
+    db.collection("preferences");
+  const prior = await prefs.where("tag", "==", tag).get();
+  const batch = db.batch();
+  if (prior.empty) batch.set(prefs.doc(), { tag, preference: "show" });
+  else batch.update(prior.docs[0].ref, { preference: "show" });
+  await batch.commit();
 }
