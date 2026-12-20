@@ -6,8 +6,12 @@ and repeat with Bun. The utility trace checks 512 generated inputs against
 `@firebase/util` 1.14.0 and 1.15.4. The runtime tests separately cover malformed
 data and late subscriptions, including intentional differences.
 
-Run `node scripts/firebase-client-conformance/archives.cjs util` to pack the
-candidate and the logger, install in clean npm and Bun directories, reinstall
+Run `node scripts/firebase-client-conformance/component.cjs` and repeat with
+Bun for 48 lifecycle traces against 0.7.1 and 0.7.6. The package tests cover
+failed initialization, retry and requests that predate singleton registration.
+
+Run `node scripts/firebase-client-conformance/archives.cjs util component` to pack
+both candidates and the logger, install in clean npm and Bun directories, reinstall
 with frozen lockfiles, compare both module systems, check strict types, and
 load each installation in Chrome. The browser scene uses the app's SDK versions.
 It verifies sign-out state, log callbacks, a local Firestore batch, database and

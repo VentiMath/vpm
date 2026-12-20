@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "@firebase/component",
+    "version": "0.7.6",
+    "repository": "https://github.com/firebase/firebase-js-sdk",
+    "integrity": "sha512-M9+ay4ux2loCZdhZtzTiQZCuP3TSfJRQ4jBKRUj5iPZyJj7Rxch/9PL2DijRV8142Ma8fpdo7tu0Bh1IGtDi5w=="
+  },
+  "checked": "2026-12-19",
+  "license": "Apache-2.0",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Component, ComponentContainer and Provider for modular and compatibility SDKs."
+  },
+  "source": "Independent implementation from the public API, consumer imports and observable test results. Firebase SDKs are comparison and browser test fixtures only.",
+  "changes": [
+    "Failed factories reject pending requests and can be retried.",
+    "Fold early aliases into one singleton before initialization.",
+    "Detect circular synchronous initialization."
+  ],
+  "caller": {
+    "revision": "74ae54f5ac3b9e48c1884007a34c52dbf0105c59",
+    "path": "Firebase 12.10.0 app, Auth, Realtime Database, Firestore and Storage"
+  }
+}
