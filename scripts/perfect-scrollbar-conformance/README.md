@@ -92,3 +92,17 @@ The pinned upstream corpus contains 1,603 records and 1,590 distinct UA strings.
 In a batch containing one touch phone, one native shell, one desktop browser and one UA-only mobile client, checking capabilities first took 55% less time on Node and 54% less on Bun. In the fallback-only batch the difference was within measurement noise. These timings measure the decision after importing the detector. [Node samples](mobile-bench/node24.json) · [Bun samples](mobile-bench/bun.json)
 
 Run `node scripts/perfect-scrollbar-conformance/mobile-check.cjs` for the fixed profiles. For the full comparison, pass the downloaded upstream `user-agents.js`, a VentiMath checkout and its Git revision as three additional arguments. The script verifies the corpus checksum and reads the actual gate from that revision.
+
+## Release checks
+
+From the repository root, choose an empty output directory in `OUT` and
+set `REF` to the source commit. The release uses the VPM name for both
+the tag and the direct dependency. The last command downloads the four
+public assets, compares them to the local files and tests URL installs.
+
+```sh
+node scripts/pack-app-release.cjs --family vperfect-scrollbar --ref "$REF" --tag vperfect-scrollbar-1.5.6 --out "$OUT"
+node scripts/check-app-release.cjs "$OUT"
+# After publication
+node scripts/check-app-release.cjs "$OUT" --published
+```

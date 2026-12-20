@@ -3,6 +3,8 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');
 const {execFileSync}=require('node:child_process');
 const configs={
+ 'vperfect-scrollbar':{names:['vperfect-scrollbar'],direct:['vperfect-scrollbar'],fixture:'perfect-scrollbar',leaf:true},
+ 'vtype-fest':{names:['vtype-fest'],direct:['vtype-fest'],fixture:'type-fest',leaf:true},
  vnotistack:{names:['vnotistack','vgoober','vclsx','vreact-transition-group'],direct:['vnotistack'],fixture:'notistack'},
  'vreact-i18next':{names:['vreact-i18next','vi18next'],direct:['vreact-i18next','vi18next'],fixture:'react-i18next'},
  'vreact-hook-form':{names:['vreact-hook-form','vhookform-resolvers','vzod'],direct:['vreact-hook-form','vhookform-resolvers','vzod'],fixture:'zod'},

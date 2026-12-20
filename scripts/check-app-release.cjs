@@ -28,11 +28,17 @@ async function main(){
  for(const manager of ['npm','bun']){
   const dir=path.join(scratch,manager);fs.mkdirSync(dir);
   const local=Object.fromEntries(manifest.packages.map(p=>[p.name,'file:'+path.join(directory,p.asset)]));
-  const stagedBun=manager==='bun'&&!published;
-  const dependencies={...(stagedBun?{}:published?consumer.dependencies:local),react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0'};
-  fs.writeFileSync(dir+'/package.json',JSON.stringify({private:true,type:'module',dependencies,...(!published&&!stagedBun?{overrides:local}:{})}));
+  // A standalone leaf installs directly from its tarball with either manager.
+  const stagedBun=manager==='bun'&&!published&&!config.leaf;
+  const pins=published?consumer.dependencies:local;
+  const dependencies=config.leaf ? {...pins,...(family==='vperfect-scrollbar'?{react:'19.3.1','@types/react':'19.2.2'}:{})} :
+    {...(stagedBun?{}:pins),react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0'};
+  fs.writeFileSync(dir+'/package.json',JSON.stringify({private:true,type:'module',dependencies,...(!published&&!stagedBun&&!config.leaf?{overrides:local}:{})}));
   run(manager,manager==='npm'?['install','--ignore-scripts','--no-audit','--no-fund']:['install','--ignore-scripts'],dir);
+  const lock=path.join(dir,manager==='npm'?'package-lock.json':'bun.lock');
+  const frozen=fs.readFileSync(lock);
   run(manager,manager==='npm'?['ci','--ignore-scripts','--no-audit','--no-fund']:['install','--ignore-scripts','--frozen-lockfile'],dir);
+  assert.deepEqual(fs.readFileSync(lock),frozen,'locked installation changed its lockfile');
   const modules=dir+'/node_modules';
   if(stagedBun)for(const item of manifest.packages){const target=modules+'/'+item.name;fs.mkdirSync(target,{recursive:true});run('tar',['-xzf',path.join(directory,item.asset),'-C',target,'--strip-components=1'],dir);}
   if(stagedBun)console.log('Before publication: Bun frozen peer install plus exact closure extraction; public URL resolution is checked after publication.');
@@ -41,6 +47,12 @@ async function main(){
    assert.equal(metadata.name,item.name);assert.equal(metadata.version,item.version);
    assert.equal(sha(fs.readFileSync(pkg+'/package.json')),item.packageJsonSHA256);
    for(const [file,hash] of Object.entries(item.sourceFiles))assert.equal(sha(fs.readFileSync(pkg+'/'+file)),hash,item.name+'/'+file);
+  }
+  if(config.leaf){
+   assert.deepEqual(manifest.packages[0].dependencies,{});
+   require(path.join(fixture,'installed.cjs'))(fs.realpathSync(dir),manager,run);
+   console.log(manager+' '+family+' fresh and frozen installs verified.');
+   continue;
   }
   // Every exported JS subpath must resolve through the installed package.
   const specifiers=[];

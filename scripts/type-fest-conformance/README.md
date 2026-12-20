@@ -29,3 +29,17 @@ An independent control verifies two changes in 6.0.3. It no longer exports the
 old subpath and descends into arrays by default. Neither change is assumed
 safe for callers expecting complete replacement lists. The separate
 [measurements](../../packages/vtype-fest/bench/README.md) compare against 4.40.0.
+
+## Release checks
+
+From the repository root, choose an empty output directory in `OUT` and
+set `REF` to the source commit. The release uses the VPM name for both
+the tag and the direct dependency. The last command downloads the four
+public assets, compares them to the local files and tests URL installs.
+
+```sh
+node scripts/pack-app-release.cjs --family vtype-fest --ref "$REF" --tag vtype-fest-4.40.0 --out "$OUT"
+node scripts/check-app-release.cjs "$OUT"
+# After publication
+node scripts/check-app-release.cjs "$OUT" --published
+```
