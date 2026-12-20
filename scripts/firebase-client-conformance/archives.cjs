@@ -98,7 +98,13 @@ try {
       } else for (const key of Object.keys(cjs)) if(api[key]!==cjs[key]) throw Error(key+" disagrees across formats");`,
       );
       for (const runner of ["node", "bun"]) {
-        const env = { VCLIENT_ENTRY: path.join(folder(name), "index.cjs") };
+        const env =
+          name === "auth"
+            ? {
+                VAUTH_ENTRY: path.join(folder(name), "index.cjs"),
+                VAUTH_CALLBACK: path.join(folder(name), "callback.cjs"),
+              }
+            : { VCLIENT_ENTRY: path.join(folder(name), "index.cjs") };
         run(dir, runner, ["load.mjs"]);
         run(dir, runner, [path.join(__dirname, name + ".cjs")], env);
         if (name === "app")
@@ -147,8 +153,17 @@ try {
         },
       }),
     );
+    if (subjects.includes("auth")) {
+      console.log(
+        manager,
+        run(dir, "node", [path.join(__dirname, "auth-chrome.cjs")], {
+          VAUTH_BROWSER: path.join(folder("auth"), "index.mjs"),
+          VAUTH_CALLBACK: path.join(folder("auth"), "callback.cjs"),
+        }).trim(),
+      );
+    }
     const entries = Object.fromEntries(
-      ["logger", ...subjects].map((name) => [
+      ["logger", ...subjects.filter((name) => name !== "auth")].map((name) => [
         name,
         path.join(folder(name), "index.mjs"),
       ]),

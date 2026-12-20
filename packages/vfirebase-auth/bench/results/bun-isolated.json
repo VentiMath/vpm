@@ -1,0 +1,1602 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-20T19:56:19.550Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/check-bun.cjs": "937a53ceafff7ffe91a74140d5db4d9248b7942377ad3c4466a2ffd84f909164",
+    "../../scripts/firebase-client-conformance/auth-server.cjs": "29b1becaa985a3ee4befecb4958ed639c5b1190855dcd982d1b839274f1176c8",
+    "../../scripts/firebase-client-conformance/current/node_modules/@firebase/app": "09af8106dcb7e68e50fcc127db129fbdff55bfc7c82102079177c94ba98e5bca",
+    "../../scripts/firebase-client-conformance/current/node_modules/@firebase/auth": "ff593acd7d08c28aa7578395acafaf8893365068f2f33468f6a835e82e3754e7",
+    "../../scripts/firebase-client-conformance/current/package-lock.json": "224ae21e676aaa22d8aef61c782c6222c03fef6efa5d07166b3c09406962b319",
+    "../../scripts/firebase-client-conformance/upload-server.cjs": "6c049b04c879a40714d8a20a458b8b6ab3badba0b549d854fe145a6e127edeaf",
+    "PROVENANCE.json": "f7117515126352d7dd1903eef120ead3233264166c6298e4170e00ae3bf017c3",
+    "bench/compare.cjs": "9971487fecbd2032d7a3b6e68be1f7c72badcc46dc3aac848ceeb60e2bd3ad34",
+    "callback.cjs": "df752c25514022c576d77b7ee20b2570eecace8da0e42b617397239271443fb0",
+    "index.cjs": "75a01445e2ae08096111a01f90bafa485fd684f1c7cf37dca1e60e9c641376fc",
+    "index.mjs": "b73dd9c060980ec5099085f16af2e83feed17e054b9f68f72bdf3f94544e84a2",
+    "package.json": "ed3180b89d355de611fd86b5d2576a7218775fe01730ce572fda5ea99843d389",
+    "persistence.cjs": "b9195c4215dba73e9f1f564c116b0aa7976dbdf22f3b6482c77cb9c17ce7d5b3",
+    "providers.cjs": "bee82bdea1253dcd940d470750bf268dbb0d6f81ff2d802dbaac2af91d64ad61",
+    "transport.cjs": "e87113422a72729e0bc4bdac415edf9bd28831244386d2036042ab5272790f9c"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 59358,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "get cached ID token",
+            "iterations": 55140,
+            "samples": [
+              219.49582879941983,
+              215.96617700399048,
+              197.45948494740693,
+              196.58443960826926,
+              202.95837867247008,
+              202.68331519767827,
+              227.99464998186403,
+              219.7142002176282,
+              198.74711643090396,
+              202.74680812477243,
+              211.22370330068856,
+              203.2954116793612
+            ]
+          },
+          {
+            "case": "read account preview claim",
+            "iterations": 2084,
+            "samples": [
+              4172.564779270664,
+              4090.5311900192046,
+              4565.538867562388,
+              4788.068138195787,
+              4358.625239923193,
+              4414.747600767753,
+              4381.238003838818,
+              4825.6761036468115,
+              4450.735604606548,
+              4696.536948176548,
+              4293.7859884837,
+              4575.616122840732
+            ]
+          },
+          {
+            "case": "force ID token refresh on loopback",
+            "iterations": 180,
+            "samples": [
+              71485.64444444409,
+              74337.73333333357,
+              76214.58333333318,
+              72037.49999999962,
+              72655.3277777782,
+              69847.91666666676,
+              75087.50000000015,
+              59484.02777777788,
+              70356.25000000007,
+              76253.93333333427,
+              72724.77222222228,
+              74477.31666666691
+            ]
+          },
+          {
+            "case": "email sign-in and lookup on loopback",
+            "iterations": 71,
+            "samples": [
+              146633.22535211337,
+              161586.26760563214,
+              147975.92957746366,
+              145434.26760563525,
+              153327.46478873264,
+              141670.18309859151,
+              137934.26760563484,
+              148277.5774647898,
+              158171.9436619711,
+              144278.16901408578,
+              141675.46478873346,
+              154220.07042253477
+            ]
+          }
+        ],
+        "checksum": 32175
+      },
+      "vpm": {
+        "pid": 59360,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "get cached ID token",
+            "iterations": 55140,
+            "samples": [
+              90.4281646717447,
+              91.10749002538971,
+              92.02257889009758,
+              92.95807036633977,
+              91.08784911135282,
+              94.06661225970271,
+              90.2165759883929,
+              90.10019949220194,
+              85.6154153064925,
+              83.45424374319897,
+              94.2940696409141,
+              93.47343126586908
+            ]
+          },
+          {
+            "case": "read account preview claim",
+            "iterations": 2084,
+            "samples": [
+              981.2058541266712,
+              834.7130518234303,
+              879.2586372360909,
+              826.5758157389829,
+              889.8752399232117,
+              826.9956813819535,
+              1054.5825335892716,
+              1299.8642034548875,
+              1318.0182341650768,
+              1995.481285988494,
+              1581.7739923224663,
+              1238.6036468329914
+            ]
+          },
+          {
+            "case": "force ID token refresh on loopback",
+            "iterations": 180,
+            "samples": [
+              72147.91666666669,
+              69101.6166666663,
+              70409.95555555519,
+              71380.55555555524,
+              65334.48888888908,
+              71256.94444444485,
+              71814.58333333365,
+              74049.30555555577,
+              66187.96111111085,
+              66874.30555555555,
+              72425.22777777746,
+              66417.59444444485
+            ]
+          },
+          {
+            "case": "email sign-in and lookup on loopback",
+            "iterations": 71,
+            "samples": [
+              141711.845070423,
+              138867.95774647637,
+              134857.39436619746,
+              133845.6619718317,
+              134281.69014084656,
+              129362.67605633654,
+              125705.3943661984,
+              144089.21126760682,
+              134956.56338028298,
+              126561.61971831096,
+              136370.88732394326,
+              135080.98591549395
+            ]
+          }
+        ],
+        "checksum": 23456
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 59361,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "get cached ID token",
+            "iterations": 119980,
+            "samples": [
+              88.81028504750799,
+              89.45483413902335,
+              89.71321053508916,
+              87.8455409234874,
+              88.27547091181874,
+              88.14941656942823,
+              86.74674945824296,
+              88.67797966327733,
+              89.14472412068675,
+              88.9394732455408,
+              89.08289714952512,
+              88.89536589431562
+            ]
+          },
+          {
+            "case": "read account preview claim",
+            "iterations": 10288,
+            "samples": [
+              993.2891718507038,
+              980.6084758942523,
+              948.7631220839868,
+              985.6750583203733,
+              995.828440902024,
+              974.1324844479026,
+              1026.5924377916058,
+              979.4825038880233,
+              984.3061819595619,
+              932.0850505443238,
+              950.8813180404302,
+              987.6433709175661
+            ]
+          },
+          {
+            "case": "force ID token refresh on loopback",
+            "iterations": 150,
+            "samples": [
+              70193.33333333331,
+              71835.00000000019,
+              66405.83333333324,
+              71313.33333333334,
+              74521.66666666699,
+              74968.89333333305,
+              67458.60666666659,
+              70921.38666666718,
+              71174.72000000058,
+              70540.00000000012,
+              70915.83333333347,
+              71408.05333333371
+            ]
+          },
+          {
+            "case": "email sign-in and lookup on loopback",
+            "iterations": 71,
+            "samples": [
+              131966.5492957752,
+              139369.71830985963,
+              139911.3943661959,
+              134988.2676056335,
+              141895.54929577408,
+              134273.47887324082,
+              146266.43661971955,
+              127335.67605633511,
+              136902.59154929637,
+              137412.5633802821,
+              125649.64788732179,
+              145691.90140845178
+            ]
+          }
+        ],
+        "checksum": 35947
+      },
+      "upstream": {
+        "pid": 59362,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "get cached ID token",
+            "iterations": 119980,
+            "samples": [
+              207.59744124020702,
+              206.4097432905484,
+              206.41496082680453,
+              204.63548924820805,
+              205.39881646941166,
+              207.1116019336555,
+              208.42258709784937,
+              202.28614769128222,
+              207.42067844640755,
+              206.37502083680613,
+              206.71743623937334,
+              206.62471245207553
+            ]
+          },
+          {
+            "case": "read account preview claim",
+            "iterations": 10288,
+            "samples": [
+              4497.934486780719,
+              4351.092729393458,
+              4613.368293157071,
+              4474.262052877149,
+              4552.411353032656,
+              4554.371597978214,
+              4933.081454121303,
+              4655.051127527227,
+              4797.4987363919145,
+              4367.426419129074,
+              4472.358573094877,
+              4385.33971617419
+            ]
+          },
+          {
+            "case": "force ID token refresh on loopback",
+            "iterations": 150,
+            "samples": [
+              65608.60666666637,
+              73224.72666666727,
+              66936.3866666663,
+              67323.05333333291,
+              73726.38666666717,
+              68301.11333333357,
+              74419.16666666657,
+              68417.77333333236,
+              68035.83333333336,
+              70546.38666666657,
+              68112.21999999968,
+              70727.22666666626
+            ]
+          },
+          {
+            "case": "email sign-in and lookup on loopback",
+            "iterations": 71,
+            "samples": [
+              153589.78873239685,
+              144355.63380282116,
+              148727.69014084656,
+              142539.32394365646,
+              140349.1830985946,
+              141001.1690140827,
+              135528.76056338122,
+              149085.6760563372,
+              145056.3380281687,
+              145204.81690140796,
+              144201.87323943357,
+              152720.07042253343
+            ]
+          }
+        ],
+        "checksum": 20832
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 59365,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "get cached ID token",
+            "iterations": 46258,
+            "samples": [
+              207.7910847853349,
+              207.42448873708344,
+              209.87089800683094,
+              206.48138700332953,
+              212.06331877729343,
+              209.18723247870628,
+              217.02012624843206,
+              211.36975225906954,
+              215.05557957542456,
+              207.4632279821869,
+              210.25552336893077,
+              213.1018634614552
+            ]
+          },
+          {
+            "case": "read account preview claim",
+            "iterations": 2384,
+            "samples": [
+              4486.839345637601,
+              4437.464765100692,
+              4491.20889261745,
+              4424.041946308729,
+              4560.385067114121,
+              4507.602768456378,
+              4837.300755033584,
+              4640.834731543636,
+              4599.429949664447,
+              4427.275587248317,
+              4576.499580536932,
+              4620.438338926179
+            ]
+          },
+          {
+            "case": "force ID token refresh on loopback",
+            "iterations": 141,
+            "samples": [
+              68120.27659574474,
+              67675.82978723467,
+              80518.32624113452,
+              68682.02836879436,
+              75934.99290780112,
+              75187.65248226935,
+              70411.93617021287,
+              70577.71631205676,
+              66798.46099290789,
+              79684.39716312058,
+              68705.67375886525,
+              67210.10638297882
+            ]
+          },
+          {
+            "case": "email sign-in and lookup on loopback",
+            "iterations": 59,
+            "samples": [
+              138197.72881355815,
+              133850.27118644016,
+              166992.93220339145,
+              155092.52542373192,
+              138447.03389830457,
+              134242.93220339032,
+              157122.88135593277,
+              157705.50847457605,
+              153813.55932203465,
+              134595.3389830518,
+              168891.2542372853,
+              142851.69491525315
+            ]
+          }
+        ],
+        "checksum": 30576
+      },
+      "vpm": {
+        "pid": 59366,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "get cached ID token",
+            "iterations": 46258,
+            "samples": [
+              87.22545289463443,
+              91.93905918976169,
+              87.50918759998275,
+              89.77095853690173,
+              86.78859872886858,
+              89.89887154654355,
+              86.6498767780709,
+              89.55659561589339,
+              86.84173548359188,
+              92.10478187556741,
+              91.22026460287923,
+              88.53694496087152
+            ]
+          },
+          {
+            "case": "read account preview claim",
+            "iterations": 2384,
+            "samples": [
+              840.8661912751816,
+              1003.1635906040094,
+              891.429110738269,
+              993.7080536912871,
+              893.3687080536962,
+              990.3875838926195,
+              911.300755033567,
+              956.5503355704708,
+              841.5306208053744,
+              923.7797818791956,
+              940.8204697986491,
+              831.253355704709
+            ]
+          },
+          {
+            "case": "force ID token refresh on loopback",
+            "iterations": 141,
+            "samples": [
+              78051.71631205712,
+              70355.20567375868,
+              64860.52482269457,
+              77203.31205673688,
+              70597.80851063838,
+              67301.71631205613,
+              79491.13475177319,
+              68569.737588653,
+              65381.503546099346,
+              72090.71631205619,
+              74764.18439716379,
+              68611.11347517738
+            ]
+          },
+          {
+            "case": "email sign-in and lookup on loopback",
+            "iterations": 59,
+            "samples": [
+              139068.49152542267,
+              130700.55932203334,
+              133900.42372881362,
+              129861.57627118647,
+              147211.15254237354,
+              138160.30508474656,
+              145182.89830508459,
+              135124.30508474656,
+              130680.08474576182,
+              140932.898305082,
+              141600.28813559344,
+              131484.47457627422
+            ]
+          }
+        ],
+        "checksum": 24121
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 59367,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "get cached ID token",
+            "iterations": 112329,
+            "samples": [
+              89.96044654541565,
+              88.27714125470729,
+              88.86581381477637,
+              89.16590550970811,
+              88.3168282456001,
+              88.0801841020573,
+              88.0775845952514,
+              88.57833684978922,
+              87.26746432354996,
+              92.16749904299002,
+              92.22499977743979,
+              88.73042580277564
+            ]
+          },
+          {
+            "case": "read account preview claim",
+            "iterations": 10630,
+            "samples": [
+              983.345061147692,
+              979.0412041392364,
+              946.727093132645,
+              983.1060206961444,
+              960.0580432737546,
+              932.6003762935096,
+              1010.9752587017875,
+              944.7396989651962,
+              928.5356538099677,
+              950.540921919095,
+              952.01081843838,
+              957.29849482597
+            ]
+          },
+          {
+            "case": "force ID token refresh on loopback",
+            "iterations": 154,
+            "samples": [
+              77087.66233766213,
+              71624.45454545459,
+              72947.5129870131,
+              70785.44155844195,
+              73168.0194805195,
+              80252.16883116885,
+              72456.98051948038,
+              65465.63636363668,
+              71729.16233766232,
+              71520.2922077917,
+              66140.96753246736,
+              73894.21428571387
+            ]
+          },
+          {
+            "case": "email sign-in and lookup on loopback",
+            "iterations": 72,
+            "samples": [
+              131101.84722222268,
+              130796.30555555533,
+              138728.58333333384,
+              133886.56944444694,
+              126196.18055555291,
+              143897.56944444485,
+              135641.194444446,
+              131828.12500000157,
+              131305.5555555549,
+              135180.55555555483,
+              137164.9305555549,
+              139038.7777777783
+            ]
+          }
+        ],
+        "checksum": 40195
+      },
+      "upstream": {
+        "pid": 59368,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "get cached ID token",
+            "iterations": 112329,
+            "samples": [
+              204.2990590141455,
+              204.58986548442536,
+              209.44093689074072,
+              203.14693445147753,
+              206.38926724176287,
+              206.5331837726681,
+              203.32757346722576,
+              206.1210818221473,
+              205.16703611712003,
+              206.29801743093995,
+              207.50354761459653,
+              206.5090760177692
+            ]
+          },
+          {
+            "case": "read account preview claim",
+            "iterations": 10630,
+            "samples": [
+              4479.550799623705,
+              4626.520790216363,
+              4711.661147695195,
+              4658.525399811854,
+              4598.639887111951,
+              4417.920978363131,
+              4526.744308560686,
+              4579.66048918156,
+              4674.027845719655,
+              4426.857949200387,
+              4575.995578551258,
+              4700.748635936024
+            ]
+          },
+          {
+            "case": "force ID token refresh on loopback",
+            "iterations": 154,
+            "samples": [
+              69675.3246753248,
+              73133.65584415552,
+              67407.46753246777,
+              72180.19480519438,
+              68087.12337662253,
+              72876.07792207753,
+              67704.54545454567,
+              64725.11038960969,
+              74041.12337662336,
+              67878.78571428526,
+              71239.72077922142,
+              70660.1688311688
+            ]
+          },
+          {
+            "case": "email sign-in and lookup on loopback",
+            "iterations": 72,
+            "samples": [
+              143421.3055555536,
+              135692.70833333273,
+              153634.83333333585,
+              139300.34722222394,
+              150405.08333333314,
+              151131.36111110885,
+              145807.29166666136,
+              143343.16666666308,
+              143891.2083333308,
+              142892.36111110565,
+              140435.19444444048,
+              145868.638888885
+            ]
+          }
+        ],
+        "checksum": 20896
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 59369,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "get cached ID token",
+            "iterations": 54881,
+            "samples": [
+              208.53377307264833,
+              204.5729123011609,
+              215.05470016945688,
+              210.70361327235295,
+              211.3087042874584,
+              219.60771487400058,
+              213.6972176162969,
+              210.57834223137374,
+              234.61367322024014,
+              241.89307775004076,
+              230.16769009311005,
+              230.24438330205308
+            ]
+          },
+          {
+            "case": "read account preview claim",
+            "iterations": 2170,
+            "samples": [
+              4491.417050691219,
+              4695.603225806477,
+              4862.903225806456,
+              4576.171428571432,
+              4610.214746543804,
+              4810.59907834105,
+              4676.458986175119,
+              4592.60737327189,
+              4435.426267281094,
+              4714.074654377898,
+              4102.726267281108,
+              4360.560829493121
+            ]
+          },
+          {
+            "case": "force ID token refresh on loopback",
+            "iterations": 148,
+            "samples": [
+              70300.95945945941,
+              67699.32432432429,
+              80710.0270270267,
+              70346.56756756759,
+              72795.60810810777,
+              71868.52702702754,
+              77240.42567567523,
+              68532.37837837827,
+              70443.13513513484,
+              78869.9324324321,
+              66925.39864864916,
+              68418.91891891876
+            ]
+          },
+          {
+            "case": "email sign-in and lookup on loopback",
+            "iterations": 67,
+            "samples": [
+              137975.74626865657,
+              139127.47761194067,
+              157565.29850746255,
+              138754.3582089525,
+              145124.37313432703,
+              147310.95522387844,
+              147322.76119403014,
+              148666.6567164171,
+              138515.53731343412,
+              164503.73134328524,
+              140217.04477611944,
+              139131.2238805998
+            ]
+          }
+        ],
+        "checksum": 32108
+      },
+      "vpm": {
+        "pid": 59398,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "get cached ID token",
+            "iterations": 54881,
+            "samples": [
+              209.12519815601036,
+              202.15859769319107,
+              208.87844609245465,
+              206.1270567227272,
+              203.81751425812163,
+              211.5053479346219,
+              210.34678668391595,
+              202.5397314188884,
+              213.92042783477055,
+              209.10546455057272,
+              203.3209854047858,
+              213.03669758204109
+            ]
+          },
+          {
+            "case": "read account preview claim",
+            "iterations": 2170,
+            "samples": [
+              4534.907834101363,
+              4660.118894009245,
+              4628.609677419355,
+              4543.510138248851,
+              4419.892165898638,
+              4413.997695852558,
+              4265.26497695853,
+              4432.430875576044,
+              4643.41382488477,
+              4902.13133640551,
+              4623.65576036865,
+              4618.721198156658
+            ]
+          },
+          {
+            "case": "force ID token refresh on loopback",
+            "iterations": 148,
+            "samples": [
+              74446.22972972998,
+              75484.79729729712,
+              65122.189189189514,
+              74288.85135135104,
+              64637.668918918884,
+              69535.47297297292,
+              72842.90540540549,
+              66293.91891891908,
+              70596.84459459492,
+              72340.65540540531,
+              74568.97972972963,
+              68026.466216216
+            ]
+          },
+          {
+            "case": "email sign-in and lookup on loopback",
+            "iterations": 67,
+            "samples": [
+              163298.50746268366,
+              144024.25373134352,
+              149358.2089552248,
+              140712.0597014916,
+              146029.22388059678,
+              159131.85074626864,
+              140848.25373134296,
+              152155.47761193928,
+              140664.80597014885,
+              141218.28358208825,
+              148580.83582089422,
+              144872.50746268485
+            ]
+          }
+        ],
+        "checksum": 21920
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 59399,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "get cached ID token",
+            "iterations": 40551,
+            "samples": [
+              208.2922246060511,
+              207.23903232965898,
+              210.29382752583166,
+              202.43747379842694,
+              212.61394293605542,
+              202.9861409089788,
+              206.74377943823833,
+              214.77892037187715,
+              207.059234050948,
+              211.30901827328486,
+              205.3607309314198,
+              207.8401272471694
+            ]
+          },
+          {
+            "case": "read account preview claim",
+            "iterations": 2661,
+            "samples": [
+              4549.135663284505,
+              4674.292371289007,
+              4066.6257046223127,
+              4780.580608793698,
+              4272.4539646749445,
+              4518.25779782034,
+              4536.624577226605,
+              4555.47726418639,
+              4903.732807215312,
+              4248.6223224352,
+              4481.711386696734,
+              4574.157459601651
+            ]
+          },
+          {
+            "case": "force ID token refresh on loopback",
+            "iterations": 127,
+            "samples": [
+              72948.4881889763,
+              75055.11811023652,
+              72978.01574803118,
+              66370.40944881875,
+              70340.22047244123,
+              76880.57480314943,
+              70825.78740157463,
+              67767.71653543384,
+              74423.55905511776,
+              66581.3622047243,
+              77111.87401574843,
+              68197.18110236272
+            ]
+          },
+          {
+            "case": "email sign-in and lookup on loopback",
+            "iterations": 59,
+            "samples": [
+              142716.81355932233,
+              154550.13559321896,
+              134194.2033898326,
+              158249.99999999895,
+              135751.42372881493,
+              146134.89830508578,
+              148060.03389830716,
+              141833.32203389786,
+              145356.6440677952,
+              147084.0338983049,
+              142057.91525423824,
+              143324.8644067805
+            ]
+          }
+        ],
+        "checksum": 31696
+      },
+      "upstream": {
+        "pid": 59400,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "get cached ID token",
+            "iterations": 40551,
+            "samples": [
+              205.61658158861647,
+              204.94047002540015,
+              209.84584843776955,
+              203.0303321742996,
+              208.02404379670062,
+              206.50948188700656,
+              206.4406549776824,
+              211.1476905625003,
+              204.21814505190994,
+              208.32716825725657,
+              213.9117161105765,
+              208.11343739981768
+            ]
+          },
+          {
+            "case": "read account preview claim",
+            "iterations": 2661,
+            "samples": [
+              4213.735437805347,
+              4986.502442690684,
+              4701.381059751998,
+              5129.3844419391435,
+              4560.581736189411,
+              4765.799323562604,
+              4581.282224727541,
+              4562.711386696746,
+              4529.390454716292,
+              4498.63773017666,
+              4255.965802329935,
+              4590.160090191668
+            ]
+          },
+          {
+            "case": "force ID token refresh on loopback",
+            "iterations": 127,
+            "samples": [
+              70015.42519684984,
+              72752.62992125923,
+              70326.77165354353,
+              66859.25196850403,
+              76366.1417322832,
+              68594.48818897638,
+              77042.32283464531,
+              65882.54330708645,
+              68881.8897637799,
+              72699.80314960658,
+              74449.48031496018,
+              69056.43307086626
+            ]
+          },
+          {
+            "case": "email sign-in and lookup on loopback",
+            "iterations": 59,
+            "samples": [
+              153194.20338983036,
+              152353.81355932215,
+              139401.83050847397,
+              151224.57627118775,
+              136838.9830508469,
+              146967.50847457547,
+              147872.8813559328,
+              140191.38983050684,
+              131806.49152542496,
+              158664.54237288193,
+              138639.83050847478,
+              142287.44067796564
+            ]
+          }
+        ],
+        "checksum": 22035
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "get cached ID token",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 203.12689517591565,
+          "vpmNs": 91.09766956837126,
+          "changePct": -55.1523349532433
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 206.51983663944003,
+          "vpmNs": 88.8528254709118,
+          "changePct": -56.976130275544115
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 210.06321068788085,
+          "vpmNs": 89.04677028838245,
+          "changePct": -57.609535721754156
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 206.2095496265436,
+          "vpmNs": 88.65438132628243,
+          "changePct": -57.00762574437498
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 214.3759588928769,
+          "vpmNs": 208.99195532151367,
+          "changePct": -2.511477312646604
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 207.2667628418536,
+          "vpmNs": 207.5395797884142,
+          "changePct": 0.13162599869847025
+        }
+      ]
+    },
+    {
+      "case": "read account preview claim",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 4432.741602687151,
+          "vpmNs": 1017.8941938579715,
+          "changePct": -77.03691563611741
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 4525.172919906688,
+          "vpmNs": 982.457328926907,
+          "changePct": -78.28906549393993
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 4533.993917785249,
+          "vpmNs": 917.5402684563813,
+          "changePct": -79.76309000201354
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 4589.150188146756,
+          "vpmNs": 954.654656632175,
+          "changePct": -79.19757215403546
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 4601.411059907847,
+          "vpmNs": 4581.115668202754,
+          "changePct": -0.4410688686765418
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 4571.996805712143,
+          "vpmNs": 4542.880120255555,
+          "changePct": -0.6368483333192732
+        }
+      ]
+    },
+    {
+      "case": "force ID token refresh on loopback",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 72690.05000000025,
+          "vpmNs": 70833.45000000001,
+          "changePct": -2.554132236805773
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 68359.44333333297,
+          "vpmNs": 71048.05333333388,
+          "changePct": 3.933048411308393
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 69558.80496453906,
+          "vpmNs": 70476.50709219853,
+          "changePct": 1.3193184214813858
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 70167.7467532468,
+          "vpmNs": 72093.07142857135,
+          "changePct": 2.743888416561502
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 70394.85135135122,
+          "vpmNs": 71468.75000000012,
+          "changePct": 1.525535785691079
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 70171.09842519669,
+          "vpmNs": 71887.13779527547,
+          "changePct": 2.445507350733722
+        }
+      ]
+    },
+    {
+      "case": "email sign-in and lookup on loopback",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 147304.5774647885,
+          "vpmNs": 134906.97887324024,
+          "changePct": -8.416302334197168
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 144705.98591549494,
+          "vpmNs": 137157.57746478924,
+          "changePct": -5.21637609042227
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 148332.6271186439,
+          "vpmNs": 136642.30508474656,
+          "changePct": -7.881153500063631
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 143656.25694444223,
+          "vpmNs": 134533.56250000087,
+          "changePct": -6.3503634568242155
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 142670.70895522324,
+          "vpmNs": 145450.86567164081,
+          "changePct": 1.9486527660629527
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 144627.47457627056,
+          "vpmNs": 144340.75423728785,
+          "changePct": -0.1982474905426801
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "get cached ID token",
+      "upstream_ns": 206,
+      "vpm_ns": 89,
+      "change_pct": -57,
+      "upstream_first_pct": -56.4,
+      "vpm_first_pct": -57,
+      "process_range_pct": "-55.2, -57.0, -57.6, -57.0",
+      "control_max_abs_pct": 2.5,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "read account preview claim",
+      "upstream_ns": 4530,
+      "vpm_ns": 969,
+      "change_pct": -78.7,
+      "upstream_first_pct": -78.4,
+      "vpm_first_pct": -78.7,
+      "process_range_pct": "-77.0, -78.3, -79.8, -79.2",
+      "control_max_abs_pct": 0.6,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "force ID token refresh on loopback",
+      "upstream_ns": 69863,
+      "vpm_ns": 70941,
+      "change_pct": 2,
+      "upstream_first_pct": -0.6,
+      "vpm_first_pct": 3.3,
+      "process_range_pct": "-2.6, 3.9, 1.3, 2.7",
+      "control_max_abs_pct": 2.4,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "email sign-in and lookup on loopback",
+      "upstream_ns": 146005,
+      "vpm_ns": 135775,
+      "change_pct": -7.1,
+      "upstream_first_pct": -8.1,
+      "vpm_first_pct": -5.8,
+      "process_range_pct": "-8.4, -5.2, -7.9, -6.4",
+      "control_max_abs_pct": 1.9,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

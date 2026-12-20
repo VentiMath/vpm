@@ -97,3 +97,39 @@ public assets and install directly from the release.
 node scripts/pack-app-release.cjs --family vfirebase-storage --ref "$REF" --tag vfirebase-storage-0.14.7 --out "$OUT"
 node scripts/check-app-release.cjs "$OUT"
 ```
+
+## Modular authentication
+
+The fixtures install @firebase/auth 1.12.1 and 1.13.13 separately. The
+comparison runs each SDK in a separate process so registrations cannot
+overlap. All accounts, tokens and provider responses are synthetic.
+
+```sh
+node scripts/firebase-client-conformance/auth.cjs
+bun scripts/firebase-client-conformance/auth.cjs
+node --test packages/vfirebase-auth/test/*.test.cjs
+bun test packages/vfirebase-auth/test/*.test.cjs
+node scripts/firebase-client-conformance/auth-chrome.cjs
+node scripts/firebase-client-conformance/archives.cjs util component app app-compat auth
+```
+
+The Node and Bun comparisons cover nine sign-in, linking, refresh and error
+outcomes, nine auth-state observations and fourteen requests. Unit tests
+include sign-out during refresh, stale login responses, guest sessions,
+provider collisions and authenticated uploads.
+
+Chrome runs twelve reload phases. Firebase 12.10.0 creates a session, VPM
+restores it, exercises the popup lifecycle with simulated GET and POST
+callbacks and uploads an image. Firebase then restores the VPM session and
+signs out. VPM verifies that it stayed signed out. Repeat for IndexedDB,
+local storage and session storage. A second browsing context checks refresh
+and sign-out for both shared stores. The archive checks repeat the browser
+flow on fresh, locked npm and Bun installations.
+
+A December 20 application snapshot type-checked after switching its Auth
+imports and mock specifiers. All 33 targeted Auth and header tests passed with
+isolated test files. Seven traveler-hook cases also matched the original client
+using VPM Auth and Storage together with local services. Real provider consent,
+redirect registration, deployed Firebase rules and native device sessions are
+outside this local check. See the [popup setup](../../packages/vfirebase-auth/README.md#web-popup-setup)
+before testing a deployed application.

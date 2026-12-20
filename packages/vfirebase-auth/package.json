@@ -1,0 +1,50 @@
+{
+  "name": "vfirebase-auth",
+  "version": "1.13.13",
+  "description": "Firebase authentication sessions, provider credentials and account linking for modular browser clients",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json",
+    "./callback": {
+      "import": {
+        "types": "./callback.d.mts",
+        "default": "./callback.mjs"
+      },
+      "require": {
+        "types": "./callback.d.cts",
+        "default": "./callback.cjs"
+      }
+    }
+  },
+  "files": [
+    "*.cjs",
+    "*.mjs",
+    "*.mts",
+    "*.cts",
+    "README.md",
+    "PROVENANCE.json",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vfirebase-auth"
+  }
+}

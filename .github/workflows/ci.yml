@@ -41,6 +41,8 @@ jobs:
       - run: node scripts/firebase-client-conformance/app-compat.cjs
       - run: node --test packages/vfirebase-app-compat/test/*.test.cjs
       - run: node scripts/firebase-client-conformance/app.cjs
+      - run: node scripts/firebase-client-conformance/auth.cjs
+      - run: node --test packages/vfirebase-auth/test/*.test.cjs
       - run: node scripts/firebase-client-conformance/upload.cjs
       - run: node scripts/firebase-client-conformance/upload-chrome.cjs
       - run: node --test packages/vfirebase-storage/test/*.test.cjs
@@ -48,7 +50,7 @@ jobs:
       - run: node scripts/firebase-client-conformance/component.cjs
       - run: node --test packages/vfirebase-component/test/*.test.cjs
       - run: node --test packages/vfirebase-util/test/*.test.cjs
-      - run: node scripts/firebase-client-conformance/archives.cjs util component app app-compat
+      - run: node scripts/firebase-client-conformance/archives.cjs util component app app-compat auth
       - run: node scripts/firebase-client-conformance/declarations.cjs firestore-types
       - run: node scripts/firebase-client-conformance/declarations.cjs storage-types
       - run: node scripts/firebase-client-conformance/declarations.cjs auth-types
@@ -1531,6 +1533,8 @@ jobs:
       - run: bun scripts/firebase-client-conformance/app-compat.cjs
       - run: bun test packages/vfirebase-app-compat/test/*.test.cjs
       - run: bun scripts/firebase-client-conformance/app.cjs
+      - run: bun scripts/firebase-client-conformance/auth.cjs
+      - run: bun test packages/vfirebase-auth/test/*.test.cjs
       - run: bun scripts/firebase-client-conformance/upload.cjs
       - run: bun test packages/vfirebase-storage/test/*.test.cjs
       - run: bun test packages/vfirebase-app/test/*.test.cjs

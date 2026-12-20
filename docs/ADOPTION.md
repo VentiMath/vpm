@@ -7,6 +7,15 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## December 20 Firebase clients
+
+At `9d3feb22` the traveler upload uses modular Firebase Storage. The
+[verified Storage release](INSTALLATION.md#modular-storage) can replace that
+import independently of Auth. In a local application copy, the same seven upload
+cases passed with Firebase Auth and with `vfirebase-auth`. Both used synthetic
+users and a local endpoint. The [Auth client](../packages/vfirebase-auth)
+still needs a registered callback and staging checks before release.
+
 ## December 19 releases
 
 At `6f6b02df`, the site still pins perfect-scrollbar 1.5.6 and type-fest
