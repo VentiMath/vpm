@@ -3,10 +3,35 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 window.scrollbarVariant = __VARIANT__;
-const wait = (ms) => new Promise((r) => setTimeout(r, ms)),
-  assert = (x, m) => {
-    if (!x) throw Error(m);
-  };
+function assert(ok, message) {
+  if (!ok) throw Error(message);
+}
+
+// The position changes immediately. The browser delivers scroll events
+// during rendering, which can take longer than an arbitrary timer.
+function scrollAfter(el, move) {
+  return new Promise((resolve, reject) => {
+    const done = () => {
+      clearTimeout(timer);
+      resolve();
+    };
+    const timer = setTimeout(() => {
+      el.removeEventListener("scroll", done);
+      reject(Error(`No scroll event at (${el.scrollLeft}, ${el.scrollTop})`));
+    }, 4000);
+    el.addEventListener("scroll", done, { once: true });
+    move();
+  });
+}
+
+async function expectRefresh(check, message) {
+  const start = performance.now();
+  while (!check()) {
+    assert(performance.now() - start < 4000, message);
+    await new Promise(requestAnimationFrame);
+  }
+}
+
 function box(opts = {}, doc = document) {
   const el = doc.createElement("div");
   el.style.cssText = "position:relative;width:300px;height:200px;";
@@ -46,22 +71,18 @@ window.runScrollbars = async () => {
   const rows = [];
   let f = box();
   rows.push(snapshot(f));
-  f.el.scrollTop = 100;
-  f.el.scrollLeft = 60;
-  await wait(40);
+  await scrollAfter(f.el, () => f.el.scrollTo(60, 100));
   rows.push(snapshot(f));
   let ev = new WheelEvent("wheel", {
     deltaY: 50,
     cancelable: true,
     bubbles: true,
   });
-  f.el.dispatchEvent(ev);
-  await wait(30);
+  await scrollAfter(f.el, () => f.el.dispatchEvent(ev));
   rows.push([f.el.scrollTop, ev.defaultPrevented]);
   assert(f.el.scrollTop === 150, "wheel scroll");
 
-  f.el.scrollTop = 600;
-  await wait(30);
+  await scrollAfter(f.el, () => f.el.scrollTo(60, 600));
   ev = new WheelEvent("wheel", { deltaY: 50, cancelable: true, bubbles: true });
   f.el.dispatchEvent(ev);
   rows.push(ev.defaultPrevented);
@@ -99,19 +120,20 @@ window.runScrollbars = async () => {
   f.close();
   rows.push("contained");
   f = box();
-  f.el.scrollTop = 100;
+  await scrollAfter(f.el, () => f.el.scrollTo(0, 100));
   f.p.update();
   const rect = f.p.scrollbarYRail.getBoundingClientRect();
-  f.p.scrollbarYRail.dispatchEvent(
-    new MouseEvent("mousedown", {
-      clientX: rect.x + 4,
-      clientY: rect.bottom - 5,
-      bubbles: true,
-      cancelable: true,
-      button: 0,
-    }),
+  await scrollAfter(f.el, () =>
+    f.p.scrollbarYRail.dispatchEvent(
+      new MouseEvent("mousedown", {
+        clientX: rect.x + 4,
+        clientY: rect.bottom - 5,
+        bubbles: true,
+        cancelable: true,
+        button: 0,
+      }),
+    ),
   );
-  await wait(30);
   rows.push(f.el.scrollTop);
   assert(f.el.scrollTop === 300, "rail page");
   f.close();
@@ -178,40 +200,62 @@ window.checkOwnership = async () => {
     assert(changes < 4, "scroll callbacks must not recurse");
     reentrant.p.update();
   });
-  reentrant.el.scrollTop = 200;
-  await wait(60);
-  assert(changes === 1 && reentrant.p.lastScrollTop === 200, "reentrant update preserves one movement");
+  await scrollAfter(reentrant.el, () => reentrant.el.scrollTo(0, 200));
+  await new Promise(requestAnimationFrame);
+  assert(
+    changes === 1 && reentrant.p.lastScrollTop === 200,
+    "reentrant update preserves one movement",
+  );
   reentrant.close();
   const direction = box();
   const oldDirection = document.documentElement.getAttribute("dir");
   document.documentElement.dir = "rtl";
-  await wait(100);
-  assert(direction.p.isRtl, "ancestor direction refresh");
+  await expectRefresh(() => direction.p.isRtl, "ancestor direction refresh");
   direction.close();
   if (oldDirection === null) document.documentElement.removeAttribute("dir");
   else document.documentElement.setAttribute("dir", oldDirection);
 
   let f = box();
   f.content.style.height = "1200px";
-  await wait(100);
-  assert(f.p.contentHeight === 1200, "automatic content resize");
-  f.el.scrollTop = 200;
-  await wait(30);
-  const elRect = f.el.getBoundingClientRect(),
-    rail = f.p.scrollbarYRail.getBoundingClientRect();
-  assert(Math.abs(elRect.top - rail.top) < 1, "rail remains in viewport");
-  const thumb = f.p.scrollbarY;
-  assert(
-    thumb.getAttribute("role") === "scrollbar" &&
-      thumb.getAttribute("aria-valuenow") === "200",
-    "scrollbar accessibility",
+  await expectRefresh(
+    () => f.p.contentHeight === 1200,
+    "automatic content resize",
   );
+  for (const [left, top] of [
+    [0, 200],
+    [300, 1000],
+    [71, 345],
+    [0, 0],
+  ]) {
+    await scrollAfter(f.el, () => f.el.scrollTo(left, top));
+    assert(
+      f.el.scrollTop === top && f.el.scrollLeft === left,
+      "native position",
+    );
+    const bounds = f.el.getBoundingClientRect();
+    for (const [axis, edge, value] of [
+      ["Y", "top", top],
+      ["X", "left", left],
+    ]) {
+      const rail = f.p["scrollbar" + axis + "Rail"].getBoundingClientRect();
+      const drift = rail[edge] - bounds[edge];
+      assert(
+        Math.abs(drift) < 1,
+        `${axis} rail drifted ${drift}px after scroll to (${left}, ${top})`,
+      );
+      const thumb = f.p["scrollbar" + axis];
+      assert(
+        thumb.getAttribute("role") === "scrollbar" &&
+          thumb.getAttribute("aria-valuenow") === String(value),
+        `${axis} scrollbar accessibility at ${value}`,
+      );
+    }
+  }
   f.close();
   f = box();
   f.el.style.direction = "rtl";
   f.p.update();
-  f.el.scrollLeft = -150;
-  await wait(40);
+  await scrollAfter(f.el, () => f.el.scrollTo(-150, 0));
   assert(f.p.isRtl && f.el.scrollLeft === -150, "RTL native position");
   const tr = f.p.scrollbarX.getBoundingClientRect(),
     er = f.el.getBoundingClientRect();
@@ -231,13 +275,14 @@ window.checkOwnership = async () => {
   f = box({}, doc);
   let count = 0;
   f.el.addEventListener("ps-scroll-y", () => count++);
-  f.el.dispatchEvent(
-    new iframe.contentWindow.WheelEvent("wheel", {
-      deltaY: 30,
-      cancelable: true,
-    }),
+  await scrollAfter(f.el, () =>
+    f.el.dispatchEvent(
+      new iframe.contentWindow.WheelEvent("wheel", {
+        deltaY: 30,
+        cancelable: true,
+      }),
+    ),
   );
-  await wait(30);
   assert(f.el.scrollTop === 30 && count === 1, "owner realm scroll");
   f.close();
   iframe.remove();

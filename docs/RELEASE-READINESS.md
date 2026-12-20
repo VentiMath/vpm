@@ -12,6 +12,8 @@ Material React Table, translations and Scrumboard drag handling. The
 the v-prefixed and earlier Material React Table and PNG tags each count as
 one family. [Installation](INSTALLATION.md) lists the current pins.
 
+`vperfect-scrollbar` 1.5.6 passed its [archive and desktop caller checks](../scripts/perfect-scrollbar-conformance/README.md#archive-verification) on December 19. The earlier rail-position check now waits for native scroll delivery and verifies both axes. The package is ready to publish for FuseScrollbars.
+
 `vkeycode` covers the Messenger panel’s Escape handler. It is unpublished and has no runtime dependencies.
 
 `vlodash` covers the site’s direct imports, including `vlodash/isEqual`. It is unpublished. Keep third-party Lodash resolution separate until those callers are verified.

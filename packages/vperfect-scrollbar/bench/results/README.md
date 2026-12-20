@@ -23,27 +23,27 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-11-13T07:49:10.064Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-20T02:52:31.898Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| construct and destroy desktop scrollbar | 3037603 | 976090 | -68% | -68.5% | -67.6% | 2.9% | lower time in every pair, beyond control spread |
-| unchanged geometry update | 1645683 | 794193 | -52% | -50.7% | -54% | 1.5% | lower time in every pair, beyond control spread |
-| native scroll event and thumb update | 41384 | 34524 | -16.4% | -15.3% | -22.9% | 0.9% | lower time in every pair, beyond control spread |
+| construct and destroy desktop scrollbar | 3021312 | 992048 | -67.3% | -65.9% | -68.1% | 4% | lower time in every pair, beyond control spread |
+| unchanged geometry update | 1669471 | 811610 | -51.4% | -50.4% | -51.9% | 6.5% | lower time in every pair, beyond control spread |
+| native scroll event and thumb update | 41991 | 34775 | -17.7% | -18% | -17.7% | 5.4% | lower time in every pair, beyond control spread |
 
 ## Bun 1.4.4
 
-Recorded 2026-11-13T07:49:36.418Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-20T02:52:58.104Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| construct and destroy desktop scrollbar | 1876808 | 539119 | -71.3% | -72.5% | -69.8% | 9.5% | lower time in every pair, beyond control spread |
-| unchanged geometry update | 1074409 | 505446 | -51.6% | -53.8% | -50.6% | 10% | lower time in every pair, beyond control spread |
-| native scroll event and thumb update | 24873 | 17752 | -28.1% | -31.7% | -26% | 1% | lower time in every pair, beyond control spread |
+| construct and destroy desktop scrollbar | 1866703 | 546860 | -70.7% | -71.3% | -69.6% | 7.8% | lower time in every pair, beyond control spread |
+| unchanged geometry update | 1074075 | 489456 | -54.2% | -53.5% | -54.6% | 5.7% | lower time in every pair, beyond control spread |
+| native scroll event and thumb update | 25104 | 18141 | -28.1% | -28.9% | -27.4% | 4.3% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

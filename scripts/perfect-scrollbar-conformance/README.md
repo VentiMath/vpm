@@ -1,7 +1,7 @@
 # Desktop scrollbar checks
 
 Pinned control: Perfect Scrollbar 1.5.6. VentiMath main
-`47b9d38c77ad02722131d564ba497d16feda38a9` imports the constructor and CSS in
+`af20f8327e01fe6413e8f4bf2c0bb9c8f8ae8899` imports the constructor and CSS in
 `src/@fuse/core/FuseScrollbars/FuseScrollbars.tsx`, subscribes to ten `ps-*` events,
 sets native scroll positions, and destroys the instance in effect cleanup. Its
 options expose wheel propagation and X suppression. Mobile, touch-capable and
@@ -35,6 +35,27 @@ rail paging, boundaries, options and effect cleanup are also checked. VPM-specif
 checks cover automatic content and ancestor-direction updates, scrollbar ARIA,
 RTL thumb bounds, same-origin iframe events and removal of destroyed listeners.
 These are Chrome checks, not Safari/Firefox or screen-reader certification.
+
+The fixture subscribes before changing native scroll positions. At each scroll
+event it checks both rails against their container with less than one pixel of
+tolerance, plus both thumbs’ accessible values. The positions cover vertical,
+diagonal, end and return-to-origin movement. Resize and direction changes have
+a bounded wait for their observers. A missing event still fails the check.
+
+## Archive verification
+
+On December 19, 2026 the original rail check passed 16 repetitions across
+390 and 1024 px viewports under 6× Chrome CPU throttling. The November failure
+could not be reproduced. The updated checks passed the same stress run and
+a clean archive install. This changes the test timing and coverage only.
+
+A separate local check mounted the unchanged FuseScrollbars component from
+the revision above in Strict Mode. The fixture supplied a route, enabled
+custom scrollbars, and constrained the wrapper to 300 × 200 px. With both
+the npm control and packed VPM implementation, scrolling emitted the caller's
+callback, a route change returned to the top, one vertical rail survived
+the re-render and unmount removed it. The private app source stays outside
+this repository.
 
 The archive gate installs the exact package through npm and Bun, repeats frozen
 installs, and checks CJS/ESM/CSS exports, installed runtime tests, strict TS7
