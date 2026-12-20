@@ -16,6 +16,12 @@ require("./scene.cjs")(path.join(__dirname, "build.mjs"), (run) => {
   const control = run("control", "{}");
   assert.deepEqual(control, {
     app: "check",
+    names: ["check", "[DEFAULT]"],
+    reused: true,
+    endpoints: [9099, "localhost:8080"],
+    stable: true,
+    serverTime: "function",
+    google: "google.com",
     events: ["warn"],
     sameAuth: true,
     sameStore: true,

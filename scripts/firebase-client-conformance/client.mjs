@@ -3,12 +3,12 @@ import "@firebase/auth-compat";
 import "@firebase/firestore-compat";
 import "@firebase/database-compat";
 import "@firebase/storage-compat";
-import { getApp, registerVersion } from "@firebase/app";
+import { getApp, initializeApp, getApps, registerVersion } from "@firebase/app";
 import { getAuth } from "@firebase/auth";
 import { getFirestore } from "@firebase/firestore";
 import { getModularInstance } from "@firebase/util";
 
-// No sign-in, reads, writes or emulator connections. The page forbids network requests.
+// No sign-in or remote reads or writes. Emulator settings are local. The page forbids network requests.
 const app = firebase.initializeApp(
   {
     projectId: "demo-local",
@@ -20,6 +20,22 @@ const app = firebase.initializeApp(
   "check",
 );
 const modular = getApp("check");
+const defaultApp = firebase.initializeApp(app.options);
+const reused =
+  initializeApp(app.options) === getApp() &&
+  firebase.initializeApp(app.options) === defaultApp;
+const clientAuth = firebase.auth(),
+  clientDb = firebase.firestore();
+const endpoints = [];
+const authEmulator = clientAuth.useEmulator.bind(clientAuth),
+  storeEmulator = clientDb.useEmulator.bind(clientDb);
+authEmulator("http://localhost:9099", { disableWarnings: true });
+storeEmulator("localhost", 8080);
+endpoints.push(
+  clientAuth.emulatorConfig?.port ?? getAuth().emulatorConfig?.port,
+  clientDb._delegate._getSettings().host,
+);
+
 const events = [];
 firebase.setLogLevel("silent");
 firebase.onLog(({ level }) => events.push(level), { level: "warn" });
@@ -33,6 +49,12 @@ const batch = db.batch();
 batch.set(doc, { title: "algebra" });
 const result = {
   app: app.name,
+  names: getApps().map((a) => a.name),
+  reused,
+  endpoints,
+  stable: clientDb === firebase.firestore() && clientAuth === firebase.auth(),
+  serverTime: typeof firebase.firestore.FieldValue.serverTimestamp().isEqual,
+  google: new firebase.auth.OAuthProvider("google.com").providerId,
   events,
   sameAuth: getAuth(modular) === getModularInstance(auth),
   sameStore:

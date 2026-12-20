@@ -1,0 +1,46 @@
+{
+  "name": "vfirebase-app",
+  "version": "0.16.8",
+  "description": "Firebase web app initialization, SDK service lookup and lifecycle",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "*.cjs",
+    "*.mjs",
+    "*.mts",
+    "*.cts",
+    "README.md",
+    "PROVENANCE.json",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vfirebase-app"
+  },
+  "dependencies": {
+    "vfirebase-component": "workspace:*",
+    "vfirebase-logger": "workspace:*",
+    "vfirebase-util": "workspace:*",
+    "vidb": "workspace:*"
+  }
+}

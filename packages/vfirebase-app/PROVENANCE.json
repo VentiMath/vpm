@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "@firebase/app",
+    "version": "0.16.8",
+    "repository": "https://github.com/firebase/firebase-js-sdk",
+    "integrity": "sha512-S2FpkaySmG+sUTJ93c8GwySfUOKSLaHJVuQokWHoZmH3qrQQKvWk3A3lYfKu7ytpBbsppNB/+WbJDzOvaoGKlA=="
+  },
+  "checked": "2026-12-19",
+  "license": "Apache-2.0",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Client app registry and SDK integration for Auth, Firestore, Realtime Database and Storage. Server App is outside this browser scope."
+  },
+  "source": "Independent implementation from the public API, consumer imports and observable test results. Firebase SDKs are comparison and browser test fixtures only.",
+  "changes": [
+    "Duplicate-client diagnostics omit configuration values.",
+    "Deleting an obsolete client cannot remove a replacement by name.",
+    "Service cleanup runs once under concurrent deletion."
+  ],
+  "caller": {
+    "revision": "74ae54f5ac3b9e48c1884007a34c52dbf0105c59",
+    "path": "Firebase 12.10.0 app, Auth, Realtime Database, Firestore and Storage"
+  }
+}

@@ -13,7 +13,7 @@ const result = await Bun.build({
       name: "packed-client",
       setup(builder) {
         builder.onResolve(
-          { filter: /^@firebase\/(util|component|logger)$/ },
+          { filter: /^@firebase\/(util|component|logger|app)$/ },
           ({ path }) => {
             const key = path.split("/")[1];
             if (aliases[key]) {

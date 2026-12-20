@@ -21,35 +21,46 @@ function run(cwd, command, args, extra = {}) {
     },
   });
 }
-const source = (name) => path.join(root, "packages", "vfirebase-" + name);
+const packageName = (name) => (name === "idb" ? "vidb" : "vfirebase-" + name);
+const source = (name) => path.join(root, "packages", packageName(name));
 try {
   const dependencies = {};
-  for (const name of new Set(["logger", ...subjects])) {
-    const [meta] = JSON.parse(
-      run(scratch, "npm", [
-        "pack",
-        source(name),
-        "--offline",
-        "--ignore-scripts",
-        "--json",
-      ]),
-    );
-    assert.equal(meta.name, "vfirebase-" + name);
-    for (const { path: file } of meta.files)
-      assert.ok(
-        /^(LICENSE|README.md|PROVENANCE.json|package.json|[\w.-]+\.[mc][jt]s)$/.test(
-          file,
-        ),
-        file,
+  const closure = new Set(["logger", ...subjects]);
+  if (closure.has("app"))
+    for (const name of ["idb", "util", "component"]) closure.add(name);
+  for (const name of closure) {
+    const manifest = require(path.join(source(name), "package.json"));
+    assert.equal(manifest.name, packageName(name));
+    const file = manifest.name + "-" + manifest.version + ".tgz";
+    run(source(name), "bun", [
+      "pm",
+      "pack",
+      "--ignore-scripts",
+      "--destination",
+      scratch,
+      "--quiet",
+    ]);
+    const entries = run(scratch, "tar", ["-tzf", file]).trim().split("\n");
+    for (const entry of entries)
+      assert.match(
+        entry,
+        /^package\/(LICENSE|README.md|PROVENANCE.json|package.json|[\w.-]+\.[mc][jt]s)$/,
       );
-    dependencies[meta.name] = "file:../" + meta.filename;
+    dependencies[manifest.name] = "file:../" + file;
   }
   for (const manager of ["npm", "bun"]) {
     const dir = path.join(scratch, manager);
     fs.mkdirSync(dir);
     fs.writeFileSync(
       path.join(dir, "package.json"),
-      JSON.stringify({ name: "client-consumer", private: true, dependencies }),
+      JSON.stringify({
+        name: "client-consumer",
+        private: true,
+        dependencies,
+        // Bun resolves transitive version ranges independently of the root
+        // tarballs. Keep every VPM dependency on the exact local build.
+        ...(manager === "bun" ? { overrides: dependencies } : {}),
+      }),
     );
     const flags = ["--ignore-scripts", "--offline"];
     run(dir, manager, ["install", ...flags]);
@@ -58,15 +69,23 @@ try {
       ...(manager === "npm" ? ["ci"] : ["install", "--frozen-lockfile"]),
       ...flags,
     ]);
-    const folder = (name) =>
-      path.join(dir, "node_modules", "vfirebase-" + name);
+    const folder = (name) => path.join(dir, "node_modules", packageName(name));
     const files = [];
     for (const name of subjects) {
       const input = path.join(source(name), "test");
-      assert.equal(
-        require(path.join(folder(name), "package.json")).dependencies,
-        undefined,
+      const shipped = require(path.join(folder(name), "package.json"));
+      const expected = require(path.join(source(name), "package.json"));
+      assert.deepEqual(
+        Object.keys(shipped.dependencies ?? {}),
+        Object.keys(expected.dependencies ?? {}),
       );
+      for (const [key, version] of Object.entries(shipped.dependencies ?? {})) {
+        assert.ok(Object.hasOwn(dependencies, key), key);
+        assert.equal(
+          version,
+          require(path.join(dir, "node_modules", key, "package.json")).version,
+        );
+      }
       const module = "vfirebase-" + name;
       fs.writeFileSync(
         path.join(dir, "load.mjs"),
@@ -79,6 +98,8 @@ try {
         const env = { VCLIENT_ENTRY: path.join(folder(name), "index.cjs") };
         run(dir, runner, ["load.mjs"]);
         run(dir, runner, [path.join(__dirname, name + ".cjs")], env);
+        if (name === "app")
+          run(dir, runner, [path.join(__dirname, "storage.cjs")], env);
         run(
           dir,
           runner,

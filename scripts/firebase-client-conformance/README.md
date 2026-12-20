@@ -10,13 +10,21 @@ Run `node scripts/firebase-client-conformance/component.cjs` and repeat with
 Bun for 48 lifecycle traces against 0.7.1 and 0.7.6. The package tests cover
 failed initialization, retry and requests that predate singleton registration.
 
-Run `node scripts/firebase-client-conformance/archives.cjs util component` to pack
-both candidates and the logger, install in clean npm and Bun directories, reinstall
+Install the current SDK comparison in isolation with
+`npm ci --prefix scripts/firebase-client-conformance/current --ignore-scripts`.
+`node scripts/firebase-client-conformance/app.cjs` and its Bun counterpart
+compare default and named clients, repeated initialization, service lookup,
+conflicts and deletion against 0.14.9 and 0.16.8. The isolated storage check uses
+fake-indexeddb to confirm that a daily heartbeat survives recreation and that
+different application names or IDs do not share that record.
+
+Run `node scripts/firebase-client-conformance/archives.cjs util component app` to pack
+the candidates, logger and IndexedDB helper, install in clean npm and Bun directories, reinstall
 with frozen lockfiles, compare both module systems, check strict types, and
 load each installation in Chrome. The browser scene uses the app's SDK versions.
-It verifies sign-out state, log callbacks, a local Firestore batch, database and
+It verifies client reuse, local emulator settings, sign-out state, log callbacks, a local Firestore batch, database and
 storage references and binary data. A content security policy blocks connections.
-There are no credentials or remote writes. Signed-in and emulator traffic are
+There are no credentials or remote writes. Bun overrides point at local tarballs to keep installs offline. Signed-in and emulator traffic are
 outside this comparison.
 
 `@firebase/component`, `@firebase/util` and the Firebase SDKs in this fixture

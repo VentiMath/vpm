@@ -1,0 +1,1335 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-20T04:07:04.287Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/check-bun.cjs": "937a53ceafff7ffe91a74140d5db4d9248b7942377ad3c4466a2ffd84f909164",
+    "../../scripts/firebase-client-conformance/current/node_modules/@firebase/app": "09af8106dcb7e68e50fcc127db129fbdff55bfc7c82102079177c94ba98e5bca",
+    "../../scripts/firebase-client-conformance/current/package-lock.json": "ac81a6d13843b83cb2ed00ac76fa18894da5208a148b212d545ecc7db907554d",
+    "../vfirebase-component/index.cjs": "00ca92848fcce0afe1a1c704e2c6cd96601081601bf4eac5b77a39f6036fe731",
+    "../vfirebase-logger/index.cjs": "9a16310ba725aab1b8895748f88fd195cb52594482ecdd54c3382967c9b4bec0",
+    "../vfirebase-util/bytes.cjs": "cb7b527943a1e7cb3321b41d0167b21686e167c703d7dd91a6e76d5bd096f279",
+    "../vfirebase-util/checksum.cjs": "cdb919bb88851ccb04b730e2d979125d9ee5b6c5ef5ff78edb2b1e29f235396f",
+    "../vfirebase-util/environment.cjs": "b3b9845bceb10ddf99b3fa04f8c2df82a98e77c939900d6a1a7eea571d7b03e2",
+    "../vfirebase-util/index.cjs": "724d9d4b6a391f962f54a43913bff7e30a4133423b2a2cc6515419bc6b0b2d8d",
+    "../vfirebase-util/signals.cjs": "475865e7e9e565034649efa6ab22dbe7e40f8a448fccf491b5ac63d2038ecd16",
+    "../vfirebase-util/values.cjs": "f099ca464079a2c951c392d539617aef459d5177a10c8142b488238a8565c56b",
+    "../vidb/index.cjs": "7b4ee064ba315c74181e7646e5b539d619013fd087a21fe0157138601f4e2796",
+    "PROVENANCE.json": "8b9100b471e0f43e5a229b5814675f6439174c293707498c5cf34ec3b61188c6",
+    "bench/compare.cjs": "3e5345056f794cf39552f7e1a24323eae0e77850592cc8aa8eebeaf9613b116e",
+    "heartbeat.cjs": "ba26b6b3e91bb8c0b6d22b1ab57a951bcd09df3deb54ad450d7d3b73e1705d82",
+    "index.cjs": "cf150c3356c961b03890cb7c54bffa19b2437881b4e28bfb717bfd48e4d246f9",
+    "index.mjs": "5f4e230b0ecdb817812bc95e9e4f215b7940fd9b07bb8986da41c6026afdc3e0",
+    "package.json": "1f798194464308dcf5e8d26d5abe2958d5b39eeab4a85c936e41732af61d67c8"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 62288,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "look up the default app",
+            "iterations": 1000000,
+            "samples": [
+              5.945208000000008,
+              5.913667000000004,
+              5.826917000000009,
+              5.922541999999993,
+              5.8920420000000036,
+              6.037542000000002,
+              5.880499999999984,
+              5.931624999999997,
+              6.0394170000000145,
+              6.105792000000008,
+              6.065042000000005,
+              6.113624999999985
+            ]
+          },
+          {
+            "case": "repeat initialization",
+            "iterations": 73440,
+            "samples": [
+              137.8063725490195,
+              137.03193082788673,
+              135.25780228758174,
+              139.62701525054473,
+              141.96963507625247,
+              142.1489106753804,
+              139.08690087146041,
+              138.06849128540372,
+              142.89215686274548,
+              137.27645697167787,
+              135.59084967320317,
+              132.4000272331146
+            ]
+          },
+          {
+            "case": "create and delete a named app",
+            "iterations": 5770,
+            "samples": [
+              2034.8930675909971,
+              2112.983882149045,
+              2110.2974003466234,
+              2135.3480069324123,
+              1999.7256499133416,
+              2056.7447140381364,
+              2261.7779896013944,
+              2221.252166377824,
+              2074.4584055459186,
+              2194.6273830155997,
+              2191.312824956669,
+              2235.0953206239274
+            ]
+          }
+        ],
+        "checksum": 816768
+      },
+      "vpm": {
+        "pid": 62315,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "look up the default app",
+            "iterations": 1000000,
+            "samples": [
+              0.6390839999999969,
+              0.6411249999999882,
+              0.639125000000007,
+              0.6790409999999838,
+              0.6290830000000085,
+              0.6542499999999905,
+              0.6838329999999928,
+              0.6858330000000024,
+              0.6531659999999988,
+              0.6572499999999764,
+              0.6834589999999992,
+              0.6569170000000213
+            ]
+          },
+          {
+            "case": "repeat initialization",
+            "iterations": 73440,
+            "samples": [
+              34.128771786492365,
+              33.29022331154704,
+              32.74669117646997,
+              32.81420206971677,
+              31.748134531589958,
+              30.590155228757883,
+              30.73880718954306,
+              34.20875544662316,
+              30.73086873638316,
+              30.40860566448789,
+              30.34392701525117,
+              31.363466775599257
+            ]
+          },
+          {
+            "case": "create and delete a named app",
+            "iterations": 5770,
+            "samples": [
+              1695.3493934142243,
+              1594.0351819757382,
+              1626.5743500866454,
+              1653.8128249566757,
+              1572.9852686308377,
+              1611.308492201053,
+              1675.7294627382967,
+              1669.2445407278979,
+              1601.4658578856133,
+              1689.7963604852732,
+              1701.1771230502577,
+              1577.5202772963662
+            ]
+          }
+        ],
+        "checksum": 187392
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 62316,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "look up the default app",
+            "iterations": 1000000,
+            "samples": [
+              0.6481249999999932,
+              0.6462910000000194,
+              0.6413749999999823,
+              0.6492920000000026,
+              0.6413750000000107,
+              0.7126660000000129,
+              0.6599589999999864,
+              0.6453330000000221,
+              0.6389589999999998,
+              0.6420410000000061,
+              0.6588749999999948,
+              0.7371669999999995
+            ]
+          },
+          {
+            "case": "repeat initialization",
+            "iterations": 324069,
+            "samples": [
+              32.11301605522282,
+              31.404062097886502,
+              32.98538582832675,
+              33.19110744933953,
+              31.852914039911425,
+              32.1861733149422,
+              33.43565104962203,
+              32.95787316898568,
+              31.16144401346625,
+              32.905930527140825,
+              32.395107214821486,
+              31.885826783802255
+            ]
+          },
+          {
+            "case": "create and delete a named app",
+            "iterations": 5026,
+            "samples": [
+              2105.236171906088,
+              1641.1327099084765,
+              1683.8356545960917,
+              1648.7598487863042,
+              1584.4691603660885,
+              1645.1368881814583,
+              1694.339434938326,
+              1724.839235972939,
+              1704.5945085555018,
+              1759.276760843615,
+              1585.5964982093076,
+              1733.270194986092
+            ]
+          }
+        ],
+        "checksum": 3737088
+      },
+      "upstream": {
+        "pid": 62317,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "look up the default app",
+            "iterations": 1000000,
+            "samples": [
+              0.7179169999999999,
+              0.7572079999999913,
+              0.6438330000000008,
+              0.6392079999999964,
+              0.6389999999999816,
+              0.641791999999981,
+              0.639125000000007,
+              0.6387499999999875,
+              0.7667079999999942,
+              0.796999999999997,
+              0.6603750000000161,
+              0.6594169999999906
+            ]
+          },
+          {
+            "case": "repeat initialization",
+            "iterations": 324069,
+            "samples": [
+              121.3429855987462,
+              123.96048372414509,
+              123.46894642807561,
+              127.54639906933407,
+              121.43890344340262,
+              120.49105900286702,
+              130.7100771749228,
+              120.12115012543632,
+              122.23978535435373,
+              122.36810062054688,
+              130.53753058762186,
+              120.4648300207671
+            ]
+          },
+          {
+            "case": "create and delete a named app",
+            "iterations": 5026,
+            "samples": [
+              2129.3026263430106,
+              1970.6858336649457,
+              1988.9490648627286,
+              2019.581575805822,
+              1977.077596498203,
+              2131.474731396744,
+              1966.6732988460237,
+              1925.5288499800913,
+              2050.246916036604,
+              2006.0187027457084,
+              1969.9727417429765,
+              1977.1935933147581
+            ]
+          }
+        ],
+        "checksum": 158784
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 62389,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "look up the default app",
+            "iterations": 1000000,
+            "samples": [
+              0.7139999999999986,
+              0.6219169999999963,
+              0.7510830000000226,
+              0.6443340000000148,
+              0.6416250000000048,
+              0.7693329999999889,
+              0.6622500000000002,
+              0.6500000000000057,
+              0.6653340000000014,
+              0.6299999999999955,
+              0.6258749999999793,
+              0.6197919999999897
+            ]
+          },
+          {
+            "case": "repeat initialization",
+            "iterations": 88334,
+            "samples": [
+              121.29625059433455,
+              116.22129644304532,
+              118.68826273009283,
+              121.6698326805083,
+              117.24675662825189,
+              120.75050376978307,
+              122.97832091833307,
+              117.81562025946982,
+              120.75050376978307,
+              122.72973034165774,
+              118.71890778182815,
+              119.902868657595
+            ]
+          },
+          {
+            "case": "create and delete a named app",
+            "iterations": 5036,
+            "samples": [
+              2090.688840349493,
+              1991.6848689436056,
+              1897.7942811755283,
+              1983.6346306592604,
+              2039.6808975377087,
+              1986.0835980937347,
+              1899.664217633054,
+              2047.6320492454304,
+              1977.5202541699796,
+              1971.9851072279405,
+              2056.410444797461,
+              2011.483915806188
+            ]
+          }
+        ],
+        "checksum": 3626304
+      },
+      "vpm": {
+        "pid": 62404,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "look up the default app",
+            "iterations": 1000000,
+            "samples": [
+              0.6223329999999976,
+              0.6197090000000003,
+              0.6299999999999955,
+              0.632708000000008,
+              0.629917000000006,
+              0.6324170000000037,
+              0.6217919999999992,
+              0.6228340000000117,
+              0.6299579999999878,
+              0.6419999999999959,
+              0.7026659999999936,
+              0.6387919999999951
+            ]
+          },
+          {
+            "case": "repeat initialization",
+            "iterations": 88334,
+            "samples": [
+              33.34031063916511,
+              53.14723662462915,
+              34.015781012973505,
+              32.3879593361564,
+              31.704485249168098,
+              32.57381076369268,
+              30.85966898363022,
+              30.87383114089659,
+              35.199266420630586,
+              32.52522245115141,
+              32.25871125500926,
+              33.765786673308035
+            ]
+          },
+          {
+            "case": "create and delete a named app",
+            "iterations": 5036,
+            "samples": [
+              1683.0569896743395,
+              1652.5599682287652,
+              1746.9469817315182,
+              1712.842533756963,
+              1648.8449166004773,
+              1544.4217633042022,
+              1693.9203733121485,
+              1659.2120730738586,
+              1602.8925734710158,
+              1684.240071485316,
+              1707.9775615567833,
+              1657.0029785544
+            ]
+          }
+        ],
+        "checksum": 188736
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 62425,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "look up the default app",
+            "iterations": 1000000,
+            "samples": [
+              0.6221660000000213,
+              0.6198339999999973,
+              0.6257920000000182,
+              0.6300409999999772,
+              0.6264170000000036,
+              0.6237500000000011,
+              0.6205420000000004,
+              0.6407079999999894,
+              0.6326669999999979,
+              0.6300000000000239,
+              0.6538749999999993,
+              0.6241249999999923
+            ]
+          },
+          {
+            "case": "repeat initialization",
+            "iterations": 322455,
+            "samples": [
+              32.16366314679565,
+              33.189127165030776,
+              31.922023228047262,
+              31.385644508536206,
+              31.337706036501274,
+              31.511116279790926,
+              30.92033306973066,
+              31.702355367415564,
+              32.08096323518015,
+              33.58233241847707,
+              31.84643438619329,
+              30.412770774216447
+            ]
+          },
+          {
+            "case": "create and delete a named app",
+            "iterations": 7009,
+            "samples": [
+              1644.5403053217233,
+              1599.193893565401,
+              1645.342844913678,
+              1636.0987302040335,
+              1648.9631901840523,
+              1620.7436153516865,
+              1654.5393066057804,
+              1678.5978028249458,
+              1642.869881580819,
+              1759.2619489228223,
+              1739.4123270081204,
+              1745.3096019403674
+            ]
+          }
+        ],
+        "checksum": 3735936
+      },
+      "upstream": {
+        "pid": 62426,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "look up the default app",
+            "iterations": 1000000,
+            "samples": [
+              0.6574999999999989,
+              0.6202080000000194,
+              0.6225000000000023,
+              0.6197500000000105,
+              0.6720840000000123,
+              0.6371670000000051,
+              0.6197500000000105,
+              0.6197079999999744,
+              0.6196669999999926,
+              0.6198329999999999,
+              0.7439170000000104,
+              0.6317909999999927
+            ]
+          },
+          {
+            "case": "repeat initialization",
+            "iterations": 322455,
+            "samples": [
+              119.51150703198877,
+              120.23098726954156,
+              123.27598889767553,
+              120.52224341380986,
+              120.58452497247697,
+              122.53066319331381,
+              122.83393341706606,
+              119.76348017552839,
+              120.35038687568814,
+              118.81386550061261,
+              120.28215720022942,
+              118.63464049247175
+            ]
+          },
+          {
+            "case": "create and delete a named app",
+            "iterations": 7009,
+            "samples": [
+              1978.462120131256,
+              2032.392923384222,
+              2052.4504208874473,
+              1980.0316735625695,
+              1991.921101441017,
+              1988.716935368804,
+              1974.4970751890417,
+              1945.5283207304747,
+              1964.688257954071,
+              2030.799686117834,
+              2042.605935226128,
+              1923.4673990583535
+            ]
+          }
+        ],
+        "checksum": 163392
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 62437,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "look up the default app",
+            "iterations": 1000000,
+            "samples": [
+              0.7652499999999804,
+              0.7616250000000093,
+              0.6386249999999905,
+              0.6386669999999981,
+              0.6415000000000077,
+              0.6492089999999848,
+              0.6517499999999928,
+              0.6210829999999987,
+              0.6365000000000123,
+              0.6323749999999961,
+              0.648541999999992,
+              0.6386250000000189
+            ]
+          },
+          {
+            "case": "repeat initialization",
+            "iterations": 75286,
+            "samples": [
+              122.69489679355993,
+              123.74368408469049,
+              120.72187392078266,
+              120.37596631511869,
+              115.29700077039556,
+              124.41942725075084,
+              125.26453789549151,
+              118.77208245888986,
+              123.07843423744171,
+              119.30283186781067,
+              124.70003719150984,
+              120.90949180458549
+            ]
+          },
+          {
+            "case": "create and delete a named app",
+            "iterations": 6085,
+            "samples": [
+              2089.7904683648453,
+              2052.547247329492,
+              1971.9186524240015,
+              2030.0601479046732,
+              2018.159408381259,
+              2099.4658997534966,
+              2024.2946589975268,
+              2025.79424815119,
+              2030.2177485620405,
+              1987.9142152834816,
+              2046.6790468364763,
+              2056.5529991783133
+            ]
+          }
+        ],
+        "checksum": 3800832
+      },
+      "vpm": {
+        "pid": 62438,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "look up the default app",
+            "iterations": 1000000,
+            "samples": [
+              0.6508330000000058,
+              0.6497919999999908,
+              0.6564999999999941,
+              0.7462079999999958,
+              0.6235829999999964,
+              0.639125000000007,
+              0.6274579999999901,
+              0.6960410000000081,
+              0.6277499999999918,
+              0.6236670000000117,
+              0.6906250000000114,
+              0.6217910000000018
+            ]
+          },
+          {
+            "case": "repeat initialization",
+            "iterations": 75286,
+            "samples": [
+              124.14160667321909,
+              121.52657864676029,
+              133.85567037696225,
+              117.32094944611225,
+              115.54715352123866,
+              125.21197832266236,
+              119.52145153149314,
+              124.08403952926174,
+              116.90088462662364,
+              125.88551656350452,
+              139.24125335387703,
+              124.62034109927451
+            ]
+          },
+          {
+            "case": "create and delete a named app",
+            "iterations": 6085,
+            "samples": [
+              2032.552670501244,
+              2110.6545603943987,
+              2039.995891536561,
+              2081.4230073952435,
+              1958.874281018884,
+              1971.5968775677882,
+              1986.0995891536581,
+              2054.026294165977,
+              2021.6447000821631,
+              1990.6806902218573,
+              2006.8062448644368,
+              2027.0064092029602
+            ]
+          }
+        ],
+        "checksum": 169920
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 62439,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "look up the default app",
+            "iterations": 1000000,
+            "samples": [
+              0.6465419999999824,
+              0.6471659999999986,
+              0.682249999999982,
+              0.6469579999999837,
+              0.7709580000000074,
+              0.6592919999999935,
+              0.6215420000000051,
+              0.6651249999999891,
+              0.6422919999999976,
+              0.6197500000000105,
+              0.6195830000000058,
+              0.6197500000000105
+            ]
+          },
+          {
+            "case": "repeat initialization",
+            "iterations": 86130,
+            "samples": [
+              121.78151631255061,
+              118.85134099616873,
+              118.77830024381727,
+              119.42606525020359,
+              121.85843492395247,
+              121.3132358063387,
+              122.75292000464384,
+              119.42993149889689,
+              121.82021363055824,
+              120.0554394519911,
+              124.16260304191388,
+              120.96877975153829
+            ]
+          },
+          {
+            "case": "create and delete a named app",
+            "iterations": 5168,
+            "samples": [
+              2002.5476006191889,
+              2101.72387770896,
+              2024.5984907120726,
+              2079.5278637770816,
+              2061.0729489164023,
+              2196.4411764705746,
+              2084.1718266253793,
+              2115.2203947368457,
+              2037.6515092879217,
+              2062.9595588235334,
+              2083.2203947368384,
+              2498.1054566563485
+            ]
+          }
+        ],
+        "checksum": 3849024
+      },
+      "upstream": {
+        "pid": 62440,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "look up the default app",
+            "iterations": 1000000,
+            "samples": [
+              0.6386660000000006,
+              0.6444170000000042,
+              0.6503749999999968,
+              0.6490419999999801,
+              0.6600840000000119,
+              0.6363330000000076,
+              0.6331250000000068,
+              0.6510000000000105,
+              0.6386660000000006,
+              0.6386249999999905,
+              0.6570000000000107,
+              0.6512500000000045
+            ]
+          },
+          {
+            "case": "repeat initialization",
+            "iterations": 86130,
+            "samples": [
+              124.16744456054816,
+              120.15461511668376,
+              121.8013468013467,
+              119.41057703471488,
+              123.33148728665985,
+              125.01789155927074,
+              120.57886915128327,
+              125.07836990595574,
+              122.23624753279933,
+              117.9210727969349,
+              125.5214907697668,
+              133.41170323928935
+            ]
+          },
+          {
+            "case": "create and delete a named app",
+            "iterations": 5168,
+            "samples": [
+              2018.9386609907233,
+              1997.8633900928864,
+              1970.2575464396216,
+              2084.11532507738,
+              2113.8173374612825,
+              2057.1464783281813,
+              1990.4541408668665,
+              2066.257159442718,
+              2033.418730650168,
+              1997.1540247677965,
+              1998.6696981424323,
+              2106.2548374613034
+            ]
+          }
+        ],
+        "checksum": 167424
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "look up the default app",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 5.938416500000002,
+          "vpmNs": 0.6555835000000059,
+          "changePct": -88.96029774940835
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 0.6516249999999957,
+          "vpmNs": 0.6472080000000062,
+          "changePct": -0.6778438519070784
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 0.6471670000000103,
+          "vpmNs": 0.6299789999999916,
+          "changePct": -2.655883257338265
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 0.6213540000000108,
+          "vpmNs": 0.6261045000000109,
+          "changePct": 0.7645400206645503
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 0.6400835000000029,
+          "vpmNs": 0.6444584999999989,
+          "changePct": 0.6835045740119838
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 0.6467294999999922,
+          "vpmNs": 0.6467499999999831,
+          "changePct": 0.003169795098401096
+        }
+      ]
+    },
+    {
+      "case": "repeat initialization",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 137.9374319172116,
+          "vpmNs": 31.55580065359461,
+          "changePct": -77.12310558852943
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 122.30394298745031,
+          "vpmNs": 32.290640264881844,
+          "changePct": -73.59803823479739
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 120.32668621368903,
+          "vpmNs": 32.54951660742204,
+          "changePct": -72.94904594179788
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 120.31627203795878,
+          "vpmNs": 31.77439487680443,
+          "changePct": -73.59094132605782
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 121.80219429907271,
+          "vpmNs": 124.11282310124042,
+          "changePct": 1.8970338058887481
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 122.7838674097296,
+          "vpmNs": 121.1410077789385,
+          "changePct": -1.3380093537116555
+        }
+      ]
+    },
+    {
+      "case": "create and delete a named app",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 2124.1659445407286,
+          "vpmNs": 1640.1935875216604,
+          "changePct": -22.78411243071261
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1983.0713290887434,
+          "vpmNs": 1689.0875447672088,
+          "changePct": -14.824670197648683
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 1988.88423351867,
+          "vpmNs": 1671.134531374099,
+          "changePct": -15.97627940276939
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1984.3743044656867,
+          "vpmNs": 1647.1530175488651,
+          "changePct": -16.993834588460967
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 2030.1389482333568,
+          "vpmNs": 2024.3255546425617,
+          "changePct": -0.2863544682916386
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 2026.1786958204457,
+          "vpmNs": 2081.3741292569603,
+          "changePct": 2.724114785648979
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "look up the default app",
+      "upstream_ns": 1,
+      "vpm_ns": 1,
+      "change_pct": -1.7,
+      "upstream_first_pct": -45.8,
+      "vpm_first_pct": 0,
+      "process_range_pct": "-89.0, -0.7, -2.7, 0.8",
+      "control_max_abs_pct": 0.7,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "repeat initialization",
+      "upstream_ns": 121,
+      "vpm_ns": 32,
+      "change_pct": -73.6,
+      "upstream_first_pct": -75,
+      "vpm_first_pct": -73.6,
+      "process_range_pct": "-77.1, -73.6, -72.9, -73.6",
+      "control_max_abs_pct": 1.9,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "create and delete a named app",
+      "upstream_ns": 1987,
+      "vpm_ns": 1659,
+      "change_pct": -16.5,
+      "upstream_first_pct": -19.4,
+      "vpm_first_pct": -15.9,
+      "process_range_pct": "-22.8, -14.8, -16.0, -17.0",
+      "control_max_abs_pct": 2.7,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

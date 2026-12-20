@@ -419,6 +419,16 @@
         "vgoogle-cloud-storage": "workspace:*",
       },
     },
+    "packages/vfirebase-app": {
+      "name": "vfirebase-app",
+      "version": "0.16.8",
+      "dependencies": {
+        "vfirebase-component": "workspace:*",
+        "vfirebase-logger": "workspace:*",
+        "vfirebase-util": "workspace:*",
+        "vidb": "workspace:*",
+      },
+    },
     "packages/vfirebase-component": {
       "name": "vfirebase-component",
       "version": "0.7.6",
@@ -2209,6 +2219,8 @@
     "vfinalhandler": ["vfinalhandler@workspace:packages/vfinalhandler"],
 
     "vfirebase-admin": ["vfirebase-admin@workspace:packages/vfirebase-admin"],
+
+    "vfirebase-app": ["vfirebase-app@workspace:packages/vfirebase-app"],
 
     "vfirebase-component": ["vfirebase-component@workspace:packages/vfirebase-component"],
 
