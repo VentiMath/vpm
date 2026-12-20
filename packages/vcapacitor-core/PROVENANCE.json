@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "@capacitor/core",
+    "version": "9.2.0",
+    "repository": "https://github.com/ionic-team/capacitor",
+    "integrity": "sha512-9vQsUqeDrHHhfZPcqbgcg2X/0QEy3rzIlt6UxL2ozgSnET3ELJBDxJedMl9bHyfeCrOnEmdYBLDyuGPgEVUiWA=="
+  },
+  "checked": "2026-12-20",
+  "license": "MIT",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Platform checks, plugin registration, bridge calls, subscriptions and web plugins for the mobile shell."
+  },
+  "source": "Original implementation using public declarations, application call sites and observable results from isolated Capacitor 8 and 9 fixtures.",
+  "changes": [
+    "Coalesce concurrent web plugin loads and retry a failed load.",
+    "Share plugin methods across calls and make listener removal idempotent.",
+    "Keep plugin proxies out of Promise assimilation."
+  ],
+  "caller": {
+    "revision": "9d3feb22eeb994478a4504d6c6c23f62e679e09f",
+    "path": "Mobile sign-in, launch URLs, push registration and notification navigation"
+  }
+}

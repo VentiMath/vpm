@@ -33,6 +33,11 @@ jobs:
       - run: npm --prefix scripts/keycode-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/keycode-conformance/check.cjs
       - run: node --test packages/vkeycode/test/*.test.cjs
+      - run: npm --prefix scripts/capacitor-core-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: npm --prefix scripts/capacitor-core-conformance/current ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/capacitor-core-conformance/check.cjs
+      - run: node --test packages/vcapacitor-core/test/*.test.cjs
+      - run: node scripts/capacitor-core-conformance/archives.cjs
       - run: npm --prefix scripts/firebase-logger-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/firebase-logger-conformance/check.cjs
       - run: npm --prefix scripts/firebase-client-conformance ci --ignore-scripts --no-audit --no-fund
@@ -1525,6 +1530,10 @@ jobs:
       - run: bun install --frozen-lockfile --ignore-scripts
       - run: npm --prefix scripts/keycode-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun scripts/keycode-conformance/check.cjs
+      - run: npm --prefix scripts/capacitor-core-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: npm --prefix scripts/capacitor-core-conformance/current ci --ignore-scripts --no-audit --no-fund
+      - run: bun scripts/capacitor-core-conformance/check.cjs
+      - run: bun test packages/vcapacitor-core/test/*.test.cjs
       - run: npm --prefix scripts/firebase-logger-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun scripts/firebase-logger-conformance/check.cjs
       - run: npm --prefix scripts/firebase-client-conformance ci --ignore-scripts --no-audit --no-fund

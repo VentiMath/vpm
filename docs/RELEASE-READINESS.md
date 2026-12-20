@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 20, 2026 the workspace has **305 package folders**. GitHub has
+As of December 20, 2026 the workspace has **306 package folders**. GitHub has
 **27 release families** with 67 published revisions and archives for **98 distinct
-package folders**. The other 207 folders have no published archive. Each family
+package folders**. The other 208 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -18,6 +18,11 @@ and [both PartialDeep paths](../scripts/type-fest-conformance/README.md).
 `vperfect-scrollbar` 1.5.6 and `vtype-fest` 4.40.0 are published and
 [verified together](../scripts/release-verification/2026-12-19.json).
 Application adoption is pending.
+
+`vcapacitor-core` covers the JavaScript bridge used by sign-in, push and app
+links. The production web build and [simulated shell checks](../scripts/capacitor-core-conformance)
+passed. Verify the native plugins on iOS and Android before release. The CLI
+and native projects still use the Capacitor toolchain.
 
 `vdiff` now covers [both direct app imports](../scripts/diff-conformance/README.md), including Napkin line changes. It is unpublished. The package includes declarations, so those imports need no separate `@types/diff` pin.
 
