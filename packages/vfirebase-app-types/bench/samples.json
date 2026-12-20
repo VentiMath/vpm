@@ -1,0 +1,291 @@
+{
+  "id": "app-types",
+  "recorded": "2026-12-20T05:06:52.946Z",
+  "node": "v24.22.1",
+  "system": [
+    "darwin",
+    "arm64",
+    "Apple M1 Pro"
+  ],
+  "typescript": "7.1.0-beta",
+  "hashes": {
+    "npm/consumer.ts": "97da371628ba65ee77bd10826331c49100c9e75a823b825bf6a483f267841d07",
+    "npm/app-types/index.d.ts": "c1c48c344b692d15ac2967966b880111a1be8f51060e968dacec5ac9aac722cc",
+    "npm/app-types/private.d.ts": "8c58a42464e63fcd9958d03e7d42b04dfbaa00171e14d9e0c54800e5defd3784",
+    "vpm/consumer.ts": "ad653816981c77bf1620a8889ccfc3fe70426086948637146e5e93c74315925c",
+    "vpm/app-types/index.d.ts": "0b0138a84df7cc10216051ef236b9fadab93c419db6ffb675eca29323459752a",
+    "vpm/app-types/private.d.ts": "d752714000b7b63f8dfe30b50329aedf2ad174da02dbb75d60dca4c76a341883"
+  },
+  "versions": {
+    "npm": "0.9.3",
+    "vpm": "0.9.6"
+  },
+  "workloads": {
+    "App settings": {
+      "config": {
+        "compilerOptions": {
+          "types": [],
+          "moduleResolution": "Bundler",
+          "module": "ESNext",
+          "target": "ESNext",
+          "lib": [
+            "ESNext",
+            "DOM",
+            "DOM.Iterable"
+          ],
+          "noEmit": true,
+          "strict": false,
+          "skipLibCheck": true
+        },
+        "files": [
+          "consumer.ts"
+        ]
+      },
+      "pairs": [
+        [
+          {
+            "name": "npm",
+            "wallMs": 74.545208,
+            "files": 107,
+            "types": 489,
+            "instantiations": 50,
+            "memoryK": 21966
+          },
+          {
+            "name": "vpm",
+            "wallMs": 74.90699999999998,
+            "files": 99,
+            "types": 467,
+            "instantiations": 76,
+            "memoryK": 21511
+          }
+        ],
+        [
+          {
+            "name": "vpm",
+            "wallMs": 74.73316600000004,
+            "files": 99,
+            "types": 467,
+            "instantiations": 76,
+            "memoryK": 21509
+          },
+          {
+            "name": "npm",
+            "wallMs": 75.659583,
+            "files": 107,
+            "types": 489,
+            "instantiations": 50,
+            "memoryK": 21961
+          }
+        ],
+        [
+          {
+            "name": "vpm",
+            "wallMs": 73.67012499999998,
+            "files": 99,
+            "types": 467,
+            "instantiations": 76,
+            "memoryK": 21504
+          },
+          {
+            "name": "npm",
+            "wallMs": 75.48945900000001,
+            "files": 107,
+            "types": 489,
+            "instantiations": 50,
+            "memoryK": 21970
+          }
+        ],
+        [
+          {
+            "name": "npm",
+            "wallMs": 73.27966600000002,
+            "files": 107,
+            "types": 489,
+            "instantiations": 50,
+            "memoryK": 21968
+          },
+          {
+            "name": "vpm",
+            "wallMs": 72.94145800000001,
+            "files": 99,
+            "types": 467,
+            "instantiations": 76,
+            "memoryK": 21517
+          }
+        ]
+      ],
+      "controls": [
+        [
+          {
+            "name": "npm",
+            "wallMs": 74.28037499999994,
+            "files": 107,
+            "types": 489,
+            "instantiations": 50,
+            "memoryK": 21970
+          },
+          {
+            "name": "npm",
+            "wallMs": 75.65833299999997,
+            "files": 107,
+            "types": 489,
+            "instantiations": 50,
+            "memoryK": 21965
+          }
+        ],
+        [
+          {
+            "name": "npm",
+            "wallMs": 73.66179199999999,
+            "files": 107,
+            "types": 489,
+            "instantiations": 50,
+            "memoryK": 21973
+          },
+          {
+            "name": "npm",
+            "wallMs": 74.71391700000015,
+            "files": 107,
+            "types": 489,
+            "instantiations": 50,
+            "memoryK": 21971
+          }
+        ]
+      ]
+    },
+    "Strict": {
+      "config": {
+        "compilerOptions": {
+          "types": [],
+          "moduleResolution": "Bundler",
+          "module": "ESNext",
+          "target": "ESNext",
+          "lib": [
+            "ESNext",
+            "DOM",
+            "DOM.Iterable"
+          ],
+          "noEmit": true,
+          "strict": true,
+          "skipLibCheck": false
+        },
+        "files": [
+          "consumer.ts"
+        ]
+      },
+      "pairs": [
+        [
+          {
+            "name": "npm",
+            "wallMs": 194.58520900000008,
+            "files": 107,
+            "types": 36621,
+            "instantiations": 35793,
+            "memoryK": 54928
+          },
+          {
+            "name": "vpm",
+            "wallMs": 196.85625000000005,
+            "files": 99,
+            "types": 36251,
+            "instantiations": 35798,
+            "memoryK": 54238
+          }
+        ],
+        [
+          {
+            "name": "vpm",
+            "wallMs": 197.18791699999997,
+            "files": 99,
+            "types": 36251,
+            "instantiations": 35798,
+            "memoryK": 54221
+          },
+          {
+            "name": "npm",
+            "wallMs": 193.71349999999984,
+            "files": 107,
+            "types": 36621,
+            "instantiations": 35793,
+            "memoryK": 54946
+          }
+        ],
+        [
+          {
+            "name": "vpm",
+            "wallMs": 195.2654590000002,
+            "files": 99,
+            "types": 36251,
+            "instantiations": 35798,
+            "memoryK": 54232
+          },
+          {
+            "name": "npm",
+            "wallMs": 196.82858300000044,
+            "files": 107,
+            "types": 36621,
+            "instantiations": 35793,
+            "memoryK": 54936
+          }
+        ],
+        [
+          {
+            "name": "npm",
+            "wallMs": 194.9337499999997,
+            "files": 107,
+            "types": 36621,
+            "instantiations": 35793,
+            "memoryK": 54934
+          },
+          {
+            "name": "vpm",
+            "wallMs": 193.8790829999998,
+            "files": 99,
+            "types": 36251,
+            "instantiations": 35798,
+            "memoryK": 54188
+          }
+        ]
+      ],
+      "controls": [
+        [
+          {
+            "name": "npm",
+            "wallMs": 194.2222499999998,
+            "files": 107,
+            "types": 36621,
+            "instantiations": 35793,
+            "memoryK": 54926
+          },
+          {
+            "name": "npm",
+            "wallMs": 194.83620800000017,
+            "files": 107,
+            "types": 36621,
+            "instantiations": 35793,
+            "memoryK": 54937
+          }
+        ],
+        [
+          {
+            "name": "npm",
+            "wallMs": 194.44970899999998,
+            "files": 107,
+            "types": 36621,
+            "instantiations": 35793,
+            "memoryK": 54930
+          },
+          {
+            "name": "npm",
+            "wallMs": 194.44183300000032,
+            "files": 107,
+            "types": 36621,
+            "instantiations": 35793,
+            "memoryK": 54933
+          }
+        ]
+      ]
+    }
+  }
+}

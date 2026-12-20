@@ -46,6 +46,7 @@ jobs:
       - run: node --test packages/vfirebase-component/test/*.test.cjs
       - run: node --test packages/vfirebase-util/test/*.test.cjs
       - run: node scripts/firebase-client-conformance/archives.cjs util component app app-compat
+      - run: node scripts/firebase-client-conformance/declarations.cjs app-types
       - run: node --test packages/vfirebase-logger/test/*.test.cjs
       - run: node scripts/firebase-logger-conformance/archives.cjs
       - run: npm --prefix scripts/lodash-conformance ci --ignore-scripts --no-audit --no-fund

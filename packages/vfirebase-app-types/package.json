@@ -1,0 +1,31 @@
+{
+  "name": "vfirebase-app-types",
+  "version": "0.9.6",
+  "description": "Type-only Firebase compatibility client contracts for web service registration",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts"
+    },
+    "./private": {
+      "types": "./private.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.d.ts",
+    "PROVENANCE.json",
+    "private.d.ts"
+  ],
+  "license": "MIT",
+  "vpm": {
+    "kind": "types",
+    "upstream": "@firebase/app-types@0.9.6",
+    "typescript": ">=7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vfirebase-app-types"
+  }
+}

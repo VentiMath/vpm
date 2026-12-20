@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "@firebase/app-types",
+    "repository": "https://github.com/firebase/firebase-js-sdk",
+    "version": "0.9.6",
+    "integrity": "sha512-yPLahy7Esfu2w/yme3msVK4xTkDXQqq6szfQn8yVOQpCKiT5GVFjqNpLbuz6NkX0WuTwUidkmPewW3r4xkvpeg=="
+  },
+  "comparison": {
+    "version": "0.9.3",
+    "integrity": "sha512-kRVpIl4vVGJ4baogMDINbyrIOtOxqhkZQg4jTq3l8Lw6WSk0xfpEYzezFu+Kl4ve4fbPl79dvwRtaFqAC/ucCw=="
+  },
+  "checked": "2026-12-19",
+  "license": "Apache-2.0",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Named and default browser clients, settings, logging and compatibility service registration used by Storage, Database, Firestore and Auth."
+  },
+  "changes": [
+    "Client identity and configuration fields cannot be reassigned.",
+    "The declaration graph needs no runtime logger, component or utility package."
+  ],
+  "source": "Original TypeScript declarations based on public signatures and consumer usage. The upstream packages are compiler controls only.",
+  "caller": {
+    "revision": "53f16b1e0ac5905aec09a9b5fe06ffcce7df82d0",
+    "path": "Firebase 12.10.0 compatibility SDK declarations and frontend Auth services"
+  }
+}

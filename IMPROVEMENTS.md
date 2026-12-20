@@ -315,6 +315,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vfirebase-component](packages/vfirebase-component) | @firebase/component 0.7.6 and 0.7.1 | Independent SDK service registration. Failed factories reject waiting callers and allow retries. Handles aliases requested before registration. [Checks](scripts/firebase-client-conformance) · [Measurements](packages/vfirebase-component/bench/results/README.md) |
 | [vfirebase-app](packages/vfirebase-app) | @firebase/app 0.16.8 and 0.14.9 | Web client startup and service lookup. Conflict errors omit configuration values and concurrent deletion shares cleanup. [Checks](scripts/firebase-client-conformance) · [Measurements](packages/vfirebase-app/bench/results/README.md) |
 | [vfirebase-app-compat](packages/vfirebase-app-compat) | @firebase/app-compat 0.5.24 and 0.5.9 | The namespaced web API shares modular clients. Deleting a modular client invalidates its compatibility wrapper even after name reuse. [Checks](scripts/firebase-client-conformance) · [Measurements](packages/vfirebase-app-compat/bench/results/README.md) |
+| [vfirebase-app-types](packages/vfirebase-app-types) | @firebase/app-types 0.9.6 and 0.9.3 | Read-only client identity and typed registration hooks. The private subpath resolves in NodeNext ESM without an extension. [Checks](scripts/firebase-client-conformance) · [Measurements](packages/vfirebase-app-types/bench/README.md) |
 | [vfirebase-logger](packages/vfirebase-logger) | @firebase/logger 0.5.2 | Firebase client logging without a runtime dependency. Suppressed diagnostics skip object serialization. Shared settings do not keep clients alive. Checked against 0.5.0 and 0.5.2, including Firebase app and compat in Chrome. [Checks](scripts/firebase-logger-conformance) · [Benchmarks](packages/vfirebase-logger/bench/results/README.md) |
 | [vkeycode](packages/vkeycode) | keycode 2.2.1 | Messenger keyboard shortcuts. All 100 numeric names and 121 spellings verified. Handles key-only Escape, respects IME composition and never resolves inherited object members. [Measurements](packages/vkeycode/bench/results/README.md). |
 | [vlodash](packages/vlodash) | lodash 4.18.1 and app 4.17.21 | The 23 directly used helpers across 81 source files, including the numeric sidebar wrapper and isEqual subpath. Own-data writes reject prototype traversal. [Measurements](packages/vlodash/bench/results/README.md). |
@@ -526,7 +527,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
 recorded by the tests. All 204 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **299 packages**, including three declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **300 packages**, including four declaration-only packages and
 browser packages `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

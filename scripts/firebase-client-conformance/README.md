@@ -34,3 +34,5 @@ outside this comparison.
 
 `@firebase/component`, `@firebase/util` and the Firebase SDKs in this fixture
 are test controls. No upstream files are packed into the VPM libraries.
+
+Run `node scripts/firebase-client-conformance/declarations.cjs app-types` after installing both comparison fixtures. This checks default and named app initialization, logging, the private service entry and type augmentation in strict NodeNext and bundler modes with both ESM and CommonJS consumers. The test packs the declarations, inspects the archive and verifies npm and Bun installs with frozen lockfiles.
