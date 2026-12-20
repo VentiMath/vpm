@@ -118,6 +118,14 @@ outcomes, nine auth-state observations and fourteen requests. Unit tests
 include sign-out during refresh, stale login responses, guest sessions,
 provider collisions and authenticated uploads.
 
+Chrome exercises direct Google and Apple ID tokens with no popup resolver,
+signing in with each provider and linking the other. A simulated button and
+Apple SDK feed the real browser helpers. The local service compares the Apple
+nonce digest to the original, checks that linking uses the existing Firebase
+ID token and verifies that neither direct path uses a redirect session.
+The loopback ID token benchmarks measure the credential exchange and account
+lookup without provider UI or external traffic.
+
 Chrome runs twelve reload phases. Firebase 12.10.0 creates a session, VPM
 restores it, exercises the popup lifecycle with simulated GET and POST
 callbacks and uploads an image. Firebase then restores the VPM session and
@@ -131,5 +139,5 @@ imports and mock specifiers. All 33 targeted Auth and header tests passed with
 isolated test files. Seven traveler-hook cases also matched the original client
 using VPM Auth and Storage together with local services. Real provider consent,
 redirect registration, deployed Firebase rules and native device sessions are
-outside this local check. See the [popup setup](../../packages/vfirebase-auth/README.md#web-popup-setup)
+outside this local check. See the [direct browser setup](../../packages/vfirebase-auth/README.md#direct-browser-tokens) and [optional popup setup](../../packages/vfirebase-auth/README.md#web-popup-setup)
 before testing a deployed application.

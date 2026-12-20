@@ -38,3 +38,33 @@ api.linkWithCredential(auth, device);
 import { handleAuthCallback } from "vfirebase-auth/callback";
 const route: typeof handleAuthCallback = handleAuthCallback;
 void route;
+
+import { renderGoogleButton, prepareAppleSignIn } from "vfirebase-auth/browser";
+declare const buttonHost: Parameters<typeof renderGoogleButton>[1];
+const dispose: api.Unsubscribe = renderGoogleButton(auth, buttonHost, {
+  clientId: "web-client",
+  button: { theme: "outline", text: "continue_with" },
+  onError(error) {
+    void error;
+  },
+  onSuccess({ user }) {
+    void prepareAppleSignIn(auth, {
+      clientId: "service-id",
+      redirectURI: "https://example.test/auth",
+      linkTo: user,
+    }).then((attempt) => {
+      const start: () => Promise<api.UserCredential> = attempt.start;
+      void start;
+      attempt.cancel();
+    });
+  },
+});
+dispose();
+// @ts-expect-error require a registered return URL
+void prepareAppleSignIn(auth, { clientId: "service" });
+void prepareAppleSignIn(auth, {
+  clientId: "service",
+  redirectURI: "https://example.test/",
+  // @ts-expect-error cannot link without a real user
+  linkTo: null,
+});

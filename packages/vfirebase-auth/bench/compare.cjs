@@ -67,6 +67,23 @@ const cases = [
       ).user.uid,
     "test-user",
   ),
+  ...["google.com", "apple.com"].map((provider) =>
+    session(
+      provider + " ID token exchange and lookup on loopback",
+      async (_, auth, api) => {
+        const credential =
+          provider === "google.com"
+            ? api.GoogleAuthProvider.credential("fixture")
+            : new api.OAuthProvider(provider).credential({
+                idToken: "fixture",
+                rawNonce: "example",
+              });
+        const result = await api.signInWithCredential(auth, credential);
+        return result.user.providerData[0].providerId;
+      },
+      provider,
+    ),
+  ),
 ];
 require("../../../scripts/bench-process.cjs")
   .run({
@@ -81,6 +98,7 @@ require("../../../scripts/bench-process.cjs")
       "persistence.cjs",
       "transport.cjs",
       "callback.cjs",
+      "browser.cjs",
       "package.json",
       "PROVENANCE.json",
       "bench/compare.cjs",

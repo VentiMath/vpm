@@ -34,6 +34,7 @@ async function run() {
     state = 0,
     wrong = false,
     phase = 0;
+  const direct = [];
   host.rules = true;
   try {
     await new Promise((resolve, reject) => {
@@ -60,6 +61,25 @@ async function run() {
           return send({ authUri, sessionId: "test-" + state });
         }
         if (call === "signInWithIdp") {
+          if (!input.sessionId) {
+            const params = new URLSearchParams(input.postBody);
+            const provider = params.get("providerId");
+            direct.push([provider, !!input.idToken]);
+            assert.equal(params.has("access_token"), false);
+            if (provider === "apple.com") {
+              const nonce = params.get("nonce");
+              assert.match(nonce, /^[0-9a-f]{64}$/);
+              const digest = require("node:crypto")
+                .createHash("sha256")
+                .update(nonce)
+                .digest("hex");
+              assert.equal(params.get("id_token"), "apple." + digest);
+            } else {
+              assert.equal(params.has("nonce"), false);
+              assert.equal(params.get("id_token"), "google.browser");
+            }
+            return;
+          }
           assert.equal(input.sessionId, "test-" + state);
           const params = input.postBody
             ? new URLSearchParams(input.postBody)
@@ -158,14 +178,20 @@ async function run() {
         }),
       );
     });
+    assert.deepEqual(direct, [
+      ["google.com", false],
+      ["apple.com", true],
+      ["apple.com", false],
+      ["google.com", true],
+    ]);
     assert.equal(host.files.length, 3);
     assert.ok(host.files.every((f) => f.body.equals(Buffer.alloc(275000, 7))));
     assert.equal(
       host.calls.filter((r) => r.call === "signInWithIdp").length,
-      6,
+      10,
     );
     console.log(
-      "Chrome passed 12 reload phases across IndexedDB, local and session storage, synthetic provider popups and Storage uploads",
+      "Chrome passed 12 reload phases across IndexedDB, local and session storage, synthetic direct tokens, popup fallback and Storage uploads",
     );
   } finally {
     clearTimeout(timer);

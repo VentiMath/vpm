@@ -93,6 +93,13 @@ try {
         `import {createRequire} from "node:module";
       import * as api from "${module}";
       const cjs=createRequire(import.meta.url)("${module}");
+      if ("${name}"==="auth") {
+        const esm=await import("vfirebase-auth/browser");
+        const browser=createRequire(import.meta.url)("vfirebase-auth/browser");
+        for (const key of ["renderGoogleButton","prepareAppleSignIn"]) {
+          if (typeof browser[key]!=="function" || browser[key]!==esm[key]) throw Error("split browser entry");
+        }
+      }
       if("${name}"==="app-compat") {
         if(api.default!==cjs || cjs.default!==cjs)throw Error("split Firebase namespace");
       } else for (const key of Object.keys(cjs)) if(api[key]!==cjs[key]) throw Error(key+" disagrees across formats");`,

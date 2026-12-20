@@ -5,6 +5,7 @@ let used = false;
 const result = await Bun.build({
   entrypoints: [path.join(import.meta.dirname, "auth-client.mjs")],
   format: "iife",
+  define: { VPM_DIRECT: JSON.stringify(!!entry) },
   target: "browser",
   plugins: [
     {
@@ -16,6 +17,10 @@ const result = await Bun.build({
             return { path: entry };
           }
         });
+        if (entry)
+          b.onResolve({ filter: /^vfirebase-auth\/browser$/ }, () => ({
+            path: path.join(path.dirname(entry), "browser.mjs"),
+          }));
         b.onResolve({ filter: /^vpm-upload$/ }, () => ({
           path: path.resolve(
             import.meta.dirname,

@@ -9,13 +9,14 @@
   "license": "Apache-2.0",
   "implementation": {
     "kind": "independent",
-    "targetScope": "Explicit app initialization, browser sessions, anonymous and email sign-in, Google and Apple credentials, account linking and token listeners. Browser popup flow needs a configured callback."
+    "targetScope": "Explicit app initialization, browser sessions, anonymous and email sign-in, Google and Apple credentials, account linking and token listeners. Direct browser ID tokens and optional callback-based popup fallback."
   },
   "source": "Independent implementation from the public API, consumer imports and observable test results. Firebase SDKs are comparison and browser test fixtures only.",
   "changes": [
     "Ignore superseded sign-in and refresh responses.",
     "Share one pending token refresh per active session.",
-    "Require a matching state and originating session for popup exchanges."
+    "Require a matching state and originating session for popup exchanges.",
+    "Bind provider replies to the original sign-in or linking operation and discard superseded browser requests."
   ],
   "caller": {
     "revision": "9d3feb22eeb994478a4504d6c6c23f62e679e09f",

@@ -86,6 +86,7 @@ class Client {
   #tokenWatch = new Set();
   #refresh;
   #popup;
+  #browserIntent;
   constructor(app, options) {
     this.app = app;
     this.name = app.name;
@@ -302,8 +303,13 @@ class Client {
       if (epoch === this.#epoch) this.#notify(null);
     }
   }
-  async authenticate(method, params, link, provider) {
+  async authenticate(method, params, link, provider, intent) {
     await this.#ready;
+    if (intent) {
+      this.#ensure(intent.epoch);
+      requireValue(intent === this.#browserIntent, "cancelled-popup-request");
+      this.#browserIntent = undefined;
+    }
     requireValue(!this.#closed, "app-deleted");
     if (link) {
       requireValue(link === this.#user, "user-mismatch");
@@ -354,19 +360,20 @@ class Client {
       providerId: response.providerId ?? null,
     };
   }
-  async popup(provider, link) {
-    requireValue(this.#popup, "operation-not-supported-in-this-environment");
+  // Reserve the browser operation at the user gesture, before a provider
+  // answers. A newer gesture, sign-out or session change invalidates it.
+  beginBrowserExchange(providerId, link) {
     requireValue(!this.#closed, "app-deleted");
     if (link) requireValue(link === this.#user, "user-mismatch");
-    const epoch = this.#epoch;
-    const params = await this.#popup(provider, this.#io);
-    this.#ensure(epoch);
-    return this.authenticate(
-      "signInWithIdp",
-      params,
-      link,
-      provider.providerId,
-    );
+    const intent = { epoch: this.#epoch };
+    this.#browserIntent = intent;
+    return (params) =>
+      this.authenticate("signInWithIdp", params, link, providerId, intent);
+  }
+  async popup(provider, link) {
+    requireValue(this.#popup, "operation-not-supported-in-this-environment");
+    const finish = this.beginBrowserExchange(provider.providerId, link);
+    return finish(await this.#popup(provider, this.#io));
   }
   async _delete() {
     this.#closed = true;

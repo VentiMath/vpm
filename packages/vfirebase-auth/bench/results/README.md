@@ -23,29 +23,33 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-20T19:56:01.805Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-20T20:50:11.350Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| get cached ID token | 246 | 162 | -34.6% | -34.6% | -33.8% | 3.5% | lower time in every pair, beyond control spread |
-| read account preview claim | 6459 | 2909 | -55.1% | -54.8% | -55.3% | 1.1% | lower time in every pair, beyond control spread |
-| force ID token refresh on loopback | 146366 | 136570 | -4.7% | -9% | -2.8% | 17.3% | unestablished at this precision |
-| email sign-in and lookup on loopback | 295551 | 273880 | -7.1% | -7.1% | -7% | 19% | unestablished at this precision |
+| get cached ID token | 252 | 174 | -34.3% | -46.6% | -15.3% | 3.2% | unestablished at this precision |
+| read account preview claim | 6839 | 3276 | -52.3% | -49.8% | -52.3% | 3.4% | lower time in every pair, beyond control spread |
+| force ID token refresh on loopback | 202748 | 197555 | -11.1% | 96.9% | -20.1% | 20.3% | unestablished at this precision |
+| email sign-in and lookup on loopback | 372725 | 346920 | -5.3% | -1.9% | -9.3% | 8.3% | unestablished at this precision |
+| google.com ID token exchange and lookup on loopback | 337142 | 362342 | -6.5% | 10.9% | -28.2% | 7.2% | unestablished at this precision |
+| apple.com ID token exchange and lookup on loopback | 311082 | 336608 | 5.2% | 53.3% | -0.3% | 3.2% | unestablished at this precision |
 
 ## Bun 1.4.4
 
-Recorded 2026-12-20T19:56:19.550Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-20T20:50:36.825Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| get cached ID token | 206 | 89 | -57% | -56.4% | -57% | 2.5% | lower time in every pair, beyond control spread |
-| read account preview claim | 4530 | 969 | -78.7% | -78.4% | -78.7% | 0.6% | lower time in every pair, beyond control spread |
-| force ID token refresh on loopback | 69863 | 70941 | 2% | -0.6% | 3.3% | 2.4% | unestablished at this precision |
-| email sign-in and lookup on loopback | 146005 | 135775 | -7.1% | -8.1% | -5.8% | 1.9% | lower time in every pair, beyond control spread |
+| get cached ID token | 221 | 92 | -58.1% | -63.5% | -55.8% | 7.3% | lower time in every pair, beyond control spread |
+| read account preview claim | 4671 | 945 | -79.8% | -80.6% | -79.3% | 7.1% | lower time in every pair, beyond control spread |
+| force ID token refresh on loopback | 80317 | 80905 | 1% | 0.5% | 1% | 6.5% | unestablished at this precision |
+| email sign-in and lookup on loopback | 166719 | 158855 | -5.2% | -3.7% | -5.2% | 3.4% | unestablished at this precision |
+| google.com ID token exchange and lookup on loopback | 166692 | 154064 | -8.5% | -8.6% | -7.6% | 9.4% | unestablished at this precision |
+| apple.com ID token exchange and lookup on loopback | 166763 | 155275 | -8.5% | -6.1% | -14.1% | 8.6% | unestablished at this precision |
 
 ## Reproduce
 

@@ -27,6 +27,16 @@
         "types": "./callback.d.cts",
         "default": "./callback.cjs"
       }
+    },
+    "./browser": {
+      "import": {
+        "types": "./browser.d.mts",
+        "default": "./browser.mjs"
+      },
+      "require": {
+        "types": "./browser.d.cts",
+        "default": "./browser.cjs"
+      }
     }
   },
   "files": [

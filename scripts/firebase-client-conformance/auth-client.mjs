@@ -115,6 +115,14 @@ async function run() {
     );
     await client.signOut();
   } else verify(client.currentUser === null, "sign-out across reload");
+  if (VPM_DIRECT && phase === 3) {
+    const { checkDirect } = await import("./auth-direct.mjs");
+    await checkDirect(
+      auth,
+      initializeApp({ apiKey: "fixture", projectId: "demo-local" }, "direct"),
+      verify,
+    );
+  }
   if (phase < 11) location.replace("/?" + (phase + 1));
   else await report({ ok: true });
 }

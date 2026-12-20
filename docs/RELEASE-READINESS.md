@@ -36,7 +36,7 @@ and native projects still use the Capacitor toolchain.
 
 `vfirebase-app-types` covers the client and web service declarations loaded by Firebase 12.10.0. Resolve the main entry and `/private` together for all transitive imports. The type-only archive has no runtime dependencies. The app has two installed versions to replace.
 
-`vfirebase-auth` covers modular sessions and the application sign-in and linking flows. Local tests cover interoperability with the installed SDK, including existing sessions and authenticated uploads. Before release, [configure the callback](../packages/vfirebase-auth/README.md#web-popup-setup), verify Google and Apple in staging and check native session continuity.
+`vfirebase-auth` covers modular sessions and the application sign-in and linking flows. Local tests cover interoperability with the installed SDK, including existing sessions and authenticated uploads. Verify [direct Google and Apple sign-in and linking](../packages/vfirebase-auth/README.md#direct-browser-tokens) on staging and check native session continuity before release. The callback route is only needed for the optional popup fallback.
 
 `vfirebase-auth-types` covers web and native sign-in contracts in the compatibility SDK. The modular client has its own declarations. Compatibility consumers also need `vfirebase-app-types`.
 

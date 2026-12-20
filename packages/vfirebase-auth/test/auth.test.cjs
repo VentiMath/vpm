@@ -215,3 +215,298 @@ test("callback HTML accepts bounded form posts, escaping all user data", async (
   assert.doesNotMatch(await response.text(), /<script>/);
   assert.equal((await post("x".repeat(65537))).status, 413);
 });
+
+const direct = require(
+  require("node:path").join(
+    require("node:path").dirname(
+      require.resolve(process.env.VAUTH_ENTRY || "../index.cjs"),
+    ),
+    "browser.cjs",
+  ),
+);
+const appleConfig = {
+  clientId: "test.service",
+  redirectURI: "https://example.test/sign-in",
+};
+async function webScene(body) {
+  await scene(async (state) => {
+    const previous = globalThis.window;
+    const win = { isSecureContext: true, crypto: globalThis.crypto };
+    globalThis.window = win;
+    try {
+      await state.auth.authStateReady();
+      await body({ ...state, win });
+    } finally {
+      if (previous === undefined) delete globalThis.window;
+      else globalThis.window = previous;
+    }
+  });
+}
+function googleFixture(win) {
+  let config;
+  const buttons = [],
+    children = new Set();
+  const container = {
+    ownerDocument: {
+      createElement() {
+        return {
+          remove() {
+            children.delete(this);
+          },
+        };
+      },
+    },
+    appendChild(node) {
+      children.add(node);
+    },
+  };
+  win.google = {
+    accounts: {
+      id: {
+        initialize(options) {
+          assert.equal(config, undefined);
+          config = options;
+        },
+        renderButton(node, options) {
+          assert.ok(children.has(node));
+          buttons.push(options);
+        },
+      },
+    },
+  };
+  return {
+    container,
+    buttons,
+    children,
+    reply(index, token) {
+      config.callback({ credential: token, state: buttons[index].state });
+    },
+  };
+}
+test("direct flows reject unavailable libraries without starting an alternate flow", () =>
+  webScene(async ({ auth, host }) => {
+    assert.throws(
+      () => direct.renderGoogleButton(auth, {}, {}),
+      code("provider-sdk-unavailable"),
+    );
+    await assert.rejects(
+      direct.prepareAppleSignIn(auth, appleConfig),
+      code("provider-sdk-unavailable"),
+    );
+    assert.equal(host.calls.length, 0);
+  }));
+test("GIS shares initialization, scopes results by click and detaches exactly its own mount", () =>
+  webScene(async ({ auth, host, win }) => {
+    const g = googleFixture(win),
+      pending = Promise.withResolvers();
+    const values = {
+      clientId: "web",
+      onSuccess: pending.resolve,
+      onError: pending.reject,
+    };
+    const first = direct.renderGoogleButton(auth, g.container, {
+      ...values,
+      onSuccess: () => assert.fail("stale result"),
+    });
+    const second = direct.renderGoogleButton(auth, g.container, values);
+    assert.notEqual(g.buttons[0].state, g.buttons[1].state);
+    assert.throws(
+      () =>
+        direct.renderGoogleButton(auth, g.container, {
+          ...values,
+          clientId: "other",
+        }),
+      code("already-initialized"),
+    );
+    g.reply(1, "unclicked");
+    g.buttons[0].click_listener();
+    g.buttons[1].click_listener();
+    g.reply(0, "wrong button");
+    first();
+    g.reply(1, "google+id=str&");
+    g.reply(1, "duplicate");
+    const result = await pending.promise;
+    assert.equal(result.providerId, "google.com");
+    const requests = host.calls.filter((x) => x.call === "signInWithIdp");
+    assert.equal(requests.length, 1);
+    const params = new URLSearchParams(requests[0].input.postBody);
+    assert.equal(params.get("id_token"), "google+id=str&");
+    assert.equal(params.has("access_token"), false);
+    assert.equal(g.children.size, 1);
+    second();
+    second();
+    assert.equal(g.children.size, 0);
+  }));
+test("disposed or signed-out Google gestures cannot restore a session", () =>
+  webScene(async ({ auth, host, win }) => {
+    const g = googleFixture(win),
+      done = Promise.withResolvers();
+    const options = {
+      clientId: "web",
+      onSuccess: () => assert.fail("late sign-in"),
+      onError: done.resolve,
+    };
+    const off = direct.renderGoogleButton(auth, g.container, options);
+    g.buttons[0].click_listener();
+    off();
+    g.reply(0, "late");
+    const cleanup = direct.renderGoogleButton(auth, g.container, options);
+    g.buttons[1].click_listener();
+    await auth.signOut();
+    g.reply(1, "late");
+    assert.equal((await done.promise).code, "auth/cancelled-popup-request");
+    assert.equal(host.calls.length, 0);
+    cleanup();
+  }));
+test("linking Google cannot become sign-in after a session switch or credential collision", () =>
+  webScene(async ({ auth, host, win }) => {
+    const g = googleFixture(win);
+    const user = (await api.signInAnonymously(auth)).user;
+    const done = Promise.withResolvers();
+    const options = {
+      clientId: "web",
+      linkTo: user,
+      onError: done.resolve,
+      onSuccess: () => assert.fail(),
+    };
+    assert.throws(
+      () =>
+        direct.renderGoogleButton(auth, g.container, {
+          ...options,
+          linkTo: null,
+        }),
+      code("user-mismatch"),
+    );
+    const cleanup = direct.renderGoogleButton(auth, g.container, options);
+    host.intercept = (method, input, send, fail) =>
+      method === "signInWithIdp" && fail("FEDERATED_USER_ID_ALREADY_LINKED");
+    g.buttons[0].click_listener();
+    g.reply(0, "used");
+    assert.equal((await done.promise).code, "auth/credential-already-in-use");
+    assert.equal(auth.currentUser, user);
+    cleanup();
+    const next = Promise.withResolvers();
+    const off = direct.renderGoogleButton(auth, g.container, {
+      ...options,
+      onError: next.resolve,
+    });
+    await auth.signOut();
+    g.buttons[1].click_listener();
+    assert.equal((await next.promise).code, "auth/user-mismatch");
+    assert.equal(
+      host.calls.filter((x) => x.call === "signInWithIdp").length,
+      1,
+    );
+    off();
+  }));
+test("Apple sees a fresh hash, Firebase gets the original nonce, and a gesture runs once", () =>
+  webScene(async ({ auth, host, win }) => {
+    const requests = [];
+    win.AppleID = {
+      auth: {
+        async signIn(config) {
+          requests.push(config);
+          return {
+            authorization: { state: config.state, id_token: "apple-token" },
+          };
+        },
+      },
+    };
+    const hashes = new Set(),
+      states = new Set();
+    for (let i = 0; i < 2; i++) {
+      const action = await direct.prepareAppleSignIn(auth, appleConfig);
+      const pending = action.start();
+      assert.equal(
+        requests.length,
+        i + 1,
+        "the call must stay in the click stack",
+      );
+      const result = await pending;
+      assert.equal(result.providerId, "apple.com");
+      const config = requests[i];
+      assert.equal(config.usePopup, true);
+      assert.equal(config.scope, "name email");
+      assert.equal(config.redirectURI, appleConfig.redirectURI);
+      const form = new URLSearchParams(
+        host.calls
+          .filter((x) => x.call === "signInWithIdp")
+          .at(-1).input.postBody,
+      );
+      const raw = form.get("nonce");
+      assert.match(raw, /^[a-f0-9]{64}$/);
+      assert.ok(!JSON.stringify(config).includes(raw));
+      assert.equal(
+        require("node:crypto").createHash("sha256").update(raw).digest("hex"),
+        config.nonce,
+      );
+      assert.equal(form.get("id_token"), "apple-token");
+      hashes.add(config.nonce);
+      states.add(config.state);
+      await assert.rejects(action.start(), code("cancelled-popup-request"));
+      await auth.signOut();
+    }
+    assert.equal(hashes.size, 2);
+    assert.equal(states.size, 2);
+  }));
+test("Apple replies with wrong state, missing tokens, closure or cancellation never reach Firebase", () =>
+  webScene(async ({ auth, host, win }) => {
+    const apple = (win.AppleID = {
+      auth: {
+        async signIn() {
+          return { authorization: { state: "wrong", id_token: "x" } };
+        },
+      },
+    });
+    const setup = () => direct.prepareAppleSignIn(auth, appleConfig);
+    await assert.rejects(
+      direct.prepareAppleSignIn(auth, {
+        ...appleConfig,
+        redirectURI: "http://example.test",
+      }),
+      code("invalid-continue-uri"),
+    );
+    await assert.rejects((await setup()).start(), code("invalid-auth-event"));
+    apple.auth.signIn = async ({ state }) => ({ authorization: { state } });
+    await assert.rejects((await setup()).start(), code("invalid-credential"));
+    apple.auth.signIn = async () => {
+      throw { error: "popup_closed_by_user" };
+    };
+    await assert.rejects((await setup()).start(), code("popup-closed-by-user"));
+    const later = Promise.withResolvers();
+    let state;
+    apple.auth.signIn = (config) => {
+      state = config.state;
+      return later.promise;
+    };
+    const attempt = await setup();
+    const result = attempt.start();
+    attempt.cancel();
+    await assert.rejects(result, code("cancelled-popup-request"));
+    later.resolve({ authorization: { state, id_token: "late" } });
+    assert.equal(host.calls.length, 0);
+  }));
+test("starting a new provider rejects an older provider response", () =>
+  webScene(async ({ auth, win, host }) => {
+    const g = googleFixture(win),
+      done = Promise.withResolvers();
+    const off = direct.renderGoogleButton(auth, g.container, {
+      clientId: "test",
+      onSuccess: () => assert.fail(),
+      onError: done.resolve,
+    });
+    g.buttons[0].click_listener();
+    win.AppleID = {
+      auth: {
+        async signIn() {
+          throw { error: "popup_closed_by_user" };
+        },
+      },
+    };
+    const attempt = await direct.prepareAppleSignIn(auth, appleConfig);
+    await assert.rejects(attempt.start(), code("popup-closed-by-user"));
+    g.reply(0, "late");
+    assert.equal((await done.promise).code, "auth/cancelled-popup-request");
+    assert.equal(host.calls.length, 0);
+    off();
+  }));
