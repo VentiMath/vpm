@@ -21,4 +21,8 @@ let server,child,socket,sequence=0;const pending=new Map(),exceptions=[];
  assert.deepEqual(rows[1].trace,rows[0].trace);assert.deepEqual(exceptions,[]);
  fs.writeFileSync(path.join(__dirname,'node_modules/.vpm-scheduler/browser-results.json'),JSON.stringify(rows,null,2));
  console.log('Chrome React transitions, urgent updates, cancellation, Suspense retry, hydration, focus and effect cleanup match Scheduler 0.28.0');
-}finally{for(const p of pending.values())clearTimeout(p.timer);socket?.close();if(child && child.exitCode===null && child.signalCode===null){const ended=new Promise(r=>child.once('exit',r));child.kill('SIGTERM');const kill=setTimeout(()=>child.kill('SIGKILL'),3000);await ended;clearTimeout(kill);}if(server)await new Promise(r=>server.close(r));fs.rmSync(profile,{recursive:true,force:true})}})().catch(e=>{console.error(e);process.exitCode=1});
+}finally{for(const p of pending.values())clearTimeout(p.timer);socket?.close();if(child && child.exitCode===null && child.signalCode===null){const ended=new Promise(r=>child.once('exit',r));child.kill('SIGTERM');const kill=setTimeout(()=>child.kill('SIGKILL'),3000);await ended;clearTimeout(kill);}if(server)await new Promise(r=>server.close(r));
+ // Chrome helpers can finish a profile write just after the parent exits.
+ // Retry transient directory errors but still fail on persistent ones.
+ fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:100});
+}})().catch(e=>{console.error(e);process.exitCode=1});
