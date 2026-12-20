@@ -3,14 +3,11 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const { compile, clean } = require("../platform-types.cjs");
 
-function check(dir) {
+function check(dir, selected = []) {
   const paths = {};
   if (dir)
-    for (const [entry, file] of [
-      ["app-types", "index"],
-      ["app-types/private", "private"],
-      ["auth-types", "index"],
-    ]) {
+    for (const entry of [...selected, "app-types/private"]) {
+      const file = entry.endsWith("/private") ? "private" : "index";
       paths["@firebase/" + entry] = [
         path.join(
           dir,
@@ -41,7 +38,9 @@ function check(dir) {
     for (const [file] of Object.values(paths))
       assert.ok(files.includes(file.replaceAll("\\", "/")), file);
     assert.ok(
-      !files.some((f) => /\/@firebase\/(auth|app)-types\//.test(f)),
+      !files.some((f) =>
+        selected.some((id) => f.includes("/@firebase/" + id + "/")),
+      ),
       "unexpected upstream type copy",
     );
   }

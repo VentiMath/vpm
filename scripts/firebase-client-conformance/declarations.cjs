@@ -93,7 +93,11 @@ function verify(dir, id, upstream, label) {
   );
 }
 function check(id) {
-  assert.ok(["app-types", "auth-types"].includes(id));
+  const suite = ["app-types", "auth-types", "storage-types"];
+  assert.ok(suite.includes(id));
+  // Install the declarations in dependency order. The SDK check must load
+  // each installed service from the same consumer, without npm fallbacks.
+  const selected = suite.slice(0, suite.indexOf(id) + 1);
   const work = fs.realpathSync(
     fs.mkdtempSync(path.join(os.tmpdir(), "vpm-firebase-declarations-")),
   );
@@ -127,9 +131,9 @@ function check(id) {
       );
       verify(dir, id, true, "@firebase/" + id + " " + version);
     }
-    if (id === "auth-types") require("./sdk-types.cjs")();
+    if (selected.length > 1) require("./sdk-types.cjs")();
     const dependencies = {};
-    for (const key of new Set(["app-types", id])) {
+    for (const key of selected) {
       const manifest = require(path.join(pkg(key), "package.json"));
       run(pkg(key), "bun", [
         "pm",
@@ -194,7 +198,7 @@ function check(id) {
         false,
         manager + " packed / TypeScript " + compiler().version,
       );
-      if (id === "auth-types") require("./sdk-types.cjs")(dir);
+      if (selected.length > 1) require("./sdk-types.cjs")(dir, selected);
     }
   } finally {
     fs.rmSync(work, { recursive: true, force: true });

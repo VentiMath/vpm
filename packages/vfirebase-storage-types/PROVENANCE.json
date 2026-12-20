@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "@firebase/storage-types",
+    "repository": "https://github.com/firebase/firebase-js-sdk",
+    "version": "0.8.5",
+    "integrity": "sha512-GEDs5P+rNUfNcS+wxIdOLAHficife2YXtvTJnyi3ssrX11AAtBg+nDUdbYh8vuBzWehVQZPmztGUUnud4L+4yg=="
+  },
+  "comparison": {
+    "version": "0.8.3",
+    "integrity": "sha512-+Muk7g9uwngTpd8xn9OdF/D48uiQ7I1Fae7ULsWPuKoCH3HU7bfFPhxtJYzyhjdniowhuDpQcfPmuNRAqZEfvg=="
+  },
+  "checked": "2026-12-19",
+  "license": "Apache-2.0",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Trip boarding-pass uploads, content metadata, references, upload completion and observable task progress used with the Storage compatibility SDK."
+  },
+  "changes": [
+    "Upload callbacks preserve their result types across promise chains.",
+    "State, string format and progress event arguments use the SDK constants.",
+    "Only the app declarations are needed, with no runtime library."
+  ],
+  "source": "Original TypeScript declarations based on public signatures and consumer usage. The upstream packages are compiler controls only.",
+  "caller": {
+    "revision": "53f16b1e0ac5905aec09a9b5fe06ffcce7df82d0",
+    "path": "Firebase 12.10.0 compatibility SDK declarations and frontend storage consumers"
+  }
+}

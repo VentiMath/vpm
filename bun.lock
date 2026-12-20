@@ -475,6 +475,13 @@
       "name": "vfirebase-logger",
       "version": "0.5.2",
     },
+    "packages/vfirebase-storage-types": {
+      "name": "vfirebase-storage-types",
+      "version": "0.8.5",
+      "dependencies": {
+        "vfirebase-app-types": "workspace:*",
+      },
+    },
     "packages/vfirebase-util": {
       "name": "vfirebase-util",
       "version": "1.15.4",
@@ -2253,6 +2260,8 @@
     "vfirebase-functions": ["vfirebase-functions@workspace:packages/vfirebase-functions"],
 
     "vfirebase-logger": ["vfirebase-logger@workspace:packages/vfirebase-logger"],
+
+    "vfirebase-storage-types": ["vfirebase-storage-types@workspace:packages/vfirebase-storage-types"],
 
     "vfirebase-util": ["vfirebase-util@workspace:packages/vfirebase-util"],
 

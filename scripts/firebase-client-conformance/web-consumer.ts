@@ -30,4 +30,14 @@ export const watch = auth.onAuthStateChanged((user) => {
 });
 firebase.firestore(app).collection("demo");
 if (!firebase.storage) throw new Error("Storage must be registered");
-firebase.storage(app).ref("demo");
+const bucket = firebase.storage(app);
+export async function uploadBoardingPass(
+  file: File,
+  tripId: string,
+  filename: string,
+  update: (patch: { boardingPassOutboundPath: string }) => Promise<void>,
+) {
+  const path = `trip-uploads/${tripId}/${filename}`;
+  await bucket.ref(path).put(file, { contentType: file.type });
+  await update({ boardingPassOutboundPath: path });
+}

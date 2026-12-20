@@ -1,0 +1,30 @@
+{
+  "name": "vfirebase-storage-types",
+  "version": "0.8.5",
+  "description": "Web storage declarations for Firebase compatibility uploads",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.d.ts",
+    "PROVENANCE.json"
+  ],
+  "license": "MIT",
+  "vpm": {
+    "kind": "types",
+    "upstream": "@firebase/storage-types@0.8.5",
+    "typescript": ">=7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vfirebase-storage-types"
+  },
+  "dependencies": {
+    "vfirebase-app-types": "workspace:*"
+  }
+}
