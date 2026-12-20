@@ -1,8 +1,8 @@
 # Release readiness
 
 As of December 20, 2026 the workspace has **304 package folders**. GitHub has
-**26 release families** with 66 published revisions and archives for **97 distinct
-package folders**. The other 207 folders have no published archive. Each family
+**27 release families** with 67 published revisions and archives for **98 distinct
+package folders**. The other 206 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -33,7 +33,7 @@ Application adoption is pending.
 
 `vfirebase-auth-types` covers web and native sign-in contracts in the compatibility SDK. Pin `vfirebase-app-types` with it, then check the application compiler paths for both entries and the private subpath. Runtime Auth and signed-in testing remain separate work.
 
-`vfirebase-storage` implements modular uploads on the existing Firebase app. The [0.14.7 candidate](../scripts/firebase-client-conformance/README.md#modular-storage-adoption) passed fresh and frozen installs, the frontend typecheck and seven traveler cases in Chrome with local services. Publish the archive before repinning the app. Keep the existing Firebase app and Auth imports.
+[`vfirebase-storage` 0.14.7](INSTALLATION.md#modular-storage) is published. [Public archive checks](../scripts/release-verification/2026-12-20.json) passed with npm and Bun. The application upload path passed seven Chrome scenarios with local services. VentiMath still uses Firebase Storage directly.
 
 `vfirebase-storage-types` covers compatibility uploads and task snapshots. The modular client ships its own declarations. VentiMath no longer needs a compatibility Storage runtime.
 

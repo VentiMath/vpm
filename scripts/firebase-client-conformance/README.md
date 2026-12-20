@@ -53,11 +53,11 @@ The tests use synthetic credentials. No Firebase project is required.
 
 ## Modular Storage adoption
 
-The standalone `vfirebase-storage` candidate uses the existing Firebase app.
+The standalone [`vfirebase-storage` release](https://github.com/VentiMath/vpm/releases/tag/vfirebase-storage-0.14.7) uses the existing Firebase app.
 Change only the upload module import to `vfirebase-storage`. Keep Firebase app
 initialization, Auth, the bucket configuration and server rules unchanged.
 There is no need to alias Firebase or install a second app or compat registry.
-Use the dependency from `consumer-package.json` once the release is public.
+Use the dependency from [the release manifest for consumers](https://github.com/VentiMath/vpm/releases/download/vfirebase-storage-0.14.7/consumer-package.json).
 
 Run `node scripts/firebase-client-conformance/upload-chrome.cjs` with the
 comparison dependencies installed. The test signs a synthetic user in through

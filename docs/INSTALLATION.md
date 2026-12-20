@@ -1,5 +1,25 @@
 # Installing VPM packages
 
+## Modular Storage
+
+Use the [verified archive](../scripts/release-verification/2026-12-20.json) for explicit-app uploads.
+
+```json
+{
+  "dependencies": {
+    "vfirebase-storage": "https://github.com/VentiMath/vpm/releases/download/vfirebase-storage-0.14.7/vfirebase-storage-0.14.7.tgz"
+  }
+}
+```
+
+```ts
+import { getStorage, ref, uploadBytesResumable } from 'vfirebase-storage';
+```
+
+Keep the existing app and Auth initializer. Pass that app to `getStorage(app)`.
+Only switch the upload import. Read, delete and list operations are outside
+[the supported scope](../packages/vfirebase-storage).
+
 ## Desktop scrolling and nested update types
 
 Add the packages directly to the site. Each archive is self-contained.
