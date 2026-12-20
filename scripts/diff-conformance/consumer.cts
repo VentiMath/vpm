@@ -1,4 +1,5 @@
 import {
+  diffLines,
   diffWords,
   diffWordsWithSpace,
   type Change,
@@ -25,3 +26,14 @@ diffWords(3, "b");
 // @ts-expect-error Bounds must be numeric.
 diffWords("a", "b", { maxEditLength: "2" });
 void [normal, spaced, bounded, asyncResult];
+
+const changes: Change[] = diffLines("a\n", "a", { ignoreNewlineAtEof: true });
+const partial: Change[] | undefined = diffLines("", "a", { maxEditLength: 0 });
+const deferred: undefined = diffLines("", "a", (changes) =>
+  changes?.map((c) => c.count),
+);
+// @ts-expect-error bounds permit aborting a line comparison
+const unbounded: Change[] = diffLines("a", "b", { timeout: 10 });
+// @ts-expect-error word segmentation does not apply to lines
+diffLines("a", "b", { intlSegmenter: new Intl.Segmenter() });
+void [changes, partial, deferred];

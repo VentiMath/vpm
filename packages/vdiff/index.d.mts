@@ -68,3 +68,42 @@ export function diffWordsWithSpace(
   newText: string,
   options: BoundedWordOptions,
 ): Change[] | undefined;
+export interface LineOptions {
+  ignoreCase?: boolean;
+  ignoreWhitespace?: boolean;
+  ignoreNewlineAtEof?: boolean;
+  newlineIsToken?: boolean;
+  stripTrailingCr?: boolean;
+  oneChangePerToken?: boolean;
+}
+export interface BoundedLineOptions extends LineOptions {
+  maxEditLength?: number;
+  timeout?: number;
+}
+export interface AsyncLineOptions extends BoundedLineOptions {
+  callback: Callback;
+}
+export function diffLines(
+  oldText: string,
+  newText: string,
+  callback: Callback,
+): undefined;
+export function diffLines(
+  oldText: string,
+  newText: string,
+  options: AsyncLineOptions,
+): undefined;
+export function diffLines(
+  oldText: string,
+  newText: string,
+  options?: LineOptions & {
+    maxEditLength?: never;
+    timeout?: never;
+    callback?: never;
+  },
+): Change[];
+export function diffLines(
+  oldText: string,
+  newText: string,
+  options: BoundedLineOptions,
+): Change[] | undefined;

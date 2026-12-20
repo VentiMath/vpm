@@ -19,6 +19,8 @@ and [both PartialDeep paths](../scripts/type-fest-conformance/README.md).
 [verified together](../scripts/release-verification/2026-12-19.json).
 Application adoption is pending.
 
+`vdiff` now covers [both direct app imports](../scripts/diff-conformance/README.md), including Napkin line changes. It is unpublished. The package includes declarations, so those imports need no separate `@types/diff` pin.
+
 `vkeycode` covers the Messenger panel’s Escape handler. It is unpublished and has no runtime dependencies.
 
 `vlodash` covers the site’s direct imports, including `vlodash/isEqual`. It is unpublished. Keep third-party Lodash resolution separate until those callers are verified.

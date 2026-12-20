@@ -783,11 +783,12 @@ jobs:
           node scripts/goober-conformance/browser.cjs
           node scripts/goober-conformance/archives.cjs
       - run: npm --prefix scripts/diff-conformance ci --ignore-scripts --no-audit --no-fund
-      - name: Word diffs, frontend caller and consumer archives
+      - name: Word and line diffs, frontend callers and consumer archives
         run: |
           node scripts/diff-conformance/check-controls.cjs
           node scripts/diff-conformance/run.mjs
           node scripts/diff-conformance/generated.mjs
+          node scripts/diff-conformance/lines.mjs
           node scripts/diff-conformance/options.mjs
           node scripts/diff-conformance/types.cjs
           node scripts/diff-conformance/browser.cjs
@@ -1910,6 +1911,7 @@ jobs:
           bun scripts/diff-conformance/check-controls.cjs
           bun scripts/diff-conformance/run.mjs
           bun scripts/diff-conformance/generated.mjs
+          bun scripts/diff-conformance/lines.mjs
           bun scripts/diff-conformance/options.mjs
       - run: npm --prefix scripts/ky-conformance ci --ignore-scripts --no-audit --no-fund
       - name: Ky contracts and native HTTP on Bun

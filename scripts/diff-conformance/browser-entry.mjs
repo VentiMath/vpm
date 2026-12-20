@@ -1,18 +1,18 @@
 import * as upstream from "diff";
 import * as app from "diff-app";
 import * as vpm from "../../packages/vdiff/index.mjs";
-import { callerPairs, versionChanges } from "./cases.mjs";
+import { callerPairs, linePairs } from "./cases.mjs";
 function same(a, b) {
   if (JSON.stringify(a) !== JSON.stringify(b))
     throw Error("Browser diff mismatch");
 }
 window.runDiff = async () => {
   let count = 0;
-  for (const [a, b] of [...callerPairs, ...versionChanges]) {
+  for (const [a, b] of callerPairs) {
     const actual = vpm.diffWords(a, b),
       expected = upstream.diffWords(a, b);
     same(actual, expected);
-    if (count < callerPairs.length) same(actual, app.diffWords(a, b));
+    same(actual, app.diffWords(a, b));
     const root = document.createElement("div");
     for (const part of actual) {
       const span = document.createElement("span");
@@ -43,6 +43,12 @@ window.runDiff = async () => {
       same(vpm.diffWords(a, b, options), upstream.diffWords(a, b, options));
       count++;
     }
+  for (const [a, b] of linePairs) {
+    const changes = vpm.diffLines(a, b);
+    same(changes, upstream.diffLines(a, b));
+    same(changes, app.diffLines(a, b));
+    count++;
+  }
   let timerRan = false;
   setTimeout(() => {
     timerRan = true;

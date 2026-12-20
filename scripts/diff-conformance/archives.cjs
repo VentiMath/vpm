@@ -76,7 +76,7 @@ try {
     );
     fs.writeFileSync(
       path.join(dir, "check.mjs"),
-      `import assert from 'node:assert/strict';import {createRequire} from 'node:module';import * as api from 'vdiff';const req=createRequire(import.meta.url);assert.equal(api.diffWords,req('vdiff').diffWords);assert.equal(api.diffWordsWithSpace,req('vdiff').diffWordsWithSpace);assert.equal(api.diffWords('a','a')[0].value,'a');`,
+      `import assert from 'node:assert/strict';import {createRequire} from 'node:module';import * as api from 'vdiff';const req=createRequire(import.meta.url);assert.equal(api.diffLines,req('vdiff').diffLines);assert.equal(api.diffWords,req('vdiff').diffWords);assert.equal(api.diffWordsWithSpace,req('vdiff').diffWordsWithSpace);assert.equal(api.diffWords('a','a')[0].value,'a');`,
     );
     for (const runtime of ["node", "bun"]) {
       run(runtime, [path.join(dir, "check.mjs")], dir);
@@ -95,7 +95,7 @@ try {
     }
   }
   console.log(
-    `Packed vdiff (${pack.size} bytes): isolated npm/Bun installs, frozen reinstalls, both runtimes, word entries and strict installed types pass.`,
+    `Packed vdiff (${pack.size} bytes): isolated npm/Bun installs, frozen reinstalls, both runtimes, word and line entries and strict installed types pass.`,
   );
 } catch (e) {
   console.error(e.stdout?.toString(), e.stderr?.toString());

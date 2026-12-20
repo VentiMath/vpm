@@ -3,25 +3,26 @@
     "name": "diff",
     "version": "9.0.0",
     "repository": "https://github.com/kpdecker/jsdiff",
-    "checked": "2026-11-09"
+    "checked": "2026-12-19"
   },
   "implementation": {
     "kind": "independent implementation",
     "replacementStatus": "complete for documented application scope",
-    "targetScope": "diffWords and diffWordsWithSpace, case folding, word Intl.Segmenter, oneChangePerToken, bounded edits and cooperative callback execution. No patch, character, line, array, CSS, JSON or sentence diff APIs."
+    "targetScope": "diffLines, diffWords and diffWordsWithSpace for section histories and proposed edits, including options, bounds and deferred execution."
   },
   "changes": [
     "No upstream runtime ships; token spans and an independent edit frontier preserve source text.",
     "Disjoint large inputs avoid exploring every edit distance.",
     "Invalid bounds reject explicitly; timeout zero permits unchanged matches but no changed search.",
-    "Current diff9 punctuation and soft-hyphen tokenization replaces app8 behavior."
+    "Line spans keep blank rows and original line endings, including whether the last line is terminated. Word punctuation and soft hyphens match both current and app controls."
   ],
   "caller": {
-    "revision": "b226ae4c5e69c61ba52cf04e1a60bba7705756ab",
-    "upstreamVersion": "8.0.2",
+    "revision": "6f6b02df0afd05989c9d2be5a894c3a0ba0ef098",
+    "upstreamVersion": "8.0.3",
     "paths": [
-      "src/app/(control-panel)/apps/problem-admin/ProblemAdminView.tsx"
+      "src/app/(control-panel)/apps/problem-admin/ProblemAdminView.tsx",
+      "src/app/(control-panel)/apps/academy/napkin/sectionHistory.ts"
     ],
-    "scope": "InlineDiff renders proposed problem wording using diffWords, added/removed/value fields and React text children. No application adoption claimed."
+    "scope": "InlineDiff renders diffWords fragments. Napkin changedLines advances separate source positions using diffLines counts and highlights paired replacement rows."
   }
 }

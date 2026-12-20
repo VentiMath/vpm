@@ -1,7 +1,7 @@
 "use strict";
 const assert = require("node:assert/strict"),
   { test } = require("node:test");
-const { diffWords, diffWordsWithSpace } = require(
+const { diffLines, diffWords, diffWordsWithSpace } = require(
   process.env.VDIFF_ENTRY || "../index.cjs",
 );
 const change = (value, count, kind = 0) => ({
@@ -185,4 +185,64 @@ test("callback handles aborted work and unchanged empty text", async () => {
       expected,
     );
   }
+});
+
+test("line counts locate changes even with repeated blanks and a missing final newline", () => {
+  assert.deepEqual(
+    diffLines("Intro\n\nold\nx\nlast", "Intro\n\nnew\ny\nlast"),
+    [
+      change("Intro\n\n", 2),
+      change("old\nx\n", 2, -1),
+      change("new\ny\n", 2, 1),
+      change("last", 1),
+    ],
+  );
+  assert.deepEqual(diffLines("x\n", "x"), [
+    change("x\n", 1, -1),
+    change("x", 1, 1),
+  ]);
+  assert.deepEqual(diffLines("", ""), []);
+  assert.deepEqual(diffLines("", "\n\n"), [change("\n\n", 2, 1)]);
+});
+test("line options preserve text and distinguish CRLF from embedded carriage returns", () => {
+  assert.deepEqual(
+    diffLines("a\r\nb\rc", "a\nb\rc", { stripTrailingCr: true }),
+    [change("a\nb\rc", 2)],
+  );
+  assert.deepEqual(
+    diffLines(" a  \n", "A", { ignoreWhitespace: true, ignoreCase: true }),
+    [change("A", 1)],
+  );
+  assert.deepEqual(diffLines("a\n", "a", { ignoreNewlineAtEof: true }), [
+    change("a", 1),
+  ]);
+  assert.deepEqual(diffLines("a\r\n", "a\n", { newlineIsToken: true }), [
+    change("a", 1),
+    change("\r\n", 1, -1),
+    change("\n", 1, 1),
+  ]);
+  assert.deepEqual(diffLines("\n\n", "\n\n", { oneChangePerToken: true }), [
+    change("\n", 1),
+    change("\n", 1),
+  ]);
+});
+test("line edits honor bounds and callbacks without returning a partial script", async () => {
+  assert.equal(diffLines("a", "b", { maxEditLength: 1 }), undefined);
+  assert.equal(diffLines("a", "b", { timeout: 0 }), undefined);
+  assert.throws(() => diffLines(null, ""), TypeError);
+  assert.throws(() => diffLines("", "", { maxEditLength: -1 }), TypeError);
+  const before = "old\n".repeat(400);
+  const after = "new\n".repeat(400);
+  let sync = true;
+  const task = new Promise((resolve) => {
+    assert.equal(
+      diffLines(before, after, (changes) => resolve({ sync, changes })),
+      undefined,
+    );
+  });
+  sync = false;
+  assert.deepEqual(await task, {
+    sync: false,
+    changes: [change(before, 400, -1), change(after, 400, 1)],
+  });
 });

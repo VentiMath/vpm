@@ -36,6 +36,31 @@ function tokens(text, space, options) {
     out.push({ start: 0, end: text.length, key: "" });
   return out;
 }
+// Keep offsets in the supplied passage. A terminal LF belongs to the
+// preceding line and never creates a phantom row in a revision's line count.
+function lines(text, options) {
+  const out = [];
+  const separate = options.newlineIsToken;
+  for (let start = 0; start < text.length; ) {
+    const lf = text.indexOf("\n", start);
+    const end = lf < 0 ? text.length : lf + 1;
+    let bodyEnd = end;
+    if (separate && lf >= 0)
+      bodyEnd = lf > start && text.charCodeAt(lf - 1) === 13 ? lf - 1 : lf;
+    if (bodyEnd > start) {
+      let key = text.slice(start, bodyEnd);
+      if (options.ignoreWhitespace) key = key.trim();
+      else if (!separate && options.ignoreNewlineAtEof && lf >= 0)
+        key = key.slice(0, -1);
+      if (options.ignoreCase) key = key.toLowerCase();
+      out.push({ start, end: bodyEnd, key });
+    }
+    if (bodyEnd !== end)
+      out.push({ start: bodyEnd, end, key: text.slice(bodyEnd, end) });
+    start = end;
+  }
+  return out;
+}
 const link = (prev, kind, start, count) =>
   count ? { prev, kind, start, count } : prev;
 function* edits(a, b, options) {
@@ -202,7 +227,7 @@ function finish(node, a, b, oldText, newText, space, options) {
   }
   return !space && !options.oneChangePerToken ? spacing(out) : out;
 }
-function diff(oldText, newText, input, space) {
+function diff(oldText, newText, input, mode) {
   if (typeof oldText !== "string" || typeof newText !== "string")
     throw new TypeError("diff inputs must be strings");
   const options =
@@ -237,9 +262,21 @@ function diff(oldText, newText, input, space) {
         ? Infinity
         : performance.now() + options.timeout,
   };
-  if (options.ignoreWhitespace === false) space = true;
-  const a = tokens(oldText, space, settings),
-    b = oldText === newText ? a : tokens(newText, space, settings),
+  const lineMode = mode === "lines";
+  const space = mode !== "words" || options.ignoreWhitespace === false;
+  if (lineMode && settings.stripTrailingCr) {
+    oldText = oldText.replaceAll("\r\n", "\n");
+    newText = newText.replaceAll("\r\n", "\n");
+  }
+  const a = lineMode
+      ? lines(oldText, settings)
+      : tokens(oldText, space, settings),
+    b =
+      oldText === newText
+        ? a
+        : lineMode
+          ? lines(newText, settings)
+          : tokens(newText, space, settings),
     steps = edits(a, b, settings);
   const complete = (value) =>
     value === undefined
@@ -268,9 +305,12 @@ function diff(oldText, newText, input, space) {
   return complete(state.value);
 }
 function diffWords(a, b, options) {
-  return diff(a, b, options, false);
+  return diff(a, b, options, "words");
 }
 function diffWordsWithSpace(a, b, options) {
-  return diff(a, b, options, true);
+  return diff(a, b, options, "space");
 }
-module.exports = { diffWords, diffWordsWithSpace };
+function diffLines(a, b, options) {
+  return diff(a, b, options, "lines");
+}
+module.exports = { diffWords, diffWordsWithSpace, diffLines };

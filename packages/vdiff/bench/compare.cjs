@@ -5,7 +5,53 @@ const root = path.resolve(__dirname, ".."),
   fixture = path.resolve(root, "../../scripts/diff-conformance");
 require(path.join(fixture, "check-controls.cjs")).check();
 require("../../../scripts/check-bun.cjs");
-const cases = require(path.join(fixture, "bench-cases.json")).map((c) => ({
+const rows = (prefix, count) =>
+  Array.from({ length: count }, (_, i) => prefix + " " + i + "\n").join("");
+const context = rows("Lemma", 100);
+const original = rows("Old", 300),
+  revised = rows("New", 300);
+const unchanged = (value, count) => ({
+  value,
+  count,
+  added: false,
+  removed: false,
+});
+const replacement = (a, b, count) => [
+  { value: a, count, added: false, removed: true },
+  { value: b, count, added: true, removed: false },
+];
+const cases = [
+  ...require(path.join(fixture, "bench-cases.json")),
+  {
+    mode: "diffLines",
+    name: "section line replacement",
+    a: "Heading\nx = 1\nEnd",
+    b: "Heading\nx = 2\nEnd",
+    expected: [
+      unchanged("Heading\n", 1),
+      ...replacement("x = 1\n", "x = 2\n", 1),
+      unchanged("End", 1),
+    ],
+  },
+  {
+    mode: "diffLines",
+    name: "201-line section with one edit",
+    a: context + "before\n" + context,
+    b: context + "after\n" + context,
+    expected: [
+      unchanged(context, 100),
+      ...replacement("before\n", "after\n", 1),
+      unchanged(context, 100),
+    ],
+  },
+  {
+    mode: "diffLines",
+    name: "disjoint 300-line sections",
+    a: original,
+    b: revised,
+    expected: replacement(original, revised, 300),
+  },
+].map((c) => ({
   name: c.name,
   make(file) {
     const api = require(file);

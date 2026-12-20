@@ -1,21 +1,35 @@
 # vdiff
 
-Independent word comparison for proposed problem edits. It targets the
-`diffWords` and `diffWordsWithSpace` contracts in **diff 9.0.0**, with no runtime
-dependencies or copied upstream runtime. VentiMath's problem-admin `InlineDiff`
-uses `diffWords` and renders its fragments as React text children.
+Compare proposed problem wording and manuscript revisions. The independent
+implementation covers `diffWords`, `diffWordsWithSpace` and `diffLines` from
+diff 9.0.0 with no runtime dependencies.
 
 ```js
-import { diffWords } from 'vdiff';
+import { diffWords, diffLines } from 'vdiff';
 
 const changes = diffWords('Find the sum.', 'Find the product.');
 // Each fragment has { value, count, added, removed }.
-// Render value as text; added/removed select the visual treatment.
+const revision = diffLines('Start\nx = 1\nEnd', 'Start\nx = 2\nEnd');
 ```
 
 CommonJS exposes the same named functions. Browser, Node 24 and Bun 1.4.4 are
 checked. The package is built and tested; publication and application adoption
 are separate steps.
+
+## Line comparison
+
+`diffLines` groups adjacent rows by change. Each fragment carries `count`,
+`value`, `added` and `removed`. Advance the old source line by the count for
+every fragment except additions. Advance the new line for every fragment
+except removals. A final newline terminates its line without adding another
+row. Blank lines count, and default output preserves LF, CRLF and the last
+unterminated row.
+
+`stripTrailingCr` normalizes CRLF to LF before comparison. `newlineIsToken`
+counts line terminators separately. `ignoreWhitespace` trims line content for
+matching. `ignoreNewlineAtEof` ignores a closing LF when neither of those
+last two modes is enabled. The output uses the new spelling for matches.
+Case folding, one change per token, bounds and callbacks also work on lines.
 
 ## Word comparison
 
@@ -49,13 +63,11 @@ changed search. These are intentional validation/deadline differences.
 
 ## Version and scope
 
-The current application control is diff **8.0.2**. Twelve synthetic cases shaped
-like its real caller match both versions. Two deliberate diff 9 improvements
-are checked separately: multiplication/division symbols are punctuation tokens
-(`a×b` → `a÷b` highlights only the operator), and a soft hyphen stays inside its
-word. This is current word-API compatibility, not a complete JsDiff replacement.
+The app pins diff **8.0.3**. Both comparison versions treat multiplication
+and division signs as punctuation and preserve a soft hyphen inside a word.
+Default line changes match both versions in the generated cases.
 
-Patch generation/application, character/line/array/JSON/CSS/sentence diffs and
+Patch generation/application, character/array/JSON/CSS/sentence diffs and
 custom `Diff` classes are not exported. No production problem records or private
 application source are included in the tests.
 
@@ -66,6 +78,6 @@ and whitespace placement are verified against unmodified public API controls.
 
 [Conformance and consumer checks](../../scripts/diff-conformance/README.md)
 cover exact fragments, Unicode, TeX, callback scheduling, bounds, Chrome and
-packed installs. [Benchmarks](bench/results/README.md) compare the same word APIs
+packed installs. [Benchmarks](bench/results/README.md) compare word and line edits
 in isolated processes, including identical-source controls; results do not
 establish application-level speedups.

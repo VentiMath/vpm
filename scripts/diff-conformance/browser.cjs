@@ -108,13 +108,13 @@ const pending = new Map(),
       JSON.stringify(rows, null, 2),
     );
     assert.deepEqual(rows, {
-      comparisons: 23,
+      comparisons: 29,
       literalText: true,
       deferredCallback: true,
     });
     assert.deepEqual(exceptions, []);
     console.log(
-      "Chrome: 23 current/app/Intl comparisons, literal caller text and asynchronous callback pass.",
+      "Chrome: 29 word, line and Intl comparisons, literal caller text and asynchronous callback pass.",
     );
   } finally {
     for (const p of pending.values()) clearTimeout(p.timer);

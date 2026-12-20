@@ -14,11 +14,18 @@ export const callerPairs = [
   ["A café has 12 tables.", "A café has 13 tables."],
   ["Solve x² + y² = 25.", "Solve x² + y² = 36."],
   ["😀 Find the answer.", "😀 Find all answers."],
-];
-export const versionChanges = [
   ["a×b", "a÷b"],
   ["ab", "a\u00adb"],
 ];
 export function snapshots(api) {
   return callerPairs.map(([a, b]) => api.diffWords(a, b));
 }
+
+export const linePairs = [
+  ["Start\n\\sum a_i\nEnd\n", "Start\n\\sum b_i\nEnd\n"],
+  ["same\n\nsame\n", "same\nsame\n"],
+  ["x\r\ny\r\n", "x\ny\n"],
+  ["A\nB", "A\nB\n"],
+  ["α\nβ\nα\n", "β\nα\nβ\n"],
+  ["", "One line\n"],
+];

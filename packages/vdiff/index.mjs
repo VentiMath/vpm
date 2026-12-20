@@ -1,2 +1,2 @@
 import api from "./index.cjs";
-export const { diffWords, diffWordsWithSpace } = api;
+export const { diffWords, diffWordsWithSpace, diffLines } = api;
