@@ -1,8 +1,8 @@
 # Release readiness
 
 As of December 19, 2026 the workspace has **294 package folders**. GitHub has
-**24 release families** with 64 published revisions and archives for **95 distinct
-package folders**. The other 199 folders have no published archive. Each family
+**26 release families** with 66 published revisions and archives for **97 distinct
+package folders**. The other 197 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -12,9 +12,12 @@ Material React Table, translations and Scrumboard drag handling. The
 the v-prefixed and earlier Material React Table and PNG tags each count as
 one family. [Installation](INSTALLATION.md) lists the current pins.
 
-`vtype-fest` 4.40.0 is ready to publish for the 29 direct PartialDeep imports. The [installed type checks](../scripts/type-fest-conformance/README.md) cover both paths. Keep third-party resolution separate.
-
-`vperfect-scrollbar` 1.5.6 passed its [archive and desktop caller checks](../scripts/perfect-scrollbar-conformance/README.md#archive-verification) on December 19. The earlier rail-position check now waits for native scroll delivery and verifies both axes. The package is ready to publish for FuseScrollbars.
+The [December 19 releases](INSTALLATION.md#desktop-scrolling-and-nested-update-types)
+cover the [FuseScrollbars desktop caller](../scripts/perfect-scrollbar-conformance/README.md#archive-verification)
+and [both PartialDeep paths](../scripts/type-fest-conformance/README.md).
+`vperfect-scrollbar` 1.5.6 and `vtype-fest` 4.40.0 are published and
+[verified together](../scripts/release-verification/2026-12-19.json).
+Application adoption is pending.
 
 `vkeycode` covers the Messenger panel’s Escape handler. It is unpublished and has no runtime dependencies.
 

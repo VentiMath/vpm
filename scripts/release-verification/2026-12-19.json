@@ -1,0 +1,41 @@
+{
+  "checkedOn": "2026-12-19",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.4.4",
+    "React 19.3.1",
+    "TypeScript 7.1.0-beta"
+  ],
+  "appCommit": "6f6b02df0afd05989c9d2be5a894c3a0ba0ef098",
+  "publicAssets": "All eight assets downloaded from the public URLs matched the staged bytes. Each checksumsSha256 identifies the public SHA256SUMS file.",
+  "verification": [
+    "Fresh and locked npm and Bun installs for both public releases. Installed files matched the manifest hashes.",
+    "vperfect-scrollbar passed its Node and Bun runtime suites, strict types, ESM, CJS and CSS checks and Chrome input and geometry checks.",
+    "vtype-fest passed six strict TypeScript configurations per installed archive, covering both public type paths in NodeNext and Bundler modes.",
+    "Both public URLs installed together with Bun, including a frozen install. An isolated site copy with the new imports passed typechecking across the scrollbar and 29 PartialDeep callers.",
+    "Chrome mounted the site's FuseScrollbars with route and settings hooks supplied by a fixture. Its CSS import, callbacks, route reset and cleanup passed at 390 and 1024 px. No production adoption is inferred."
+  ],
+  "releases": [
+    {
+      "tag": "vperfect-scrollbar-1.5.6",
+      "sourceCommit": "2d8252c5ad03693b02e7be77198d7ee8dfc7ed6f",
+      "package": "vperfect-scrollbar",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vperfect-scrollbar-1.5.6/vperfect-scrollbar-1.5.6.tgz",
+      "archiveSha256": "c0e1126582ffe14629ea8d8753eae0e4dc81c73925b942e84f9e4ce8576a6b80",
+      "archives": 1,
+      "assets": 4,
+      "checksumsSha256": "34ae31e2a42054f4701357c7d1c85b17970fde624b1f308b6a0276a385f38dee"
+    },
+    {
+      "tag": "vtype-fest-4.40.0",
+      "sourceCommit": "2d8252c5ad03693b02e7be77198d7ee8dfc7ed6f",
+      "package": "vtype-fest",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vtype-fest-4.40.0/vtype-fest-4.40.0.tgz",
+      "archiveSha256": "6dfa309264ac4b3fdf5c1cc3c68651325a92951f1436d68c5582c1eda33c4f7d",
+      "archives": 1,
+      "assets": 4,
+      "checksumsSha256": "4d6a1e86e0e3070cd88c030eb17126e6a937c07877303eef87c0411ba3fd61c4"
+    }
+  ]
+}

@@ -1,5 +1,34 @@
 # Installing VPM packages
 
+## Desktop scrolling and nested update types
+
+Add the packages directly to the site. Each archive is self-contained.
+[Public archive verification](../scripts/release-verification/2026-12-19.json)
+
+```json
+{
+  "dependencies": {
+    "vperfect-scrollbar": "https://github.com/VentiMath/vpm/releases/download/vperfect-scrollbar-1.5.6/vperfect-scrollbar-1.5.6.tgz",
+    "vtype-fest": "https://github.com/VentiMath/vpm/releases/download/vtype-fest-4.40.0/vtype-fest-4.40.0.tgz"
+  }
+}
+```
+
+```ts
+import PerfectScrollbar from 'vperfect-scrollbar';
+import 'vperfect-scrollbar/css/perfect-scrollbar.css';
+import type { PartialDeep } from 'vtype-fest';
+```
+
+Keep the native fallback for mobile and touch devices. Change both imports
+in FuseScrollbars together so that the [desktop controls](../packages/vperfect-scrollbar)
+use their own stylesheet.
+
+The [declaration package](../packages/vtype-fest) also supports the
+`vtype-fest/source/partial-deep` path. Use type-only imports. A supplied
+array replaces the entire list by default. Leave third-party dependencies
+on type-fest alone because they may use other helpers.
+
 ## Notifications, translations, forms and date utilities
 
 These releases retain VPM package names in direct dependencies and imports.

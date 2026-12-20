@@ -7,6 +7,15 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## December 19 releases
+
+At `6f6b02df`, the site still pins perfect-scrollbar 1.5.6 and type-fest
+4.40.0. The [new VPM pins](INSTALLATION.md#desktop-scrolling-and-nested-update-types)
+passed a combined site typecheck in an isolated copy. The desktop component
+also passed Chrome checks for route changes, scroll callbacks and cleanup.
+The declaration package covers all 29 direct PartialDeep imports.
+[Public archive checks](../scripts/release-verification/2026-12-19.json)
+
 ## December 16 release pins
 
 VentiMath main at `323c9a5d` still resolves the earlier revisions in the left column.
