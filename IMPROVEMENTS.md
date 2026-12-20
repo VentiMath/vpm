@@ -317,6 +317,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vfirebase-app-compat](packages/vfirebase-app-compat) | @firebase/app-compat 0.5.24 and 0.5.9 | The namespaced web API shares modular clients. Deleting a modular client invalidates its compatibility wrapper even after name reuse. [Checks](scripts/firebase-client-conformance) · [Measurements](packages/vfirebase-app-compat/bench/results/README.md) |
 | [vfirebase-app-types](packages/vfirebase-app-types) | @firebase/app-types 0.9.6 and 0.9.3 | Read-only client identity and typed registration hooks. The private subpath resolves in NodeNext ESM without an extension. [Checks](scripts/firebase-client-conformance) · [Measurements](packages/vfirebase-app-types/bench/README.md) |
 | [vfirebase-auth-types](packages/vfirebase-auth-types) | @firebase/auth-types 0.13.2 and 0.13.0 | Typed web and native sign-in, provider linking, signed-out listeners and token access. Typed object listeners retain nullability. Custom claim values need narrowing. [Checks](scripts/firebase-client-conformance) · [Measurements](packages/vfirebase-auth-types/bench/README.md) |
+| [vfirebase-storage](packages/vfirebase-storage) | @firebase/storage 0.14.7 and 0.14.1 | Modular uploads confirm the destination and size before success. Resumed requests use server offsets and refuse redirects. [Checks](scripts/firebase-client-conformance) · [Measurements](packages/vfirebase-storage/bench/results/README.md) |
 | [vfirebase-storage-types](packages/vfirebase-storage-types) | @firebase/storage-types 0.8.5 and 0.8.3 | Typed file uploads and metadata for boarding passes. Task callbacks preserve result types and progress events accept known values. [Checks](scripts/firebase-client-conformance) · [Measurements](packages/vfirebase-storage-types/bench/README.md) |
 | [vfirebase-firestore-types](packages/vfirebase-firestore-types) | @firebase/firestore-types 3.0.5 and 3.0.3 | Live query rows, nullable document reads, typed registration transactions and tag preference batches. Shared typed app and checked merge options. [Checks](scripts/firebase-client-conformance) · [Measurements](packages/vfirebase-firestore-types/bench/README.md) |
 | [vfirebase-logger](packages/vfirebase-logger) | @firebase/logger 0.5.2 | Firebase client logging without a runtime dependency. Suppressed diagnostics skip object serialization. Shared settings do not keep clients alive. Checked against 0.5.0 and 0.5.2, including Firebase app and compat in Chrome. [Checks](scripts/firebase-logger-conformance) · [Benchmarks](packages/vfirebase-logger/bench/results/README.md) |
@@ -528,9 +529,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 204 Node runtime packages' public declarations compile
+recorded by the tests. All 205 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **303 packages**, including seven declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **304 packages**, including seven declaration-only packages and
 browser packages `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

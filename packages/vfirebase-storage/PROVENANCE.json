@@ -1,0 +1,23 @@
+{
+  "upstream": {
+    "name": "@firebase/storage",
+    "version": "0.14.7",
+    "repository": "https://github.com/firebase/firebase-js-sdk",
+    "integrity": "sha512-RZoRd6JKjSCcH9p6t8WXhPo/yNZBqUZULE7OhkrdWtB6DAKFH5N0CxfvNWxaRGl2Mt7sphMGxGXS4/Lgtpo+zg=="
+  },
+  "checked": "2026-12-20",
+  "license": "Apache-2.0",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Modular uploads on an explicit Firebase app, including authenticated resumable File transfers."
+  },
+  "source": "Independent implementation from the public API, consumer imports and observable test results. Firebase SDKs are comparison and browser test fixtures only.",
+  "changes": [
+    "Require the server to confirm the object name, bucket and size.",
+    "Restrict upload sessions to the configured origin and refuse redirects."
+  ],
+  "caller": {
+    "revision": "9d3feb22eeb994478a4504d6c6c23f62e679e09f",
+    "path": "Modular getStorage, ref and uploadBytesResumable for boarding-pass images"
+  }
+}

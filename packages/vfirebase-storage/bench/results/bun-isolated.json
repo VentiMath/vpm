@@ -1,0 +1,1598 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-20T10:53:30.010Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/check-bun.cjs": "937a53ceafff7ffe91a74140d5db4d9248b7942377ad3c4466a2ffd84f909164",
+    "../../scripts/firebase-client-conformance/current/node_modules/@firebase/app": "09af8106dcb7e68e50fcc127db129fbdff55bfc7c82102079177c94ba98e5bca",
+    "../../scripts/firebase-client-conformance/current/node_modules/@firebase/storage": "d1a2fc4497e5b297a577be4e911fbbe78c915d61f711ea11b377d4005d4da818",
+    "../../scripts/firebase-client-conformance/current/package-lock.json": "4a71393f99ca4ea5cc667dbd58815a7b1da331920fbd36ca0190f2a41192a2f9",
+    "../../scripts/firebase-client-conformance/upload-server.cjs": "6c049b04c879a40714d8a20a458b8b6ab3badba0b549d854fe145a6e127edeaf",
+    "PROVENANCE.json": "5c24bcf85f0b887c0f3966232e22030264ab166a10a3a3b8d27d6909cd0b6cf7",
+    "bench/compare.cjs": "73c39c55d408bc76c621b69c027ab81ff4b2aa8fc12d492c4b83ef1a31423726",
+    "index.cjs": "32482a24f65cd80386a95736aea52ea1410cd41d8a4998fd2bf84dae5db4c976",
+    "index.mjs": "65f44f19c39ebffd6806b7f1b8f048c9a4c7468acd51813364b748ba419aeae5",
+    "package.json": "b17ab3dbc35fb4095e3375ba7c14b941fb72572185fd8c66c9a1196204bc2d87",
+    "upload.cjs": "481fb716268dffbf0564bfe09b18e74e0f5a714d57c9d975b8318256dbe7f3be"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 57806,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "service lookup on the active client",
+            "iterations": 19320,
+            "samples": [
+              542.8894927536238,
+              547.9468426501048,
+              538.8004658385082,
+              555.8790372670798,
+              554.024327122151,
+              539.717028985506,
+              579.7230848861304,
+              539.2598343685297,
+              550.4766045548643,
+              535.1729813664593,
+              553.4269151138714,
+              543.1030020703934
+            ]
+          },
+          {
+            "case": "boarding pass reference",
+            "iterations": 79690,
+            "samples": [
+              89.23484753419521,
+              89.87953319111585,
+              89.17524156104852,
+              89.259417743758,
+              85.90842012799612,
+              88.69839377588086,
+              87.57737482745705,
+              88.96348349855603,
+              88.61369055088387,
+              86.65296775003057,
+              88.63982933868766,
+              87.34053206174012
+            ]
+          },
+          {
+            "case": "upload 64 KiB over loopback",
+            "iterations": 7,
+            "samples": [
+              1531476.1428571404,
+              1652309.5714285641,
+              1607285.7142857271,
+              1574357.1428571385,
+              1699285.7142857115,
+              1746374.9999999923,
+              1631333.4285714354,
+              1790702.4285714214,
+              1661809.4285714247,
+              1852309.5714285448,
+              1689762.0000000058,
+              1693452.2857142969
+            ]
+          },
+          {
+            "case": "upload 1024 KiB over loopback",
+            "iterations": 1,
+            "samples": [
+              13386207.999999898,
+              15911207.999999987,
+              13146999.999999935,
+              12514625.000000251,
+              15283790.999999838,
+              15644374.999999855,
+              12923624.999999901,
+              14114000.000000034,
+              19338124.999999765,
+              12739374.999999654,
+              16416250.000000218,
+              12512040.999999953
+            ]
+          }
+        ],
+        "checksum": 1364000
+      },
+      "vpm": {
+        "pid": 57807,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "service lookup on the active client",
+            "iterations": 19320,
+            "samples": [
+              7.873964803311793,
+              8.003364389233,
+              7.880434782609178,
+              8.046480331261991,
+              7.884730848862689,
+              7.889078674947495,
+              7.858902691510331,
+              7.899844720496919,
+              7.899844720496919,
+              7.897722567288754,
+              7.848084886128142,
+              7.910610766046341
+            ]
+          },
+          {
+            "case": "boarding pass reference",
+            "iterations": 79690,
+            "samples": [
+              67.848851800728,
+              69.34213828585823,
+              70.31517128874437,
+              71.5073033002887,
+              69.00436692182225,
+              68.85274187476469,
+              69.78290877148925,
+              72.18910779269659,
+              68.76229137909407,
+              68.76909273434562,
+              67.71081691554762,
+              68.29850671351466
+            ]
+          },
+          {
+            "case": "upload 64 KiB over loopback",
+            "iterations": 7,
+            "samples": [
+              189452.4285714202,
+              224595.28571429083,
+              158196.42857143533,
+              168999.99999999898,
+              238196.42857142753,
+              176422.71428571478,
+              174874.999999994,
+              222773.71428572224,
+              181636.8571428484,
+              260511.857142855,
+              183630.85714284872,
+              170863.1428571477
+            ]
+          },
+          {
+            "case": "upload 1024 KiB over loopback",
+            "iterations": 1,
+            "samples": [
+              828374.9999999373,
+              1775958.0000000596,
+              867082.9999999796,
+              759999.9999999909,
+              1159249.999999929,
+              819957.9999999286,
+              729832.9999999851,
+              1924250.000000029,
+              1125665.9999999101,
+              792833.9999999708,
+              1015167.0000000194,
+              786375.000000021
+            ]
+          }
+        ],
+        "checksum": 227616
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 57808,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "service lookup on the active client",
+            "iterations": 1000000,
+            "samples": [
+              7.853624999999994,
+              7.933625000000006,
+              7.877375000000001,
+              7.965208000000018,
+              7.916957999999993,
+              7.84729200000001,
+              7.9097500000000025,
+              7.913250000000005,
+              7.900416000000008,
+              7.852291999999976,
+              7.8718750000000455,
+              7.978290999999956
+            ]
+          },
+          {
+            "case": "boarding pass reference",
+            "iterations": 150532,
+            "samples": [
+              68.81981239869252,
+              69.06837084473766,
+              68.28033242101297,
+              68.57567826110102,
+              68.2075372678236,
+              69.40827863842912,
+              69.4387239922411,
+              68.5795511917736,
+              69.74569526745077,
+              68.27811362368078,
+              68.1779223022349,
+              68.58203571333688
+            ]
+          },
+          {
+            "case": "upload 64 KiB over loopback",
+            "iterations": 46,
+            "samples": [
+              169130.43478261057,
+              186068.82608695663,
+              172859.58695651972,
+              178854.15217391384,
+              184607.7826086971,
+              192544.39130434734,
+              172918.4782608696,
+              183198.36956521592,
+              190958.32608695672,
+              167416.6739130422,
+              181520.82608695683,
+              177095.10869565044
+            ]
+          },
+          {
+            "case": "upload 1024 KiB over loopback",
+            "iterations": 9,
+            "samples": [
+              1271273.1111111124,
+              1133754.6666666688,
+              1046013.8888888904,
+              1010324.1111111301,
+              1081685.2222222274,
+              1007708.3333333374,
+              1139273.2222222246,
+              1077657.4444444375,
+              1080708.333333329,
+              1153837.8888888778,
+              985444.444444435,
+              1091421.3333333263
+            ]
+          }
+        ],
+        "checksum": 1282912
+      },
+      "upstream": {
+        "pid": 57809,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "service lookup on the active client",
+            "iterations": 1000000,
+            "samples": [
+              518.2377080000001,
+              518.9488329999999,
+              518.444583,
+              518.2213330000004,
+              517.8390420000005,
+              519.3375419999993,
+              522.0134159999998,
+              520.8483749999996,
+              520.9724999999999,
+              524.5942500000001,
+              521.0173339999992,
+              519.9524999999994
+            ]
+          },
+          {
+            "case": "boarding pass reference",
+            "iterations": 150532,
+            "samples": [
+              79.76321978051585,
+              79.91656259133497,
+              78.62309675019101,
+              80.17923763718514,
+              79.93344936625323,
+              79.62454494724466,
+              78.67098025669397,
+              78.85698721865838,
+              79.96306433183817,
+              78.91400499561429,
+              79.65055934950784,
+              78.59762708260534
+            ]
+          },
+          {
+            "case": "upload 64 KiB over loopback",
+            "iterations": 46,
+            "samples": [
+              2150820.6521739336,
+              2491585.152173921,
+              2024851.456521743,
+              2063747.2826087025,
+              2476614.130434783,
+              2168376.8043478425,
+              2165203.804347821,
+              2662073.369565247,
+              2004873.1956521808,
+              1995752.7173912793,
+              1915767.1956521801,
+              2098095.1086956575
+            ]
+          },
+          {
+            "case": "upload 1024 KiB over loopback",
+            "iterations": 9,
+            "samples": [
+              13440606.555555658,
+              13474597.222222252,
+              13608314.88888895,
+              16442236.111111114,
+              11625374.999999825,
+              12865939.888888936,
+              13276347.222222185,
+              13071467.5555555,
+              14807569.4444445,
+              15298546.333333433,
+              14725675.888889074,
+              14567324.000000048
+            ]
+          }
+        ],
+        "checksum": 112138
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 57888,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "service lookup on the active client",
+            "iterations": 19286,
+            "samples": [
+              535.742714922742,
+              544.8663279062524,
+              552.7239448304464,
+              529.5897023747804,
+              545.2465519029348,
+              538.7003525873706,
+              546.851757751737,
+              532.7547962252397,
+              541.5024888520176,
+              536.8272321891528,
+              534.2260188737953,
+              521.3107953956224
+            ]
+          },
+          {
+            "case": "boarding pass reference",
+            "iterations": 140231,
+            "samples": [
+              79.29356561673241,
+              80.28241259065358,
+              79.00832911410484,
+              80.04678708702095,
+              79.91040497464898,
+              78.60036653806917,
+              79.40350564425891,
+              78.05662086129328,
+              79.7119253232168,
+              79.64447946602326,
+              78.8960073022363,
+              79.82453950980916
+            ]
+          },
+          {
+            "case": "upload 64 KiB over loopback",
+            "iterations": 7,
+            "samples": [
+              1788607.1428571313,
+              1657077.2857142922,
+              1635684.4285714128,
+              1915178.5714285714,
+              1698261.857142857,
+              2581827.428571452,
+              2309416.714285687,
+              2396904.8571428694,
+              2757214.285714294,
+              1964136.8571428757,
+              2245595.2857142813,
+              2312541.714285706
+            ]
+          },
+          {
+            "case": "upload 1024 KiB over loopback",
+            "iterations": 1,
+            "samples": [
+              11369707.999999719,
+              14239542.000000255,
+              20931000.00000004,
+              11038165.99999982,
+              18914416.99999996,
+              15314458.999999715,
+              16975042.00000003,
+              13439166.000000114,
+              15973292.000000129,
+              20078125,
+              10947291.999999834,
+              17216374.99999997
+            ]
+          }
+        ],
+        "checksum": 1629184
+      },
+      "vpm": {
+        "pid": 57889,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "service lookup on the active client",
+            "iterations": 19286,
+            "samples": [
+              7.898631131390579,
+              8.006636938711898,
+              7.866276055170122,
+              8.023955200664059,
+              7.905112516852856,
+              7.890023851498055,
+              7.864046458569813,
+              7.879186975008172,
+              7.9181271388580186,
+              7.885668360468974,
+              7.879186975008172,
+              7.879238826091728
+            ]
+          },
+          {
+            "case": "boarding pass reference",
+            "iterations": 140231,
+            "samples": [
+              68.97844984347243,
+              69.69006852978316,
+              70.48400139769396,
+              68.97310152534034,
+              69.00549093994879,
+              68.80611277107023,
+              68.9597307300099,
+              68.43647980831643,
+              69.11066739879207,
+              69.11958126234556,
+              70.33364947836066,
+              69.42859282184396
+            ]
+          },
+          {
+            "case": "upload 64 KiB over loopback",
+            "iterations": 7,
+            "samples": [
+              204785.71428571155,
+              299857.14285714953,
+              205642.85714285038,
+              309327.4285714318,
+              203083.28571427733,
+              163922.57142855928,
+              244940.42857142113,
+              221726.2857142909,
+              280226.28571428807,
+              172005.8571428516,
+              156744.00000000332,
+              223488.1428571498
+            ]
+          },
+          {
+            "case": "upload 1024 KiB over loopback",
+            "iterations": 1,
+            "samples": [
+              749041.0000000338,
+              961542.0000000086,
+              811665.9999999456,
+              1915166.9999999967,
+              861041.0000000001,
+              1075624.9999999455,
+              1562041.000000022,
+              802832.9999999641,
+              1099417.0000000168,
+              842417.0000000686,
+              853791.9999999986,
+              2126959.0000000563
+            ]
+          }
+        ],
+        "checksum": 186400
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 57890,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "service lookup on the active client",
+            "iterations": 1000000,
+            "samples": [
+              7.913125000000008,
+              7.999709000000024,
+              7.914125000000013,
+              7.896416000000017,
+              7.9110410000000115,
+              7.950957999999986,
+              8.00762499999999,
+              7.860833999999984,
+              7.887292000000002,
+              7.8950000000000395,
+              7.931167000000015,
+              7.862459000000001
+            ]
+          },
+          {
+            "case": "boarding pass reference",
+            "iterations": 150037,
+            "samples": [
+              69.74640921905964,
+              69.03353172884005,
+              69.42482187727026,
+              70.30682431666865,
+              69.167658644201,
+              69.26708078673896,
+              71.02192792444484,
+              69.64170837859942,
+              69.26068903003917,
+              68.9896492198591,
+              70.60841659057374,
+              70.80253537460791
+            ]
+          },
+          {
+            "case": "upload 64 KiB over loopback",
+            "iterations": 46,
+            "samples": [
+              175967.39130434868,
+              185823.36956521685,
+              180546.19565217587,
+              184523.56521739284,
+              180160.32608695645,
+              209817.04347825993,
+              173401.26086956478,
+              183442.02173913168,
+              197144.93478260882,
+              176709.23913043353,
+              183223.73913043353,
+              168694.76086956478
+            ]
+          },
+          {
+            "case": "upload 1024 KiB over loopback",
+            "iterations": 9,
+            "samples": [
+              1209087.888888891,
+              1201810.1111111213,
+              1046463.0000000043,
+              1251935.2222222248,
+              1132870.3333333326,
+              1001620.3333333478,
+              1094939.777777755,
+              1017300.9999999875,
+              1135111.1111110994,
+              1130731.4444444375,
+              1060106.5555555476,
+              1096953.6666666751
+            ]
+          }
+        ],
+        "checksum": 1138336
+      },
+      "upstream": {
+        "pid": 57891,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "service lookup on the active client",
+            "iterations": 1000000,
+            "samples": [
+              546.2576669999999,
+              542.085333,
+              542.1494579999999,
+              558.6231250000001,
+              546.6712079999998,
+              540.4580000000007,
+              542.5340830000005,
+              544.7741660000002,
+              545.0962499999996,
+              545.6567499999992,
+              551.8288329999996,
+              547.9255830000002
+            ]
+          },
+          {
+            "case": "boarding pass reference",
+            "iterations": 150037,
+            "samples": [
+              82.5393602911305,
+              81.95701060404907,
+              155.97180028925712,
+              82.08975119471074,
+              84.78908535894246,
+              81.03473809793091,
+              79.20518272160338,
+              80.75452721662079,
+              84.04204962776839,
+              82.61156248125879,
+              80.17716963149236,
+              80.27186627299085
+            ]
+          },
+          {
+            "case": "upload 64 KiB over loopback",
+            "iterations": 46,
+            "samples": [
+              2309105.97826088,
+              2014317.0217391383,
+              2172691.1086956454,
+              2351529.891304341,
+              2238407.608695683,
+              2335493.6521739187,
+              2262836.956521745,
+              2086827.0000000058,
+              2050189.3260869742,
+              2005192.9347825889,
+              2034262.6739130418,
+              2347443.826086973
+            ]
+          },
+          {
+            "case": "upload 1024 KiB over loopback",
+            "iterations": 9,
+            "samples": [
+              14637458.333333295,
+              14251324.000000143,
+              13876652.777777862,
+              14795115.777777836,
+              14689361.111110985,
+              15025629.555555496,
+              12768180.55555547,
+              10390504.555555606,
+              10397430.555555629,
+              11301675.888888793,
+              12121648.111111224,
+              14469324.11111124
+            ]
+          }
+        ],
+        "checksum": 108426
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 57998,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "service lookup on the active client",
+            "iterations": 20129,
+            "samples": [
+              535.0758110189283,
+              526.4729991554474,
+              536.6883600775001,
+              533.0535048934379,
+              536.6552734860167,
+              540.4350439664173,
+              522.0121714938651,
+              543.738735158231,
+              530.9069004918273,
+              541.3520294103047,
+              535.2766158279104,
+              532.7823041383084
+            ]
+          },
+          {
+            "case": "boarding pass reference",
+            "iterations": 130424,
+            "samples": [
+              78.98405968226719,
+              80.94848340796196,
+              80.31944274059923,
+              79.62267680794895,
+              80.37279948475802,
+              80.5296571183221,
+              78.15056277985587,
+              79.2949073790098,
+              80.36416610439859,
+              79.52396031405291,
+              79.81755658467762,
+              80.88650861804555
+            ]
+          },
+          {
+            "case": "upload 64 KiB over loopback",
+            "iterations": 7,
+            "samples": [
+              1588446.4285714363,
+              1803589.2857142894,
+              1737797.5714285704,
+              2069434.4285714286,
+              2409291.7142857006,
+              2213720.285714284,
+              2220440.4285713998,
+              1862839.2857143094,
+              2463148.71428571,
+              1993279.7142857257,
+              2698255.85714284,
+              2389529.7142857024
+            ]
+          },
+          {
+            "case": "upload 1024 KiB over loopback",
+            "iterations": 1,
+            "samples": [
+              16961041.999999907,
+              15860667.000000376,
+              16353416.999999808,
+              15673832.99999983,
+              13423250.00000028,
+              12768957.999999657,
+              20258749.999999963,
+              12055875.000000015,
+              15848500.000000058,
+              16498666.000000412,
+              18869333.000000097,
+              13100000.000000363
+            ]
+          }
+        ],
+        "checksum": 1591392
+      },
+      "vpm": {
+        "pid": 58027,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "service lookup on the active client",
+            "iterations": 20129,
+            "samples": [
+              529.3523771672717,
+              532.2627552287748,
+              529.834666401709,
+              539.9982612151615,
+              529.9236425058372,
+              523.2086045009702,
+              545.0262804908325,
+              531.1387550300549,
+              536.9119181280741,
+              520.0684584430422,
+              529.1515723582896,
+              518.9631377614393
+            ]
+          },
+          {
+            "case": "boarding pass reference",
+            "iterations": 130424,
+            "samples": [
+              80.2293596270618,
+              82.01934459915401,
+              79.99614334784981,
+              81.7704793596274,
+              78.45213304299808,
+              80.51016684045867,
+              79.83704686254019,
+              79.28404281420619,
+              79.11918818622317,
+              80.05460651413793,
+              80.33765257927946,
+              79.69679660185217
+            ]
+          },
+          {
+            "case": "upload 64 KiB over loopback",
+            "iterations": 7,
+            "samples": [
+              1572017.8571428636,
+              1835631.0000000023,
+              1596577.428571436,
+              1614773.8571428526,
+              1897261.8571428615,
+              1634142.8571428522,
+              1861505.9999999956,
+              1881226.285714287,
+              2229017.8571428703,
+              2732726.1428571483,
+              2321636.999999977,
+              2492916.7142857164
+            ]
+          },
+          {
+            "case": "upload 1024 KiB over loopback",
+            "iterations": 1,
+            "samples": [
+              14115624.999999909,
+              15902665.999999953,
+              17930250.000000115,
+              16183457.999999974,
+              13497458.000000052,
+              20120791.000000052,
+              11484582.99999993,
+              11079083.000000082,
+              13045041.999999966,
+              17540250.000000015,
+              14393542.000000024,
+              18455709.00000007
+            ]
+          }
+        ],
+        "checksum": 120768
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 58028,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "service lookup on the active client",
+            "iterations": 18429,
+            "samples": [
+              541.2596993868359,
+              538.6618915839177,
+              534.6916815888007,
+              551.0698898475226,
+              553.3036518530561,
+              542.5597156655266,
+              528.4605784361622,
+              535.7904932443423,
+              549.5799012426053,
+              534.2553584025187,
+              546.4892289326616,
+              534.9449237614656
+            ]
+          },
+          {
+            "case": "boarding pass reference",
+            "iterations": 137592,
+            "samples": [
+              79.86020262805954,
+              79.90471829757519,
+              81.20082562939727,
+              80.39469591255346,
+              79.70545525902716,
+              77.68104977033583,
+              79.65428222571074,
+              79.46682946682924,
+              79.70545525902716,
+              81.04607826036407,
+              80.61878597592863,
+              80.941297459154
+            ]
+          },
+          {
+            "case": "upload 64 KiB over loopback",
+            "iterations": 7,
+            "samples": [
+              1702553.5714285688,
+              1856363.1428571462,
+              1690934.5714285728,
+              1987363.1428571506,
+              2082922.7142856845,
+              1972101.285714286,
+              2443898.8571428773,
+              2149559.5714285886,
+              2295297.5714285914,
+              1825244.0000000142,
+              1858000.0000000123,
+              2043809.5714285802
+            ]
+          },
+          {
+            "case": "upload 1024 KiB over loopback",
+            "iterations": 1,
+            "samples": [
+              11677582.999999685,
+              10058415.999999851,
+              10612999.999999829,
+              10274915.99999985,
+              12846790.999999939,
+              10500207.99999993,
+              11554125.000000114,
+              10549125.000000004,
+              10991790.999999922,
+              12576916.999999866,
+              10713500.000000294,
+              10432291.99999996
+            ]
+          }
+        ],
+        "checksum": 1480096
+      },
+      "upstream": {
+        "pid": 58050,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "service lookup on the active client",
+            "iterations": 18429,
+            "samples": [
+              533.4278040045587,
+              544.4611753215039,
+              532.1956156058395,
+              534.2304520049912,
+              533.7014488035153,
+              553.3330620218115,
+              525.141570351075,
+              537.3438059579987,
+              556.2587226653632,
+              536.2901948016734,
+              533.1452059254436,
+              526.4506484345319
+            ]
+          },
+          {
+            "case": "boarding pass reference",
+            "iterations": 137592,
+            "samples": [
+              79.6433804290941,
+              81.02972556543992,
+              79.77298825513128,
+              79.72363218791793,
+              78.803331589046,
+              79.50741322169954,
+              78.16558375486936,
+              80.8649848828424,
+              80.16788040002373,
+              79.79690679690691,
+              79.50074859003438,
+              80.15575760218584
+            ]
+          },
+          {
+            "case": "upload 64 KiB over loopback",
+            "iterations": 7,
+            "samples": [
+              1580940.4285714177,
+              1733916.5714285758,
+              1552714.2857142736,
+              1694916.7142857148,
+              1644184.5714285655,
+              1783309.5714285686,
+              1611351.1428571397,
+              1825047.7142857204,
+              1686523.857142837,
+              2021607.1428571597,
+              2119928.5714285453,
+              3416607.142857142
+            ]
+          },
+          {
+            "case": "upload 1024 KiB over loopback",
+            "iterations": 1,
+            "samples": [
+              17225332.999999866,
+              14260749.999999916,
+              17861083.000000007,
+              14138207.99999985,
+              13574041.00000008,
+              13402041.000000054,
+              16213917.000000037,
+              14531665.999999858,
+              14151375.000000143,
+              13955083.999999942,
+              12684042.000000091,
+              14277458.000000024
+            ]
+          }
+        ],
+        "checksum": 117088
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "service lookup on the active client",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 545.5249223602491,
+          "vpmNs": 7.893400621118124,
+          "changePct": -98.55306324283649
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 519.6450209999994,
+          "vpmNs": 7.905083000000005,
+          "changePct": -98.478753248749
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 537.7637923882617,
+          "vpmNs": 7.887846105983515,
+          "changePct": -98.53321361206696
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 545.3764999999994,
+          "vpmNs": 7.91208300000001,
+          "changePct": -98.5492438709772
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 535.1762134234193,
+          "vpmNs": 529.879154453773,
+          "changePct": -0.9897784760951933
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 533.9659504042532,
+          "vpmNs": 539.9607954853768,
+          "changePct": 1.1227017521594718
+        }
+      ]
+    },
+    {
+      "case": "boarding pass reference",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 88.66911155728425,
+          "vpmNs": 68.92855439829347,
+          "changePct": -22.26317238583979
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 79.63755214837624,
+          "vpmNs": 68.58079345255524,
+          "changePct": -13.883850517178963
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 79.52399255514109,
+          "vpmNs": 69.05807916937043,
+          "changePct": -13.160699116702057
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 82.0233808993799,
+          "vpmNs": 69.53326512793484,
+          "changePct": -15.227506638341326
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 80.06849966263843,
+          "vpmNs": 80.02537493099388,
+          "changePct": -0.05385979733135704
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 79.7483102215246,
+          "vpmNs": 79.88246046281736,
+          "changePct": 0.16821703296296953
+        }
+      ]
+    },
+    {
+      "case": "upload 64 KiB over loopback",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 1675785.7142857153,
+          "vpmNs": 182633.85714284854,
+          "changePct": -89.10159839734078
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 2124457.8804347953,
+          "vpmNs": 180187.48913043534,
+          "changePct": -91.51842496902984
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 2104866.0714285783,
+          "vpmNs": 213684.57142857063,
+          "changePct": -89.84806803961915
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 2205549.3586956644,
+          "vpmNs": 181884.9673913047,
+          "changePct": -91.75330324509858
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 2141577.3571428563,
+          "vpmNs": 1871366.1428571413,
+          "changePct": -12.617392193864617
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1714416.6428571453,
+          "vpmNs": 1979732.2142857183,
+          "changePct": 15.475559720793065
+        }
+      ]
+    },
+    {
+      "case": "upload 1024 KiB over loopback",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 13750103.999999966,
+          "vpmNs": 847728.9999999584,
+          "changePct": -93.83474481356679
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 13541456.0555556,
+          "vpmNs": 1081196.7777777782,
+          "changePct": -92.01565346191704
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 15643875.499999922,
+          "vpmNs": 911291.5000000044,
+          "changePct": -94.17477146248058
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 14063988.388889004,
+          "vpmNs": 1113842.5555555564,
+          "changePct": -92.08018006872413
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 15854583.500000216,
+          "vpmNs": 15148103.999999989,
+          "changePct": -4.455995327787809
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 14206062.50000003,
+          "vpmNs": 10663250.000000061,
+          "changePct": -24.938736542936933
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "service lookup on the active client",
+      "upstream_ns": 542,
+      "vpm_ns": 8,
+      "change_pct": -98.5,
+      "upstream_first_pct": -98.5,
+      "vpm_first_pct": -98.5,
+      "process_range_pct": "-98.6, -98.5, -98.5, -98.5",
+      "control_max_abs_pct": 1.1,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "boarding pass reference",
+      "upstream_ns": 81,
+      "vpm_ns": 69,
+      "change_pct": -14.6,
+      "upstream_first_pct": -17.7,
+      "vpm_first_pct": -14.6,
+      "process_range_pct": "-22.3, -13.9, -13.2, -15.2",
+      "control_max_abs_pct": 0.2,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "upload 64 KiB over loopback",
+      "upstream_ns": 2114662,
+      "vpm_ns": 182259,
+      "change_pct": -90.7,
+      "upstream_first_pct": -89.5,
+      "vpm_first_pct": -91.6,
+      "process_range_pct": "-89.1, -91.5, -89.8, -91.8",
+      "control_max_abs_pct": 15.5,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "upload 1024 KiB over loopback",
+      "upstream_ns": 13907046,
+      "vpm_ns": 996244,
+      "change_pct": -93,
+      "upstream_first_pct": -94,
+      "vpm_first_pct": -92,
+      "process_range_pct": "-93.8, -92.0, -94.2, -92.1",
+      "control_max_abs_pct": 24.9,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

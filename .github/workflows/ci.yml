@@ -41,6 +41,8 @@ jobs:
       - run: node scripts/firebase-client-conformance/app-compat.cjs
       - run: node --test packages/vfirebase-app-compat/test/*.test.cjs
       - run: node scripts/firebase-client-conformance/app.cjs
+      - run: node scripts/firebase-client-conformance/upload.cjs
+      - run: node --test packages/vfirebase-storage/test/*.test.cjs
       - run: node --test packages/vfirebase-app/test/*.test.cjs
       - run: node scripts/firebase-client-conformance/component.cjs
       - run: node --test packages/vfirebase-component/test/*.test.cjs
@@ -1528,6 +1530,8 @@ jobs:
       - run: bun scripts/firebase-client-conformance/app-compat.cjs
       - run: bun test packages/vfirebase-app-compat/test/*.test.cjs
       - run: bun scripts/firebase-client-conformance/app.cjs
+      - run: bun scripts/firebase-client-conformance/upload.cjs
+      - run: bun test packages/vfirebase-storage/test/*.test.cjs
       - run: bun test packages/vfirebase-app/test/*.test.cjs
       - run: bun scripts/firebase-client-conformance/component.cjs
       - run: bun test packages/vfirebase-component/test/*.test.cjs

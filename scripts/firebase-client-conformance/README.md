@@ -42,3 +42,11 @@ Run `node scripts/firebase-client-conformance/declarations.cjs auth-types` to co
 Run `node scripts/firebase-client-conformance/declarations.cjs storage-types` for the site's 0.8.3 and the 0.8.5 target. The SDK fixture compiles the upload and checklist sequence against App, Auth and Storage types from a single clean install. Extra tests reject invalid metadata, unsupported string formats and misspelled task events. The upload code is compiled only.
 
 Run `node scripts/firebase-client-conformance/declarations.cjs firestore-types` for 3.0.3 and 3.0.5. The final consumers load all four VPM type packages together. `compat-entry.d.ts` is a test-only entry that exposes the service SDK types under the names used by the site. It prevents the umbrella compatibility namespace from hiding missing members. `web-consumer.ts` checks reads, subscriptions, a registration transaction and batched tag settings. The checks never execute database operations.
+
+Run `node scripts/firebase-client-conformance/upload.cjs` and repeat with Bun.
+The 0.14.1 and 0.14.7 controls and VPM upload generated images from zero bytes
+to one byte below 5 MiB over loopback. The server checks the actual multipart
+body, chunks, offsets and final bytes. Both SDK pairs also exercise 401 and 403.
+Run `node --test packages/vfirebase-storage/test/*.test.cjs` and `bun test packages/vfirebase-storage/test/*.test.cjs`
+for provider tokens, interruption, invalid receipts, app teardown and redirects.
+The tests use synthetic credentials. No Firebase project is required.

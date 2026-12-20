@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 19, 2026 the workspace has **303 package folders**. GitHub has
+As of December 20, 2026 the workspace has **304 package folders**. GitHub has
 **26 release families** with 66 published revisions and archives for **97 distinct
-package folders**. The other 206 folders have no published archive. Each family
+package folders**. The other 207 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -25,17 +25,19 @@ Application adoption is pending.
 
 `vfirebase-component` provides the Firebase client registry. All 48 service lifecycle cases match the installed and current SDK controls. The utility, logger and registry still need a signed-in site check before broad adoption.
 
-`vfirebase-app` covers the modular web client, including default and named apps, logging, service registration and teardown. Before publishing, pin its four VPM dependencies and verify the app’s compatibility entry on the same registry.
+`vfirebase-app` covers the modular web client, including default and named apps, logging, service registration and teardown. Before publishing, pin its four VPM dependencies and verify the app’s Auth and Database services on the same registry.
 
-`vfirebase-app-compat` supplies the namespaced client and service factories used by the web SDKs. Publish the modular and compatibility clients together with one pinned dependency graph. Verify the app aliases and signed-in flows before switching. The service SDKs remain separate dependencies.
+`vfirebase-app-compat` supplies the namespaced client and service factories for compatibility consumers. VentiMath now imports the modular API directly.
 
 `vfirebase-app-types` covers the client and web service declarations loaded by Firebase 12.10.0. Resolve the main entry and `/private` together for all transitive imports. The type-only archive has no runtime dependencies. The app has two installed versions to replace.
 
 `vfirebase-auth-types` covers web and native sign-in contracts in the compatibility SDK. Pin `vfirebase-app-types` with it, then check the application compiler paths for both entries and the private subpath. Runtime Auth and signed-in testing remain separate work.
 
-`vfirebase-storage-types` covers compatibility uploads and task snapshots. Pin `vfirebase-app-types` with it. Frontend compiler checks cover the boarding-pass workflow. Firebase still provides object storage and authorization.
+`vfirebase-storage` implements modular uploads on the existing Firebase app. Authenticated requests, byte recovery and receipt validation pass against a local endpoint. Validate the packed client in the traveler workflow before adoption.
 
-`vfirebase-firestore-types` covers the web calls used by result pages, subscriptions, WARML registration and tag preferences. Pin `vfirebase-app-types` with it. The compiler fixture routes compatibility imports directly through the service declarations. Runtime data access still comes from the web SDK. This scope is separate from the Admin SDK.
+`vfirebase-storage-types` covers compatibility uploads and task snapshots. The modular client ships its own declarations. VentiMath no longer needs a compatibility Storage runtime.
+
+`vfirebase-firestore-types` covers compatibility queries, document reads and transactions. VentiMath has removed direct frontend Firestore calls. The backend Admin SDK is a separate scope.
 
 `vfirebase-logger` covers logging for Firebase clients. App and compat callbacks pass in Chrome. A signed-out smoke test with Firebase 12.10.0 also initialized Auth and constructed a Firestore document reference. Verify the signed-in site with one shared logger before broad adoption.
 
