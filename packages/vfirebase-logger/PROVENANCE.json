@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "@firebase/logger",
+    "version": "0.5.2",
+    "repository": "https://github.com/firebase/firebase-js-sdk",
+    "integrity": "sha512-J2VO4NFTc0xQFrxV1B/lm5balicm9cwuX2acR9Yn41fN8KgUeQFo+VJV222IqW2FPSXKDu9uo5WdQFWf9TPbYg=="
+  },
+  "checked": "2026-12-19",
+  "license": "Apache-2.0",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Public Logger, LogLevel, setLogLevel and setUserLogHandler APIs used by the Firebase web SDK."
+  },
+  "source": "Independent implementation from public declarations, caller imports and black-box observations of @firebase/logger 0.5.0 and 0.5.2. The npm packages are comparison fixtures only.",
+  "changes": [
+    "Filter suppressed callbacks before formatting objects.",
+    "Apply shared settings without retaining logger instances.",
+    "Reject invalid levels and handlers when assigned."
+  ],
+  "caller": {
+    "revision": "6f6b02df0afd05989c9d2be5a894c3a0ba0ef098",
+    "path": "Firebase app, authentication and Firestore via firebase 12.10.0"
+  }
+}

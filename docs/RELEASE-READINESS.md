@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 19, 2026 the workspace has **294 package folders**. GitHub has
+As of December 19, 2026 the workspace has **295 package folders**. GitHub has
 **26 release families** with 66 published revisions and archives for **97 distinct
-package folders**. The other 197 folders have no published archive. Each family
+package folders**. The other 198 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -20,6 +20,8 @@ and [both PartialDeep paths](../scripts/type-fest-conformance/README.md).
 Application adoption is pending.
 
 `vdiff` now covers [both direct app imports](../scripts/diff-conformance/README.md), including Napkin line changes. It is unpublished. The package includes declarations, so those imports need no separate `@types/diff` pin.
+
+`vfirebase-logger` covers logging for Firebase clients. App and compat callbacks pass in Chrome. A signed-out smoke test with Firebase 12.10.0 also initialized Auth and constructed a Firestore document reference. Verify the signed-in site with one shared logger before broad adoption.
 
 `vkeycode` covers the Messenger panel’s Escape handler. It is unpublished and has no runtime dependencies.
 
