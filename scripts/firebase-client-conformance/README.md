@@ -18,7 +18,12 @@ conflicts and deletion against 0.14.9 and 0.16.8. The isolated storage check use
 fake-indexeddb to confirm that a daily heartbeat survives recreation and that
 different application names or IDs do not share that record.
 
-Run `node scripts/firebase-client-conformance/archives.cjs util component app` to pack
+Run `node scripts/firebase-client-conformance/app-compat.cjs` and repeat with
+Bun for 173 observations against 0.5.9 and 0.5.24. These cover the shared
+app registry, static helpers, scoped services, error codes and deletion.
+Separate unit tests exercise modular deletion followed by name reuse.
+
+Run `node scripts/firebase-client-conformance/archives.cjs util component app app-compat` to pack
 the candidates, logger and IndexedDB helper, install in clean npm and Bun directories, reinstall
 with frozen lockfiles, compare both module systems, check strict types, and
 load each installation in Chrome. The browser scene uses the app's SDK versions.

@@ -429,6 +429,15 @@
         "vidb": "workspace:*",
       },
     },
+    "packages/vfirebase-app-compat": {
+      "name": "vfirebase-app-compat",
+      "version": "0.5.24",
+      "dependencies": {
+        "vfirebase-app": "workspace:*",
+        "vfirebase-component": "workspace:*",
+        "vfirebase-util": "workspace:*",
+      },
+    },
     "packages/vfirebase-component": {
       "name": "vfirebase-component",
       "version": "0.7.6",
@@ -2221,6 +2230,8 @@
     "vfirebase-admin": ["vfirebase-admin@workspace:packages/vfirebase-admin"],
 
     "vfirebase-app": ["vfirebase-app@workspace:packages/vfirebase-app"],
+
+    "vfirebase-app-compat": ["vfirebase-app-compat@workspace:packages/vfirebase-app-compat"],
 
     "vfirebase-component": ["vfirebase-component@workspace:packages/vfirebase-component"],
 

@@ -26,6 +26,7 @@ const source = (name) => path.join(root, "packages", packageName(name));
 try {
   const dependencies = {};
   const closure = new Set(["logger", ...subjects]);
+  if (closure.has("app-compat")) closure.add("app");
   if (closure.has("app"))
     for (const name of ["idb", "util", "component"]) closure.add(name);
   for (const name of closure) {
@@ -92,7 +93,9 @@ try {
         `import {createRequire} from "node:module";
       import * as api from "${module}";
       const cjs=createRequire(import.meta.url)("${module}");
-      for (const key of Object.keys(cjs)) if(api[key]!==cjs[key]) throw Error(key+" disagrees across formats");`,
+      if("${name}"==="app-compat") {
+        if(api.default!==cjs || cjs.default!==cjs)throw Error("split Firebase namespace");
+      } else for (const key of Object.keys(cjs)) if(api[key]!==cjs[key]) throw Error(key+" disagrees across formats");`,
       );
       for (const runner of ["node", "bun"]) {
         const env = { VCLIENT_ENTRY: path.join(folder(name), "index.cjs") };

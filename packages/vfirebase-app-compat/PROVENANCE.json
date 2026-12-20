@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "@firebase/app-compat",
+    "version": "0.5.24",
+    "repository": "https://github.com/firebase/firebase-js-sdk",
+    "integrity": "sha512-0RtW6DmLQ+ICYG0t4wt3xhodDoYXwJmaAVfrvBW6p77I3PAemB+64zQxxpm1eG8BgE+CW6L4nYGTxNfeF3hIEQ=="
+  },
+  "checked": "2026-12-19",
+  "license": "Apache-2.0",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Namespaced web initialization and SDK service registration for Auth, Firestore, Realtime Database and Storage."
+  },
+  "source": "Independent implementation from the public API, consumer imports and observable test results. Firebase SDKs are comparison and browser test fixtures only.",
+  "changes": [
+    "Removed clients cannot shadow a fresh modular app with the same name.",
+    "Names such as __proto__ are safe app keys.",
+    "Typed API preserves service-specific namespace augmentation."
+  ],
+  "caller": {
+    "revision": "74ae54f5ac3b9e48c1884007a34c52dbf0105c59",
+    "path": "Firebase 12.10.0 app, Auth, Realtime Database, Firestore and Storage"
+  }
+}

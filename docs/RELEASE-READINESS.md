@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 19, 2026 the workspace has **298 package folders**. GitHub has
+As of December 19, 2026 the workspace has **299 package folders**. GitHub has
 **26 release families** with 66 published revisions and archives for **97 distinct
-package folders**. The other 201 folders have no published archive. Each family
+package folders**. The other 202 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -26,6 +26,8 @@ Application adoption is pending.
 `vfirebase-component` provides the Firebase client registry. All 48 service lifecycle cases match the installed and current SDK controls. The utility, logger and registry still need a signed-in site check before broad adoption.
 
 `vfirebase-app` covers the modular web client, including default and named apps, logging, service registration and teardown. Before publishing, pin its four VPM dependencies and verify the app’s compatibility entry on the same registry.
+
+`vfirebase-app-compat` supplies the namespaced client and service factories used by the web SDKs. Publish the modular and compatibility clients together with one pinned dependency graph. Verify the app aliases and signed-in flows before switching. The service SDKs remain separate dependencies.
 
 `vfirebase-logger` covers logging for Firebase clients. App and compat callbacks pass in Chrome. A signed-out smoke test with Firebase 12.10.0 also initialized Auth and constructed a Firestore document reference. Verify the signed-in site with one shared logger before broad adoption.
 
