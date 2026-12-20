@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "type-fest",
+    "repository": "https://github.com/sindresorhus/type-fest",
+    "version": "4.40.0",
+    "integrity": "sha512-ABHZ2/tS2JkvH1PEjxFDTUWC8dB5OsIGZP4IFLhR293GqT5Y5qB1WwL2kMPYhQW9DVgVD8Hd7I8gjwPIf5GFkw=="
+  },
+  "comparison": {
+    "version": "6.0.3",
+    "integrity": "sha512-MOJXegkac3h+sWdVb6VY/ACclsa71z3BprNpedGV8ljIzYCo+LRWgyIkWhidKNoiNJOb6kUds1pNCyzQ2p6hJQ=="
+  },
+  "checked": "2026-12-19",
+  "license": "MIT OR CC0-1.0",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "PartialDeep for VentiMath direct imports, including the source/partial-deep type entry."
+  },
+  "source": "Original declarations based on app usage and compiler acceptance tests. Registry packages are isolated test and measurement controls.",
+  "caller": {
+    "revision": "af20f8327e01fe6413e8f4bf2c0bb9c8f8ae8899",
+    "rootImports": 27,
+    "subpathImports": 2
+  },
+  "changes": [
+    "Restrict exports to PartialDeep and its options with no ambient types or runtime dependencies.",
+    "Preserve whole-array replacement by default for the app contract. Type-fest 6.0.3 changes the default and omits the old subpath."
+  ]
+}

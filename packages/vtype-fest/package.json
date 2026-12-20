@@ -1,0 +1,16 @@
+{
+  "name": "vtype-fest",
+  "version": "4.40.0",
+  "description": "Type-only recursive updates for VentiMath settings, models and navigation",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts" },
+    "./source/partial-deep": { "types": "./source/partial-deep.d.ts" },
+    "./package.json": "./package.json"
+  },
+  "files": ["index.d.ts", "source/partial-deep.d.ts", "PROVENANCE.json"],
+  "license": "MIT",
+  "vpm": { "kind": "types", "upstream": "type-fest@4.40.0", "typescript": ">=7.0.2" },
+  "repository": { "type": "git", "url": "git+https://github.com/ventimath/vpm.git", "directory": "packages/vtype-fest" },
+  "homepage": "https://github.com/ventimath/vpm/tree/main/packages/vtype-fest"
+}

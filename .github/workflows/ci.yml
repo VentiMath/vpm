@@ -36,6 +36,8 @@ jobs:
       - run: npm --prefix scripts/lodash-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/lodash-conformance/check.cjs
       - run: node --test packages/vlodash/test/*.test.cjs
+      - run: npm --prefix scripts/type-fest-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/type-fest-conformance/check.cjs
       - run: npm --prefix scripts/statuses-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/consumers ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/motion-utils-conformance ci --ignore-scripts --no-audit --no-fund

@@ -1,0 +1,248 @@
+{
+  "recorded": "2026-12-20T02:57:08.277Z",
+  "typescript": "7.1.0-beta",
+  "node": "v24.22.1",
+  "platform": "darwin/arm64",
+  "cpu": "Apple M1 Pro",
+  "baseline": "4.40.0",
+  "candidate": "4.40.0",
+  "workloads": {
+    "application": {
+      "strict": false,
+      "skipLibCheck": true
+    },
+    "strict": {
+      "strict": true,
+      "skipLibCheck": false
+    }
+  },
+  "sha256": {
+    "packages/vtype-fest/bench/run.cjs": "41f680be09f038ddef6b32d7776d915074048fc1dcc9abbe8985e3a9b3c4edbe",
+    "packages/vtype-fest/index.d.ts": "e49a5384a2515cc60f82bff5af8d20bd532da2e4cc6079c7c41196d0c7ffd9c0",
+    "packages/vtype-fest/source/partial-deep.d.ts": "f2f49b6d52d900cda5394c016ddf3e43f81cc41f58b9c88f9673eeee876b5f65",
+    "packages/vtype-fest/package.json": "6fb0f3c4ce857d6929cb02372b2a1c2b53acdccdaf93c09e4063139fd10f4450",
+    "scripts/type-fest-conformance/package-lock.json": "92f69483b45fbb8ee415372abf2cc8a1cb1ca0f46c2286bbcf6901338f3bd2b2"
+  },
+  "samples": {
+    "application": [
+      [
+        {
+          "variant": "A",
+          "wallMs": 70.880042,
+          "files": 287,
+          "instantiations": 31606,
+          "memoryK": 16347,
+          "checkMs": 8
+        },
+        {
+          "variant": "B",
+          "wallMs": 68.70016700000002,
+          "files": 125,
+          "instantiations": 26421,
+          "memoryK": 13206,
+          "checkMs": 6
+        }
+      ],
+      [
+        {
+          "variant": "B",
+          "wallMs": 68.81483300000002,
+          "files": 125,
+          "instantiations": 26421,
+          "memoryK": 13175,
+          "checkMs": 6
+        },
+        {
+          "variant": "A",
+          "wallMs": 75.37462499999998,
+          "files": 287,
+          "instantiations": 31606,
+          "memoryK": 16380,
+          "checkMs": 8
+        }
+      ],
+      [
+        {
+          "variant": "A",
+          "wallMs": 72.754458,
+          "files": 287,
+          "instantiations": 31606,
+          "memoryK": 16359,
+          "checkMs": 8
+        },
+        {
+          "variant": "A",
+          "wallMs": 73.18475000000001,
+          "files": 287,
+          "instantiations": 31606,
+          "memoryK": 16298,
+          "checkMs": 7
+        }
+      ],
+      [
+        {
+          "variant": "B",
+          "wallMs": 66.64595800000006,
+          "files": 125,
+          "instantiations": 26421,
+          "memoryK": 13141,
+          "checkMs": 7
+        },
+        {
+          "variant": "A",
+          "wallMs": 75.77162499999997,
+          "files": 287,
+          "instantiations": 31606,
+          "memoryK": 16361,
+          "checkMs": 8
+        }
+      ],
+      [
+        {
+          "variant": "A",
+          "wallMs": 73.01325000000008,
+          "files": 287,
+          "instantiations": 31606,
+          "memoryK": 16347,
+          "checkMs": 8
+        },
+        {
+          "variant": "B",
+          "wallMs": 65.58241699999996,
+          "files": 125,
+          "instantiations": 26421,
+          "memoryK": 13249,
+          "checkMs": 6
+        }
+      ],
+      [
+        {
+          "variant": "A",
+          "wallMs": 71.45499999999993,
+          "files": 287,
+          "instantiations": 31606,
+          "memoryK": 16345,
+          "checkMs": 8
+        },
+        {
+          "variant": "A",
+          "wallMs": 71.20783300000016,
+          "files": 287,
+          "instantiations": 31606,
+          "memoryK": 16350,
+          "checkMs": 8
+        }
+      ]
+    ],
+    "strict": [
+      [
+        {
+          "variant": "A",
+          "wallMs": 268.815875,
+          "files": 287,
+          "instantiations": 294409,
+          "memoryK": 76127,
+          "checkMs": 191
+        },
+        {
+          "variant": "B",
+          "wallMs": 74.44412499999999,
+          "files": 125,
+          "instantiations": 33988,
+          "memoryK": 18835,
+          "checkMs": 13
+        }
+      ],
+      [
+        {
+          "variant": "B",
+          "wallMs": 74.35995900000012,
+          "files": 125,
+          "instantiations": 33988,
+          "memoryK": 18820,
+          "checkMs": 13
+        },
+        {
+          "variant": "A",
+          "wallMs": 267.45004199999994,
+          "files": 287,
+          "instantiations": 294409,
+          "memoryK": 76195,
+          "checkMs": 193
+        }
+      ],
+      [
+        {
+          "variant": "A",
+          "wallMs": 270.2027079999998,
+          "files": 287,
+          "instantiations": 294409,
+          "memoryK": 76134,
+          "checkMs": 191
+        },
+        {
+          "variant": "A",
+          "wallMs": 272.9297499999998,
+          "files": 287,
+          "instantiations": 294409,
+          "memoryK": 76183,
+          "checkMs": 194
+        }
+      ],
+      [
+        {
+          "variant": "B",
+          "wallMs": 73.91625000000022,
+          "files": 125,
+          "instantiations": 33988,
+          "memoryK": 18842,
+          "checkMs": 14
+        },
+        {
+          "variant": "A",
+          "wallMs": 264.728333,
+          "files": 287,
+          "instantiations": 294409,
+          "memoryK": 76119,
+          "checkMs": 190
+        }
+      ],
+      [
+        {
+          "variant": "A",
+          "wallMs": 277.76491699999997,
+          "files": 287,
+          "instantiations": 294409,
+          "memoryK": 76082,
+          "checkMs": 201
+        },
+        {
+          "variant": "B",
+          "wallMs": 73.91654199999994,
+          "files": 125,
+          "instantiations": 33988,
+          "memoryK": 18776,
+          "checkMs": 14
+        }
+      ],
+      [
+        {
+          "variant": "A",
+          "wallMs": 268.6568339999999,
+          "files": 287,
+          "instantiations": 294409,
+          "memoryK": 76128,
+          "checkMs": 192
+        },
+        {
+          "variant": "A",
+          "wallMs": 275.05054100000007,
+          "files": 287,
+          "instantiations": 294409,
+          "memoryK": 76169,
+          "checkMs": 195
+        }
+      ]
+    ]
+  }
+}

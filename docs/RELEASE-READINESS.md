@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 16, 2026 the workspace has **293 package folders**. GitHub has
+As of December 19, 2026 the workspace has **294 package folders**. GitHub has
 **24 release families** with 64 published revisions and archives for **95 distinct
-package folders**. The other 198 folders have no published archive. Each family
+package folders**. The other 199 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -11,6 +11,8 @@ Material React Table, translations and Scrumboard drag handling. The
 `vhello-pangea-dnd` revisions continue the original `dnd` family. Similarly,
 the v-prefixed and earlier Material React Table and PNG tags each count as
 one family. [Installation](INSTALLATION.md) lists the current pins.
+
+`vtype-fest` 4.40.0 is ready to publish for the 29 direct PartialDeep imports. The [installed type checks](../scripts/type-fest-conformance/README.md) cover both paths. Keep third-party resolution separate.
 
 `vperfect-scrollbar` 1.5.6 passed its [archive and desktop caller checks](../scripts/perfect-scrollbar-conformance/README.md#archive-verification) on December 19. The earlier rail-position check now waits for native scroll delivery and verifies both axes. The package is ready to publish for FuseScrollbars.
 
