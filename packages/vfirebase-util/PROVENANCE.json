@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "@firebase/util",
+    "version": "1.15.4",
+    "repository": "https://github.com/firebase/firebase-js-sdk",
+    "integrity": "sha512-gH8uzWK4Iar/utbiSDqYTaCFVI9rGDGgbGt6eebInKmobQ+jm5aWvDPsFG8YJ9aP+rk/gOYNWa7XFSTS1+aXbA=="
+  },
+  "checked": "2026-12-19",
+  "license": "Apache-2.0",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Public client utilities used by VentiMath with Firebase 12.10.0, including its legacy emulator banner hook."
+  },
+  "source": "Independent implementation from the public API, consumer imports and observable test results. Firebase SDKs are comparison and browser test fixtures only.",
+  "changes": [
+    "Deliver terminal notifications to late subscribers.",
+    "Compare dates by time and keep own keys separate from object prototypes.",
+    "Reject malformed base64 groups and invalid emulator ports."
+  ],
+  "caller": {
+    "revision": "74ae54f5ac3b9e48c1884007a34c52dbf0105c59",
+    "path": "Firebase 12.10.0 app, Auth, Realtime Database, Firestore and Storage"
+  }
+}

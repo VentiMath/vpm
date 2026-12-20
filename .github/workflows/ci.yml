@@ -35,6 +35,10 @@ jobs:
       - run: node --test packages/vkeycode/test/*.test.cjs
       - run: npm --prefix scripts/firebase-logger-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/firebase-logger-conformance/check.cjs
+      - run: npm --prefix scripts/firebase-client-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/firebase-client-conformance/util.cjs
+      - run: node --test packages/vfirebase-util/test/*.test.cjs
+      - run: node scripts/firebase-client-conformance/archives.cjs util
       - run: node --test packages/vfirebase-logger/test/*.test.cjs
       - run: node scripts/firebase-logger-conformance/archives.cjs
       - run: npm --prefix scripts/lodash-conformance ci --ignore-scripts --no-audit --no-fund
@@ -1507,6 +1511,9 @@ jobs:
       - run: bun scripts/keycode-conformance/check.cjs
       - run: npm --prefix scripts/firebase-logger-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun scripts/firebase-logger-conformance/check.cjs
+      - run: npm --prefix scripts/firebase-client-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun scripts/firebase-client-conformance/util.cjs
+      - run: bun test packages/vfirebase-util/test/*.test.cjs
       - run: bun test packages/vfirebase-logger/test/*.test.cjs
       - run: npm --prefix scripts/lodash-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun scripts/lodash-conformance/check.cjs
