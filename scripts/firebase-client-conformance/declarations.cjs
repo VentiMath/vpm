@@ -127,6 +127,7 @@ function check(id) {
       );
       verify(dir, id, true, "@firebase/" + id + " " + version);
     }
+    if (id === "auth-types") require("./sdk-types.cjs")();
     const dependencies = {};
     for (const key of new Set(["app-types", id])) {
       const manifest = require(path.join(pkg(key), "package.json"));
@@ -193,6 +194,7 @@ function check(id) {
         false,
         manager + " packed / TypeScript " + compiler().version,
       );
+      if (id === "auth-types") require("./sdk-types.cjs")(dir);
     }
   } finally {
     fs.rmSync(work, { recursive: true, force: true });

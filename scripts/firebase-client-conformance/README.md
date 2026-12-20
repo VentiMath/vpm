@@ -36,3 +36,5 @@ outside this comparison.
 are test controls. No upstream files are packed into the VPM libraries.
 
 Run `node scripts/firebase-client-conformance/declarations.cjs app-types` after installing both comparison fixtures. This checks default and named app initialization, logging, the private service entry and type augmentation in strict NodeNext and bundler modes with both ESM and CommonJS consumers. The test packs the declarations, inspects the archive and verifies npm and Bun installs with frozen lockfiles.
+
+Run `node scripts/firebase-client-conformance/declarations.cjs auth-types` to compare the Auth call sites against 0.13.0 and 0.13.2. In addition to the isolated checks, the unchanged compatibility SDK declarations for Auth, Database, Storage and Firestore compile against the app and Auth type packages from each locked installation. The SDK check rejects any fallback to npm copies of these declarations. No credentials or live sessions are used.

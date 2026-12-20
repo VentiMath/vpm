@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "@firebase/auth-types",
+    "repository": "https://github.com/firebase/firebase-js-sdk",
+    "version": "0.13.2",
+    "integrity": "sha512-OU+miuoSxIWYN7GT291d2ylVJBL3k/OePo7/JDSoQtkFQoEiGBc4AHuMjj/seqFIsHrqnjrAfRCk4pfufoJolQ=="
+  },
+  "comparison": {
+    "version": "0.13.0",
+    "integrity": "sha512-S/PuIjni0AQRLF+l9ck0YpsMOdE8GO2KU6ubmBB7P+7TJUCQDa3R1dlgYm9UzGbbePMZsp0xzB93f2b/CgxMOg=="
+  },
+  "checked": "2026-12-19",
+  "license": "Apache-2.0",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Compatibility SDK types for sign-in, linking, user listeners, tokens, emulator settings and provider constructors referenced by Auth 0.6.3."
+  },
+  "changes": [
+    "Native Apple tokens and raw nonces are typed separately from popup providers.",
+    "Listener objects keep the signed-out case typed as User or null.",
+    "Only vfirebase-app-types is needed to describe the client."
+  ],
+  "source": "Original TypeScript declarations based on public signatures and consumer usage. The upstream packages are compiler controls only.",
+  "caller": {
+    "revision": "53f16b1e0ac5905aec09a9b5fe06ffcce7df82d0",
+    "path": "Firebase 12.10.0 compatibility SDK declarations and frontend Auth services"
+  }
+}

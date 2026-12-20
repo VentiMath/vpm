@@ -1,0 +1,30 @@
+{
+  "name": "vfirebase-auth-types",
+  "version": "0.13.2",
+  "description": "TypeScript contracts for web and native sign-in through Firebase compatibility clients",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.d.ts",
+    "PROVENANCE.json"
+  ],
+  "license": "MIT",
+  "vpm": {
+    "kind": "types",
+    "upstream": "@firebase/auth-types@0.13.2",
+    "typescript": ">=7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vfirebase-auth-types"
+  },
+  "dependencies": {
+    "vfirebase-app-types": "workspace:*"
+  }
+}
