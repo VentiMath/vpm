@@ -2,7 +2,7 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 const [outdir, info] = process.argv.slice(2);
-const { line, platform, entry } = JSON.parse(info);
+const { line, platform, entry, appScene, appEntry } = JSON.parse(info);
 function moduleFile(name) {
   const dir = path.join(
     import.meta.dirname,
@@ -18,7 +18,12 @@ function moduleFile(name) {
 const core = entry || moduleFile("core");
 let plugin = false;
 const result = await Bun.build({
-  entrypoints: [path.join(import.meta.dirname, "client.mjs")],
+  entrypoints: [
+    path.join(
+      import.meta.dirname,
+      appScene ? "../capacitor-app-conformance/client.mjs" : "client.mjs",
+    ),
+  ],
   target: "browser",
   outdir,
   format: "iife",
@@ -28,7 +33,7 @@ const result = await Bun.build({
       name: "capacitor-app",
       setup(builder) {
         builder.onResolve({ filter: /^@capacitor\/app$/ }, () => ({
-          path: moduleFile("app"),
+          path: appEntry || moduleFile("app"),
         }));
         builder.onResolve({ filter: /^@capacitor\/core$/ }, (args) => {
           if (args.importer.includes("/@capacitor/app/")) plugin = true;
@@ -39,4 +44,5 @@ const result = await Bun.build({
   ],
 });
 assert.ok(result.success);
-assert.ok(plugin, "the unchanged App plugin must resolve the selected core");
+if (!appEntry)
+  assert.ok(plugin, "the unchanged App plugin must resolve the selected core");

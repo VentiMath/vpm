@@ -6,7 +6,7 @@ const fs = require("node:fs"),
   path = require("node:path");
 const { compile, clean, root } = require("../platform-types.cjs");
 const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "vpm-capacitor-pack-"));
-const source = path.join(root, "packages/vcapacitor-core");
+const packages = ["vcapacitor-core", "vcapacitor-app"];
 function run(cwd, bin, args, extra = {}) {
   return execFileSync(bin, args, {
     cwd,
@@ -20,7 +20,8 @@ function run(cwd, bin, args, extra = {}) {
     timeout: 180000,
   });
 }
-try {
+function pack(name) {
+  const source = path.join(root, "packages", name);
   const [meta] = JSON.parse(
     run(scratch, "npm", [
       "pack",
@@ -39,8 +40,12 @@ try {
     "index.d.mts",
     "index.mjs",
     "package.json",
-    "web.cjs",
+    ...(name === "vcapacitor-core" ? ["web.cjs"] : []),
   ]);
+  return [name, "file:../" + meta.filename];
+}
+try {
+  const dependencies = Object.fromEntries(packages.map(pack));
   for (const tool of ["npm", "bun"]) {
     const dir = path.join(scratch, tool);
     fs.mkdirSync(dir);
@@ -49,7 +54,13 @@ try {
       JSON.stringify({
         name: "mobile-consumer",
         private: true,
-        dependencies: { "vcapacitor-core": "file:../" + meta.filename },
+        dependencies,
+        // Bun needs the transitive core pin redirected to the same offline tarball.
+        ...(tool === "bun"
+          ? {
+              overrides: { "vcapacitor-core": dependencies["vcapacitor-core"] },
+            }
+          : {}),
       }),
     );
     const flags = ["--ignore-scripts", "--offline"];
@@ -64,75 +75,97 @@ try {
       require(path.join(pkg, "package.json")).dependencies,
       undefined,
     );
-    const entry = path.join(pkg, "index.cjs");
+    const app = path.join(dir, "node_modules/vcapacitor-app");
+    assert.equal(
+      require(path.join(app, "package.json")).dependencies["vcapacitor-core"],
+      require(path.join(pkg, "package.json")).version,
+    );
+
     const smoke = path.join(dir, "smoke.mjs");
     fs.writeFileSync(
       smoke,
       `import {createRequire} from "node:module";
      import {Capacitor,registerPlugin} from "vcapacitor-core";
-     const cjs=createRequire(import.meta.url)("vcapacitor-core");
+     import {App} from "vcapacitor-app";
+     const require=createRequire(import.meta.url);
+     const cjs=require("vcapacitor-core");
+     if (App!==require("vcapacitor-app").App || App!==Capacitor.Plugins.App) throw Error("split App plugin");
      if (Capacitor!==cjs.Capacitor || registerPlugin("Push")!==cjs.registerPlugin("Push")) throw Error("split plugin registry");`,
     );
     for (const runtime of ["node", "bun"]) {
       run(dir, runtime, [smoke]);
-      run(dir, runtime, [path.join(__dirname, "check.cjs")], {
-        VCAP_ENTRY: entry,
-      });
-      run(
-        dir,
-        runtime,
-        [
-          runtime === "bun" ? "test" : "--test",
-          path.join(source, "test/bridge.test.cjs"),
-        ],
-        {
-          VCAP_ENTRY: entry,
-        },
-      );
     }
-    const files = ["mts", "cts"].map((ext) => {
-      const file = path.join(dir, "consumer." + ext);
-      fs.copyFileSync(path.join(source, "test/types.ts"), file);
-      return file;
-    });
-    const options = {
-      strict: true,
-      noEmit: true,
-      target: "ES2022",
-      lib: ["ES2022"],
-      types: [],
-      skipLibCheck: false,
-    };
-    clean(
-      compile({
-        files,
-        compilerOptions: {
-          ...options,
-          module: "NodeNext",
-          moduleResolution: "NodeNext",
-        },
-      }),
-    );
-    clean(
-      compile({
-        files: [files[0]],
-        compilerOptions: {
-          ...options,
-          module: "ESNext",
-          moduleResolution: "Bundler",
-        },
-      }),
-    );
-    if (tool === "npm")
-      console.log(
-        run(dir, "node", [
-          path.join(__dirname, "browser.cjs"),
-          path.join(pkg, "index.mjs"),
-        ]).trim(),
+    for (const name of packages) {
+      const isApp = name === "vcapacitor-app";
+      const source = path.join(root, "packages", name);
+      const checks = path.join(__dirname, "..", name.slice(1) + "-conformance");
+      const installed = path.join(dir, "node_modules", name);
+      const env = {
+        [isApp ? "VCAP_APP_ENTRY" : "VCAP_ENTRY"]: path.join(
+          installed,
+          "index.cjs",
+        ),
+      };
+      for (const runtime of ["node", "bun"]) {
+        run(dir, runtime, [path.join(checks, "check.cjs")], env);
+        run(
+          dir,
+          runtime,
+          [
+            runtime === "bun" ? "test" : "--test",
+            path.join(
+              source,
+              "test",
+              isApp ? "app.test.cjs" : "bridge.test.cjs",
+            ),
+          ],
+          env,
+        );
+      }
+      const files = ["mts", "cts"].map((ext) => {
+        const file = path.join(dir, "consumer." + ext);
+        fs.copyFileSync(path.join(source, "test/types.ts"), file);
+        return file;
+      });
+      const options = {
+        strict: true,
+        noEmit: true,
+        target: "ES2022",
+        lib: ["ES2022"],
+        types: [],
+        skipLibCheck: false,
+      };
+      clean(
+        compile({
+          files,
+          compilerOptions: {
+            ...options,
+            module: "NodeNext",
+            moduleResolution: "NodeNext",
+          },
+        }),
       );
+      clean(
+        compile({
+          files: [files[0]],
+          compilerOptions: {
+            ...options,
+            module: "ESNext",
+            moduleResolution: "Bundler",
+          },
+        }),
+      );
+      if (tool === "npm")
+        console.log(
+          run(dir, "node", [
+            path.join(checks, "browser.cjs"),
+            path.join(installed, "index.mjs"),
+          ]).trim(),
+        );
+    }
   }
   console.log(
-    "Packed vcapacitor-core passed fresh and frozen installs, shared CJS/ESM state, runtime comparisons and strict TypeScript consumers.",
+    "Packed vcapacitor-core and vcapacitor-app passed fresh and frozen installs, shared CJS/ESM state, runtime comparisons and strict TypeScript consumers.",
   );
 } finally {
   fs.rmSync(scratch, { recursive: true, force: true, maxRetries: 5 });

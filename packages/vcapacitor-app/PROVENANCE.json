@@ -1,0 +1,23 @@
+{
+  "upstream": {
+    "name": "@capacitor/app",
+    "version": "9.0.2",
+    "repository": "https://github.com/ionic-team/capacitor-plugins",
+    "integrity": "sha512-uTlqFQC+bEBcTyH04CuxlObCEpM4vckKTsydJmt7jZViKv/+j1unhqIRI85EPB7DBnEDq+mfJBKksvdEEfJMqA=="
+  },
+  "checked": "2026-12-20",
+  "license": "MIT",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "App JavaScript interface for native launch URLs and events plus browser visibility, state and language. The native plugin binaries remain external."
+  },
+  "source": "Independent implementation using application call sites, public types and black-box results from App 8.1.1 and 9.0.2.",
+  "changes": [
+    "Observe document visibility only while a lifecycle listener is subscribed.",
+    "Allow state and launch URL calls without a DOM during server rendering."
+  ],
+  "caller": {
+    "revision": "26bd2561fa4757aaf6fd3e34a03939c6c44dc8e1",
+    "path": "Mobile app link registration before cold-start URL lookup"
+  }
+}
