@@ -13,8 +13,10 @@ At `9d3feb22` the traveler upload uses modular Firebase Storage. The
 [verified Storage release](INSTALLATION.md#modular-storage) can replace that
 import independently of Auth. In a local application copy, the same seven upload
 cases passed with Firebase Auth and with `vfirebase-auth`. Both used synthetic
-users and a local endpoint. The [Auth client](../packages/vfirebase-auth)
-still needs a registered callback and staging checks before release.
+users and a local endpoint. The [Auth release](INSTALLATION.md#modular-auth)
+also passed seven local traveler scenarios with the original Firebase Storage
+client. The two packages can be adopted separately. Direct Google and Apple
+browser flows still require staging checks with real accounts.
 
 ## December 19 releases
 

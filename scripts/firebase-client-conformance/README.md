@@ -100,6 +100,16 @@ node scripts/check-app-release.cjs "$OUT"
 
 ## Modular authentication
 
+The standalone [vfirebase-auth 1.13.13 release](https://github.com/VentiMath/vpm/releases/tag/vfirebase-auth-1.13.13)
+uses the existing Firebase app. To reproduce the [archive checks](../release-verification/2026-12-20.json),
+choose an empty output directory and run the following commands.
+
+```sh
+node scripts/pack-app-release.cjs --family vfirebase-auth --ref 7960845a --tag vfirebase-auth-1.13.13 --out "$OUT"
+node scripts/check-app-release.cjs "$OUT"
+node scripts/check-app-release.cjs "$OUT" --published
+```
+
 The fixtures install @firebase/auth 1.12.1 and 1.13.13 separately. The
 comparison runs each SDK in a separate process so registrations cannot
 overlap. All accounts, tokens and provider responses are synthetic.

@@ -8,12 +8,14 @@
     "TypeScript 7.1.0-beta"
   ],
   "appCommit": "9d3feb22eeb994478a4504d6c6c23f62e679e09f",
-  "publicAssets": "All four assets fetched from the release URLs matched the staged files.",
+  "publicAssets": "All four assets for each release matched the staged files when fetched from the public URLs.",
   "verification": [
     "Fresh and frozen installs with npm and Bun. SHA256SUMS, installed files and package metadata matched the manifest.",
-    "Node and Bun passed the upload matrix, interruption and token-provider tests. Module identity and strict TypeScript consumers passed.",
+    "Node and Bun checked Storage upload behavior, interruption and token providers. Both packages passed module identity and strict TypeScript checks.",
     "Chrome verified Firebase Auth sign-in and sign-out, exact image bytes and local size and content type policy against both public installs.",
-    "An isolated application copy using the same archive passed typechecking and seven browser cases against Firebase 12.10.0 with synthetic local services. Application adoption and live cloud testing are separate."
+    "An isolated application copy using the same archive passed typechecking and seven browser cases against Firebase 12.10.0 with synthetic local services. Application adoption and live cloud testing are separate.",
+    "Auth passed 18 unit tests on each runtime and comparisons with @firebase/auth 1.12.1 and 1.13.13. Chrome checked direct Google and Apple ID tokens, linking in both directions, popup fallback, session persistence and uploads with local provider simulations.",
+    "A separate app integration snapshot passed typechecking, 50 targeted tests and seven synthetic boarding-pass cases with the Auth archive and firebase/storage. Provider settings and physical devices still require staging checks."
   ],
   "releases": [
     {
@@ -25,6 +27,16 @@
       "archives": 1,
       "assets": 4,
       "checksumsSha256": "23d179d639ac9ab81aa9bf8f73fc0dc73d9413ca159ca47f932b1edc2c26d379"
+    },
+    {
+      "tag": "vfirebase-auth-1.13.13",
+      "sourceCommit": "7960845ae995fcfd4e1edaa1b973116ec7b7cb6d",
+      "package": "vfirebase-auth",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-auth-1.13.13/vfirebase-auth-1.13.13.tgz",
+      "archiveSha256": "0fde46274753fc0f92cda5b52bc450544bb4de5a590b4faec1daf5cfb5901f58",
+      "archives": 1,
+      "assets": 4,
+      "checksumsSha256": "8eb3ce645b93f00d50a85774eb0fd289cd0aba01cf4ed997198607b6dd526aac"
     }
   ]
 }

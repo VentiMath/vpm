@@ -1,5 +1,33 @@
 # Installing VPM packages
 
+## Modular Auth
+
+Install the [verified release](../scripts/release-verification/2026-12-20.json)
+under its VPM name. Keep the existing Firebase app instance and switch all
+Auth imports and test mocks together.
+
+```json
+{
+  "dependencies": {
+    "vfirebase-auth": "https://github.com/VentiMath/vpm/releases/download/vfirebase-auth-1.13.13/vfirebase-auth-1.13.13.tgz"
+  }
+}
+```
+
+```ts
+import { initializeAuth, indexedDBLocalPersistence } from 'vfirebase-auth';
+import { renderGoogleButton, prepareAppleSignIn } from 'vfirebase-auth/browser';
+
+const auth = initializeAuth(app, { persistence: indexedDBLocalPersistence });
+await auth.authStateReady();
+```
+
+The [browser setup](../packages/vfirebase-auth/README.md#direct-browser-tokens)
+covers the provider scripts, authorized origins and Apple return URI. Only the
+optional popup fallback needs the `vfirebase-auth/callback` route.
+Verify real provider consent, account linking and device sessions on staging
+before rollout.
+
 ## Modular Storage
 
 Use the [verified archive](../scripts/release-verification/2026-12-20.json) for explicit-app uploads.

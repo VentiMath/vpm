@@ -50,7 +50,7 @@ async function main(){
   }
   if(config.leaf){
    assert.deepEqual(manifest.packages[0].dependencies,{});
-   require(path.join(fixture,'installed.cjs'))(fs.realpathSync(dir),manager,run);
+   require(path.join(fixture,'installed.cjs'))(fs.realpathSync(dir),manager,run,family);
    console.log(manager+' '+family+' fresh and frozen installs verified.');
    continue;
   }

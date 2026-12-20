@@ -1,8 +1,8 @@
 # Release readiness
 
 As of December 20, 2026 the workspace has **306 package folders**. GitHub has
-**27 release families** with 67 published revisions and archives for **98 distinct
-package folders**. The other 208 folders have no published archive. Each family
+**28 release families** with 68 published revisions and archives for **99 distinct
+package folders**. The other 207 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -36,7 +36,7 @@ and native projects still use the Capacitor toolchain.
 
 `vfirebase-app-types` covers the client and web service declarations loaded by Firebase 12.10.0. Resolve the main entry and `/private` together for all transitive imports. The type-only archive has no runtime dependencies. The app has two installed versions to replace.
 
-`vfirebase-auth` covers modular sessions and the application sign-in and linking flows. Local tests cover interoperability with the installed SDK, including existing sessions and authenticated uploads. Verify [direct Google and Apple sign-in and linking](../packages/vfirebase-auth/README.md#direct-browser-tokens) on staging and check native session continuity before release. The callback route is only needed for the optional popup fallback.
+[`vfirebase-auth` 1.13.13](INSTALLATION.md#modular-auth) is published. [Public archive checks](../scripts/release-verification/2026-12-20.json) passed with npm and Bun, including simulated sign-in, account linking, session restoration and authenticated uploads. Verify [direct Google and Apple sign-in and linking](../packages/vfirebase-auth/README.md#direct-browser-tokens) on staging and check native session continuity before release. The callback route is only needed for the optional popup fallback.
 
 `vfirebase-auth-types` covers web and native sign-in contracts in the compatibility SDK. The modular client has its own declarations. Compatibility consumers also need `vfirebase-app-types`.
 
