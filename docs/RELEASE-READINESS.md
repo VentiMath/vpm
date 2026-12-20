@@ -33,7 +33,7 @@ Application adoption is pending.
 
 `vfirebase-auth-types` covers web and native sign-in contracts in the compatibility SDK. Pin `vfirebase-app-types` with it, then check the application compiler paths for both entries and the private subpath. Runtime Auth and signed-in testing remain separate work.
 
-`vfirebase-storage` implements modular uploads on the existing Firebase app. Authenticated requests, byte recovery and receipt validation pass against a local endpoint. Validate the packed client in the traveler workflow before adoption.
+`vfirebase-storage` implements modular uploads on the existing Firebase app. The [0.14.7 candidate](../scripts/firebase-client-conformance/README.md#modular-storage-adoption) passed fresh and frozen installs, the frontend typecheck and seven traveler cases in Chrome with local services. Publish the archive before repinning the app. Keep the existing Firebase app and Auth imports.
 
 `vfirebase-storage-types` covers compatibility uploads and task snapshots. The modular client ships its own declarations. VentiMath no longer needs a compatibility Storage runtime.
 

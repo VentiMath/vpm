@@ -42,6 +42,7 @@ jobs:
       - run: node --test packages/vfirebase-app-compat/test/*.test.cjs
       - run: node scripts/firebase-client-conformance/app.cjs
       - run: node scripts/firebase-client-conformance/upload.cjs
+      - run: node scripts/firebase-client-conformance/upload-chrome.cjs
       - run: node --test packages/vfirebase-storage/test/*.test.cjs
       - run: node --test packages/vfirebase-app/test/*.test.cjs
       - run: node scripts/firebase-client-conformance/component.cjs

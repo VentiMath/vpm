@@ -3,6 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');
 const {execFileSync}=require('node:child_process');
 const configs={
+ 'vfirebase-storage':{names:['vfirebase-storage'],direct:['vfirebase-storage'],fixture:'firebase-client',leaf:true},
  'vperfect-scrollbar':{names:['vperfect-scrollbar'],direct:['vperfect-scrollbar'],fixture:'perfect-scrollbar',leaf:true},
  'vtype-fest':{names:['vtype-fest'],direct:['vtype-fest'],fixture:'type-fest',leaf:true},
  vnotistack:{names:['vnotistack','vgoober','vclsx','vreact-transition-group'],direct:['vnotistack'],fixture:'notistack'},

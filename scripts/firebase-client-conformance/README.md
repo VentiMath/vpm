@@ -50,3 +50,50 @@ body, chunks, offsets and final bytes. Both SDK pairs also exercise 401 and 403.
 Run `node --test packages/vfirebase-storage/test/*.test.cjs` and `bun test packages/vfirebase-storage/test/*.test.cjs`
 for provider tokens, interruption, invalid receipts, app teardown and redirects.
 The tests use synthetic credentials. No Firebase project is required.
+
+## Modular Storage adoption
+
+The standalone `vfirebase-storage` candidate uses the existing Firebase app.
+Change only the upload module import to `vfirebase-storage`. Keep Firebase app
+initialization, Auth, the bucket configuration and server rules unchanged.
+There is no need to alias Firebase or install a second app or compat registry.
+Use the dependency from `consumer-package.json` once the release is public.
+
+Run `node scripts/firebase-client-conformance/upload-chrome.cjs` with the
+comparison dependencies installed. The test signs a synthetic user in through
+the Firebase Auth SDK, uploads generated files, then signs out. The loopback
+server checks the identity, request sequence and uploaded bytes. It models
+the signed-in, image-only, strictly below 5 MiB write policy. It does not
+exercise a deployed project or evaluate a rules file.
+
+The application check on December 20 used the packed 0.14.7 client, React
+19.3.1 and Firebase 12.10.0. The complete frontend typecheck passed before
+and after changing the import. In Chrome the real traveler hook and Firebase
+initializer agreed with the original client on all seven scenarios.
+
+| Input | Expected result |
+| --- | --- |
+| 1 KiB JPEG | Store the acknowledged path on the current traveler |
+| 5 MiB minus one byte, HEIC | Store the acknowledged path for the selected student |
+| Exactly 5 MiB | Refuse the write and skip the checklist |
+| PDF | Refuse the write and skip the checklist |
+| Successful PNG upload followed by a rejected checklist update | Surface the save error |
+| Signed out | Refuse the write and skip the checklist |
+| Missing trip | Skip both requests |
+
+The application run used local identity, storage and checklist responses.
+The caller still owns checklist updates. If the update fails after upload,
+the object may already exist.
+
+### Package checks
+
+Set `OUT` to a fresh output directory and `REF` to the source commit.
+The release check verifies hashes, fresh and frozen installs, both module
+formats, strict declaration consumers, client tests and Chrome against the
+installed archive. After publishing, rerun with `--published` to check the
+public assets and install directly from the release.
+
+```sh
+node scripts/pack-app-release.cjs --family vfirebase-storage --ref "$REF" --tag vfirebase-storage-0.14.7 --out "$OUT"
+node scripts/check-app-release.cjs "$OUT"
+```
