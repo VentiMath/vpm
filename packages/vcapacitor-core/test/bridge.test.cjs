@@ -118,10 +118,12 @@ test("browser events attach once and an old handle cannot detach a newer listene
 test("failed unsubscribe can retry and late delivery cannot outlive successful removal", async () => {
   let emit,
     attempts = 0;
+  // Bun shares the plugin registry with the web App tests in the full suite.
+  const pluginName = "NativeRemovalProbe";
   const seen = [];
   Capacitor.PluginHeaders = [
     {
-      name: "App",
+      name: pluginName,
       methods: [
         { name: "addListener", rtype: "callback" },
         { name: "removeListener", rtype: "promise" },
@@ -136,7 +138,7 @@ test("failed unsubscribe can retry and late delivery cannot outlive successful r
     assert.deepEqual(
       [plugin, method, options],
       [
-        "App",
+        pluginName,
         "removeListener",
         { callbackId: "00007", eventName: "appUrlOpen" },
       ],
@@ -144,7 +146,7 @@ test("failed unsubscribe can retry and late delivery cannot outlive successful r
     if (++attempts === 1) throw new Error("transport");
   };
   try {
-    const app = registerPlugin("App");
+    const app = registerPlugin(pluginName);
     const handle = await app.addListener("appUrlOpen", (event) =>
       seen.push(event),
     );
