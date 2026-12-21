@@ -1,0 +1,23 @@
+{
+  "upstream": {
+    "name": "@mui/icons-material",
+    "version": "9.6.0",
+    "repository": "https://github.com/mui/material-ui",
+    "integrity": "sha512-AIpyiLQyY5f6kcb52C/2bGY0+wk0T3kRfNkPcb2oFYofh5aqIoyy3X+iqpMuSdZmS4LG5ZAkH8MtcmJ4a8FyGA=="
+  },
+  "checked": "2026-12-20",
+  "license": "MIT",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "The 30 icons imported by VentiMath, with shared Material SvgIcon behavior."
+  },
+  "source": "Original 24-unit drawings authored for VPM. Public type signatures and runtime comparisons with 7.2.0 and 9.6.0 inform the interface. No upstream vector assets are bundled.",
+  "changes": [
+    "Use a single even-odd silhouette per symbol.",
+    "Keep direct imports independent and share the application theme through vmui-material."
+  ],
+  "caller": {
+    "revision": "70f97bab6add13c9776268dedc1b90356871d515",
+    "path": "84 direct imports across 32 source files, including WAMO, IMO, signup, practice and sharing controls"
+  }
+}

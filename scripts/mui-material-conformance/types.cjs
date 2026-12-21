@@ -49,7 +49,9 @@ for (const bundler of [false, true]) {
   clean(r);
 }
 console.log(
-  fs.existsSync(dir + "/node_modules/vmui-x-date-pickers")
+  fs.existsSync(dir + "/node_modules/vmui-icons-material")
+    ? "Strict TS7 icon consumers pass NodeNext/Bundler"
+    : fs.existsSync(dir + "/node_modules/vmui-x-date-pickers")
     ? "Strict TS7 date/time consumers pass NodeNext/Bundler"
     : fs.existsSync(dir + "/node_modules/vmui-lab")
     ? "Strict TS7 Lab consumers pass NodeNext/Bundler"
