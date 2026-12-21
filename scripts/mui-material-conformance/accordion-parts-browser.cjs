@@ -36,7 +36,16 @@ let server,child,socket,sequence=0;const pending=new Map(),exceptions=[];
    for(const rtl of [false,true])for(const custom of [false,true])for(const app of [false,true])for(const slots of [false,true])matrix.push({rtl,custom,app,slots,expanded:true});
    matrix.push({icon:false},{standalone:true},{component:'div'});
    await send('Emulation.setDeviceMetricsOverride',{width:800,height:600,deviceScaleFactor:1,mobile:false});
-   for(const props of matrix){await evaluate('window.renderAccordion('+JSON.stringify(props)+');'+settle);rows.push({props,value:await evaluate(snapshot)});checks++;}
+   for(const [index,props] of matrix.entries()){
+    // React can commit the next theme before the scene's effect applies
+    // expanded. Wait for this row and its actual state before finishing CSS.
+    const tick=index+1;
+    await evaluate('window.renderAccordion('+JSON.stringify({...props,tick})+')');
+    await wait(`document.querySelector('main')?.dataset.tick==='${tick}'`);
+    if(!props.standalone)await wait(`document.getElementById('summary')?.getAttribute('aria-expanded')==='${!!props.expanded}'`);
+    await evaluate(settle);
+    rows.push({props,value:await evaluate(snapshot)});checks++;
+   }
    captures.push(rows);await evaluate('window.renderAccordion({slots:true});'+settle);
    assert.equal(await evaluate('window.accordionControls.summary.current===document.getElementById("summary")&&window.accordionControls.details.current===document.getElementById("details")&&window.accordionControls.slotRoot.current===document.getElementById("summary")&&window.accordionControls.content.current===document.querySelector(".MuiAccordionSummary-content")'),true);
    await evaluate('window.events=[];document.getElementById("before").focus()');
