@@ -1,0 +1,1331 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-21T00:30:29.266Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/stylex-conformance/build.mjs": "013a114e2bd3fc3e5a1e33566b1650f2f2e9b93f551d56b49bb73c63196af787",
+    "../../scripts/stylex-conformance/node_modules/@astryxdesign/core/dist/Stack/stack.stylex.js": "626da83fc8f084e00759da1462fd98e6be439208a1d38544dc8c9783ee3135ea",
+    "../../scripts/stylex-conformance/node_modules/@stylexjs/stylex": "d6303a5931428e8fca0c52fd43bbc948e063c7b2ddf8f415fb25df4e99bcc062",
+    "../../scripts/stylex-conformance/package-lock.json": "651fd2435d71fa2ccafcca2e0c0273ef9e117826a47f8c75b5270684f26add02",
+    "../../scripts/stylex-conformance/sample.jsx": "87c86d519e82866be8c5630ba1465d79efe25ee3ae2b01e764a98c704e8fd305",
+    "../../scripts/stylex-conformance/server.cjs": "b1b2bcc2c8e4d566dc9421abbeea91cd361ef53e5a0d76f0e47b8ebca47eb23f",
+    "../../scripts/stylex-conformance/server.mjs": "25204ec1a3cf0592fab52eaa5c1f4b0e3ac00ea8bbeb45f8011fa1d74ad51c98",
+    "../vstyleq/index.cjs": "63d8808251687ad40880f80309503df332375e56ea783efa18bf15cc2b610938",
+    "../vstyleq/index.mjs": "b79d52cab561e3074ee59300fdf7303c836b01c61226ed66a60e4b21e3ace890",
+    "PROVENANCE.json": "757342d31efa8140f87ebada7ccbbddffb0328187678144f12904eced651edeb",
+    "bench/compare.cjs": "29b4112c88980c4cdfba40834fadd70fb8953cab4830284e07dfdba414882052",
+    "index.cjs": "3f6fe0a81111fe13587af5375cfcdf91676c562b4af60cdac85281580cf46fd1",
+    "index.mjs": "a7c0a00c2fd364b23ea9bbbfa54bb839bff6467af3ccc423b57710032987425f",
+    "package.json": "d401353bf1c308df1b5f8d033ec96136d97d2ec5c1e6007af1a36a08b4b442bd"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 69240,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Astryx Stack classes",
+            "iterations": 35599,
+            "samples": [
+              316.59948313154854,
+              301.53234641422523,
+              286.57757240372007,
+              428.7386443439429,
+              291.04865305205203,
+              495.4680187645724,
+              410.11918874125644,
+              402.3357397679706,
+              347.03573134076834,
+              310.801118008933,
+              316.5585269249131,
+              351.6636703278176
+            ]
+          },
+          {
+            "case": "Astryx Stack with dynamic color",
+            "iterations": 22266,
+            "samples": [
+              383.1720111380572,
+              361.99249977544616,
+              408.148432587799,
+              363.99667654720054,
+              440.68310428455715,
+              395.3075092068627,
+              377.9342495284281,
+              413.9177220874907,
+              420.6694062696488,
+              497.76003772568026,
+              396.718449654183,
+              430.4919159256261
+            ]
+          },
+          {
+            "case": "Astryx Stack, Text and Button static HTML",
+            "iterations": 1266,
+            "samples": [
+              11731.931279620845,
+              11487.92101105848,
+              10654.686413902054,
+              8774.684044233796,
+              9405.937598736176,
+              9886.880726698271,
+              8900.144549763081,
+              8978.969194312827,
+              9087.052922590794,
+              9114.567140600222,
+              8884.544233807368,
+              9595.675355450367
+            ]
+          }
+        ],
+        "checksum": 6336032
+      },
+      "vpm": {
+        "pid": 69307,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Astryx Stack classes",
+            "iterations": 35599,
+            "samples": [
+              187.01016882496705,
+              189.46928284502337,
+              181.73847579988194,
+              185.57052164386616,
+              183.07163122559626,
+              178.40739908424382,
+              180.65347341217375,
+              197.23753476221222,
+              194.53026770414903,
+              187.56495968987784,
+              193.79170763223732,
+              184.54636366190016
+            ]
+          },
+          {
+            "case": "Astryx Stack with dynamic color",
+            "iterations": 22266,
+            "samples": [
+              228.229138596964,
+              218.5282493487825,
+              218.71166801401355,
+              222.89962274319515,
+              223.3993083625272,
+              223.53211173987296,
+              232.58182879727022,
+              224.30126650498397,
+              209.17731069792407,
+              223.72303062966054,
+              221.00961106619926,
+              225.74216293900895
+            ]
+          },
+          {
+            "case": "Astryx Stack, Text and Button static HTML",
+            "iterations": 1266,
+            "samples": [
+              11949.545813586063,
+              13594.819905213284,
+              10496.774881516563,
+              9594.589257503949,
+              9754.47630331751,
+              10230.51579778828,
+              9833.794628751943,
+              9485.35387045815,
+              9589.191943127937,
+              9683.15560821493,
+              9462.644549763001,
+              9100.217219589294
+            ]
+          }
+        ],
+        "checksum": 1564000
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 69319,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Astryx Stack classes",
+            "iterations": 62009,
+            "samples": [
+              176.79691657662633,
+              177.56562757019162,
+              177.7376348594563,
+              182.00046767404714,
+              180.8521021142089,
+              181.03286619684218,
+              186.6772081472046,
+              179.74810108210033,
+              181.24856069280239,
+              182.07773065200215,
+              177.60929865019588,
+              180.53092293054254
+            ]
+          },
+          {
+            "case": "Astryx Stack with dynamic color",
+            "iterations": 49074,
+            "samples": [
+              221.10740921873165,
+              230.02168154215903,
+              223.96024371357586,
+              223.46694787463784,
+              223.62825528793255,
+              229.63620246974037,
+              224.94514406814156,
+              228.6920365162823,
+              237.53753515099686,
+              222.5991971308648,
+              228.48828300118277,
+              235.66874516037205
+            ]
+          },
+          {
+            "case": "Astryx Stack, Text and Button static HTML",
+            "iterations": 1243,
+            "samples": [
+              9977.507642799721,
+              11093.456154465022,
+              12506.268704746595,
+              10366.92115848761,
+              9614.943684633938,
+              10564.62912308923,
+              9161.270313757068,
+              9196.902654867137,
+              9449.081255028197,
+              9087.85840707963,
+              8993.429605792573,
+              9542.605792437625
+            ]
+          }
+        ],
+        "checksum": 6294048
+      },
+      "upstream": {
+        "pid": 69321,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Astryx Stack classes",
+            "iterations": 62009,
+            "samples": [
+              289.22616071860557,
+              283.70747794674895,
+              293.31898595365124,
+              289.0985018303797,
+              288.88145269235116,
+              283.38157364253556,
+              286.4154074408554,
+              282.9985808511665,
+              293.374074731087,
+              287.5093292909096,
+              287.3070844554824,
+              286.26018803722087
+            ]
+          },
+          {
+            "case": "Astryx Stack with dynamic color",
+            "iterations": 49074,
+            "samples": [
+              387.15511268696406,
+              406.51617964706196,
+              409.1431715368634,
+              396.3750254717376,
+              424.33960956922357,
+              407.5893956066364,
+              407.55797367241286,
+              404.87751151322533,
+              384.60539185719625,
+              401.2019195500671,
+              408.42825121245335,
+              395.57945144068026
+            ]
+          },
+          {
+            "case": "Astryx Stack, Text and Button static HTML",
+            "iterations": 1243,
+            "samples": [
+              11174.309734513208,
+              11474.255832662948,
+              12970.23330651655,
+              12511.866452131906,
+              11557.958165728061,
+              9313.35478680603,
+              9944.489139179306,
+              9496.84875301697,
+              9322.87449718435,
+              9777.453740949393,
+              9557.723250201072,
+              9399.168141592943
+            ]
+          }
+        ],
+        "checksum": 1503008
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 69324,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Astryx Stack classes",
+            "iterations": 30715,
+            "samples": [
+              292.7871723913393,
+              271.58417711216055,
+              285.36815888002616,
+              272.83356666124087,
+              270.31173693635054,
+              281.3907537034017,
+              311.8427478430743,
+              281.9889956047535,
+              284.9625590102563,
+              315.2002279016768,
+              315.82695751261605,
+              298.79807911444004
+            ]
+          },
+          {
+            "case": "Astryx Stack with dynamic color",
+            "iterations": 25692,
+            "samples": [
+              384.96419118791965,
+              389.8343842441249,
+              385.60964502568675,
+              376.4806943795698,
+              386.66705589288574,
+              393.3017670870293,
+              402.6853495251425,
+              389.17756500077735,
+              405.4147983808203,
+              412.0770278685975,
+              384.83769266697783,
+              373.9539545383771
+            ]
+          },
+          {
+            "case": "Astryx Stack, Text and Button static HTML",
+            "iterations": 406,
+            "samples": [
+              9456.280788177322,
+              10116.995073891525,
+              8465.9261083745,
+              10785.09852216741,
+              9988.19704433496,
+              12529.349753694518,
+              8977.012315271002,
+              10580.152709359776,
+              10692.426108374466,
+              12544.849753694585,
+              11047.517241379208,
+              13303.059113300396
+            ]
+          }
+        ],
+        "checksum": 8396256
+      },
+      "vpm": {
+        "pid": 69326,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Astryx Stack classes",
+            "iterations": 30715,
+            "samples": [
+              197.98821422757624,
+              206.92521569265807,
+              202.38482825980796,
+              192.3734331759726,
+              199.8032882956208,
+              195.54777795865195,
+              210.83346898909343,
+              212.43692007162642,
+              198.45759400944203,
+              203.88246784958565,
+              196.471593683868,
+              214.52332736448034
+            ]
+          },
+          {
+            "case": "Astryx Stack with dynamic color",
+            "iterations": 25692,
+            "samples": [
+              241.99490113654042,
+              250.46870621205085,
+              239.3108749805382,
+              252.94998443095062,
+              243.82430328507004,
+              243.43667289428768,
+              252.81056359956364,
+              267.02051222170394,
+              257.0757823447001,
+              248.01981161450746,
+              236.79223104468292,
+              260.44262805542485
+            ]
+          },
+          {
+            "case": "Astryx Stack, Text and Button static HTML",
+            "iterations": 406,
+            "samples": [
+              15377.051724137824,
+              12051.623152709406,
+              11200.327586206848,
+              10457.204433497584,
+              15026.273399014886,
+              9669.847290640484,
+              11386.184729064056,
+              9799.876847290618,
+              10730.911330049345,
+              9920.463054187378,
+              10492.5073891628,
+              10908.866995073828
+            ]
+          }
+        ],
+        "checksum": 2269472
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 69352,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Astryx Stack classes",
+            "iterations": 60638,
+            "samples": [
+              194.8819222269864,
+              199.55926976483397,
+              196.13320030344005,
+              196.67879877304708,
+              195.7477159536926,
+              196.73650186351801,
+              194.61255318447226,
+              194.93139615422652,
+              195.5786800356207,
+              198.06886770671915,
+              196.1730433061773,
+              186.02127378871276
+            ]
+          },
+          {
+            "case": "Astryx Stack with dynamic color",
+            "iterations": 49707,
+            "samples": [
+              236.38604220733288,
+              248.35200273603303,
+              250.99583559659706,
+              245.18427988009685,
+              243.72488784275808,
+              254.18955076749734,
+              234.4907759470503,
+              241.98553523648548,
+              248.72587361941027,
+              248.5112760778163,
+              244.30245237089392,
+              241.69046613153208
+            ]
+          },
+          {
+            "case": "Astryx Stack, Text and Button static HTML",
+            "iterations": 1169,
+            "samples": [
+              10529.369546621087,
+              10821.606501283111,
+              13171.585115483269,
+              12081.729683490199,
+              9420.872540633049,
+              9944.682634730596,
+              10191.473909324266,
+              9246.15055603092,
+              9978.6852010266,
+              9384.551753635511,
+              9208.51154833195,
+              9763.900769888784
+            ]
+          }
+        ],
+        "checksum": 6645664
+      },
+      "upstream": {
+        "pid": 69355,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Astryx Stack classes",
+            "iterations": 60638,
+            "samples": [
+              294.69969326165074,
+              300.72245126818166,
+              293.7562419604869,
+              299.9102542959855,
+              292.39983178864765,
+              292.15590883604364,
+              293.14332596721516,
+              295.94135690491106,
+              297.5945941488829,
+              300.8564596457658,
+              291.4990105214547,
+              297.59185659157686
+            ]
+          },
+          {
+            "case": "Astryx Stack with dynamic color",
+            "iterations": 49707,
+            "samples": [
+              400.85987889029616,
+              387.31717866698915,
+              393.93427485062625,
+              400.6578550304776,
+              394.50932464240424,
+              390.9073772305713,
+              385.64906351218065,
+              389.38093226306177,
+              399.7500352063106,
+              391.6425251976595,
+              396.43225300259564,
+              393.60317460317503
+            ]
+          },
+          {
+            "case": "Astryx Stack, Text and Button static HTML",
+            "iterations": 1169,
+            "samples": [
+              11000.67750213875,
+              13907.86313088108,
+              12683.917878528742,
+              9971.485885372087,
+              8672.93926432834,
+              9017.108639863274,
+              8166.7382378101975,
+              9530.082976903246,
+              9164.741659538044,
+              9080.481608212072,
+              9456.408896492801,
+              9695.323353293532
+            ]
+          }
+        ],
+        "checksum": 1620640
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 69388,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Astryx Stack classes",
+            "iterations": 34439,
+            "samples": [
+              296.5436569006063,
+              305.2474229797614,
+              290.5620372252387,
+              304.35938906472376,
+              292.05746392171574,
+              296.8436946485093,
+              286.6287929382376,
+              291.75742617381525,
+              292.557129997966,
+              291.44766108191334,
+              286.1061296785619,
+              295.3216701994838
+            ]
+          },
+          {
+            "case": "Astryx Stack with dynamic color",
+            "iterations": 27464,
+            "samples": [
+              380.9851077774556,
+              366.30986018059633,
+              364.4892950771941,
+              366.2355083017788,
+              366.94094086804625,
+              378.15868045441414,
+              355.0177687154108,
+              367.29445819982345,
+              364.9974876201554,
+              362.47451208855375,
+              357.7804762598325,
+              369.42757792018455
+            ]
+          },
+          {
+            "case": "Astryx Stack, Text and Button static HTML",
+            "iterations": 1341,
+            "samples": [
+              10789.243102162509,
+              12090.107382550368,
+              10307.296047725591,
+              9505.033557047003,
+              9571.433258762188,
+              9149.235645040953,
+              8742.915734526461,
+              9537.378821774795,
+              9185.216256524958,
+              9312.266964951534,
+              9642.866517524193,
+              9338.709172259472
+            ]
+          }
+        ],
+        "checksum": 6984096
+      },
+      "vpm": {
+        "pid": 69392,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Astryx Stack classes",
+            "iterations": 34439,
+            "samples": [
+              291.5965039635298,
+              278.4040767734259,
+              285.0281367054789,
+              274.969249978222,
+              288.4327071053175,
+              279.35384302680177,
+              291.7949127442709,
+              292.3308748802234,
+              289.62922849095463,
+              280.4136879700344,
+              288.90696593977856,
+              281.5146490896935
+            ]
+          },
+          {
+            "case": "Astryx Stack with dynamic color",
+            "iterations": 27464,
+            "samples": [
+              346.96329740751514,
+              357.28135013107976,
+              378.7154456743402,
+              382.5447130789402,
+              374.72844450917336,
+              390.67812408971906,
+              375.8010486455005,
+              372.77738129915286,
+              370.4773885814125,
+              385.3757282260432,
+              360.0622633265392,
+              356.81710602971134
+            ]
+          },
+          {
+            "case": "Astryx Stack, Text and Button static HTML",
+            "iterations": 1341,
+            "samples": [
+              12002.67263236393,
+              11561.800894854658,
+              10674.869500372812,
+              10182.606263982148,
+              9238.223713646543,
+              9225.516032811298,
+              9375.901565995522,
+              9045.146159582413,
+              9278.492170022362,
+              9885.626398210365,
+              9281.630126770935,
+              9241.95227442208
+            ]
+          }
+        ],
+        "checksum": 1562592
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 69395,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Astryx Stack classes",
+            "iterations": 38384,
+            "samples": [
+              288.97347853272214,
+              308.7310598165904,
+              286.15113067944947,
+              284.4685806586075,
+              305.22157669862486,
+              290.75700812838676,
+              298.30682055023004,
+              290.5442371821602,
+              300.38232075864954,
+              305.41697061275636,
+              297.36999791579774,
+              286.8534545644017
+            ]
+          },
+          {
+            "case": "Astryx Stack with dynamic color",
+            "iterations": 26940,
+            "samples": [
+              364.1703786191531,
+              377.7715664439516,
+              355.08381588715747,
+              358.24205642168073,
+              366.2568299925785,
+              389.7395694135083,
+              389.91121009650885,
+              382.67754268745074,
+              372.04591685226455,
+              363.61046770601274,
+              367.1291388270217,
+              405.2601336302876
+            ]
+          },
+          {
+            "case": "Astryx Stack, Text and Button static HTML",
+            "iterations": 1309,
+            "samples": [
+              11010.02673796796,
+              10935.414820473603,
+              11861.535523300223,
+              9822.065699006866,
+              10319.327731092379,
+              9506.907563025263,
+              9275.878533231535,
+              9442.258976317797,
+              9586.611917494234,
+              9721.543162719641,
+              9751.082505729597,
+              9669.244461420882
+            ]
+          }
+        ],
+        "checksum": 6866912
+      },
+      "upstream": {
+        "pid": 69397,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Astryx Stack classes",
+            "iterations": 38384,
+            "samples": [
+              287.62526052521906,
+              272.2890006252603,
+              279.5337901208837,
+              278.4558670279286,
+              282.6004064193426,
+              310.2344987494781,
+              288.9061848686958,
+              278.05640370988016,
+              287.77183201333924,
+              285.94487286369315,
+              284.90060962901254,
+              280.4195758649435
+            ]
+          },
+          {
+            "case": "Astryx Stack with dynamic color",
+            "iterations": 26940,
+            "samples": [
+              395.4714179658499,
+              392.07034149962783,
+              396.6206013363047,
+              379.8270972531539,
+              383.726206384558,
+              377.32613214550855,
+              386.253377876763,
+              372.95222717149153,
+              382.5089829250193,
+              387.3994432071282,
+              375.3649962880488,
+              387.1056050482558
+            ]
+          },
+          {
+            "case": "Astryx Stack, Text and Button static HTML",
+            "iterations": 1309,
+            "samples": [
+              10032.944996180251,
+              11146.931245225334,
+              12517.188693659275,
+              10015.660809778457,
+              10864.686783804484,
+              9408.899923605868,
+              10009.421695951141,
+              10107.11077158132,
+              9878.310160427707,
+              9988.190985485153,
+              9751.941940412562,
+              10089.922841864036
+            ]
+          }
+        ],
+        "checksum": 1503712
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Astryx Stack classes",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 331.81760723615844,
+          "vpmNs": 186.2903452344166,
+          "changePct": -43.85760695880384
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 287.40820687319604,
+          "vpmNs": 180.69151252237572,
+          "changePct": -37.13070531695134
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 285.16535894514124,
+          "vpmNs": 201.0940582777144,
+          "changePct": -29.48159656503021
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 295.3205250832809,
+          "vpmNs": 195.94045812856632,
+          "changePct": -33.65159496675324
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 292.30729695984087,
+          "vpmNs": 286.7304219053982,
+          "changePct": -1.907880888518787
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 283.7505080241776,
+          "vpmNs": 294.0635030220923,
+          "changePct": 3.63452917484679
+        }
+      ]
+    },
+    {
+      "case": "Astryx Stack with dynamic color",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 402.433441120991,
+          "vpmNs": 223.46571005120006,
+          "changePct": -44.471386515810096
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 405.69684558014364,
+          "vpmNs": 226.71671353466218,
+          "changePct": -44.11671769090073
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 387.92231044683155,
+          "vpmNs": 249.24425891327917,
+          "changePct": -35.7489238950487
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 393.76872472690064,
+          "vpmNs": 244.74336612549538,
+          "changePct": -37.845910363948335
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 366.27268424118756,
+          "vpmNs": 373.7529129041631,
+          "changePct": 2.0422567624644117
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 384.9897921306605,
+          "vpmNs": 369.58752783964314,
+          "changePct": -4.000694201728338
+        }
+      ]
+    },
+    {
+      "case": "Astryx Stack, Text and Button static HTML",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 9260.2523696682,
+          "vpmNs": 9718.81595576622,
+          "changePct": 4.951955603283964
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 9860.97144006435,
+          "vpmNs": 9578.774738535782,
+          "changePct": -2.8617535629605895
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 10636.28940886712,
+          "vpmNs": 10819.889162561587,
+          "changePct": 1.7261635767583217
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 9493.245936698024,
+          "vpmNs": 9961.683917878598,
+          "changePct": 4.9344342736316715
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 9521.2061894109,
+          "vpmNs": 9328.765846383229,
+          "changePct": -2.0211760905009646
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 10024.302902979354,
+          "vpmNs": 9736.31283422462,
+          "changePct": -2.872918661198276
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Astryx Stack classes",
+      "upstream_ns": 291,
+      "vpm_ns": 191,
+      "change_pct": -35.4,
+      "upstream_first_pct": -36.7,
+      "vpm_first_pct": -35.4,
+      "process_range_pct": "-43.9, -37.1, -29.5, -33.7",
+      "control_max_abs_pct": 3.6,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Astryx Stack with dynamic color",
+      "upstream_ns": 398,
+      "vpm_ns": 236,
+      "change_pct": -41,
+      "upstream_first_pct": -40.1,
+      "vpm_first_pct": -41,
+      "process_range_pct": "-44.5, -44.1, -35.7, -37.8",
+      "control_max_abs_pct": 4,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Astryx Stack, Text and Button static HTML",
+      "upstream_ns": 9677,
+      "vpm_ns": 9840,
+      "change_pct": 3.3,
+      "upstream_first_pct": 3.3,
+      "vpm_first_pct": 1,
+      "process_range_pct": "5.0, -2.9, 1.7, 4.9",
+      "control_max_abs_pct": 2.9,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}

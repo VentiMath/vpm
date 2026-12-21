@@ -40,6 +40,12 @@ jobs:
       - run: npm --prefix scripts/styleq-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/styleq-conformance/check.cjs
       - run: node scripts/styleq-conformance/archives.cjs
+      - run: npm --prefix scripts/stylex-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/stylex-conformance/check.cjs
+      - run: NODE_ENV=production node scripts/stylex-conformance/server.cjs
+      - run: node scripts/stylex-conformance/types.cjs
+      - run: node scripts/stylex-conformance/archives.cjs
+      - run: node scripts/stylex-conformance/browser.cjs
       - run: node scripts/capacitor-app-conformance/check.cjs
       - run: node --test packages/vcapacitor-app/test/*.test.cjs
       - run: node scripts/capacitor-core-conformance/archives.cjs
@@ -1541,6 +1547,9 @@ jobs:
       - run: bun test packages/vcapacitor-core/test/*.test.cjs
       - run: npm --prefix scripts/styleq-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun scripts/styleq-conformance/check.cjs
+      - run: npm --prefix scripts/stylex-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun scripts/stylex-conformance/check.cjs
+      - run: NODE_ENV=production bun scripts/stylex-conformance/server.cjs
       - run: bun scripts/capacitor-app-conformance/check.cjs
       - run: bun test packages/vcapacitor-app/test/*.test.cjs
       - run: npm --prefix scripts/firebase-logger-conformance ci --ignore-scripts --no-audit --no-fund

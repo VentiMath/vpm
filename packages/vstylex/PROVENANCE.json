@@ -1,0 +1,23 @@
+{
+  "upstream": {
+    "name": "@stylexjs/stylex",
+    "version": "0.19.2",
+    "repository": "https://github.com/facebook/stylex",
+    "integrity": "sha512-l0fRhOBZ4rFiZ0GntYSlp4lYO5dPT11F3mLb7O4ShK6eE1WOjHtv9GHGQZuzHJbQkjcEaRjPSpBn6itI7yXc3Q=="
+  },
+  "checked": "2026-12-20",
+  "license": "MIT",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Props and attribute generation for precompiled styles, including Astryx components."
+  },
+  "source": "Independent implementation from the public API, consumer behavior and differential tests against pinned packages.",
+  "changes": [
+    "Use vstyleq for the runtime merge.",
+    "Provide the precompiled runtime separately from compiler macros."
+  ],
+  "caller": {
+    "revision": "26bd2561fa4757aaf6fd3e34a03939c6c44dc8e1",
+    "path": "Astryx precompiled styles in layout, text and buttons"
+  }
+}

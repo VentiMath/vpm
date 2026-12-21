@@ -323,6 +323,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vfirebase-firestore-types](packages/vfirebase-firestore-types) | @firebase/firestore-types 3.0.5 and 3.0.3 | Live query rows, nullable document reads, typed registration transactions and tag preference batches. Shared typed app and checked merge options. [Checks](scripts/firebase-client-conformance) · [Measurements](packages/vfirebase-firestore-types/bench/README.md) |
 | [vfirebase-logger](packages/vfirebase-logger) | @firebase/logger 0.5.2 | Firebase client logging without a runtime dependency. Suppressed diagnostics skip object serialization. Shared settings do not keep clients alive. Checked against 0.5.0 and 0.5.2, including Firebase app and compat in Chrome. [Checks](scripts/firebase-logger-conformance) · [Benchmarks](packages/vfirebase-logger/bench/results/README.md) |
 | [vstyleq](packages/vstyleq) | styleq 0.2.1 | Combines compiled class names and inline values. Respects edits to reused inputs, ignores inherited properties and detects circular arrays. [16,000 comparisons](scripts/styleq-conformance) · [Measurements](packages/vstyleq/bench/results/README.md) |
+| [vstylex](packages/vstylex) | @stylexjs/stylex 0.18.3 and 0.19.2 | Runtime props for precompiled Astryx components, backed by vstyleq. Includes HTML attribute generation. [Component checks](scripts/stylex-conformance) · [Measurements](packages/vstylex/bench/results/README.md) |
 | [vcapacitor-app](packages/vcapacitor-app) | @capacitor/app 8.1.1 and 9.0.2 | Preserves native launch URLs and events. Observes browser visibility only while subscribed. [App link checks](scripts/capacitor-app-conformance) · [Measurements](packages/vcapacitor-app/bench/results/README.md) |
 | [vcapacitor-core](packages/vcapacitor-core) | @capacitor/core 8.2.0 and 9.2.0 | Mobile platform checks and plugin calls. Coalesces web loads, shares duplicate registrations and cleans up native listeners once. [Shell simulations](scripts/capacitor-core-conformance) · [Measurements](packages/vcapacitor-core/bench/results/README.md). |
 | [vkeycode](packages/vkeycode) | keycode 2.2.1 | Messenger keyboard shortcuts. All 100 numeric names and 121 spellings verified. Handles key-only Escape, respects IME composition and never resolves inherited object members. [Measurements](packages/vkeycode/bench/results/README.md). |
@@ -533,9 +534,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 209 Node runtime packages' public declarations compile
+recorded by the tests. All 210 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **308 packages**, including seven declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **309 packages**, including seven declaration-only packages and
 browser packages `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,
