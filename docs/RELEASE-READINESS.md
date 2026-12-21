@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 20, 2026 the workspace has **314 package folders**. GitHub has
+As of December 20, 2026 the workspace has **315 package folders**. GitHub has
 **32 release families** with 72 published revisions and archives for **103 distinct
-package folders**. The other 211 folders have no published archive. Each family
+package folders**. The other 212 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -120,7 +120,8 @@ entries blurred those boundaries.
 
 | Group | Current state | What stands between it and app use |
 | --- | --- | --- |
-| `vutil-deprecate` | Unpublished. [Verified](../scripts/util-deprecate-conformance) the selector parser used by Tailwind Typography and browser warnings. | Adopt through the selector parser or the frontend build. |
+| `vpostcss-selector-parser` | Unpublished. The [Typography checks](../scripts/postcss-selector-parser-conformance) cover the Help Center and documentation stylesheet. | Scope any replacement to Typography. Other tooling may require the full parser API. |
+| `vutil-deprecate` | Unpublished. [Verified](../scripts/util-deprecate-conformance) legacy selector warnings and browser behavior. | The VPM selector parser eliminates this dependency. Check remaining stream callers separately. |
 | `vlucide-react` | [Published 1.94.0](INSTALLATION.md#line-icons-and-the-astryx-neutral-theme). Verified the 64 direct names and all 26 Astryx slots. | Check the full site build and visual fit during adoption. |
 | `vmui-icons-material` | [Published 9.6.0](INSTALLATION.md#material-icons). All 30 icons used by the application passed the [app and browser checks](../scripts/mui-icons-material-conformance). | Switch the 84 direct imports and review the original drawings in the app before adoption. |
 | `vmui-x-date-pickers` | [Published 9.20.0](INSTALLATION.md#material-lab-and-date-pickers) for event date and time fields, note reminders and the local en-US adapter. | Switch the provider and fields together, then check keyboard entry and reminder actions in the app. |

@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "postcss-selector-parser",
+    "version": "7.2.1",
+    "repository": "https://github.com/postcss/postcss-selector-parser",
+    "checked": "2026-12-20"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Lossless synchronous selector parsing, inspection, removal, prepend and serialization for Tailwind Typography 0.5.16 and 0.5.20. No asynchronous processors, PostCSS rule mutation or general-purpose selector editing."
+  },
+  "changes": [
+    "Scan original text directly, preserving escape spelling and treating attribute strings and pseudo arguments as delimited contexts.",
+    "Use parent links when parsing nested branches and an explicit traversal stack for serialization. Limit nesting to 256 by default and support an optional input length limit.",
+    "Move nodes between selectors without duplicate ownership. No legacy warning or escape package is loaded."
+  ],
+  "caller": {
+    "revision": "70f97bab6add13c9776268dedc1b90356871d515",
+    "scope": "VentiMath src/styles/index.css loads @tailwindcss/typography 0.5.16 with postcss-selector-parser 6.0.10. Help Center and documentation use prose, prose-sm and dark:prose-invert."
+  },
+  "references": [
+    "https://www.npmjs.com/package/postcss-selector-parser/v/7.2.1",
+    "https://www.npmjs.com/package/postcss-selector-parser/v/6.0.10",
+    "https://github.com/tailwindlabs/tailwindcss-typography"
+  ]
+}

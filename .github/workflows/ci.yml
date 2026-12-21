@@ -147,6 +147,12 @@ jobs:
           NODE_ENV=development node scripts/mui-icons-material-conformance/contract.cjs
           node scripts/mui-icons-material-conformance/browser.cjs
           node scripts/mui-material-conformance/archives.cjs --icons
+      - run: npm --prefix scripts/postcss-selector-parser-conformance ci --ignore-scripts --no-audit --no-fund
+      - name: Tailwind Typography selector parsing on node
+        run: |
+          node --test packages/vpostcss-selector-parser/test/*.test.cjs
+          node scripts/postcss-selector-parser-conformance/contract.cjs
+          node scripts/postcss-selector-parser-conformance/archives.cjs
       - run: npm --prefix scripts/util-deprecate-conformance ci --ignore-scripts --no-audit --no-fund
       - name: Tailwind prose styles and deprecation warnings on node
         run: |
@@ -1659,6 +1665,11 @@ jobs:
           bun test packages/vmui-icons-material/test/*.test.cjs
           NODE_ENV=production bun scripts/mui-icons-material-conformance/contract.cjs
           NODE_ENV=development bun scripts/mui-icons-material-conformance/contract.cjs
+      - run: npm --prefix scripts/postcss-selector-parser-conformance ci --ignore-scripts --no-audit --no-fund
+      - name: Tailwind Typography selector parsing on bun
+        run: |
+          bun test packages/vpostcss-selector-parser/test/*.test.cjs
+          bun scripts/postcss-selector-parser-conformance/contract.cjs
       - run: npm --prefix scripts/util-deprecate-conformance ci --ignore-scripts --no-audit --no-fund
       - name: Tailwind prose styles and deprecation warnings on bun
         run: |
