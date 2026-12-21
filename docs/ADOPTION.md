@@ -7,6 +7,12 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## December 21 VLX
+
+Site and Functions at `0016f83a` both pin VLX 0.3.8. [VLX 0.3.9](INSTALLATION.md#vlx-math-rendering)
+adds Fraktur and related algebra notation. Update both pins and the sibling
+`vresvg` URL in Functions together. The application upgrade is tracked separately.
+
 ## December 20 Firebase clients
 
 At `9d3feb22` the traveler upload uses modular Firebase Storage. The

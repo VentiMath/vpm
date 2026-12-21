@@ -6,14 +6,8 @@ and problem pictures. One layout produces SVG, accessible MathML and browser
 HTML; a Node entry composes complete pages and exports PNGs. There is no engine
 selector or KaTeX/MathJax fallback.
 
-**Adopted in VentiMath frontend source.** Application main `e14f4023` pins 0.2.3
-and imports the shared `vlx/react` components. Deployed-version verification is
-separate; see the [adoption record](../../docs/ADOPTION.md).
-Application PR #455 verifies 0.3.2 on the frontend and in Functions, with passing
-site/Functions suites and a 1,260-statement comparison. The combined Node
-HTML-plus-PNG workload is 1.92× slower than 0.2.3 in that report; its cause has
-not been isolated. The PR remains open. See
-[current branch evidence](../../docs/ADOPTION.md#vlx-032-application-verification).
+VentiMath uses VLX for the site and for problem pictures in Functions.
+See the [adoption record](../../docs/ADOPTION.md) for the versions in use.
 
 In the supplied November 3 production
 snapshot, all **99,184 formulas accepted by the app's KaTeX 0.16.38 baseline**
@@ -31,8 +25,15 @@ equivalence, all possible TeX or a completed application deployment. See the
 Install the public release with no dependency overrides:
 
 ```sh
-bun add vlx@https://github.com/VentiMath/vpm/releases/download/vlx-0.3.8/vlx-0.3.8.tgz
+bun add vlx@https://github.com/VentiMath/vpm/releases/download/vlx-0.3.9/vlx-0.3.9.tgz
 ```
+
+**0.3.9** adds Fraktur letters. Use `\mathfrak p_i` to style only the base,
+`A_\mathfrak p` to style the subscript, or `\mathfrak{pq}` for a group.
+All 52 letters use the same outlines and metrics as their Unicode equivalents.
+MathML carries the corresponding characters, including ℭ, ℌ, ℑ, ℜ and ℨ.
+Copying a whole formula retains the original TeX. The same release supports
+`\bgroup\restriction_{K}\egroup`, `\twoheadrightarrow` and `\trianglelefteq`.
 
 **0.3.8** restores mounted formulas after a renderer retry. It also corrects
 unary signs after punctuation, row spacing, display fractions, macro boundaries

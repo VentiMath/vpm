@@ -20,7 +20,7 @@ const output=process.env.VLX_BROWSER_OUTPUT; if(output)fs.mkdirSync(output,{recu
  const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++sequence,timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout '+method))},20000);pending.set(id,{resolve,reject,timer});socket.send(JSON.stringify({id,method,params}))});
  const evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});assert.equal(r.exceptionDetails,undefined,JSON.stringify(r.exceptionDetails));return r.result.value};
  await send('Runtime.enable');await send('Page.enable');await send('Accessibility.enable');await send('Emulation.setDeviceMetricsOverride',{width:1000,height:900,deviceScaleFactor:1,mobile:false});const loadedPromise=new Promise(r=>{loaded=r});await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port});await loadedPromise;await evaluate('(async()=>{for(let i=0;i<100;i++){if(window.ready)return true;await new Promise(r=>setTimeout(r,10));}throw Error("Bundle did not load: "+location.href)})()');
- const cases=[...require('./corpus.cjs'),...require('./production-corpus.cjs'),...require('./extended-corpus.cjs')];
+ const cases=[...require('./corpus.cjs'),...require('./production-corpus.cjs'),...require('./extended-corpus.cjs'),...require('./napkin-corpus.cjs')];
  await evaluate(`window.cases=${JSON.stringify(cases)};document.getElementById('fixture').innerHTML=cases.map(([name,tex],i)=>'<section id="case-'+i+'"><h2>'+name+'</h2>'+vlx.renderMath(tex,{display:true}).html+'</section>').join('');true`);
  const read=()=>evaluate(`(()=>({bodyWidth:document.body.scrollWidth,viewport:innerWidth,items:[...document.querySelectorAll('.vlx-math')].map(e=>{const s=e.querySelector('svg'),g=s.querySelector('g'),b=(${require('./ink-bounds.cjs').toString()})(s),v=s.viewBox.baseVal;return {width:e.clientWidth,scroll:e.scrollWidth,font:getComputedStyle(e).fontSize,color:getComputedStyle(s.querySelector('path,rect,ellipse')||g).fill,svgWidth:s.getBoundingClientRect().width,overflow:b.x<-.01||b.y<-.01||b.x+b.width>v.width+.01||b.y+b.height>v.height+.01}})}))()`);
  await evaluate('window.stop=observeMath(document.getElementById("fixture"));true');const light=await read();await evaluate('document.body.className="dark";true');const dark=await read();await evaluate('document.body.style.fontSize="40px";true');const zoom=await read();
@@ -35,10 +35,12 @@ const output=process.env.VLX_BROWSER_OUTPUT; if(output)fs.mkdirSync(output,{recu
  const findMath=visible.filter(n=>n.role?.value==='MathMLMath'),byId=new Map(ax.nodes.map(n=>[n.nodeId,n]));
  const descendants=id=>{const n=byId.get(id);return n?[n,...(n.childIds||[]).flatMap(descendants)]:[]};
  assert.ok(!descendants(findMath[cases.findIndex(c=>c[0]==='phantom')].nodeId).some(n=>!n.ignored&&n.name?.value==='1234'),'Invisible phantom content is not announced');
+ const fraktur=descendants(findMath[cases.findIndex(c=>c[0]==='fraktur group')].nodeId);
+ assert.equal(fraktur.filter(n=>!n.ignored&&n.role?.value==='StaticText').map(n=>n.name?.value).join(''),'ℭℌℑℜℨ𝔭𝔮','Fraktur letters retain their identities in the accessibility tree');
  const fraction=descendants(findMath[0].nodeId).find(n=>n.role?.value==='MathMLFraction');
  const values=fraction.childIds.map(id=>descendants(id).filter(n=>!n.ignored&&n.role?.value==='StaticText').map(n=>n.name?.value).join(''));
  assert.deepEqual(values,['3','7'],'Numerator and denominator preserve reading order');
- const checks=[cases.length+' formulas expose one MathML root each','fraction/root/script/limit/table accessibility structure','phantom content and decorative SVG excluded','light/dark themes','inherited 200% text enlargement','unclipped formula outlines'];
+ const checks=[cases.length+' formulas expose one MathML root each','Fraktur characters in reading order','fraction/root/script/limit/table accessibility structure','phantom content and decorative SVG excluded','light/dark themes','inherited 200% text enlargement','unclipped formula outlines'];
  const screenshot=async name=>{if(output){const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true});fs.writeFileSync(path.join(output,name+'.png'),Buffer.from(shot.data,'base64'));}};
  await evaluate('document.body.style.fontSize="20px";true');
  for(const theme of ['light','dark']){await evaluate('document.body.className='+JSON.stringify(theme==='dark'?'dark':'')+';true');await screenshot(theme);}

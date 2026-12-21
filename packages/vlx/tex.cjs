@@ -3,19 +3,19 @@ const {VlxError}=require('./source.cjs');
 const symbols={alpha:'α',beta:'β',gamma:'γ',delta:'δ',epsilon:'ϵ',varepsilon:'ε',zeta:'ζ',eta:'η',theta:'θ',vartheta:'ϑ',iota:'ι',kappa:'κ',lambda:'λ',mu:'μ',nu:'ν',xi:'ξ',pi:'π',rho:'ρ',sigma:'σ',tau:'τ',upsilon:'υ',phi:'ϕ',varphi:'φ',chi:'χ',psi:'ψ',omega:'ω',Gamma:'Γ',Delta:'Δ',Theta:'Θ',Lambda:'Λ',Xi:'Ξ',Pi:'Π',Sigma:'Σ',Phi:'Φ',Psi:'Ψ',Omega:'Ω',times:'×',div:'÷',pm:'±',mp:'∓',cdot:'⋅',circ:'∘',infty:'∞',le:'≤',leq:'≤',ge:'≥',geq:'≥',ne:'≠',neq:'≠',approx:'≈',equiv:'≡',in:'∈',notin:'∉',subset:'⊂',subseteq:'⊆',supset:'⊃',supseteq:'⊇',cup:'∪',cap:'∩',intersect:'∩',emptyset:'∅',forall:'∀',exists:'∃',neg:'¬',land:'∧',lor:'∨',to:'→',rightarrow:'→',leftarrow:'←',leftrightarrow:'↔',Rightarrow:'⇒',Leftarrow:'⇐',Leftrightarrow:'⇔',ldots:'…',cdots:'⋯',vdots:'⋮',ddots:'⋱',partial:'∂',nabla:'∇',angle:'∠',perp:'⊥',parallel:'∥',prime:'′',langle:'⟨',rangle:'⟩',lceil:'⌈',rceil:'⌉',lfloor:'⌊',rfloor:'⌋',vert:'|',Vert:'‖'};
 Object.assign(symbols,{cong:'≅',sim:'∼',simeq:'≃',nmid:'∤',nparallel:'∦',leqslant:'⩽',geqslant:'⩾',nsim:'≁',ncong:'≇',dots:'…',triangle:'△',ell:'ℓ',leqq:'≦',geqq:'≧',colon:':',bullet:'•',varnothing:'∅',mapsto:'↦',iff:'⇔',Longrightarrow:'⟹',Longleftrightarrow:'⟺',lnot:'¬',mid:'∣',subsetneq:'⊊',setminus:'∖','|':'‖'});
 Object.assign(symbols,{o:'ø',O:'Ø',yen:'¥',S:'§',blacksquare:'■',Im:'ℑ',Re:'ℜ',odot:'⊙',star:'⋆',diamond:'⋄',bigtriangleup:'△',otimes:'⊗',oplus:'⊕',square:'□',Box:'□',Diamond:'◇',blacklozenge:'⧫',diamondsuit:'♢',heartsuit:'♡',measuredangle:'∡',bot:'⊥',top:'⊤',dagger:'†',longrightarrow:'⟶',longleftarrow:'⟵',longmapsto:'⟼',backslash:'\\',wedge:'∧',vee:'∨',ast:'∗',bigcirc:'◯',bigstar:'★',boxdot:'⊡',vdash:'⊢',ni:'∋',varDelta:'Δ',lt:'<',gt:'>',natural:'♮',sharp:'♯',flat:'♭',downarrow:'↓',uparrow:'↑',frown:'⌢',dotsc:'…',dotsb:'⋯',lbrace:'{',rbrace:'}',lbrack:'[',rbrack:']',lvert:'|',rvert:'|',lVert:'‖',rVert:'‖'});
+Object.assign(symbols,{restriction:'↾',twoheadrightarrow:'↠',trianglelefteq:'⊴',ll:'≪',gg:'≫',propto:'∝'});
 // Prefer dedicated negated glyphs; other single symbols use an explicit strike.
-Object.assign(symbols,{ll:'≪',gg:'≫',propto:'∝'});
 const negated={'=':'≠','∼':'≁','≃':'≄','≅':'≇','≈':'≉','≡':'≢','∈':'∉','∣':'∤','∥':'∦','≤':'≰','≥':'≱','<':'≮','>':'≯','⊂':'⊄','⊃':'⊅','⊆':'⊈','⊇':'⊉','→':'↛','←':'↚','↔':'↮','⇒':'⇏','⇐':'⇍','⇔':'⇎'};
-const fonts={mathrm:'normal',mathit:'italic',mathbf:'bold',mathbb:'double-struck',mathcal:'calligraphic',mathscr:'script',mathsf:'sans-serif',mathtt:'monospace'};
+const fonts={mathrm:'normal',mathit:'italic',mathbf:'bold',mathbb:'double-struck',mathfrak:'fraktur',mathcal:'calligraphic',mathscr:'script',mathsf:'sans-serif',mathtt:'monospace'};
 const functions='sin cos tan sec csc cot sinh cosh tanh log ln exp min max lim limsup liminf sup inf gcd det deg ker arg dim arcsin arccos arctan'.split(' ');
 const decorations='dot boxed underline overline overarc arc overgroup bar vec tilde widetilde cancel overrightarrow overleftarrow overleftrightarrow hat widehat underbrace overbrace'.split(' ');
-const classify=c=>/[:≪≫∝=<>≤≥≠≈≡∈∉⊂⊆⊃⊇→←↔⇒⇐⇔⊥∥≅∼≃∣∤∦⩽⩾≁≄≇≉≢≰≱≮≯⊄⊅⊈⊉↛↚↮⇏⇍⇎≦≧↦⟹⟺⊊⊢∋⟶⟵⟼]/u.test(c)?'rel':/[+−×÷±∓⋅∪∩∧∨⊙⋆⋄△⊗⊕⊡◯∗∖∘]/u.test(c)?'bin':/[([{⟨⌈⌊]/u.test(c)?'open':/[)\]}⟩⌉⌋]/u.test(c)?'close':/[,;:]/.test(c)?'punct':'ord';
+const classify=c=>/[:≪≫∝=<>≤≥≠≈≡∈∉⊂⊆⊃⊇→←↔⇒⇐⇔⊥∥≅∼≃∣∤∦⩽⩾≁≄≇≉≢≰≱≮≯⊄⊅⊈⊉↛↚↮⇏⇍⇎≦≧↦⟹⟺⊊⊢∋⟶⟵⟼↾↠⊴]/u.test(c)?'rel':/[+−×÷±∓⋅∪∩∧∨⊙⋆⋄△⊗⊕⊡◯∗∖∘]/u.test(c)?'bin':/[([{⟨⌈⌊]/u.test(c)?'open':/[)\]}⟩⌉⌋]/u.test(c)?'close':/[,;:]/.test(c)?'punct':'ord';
 function parseMath(source,options={}){
  if(typeof source!=='string')throw new TypeError('TeX must be a string');
  if(source.length>16384)throw new VlxError('LIMIT','At most 16384 TeX characters are supported');
  // Reject damaged string escapes before whitespace handling can hide them.
  if(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(source))throw new VlxError('TEX','Unexpected control character in TeX');
- source=require('./macros.cjs').expand(source,new Set([...(options.equations?['label','ref','eqref','notag','nonumber']:[]),...Object.keys(symbols),...Object.keys(fonts),...functions,...decorations,...'newline mathbin mathrel mathord mathopen mathclose mathpunct mathinner cal Bbb textrm textcircled cfrac choose stackrel overset underset rule boldsymbol char Im Re bigoplus bigotimes not phantom hphantom vphantom binom dbinom tbinom textit textsl textbf texttt textsc emph vspace pmod bmod mod implies bigwedge bigvee bigcup bigcap iint iiint tt rm bf it displaystyle textstyle scriptstyle scriptscriptstyle multicolumn over tag hspace makebox limits nolimits big bigl bigr bigm Big Bigl Bigr Bigm bigg biggl biggr biggm Bigg Biggl Biggr Biggm substack frac dfrac tfrac sqrt left middle right begin end text mbox operatorname mathrm mathit mathbf mathbb boxed underline overline overarc arc color textcolor enclose sum prod int sin cos tan log ln exp min max lim arcsin arccos arctan quad qquad'.split(' ')]));
+ source=require('./macros.cjs').expand(source,new Set([...(options.equations?['label','ref','eqref','notag','nonumber']:[]),...Object.keys(symbols),...Object.keys(fonts),...functions,...decorations,...'bgroup egroup newline mathbin mathrel mathord mathopen mathclose mathpunct mathinner cal Bbb textrm textcircled cfrac choose stackrel overset underset rule boldsymbol char Im Re bigoplus bigotimes not phantom hphantom vphantom binom dbinom tbinom textit textsl textbf texttt textsc emph vspace pmod bmod mod implies bigwedge bigvee bigcup bigcap iint iiint tt rm bf it displaystyle textstyle scriptstyle scriptscriptstyle multicolumn over tag hspace makebox limits nolimits big bigl bigr bigm Big Bigl Bigr Bigm bigg biggl biggr biggm Bigg Biggl Biggr Biggm substack frac dfrac tfrac sqrt left middle right begin end text mbox operatorname mathrm mathit mathbf mathbb boxed underline overline overarc arc color textcolor enclose sum prod int sin cos tan log ln exp min max lim arcsin arccos arctan quad qquad'.split(' ')]));
  let i=0,count=0,depth=0,activeStop=()=>false;
  const fail=message=>{throw new VlxError('TEX',message,{start:i})};
  const node=value=>{if(++count>4096)throw new VlxError('LIMIT','Expression has too many nodes');return value};
@@ -86,6 +86,13 @@ function parseMath(source,options={}){
    if(command==='\\'||command==='newline'){const gap=bracket();return node({kind:'linebreak',gap:gap===undefined?0:dimension(gap)});}
    if(/^[\s]$/.test(command))return node({kind:'space',width:.333});
    if(/^math(?:bin|rel|ord|open|close|punct|inner)$/.test(command))return node({kind:'class',class:command.slice(4),body:group()});
+   if(command==='bgroup'){
+    const close=()=>source.startsWith('\\egroup',i)&&!/[a-zA-Z]/.test(source[i+7]||'');
+    const body=row(close);
+    if(!close())fail('Unclosed \\bgroup');
+    i+=7;return body;
+   }
+   if(command==='egroup')fail('Unexpected \\egroup');
    if(command==='rule'){const raise=bracket(),width=dimension(raw()),height=dimension(raw());if(width<0||height<0)fail('Rule dimensions must be nonnegative');return node({kind:'rule',width,height,raise:raise===undefined?0:dimension(raise)});}
    if(command==='stackrel'||command==='overset'||command==='underset'){const mark=group(),body=group();return node({kind:'stack',mark,body,under:command==='underset',class:command==='stackrel'?'rel':body.class});}
    if(command==='textcircled')return node({kind:'decoration',style:'circle',body:textGroup()});

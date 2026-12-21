@@ -39,6 +39,8 @@ test('partial copies retain mathematical structure and omit unselected siblings'
   ['\\binom{n}{2}+9',1,3,'\\binom{n}{2}'],['\\left(x^2+1\\right)+9',1,3,'\\left(x^2\\right)'],
   ['\\text{50\\% off}+9',0,3,'\\text{50}\\text{\\%}'],['\\textbf{cost}+9',0,2,'\\textbf{co}'],
   ['\\overline{AB}+9',0,1,'\\overline{A}'],['\\not\\leqslant+9',0,1,'\\not ⩽'],
+  ['\\mathfrak{pqR}+1',1,3,'\\mathfrak{qR}'],['A_\\mathfrak p+1',0,2,'A_{\\mathfrak{p}}'],
+  ['\\mathfrak p_i+1',0,2,'{\\mathfrak{p}}_i'],
   ['\\mathbb{R}^2+9',0,2,'{\\mathbb{ℝ}}^2'],
   ['\\begin{matrix}a&b\\\\c&d\\end{matrix}+9',0,3,'\\begin{matrix}a&b\\\\c&\\end{matrix}'],
  ];

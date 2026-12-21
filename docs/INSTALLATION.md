@@ -500,11 +500,11 @@ node scripts/check-dnd-release.cjs /absolute/path/to/output --published
 ## VLX math rendering
 
 **VentiLaTeX (VLX)**, pronounced **“Vee Ell Ex,”** is VentiMath's independent math
-renderer. The [VLX release](https://github.com/VentiMath/vpm/releases/tag/vlx-0.3.8)
+renderer. The [VLX release](https://github.com/VentiMath/vpm/releases/tag/vlx-0.3.9)
 provides its `vlx` package for frontend math and backend pictures:
 
 ```sh
-bun add vlx@https://github.com/VentiMath/vpm/releases/download/vlx-0.3.8/vlx-0.3.8.tgz
+bun add vlx@https://github.com/VentiMath/vpm/releases/download/vlx-0.3.9/vlx-0.3.9.tgz
 ```
 
 Import browser rendering from `vlx` and its optional DOM lifecycle from `vlx/dom`.
@@ -545,7 +545,10 @@ complete visual acceptance. **0.2.3** typesets bounded `itemize`/`enumerate`
 lists in problem pictures and preserves apostrophes/closing quotes across inline
 math boundaries. These are presentation fixes; source records are unchanged.
 
-Application-side confirmation reports VLX 0.3.6 deployed at `fa274faf`; native resvg is removed.
+**0.3.9** adds `\mathfrak`, grouped restrictions, `\twoheadrightarrow` and
+`\trianglelefteq` to inline and display formulas, native React and problem pictures.
+The TeX input and rendering APIs are unchanged.
+
 **0.3.8** lets mounted math recover when `preloadMath()` succeeds after a failed
 renderer download. It also corrects sign spacing, row gaps, display fractions,
 aligned equations and macro boundaries.
@@ -563,9 +566,8 @@ An npm registry mirror is planned for the same implementation and versioned API,
 including its licenses and provenance. GitHub Release archives remain the current
 installation source; the npm mirror has not been published.
 
-VLX is an original API, so **0.3.8 is its own version**, not a claim of KaTeX or
-MathJax version compatibility. The app must adapt its rendering calls rather than
-aliasing those packages to VLX. Keep existing legacy source normalization, list
+VLX versions track its own API. Use its rendering functions directly.
+Keep existing legacy source normalization, list
 handling, figure descriptions and text-on-error behavior. See the
 [React integration example and accessibility checks](../packages/vlx/ACCESSIBILITY.md).
 
@@ -574,13 +576,13 @@ Commit the app's package.json and bun.lock together and use
 it does not change or deploy the application. Actual reader/browser acceptance
 remains recorded separately from the automated Chrome checks.
 
-The release includes `vlx-0.3.8.tgz`, `vresvg-2.6.2.tgz`, `vpngjs-7.0.0.tgz`,
+The release includes `vlx-0.3.9.tgz`, `vresvg-2.6.2.tgz`, `vpngjs-7.0.0.tgz`,
 `consumer-package.json`, `release-manifest.json` and `SHA256SUMS`. The manifest
 records the committed source and exact archive/source hashes. Assets are
 immutable; revisions get new tags and URLs.
 
 ```sh
-node scripts/pack-vlx-release.cjs --ref COMMIT_SHA --tag vlx-0.3.8 --out /absolute/path/to/empty-output
+node scripts/pack-vlx-release.cjs --ref COMMIT_SHA --tag vlx-0.3.9 --out /absolute/path/to/empty-output
 node scripts/check-vlx-release.cjs /absolute/path/to/output
 # After publication:
 node scripts/check-vlx-release.cjs /absolute/path/to/output --published
@@ -1017,13 +1019,13 @@ upstream `@resvg/resvg-js`; it contains no native resvg addon or platform binari
 The version 2.6.2 identifies the API baseline, not reused upstream implementation.
 
 For the Functions problem-picture and handwritten-page cutover together, use
-these two packages from [VLX 0.3.8](https://github.com/VentiMath/vpm/releases/tag/vlx-0.3.8):
+these two packages from [VLX 0.3.9](https://github.com/VentiMath/vpm/releases/tag/vlx-0.3.9):
 
 ```json
 {
   "dependencies": {
-    "vlx": "https://github.com/VentiMath/vpm/releases/download/vlx-0.3.8/vlx-0.3.8.tgz",
-    "vresvg": "https://github.com/VentiMath/vpm/releases/download/vlx-0.3.8/vresvg-2.6.2.tgz"
+    "vlx": "https://github.com/VentiMath/vpm/releases/download/vlx-0.3.9/vlx-0.3.9.tgz",
+    "vresvg": "https://github.com/VentiMath/vpm/releases/download/vlx-0.3.9/vresvg-2.6.2.tgz"
   }
 }
 ```

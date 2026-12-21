@@ -17,6 +17,7 @@ let server,child,socket,loaded,denyGlyph=false,sequence=0;const pending=new Map(
  const evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});assert.equal(r.exceptionDetails,undefined,JSON.stringify(r.exceptionDetails));return r.result.value;};
  await send('Page.enable');await send('Accessibility.enable');
  const wait=condition=>evaluate(`(async()=>{for(let i=0;i<300;i++){if(${condition})return true;await new Promise(r=>setTimeout(r,20));}throw Error('Timed out');})()`);
+ let layouts=0;
  for(const mode of ['lazy','preloaded','unavailable']){
  denyGlyph=mode==='unavailable';
  requests.length=0;await send('Network.enable');await send('Network.setCacheDisabled',{cacheDisabled:true});
@@ -55,7 +56,7 @@ let server,child,socket,loaded,denyGlyph=false,sequence=0;const pending=new Map(
  if(mode==='preloaded')for(const display of [false,true]){
   await evaluate(`window.mountCases(${display});true`);
   const state=await evaluate(`(()=>({count:document.querySelectorAll('math').length,expected:window.cases.length,writes:window.htmlWrites,slanted:getComputedStyle(document.querySelector('.vlx-slanted')).fontStyle,overflow:[...document.querySelectorAll('.vlx-math svg')].some(s=>{const g=s.querySelector('g'),b=(${require('./ink-bounds.cjs').toString()})(s),v=s.viewBox.baseVal;return b.x<-.01||b.y<-.01||b.x+b.width>v.width+.01||b.y+b.height>v.height+.01})}))()`);
-  assert.equal(state.count,state.expected);assert.equal(state.writes,0);assert.equal(state.slanted,'oblique');assert.equal(state.overflow,false,'Native SVG bounds');
+  assert.equal(state.count,state.expected);layouts+=state.count;assert.equal(state.writes,0);assert.equal(state.slanted,'oblique');assert.equal(state.overflow,false,'Native SVG bounds');
   const degree=await evaluate(`(()=>{const i=window.cases.findIndex(c=>c[0]==='indexed root after coefficient'),root=document.querySelector('[data-fixture="'+i+'"]'),stroke=root.querySelector('svg path[stroke]'),children=[...stroke.parentElement.children],index=children.at(-1).getBoundingClientRect(),body=children.at(-2).getBoundingClientRect(),hook=stroke.getBoundingClientRect();return {inside:index.left>hook.left&&index.right<body.left,raised:index.bottom<hook.top+hook.height*.5,root:root.querySelectorAll('mroot').length};})()`);
   assert.deepEqual(degree,{inside:true,raised:true,root:1},'Degree belongs over the radical hook, not beside the previous coefficient');
   const ax=await send('Accessibility.getFullAXTree'),visible=ax.nodes.filter(node=>!node.ignored);
@@ -77,5 +78,5 @@ let server,child,socket,loaded,denyGlyph=false,sequence=0;const pending=new Map(
  assert.equal(await evaluate('document.querySelector("a").getAttribute("href").slice(1)'),equationId,'Label target survives renumbering');
  await evaluate('window.unmountMath();true');await wait('!document.getElementById("root").hasChildNodes()');
  }
- console.log('Chrome React: zero HTML writes from initial mounts through changed/unchanged updates under Trusted Types; stable focus/scroll, 132 native formula layouts including indexed-root degree geometry and Unicode, MathML accessibility, oblique/forced-color styles, lazy loading, error boundaries and unmount pass.');
+ console.log('Chrome React: zero HTML writes from initial mounts through changed/unchanged updates under Trusted Types; stable focus/scroll, '+layouts+' native formula layouts including indexed-root degree geometry and Unicode, MathML accessibility, oblique/forced-color styles, lazy loading, error boundaries and unmount pass.');
 }finally{for(const p of pending.values())clearTimeout(p.timer);socket?.close();if(child&&child.exitCode===null){const ended=new Promise(r=>child.once('exit',r));child.kill();await ended;}await new Promise(r=>server?server.close(r):r());fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:100});}})().catch(e=>{console.error(e);process.exitCode=1});

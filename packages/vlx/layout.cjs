@@ -1,5 +1,5 @@
 'use strict';
-const {paths,variants:glyphs}=require('./font/glyphs.json');
+const {paths,variants:glyphs,fraktur}=require('./font/glyphs.json');
 const {typography}=require('./typography.cjs');
 const {VlxError}=require('./source.cjs');
 function createLayout({element:E,text:T,group:G,start:S,append:A,glyph:selectable,semantic}){
@@ -60,9 +60,12 @@ function layoutInner(ast,options={}){
     return box(1,.57,.07,selectable?selectable(ink,options.selectionText||ast.text,1,.57,.07):ink,E('mo',null,T(ast.text)));
    }
    const style=font||((/^[a-zA-Zα-ωϕϵϑς]$/u.test(ast.text))?'italic':'normal');
-   const b=glyph(ast.text,ast.large&&display&&!bold?'-largeop':weight(style),options.selectionText||ast.text);
+   // Keep source letters on the selection layer. MathML and the visible
+   // outline use the same Unicode character, even without mathvariant support.
+   const letter=style==='fraktur'?fraktur[ast.text]||ast.text:ast.text;
+   const b=glyph(letter,ast.large&&display&&!bold?'-largeop':weight(style),options.selectionText||ast.text);
    const identifier=ast.class==='ord'&&/^[\p{L}]$/u.test(ast.text);
-   b.mml=E(identifier?'mi':'mo',bold?{mathvariant:weight(style)}:null,T(ast.text));
+   b.mml=E(identifier?'mi':'mo',bold?{mathvariant:weight(style)}:null,T(letter));
    if(ast.padding)return box(b.w+2*ast.padding,b.h,b.d,move(b,ast.padding),E('mrow',null,E('mspace',{width:ast.padding+'em'}),b.mml,E('mspace',{width:ast.padding+'em'})));
    return b;
   }
@@ -95,7 +98,7 @@ function layoutInner(ast,options={}){
    return box(w,ast.under?b.h:-y+mark.h*scale,ast.under?y+mark.d*scale:b.d,[move(b,(w-b.w)/2),move(mark,(w-mark.w*scale)/2,y,scale)],E(ast.under?'munder':'mover',null,b.mml,mark.mml));
   }
   case 'font':{
-   const variants={mathit:'italic',mathbf:'bold',mathrm:'normal',mathbb:'double-struck',mathcal:'-tex-calligraphic',mathscr:'script',mathsf:'sans-serif',mathtt:'monospace'};
+   const variants={mathit:'italic',mathbf:'bold',mathrm:'normal',mathbb:'double-struck',mathfrak:'fraktur',mathcal:'-tex-calligraphic',mathscr:'script',mathsf:'sans-serif',mathtt:'monospace'};
    let body=ast.body;
    if(ast.font==='mathbb'){
     const map={R:'ℝ',Z:'ℤ',N:'ℕ',Q:'ℚ',C:'ℂ',P:'ℙ',H:'ℍ'};

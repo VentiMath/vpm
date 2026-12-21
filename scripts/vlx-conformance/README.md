@@ -54,6 +54,30 @@ without Node dependencies, then explicitly installs the optional native rasteriz
 and renders expression and problem PNGs. Release packaging must pin sibling VPM
 archives in dependency metadata, as with other VPM releases.
 
+## Fraktur and restrictions (0.3.9)
+
+The December 21 Napkin audit is a **selected set of 1,983 occurrences**.
+VLX 0.3.8 rejected 951 first on `\mathfrak` across 69 sections. All 951 now
+render (825 inline, 126 display, 504 distinct TeX/display pairs). Grouped
+restrictions, two-headed arrows and the normal subgroup relation also recovered
+63 other occurrences. The 272 prior successes had identical output, including
+HTML and geometry. The remaining 697 rows still report unsupported input.
+These counts describe the supplied audit, not the whole book or a deployment.
+
+With the local audit and the extracted 0.3.8 package available, run
+
+```sh
+node scripts/vlx-conformance/audit-fraktur.cjs AUDIT_JSON VLX_038_DIRECTORY
+bun scripts/vlx-conformance/audit-fraktur.cjs AUDIT_JSON VLX_038_DIRECTORY
+```
+
+The optional third argument points to an extracted candidate package. The
+script compares each result and times the 951 completed `renderMath` calls
+using the original display flags. Five warmup passes precede 15 timed passes.
+Local batch medians were 41.80 ms on Node 24.22.1 and 37.43 ms on Bun 1.4.4.
+The earlier release threw on those inputs, so it provides no rendering time
+for comparison. The public fixtures use synthetic expressions only.
+
 ## Local application checks
 
 Private sources and problem text are never copied into this repository. These

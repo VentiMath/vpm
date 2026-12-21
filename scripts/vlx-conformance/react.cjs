@@ -40,7 +40,8 @@ document.addEventListener=(type,...args)=>{if(type==='copy')copies++;return add(
  }
  // Check corrected indexed roots and newly supported Unicode through both
  // emitters without rewriting the historical r6 controls.
- for(const [name,tex]of [...require('./picture-corpus.cjs').roots,...require('./unicode-corpus.cjs'),...require('./napkin-corpus.cjs')])for(const display of [false,true]){
+ const additional=[...require('./picture-corpus.cjs').roots,...require('./unicode-corpus.cjs'),...require('./napkin-corpus.cjs')];
+ for(const [name,tex]of additional)for(const display of [false,true]){
   htmlDescriptor.set.call(control,selected('vlx').renderMath(tex,{display}).html);const expected=digest(canonical(control.firstElementChild));
   act(()=>root.render(h(display?api.DisplayMath:api.InlineMath,{tex})));
   assert.equal(digest(canonical(container.querySelector('.vlx-math'))),expected,name+' native React');
@@ -79,5 +80,5 @@ document.addEventListener=(type,...args)=>{if(type==='copy')copies++;return add(
  await act(async()=>hydrated.render(h(api.MathText,{source:'Hydrate $x^2$.',className:'timer-tick'})));
  assert.equal(hydratedHost.querySelector('[data-vlx="math"]'),serverFormula,'Updates after hydration preserve server math');
  await act(async()=>hydrated.unmount());assert.equal(copies,0);hydratedHost.remove();
- console.log('React: 114 r6 outline/MathML controls plus selectable text and 18 indexed-root/Unicode cases match string, direct DOM and SSR output; innerHTML writes prohibited; stable formula DOM, changed TeX/fallbacks, lazy loading, hydration, shared styles, StrictMode and cleanup pass.');
+ console.log('React: 114 r6 outline/MathML controls plus selectable text and '+(2*additional.length)+' indexed-root, Unicode and Napkin cases match string, direct DOM and SSR output; innerHTML writes prohibited; stable formula DOM, changed TeX/fallbacks, lazy loading, hydration, shared styles, StrictMode and cleanup pass.');
 }finally{Object.defineProperty(Element.prototype,'innerHTML',htmlDescriptor);dom.window.close();}})().catch(error=>{console.error(error);process.exitCode=1});
