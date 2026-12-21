@@ -1,0 +1,1338 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-21T01:44:24.241Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/mui-lab-conformance/build.cjs": "324f331330b93fa1a1c75e3403bab8cdb2186f290819cfd852a701d2a5710ae6",
+    "../../scripts/mui-lab-conformance/package-lock.json": "cba0d72f20256af9625064397127f55c88337adfde2411298a1aa0978a71fe56",
+    "../../scripts/mui-lab-conformance/scene.jsx": "488f3a56500d94a05fc6080ce2f177a95c18336ea36a8f9e1379221c73ba0366",
+    "../../scripts/mui-lab-conformance/server.jsx": "ae885009b7b1b18a4b01a1d79c7a84321b413b07b2f7b00d0c7752f3c18fb788",
+    "../../scripts/mui-system-conformance/package-lock.json": "04d4975cfcf6a00f74e7200521f9634a9cd610cfb8a7d4de53c6e40f3f110c35",
+    "../vmui-material/theme.cjs": "1a424479c3509bdd6fc297ee31fd9f732642c7f0d0deed416a6c110bd52bdcd2",
+    "Masonry.cjs": "f2005a3693b03c35777b550b35c664de7685ae8f3624c709a19bf62b811d2cf0",
+    "PROVENANCE.json": "9b7ddb66b8d02cb950922a1201fa77e407ccd70f06c255c6cb060052628e667e",
+    "Timeline.cjs": "93421b30022cf7c55cf16d85f65d6ca1a2717c26f15f109c64ef9254ef6062d9",
+    "TimelineConnector.cjs": "0c00f22ecf75c01790f5db860b11e363c588b3e82c36ab1a55f3063e0b19e441",
+    "TimelineContent.cjs": "71ae4786a261b88e1746e08b98cd8e2b0d6940b74077619b6a7ab7860317af39",
+    "TimelineDot.cjs": "ea7a0e0fd1847f712bc004c8e22afd85b173e2930e97c54cfe5d88989feb0941",
+    "TimelineItem.cjs": "a66e176af3799aa2ab8e0c63af35daccbdda4a6bd0cd3200fd307dbac1be55d3",
+    "TimelineOppositeContent.cjs": "084ca3dce8966a1d59294c8a7d64e56aab19f638c9693c2b5c9d0cd4765c8bcc",
+    "TimelineSeparator.cjs": "7f55194b47a1d2d82e786c516aa6afc07f467eae9f6dec8bc87ccb3a107fc4eb",
+    "bench/compare.cjs": "51c01fdc7a8c382cec0a352cef88a2b093a1fa584afd8be85c9c37897766a299",
+    "feed.cjs": "7dc2375ba8f7847ff928194f6d2066917fd079630c0d4aa6416364e4f2051860",
+    "grid.cjs": "a7762093db05b102263a037747d937c25e8e9b0a782d80486e760e55752e82f6",
+    "layout.cjs": "3021a39785ff21776b772c1835a857bebac11321abdad667090e01edd141cea4",
+    "package.json": "52e557f874ddb6839404760f11884407e6ab5df95c2220d472d1ae7319720ba8",
+    "shared.cjs": "9a85cc9628b1e7f13667e8a221ddd80537992386605fb436c06247eb7ae090c7"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 5659,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Notes grid, 12 cards SSR",
+            "iterations": 119,
+            "samples": [
+              78827.3781512603,
+              85732.8403361348,
+              85581.57983193289,
+              82471.63865546211,
+              79932.7731092437,
+              79582.9831932777,
+              85982.4957983194,
+              82778.00840336159,
+              85129.55462184893,
+              74688.72268907537,
+              89949.57983193283,
+              84240.89075630225
+            ]
+          },
+          {
+            "case": "Notification grid, 48 cards SSR",
+            "iterations": 108,
+            "samples": [
+              108288.19444444515,
+              91338.34259259289,
+              105485.73148148178,
+              97625.77777777787,
+              97189.42592592556,
+              93180.16666666638,
+              101467.98148148117,
+              94942.89814814802,
+              91986.49999999967,
+              106848.7685185186,
+              88699.84259259219,
+              101354.16666666738
+            ]
+          },
+          {
+            "case": "Activity timeline, 12 entries SSR",
+            "iterations": 34,
+            "samples": [
+              283852.9411764692,
+              341737.76470588363,
+              317762.264705881,
+              302528.1764705897,
+              296560.05882352876,
+              333769.58823529724,
+              348837.0000000032,
+              344960.7941176496,
+              339965.676470583,
+              304841.9117647039,
+              310954.6470588197,
+              288696.08823529637
+            ]
+          }
+        ],
+        "checksum": 95224800
+      },
+      "vpm": {
+        "pid": 5682,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Notes grid, 12 cards SSR",
+            "iterations": 119,
+            "samples": [
+              89739.49579831958,
+              79013.30252100834,
+              80489.49579831955,
+              80478.28571428604,
+              85478.64705882366,
+              81023.46218487402,
+              82734.58823529411,
+              84436.97478991598,
+              75525.21008403371,
+              79082.9831932771,
+              77502.45378151283,
+              81147.4117647059
+            ]
+          },
+          {
+            "case": "Notification grid, 48 cards SSR",
+            "iterations": 108,
+            "samples": [
+              101288.19444444437,
+              91601.07407407419,
+              95491.12962962959,
+              90480.70370370401,
+              101138.8888888889,
+              85110.34259259248,
+              113136.96296296304,
+              88249.23148148085,
+              116380.78703703795,
+              94202.93518518482,
+              97683.25925925843,
+              96597.99074074095
+            ]
+          },
+          {
+            "case": "Activity timeline, 12 entries SSR",
+            "iterations": 34,
+            "samples": [
+              294044.1176470572,
+              296219.3529411767,
+              309167.88235294115,
+              316355.38235294085,
+              294477.9411764704,
+              283950.9705882372,
+              274713.2352941167,
+              297207.0882352949,
+              284499.99999999674,
+              302865.20588235284,
+              273546.55882352823,
+              271359.0588235307
+            ]
+          }
+        ],
+        "checksum": 77820140
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 5686,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Notes grid, 12 cards SSR",
+            "iterations": 117,
+            "samples": [
+              82781.34188034164,
+              76420.58119658087,
+              76851.85470085476,
+              70295.23076923063,
+              82027.05982905996,
+              69044.16239316246,
+              73981.12820512836,
+              77500.35042735048,
+              71113.24786324776,
+              81215.45299145296,
+              76857.19658119675,
+              78026.70940170929
+            ]
+          },
+          {
+            "case": "Notification grid, 48 cards SSR",
+            "iterations": 104,
+            "samples": [
+              88946.31730769202,
+              82084.53846153837,
+              96610.57692307596,
+              90034.46153846102,
+              103679.8846153842,
+              86075.32692307766,
+              104233.17307692277,
+              89762.01923076899,
+              90370.19230769243,
+              95929.8846153849,
+              88572.51923076823,
+              103462.33653846054
+            ]
+          },
+          {
+            "case": "Activity timeline, 12 entries SSR",
+            "iterations": 36,
+            "samples": [
+              295953.6944444431,
+              262869.2222222229,
+              268020.8333333319,
+              253269.69444444418,
+              256462.97222222202,
+              305141.1944444453,
+              278949.0833333319,
+              253163.19444444464,
+              292780.11111111054,
+              262416.66666666674,
+              313262.7222222229,
+              248011.55555555472
+            ]
+          }
+        ],
+        "checksum": 94825692
+      },
+      "upstream": {
+        "pid": 5688,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Notes grid, 12 cards SSR",
+            "iterations": 117,
+            "samples": [
+              81681.26495726508,
+              86905.26495726488,
+              86804.83760683796,
+              76243.23931623927,
+              84581.90598290628,
+              80844.01709401669,
+              85363.24786324796,
+              80819.79487179489,
+              85544.15384615389,
+              80440.52136752137,
+              82381.76923076922,
+              79505.70085470083
+            ]
+          },
+          {
+            "case": "Notification grid, 48 cards SSR",
+            "iterations": 104,
+            "samples": [
+              102920.67307692321,
+              93715.94230769193,
+              101812.90384615347,
+              89211.14423076932,
+              102411.86538461459,
+              97383.81730769255,
+              112621.39423076925,
+              97710.73076923096,
+              91729.96153846213,
+              111852.16346153809,
+              88481.56730769247,
+              103352.97115384688
+            ]
+          },
+          {
+            "case": "Activity timeline, 12 entries SSR",
+            "iterations": 36,
+            "samples": [
+              283715.27777777787,
+              360310.1666666646,
+              304333.3333333338,
+              282282.41666666855,
+              289563.63888888684,
+              281523.1666666654,
+              306388.8888888881,
+              329862.25000000023,
+              299189.8333333343,
+              295996.52777777566,
+              292925.91666666744,
+              282153.9444444423
+            ]
+          }
+        ],
+        "checksum": 77992704
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 5690,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Notes grid, 12 cards SSR",
+            "iterations": 105,
+            "samples": [
+              80468.6476190476,
+              84097.22857142828,
+              84040.08571428621,
+              83865.07619047571,
+              83573.41904761923,
+              74713.09523809525,
+              81607.5428571426,
+              86696.02857142882,
+              79668.65714285763,
+              80539.28571428546,
+              86226.98095238094,
+              82267.45714285709
+            ]
+          },
+          {
+            "case": "Notification grid, 48 cards SSR",
+            "iterations": 102,
+            "samples": [
+              104094.77450980376,
+              104320.25490196087,
+              94870.50980392135,
+              107450.98039215723,
+              95443.62745098103,
+              102504.90196078349,
+              91399.09803921601,
+              86708.33333333323,
+              100752.45098039208,
+              97227.5294117643,
+              101442.40196078437,
+              98331.70588235233
+            ]
+          },
+          {
+            "case": "Activity timeline, 12 entries SSR",
+            "iterations": 33,
+            "samples": [
+              372771.4545454553,
+              336179.2727272704,
+              305859.8484848462,
+              322752.51515151275,
+              335742.4242424224,
+              310042.9090909081,
+              321964.666666669,
+              322488.6363636353,
+              307428.0303030271,
+              305242.4242424202,
+              315555.5454545444,
+              323473.4848484812
+            ]
+          }
+        ],
+        "checksum": 96036204
+      },
+      "vpm": {
+        "pid": 5692,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Notes grid, 12 cards SSR",
+            "iterations": 105,
+            "samples": [
+              79708.73333333332,
+              75036.9047619047,
+              77218.25714285701,
+              75815.86666666616,
+              74839.68571428553,
+              85300.79047619016,
+              79261.10476190507,
+              77649.2,
+              79541.66666666673,
+              73479.76190476185,
+              78167.46666666718,
+              72786.50476190478
+            ]
+          },
+          {
+            "case": "Notification grid, 48 cards SSR",
+            "iterations": 102,
+            "samples": [
+              99976.71568627468,
+              98308.00980392058,
+              89491.42156862812,
+              99851.31372549043,
+              88339.86274509819,
+              97272.87254901954,
+              87825.1666666667,
+              93590.27450980483,
+              97089.04901960709,
+              86551.06862745112,
+              104363.14705882345,
+              86911.35294117649
+            ]
+          },
+          {
+            "case": "Activity timeline, 12 entries SSR",
+            "iterations": 33,
+            "samples": [
+              276179.3030303035,
+              263332.060606062,
+              290640.15151515254,
+              260919.18181818086,
+              300709.6060606052,
+              276174.2424242453,
+              278967.15151515155,
+              284323.2424242415,
+              278406.545454545,
+              270204.54545454483,
+              262748.727272727,
+              324789.1212121203
+            ]
+          }
+        ],
+        "checksum": 81449547
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 5694,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Notes grid, 12 cards SSR",
+            "iterations": 99,
+            "samples": [
+              74287.4545454542,
+              77721.37373737364,
+              81626.67676767704,
+              73068.606060606,
+              76986.11111111105,
+              84240.31313131304,
+              78528.20202020205,
+              70364.89898989933,
+              70565.65656565646,
+              85981.48484848463,
+              76787.87878787854,
+              76754.2020202024
+            ]
+          },
+          {
+            "case": "Notification grid, 48 cards SSR",
+            "iterations": 102,
+            "samples": [
+              101343.53921568628,
+              87913.40196078448,
+              98796.1568627455,
+              97825.16666666763,
+              89490.19607843067,
+              96950.57843137255,
+              87703.43137254879,
+              100984.48039215725,
+              88058.82352941259,
+              92692.40196078397,
+              110017.55882352992,
+              85711.18627450943
+            ]
+          },
+          {
+            "case": "Activity timeline, 12 entries SSR",
+            "iterations": 37,
+            "samples": [
+              273320.9459459437,
+              313280.40540540766,
+              275681.29729729664,
+              276921.16216216213,
+              297166.67567567667,
+              262332.2162162152,
+              285298.4054054037,
+              265359.2432432444,
+              285239.86486486346,
+              268184.6756756748,
+              272854.7297297308,
+              261487.5945945967
+            ]
+          }
+        ],
+        "checksum": 96458956
+      },
+      "upstream": {
+        "pid": 5696,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Notes grid, 12 cards SSR",
+            "iterations": 99,
+            "samples": [
+              81166.24242424247,
+              80991.1616161616,
+              94217.5959595959,
+              76383.8383838385,
+              85098.89898989869,
+              85494.94949494947,
+              79312.282828283,
+              73734.01010101009,
+              89182.23232323251,
+              80146.88888888853,
+              82815.65656565617,
+              81228.53535353545
+            ]
+          },
+          {
+            "case": "Notification grid, 48 cards SSR",
+            "iterations": 102,
+            "samples": [
+              108454.65686274484,
+              94055.14705882438,
+              104362.33333333308,
+              99111.10784313719,
+              100707.92156862724,
+              95102.52941176496,
+              94356.6176470587,
+              102426.05882352925,
+              94750.41176470571,
+              100589.86274509829,
+              94344.7745098047,
+              90010.21568627388
+            ]
+          },
+          {
+            "case": "Activity timeline, 12 entries SSR",
+            "iterations": 37,
+            "samples": [
+              301715.08108108083,
+              389507.86486486474,
+              326791.6756756775,
+              331944.83783783554,
+              296801.81081081124,
+              348404.27027027216,
+              316766.89189189166,
+              323404.2702702703,
+              316622.75675675477,
+              314095.70270269905,
+              293711.72972973046,
+              300009.0270270325
+            ]
+          }
+        ],
+        "checksum": 80283336
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 5698,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Notes grid, 12 cards SSR",
+            "iterations": 113,
+            "samples": [
+              86935.10619469026,
+              80400.44247787587,
+              79580.75221238966,
+              83718.29203539835,
+              80446.53097345144,
+              89056.7787610616,
+              79960.91150442454,
+              85484.88495575204,
+              80753.31858407102,
+              84396.3805309734,
+              80086.64601769885,
+              84536.86725663705
+            ]
+          },
+          {
+            "case": "Notification grid, 48 cards SSR",
+            "iterations": 110,
+            "samples": [
+              121745.8363636369,
+              95820.45454545468,
+              100757.57272727309,
+              96593.18181818124,
+              100503.78181818216,
+              93512.50000000019,
+              100857.19090909089,
+              96921.97272727298,
+              105030.30909090966,
+              101966.6636363633,
+              99916.29090909142,
+              93033.7090909089
+            ]
+          },
+          {
+            "case": "Activity timeline, 12 entries SSR",
+            "iterations": 35,
+            "samples": [
+              342164.2857142842,
+              320641.65714285604,
+              285102.39999999874,
+              327747.62857142964,
+              286790.48571428406,
+              277789.2857142823,
+              329439.2857142806,
+              339670.2285714258,
+              284850.0000000058,
+              297263.11428571533,
+              313927.3714285732,
+              307986.9142857141
+            ]
+          }
+        ],
+        "checksum": 93321306
+      },
+      "vpm": {
+        "pid": 5700,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Notes grid, 12 cards SSR",
+            "iterations": 113,
+            "samples": [
+              83109.87610619463,
+              93591.814159292,
+              84175.51327433599,
+              86128.68141592892,
+              79900.44247787612,
+              84999.99999999965,
+              80522.49557522121,
+              82748.52212389406,
+              85296.08849557485,
+              83166.67256637209,
+              84148.96460177026,
+              79802.36283185855
+            ]
+          },
+          {
+            "case": "Notification grid, 48 cards SSR",
+            "iterations": 110,
+            "samples": [
+              102376.50909090959,
+              106631.06363636376,
+              90031.44545454544,
+              103293.18181818197,
+              92176.89999999989,
+              101568.93636363561,
+              96459.09090909093,
+              101389.0090909089,
+              97282.20000000027,
+              110922.72727272632,
+              95445.07272727185,
+              101950.38181818125
+            ]
+          },
+          {
+            "case": "Activity timeline, 12 entries SSR",
+            "iterations": 35,
+            "samples": [
+              296039.2857142876,
+              316570.25714285806,
+              283169.0285714266,
+              327938.0857142834,
+              343219.0571428561,
+              284735.7142857163,
+              299597.5999999993,
+              294928.5714285712,
+              311201.17142857326,
+              320089.28571428574,
+              289888.1142857135,
+              320021.4285714277
+            ]
+          }
+        ],
+        "checksum": 77252856
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 5740,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Notes grid, 12 cards SSR",
+            "iterations": 113,
+            "samples": [
+              82568.58407079626,
+              79461.2831858403,
+              89839.97345132715,
+              80714.96460176988,
+              86834.07079646023,
+              81293.1415929204,
+              83481.1946902656,
+              80072.2743362835,
+              86516.59292035425,
+              82267.32743362863,
+              82080.7522123894,
+              80618.7345132743
+            ]
+          },
+          {
+            "case": "Notification grid, 48 cards SSR",
+            "iterations": 106,
+            "samples": [
+              107801.49056603786,
+              103965.00943396159,
+              90119.50000000041,
+              101436.32075471702,
+              86347.08490566019,
+              94963.83018867881,
+              93643.86792452812,
+              104489.3867924528,
+              94504.71698113246,
+              105437.89622641416,
+              104878.9339622641,
+              102191.43396226357
+            ]
+          },
+          {
+            "case": "Activity timeline, 12 entries SSR",
+            "iterations": 31,
+            "samples": [
+              324942.2258064486,
+              334978.48387097043,
+              328002.6774193556,
+              362122.32258064736,
+              289572.5806451588,
+              304663.9677419381,
+              287056.45161290525,
+              327364.22580644704,
+              348348.0967741915,
+              284498.67741935654,
+              298577.967741934,
+              298705.6451612966
+            ]
+          }
+        ],
+        "checksum": 95330937
+      },
+      "upstream": {
+        "pid": 5742,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Notes grid, 12 cards SSR",
+            "iterations": 113,
+            "samples": [
+              75783.55752212375,
+              90617.62831858377,
+              79796.8230088496,
+              83303.09734513228,
+              80487.46902654854,
+              80044.98230088476,
+              86851.02654867257,
+              80949.84955752216,
+              82282.44247787599,
+              83751.47787610652,
+              90063.42477876102,
+              85144.5398230093
+            ]
+          },
+          {
+            "case": "Notification grid, 48 cards SSR",
+            "iterations": 106,
+            "samples": [
+              113008.65094339645,
+              93656.83962264078,
+              100961.47169811305,
+              89719.33962264082,
+              101710.68867924546,
+              94197.72641509438,
+              90301.49056603768,
+              101583.72641509438,
+              97570.3584905657,
+              107695.35849056598,
+              85291.27358490485,
+              106061.32075471651
+            ]
+          },
+          {
+            "case": "Activity timeline, 12 entries SSR",
+            "iterations": 31,
+            "samples": [
+              326534.93548386975,
+              288193.54838709574,
+              310967.7419354835,
+              314487.903225808,
+              324482.5161290347,
+              319807.7741935483,
+              288450.2580645161,
+              327446.25806451717,
+              299353.4838709666,
+              315385.74193548865,
+              298979.8387096735,
+              299095.41935484
+            ]
+          }
+        ],
+        "checksum": 78520800
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Notes grid, 12 cards SSR",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 83509.44957983191,
+          "vpmNs": 80756.47899159678,
+          "changePct": -3.296597692939396
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 82031.51709401715,
+          "vpmNs": 76854.52564102576,
+          "changePct": -6.310978556032298
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 82920.43809523816,
+          "vpmNs": 77433.72857142851,
+          "changePct": -6.616836150223781
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 81197.38888888896,
+          "vpmNs": 76886.9949494948,
+          "changePct": -5.308537624642762
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 82235.80530973469,
+          "vpmNs": 83657.81858407118,
+          "changePct": 1.7291899422406054
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 82792.76991150413,
+          "vpmNs": 82174.03982300902,
+          "changePct": -0.7473238172324259
+        }
+      ]
+    },
+    {
+      "case": "Notification grid, 48 cards SSR",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 97407.60185185171,
+          "vpmNs": 96044.56018518527,
+          "changePct": -1.3993175488905885
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 99761.81730769221,
+          "vpmNs": 90202.32692307673,
+          "changePct": -9.582313797603991
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 99542.07843137221,
+          "vpmNs": 95339.66176470596,
+          "changePct": -4.221748965753758
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 97106.81862745108,
+          "vpmNs": 94821.49019607826,
+          "changePct": -2.35341705523322
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 100210.03636363678,
+          "vpmNs": 101478.97272727225,
+          "changePct": 1.266276722054882
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 99265.91509433938,
+          "vpmNs": 101813.8773584903,
+          "changePct": 2.5668047906770575
+        }
+      ]
+    },
+    {
+      "case": "Activity timeline, 12 entries SSR",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 314358.45588235033,
+          "vpmNs": 294261.0294117638,
+          "changePct": -6.393155995812638
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 294461.22222222155,
+          "vpmNs": 265445.0277777774,
+          "changePct": -9.853995111976555
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 322226.6515151522,
+          "vpmNs": 277292.92424242425,
+          "changePct": -13.944758157478166
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 316694.8243243232,
+          "vpmNs": 274501.12162162014,
+          "changePct": -13.323142489847905
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 310957.14285714366,
+          "vpmNs": 305399.38571428624,
+          "changePct": -1.7873064731015686
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 312727.82258064573,
+          "vpmNs": 314803.09677419334,
+          "changePct": 0.6636039532467386
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Notes grid, 12 cards SSR",
+      "upstream_ns": 82476,
+      "vpm_ns": 77160,
+      "change_pct": -5.8,
+      "upstream_first_pct": -5,
+      "vpm_first_pct": -5.8,
+      "process_range_pct": "-3.3, -6.3, -6.6, -5.3",
+      "control_max_abs_pct": 1.7,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Notification grid, 48 cards SSR",
+      "upstream_ns": 98475,
+      "vpm_ns": 95081,
+      "change_pct": -3.3,
+      "upstream_first_pct": -2.8,
+      "vpm_first_pct": -6,
+      "process_range_pct": "-1.4, -9.6, -4.2, -2.4",
+      "control_max_abs_pct": 2.6,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Activity timeline, 12 entries SSR",
+      "upstream_ns": 315527,
+      "vpm_ns": 275897,
+      "change_pct": -11.6,
+      "upstream_first_pct": -10.2,
+      "vpm_first_pct": -11.6,
+      "process_range_pct": "-6.4, -9.9, -13.9, -13.3",
+      "control_max_abs_pct": 1.8,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

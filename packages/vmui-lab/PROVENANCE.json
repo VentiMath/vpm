@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "@mui/lab",
+    "version": "9.0.0-beta.11",
+    "repository": "https://github.com/mui/material-ui",
+    "integrity": "sha512-EOVuXm6pOdx+O7EAGZqPm6nZVLOVn+nwqgucdsf8IK4rhDLvTy6XC2IwLZ7/tsHhJsTkxmpbmzKPOvl7BimVSA=="
+  },
+  "checked": "2026-12-20",
+  "license": "MIT",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Responsive Masonry, Timeline and its six component parts using a shared vmui-material theme."
+  },
+  "source": "Independent implementation from application call sites, public type contracts and black-box comparisons with Lab 7.0.0-beta.14 and 9.0.0-beta.11.",
+  "changes": [
+    "Measure card layout independently of Motion transforms.",
+    "Use the active theme breakpoint keys, including custom keys.",
+    "Dispose event listeners, scheduled work and size observers when the grid unmounts."
+  ],
+  "caller": {
+    "revision": "26bd2561fa4757aaf6fd3e34a03939c6c44dc8e1",
+    "path": "Notes, notifications, activity list and activity rows"
+  }
+}

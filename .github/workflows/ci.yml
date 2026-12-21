@@ -131,6 +131,14 @@ jobs:
           VPM_REACT_MODE=development node scripts/scheduler-conformance/browser.cjs
           node scripts/scheduler-conformance/archives.cjs
       - run: npm --prefix scripts/mui-system-conformance ci --ignore-scripts --no-audit --no-fund --legacy-peer-deps
+      - run: npm --prefix scripts/mui-lab-conformance ci --ignore-scripts --no-audit --no-fund --legacy-peer-deps
+      - name: Lab card grids and activity timelines
+        run: |
+          node --test packages/vmui-lab/test/*.test.cjs
+          NODE_ENV=production node scripts/mui-lab-conformance/contract.cjs
+          node scripts/mui-lab-conformance/browser.cjs
+          VPM_REACT_MODE=development node scripts/mui-lab-conformance/browser.cjs
+          node scripts/mui-material-conformance/archives.cjs --lab
       - name: Material controls text icons and application themes
         run: |
           node --test packages/vmui-material/test/*.test.cjs
@@ -1610,6 +1618,11 @@ jobs:
           bun test packages/vscheduler/test/scheduler.test.cjs
           bun scripts/scheduler-conformance/contract.cjs
       - run: npm --prefix scripts/mui-system-conformance ci --ignore-scripts --no-audit --no-fund --legacy-peer-deps
+      - run: npm --prefix scripts/mui-lab-conformance ci --ignore-scripts --no-audit --no-fund --legacy-peer-deps
+      - name: Lab card grids and activity timelines
+        run: |
+          bun test packages/vmui-lab/test/*.test.cjs
+          NODE_ENV=production bun scripts/mui-lab-conformance/contract.cjs
       - name: Motion React server contracts on Bun
         run: |
           node scripts/motion-react-conformance/build.cjs

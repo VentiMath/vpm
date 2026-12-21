@@ -5,6 +5,7 @@ const fs = require("node:fs"),
   assert = require("node:assert/strict"),
   { execFileSync } = require("node:child_process");
 const browserChecks=["theme-browser.cjs","browser.cjs", "text-browser.cjs", "surfaces-browser.cjs", "forms-browser.cjs", "input-browser.cjs", "input-variants-browser.cjs", "input-decorations-browser.cjs", "text-field-browser.cjs", "lists-browser.cjs", "menus-browser.cjs", "select-browser.cjs", "checkbox-browser.cjs", "radio-browser.cjs", "switch-browser.cjs", "chip-browser.cjs", "avatar-browser.cjs", "progress-browser.cjs", "skeleton-browser.cjs", "container-browser.cjs", "cards-browser.cjs", "card-action-browser.cjs", "avatar-group-browser.cjs", "tooltip-browser.cjs", "collapse-browser.cjs", "dialog-parts-browser.cjs", "dialog-browser.cjs", "slide-browser.cjs", "drawer-browser.cjs", "swipeable-drawer-browser.cjs", "tables-browser.cjs", "navigation-browser.cjs", "linear-browser.cjs", "alert-browser.cjs", "badge-browser.cjs", "list-button-browser.cjs", "bars-browser.cjs", "accordion-parts-browser.cjs", "accordion-browser.cjs", "tabs-browser.cjs", "breadcrumbs-browser.cjs", "snackbar-browser.cjs", "stack-browser.cjs", "grid-browser.cjs", "rating-browser.cjs", "globals-browser.cjs", "click-away-browser.cjs", "grow-browser.cjs", "popper-browser.cjs", "slider-browser.cjs", "steps-browser.cjs", "step-content-browser.cjs", "list-item-browser.cjs", "css-baseline-browser.cjs", "autocomplete-browser.cjs", "consumer-gaps-browser.cjs"];
+const labOnly = process.argv.includes("--lab");
 const browserFilter=process.env.VPM_MATERIAL_BROWSER_FILTER;
 const contractFilter=process.env.VPM_MATERIAL_CONTRACT_FILTER;
 assert.ok(!browserFilter||browserFilter.split(",").every(file=>browserChecks.includes(file)),"Unknown Material browser fixture filter");
@@ -40,6 +41,7 @@ try {
     ordered.push(name);
   }
   visit("vmui-material");
+  if (labOnly) visit("vmui-lab");
   for (const name of ordered) {
     const stage = scratch + "/" + name;
     fs.cpSync(root + "/packages/" + name, stage, {
@@ -76,6 +78,7 @@ try {
         private: true,
         type: "module",
         dependencies: {
+          ...(labOnly && {"vmui-lab": "file:" + scratch + "/" + packs.get("vmui-lab").filename}),
           "vmui-material":
             "file:" + scratch + "/" + packs.get("vmui-material").filename,
           react: "19.3.1",
@@ -99,6 +102,15 @@ try {
         : ["install", "--ignore-scripts", "--frozen-lockfile"],
       dir,
     );
+    if (labOnly) {
+      fs.copyFileSync(__dirname + "/../mui-lab-conformance/archive-check.mjs", dir + "/check.mjs");
+      for (const runtime of ["node", "bun"])
+        process.stdout.write(run(runtime, ["check.mjs"], dir));
+      for (const ext of ["mts", "cts"])
+        fs.copyFileSync(__dirname + "/../mui-lab-conformance/consumer.ts", dir + "/consumer." + ext);
+      process.stdout.write(run("node", [__dirname + "/types.cjs", dir], dir));
+      continue;
+    }
     for (const file of fs
       .readdirSync(root + "/packages/vmui-material")
       .filter((f) => /\.(?:cjs|mjs|cts|mts)$/.test(f)))

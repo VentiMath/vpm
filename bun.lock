@@ -1065,6 +1065,14 @@
       "name": "vms",
       "version": "2.1.3",
     },
+    "packages/vmui-lab": {
+      "name": "vmui-lab",
+      "version": "9.0.0-beta.11",
+      "peerDependencies": {
+        "react": "^19.3.0",
+        "vmui-material": "^9.5.0",
+      },
+    },
     "packages/vmui-material": {
       "name": "vmui-material",
       "version": "9.5.0",
@@ -2483,6 +2491,8 @@
     "vmotion-utils": ["vmotion-utils@workspace:packages/vmotion-utils"],
 
     "vms": ["vms@workspace:packages/vms"],
+
+    "vmui-lab": ["vmui-lab@workspace:packages/vmui-lab"],
 
     "vmui-material": ["vmui-material@workspace:packages/vmui-material"],
 
