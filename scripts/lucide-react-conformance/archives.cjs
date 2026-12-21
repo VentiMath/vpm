@@ -25,7 +25,7 @@ try {
   assert.equal(archive.name, "vlucide-react");
   assert.equal(
     archive.files.filter((f) => f.path.startsWith("icons/")).length,
-    61,
+    77,
   );
   assert.ok(
     archive.files.every((f) => !/^(bench|test|node_modules)\//.test(f.path)),

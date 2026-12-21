@@ -65,7 +65,7 @@ const sized = { size: 32, width: 18, height: 24, absoluteStrokeWidth: true };
 assert.deepEqual(attrs(ours.X, sized), attrs(latest.X, sized));
 assert.equal(attrs(ours.X, sized)["stroke-width"], String(48 / 18));
 assert.equal(attrs(app.X, sized)["stroke-width"], "1.5");
-assert.equal(new Set(names.map((n) => ours[n])).size, 61);
+assert.equal(new Set(names.map((n) => ours[n])).size, 77);
 assert.equal(ours.X, ours.XIcon);
 assert.equal(ours.ChevronRight, ours.ChevronRightIcon);
 for (const size of ["1em", "100%", 0, 16, "32"]) {

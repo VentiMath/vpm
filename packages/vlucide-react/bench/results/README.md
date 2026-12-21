@@ -23,27 +23,27 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-21T03:11:09.446Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-21T03:26:39.320Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Quest star SSR | 5202 | 3491 | -22% | -21.8% | -28.2% | 47% | unestablished at this precision |
-| Reader arrows SSR | 9378 | 4702 | -45.8% | -39.8% | -51.9% | 67.3% | unestablished at this precision |
-| Scratch pad SSR | 19319 | 8193 | -57.8% | 24% | -60.7% | 19% | unestablished at this precision |
+| Quest star SSR | 4857 | 6751 | -18.4% | 87.1% | -26.7% | 72.4% | unestablished at this precision |
+| Reader arrows SSR | 8378 | 5775 | -40.5% | -48.3% | -23% | 27.9% | unestablished at this precision |
+| Scratch pad SSR | 22559 | 10273 | -50.3% | -50.3% | -34.1% | 52.5% | unestablished at this precision |
 
 ## Bun 1.4.4
 
-Recorded 2026-12-21T03:11:26.418Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-21T03:27:00.168Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Quest star SSR | 3950 | 3546 | -11.5% | -17.4% | 5.4% | 16.5% | unestablished at this precision |
-| Reader arrows SSR | 8410 | 4124 | -50.2% | -50.2% | -48.1% | 24.3% | lower time in every pair, beyond control spread |
-| Scratch pad SSR | 13760 | 7733 | -43.5% | -40.9% | -46.8% | 39.1% | unestablished at this precision |
+| Quest star SSR | 4369 | 5524 | 15.5% | 15.5% | 63.9% | 88.3% | unestablished at this precision |
+| Reader arrows SSR | 7712 | 7026 | -7.7% | 169.3% | -17.5% | 73.4% | unestablished at this precision |
+| Scratch pad SSR | 14784 | 12398 | -13.6% | 106.2% | -13.7% | 43.2% | unestablished at this precision |
 
 ## Reproduce
 

@@ -90,3 +90,43 @@ exports.UsersRound = exports.UsersRoundIcon = require("./icons/UsersRound.cjs");
 exports.Volume2 = exports.Volume2Icon = require("./icons/Volume2.cjs");
 exports.VolumeX = exports.VolumeXIcon = require("./icons/VolumeX.cjs");
 exports.X = exports.XIcon = require("./icons/X.cjs");
+exports.CircleCheckBig =
+  exports.CircleCheckBigIcon =
+  exports.CheckCircle =
+  exports.CheckCircleIcon =
+    require("./icons/CircleCheckBig.cjs");
+exports.CircleX =
+  exports.CircleXIcon =
+  exports.XCircle =
+  exports.XCircleIcon =
+    require("./icons/CircleX.cjs");
+exports.TriangleExclamationPoint =
+  exports.TriangleExclamationPointIcon =
+  exports.AlertTriangle =
+  exports.AlertTriangleIcon =
+    require("./icons/TriangleExclamationPoint.cjs");
+exports.Info = exports.InfoIcon = require("./icons/Info.cjs");
+exports.Clock = exports.ClockIcon = require("./icons/Clock.cjs");
+exports.ExternalLink =
+  exports.ExternalLinkIcon = require("./icons/ExternalLink.cjs");
+exports.ArrowUp = exports.ArrowUpIcon = require("./icons/ArrowUp.cjs");
+exports.ArrowDown = exports.ArrowDownIcon = require("./icons/ArrowDown.cjs");
+exports.ArrowUpDown =
+  exports.ArrowUpDownIcon = require("./icons/ArrowUpDown.cjs");
+exports.Funnel =
+  exports.FunnelIcon =
+  exports.Filter =
+  exports.FilterIcon =
+    require("./icons/Funnel.cjs");
+exports.EyeOff = exports.EyeOffIcon = require("./icons/EyeOff.cjs");
+exports.Columns2 =
+  exports.Columns2Icon =
+  exports.Columns =
+  exports.ColumnsIcon =
+    require("./icons/Columns2.cjs");
+exports.Copy = exports.CopyIcon = require("./icons/Copy.cjs");
+exports.CheckCheck = exports.CheckCheckIcon = require("./icons/CheckCheck.cjs");
+exports.Wrench = exports.WrenchIcon = require("./icons/Wrench.cjs");
+exports.Square = exports.SquareIcon = require("./icons/Square.cjs");
+exports.MoreHorizontal =
+  exports.MoreHorizontalIcon = require("./icons/Ellipsis.cjs");

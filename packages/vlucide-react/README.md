@@ -1,8 +1,8 @@
 # vlucide-react
 
 Original line icons for reading, contest tools and Campus Quest. The package
-covers [64 import names](../../scripts/lucide-react-conformance/names.cjs)
-used in VentiMath, with 61 drawings. React 19.3 is the only peer.
+covers [82 import names](../../scripts/lucide-react-conformance/names.cjs)
+used by VentiMath and its neutral theme, with 77 drawings. React 19.3 is the only peer.
 
 ```tsx
 import { ChevronLeftIcon, Circle, Star } from "vlucide-react";
@@ -18,6 +18,27 @@ import { ChevronLeftIcon, Circle, Star } from "vlucide-react";
 Use named imports. The ESM entry lets a bundler keep just the drawings
 it uses. Each `Icon` alias refers to the same component as the shorter
 name. The package exports the types `LucideProps` and `LucideIcon`.
+
+## Including the neutral theme
+
+The app imports 64 names directly. Astryx's neutral theme uses another
+18 names, including two aliases for drawings the app already uses.
+Keep direct imports under `vlucide-react`. To use one implementation in
+Vite, map the neutral theme's bare `lucide-react` import to the installed
+VPM module. Use an absolute path so a linked theme can resolve it.
+
+```ts
+import { fileURLToPath } from "node:url";
+
+const lineIconAlias = {
+  find: /^lucide-react$/,
+  replacement: fileURLToPath(import.meta.resolve("vlucide-react")),
+};
+```
+
+Add this entry to `resolve.alias` only after checking for other consumers
+that need more icons. The alias controls the bundle. It does not change
+what a package manager installs transitively.
 
 ## Behavior
 

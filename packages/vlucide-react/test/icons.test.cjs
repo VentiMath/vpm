@@ -7,12 +7,12 @@ const pkg = require("../package.json"),
   names = require("../../../scripts/lucide-react-conformance/names.cjs");
 const read = (file) =>
   fs.readFileSync(path.join(__dirname, "..", file), "utf8");
-test("the 64 application imports have both module and declaration entry points", () => {
+test("the 82 application and theme imports have both module and declaration entry points", () => {
   const cjs = read(pkg.main),
     esm = read(pkg.module);
   const types = read(pkg.types);
   assert.equal(read("index.d.mts"), types);
-  assert.equal(new Set(names).size, 64);
+  assert.equal(new Set(names).size, 82);
   for (const n of names) {
     assert.ok(cjs.includes("exports." + n + " ="), n);
     assert.ok(esm.match(new RegExp("\\bas " + n + "\\b")), n);
@@ -23,7 +23,7 @@ test("the only runtime peer is React and all drawings are local", () => {
   assert.deepEqual(Object.keys(pkg.peerDependencies), ["react"]);
   assert.deepEqual(pkg.dependencies || {}, {});
   const drawings = fs.readdirSync(path.join(__dirname, "../icons"));
-  assert.equal(drawings.length, 61);
+  assert.equal(drawings.length, 77);
   for (const file of drawings) {
     const src = read("icons/" + file);
     assert.equal(

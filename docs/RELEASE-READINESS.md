@@ -120,7 +120,7 @@ entries blurred those boundaries.
 
 | Group | Current state | What stands between it and app use |
 | --- | --- | --- |
-| `vlucide-react` | Unpublished. Covers the [64 named imports](../scripts/lucide-react-conformance) used by the app. | Publish the archive and check the drawings in the reader, the scratch pad and Campus Quest. |
+| `vlucide-react` | Unpublished. Covers the [direct app imports and the neutral theme](../scripts/lucide-react-conformance). | Publish the archive and verify the full application build with the theme mapping. |
 | `vmui-icons-material` | [Published 9.6.0](INSTALLATION.md#material-icons). All 30 icons used by the application passed the [app and browser checks](../scripts/mui-icons-material-conformance). | Switch the 84 direct imports and review the original drawings in the app before adoption. |
 | `vmui-x-date-pickers` | [Published 9.20.0](INSTALLATION.md#material-lab-and-date-pickers) for event date and time fields, note reminders and the local en-US adapter. | Switch the provider and fields together, then check keyboard entry and reminder actions in the app. |
 | `vmui-lab` | [Published 9.0.0-beta.11](INSTALLATION.md#material-lab-and-date-pickers) for responsive Masonry and activity timelines. | Switch the four Lab imports and check notes, notifications and activity layouts. |
