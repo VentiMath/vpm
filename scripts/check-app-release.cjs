@@ -32,7 +32,7 @@ async function main(){
   const stagedBun=manager==='bun'&&!published&&!config.leaf;
   const pins=published?consumer.dependencies:local;
   const dependencies=config.leaf ? {...pins,
-    ...(config.peers?{...config.peers,react:'19.3.1','react-dom':'19.3.1','@types/react':'19.2.2',csstype:'3.1.3'}:{}),...(family==='vperfect-scrollbar'?{react:'19.3.1','@types/react':'19.2.2'}:{})} :
+    ...(config.peers||config.react?{...config.peers,react:'19.3.1','react-dom':'19.3.1','@types/react':'19.2.2',csstype:'3.1.3'}:{}),...(family==='vperfect-scrollbar'?{react:'19.3.1','@types/react':'19.2.2'}:{})} :
     {...(stagedBun?{}:pins),react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0'};
   fs.writeFileSync(dir+'/package.json',JSON.stringify({private:true,type:'module',dependencies,...(!published&&!stagedBun&&!config.leaf?{overrides:local}:{})}));
   run(manager,manager==='npm'?['install','--ignore-scripts','--no-audit','--no-fund']:['install','--ignore-scripts'],dir);
@@ -64,7 +64,7 @@ async function main(){
     for(const runtime of ['node','bun'])process.stdout.write(run(runtime,[fixture+'/contract.cjs'],dir,env));
     if(manager==='npm'&&!installOnly)for(const mode of ['production','development'])
      process.stdout.write(run('node',[fixture+'/browser.cjs'],dir,{...env,VPM_REACT_MODE:mode}));
-   }else require(path.join(fixture,'installed.cjs'))(fs.realpathSync(dir),manager,run,family);
+   }else require(path.join(fixture,'installed.cjs'))(fs.realpathSync(dir),manager,run,family,installOnly);
    console.log(manager+' '+family+' fresh and frozen installs verified.');
    continue;
   }

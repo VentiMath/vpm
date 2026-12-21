@@ -78,3 +78,8 @@ The [measurements](../../packages/vlucide-react/bench/results/README.md)
 compare server rendering with React 19.3.1 using the app version as the
 baseline. Both implementations run in separate processes. Bundling and
 module loading happen outside the timed sections.
+
+Run `node scripts/check-app-release.cjs <release-directory> --published`
+from the repository root to repeat public byte, installation, typing and
+rendering checks. Set `VPM_LUCIDE_INSTALL` to a consumer project directory
+to exercise its installed package with `neutral.cjs`.

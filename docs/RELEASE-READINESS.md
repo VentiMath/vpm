@@ -1,8 +1,8 @@
 # Release readiness
 
 As of December 20, 2026 the workspace has **313 package folders**. GitHub has
-**31 release families** with 71 published revisions and archives for **102 distinct
-package folders**. The other 211 folders have no published archive. Each family
+**32 release families** with 72 published revisions and archives for **103 distinct
+package folders**. The other 210 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -120,7 +120,7 @@ entries blurred those boundaries.
 
 | Group | Current state | What stands between it and app use |
 | --- | --- | --- |
-| `vlucide-react` | Unpublished. Covers the [direct app imports and the neutral theme](../scripts/lucide-react-conformance). | Publish the archive and verify the full application build with the theme mapping. |
+| `vlucide-react` | [Published 1.94.0](INSTALLATION.md#line-icons-and-the-astryx-neutral-theme). Verified the 64 direct names and all 26 Astryx slots. | Check the full site build and visual fit during adoption. |
 | `vmui-icons-material` | [Published 9.6.0](INSTALLATION.md#material-icons). All 30 icons used by the application passed the [app and browser checks](../scripts/mui-icons-material-conformance). | Switch the 84 direct imports and review the original drawings in the app before adoption. |
 | `vmui-x-date-pickers` | [Published 9.20.0](INSTALLATION.md#material-lab-and-date-pickers) for event date and time fields, note reminders and the local en-US adapter. | Switch the provider and fields together, then check keyboard entry and reminder actions in the app. |
 | `vmui-lab` | [Published 9.0.0-beta.11](INSTALLATION.md#material-lab-and-date-pickers) for responsive Masonry and activity timelines. | Switch the four Lab imports and check notes, notifications and activity layouts. |

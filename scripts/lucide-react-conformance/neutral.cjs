@@ -21,10 +21,7 @@ function check(own) {
     external: ["react"],
     alias: own
       ? {
-          "lucide-react": path.resolve(
-            __dirname,
-            "../../packages/vlucide-react/index.mjs",
-          ),
+          "lucide-react": require("./build.cjs").entry,
         }
       : {},
     nodePaths: [modules],

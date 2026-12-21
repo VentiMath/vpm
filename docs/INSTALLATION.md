@@ -1,5 +1,38 @@
 # Installing VPM packages
 
+## Line icons and the Astryx neutral theme
+
+[vlucide-react 1.94.0](https://github.com/VentiMath/vpm/releases/tag/vlucide-react-1.94.0)
+uses the application's React 19.3 instance. Its 77 original drawings cover
+the 82 names used by the site and the theme, including aliases.
+
+```json
+{
+  "dependencies": {
+    "vlucide-react": "https://github.com/VentiMath/vpm/releases/download/vlucide-react-1.94.0/vlucide-react-1.94.0.tgz"
+  }
+}
+```
+
+Use named imports from `vlucide-react`. For Astryx neutral 0.1.2, add
+`lineIconAlias` to Vite's `resolve.alias` array. The absolute path also
+works when the theme has its own nested copy.
+
+```ts
+import { fileURLToPath } from "node:url";
+
+const lineIconAlias = {
+  find: /^lucide-react$/,
+  replacement: fileURLToPath(import.meta.resolve("vlucide-react")),
+};
+```
+
+This changes module resolution in Vite. The lockfile can still contain
+the theme's transitive dependency. Check other bare imports before applying
+the mapping because this [package](../packages/vlucide-react) covers a subset
+of the catalog. [Verification results](../scripts/release-verification/2026-12-20-lucide.json)
+include the unchanged theme registry.
+
 ## Material icons
 
 [vmui-icons-material 9.6.0](https://github.com/VentiMath/vpm/releases/tag/vmui-icons-material-9.6.0)

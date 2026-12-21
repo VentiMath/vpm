@@ -3,7 +3,12 @@ const fs = require("node:fs"),
   path = require("node:path");
 const { buildSync } = require("esbuild");
 const names = require("./names.cjs");
-const entry = path.resolve(__dirname, "../../packages/vlucide-react/index.mjs");
+const entry = process.env.VPM_LUCIDE_INSTALL
+  ? path.resolve(
+      process.env.VPM_LUCIDE_INSTALL,
+      "node_modules/vlucide-react/index.mjs",
+    )
+  : path.resolve(__dirname, "../../packages/vlucide-react/index.mjs");
 const dir = path.join(__dirname, "node_modules/.vpm-line-icons");
 function build(line, mode = "production", browser = false, picks = names) {
   const source = line === "vpm" ? entry : line;
@@ -41,6 +46,7 @@ function build(line, mode = "production", browser = false, picks = names) {
   };
 }
 module.exports = {
+  entry,
   build,
   load: (line, mode) => require(build(line, mode).outfile),
 };
