@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "util-deprecate",
+    "version": "1.0.2",
+    "repository": "https://github.com/TooTallNate/util-deprecate",
+    "checked": "2026-12-20"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Callable warning wrappers for Node and Bun tooling and browser bundles. The host runtime supplies server warnings. Browser storage flags and per-wrapper warning state are implemented here."
+  },
+  "changes": [
+    "Use conditional exports to select the browser implementation without a Node polyfill.",
+    "Treat inaccessible storage preferences as unset. Record a warning before invoking the reporter to avoid duplicate reentrant warnings.",
+    "Forward browser construction with Reflect.construct, including ES classes."
+  ],
+  "caller": {
+    "revision": "70f97bab6add13c9776268dedc1b90356871d515",
+    "scope": "The frontend stylesheet loads @tailwindcss/typography 0.5.16. Its postcss-selector-parser 6.0.10 registers legacy API warnings while compiling prose utilities for the Help Center and documentation."
+  },
+  "references": [
+    "https://www.npmjs.com/package/util-deprecate/v/1.0.2",
+    "https://github.com/tailwindlabs/tailwindcss-typography"
+  ]
+}

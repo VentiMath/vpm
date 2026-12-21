@@ -147,6 +147,12 @@ jobs:
           NODE_ENV=development node scripts/mui-icons-material-conformance/contract.cjs
           node scripts/mui-icons-material-conformance/browser.cjs
           node scripts/mui-material-conformance/archives.cjs --icons
+      - run: npm --prefix scripts/util-deprecate-conformance ci --ignore-scripts --no-audit --no-fund
+      - name: Tailwind prose styles and deprecation warnings on node
+        run: |
+          node --test packages/vutil-deprecate/test/*.test.cjs
+          node scripts/util-deprecate-conformance/contract.cjs
+          node scripts/util-deprecate-conformance/archives.cjs
       - run: npm --prefix scripts/lucide-react-conformance ci --ignore-scripts --no-audit --no-fund
       - name: Reader, contest and Campus Quest line icons
         run: |
@@ -1653,6 +1659,11 @@ jobs:
           bun test packages/vmui-icons-material/test/*.test.cjs
           NODE_ENV=production bun scripts/mui-icons-material-conformance/contract.cjs
           NODE_ENV=development bun scripts/mui-icons-material-conformance/contract.cjs
+      - run: npm --prefix scripts/util-deprecate-conformance ci --ignore-scripts --no-audit --no-fund
+      - name: Tailwind prose styles and deprecation warnings on bun
+        run: |
+          bun test packages/vutil-deprecate/test/*.test.cjs
+          bun scripts/util-deprecate-conformance/contract.cjs
       - run: npm --prefix scripts/lucide-react-conformance ci --ignore-scripts --no-audit --no-fund
       - name: Reader, contest and Campus Quest line icons
         run: |

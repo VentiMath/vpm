@@ -1,0 +1,43 @@
+{
+  "name": "vutil-deprecate",
+  "version": "1.0.2",
+  "description": "Runtime deprecation warnings for browser bundles and Node tooling",
+  "type": "commonjs",
+  "main": "./node.cjs",
+  "browser": "./browser.cjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "types": "./index.d.cts",
+      "browser": "./browser.cjs",
+      "default": "./node.cjs"
+    },
+    "./browser": {
+      "types": "./index.d.cts",
+      "default": "./browser.cjs"
+    },
+    "./node": {
+      "types": "./index.d.cts",
+      "default": "./node.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "browser.cjs",
+    "node.cjs",
+    "index.d.cts",
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vutil-deprecate"
+  }
+}
