@@ -1,6 +1,6 @@
 import type {CSSProperties,ReactNode,ReactElement} from 'react';
-import type {VlxError,DocumentOptions} from './index';
-export interface MathProps {
+import type {VlxError,DocumentOptions,ReferenceOptions} from './index';
+export interface MathProps extends ReferenceOptions {
  fontSize?:number;
  className?:string;
  style?:CSSProperties & {'--vlx-scale'?:number|string;'--vlx-display-margin'?:string};

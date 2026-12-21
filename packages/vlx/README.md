@@ -25,8 +25,37 @@ equivalence, all possible TeX or a completed application deployment. See the
 Install the public release with no dependency overrides:
 
 ```sh
-bun add vlx@https://github.com/VentiMath/vpm/releases/download/vlx-0.3.9/vlx-0.3.9.tgz
+bun add vlx@https://github.com/VentiMath/vpm/releases/download/vlx-0.3.10/vlx-0.3.10.tgz
 ```
+
+**0.3.10** adds `\bra`, `\ket`, `\braket`, annotated arrows, logic and
+cardinality symbols, contour integrals, first partial derivatives and more
+operators. Both `\ket p` and `\ket{p_i}` work. Whole-formula copying keeps
+the original source.
+
+For an external theorem citation, supply the display text from the same edition.
+
+```js
+const result = renderMath(String.raw`\text{by \Cref{thm:example}}`, {
+  referenceText: { 'thm:example': 'Theorem 4.2' }
+})
+```
+
+Each key resolves to plain text (up to 256 characters). VLX raises
+`UNDEFINED_REFERENCE` for a missing key. Pass the same option to the React
+components, text, document or PNG renderer, or on the problem picture input.
+Ordinary `\label` and `\eqref` numbering stays local to `renderDocument`.
+
+Aligned equations support `alignat` and `alignat*` with up to 16 pairs,
+`\intertext` between rows, and `\vdotswithin`. Arrays support
+`\cline`, natural-width `\multirow` over empty continuation cells, and an
+initial `\renewcommand{\arraystretch}{…}` with a factor from 1 to 8.
+
+The diagram grammar covers `\Qcircuit` grids up to 32 × 32 with labelled
+inputs and outputs, wires, bundles, controls, targets, single- and multi-wire
+gates and meters. The `\xymatrix` form draws a horizontal pair of arrows with
+a labelled `\rtwocell<4>` between them. Other diagram dialects and arbitrary
+macro redefinitions remain unsupported.
 
 **0.3.9** adds Fraktur letters. Use `\mathfrak p_i` to style only the base,
 `A_\mathfrak p` to style the subscript, or `\mathfrak{pq}` for a group.

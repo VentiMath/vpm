@@ -19,6 +19,11 @@ document.addEventListener=(type,...args)=>{if(type==='copy')copies++;return add(
 (async()=>{try{
  await api.preloadMath();
  assert(Object.keys(require.cache).some(p=>p.endsWith('/vlx/font/glyphs.json')),'Preload resolves the deferred renderer');
+ for(const label of ['Lemma 3','Lemma 4']){
+  await act(async()=>root.render(h(api.DisplayMath,{tex:'\\Cref{lem:a}',referenceText:{'lem:a':label}})));
+  assert.equal(container.querySelector('mtext')?.textContent,label);
+ }
+ await act(async()=>root.render(null));
  const canonical=require('./canonical-dom.cjs'),digest=value=>require('node:crypto').createHash('sha256').update(JSON.stringify(value)).digest('hex');
  const control=document.createElement('div');
  for(const c of require('./output-reference.json').cases){

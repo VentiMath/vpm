@@ -2,7 +2,7 @@
 const {parse,VlxError}=require('./source.cjs');
 const {parseMath}=require('./tex.cjs');
 const empty=()=>({kind:'row',children:[]});
-const environment=name=>/^(equation|align|gather)\*?$/.test(name);
+const environment=name=>/^(equation|align|alignat|gather)\*?$/.test(name);
 const error=(code,message,start)=>new VlxError(code,message,{start});
 function key(value){if(!/^[A-Za-z0-9_][A-Za-z0-9_:./-]{0,127}$/.test(value))throw error('LABEL','Labels must contain 1–128 ASCII letters, digits, _, :, ., / or -');return value;}
 function options(settings={}){
@@ -60,14 +60,14 @@ function compile(source,settings={}){
  for(const node of nodes){
   if(node.kind!=='math')continue;node.equations=[];const checkpoint=equations.length,previousCounter=counter;
   try{
-   const ast=parseMath(node.tex,{equations:true});
+   const ast=parseMath(node.tex,{equations:true,referenceText:settings.referenceText});
    const table=ast.kind==='row'&&ast.children.length===1&&ast.children[0].kind==='table'&&environment(ast.children[0].name)?ast.children[0]:null;
    if(table){
     if(!node.display)throw error('EQUATION_CONTEXT','Equation environments require display math');
     if(table.name.startsWith('equation')&&(table.rows.length!==1||table.rows[0].length!==1))throw error('EQUATION_CONTEXT','Use align or gather for multiple equation rows');
     if(table.name.startsWith('gather')&&table.rows.some(row=>row.length!==1))throw error('EQUATION_CONTEXT','gather rows cannot have alignment cells');
     const automatic=!table.name.endsWith('*')&&config.numbering!=='none';
-    table.rowTags=table.rows.map((cells,row)=>{const meta={labels:[]};table.rows[row]=cells.map(cell=>collect(cell,meta)||empty());return definition(meta,automatic,node,row);});
+    table.rowTags=table.rows.map((cells,row)=>{if(table.prose?.includes(row))return null;const meta={labels:[]};table.rows[row]=cells.map(cell=>collect(cell,meta)||empty());return definition(meta,automatic,node,row);});
    }else{
     const meta={labels:[]},body=collect(ast,meta)||empty(),tag=definition(meta,node.display&&config.numbering==='all',node,0);
     node.ast=tag?{kind:'numbered',body,tag}:body;

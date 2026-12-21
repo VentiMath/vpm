@@ -39,6 +39,16 @@ function fence(char,body){
  const y=mid+(b.h-b.d)*scaleY/2;
  return box(b.w,Math.max(0,b.h*scaleY-y),Math.max(0,b.d*scaleY+y),E('g',{transform:`translate(0 ${n(y)}) scale(1 ${n(scaleY)})`},b.svg),null);
 }
+// Keep the arrowheads, bar and hook at a constant size as labels widen.
+function shaft(mark,width,y){
+ const line=`M .03 ${n(y)} H ${n(width-.03)}`;
+ let ends=mark==='←'
+  ?`M .29 ${n(y-.16)} L .03 ${n(y)} L .29 ${n(y+.16)}`
+  :`M ${n(width-.29)} ${n(y-.16)} L ${n(width-.03)} ${n(y)} L ${n(width-.29)} ${n(y+.16)}`;
+ if(mark==='↦')ends+=` M .03 ${n(y-.17)} V ${n(y+.17)}`;
+ if(mark==='↪')ends+=` M .03 ${n(y)} C .3 ${n(y)} .3 ${n(y-.28)} .03 ${n(y-.28)}`;
+ return E('path',{d:line+' '+ends,stroke:'currentColor',strokeWidth:'.05',strokeLinejoin:'round',fill:'none'});
+}
 function joinTag(b){const l=text('('),r=text(')');return box(l.w+b.w+r.w,Math.max(l.h,b.h,r.h),Math.max(l.d,b.d,r.d),[l.svg,move(b,l.w),move(r,l.w+b.w)],E('mrow',null,E('mo',null,T('(')),b.mml,E('mo',null,T(')'))));}
 function layout(ast,options={}){
  const b=layoutInner(ast,options);
@@ -118,6 +128,7 @@ function layoutInner(ast,options={}){
    return box(body.w+1+tag.w,Math.max(body.h,tag.h),Math.max(body.d,tag.d),[body.svg,move(tag,body.w+1)],E('mtable',null,E('mlabeledtr',null,E('mtd',null,tag.mml),E('mtd',null,body.mml))));
   }
   case 'tag':{const b=child(ast.body),label=ast.star?b:joinTag(b);return box(label.w+1,label.h,label.d,move(label,1),[E('mspace',{width:'1em'}),label.mml]);}
+  case 'multirow':throw new VlxError('TEX','Multirow must occupy an entire table cell');
   case 'multicolumn':throw new VlxError('TEX','Multicolumn must occupy an entire table cell');
   case 'operator':{const b=child(ast.body);b.mml=E('mrow',null,b.mml);return b;}
   case 'phantom':{const b=child(ast.body);return box(ast.mode==='vphantom'?0:b.w,ast.mode==='hphantom'?0:b.h,ast.mode==='hphantom'?0:b.d,null,E('mpadded',ast.mode==='vphantom'?{width:'0'}:ast.mode==='hphantom'?{height:'0',depth:'0'}:null,E('mphantom',null,b.mml)));}
@@ -193,12 +204,34 @@ function layoutInner(ast,options={}){
    const stroke=E('path',{d:`M ${n(offset+.06)} ${n((bottom+top)*.25)} L ${n(offset+.23)} ${n((bottom+top)*.25-.1)} L ${n(offset+.4)} ${n(bottom)} L ${n(offset+.7)} ${n(top)} H ${n(w)}`,fill:'none',stroke:'currentColor',strokeWidth:'.055',strokeLinejoin:'round'});
    return box(w,Math.max(-top+.03,idx?-indexY+idx.h*.5:0),bottom+.03,[stroke,move(b,left),idx?move(idx,indexX,indexY,.5):null],idx?E('mroot',null,b.mml,idx.mml):E('msqrt',null,b.mml));
   }
+  case 'arrow':{
+   const a=child(ast.above,{display:false}),b=ast.below&&child(ast.below,{display:false});
+   const s=.7,w=Math.max(1.55,Math.max(a.w,b?.w||0)*s+.65);
+   const y=-(ast.text==='↪'?.64:.52)-a.d*s,z=.04+(b?.h||0)*s;
+   const arrow=E('mo',{stretchy:'true'},T(ast.text));
+   return box(w,a.h*s-y,b?b.d*s+z:0,
+    [shaft(ast.text,w,-.25),move(a,(w-a.w*s)/2,y,s),b?move(b,(w-b.w*s)/2,z,s):null],
+    b?E('munderover',null,arrow,b.mml,a.mml):E('mover',null,arrow,a.mml));
+  }
+  case 'vdotswithin':{
+   const w=child(ast.body).w,dots=glyph('⋮');
+   return box(w,dots.h,dots.d,move(dots,(w-dots.w)/2),E('mpadded',{width:n(w)+'em',lspace:n((w-dots.w)/2)+'em'},E('mo',null,T('⋮'))));
+  }
   case 'fenced':{
    const b=child(ast.body),left=fence(ast.left,b),right=fence(ast.right,b);return box(left.w+b.w+right.w,Math.max(b.h,left.h,right.h),Math.max(b.d,left.d,right.d),[left.svg,move(b,left.w),move(right,left.w+b.w)],E('mrow',null,E('mo',{stretchy:'true'},T(ast.left==='.'?'':ast.left)),b.mml,E('mo',{stretchy:'true'},T(ast.right==='.'?'':ast.right))));
   }
   case 'color':{const b=child(ast.body);b.svg=E('g',{color:ast.color},b.svg);b.mml=E('mstyle',{mathcolor:ast.color},b.mml);return b;}
   case 'decoration':{
    const b=child(ast.body),style=ast.style;
+   if(style==='varprojlim'||style==='varinjlim'){
+    const mark=style==='varprojlim'?'←':'→';
+    return box(b.w,b.h,b.d+.45,[b.svg,shaft(mark,b.w,b.d+.25)],E('munder',{accentunder:'true'},b.mml,E('mo',null,T(mark))));
+   }
+   if(style==='check'){
+    const w=Math.max(.42,b.w),x=w/2,y=-b.h-.13;
+    const accent=E('path',{d:`M ${n(x-.18)} ${n(y-.16)} L ${n(x)} ${n(y)} L ${n(x+.18)} ${n(y-.16)}`,stroke:'currentColor',strokeWidth:'.055',fill:'none'});
+    return box(w,b.h+.33,b.d,[move(b,(w-b.w)/2),accent],E('mover',{accent:'true'},b.mml,E('mo',null,T('ˇ'))));
+   }
    if(style==='dot'){
     const w=Math.max(b.w,.16);
     return box(w,b.h+.23,b.d,[move(b,(w-b.w)/2),E('ellipse',{cx:n(w/2),cy:n(-b.h-.16),rx:'.065',ry:'.065'})],E('mover',{accent:'true'},b.mml,E('mo',null,T('˙'))));
@@ -224,6 +257,8 @@ function layoutInner(ast,options={}){
    const mark=E('path',{d:arc?`M 0 ${n(y)} Q ${n(b.w/2)} ${n(y-.3)} ${n(b.w)} ${n(y)}`:`M 0 ${n(y)} H ${n(b.w)}`});
    return box(b.w,under?b.h:b.h+(arc?.3:.16),under?b.d+.16:b.d,[b.svg,E('g',{fill:'none',stroke:'currentColor',strokeWidth:'.045'},mark)],E(under?'munder':'mover',{[under?'accentunder':'accent']:'true'},b.mml,E('mo',null,T(arc?'⌢':'¯'))));
   }
+  case 'twocell':
+  case 'circuit':return require('./diagrams.cjs').drawDiagram(ast,{child,E,T,n,move,box,glyph});
   case 'table':{
    const tags=ast.rowTags?.map(tag=>{if(!tag)return null;const b=child(tag.body),label=tag.star?b:joinTag(b);if(semantic)label.svg=semantic({kind:'tabletag'},label.svg);return label;});
    const tagWidth=tags?.some(Boolean)?1+Math.max(...tags.map(b=>b?.w||0)):0;
@@ -231,18 +266,37 @@ function layoutInner(ast,options={}){
    const full=paired||/^(gather|equation)/.test(ast.name);
    const cols=ast.align.length,widths=Array(cols).fill(0),heights=[],depths=[],rows=[];
    for(const [r,row] of ast.rows.entries()){
-    let col=0;heights[r]=.7;depths[r]=.2;rows[r]=[];
+    let col=0;heights[r]=.7*(ast.stretch||1);depths[r]=.2*(ast.stretch||1);rows[r]=[];
     for(const entry of row){
      const span=entry.kind==='row'&&entry.children.length===1&&entry.children[0].kind==='multicolumn'?entry.children[0]:null;
-     const b=child(span?span.body:entry,{display:full}),count=span?span.span:1;
+     const content=span?span.body:entry,count=span?span.span:1;
+     const single=content.kind==='row'&&content.children.length===1?content.children[0]:content;
+     const multi=single.kind==='multirow'?single:null;
+     const b=child(multi?multi.body:content,{display:full});
      if(semantic)b.svg=semantic({kind:'cell',row:r,col,count},b.svg);
      if(col+count>cols)throw new VlxError('TEX','Too many array cells');
-     rows[r].push({b,col,count,spec:span?.spec,align:span?span.spec.match(/[lcr]/)[0]:ast.align[col]});
-     if(count===1)widths[col]=Math.max(widths[col],b.w);heights[r]=Math.max(heights[r],b.h);depths[r]=Math.max(depths[r],b.d);col+=count;
+     rows[r].push({b,col,count,rowCount:multi?.rows||1,empty:content.kind==='row'&&!content.children.length,spec:span?.spec,align:span?span.spec.match(/[lcr]/)[0]:ast.align[col]});
+     if(count===1)widths[col]=Math.max(widths[col],b.w);
+     if(!multi){heights[r]=Math.max(heights[r],b.h);depths[r]=Math.max(depths[r],b.d);}
+     col+=count;
     }
    }
    if(tags)for(let r=0;r<rows.length;r++)if(tags[r]){heights[r]=Math.max(heights[r],tags[r].h);depths[r]=Math.max(depths[r],tags[r].d);}
    const gap=paired?.35:.7,pad=.3,gaps=Array.from({length:cols+1},(_,c)=>ast.gaps?.[c]??(c===0||c===cols?pad:paired&&c%2===0?2:gap)),rowAfter=rows.map((_,r)=>ast.rowAfter?.[r]||0);
+   // Only explicitly empty cells may be covered. Keep their column rules.
+   for(const [r,row] of rows.entries())for(const cell of row){
+    const {col,count,rowCount,b}=cell;
+    if(rowCount===1)continue;
+    if(r+rowCount>rows.length)throw new VlxError('TEX','Multirow exceeds table');
+    let height=heights[r]+depths[r];
+    for(let j=r+1;j<r+rowCount;j++){
+     const covered=rows[j].filter(c=>c.col<col+count&&c.col+c.count>col);
+     if(covered.some(c=>!c.empty||c.hidden||c.col<col||c.col+c.count>col+count)||covered.reduce((n,c)=>n+c.count,0)!==count)throw new VlxError('TEX','Multirow overlaps another cell');
+     for(const c of covered)c.hidden=true;
+     height+=heights[j]+depths[j]+.3+rowAfter[j-1];
+    }
+    depths[r+rowCount-1]+=Math.max(0,b.h+b.d-height);
+   }
    const between=(col,count)=>gaps.slice(col+1,col+count).reduce((a,b)=>a+b,0);
    for(const row of rows)for(const {b,col,count}of row)if(count>1){const available=widths.slice(col,col+count).reduce((a,b)=>a+b,0)+between(col,count);if(b.w>available){const extra=(b.w-available)/count;for(let c=col;c<col+count;c++)widths[c]+=extra;}}
    const positions=[gaps[0]];for(let c=0;c<cols;c++)positions.push(positions[c]+widths[c]+gaps[c+1]);
@@ -250,12 +304,24 @@ function layoutInner(ast,options={}){
    let y=top+pad,svg=S(),mml=S();const boundaries=[top+.04];
    rows.forEach((row,r)=>{
     y+=heights[r];let covered=0;const cells=[];
-    for(const {b,col,count,align}of row){const width=widths.slice(col,col+count).reduce((a,b)=>a+b,0)+between(col,count),dx=align==='r'?width-b.w:align==='c'?(width-b.w)/2:0;
-     svg=A(svg,move(b,positions[col]+dx,y));cells.push(E('mtd',count>1?{columnspan:count}:null,b.mml));covered+=count;
+    for(const {b,col,count,align,rowCount,hidden}of row){if(hidden){covered+=count;continue;}const width=widths.slice(col,col+count).reduce((a,b)=>a+b,0)+between(col,count),dx=align==='r'?width-b.w:align==='c'?(width-b.w)/2:0;
+     let dy=0;
+     if(rowCount>1){
+      let bottom=depths[r];
+      for(let j=r+1;j<r+rowCount;j++)bottom+=.3+rowAfter[j-1]+heights[j]+depths[j];
+      dy=(bottom-heights[r]+b.h-b.d)/2;
+     }
+     const attrs=count>1?{columnspan:count}:{};
+     if(rowCount>1)attrs.rowspan=rowCount;
+     svg=A(svg,move(b,positions[col]+dx,y+dy));cells.push(E('mtd',count>1||rowCount>1?attrs:null,b.mml));covered+=count;
     }
     for(;covered<cols;covered++)cells.push(E('mtd',null,E('mrow')));if(tags?.[r])svg=A(svg,move(tags[r],totalW+tagWidth-tags[r].w,y));mml=A(mml,tags?.[r]?E('mlabeledtr',null,E('mtd',null,tags[r].mml),cells):E('mtr',null,cells));y+=depths[r]+.3+rowAfter[r];boundaries.push(r===rows.length-1?top+totalH-.04:y-.15);
    });
-   for(const rule of ast.rules)svg=A(svg,E('path',{d:`M .03 ${n(boundaries[rule.row])} H ${n(totalW-.03)}`,fill:'none',stroke:'currentColor',strokeWidth:'.06',...(rule.dashed?{strokeDasharray:'.14 .14'}:{})}));
+   for(const rule of ast.rules){
+    const left=rule.first?n(positions[rule.first]-gaps[rule.first]/2):'.03';
+    const right=rule.last&&rule.last<cols?positions[rule.last]-gaps[rule.last]/2:totalW-.03;
+    svg=A(svg,E('path',{d:`M ${left} ${n(boundaries[rule.row])} H ${n(right)}`,fill:'none',stroke:'currentColor',strokeWidth:'.06',...(rule.dashed?{strokeDasharray:'.14 .14'}:{})}));
+   }
    const defaults=new Map();let col=0;for(const char of ast.spec){if(/[lcr]/.test(char))col++;else if(char==='|'||char===':')defaults.set(col,char);}
    for(let r=0;r<rows.length;r++){
     const rules=new Map(defaults);

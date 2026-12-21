@@ -5,13 +5,15 @@ function normalized(options){
  const display=options.display??false,fontSize=options.fontSize??undefined;
  if(fontSize!==undefined&&(!Number.isFinite(fontSize)||fontSize<=0||fontSize>256))throw new RangeError('fontSize must be positive and at most 256');
  if(typeof display!=='boolean')throw new TypeError('display must be boolean');
- return {display,fontSize};
+ const referenceText=options.referenceText;
+ if(referenceText!==undefined&&(!referenceText||typeof referenceText!=='object'||Array.isArray(referenceText)))throw new TypeError('referenceText must be a dictionary');
+ return {display,fontSize,referenceText};
 }
 const hidden=Object.freeze({position:'absolute',left:0,top:0,width:'1px',height:'1px',padding:0,border:0,overflow:'hidden',clipPath:'inset(50%)',whiteSpace:'nowrap',userSelect:'none'});
 const webStyles=[Object.freeze({display:'block',maxWidth:'none'}),Object.freeze({display:'block',margin:'var(--vlx-display-margin,0 auto)',maxWidth:'none'})];
 function output(layout,{element:E,text:T,group:G}){return function render(tex,options={},ast){
  const checked=normalized(options),fontSize=checked.fontSize??16,display=checked.display;
- const b=layout(ast??parseMath(tex),{display}),pad=.08,w=b.w+pad*2,h=b.h+b.d+pad*2;
+ const b=layout(ast??parseMath(tex,checked),{display}),pad=.08,w=b.w+pad*2,h=b.h+b.d+pad*2;
  if(!Number.isFinite(w)||!Number.isFinite(h)||w>4096||h>4096||w<=0||h<=0)throw new VlxError('LIMIT','Layout exceeds the supported bounds');
  const round=x=>Number(x.toFixed(5)),width=round(w*fontSize),height=round(h*fontSize),baseline=round((b.h+pad)*fontSize);
  const inner=G(`translate(${pad} ${round(b.h+pad)})`,b.svg);

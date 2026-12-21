@@ -4,7 +4,7 @@
 // needs a text counterpart; SVG/PNG exports retain their original paths.
 module.exports=function selectionOutput(base){
  const glyphs=new Map(),descriptors=Object.create(null);
- const fields={text:['font','operator'],font:['font'],style:['style'],decoration:['style'],fenced:['left','right'],table:['name'],color:['color'],class:['class'],stack:['under'],cell:['row','col','count'],space:['width']};
+ const fields={text:['font','operator'],font:['font'],style:['style'],decoration:['style'],fenced:['left','right','command'],arrow:['command'],table:['name'],color:['color'],class:['class'],stack:['under'],cell:['row','col','count'],space:['width']};
  const wrap=value=>({ink:value,web:value});
  const pick=(value,key)=>Array.isArray(value)?value.map(v=>pick(v,key)):value&&typeof value==='object'&&Object.hasOwn(value,'ink')?value[key]:value;
  const same=value=>Array.isArray(value)?value.every(same):!value||typeof value!=='object'||!Object.hasOwn(value,'ink')||value.ink===value.web;

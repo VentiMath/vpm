@@ -20,18 +20,18 @@ const Mounted=React.memo(function Mounted({tree,scrollLabel}){
  React.useEffect(()=>root.current?observeMath(root.current,{scrollLabel}):undefined,[tree,scrollLabel]);
  return React.createElement('span',{ref:root},tree);
 });
-module.exports=function MathRenderer({mode,tex,source,fontSize,fallback,scrollLabel,className,style,numbering,startNumber,idPrefix}){
+module.exports=function MathRenderer({mode,tex,source,fontSize,referenceText,fallback,scrollLabel,className,style,numbering,startNumber,idPrefix}){
  const result=React.useMemo(()=>{
   try{
-   if(mode==='document'){const result=require('./equations.cjs').renderDocument(source,{fontSize,numbering,startNumber,idPrefix,errorMode:'source'},renderNodes,require('./nodes.cjs'));return {nodes:result.nodes.map(node=>({...node,tree:reactNode(node.html)}))};}
-   if(mode!=='text')return renderer.math(tex,{display:mode==='display',fontSize});
+   if(mode==='document'){const result=require('./equations.cjs').renderDocument(source,{fontSize,referenceText,numbering,startNumber,idPrefix,errorMode:'source'},renderNodes,require('./nodes.cjs'));return {nodes:result.nodes.map(node=>({...node,tree:reactNode(node.html)}))};}
+   if(mode!=='text')return renderer.math(tex,{display:mode==='display',fontSize,referenceText});
    return {nodes:parse(source).nodes.map(node=>{
     if(node.kind==='text')return node;
-    try{return {...node,...renderer.math(node.tex,{display:node.display,fontSize})};}
+    try{return {...node,...renderer.math(node.tex,{display:node.display,fontSize,referenceText})};}
     catch(error){if(!(error instanceof VlxError))throw error;return {...node,error};}
    })};
   }catch(error){if(!(error instanceof VlxError))throw error;return {error};}
- },[mode,tex,source,fontSize,numbering,startNumber,idPrefix]);
+ },[mode,tex,source,fontSize,referenceText,numbering,startNumber,idPrefix]);
  const failed=(error,raw)=>typeof fallback==='function'?fallback(error,raw):fallback===undefined?raw:fallback;
  let children;
  if(result.error)children=failed(result.error,mode==='text'||mode==='document'?source:tex);

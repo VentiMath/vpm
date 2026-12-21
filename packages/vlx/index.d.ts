@@ -2,10 +2,14 @@ export interface TextNode { kind:'text';raw:string;value:string;start:number;end
 export interface MathNode { kind:'math';raw:string;tex:string;display:boolean;delimiter:string;start:number;end:number; }
 export interface Diagnostic {code:'UNCLOSED_MATH';message:string;start:number;end:number;}
 export interface ParsedDocument {source:string;nodes:(TextNode|MathNode)[];diagnostics:Diagnostic[];}
-export interface MathOptions {display?:boolean;fontSize?:number;}
+export interface ReferenceOptions {
+ /** Plain display text for references outside the current equation document. */
+ referenceText?: Readonly<Record<string, string>>;
+}
+export interface MathOptions extends ReferenceOptions {display?:boolean;fontSize?:number;}
 export interface RenderResult {readonly tex:string;readonly display:boolean;readonly svg:string;readonly html:string;readonly mathml:string;readonly width:number;readonly height:number;readonly baseline:number;}
 export interface SyntaxNode {kind:string;[key:string]:unknown;}
-export interface TextRenderOptions {fontSize?:number;errorMode?:'throw'|'source';}
+export interface TextRenderOptions extends ReferenceOptions {fontSize?:number;errorMode?:'throw'|'source';}
 export type RenderedTextNode = (TextNode&{html:string})|(MathNode&RenderResult&{error?:never})|(MathNode&{html:string;error:VlxError});
 export interface TextRenderResult {source:string;nodes:RenderedTextNode[];html:string;diagnostics:{code:string;message:string;start:number;end?:number}[];}
 export interface Renderer {

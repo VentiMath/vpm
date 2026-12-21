@@ -26,7 +26,7 @@ function parse(source, options = {}) {
         nodes.push({kind:'reference',raw:reference[0],label:reference[2],parentheses:reference[1]==='eqref',start:i,end});textStart=i=end;continue;
       }
       if(/^\\(?:eqref|ref|label)(?![A-Za-z])/.test(source.slice(i)))throw new VlxError('LABEL','References and labels require one braced key',{start:i});
-      const begin=/^\\begin\s*\{(equation\*?|align\*?|gather\*?)\}/.exec(source.slice(i));
+      const begin=/^\\begin\s*\{(equation\*?|align(?:at)?\*?|gather\*?)\}/.exec(source.slice(i));
       if(begin){
         const start=i,close=new RegExp('^\\\\end\\s*\\{'+begin[1].replace('*','\\*')+'\\}');let j=i+begin[0].length,found=false,closingLength=0;
         while(j<source.length){

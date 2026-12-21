@@ -2,7 +2,7 @@
 // Project the selected glyphs through the web layout's semantic tree. Layout
 // transforms and paint order alone cannot distinguish n^6 from n6, or 1/2
 // from 12. This module needs neither the parser nor the font data on the client.
-const operators={'∑':'sum','∏':'prod','∫':'int','∬':'iint','∭':'iiint','⋀':'bigwedge','⋁':'bigvee','⋃':'bigcup','⋂':'bigcap','⨁':'bigoplus','⨂':'bigotimes'};
+const operators={'∮':'oint','⨆':'bigsqcup','∐':'coprod','∑':'sum','∏':'prod','∫':'int','∬':'iint','∭':'iiint','⋀':'bigwedge','⋁':'bigvee','⋃':'bigcup','⋂':'bigcap','⨁':'bigoplus','⨂':'bigotimes'};
 const math=value=>Array.from(value,c=>operators[c]?'\\'+operators[c]+' ':c==='−'?'-':c==='\\'?'\\backslash ':/[{}$%_#&]/.test(c)?'\\'+c:c==='^'?'\\text{^}':c==='~'?'\\text{~}':c).join('');
 const text=value=>value.replace(/[\\{}$%_#&]/g,c=>'\\'+c);
 const arg=value=>/^[A-Za-z0-9]$/.test(value)?value:'{'+value+'}';
@@ -57,9 +57,14 @@ function selectedTex(element,range,selectedText){
    case 'class':tex=value?'\\math'+meta.class+'{'+value+'}':'';break;
    case 'color':tex=value?'\\textcolor{'+meta.color+'}{'+value+'}':'';break;
    case 'style':tex=value?'{\\'+meta.style+' '+value+'}':'';break;
-   case 'decoration':tex=value?'\\'+(meta.style==='circle'?'enclose{circle}':meta.style)+'{'+value+'}':'';break;
+   case 'decoration':
+    if(meta.style==='varprojlim'||meta.style==='varinjlim'){tex=value?'\\'+meta.style+' ':'';break;}
+    tex=value?'\\'+(meta.style==='circle'?'enclose{circle}':meta.style)+'{'+value+'}':'';break;
    case 'stack':tex=values[0]&&values[1]?'\\'+(meta.under?'underset':'overset')+'{'+values[1]+'}{'+values[0]+'}':values[0]||values[1]||'';break;
-   case 'fenced':tex=values[0]?'\\left'+math(meta.left)+values[0]+'\\right'+math(meta.right):value;break;
+   case 'arrow':tex=values[0]?'\\'+meta.command+(values[1]?'['+values[1]+']':'')+'{'+values[0]+'}':values[1]||'';break;
+   case 'fenced':
+    if(meta.command){tex=values[0]?'\\'+meta.command+'{'+values[0]+'}':value;break;}
+    tex=values[0]?'\\left'+math(meta.left)+values[0]+'\\right'+math(meta.right):value;break;
    case 'table':{
     const cells=children.filter(p=>p.meta.kind==='cell'&&p.tex);
     if(!cells.length){tex=value;break;}

@@ -9,9 +9,9 @@
     "version": "4.1.3",
     "license": "Apache-2.0",
     "source": "https://www.npmjs.com/package/@mathjax/mathjax-newcm-font",
-    "sha256": "05fd735bdbfad70986ff156529ba962eb01a0a5bf5646605e2c15d2c95f1f3bf",
+    "sha256": "218cefd2c69cf75fd2446dcdf7cb59793e0dabe9690413bec46cd28ccd3ce384",
     "approach": "Selected numeric glyph metrics with an interned SVG outline pool, reproducibly extracted to JSON. No upstream executable code ships with the math engine.",
-    "bytes": 859428
+    "bytes": 868680
   },
   "referenceEngines": {
     "katex": "0.19.1",
@@ -51,7 +51,8 @@
     "VLX 0.3.4 retains the two-million live-path point limit and charges each path instance to the cumulative 300-million work limit. This fixes the 26000-character problem-page rejection; an exact 8192-item boundary also renders without changing reference RGBA pixels. Cached and invisible paths remain charged, and oversized paths still reject.",
     "VLX 0.3.6 preserves 0.3.5 RGBA, PNG encoding and resource limits while merging preordered raster boundaries, compacting intersection records and avoiding font-cache retention of unique handwriting paths. Exact prior-pixel, fixed work-boundary and repeated-request memory checks cover both owned image callers.",
     "Napkin integration: AMS-spaced implies and real bigwedge/bigvee outlines with inline side scripts and display limits. Shared HTML, SVG, MathML, native React and partial TeX copying are verified; author-specific sign remains an explicit macro requirement.",
-    "0.3.9 renders braced and single-token \\mathfrak with 52 New Computer Modern letters, Unicode exceptions and shared glyph metrics. Restriction groups, two-headed right arrows and normal subgroup relations use the same layout and selection paths."
+    "0.3.9 renders braced and single-token \\mathfrak with 52 New Computer Modern letters, Unicode exceptions and shared glyph metrics. Restriction groups, two-headed right arrows and normal subgroup relations use the same layout and selection paths.",
+    "0.3.10 extends the original parser and layout with Dirac notation, annotated arrows, additional operators and symbols, structured tables, edition-supplied reference text and bounded wire and two-cell diagrams. Uses additional outlines from the same licensed font."
   ],
   "acceptance": {
     "status": "pending",

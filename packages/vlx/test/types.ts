@@ -19,3 +19,10 @@ const png:Uint8Array=renderProblemPng({statement:'Find $x$.',options:{A:'1'}});
 const page:string=renderProblemSvg({statement:'',figure:{png,width:10}}).svg;pngSize(png);
 // @ts-expect-error figures need a display width
 renderProblemSvg({statement:'',figure:{png}});
+
+const referenceText = { 'thm:a': 'Theorem 4' };
+renderMath('\\Cref{thm:a}', {referenceText});
+renderer.renderDocument('See $\\Cref{thm:a}$', {referenceText});
+renderPng(renderer, '\\Cref{thm:a}', {referenceText});
+// @ts-expect-error The caller supplies display text, never a numeric guess
+renderer.renderText('$a$', {referenceText: {a: 3}});

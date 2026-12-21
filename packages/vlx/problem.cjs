@@ -15,10 +15,11 @@ function segments(source){
 }
 function scaled(b,s){return box(b.w*s,b.h*s,b.d*s,move(b,0,0,s),b.mml);}
 function fit(b,width=CONTENT){return b.w>width?scaled(b,width/b.w):b;}
-function math(tex,display=false){return scaled(layout(parseMath(tex),{display}),EM);}
 function literal(value,font='normal'){return scaled(text(typography(value),font),EM);}
 function join(parts){let w=0,h=0,d=0,svg='';for(const b of parts){svg+=move(b,w);w+=b.w;h=Math.max(h,b.h);d=Math.max(d,b.d);}return box(w,h,d,svg,'');}
 function renderProblemSvg(problem){
+ const readMath=tex=>parseMath(tex,{referenceText:problem.referenceText});
+ const math=tex=>scaled(layout(readMath(tex),{display:false}),EM);
  if(!problem||typeof problem!=='object')throw new TypeError('Expected a problem');
  const tokens=[];let inputBytes=0,imageBytes=0,decodedPixels=0;
  function append(token){if(tokens.length>=8192)throw new VlxError('LIMIT','Problem has too many layout items');tokens.push(token);}
@@ -37,7 +38,7 @@ function renderProblemSvg(problem){
   for(const span of problemProse(source.replace(/\r\n?/g,'\n'))){
    if(span.kind.startsWith('list-')){append(span);continue;}
    if(span.kind!=='text'){
-    const ast=parseMath(span.source);
+    const ast=readMath(span.source);
     // A formula containing only explicit breaks belongs to the surrounding
     // paragraph flow, not an invisible multi-line box beside the next word.
     if(ast.kind==='row'&&ast.children.some(n=>n.kind==='linebreak')&&ast.children.every(n=>n.kind==='linebreak'||n.kind==='space')){

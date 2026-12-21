@@ -54,6 +54,40 @@ without Node dependencies, then explicitly installs the optional native rasteriz
 and renders expression and problem PNGs. Release packaging must pin sibling VPM
 archives in dependency metadata, as with other VPM releases.
 
+## Napkin notation (0.3.10)
+
+The 0.3.9 comparison uses the same 1,983 selected occurrences. All 1,286
+successful results stayed identical. The remaining 697 comprise 542 distinct
+TeX strings in 156 sections, with 466 inline and 231 display occurrences.
+
+| First reported failure | Occurrences |
+| --- | ---: |
+| Dirac notation | 212 |
+| Logic and cardinality | 156 |
+| Other operators, symbols and accents | 120 |
+| Arrows | 91 |
+| Calculus | 69 |
+| Wire and two-cell diagrams | 27 |
+| Alignment, tables and references | 22 |
+
+696 render directly. One display cites two external theorems with `\Cref`.
+The comparison supplied the edition's bracketed identifiers as plain text
+for those keys. All 697 produced PNGs on Node and Bun. Chrome checks covered
+outline bounds and the original TeX annotations. These checks do not establish
+visual equivalence to every printed page.
+
+```sh
+node scripts/vlx-conformance/audit-notation.cjs AUDIT_JSON VLX_039_DIRECTORY LABELS_JSON
+bun scripts/vlx-conformance/audit-notation.cjs AUDIT_JSON VLX_039_DIRECTORY LABELS_JSON
+```
+
+`LABELS_JSON` is a local dictionary of reference keys to plain display text.
+An optional fourth argument selects an extracted candidate directory. With
+five warmup passes and 15 measured passes, the median uncached `renderMath`
+time for the 697 occurrences was 56.07 ms on Node 24.22.1 and 46.28 ms on
+Bun 1.4.4. Timings exclude PNG encoding. The earlier version rejected those
+inputs. Only aggregate results and synthetic tests are stored here.
+
 ## Fraktur and restrictions (0.3.9)
 
 The December 21 Napkin audit is a **selected set of 1,983 occurrences**.
@@ -61,7 +95,7 @@ VLX 0.3.8 rejected 951 first on `\mathfrak` across 69 sections. All 951 now
 render (825 inline, 126 display, 504 distinct TeX/display pairs). Grouped
 restrictions, two-headed arrows and the normal subgroup relation also recovered
 63 other occurrences. The 272 prior successes had identical output, including
-HTML and geometry. The remaining 697 rows still report unsupported input.
+HTML and geometry. VLX 0.3.9 rejected the remaining 697 rows.
 These counts describe the supplied audit, not the whole book or a deployment.
 
 With the local audit and the extracted 0.3.8 package available, run

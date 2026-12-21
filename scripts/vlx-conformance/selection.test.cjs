@@ -29,6 +29,7 @@ test('selection text retains negation and fullwidth punctuation, exports retain 
 test('partial copies retain mathematical structure and omit unselected siblings',()=>{
  const dom=new JSDOM('<div id="host"></div>'),w=dom.window,host=w.document.querySelector('#host'),stop=observeMath(host);
  const cases=[
+  ['\\ket{pq}+1',1,2,'\\ket{p}'],['\\braket{a|b}+1',1,4,'\\braket{a|b}'],
   ['a\\\\b+9',0,2,'a\\\\ b'],['n^{6}-1',0,2,'n^6'],['n^{123}-1',0,3,'n^{12}'],
   ['n^{6}-1',1,2,'6'],['x_2+1',0,2,'x_2'],
   ['x^{12}_{34}+9',0,5,'x^{12}_{34}'],['{x+1}^2-9',0,4,'{x+1}^2'],

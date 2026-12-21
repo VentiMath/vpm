@@ -9,8 +9,10 @@ See [release readiness](RELEASE-READINESS.md) for unpublished packages and their
 
 ## December 21 VLX
 
-Site and Functions at `0016f83a` both pin VLX 0.3.8. [VLX 0.3.9](INSTALLATION.md#vlx-math-rendering)
-adds Fraktur and related algebra notation. Update both pins and the sibling
+Site and Functions at `0016f83a` both pin VLX 0.3.8. [VLX 0.3.10](INSTALLATION.md#vlx-math-rendering)
+includes Fraktur, Dirac notation, additional operators and diagrams. Supply
+edition-specific `referenceText` for external theorem citations.
+Update both pins and the sibling
 `vresvg` URL in Functions together. The application upgrade is tracked separately.
 
 ## December 20 Firebase clients

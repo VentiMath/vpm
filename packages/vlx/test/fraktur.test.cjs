@@ -90,7 +90,7 @@ test('document math and both picture paths use the Fraktur outlines',async()=>{
 
 test('missing arguments, mismatched groups and unsupported notation still fail',()=>{
  for(const tex of ['\\mathfrak','\\mathfrak{p','\\mathfrak_i','\\mathfrak p_','\\mathfrak{\\unknown}',
-  '\\newcommand{\\mathfrak}{x}x','\\bgroup x','\\egroup','\\bgroup x}','{x\\egroup','\\bgroup x\\egroupmore','\\ket{x}']){
+  '\\newcommand{\\mathfrak}{x}x','\\bgroup x','\\egroup','\\bgroup x}','{x\\egroup','\\bgroup x\\egroupmore','\\unknownket{x}']){
   assert.throws(()=>renderMath(tex),{code:'TEX'},tex);
  }
  for(const glyph of ['\u{1D506}','\u0378'])assert.throws(()=>renderMath('\\mathfrak{'+glyph+'}'),{code:'UNSUPPORTED_GLYPH'});

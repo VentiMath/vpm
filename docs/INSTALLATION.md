@@ -500,11 +500,11 @@ node scripts/check-dnd-release.cjs /absolute/path/to/output --published
 ## VLX math rendering
 
 **VentiLaTeX (VLX)**, pronounced **“Vee Ell Ex,”** is VentiMath's independent math
-renderer. The [VLX release](https://github.com/VentiMath/vpm/releases/tag/vlx-0.3.9)
+renderer. The [VLX release](https://github.com/VentiMath/vpm/releases/tag/vlx-0.3.10)
 provides its `vlx` package for frontend math and backend pictures:
 
 ```sh
-bun add vlx@https://github.com/VentiMath/vpm/releases/download/vlx-0.3.9/vlx-0.3.9.tgz
+bun add vlx@https://github.com/VentiMath/vpm/releases/download/vlx-0.3.10/vlx-0.3.10.tgz
 ```
 
 Import browser rendering from `vlx` and its optional DOM lifecycle from `vlx/dom`.
@@ -545,6 +545,11 @@ complete visual acceptance. **0.2.3** typesets bounded `itemize`/`enumerate`
 lists in problem pictures and preserves apostrophes/closing quotes across inline
 math boundaries. These are presentation fixes; source records are unchanged.
 
+**0.3.10** handles Dirac notation, annotated arrows, additional mathematical
+symbols, aligned prose and bounded circuit and two-cell diagrams. A formula
+that cites an external theorem via `\Cref` needs the corresponding display
+text in `referenceText`. See the [notation examples](../packages/vlx/README.md).
+
 **0.3.9** adds `\mathfrak`, grouped restrictions, `\twoheadrightarrow` and
 `\trianglelefteq` to inline and display formulas, native React and problem pictures.
 The TeX input and rendering APIs are unchanged.
@@ -576,13 +581,13 @@ Commit the app's package.json and bun.lock together and use
 it does not change or deploy the application. Actual reader/browser acceptance
 remains recorded separately from the automated Chrome checks.
 
-The release includes `vlx-0.3.9.tgz`, `vresvg-2.6.2.tgz`, `vpngjs-7.0.0.tgz`,
+The release includes `vlx-0.3.10.tgz`, `vresvg-2.6.2.tgz`, `vpngjs-7.0.0.tgz`,
 `consumer-package.json`, `release-manifest.json` and `SHA256SUMS`. The manifest
 records the committed source and exact archive/source hashes. Assets are
 immutable; revisions get new tags and URLs.
 
 ```sh
-node scripts/pack-vlx-release.cjs --ref COMMIT_SHA --tag vlx-0.3.9 --out /absolute/path/to/empty-output
+node scripts/pack-vlx-release.cjs --ref COMMIT_SHA --tag vlx-0.3.10 --out /absolute/path/to/empty-output
 node scripts/check-vlx-release.cjs /absolute/path/to/output
 # After publication:
 node scripts/check-vlx-release.cjs /absolute/path/to/output --published
@@ -1019,13 +1024,13 @@ upstream `@resvg/resvg-js`; it contains no native resvg addon or platform binari
 The version 2.6.2 identifies the API baseline, not reused upstream implementation.
 
 For the Functions problem-picture and handwritten-page cutover together, use
-these two packages from [VLX 0.3.9](https://github.com/VentiMath/vpm/releases/tag/vlx-0.3.9):
+these two packages from [VLX 0.3.10](https://github.com/VentiMath/vpm/releases/tag/vlx-0.3.10):
 
 ```json
 {
   "dependencies": {
-    "vlx": "https://github.com/VentiMath/vpm/releases/download/vlx-0.3.9/vlx-0.3.9.tgz",
-    "vresvg": "https://github.com/VentiMath/vpm/releases/download/vlx-0.3.9/vresvg-2.6.2.tgz"
+    "vlx": "https://github.com/VentiMath/vpm/releases/download/vlx-0.3.10/vlx-0.3.10.tgz",
+    "vresvg": "https://github.com/VentiMath/vpm/releases/download/vlx-0.3.10/vresvg-2.6.2.tgz"
   }
 }
 ```
