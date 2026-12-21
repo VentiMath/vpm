@@ -756,6 +756,14 @@ jobs:
           node scripts/i18next-conformance/browser.cjs
           node scripts/i18next-conformance/archives.cjs
       - run: npm --prefix scripts/date-fns-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: npm --prefix scripts/mui-x-date-pickers-conformance ci --ignore-scripts --no-audit --no-fund
+      - name: Event date and time fields and note reminders
+        run: |
+          TZ=America/Los_Angeles node --test packages/vmui-x-date-pickers/test/*.test.cjs
+          NODE_ENV=production node scripts/mui-x-date-pickers-conformance/contract.cjs
+          node scripts/mui-x-date-pickers-conformance/browser.cjs
+          VPM_REACT_MODE=development node scripts/mui-x-date-pickers-conformance/browser.cjs
+          node scripts/mui-material-conformance/archives.cjs --pickers
       - name: Date utilities, unchanged MUI picker and packed consumers
         run: |
           node --test packages/vdate-fns/test/dates.test.cjs
@@ -1942,6 +1950,11 @@ jobs:
           bun test packages/vi18next/test/translations.test.cjs
           bun scripts/i18next-conformance/run.cjs
       - run: npm --prefix scripts/date-fns-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: npm --prefix scripts/mui-x-date-pickers-conformance ci --ignore-scripts --no-audit --no-fund
+      - name: Event date and time fields and note reminders
+        run: |
+          TZ=America/Los_Angeles bun test packages/vmui-x-date-pickers/test/*.test.cjs
+          NODE_ENV=production bun scripts/mui-x-date-pickers-conformance/contract.cjs
       - name: Date utilities and unchanged MUI adapter on Bun
         run: |
           bun test packages/vdate-fns/test/dates.test.cjs

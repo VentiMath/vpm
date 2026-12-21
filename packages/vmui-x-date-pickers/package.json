@@ -1,0 +1,79 @@
+{
+  "name": "vmui-x-date-pickers",
+  "version": "9.20.0",
+  "description": "Local date and time fields for VentiMath events and reminders",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json",
+    "./DateTimePicker": {
+      "import": {
+        "types": "./DateTimePicker.d.mts",
+        "default": "./DateTimePicker.mjs"
+      },
+      "require": {
+        "types": "./DateTimePicker.d.cts",
+        "default": "./DateTimePicker.cjs"
+      }
+    },
+    "./LocalizationProvider": {
+      "import": {
+        "types": "./LocalizationProvider.d.mts",
+        "default": "./LocalizationProvider.mjs"
+      },
+      "require": {
+        "types": "./LocalizationProvider.d.cts",
+        "default": "./LocalizationProvider.cjs"
+      }
+    },
+    "./AdapterDateFns": {
+      "import": {
+        "types": "./AdapterDateFns.d.mts",
+        "default": "./AdapterDateFns.mjs"
+      },
+      "require": {
+        "types": "./AdapterDateFns.d.cts",
+        "default": "./AdapterDateFns.cjs"
+      }
+    }
+  },
+  "files": [
+    "*.cjs",
+    "*.mjs",
+    "*.d.cts",
+    "*.d.mts",
+    "README.md",
+    "PROVENANCE.json",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=24"
+  },
+  "vpm": {
+    "platform": "browser"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vmui-x-date-pickers"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "vmui-material": "^9.5.0",
+    "vdate-fns": "^4.4.0"
+  }
+}
