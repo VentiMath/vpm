@@ -1,0 +1,40 @@
+{
+  "checkedOn": "2026-12-20",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.4.4",
+    "React 19.3.1",
+    "TypeScript 7.1.0-beta"
+  ],
+  "appCommit": "70f97bab6add13c9776268dedc1b90356871d515",
+  "publicAssets": "All four assets for each release matched the staged files when fetched from the public URLs.",
+  "verification": [
+    "Fresh and frozen npm and Bun installs using the release URLs, the application’s Material r4 and the picker's vdate-fns 4.4.0. Verified installed bytes, metadata and shared peer resolution.",
+    "Node and Bun loaded the installed entry points and ran 56 Lab and 18 date and time server comparisons. TypeScript checked NodeNext and Bundler consumers.",
+    "Chrome checked both staged archives in production and development. The public downloads were verified byte for byte against these archives.",
+    "An isolated application copy used both archives together for local note, notification, timeline, calendar and reminder checks with synthetic data."
+  ],
+  "releases": [
+    {
+      "tag": "vmui-lab-9.0.0-beta.11",
+      "sourceCommit": "5c2b8db7b040587981ef00b77760afbb9606780d",
+      "package": "vmui-lab",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vmui-lab-9.0.0-beta.11/vmui-lab-9.0.0-beta.11.tgz",
+      "archiveSha256": "ac3c5d6c2e2697d6844ed50c6fee0b34a57b80200878e4fc2e865853bb7c3208",
+      "archives": 1,
+      "assets": 4,
+      "checksumsSha256": "006ea85e5fac455148957355ef85b774d6b6d9cd8c0c016f9b7f8b3c798c5015"
+    },
+    {
+      "tag": "vmui-x-date-pickers-9.20.0",
+      "sourceCommit": "5c2b8db7b040587981ef00b77760afbb9606780d",
+      "package": "vmui-x-date-pickers",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vmui-x-date-pickers-9.20.0/vmui-x-date-pickers-9.20.0.tgz",
+      "archiveSha256": "560749edf4485fc557f7e6a8e4a98bd738bbb97c23498c93b2baf7a15e877265",
+      "archives": 1,
+      "assets": 4,
+      "checksumsSha256": "54d5b90e3c15391ec98d775ca064a8fae544dbd2cac787663251255491ea79bb"
+    }
+  ]
+}

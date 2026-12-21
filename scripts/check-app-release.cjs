@@ -13,7 +13,7 @@ const run=(bin,args,cwd,env={})=>execFileSync(bin,args,{cwd,env:{...process.env,
 async function main(){
  assert.deepEqual(manifest.packages.map(p=>p.name),config.names);
  const consumer=JSON.parse(fs.readFileSync(path.join(directory,'consumer-package.json')));
- assert.deepEqual(consumer,{dependencies:Object.fromEntries(config.direct.map(n=>[n,manifest.packages.find(p=>p.name===n).url]))});
+ assert.deepEqual(consumer,{dependencies:{...Object.fromEntries(config.direct.map(n=>[n,manifest.packages.find(p=>p.name===n).url])),...config.peers}});
  const files=[...manifest.packages.map(p=>p.asset),'consumer-package.json','release-manifest.json'];
  if(family==='vmui-material')files.push('vite-aliases.json','tsconfig-paths.json');
  const sums=new Map(fs.readFileSync(path.join(directory,'SHA256SUMS'),'utf8').trim().split('\n').map(line=>{const [sum,name]=line.split('  ');return[name,sum]}));
@@ -31,7 +31,8 @@ async function main(){
   // A standalone leaf installs directly from its tarball with either manager.
   const stagedBun=manager==='bun'&&!published&&!config.leaf;
   const pins=published?consumer.dependencies:local;
-  const dependencies=config.leaf ? {...pins,...(family==='vperfect-scrollbar'?{react:'19.3.1','@types/react':'19.2.2'}:{})} :
+  const dependencies=config.leaf ? {...pins,
+    ...(config.peers?{...config.peers,react:'19.3.1','react-dom':'19.3.1','@types/react':'19.2.2',csstype:'3.1.3'}:{}),...(family==='vperfect-scrollbar'?{react:'19.3.1','@types/react':'19.2.2'}:{})} :
     {...(stagedBun?{}:pins),react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0'};
   fs.writeFileSync(dir+'/package.json',JSON.stringify({private:true,type:'module',dependencies,...(!published&&!stagedBun&&!config.leaf?{overrides:local}:{})}));
   run(manager,manager==='npm'?['install','--ignore-scripts','--no-audit','--no-fund']:['install','--ignore-scripts'],dir);
@@ -50,7 +51,20 @@ async function main(){
   }
   if(config.leaf){
    assert.deepEqual(manifest.packages[0].dependencies,{});
-   require(path.join(fixture,'installed.cjs'))(fs.realpathSync(dir),manager,run,family);
+   if(config.peers){
+    const resolveFrom=(name,base)=>fs.realpathSync(require.resolve(name,{paths:[base]}));
+    for(const peer of ['react',...Object.keys(config.peers)]){
+     assert.equal(resolveFrom(peer,modules+'/'+family),resolveFrom(peer,dir),peer+' must be shared');
+    }
+    fs.copyFileSync(fixture+'/archive-check.mjs',dir+'/check.mjs');
+    for(const runtime of ['node','bun'])process.stdout.write(run(runtime,['check.mjs'],dir));
+    for(const ext of ['mts','cts'])fs.copyFileSync(fixture+'/consumer.ts',dir+'/consumer.'+ext);
+    process.stdout.write(run('node',[__dirname+'/mui-material-conformance/types.cjs',dir],dir));
+    const env={VPM_MATERIAL_INSTALL:dir,VPM_SYSTEM_INSTALL:dir,NODE_ENV:'production'};
+    for(const runtime of ['node','bun'])process.stdout.write(run(runtime,[fixture+'/contract.cjs'],dir,env));
+    if(manager==='npm'&&!installOnly)for(const mode of ['production','development'])
+     process.stdout.write(run('node',[fixture+'/browser.cjs'],dir,{...env,VPM_REACT_MODE:mode}));
+   }else require(path.join(fixture,'installed.cjs'))(fs.realpathSync(dir),manager,run,family);
    console.log(manager+' '+family+' fresh and frozen installs verified.');
    continue;
   }

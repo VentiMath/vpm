@@ -1,8 +1,8 @@
 # Release readiness
 
 As of December 20, 2026 the workspace has **311 package folders**. GitHub has
-**28 release families** with 68 published revisions and archives for **99 distinct
-package folders**. The other 212 folders have no published archive. Each family
+**30 release families** with 70 published revisions and archives for **101 distinct
+package folders**. The other 210 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -120,8 +120,8 @@ entries blurred those boundaries.
 
 | Group | Current state | What stands between it and app use |
 | --- | --- | --- |
-| `vmui-x-date-pickers` | Unpublished. The [picker checks](../scripts/mui-x-date-pickers-conformance) cover event starts and ends, the reminder bell, the provider and the en-US adapter. | Publish the archive with shared Material and vdate-fns peers. Switch all picker imports together and check the single input and mobile time lists on the target devices. |
-| `vmui-lab` | Unpublished. Masonry and Timeline passed the [notes, notifications and activity checks](../scripts/mui-lab-conformance) with the app’s Material r4. | Publish the Lab archive, share the installed Material and React peers, then switch the four Lab imports together. |
+| `vmui-x-date-pickers` | [Published 9.20.0](INSTALLATION.md#material-lab-and-date-pickers) for event date and time fields, note reminders and the local en-US adapter. | Switch the provider and fields together, then check keyboard entry and reminder actions in the app. |
+| `vmui-lab` | [Published 9.0.0-beta.11](INSTALLATION.md#material-lab-and-date-pickers) for responsive Masonry and activity timelines. | Switch the four Lab imports and check notes, notifications and activity layouts. |
 | `vmui-material` | Published as `vmui-material-9.5.0-r4`: 100 app-scoped components, public colors and theme factories; exact archive, app build, focused caller and Chrome gates pass, including the unchanged npm date pickers. | Merge the VPM-name consumer pins and third-party resolver mappings, then review signed-in routes and adopt in the app. Unobserved unused families remain outside scope. |
 | `vmui-system`, `vmui-utils`, `vmui-styled-engine`, `vmui-private-theming` | Published with Material, with a single verified theme/styling dependency graph. | Adopt the matching closure together; do not retain conflicting old VPM Emotion pins or override URLs. App acceptance remains separate. |
 | `vnotistack`, `vi18next` / `vreact-i18next` | Published as `vnotistack-3.0.2` and `vreact-i18next-18.0.1-r2`, with exact dependency closures and verified public installs. | App adoption and notification/language-switch acceptance. Custom transitions and unobserved plugin/rich-text APIs remain outside scope. |

@@ -1,5 +1,36 @@
 # Installing VPM packages
 
+## Material Lab and date pickers
+
+Install either [Lab](../packages/vmui-lab) or the [date pickers](../packages/vmui-x-date-pickers)
+under its VPM name. Both share React 19.3 and Material r4 with the application.
+The pickers also need the existing date-fns pin. For both packages together,
+merge these entries with the application's dependencies.
+
+```json
+{
+  "dependencies": {
+    "vmui-lab": "https://github.com/VentiMath/vpm/releases/download/vmui-lab-9.0.0-beta.11/vmui-lab-9.0.0-beta.11.tgz",
+    "vmui-material": "https://github.com/VentiMath/vpm/releases/download/vmui-material-9.5.0-r4/vmui-material-9.5.0.tgz",
+    "vmui-x-date-pickers": "https://github.com/VentiMath/vpm/releases/download/vmui-x-date-pickers-9.20.0/vmui-x-date-pickers-9.20.0.tgz",
+    "vdate-fns": "https://github.com/VentiMath/vpm/releases/download/vdate-fns-4.4.0/vdate-fns-4.4.0.tgz"
+  }
+}
+```
+
+```tsx
+import Masonry from 'vmui-lab/Masonry';
+import { Timeline, TimelineItem } from 'vmui-lab';
+import { AdapterDateFns, LocalizationProvider, DateTimePicker } from 'vmui-x-date-pickers';
+```
+
+Switch the picker provider, adapter, fields and test imports together. This
+release supports local JavaScript dates with the en-US adapter, the event
+start and end controls and the reminder bell. It uses a single editable input.
+Lab covers responsive Masonry and the Timeline components. Keep an existing
+Material install shared across components to preserve theme context.
+See the [archive checks](../scripts/release-verification/2026-12-20-material.json).
+
 ## Modular Auth
 
 Install the [verified release](../scripts/release-verification/2026-12-20.json)

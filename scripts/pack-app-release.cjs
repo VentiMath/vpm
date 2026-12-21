@@ -2,7 +2,10 @@
 // Public names remain VPM names. Pack committed bytes and pin the entire closure.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');
 const {execFileSync}=require('node:child_process');
+const materialPeers={'vmui-material':'https://github.com/VentiMath/vpm/releases/download/vmui-material-9.5.0-r4/vmui-material-9.5.0.tgz'};
 const configs={
+ 'vmui-lab':{names:['vmui-lab'],direct:['vmui-lab'],fixture:'mui-lab',leaf:true,peers:materialPeers},
+ 'vmui-x-date-pickers':{names:['vmui-x-date-pickers'],direct:['vmui-x-date-pickers'],fixture:'mui-x-date-pickers',leaf:true,peers:{...materialPeers,'vdate-fns':'https://github.com/VentiMath/vpm/releases/download/vdate-fns-4.4.0/vdate-fns-4.4.0.tgz'}},
  'vfirebase-auth':{names:['vfirebase-auth'],direct:['vfirebase-auth'],fixture:'firebase-client',leaf:true},
  'vfirebase-storage':{names:['vfirebase-storage'],direct:['vfirebase-storage'],fixture:'firebase-client',leaf:true},
  'vperfect-scrollbar':{names:['vperfect-scrollbar'],direct:['vperfect-scrollbar'],fixture:'perfect-scrollbar',leaf:true},
@@ -19,6 +22,7 @@ function build({family,ref,tag,out}) {
  const config=configs[family];assert.ok(config,'Unknown app release family');
  const manifest=require('./pack-vlx-release.cjs').build({ref,tag,out,packageName:family,tagPrefix:family,names:config.names});
  const consumer={dependencies:Object.fromEntries(config.direct.map(name=>[name,manifest.packages.find(p=>p.name===name).url]))};
+ Object.assign(consumer.dependencies,config.peers);
  fs.writeFileSync(path.join(out,'consumer-package.json'),JSON.stringify(consumer,null,2)+'\n');
  const files=[...manifest.packages.map(p=>p.asset),'consumer-package.json','release-manifest.json'];
  if(family==='vmui-material'){
