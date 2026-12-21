@@ -1,0 +1,38 @@
+{
+  "name": "vdequal",
+  "version": "2.0.3",
+  "description": "Structural equality for ARIA element descriptions, records and collections",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "types": "./index.d.cts",
+      "default": "./index.cjs"
+    },
+    "./lite": {
+      "types": "./index.d.cts",
+      "default": "./lite.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "index.cjs",
+    "lite.cjs",
+    "compare.cjs",
+    "index.d.cts",
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vdequal"
+  }
+}
