@@ -147,6 +147,12 @@ jobs:
           NODE_ENV=development node scripts/mui-icons-material-conformance/contract.cjs
           node scripts/mui-icons-material-conformance/browser.cjs
           node scripts/mui-material-conformance/archives.cjs --icons
+      - run: npm --prefix scripts/dom-accessibility-api-conformance ci --ignore-scripts --no-audit --no-fund
+      - name: Accessible names and descriptions on node
+        run: |
+          node --test packages/vdom-accessibility-api/test/*.test.cjs
+          node scripts/dom-accessibility-api-conformance/contract.cjs
+          node scripts/dom-accessibility-api-conformance/archives.cjs
       - run: npm --prefix scripts/dequal-conformance ci --ignore-scripts --no-audit --no-fund
       - name: Accessibility role comparison on node
         run: |
@@ -1677,6 +1683,11 @@ jobs:
           bun test packages/vmui-icons-material/test/*.test.cjs
           NODE_ENV=production bun scripts/mui-icons-material-conformance/contract.cjs
           NODE_ENV=development bun scripts/mui-icons-material-conformance/contract.cjs
+      - run: npm --prefix scripts/dom-accessibility-api-conformance ci --ignore-scripts --no-audit --no-fund
+      - name: Accessible names and descriptions on bun
+        run: |
+          bun test packages/vdom-accessibility-api/test/*.test.cjs
+          bun scripts/dom-accessibility-api-conformance/contract.cjs
       - run: npm --prefix scripts/dequal-conformance ci --ignore-scripts --no-audit --no-fund
       - name: Accessibility role comparison on bun
         run: |

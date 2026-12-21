@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "dom-accessibility-api",
+    "version": "0.7.1",
+    "repository": "https://github.com/eps1lon/dom-accessibility-api",
+    "checked": "2026-12-21"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "HTML role helpers, names and descriptions for Testing Library queries in VentiMath. Includes common controls, inline and block content, referenced text, labels, SVG titles, tables and dialogs. No claim of exhaustive host-language or assistive technology coverage."
+  },
+  "caller": {
+    "revision": "0016f83af12327895909cabba4b0af08c11e5cae",
+    "scope": "Frontend tests. Testing Library DOM 10.4.1 uses 0.5.16. Jest DOM 6.9.1 also installs 0.6.3. The application checks cover contest registration, paper attempts, scratchpad, WARML, notifications, the Napkin reader and family growth."
+  },
+  "changes": [
+    "Use one traversal per query with no retained node or style state.",
+    "Preserve nested hidden text when an explicitly referenced label is itself hidden. Keep ordinary hidden descendants out of visible labels.",
+    "Resolve literal ID references within the caller's tree, including shadow roots."
+  ],
+  "references": [
+    "https://www.w3.org/TR/accname-1.2/#computation-steps",
+    "https://www.npmjs.com/package/dom-accessibility-api/v/0.7.1",
+    "https://www.npmjs.com/package/dom-accessibility-api/v/0.5.16",
+    "https://www.npmjs.com/package/dom-accessibility-api/v/0.6.3"
+  ]
+}

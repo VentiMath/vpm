@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 20, 2026 the workspace has **317 package folders**. GitHub has
+As of December 21, 2026 the workspace has **318 package folders**. GitHub has
 **32 release families** with 72 published revisions and archives for **103 distinct
-package folders**. The other 214 folders have no published archive. Each family
+package folders**. The other 215 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -120,6 +120,7 @@ entries blurred those boundaries.
 
 | Group | Current state | What stands between it and app use |
 | --- | --- | --- |
+| `vdom-accessibility-api` | Unpublished. [Verified](../scripts/dom-accessibility-api-conformance) role queries, names and descriptions in jsdom and Chrome for the frontend test path. | Check both Testing Library DOM and Jest DOM in a frozen site install before adopting. No direct production import is needed. |
 | `vdequal` | Unpublished. Verified through [Testing Library DOM and aria-query](../scripts/dequal-conformance) on the frontend test path. | Scope any adoption to `aria-query` 5.3.0. Its 5.3.2 sibling already omits the dependency. No direct site import is needed. |
 | `vtailwindcss-typography` | Unpublished. [Verified](../scripts/tailwindcss-typography-conformance) regular and compact prose, dark inversion and excluded widgets with the site stylesheet. | Publish the standalone plugin, switch the CSS directive and check the production build. No parser override is needed. |
 | `vpostcss-selector-parser` | Unpublished. The [Typography checks](../scripts/postcss-selector-parser-conformance) cover the Help Center and documentation stylesheet. | VPM Typography emits its own selectors. Check other tooling separately before replacing its parser. |
