@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "@tailwindcss/typography",
+    "version": "0.5.20",
+    "repository": "https://github.com/tailwindlabs/tailwindcss-typography",
+    "checked": "2026-12-20"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Tailwind CSS 4 plugin for prose, prose-sm, prose-invert, not-prose exclusions and the application's class-based dark variant. Fixed selectors and a two-size layout system. Arbitrary configuration, element variants and other typography scales are outside scope."
+  },
+  "caller": {
+    "revision": "70f97bab6add13c9776268dedc1b90356871d515",
+    "scope": "Help Center rich-text guides, nested page-layout examples, documentation pages and excluded Fuse examples. VentiMath loads @tailwindcss/typography 0.5.16 on Tailwind CSS 4.1.4 with a custom 13px prose override."
+  },
+  "changes": [
+    "Compute relative layout from two nominal text grids and resolve paired color roles from the host palette.",
+    "Emit grouped selectors with separate pseudo-elements, omitting dynamic selector parsing, legacy warning support and Lodash dependencies.",
+    "Use 0.5.20 keyboard shadows and divider units. Verify rendered styles and geometry against the pinned and current plugins."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tailwindcss/typography/v/0.5.16",
+    "https://www.npmjs.com/package/@tailwindcss/typography/v/0.5.20"
+  ]
+}

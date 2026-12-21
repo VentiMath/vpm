@@ -1,0 +1,33 @@
+{
+  "name": "vtailwindcss-typography",
+  "version": "0.5.20",
+  "description": "Prose utilities for VentiMath Help Center and documentation pages on Tailwind CSS 4",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "types": "./index.d.cts",
+      "default": "./index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.cjs",
+    "layout.cjs",
+    "index.d.cts",
+    "README.md",
+    "PROVENANCE.json",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vtailwindcss-typography"
+  }
+}

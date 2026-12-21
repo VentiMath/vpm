@@ -330,6 +330,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vlodash](packages/vlodash) | lodash 4.18.1 and app 4.17.21 | The 23 directly used helpers across 81 source files, including the numeric sidebar wrapper and isEqual subpath. Own-data writes reject prototype traversal. [Measurements](packages/vlodash/bench/results/README.md). |
 | [veventemitter3](packages/veventemitter3) | eventemitter3 5.0.4 | Independent synchronous events with zero runtime dependencies; ordered listeners, contexts, once and mutation-safe dispatch. Empty-name removal preserves unrelated events. Unchanged Redoc history/scroll services verified; not yet adopted. | [Contracts](scripts/eventemitter3-conformance/README.md), [measurements](packages/veventemitter3/bench/results/README.md) The recorded Redoc viewer was removed in app main `211e2186`; caller checks are historical. |
 | [vcssesc](packages/vcssesc) | cssesc 3.0.0 | Independent CSS string/identifier escaping with zero runtime dependencies; fixes leading-digit duplication under combined options and invalid lone-hyphen identifiers. Unchanged selector-parser callers and native Chrome checks; not yet adopted. | [Tests and contracts](scripts/cssesc-conformance/README.md), [measurements](packages/vcssesc/bench/results/README.md) |
+| [vtailwindcss-typography](packages/vtailwindcss-typography) | @tailwindcss/typography 0.5.20 and app 0.5.16 | Fixed prose selectors remove all four direct runtime dependencies of the app's plugin. [Chrome comparisons](scripts/tailwindcss-typography-conformance) matched 0.5.20 across 16 scenarios and preserved the site's 13px override. The app stylesheet shrank by 9,724 bytes before minification. [Build measurements](packages/vtailwindcss-typography/bench/results/README.md). |
 | [vpostcss-selector-parser](packages/vpostcss-selector-parser) | postcss-selector-parser 7.2.1 and app 6.0.10 | Zero runtime dependencies. [Tailwind Typography](scripts/postcss-selector-parser-conformance) produced byte-identical CSS. The [350-selector pass](packages/vpostcss-selector-parser/bench/results/README.md) took about 85% less time on Node and Bun. |
 | [vutil-deprecate](packages/vutil-deprecate) | util-deprecate 1.0.2 | Native server warnings. Browser preferences work without a global shim and tolerate blocked storage. [Tailwind checks](scripts/util-deprecate-conformance) preserve the generated prose styles. [Measurements](packages/vutil-deprecate/bench/results/README.md) show no clear registration change. |
 | [vlucide-react](packages/vlucide-react) | lucide-react 1.24.0 and 1.94.0 | 77 original line drawings for reading, contests, Campus Quest and the neutral theme. Preserves accessible titles and avoids nonfinite stroke widths at relative sizes. [Checks](scripts/lucide-react-conformance) · [Measurements](packages/vlucide-react/bench/results/README.md) |
@@ -540,9 +541,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 212 Node runtime packages' public declarations compile
+recorded by the tests. All 213 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **315 packages**, including seven declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **316 packages**, including seven declaration-only packages and
 browser packages `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,
