@@ -94,7 +94,8 @@ async function main() {
     args: ["--disable-dev-shm-usage"],
   });
   try {
-    for (const mode of ["production", "development"]) {
+    const modeOverride = process.env.VPM_REACT_MODE;
+    for (const mode of modeOverride ? [modeOverride] : ["production", "development"]) {
       const app = await scene(browser, "app", mode);
       for (const line of ["current", "vpm"])
         assert.deepEqual(await scene(browser, line, mode), app);

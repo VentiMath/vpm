@@ -1,8 +1,8 @@
 # Release readiness
 
 As of December 20, 2026 the workspace has **312 package folders**. GitHub has
-**30 release families** with 70 published revisions and archives for **101 distinct
-package folders**. The other 211 folders have no published archive. Each family
+**31 release families** with 71 published revisions and archives for **102 distinct
+package folders**. The other 210 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -120,7 +120,7 @@ entries blurred those boundaries.
 
 | Group | Current state | What stands between it and app use |
 | --- | --- | --- |
-| `vmui-icons-material` | Unpublished. All 30 icons used by the application passed the [app and browser checks](../scripts/mui-icons-material-conformance). | Publish with the existing shared Material peer. Review the original drawings in the app before adoption. |
+| `vmui-icons-material` | [Published 9.6.0](INSTALLATION.md#material-icons). All 30 icons used by the application passed the [app and browser checks](../scripts/mui-icons-material-conformance). | Switch the 84 direct imports and review the original drawings in the app before adoption. |
 | `vmui-x-date-pickers` | [Published 9.20.0](INSTALLATION.md#material-lab-and-date-pickers) for event date and time fields, note reminders and the local en-US adapter. | Switch the provider and fields together, then check keyboard entry and reminder actions in the app. |
 | `vmui-lab` | [Published 9.0.0-beta.11](INSTALLATION.md#material-lab-and-date-pickers) for responsive Masonry and activity timelines. | Switch the four Lab imports and check notes, notifications and activity layouts. |
 | `vmui-material` | Published as `vmui-material-9.5.0-r4`: 100 app-scoped components, public colors and theme factories; exact archive, app build, focused caller and Chrome gates pass, including the unchanged npm date pickers. | Merge the VPM-name consumer pins and third-party resolver mappings, then review signed-in routes and adopt in the app. Unobserved unused families remain outside scope. |

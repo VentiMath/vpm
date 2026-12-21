@@ -1,5 +1,29 @@
 # Installing VPM packages
 
+## Material icons
+
+[vmui-icons-material 9.6.0](https://github.com/VentiMath/vpm/releases/tag/vmui-icons-material-9.6.0)
+provides the [30 application icons](../packages/vmui-icons-material). Use the
+existing React 19.3 and Material r4 installations. Keep one Material instance.
+
+```json
+{
+  "dependencies": {
+    "vmui-icons-material": "https://github.com/VentiMath/vpm/releases/download/vmui-icons-material-9.6.0/vmui-icons-material-9.6.0.tgz",
+    "vmui-material": "https://github.com/VentiMath/vpm/releases/download/vmui-material-9.5.0-r4/vmui-material-9.5.0.tgz"
+  }
+}
+```
+
+```tsx
+import ChevronLeft from "vmui-icons-material/ChevronLeft";
+import { Share } from "vmui-icons-material";
+```
+
+Change the package prefix on direct imports and keep each icon suffix.
+The drawings are original. Inspect the controls on light and dark backgrounds
+during adoption. See the [verification record](../scripts/release-verification/2026-12-20-icons.json).
+
 ## Material Lab and date pickers
 
 Install either [Lab](../packages/vmui-lab) or the [date pickers](../packages/vmui-x-date-pickers)
