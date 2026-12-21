@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 20, 2026 the workspace has **307 package folders**. GitHub has
+As of December 20, 2026 the workspace has **308 package folders**. GitHub has
 **28 release families** with 68 published revisions and archives for **99 distinct
-package folders**. The other 208 folders have no published archive. Each family
+package folders**. The other 209 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -18,6 +18,8 @@ and [both PartialDeep paths](../scripts/type-fest-conformance/README.md).
 `vperfect-scrollbar` 1.5.6 and `vtype-fest` 4.40.0 are published and
 [verified together](../scripts/release-verification/2026-12-19.json).
 Application adoption is pending.
+
+`vstyleq` is the class and inline style merger for precompiled StyleX calls. It is unpublished.
 
 `vcapacitor-core` covers the JavaScript bridge used by sign-in, push and app
 links. The production web build and [simulated shell checks](../scripts/capacitor-core-conformance)

@@ -37,6 +37,9 @@ jobs:
       - run: npm --prefix scripts/capacitor-core-conformance/current ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/capacitor-core-conformance/check.cjs
       - run: node --test packages/vcapacitor-core/test/*.test.cjs
+      - run: npm --prefix scripts/styleq-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/styleq-conformance/check.cjs
+      - run: node scripts/styleq-conformance/archives.cjs
       - run: node scripts/capacitor-app-conformance/check.cjs
       - run: node --test packages/vcapacitor-app/test/*.test.cjs
       - run: node scripts/capacitor-core-conformance/archives.cjs
@@ -1536,6 +1539,8 @@ jobs:
       - run: npm --prefix scripts/capacitor-core-conformance/current ci --ignore-scripts --no-audit --no-fund
       - run: bun scripts/capacitor-core-conformance/check.cjs
       - run: bun test packages/vcapacitor-core/test/*.test.cjs
+      - run: npm --prefix scripts/styleq-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun scripts/styleq-conformance/check.cjs
       - run: bun scripts/capacitor-app-conformance/check.cjs
       - run: bun test packages/vcapacitor-app/test/*.test.cjs
       - run: npm --prefix scripts/firebase-logger-conformance ci --ignore-scripts --no-audit --no-fund

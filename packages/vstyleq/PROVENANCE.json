@@ -1,0 +1,23 @@
+{
+  "upstream": {
+    "name": "styleq",
+    "version": "0.2.1",
+    "repository": "https://github.com/necolas/styleq",
+    "integrity": "sha512-L0TR0NQb+X4/ktDEKmjWyp27gla+LUYi/by5k5SjKXf6/pvZP7wbwEB5J+tqxdFVPgzbsuz+d4RTScO/QZquBw=="
+  },
+  "checked": "2026-12-20",
+  "license": "MIT",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Class and inline style composition with configurable mixing and transforms."
+  },
+  "source": "Independent implementation from the public API, consumer behavior and differential tests against pinned packages.",
+  "changes": [
+    "Use own properties only and preserve own __proto__ as data.",
+    "Re-read mutable style inputs on subsequent calls."
+  ],
+  "caller": {
+    "revision": "26bd2561fa4757aaf6fd3e34a03939c6c44dc8e1",
+    "path": "Astryx precompiled styles in layout, text and buttons"
+  }
+}
