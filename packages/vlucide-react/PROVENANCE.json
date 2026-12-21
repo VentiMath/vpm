@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "lucide-react",
+    "version": "1.94.0",
+    "repository": "https://github.com/lucide-icons/lucide",
+    "integrity": "sha512-24k8ZpNKUwjFWDVjNwywaE6Do7tWZNidqAk2oRWxvRd8u6xVOnmrcqUHpnwAJey76Kv3HHGZb0F/doLvuunJSQ=="
+  },
+  "checked": "2026-12-20",
+  "license": "MIT",
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "61 original line drawings covering 64 named imports used by VentiMath."
+  },
+  "source": "Drawn independently from icon names and the actions in the application. Public prop and naming behavior checked with 1.24.0 and 1.94.0. No upstream SVG data or runtime is distributed.",
+  "changes": [
+    "Reuse static SVG elements across renders and share aliases across ESM and CommonJS.",
+    "Avoid nonfinite widths when scaling strokes for relative sizes.",
+    "Keep a supplied SVG title accessible unless explicitly hidden."
+  ],
+  "caller": {
+    "revision": "70f97bab6add13c9776268dedc1b90356871d515",
+    "path": "21 source files including Napkin, Campus Quest, AMC exams, the scratch pad and toolbar"
+  }
+}

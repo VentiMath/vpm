@@ -147,6 +147,14 @@ jobs:
           NODE_ENV=development node scripts/mui-icons-material-conformance/contract.cjs
           node scripts/mui-icons-material-conformance/browser.cjs
           node scripts/mui-material-conformance/archives.cjs --icons
+      - run: npm --prefix scripts/lucide-react-conformance ci --ignore-scripts --no-audit --no-fund
+      - name: Reader, contest and Campus Quest line icons
+        run: |
+          node --test packages/vlucide-react/test/*.test.cjs
+          NODE_ENV=production node scripts/lucide-react-conformance/contract.cjs
+          NODE_ENV=development node scripts/lucide-react-conformance/contract.cjs
+          node scripts/lucide-react-conformance/browser.cjs
+          node scripts/lucide-react-conformance/archives.cjs
       - name: Material controls text icons and application themes
         run: |
           node --test packages/vmui-material/test/*.test.cjs
@@ -1645,6 +1653,12 @@ jobs:
           bun test packages/vmui-icons-material/test/*.test.cjs
           NODE_ENV=production bun scripts/mui-icons-material-conformance/contract.cjs
           NODE_ENV=development bun scripts/mui-icons-material-conformance/contract.cjs
+      - run: npm --prefix scripts/lucide-react-conformance ci --ignore-scripts --no-audit --no-fund
+      - name: Reader, contest and Campus Quest line icons
+        run: |
+          bun test packages/vlucide-react/test/*.test.cjs
+          NODE_ENV=production bun scripts/lucide-react-conformance/contract.cjs
+          NODE_ENV=development bun scripts/lucide-react-conformance/contract.cjs
       - name: Motion React server contracts on Bun
         run: |
           node scripts/motion-react-conformance/build.cjs

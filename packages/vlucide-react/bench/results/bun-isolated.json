@@ -1,0 +1,1326 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-21T03:11:26.418Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/lucide-react-conformance/build.cjs": "1e86cd5372d9a30537b8be10d52d00c7318afe18b61dd31743c205409431ec12",
+    "../../scripts/lucide-react-conformance/names.cjs": "fae1ce064ab2b3ae9ae6ca3b1eeabb9c51d1c0d1f4d37e370b8ba6a7173933cf",
+    "../../scripts/lucide-react-conformance/package-lock.json": "960b3e275aa904e84750868b5c273412b0baa3d89f494324c78c9cffac9eefce",
+    "PROVENANCE.json": "5db9e799ed30c15a6c0b302bbb103dded1646fd234b13bb45c38e6b8493ea351",
+    "bench/compare.cjs": "523def2de69d1048c965c3f449ba5881e8864214072c6383cf175b207ad8b8fa",
+    "draw.cjs": "547c27aaaaf739086158b1a80c3cc4ec1fce752c142153403448e58355c83e68",
+    "icons": "02c4cd60d759fa71f62591944a34786e8cbd2eedf676f6d3ea4af7b2ca1c608f",
+    "index.mjs": "3f13b85adb036688fd3cf95de45a52e676826ad7739e2229069f5a03111c1597",
+    "package.json": "bda0cafd10fd4b335cb31b892227999b2bdeda6c145bdc5625da85700fc8a21c"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 92425,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Quest star SSR",
+            "iterations": 2239,
+            "samples": [
+              6190.189370254619,
+              5317.142920946847,
+              5691.063421170175,
+              6246.706118803067,
+              4271.23358642248,
+              4499.758374274245,
+              3821.516301920501,
+              4231.855739169294,
+              3628.3684680661036,
+              3733.139794551161,
+              3281.7476552031817,
+              5308.954890576152
+            ]
+          },
+          {
+            "case": "Reader arrows SSR",
+            "iterations": 877,
+            "samples": [
+              12410.632839224674,
+              6640.630558722831,
+              14020.143671607735,
+              8834.568985176773,
+              12879.46522234894,
+              13539.19612314709,
+              12396.759407069627,
+              7184.531356898528,
+              10121.151653363771,
+              10267.103762827774,
+              8115.877993158468,
+              10345.496009121984
+            ]
+          },
+          {
+            "case": "Scratch pad SSR",
+            "iterations": 683,
+            "samples": [
+              14260.736456808403,
+              12137.079062957708,
+              13514.641288433224,
+              11921.792093704495,
+              12821.986822840456,
+              12275.377745241796,
+              12135.736456808261,
+              13495.05856515358,
+              12721.937042459713,
+              13753.66032210828,
+              12206.931185944444,
+              13618.472913616586
+            ]
+          }
+        ],
+        "checksum": 9291288
+      },
+      "vpm": {
+        "pid": 92499,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Quest star SSR",
+            "iterations": 2239,
+            "samples": [
+              5392.232693166576,
+              3789.898615453311,
+              2957.923626619029,
+              3799.0732469852605,
+              3210.770879857056,
+              3605.329611433682,
+              3541.759714158109,
+              3080.4859312192843,
+              4088.823135328273,
+              3133.020991514072,
+              3456.900401965167,
+              3426.902188477009
+            ]
+          },
+          {
+            "case": "Reader arrows SSR",
+            "iterations": 877,
+            "samples": [
+              3723.6316989737743,
+              5113.787913341031,
+              4476.957810718346,
+              5326.729760547242,
+              4535.34777651092,
+              4406.309007981742,
+              4326.348916761717,
+              5886.687571265604,
+              3670.8472063854115,
+              4045.372862029729,
+              7436.384264538184,
+              5093.547320410484
+            ]
+          },
+          {
+            "case": "Scratch pad SSR",
+            "iterations": 683,
+            "samples": [
+              8606.027818447894,
+              6705.344070278169,
+              6517.0805270864685,
+              6762.871156661842,
+              6901.660322108208,
+              7505.795021962036,
+              7084.979502196289,
+              9560.27379209373,
+              6824.366032210765,
+              7198.084919472911,
+              6978.281112737918,
+              8408.980966325043
+            ]
+          }
+        ],
+        "checksum": 5605152
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 92504,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Quest star SSR",
+            "iterations": 4528,
+            "samples": [
+              3590.2625883392225,
+              3595.756183745585,
+              5240.899293286221,
+              5179.761042402827,
+              3487.310512367495,
+              3619.1475265017643,
+              3895.640017667842,
+              3336.922261484095,
+              3629.959805653714,
+              3277.7440371024786,
+              3132.2972614840864,
+              3263.591431095415
+            ]
+          },
+          {
+            "case": "Reader arrows SSR",
+            "iterations": 2345,
+            "samples": [
+              3734.0618336886714,
+              4196.76631130063,
+              4182.64008528787,
+              4957.907036247349,
+              4336.620469083181,
+              4079.1577825160207,
+              4129.708742004265,
+              4159.737313432845,
+              4481.432409381665,
+              4084.4882729211085,
+              3915.26311300639,
+              3838.326226012821
+            ]
+          },
+          {
+            "case": "Scratch pad SSR",
+            "iterations": 1468,
+            "samples": [
+              7303.190054495849,
+              8279.43324250676,
+              6806.880108991714,
+              7358.027247956436,
+              6493.074931880189,
+              7533.833106267024,
+              7002.043596730243,
+              7349.057220708358,
+              10737.936648501349,
+              7591.224114441486,
+              6637.744550408689,
+              7096.162806539553
+            ]
+          }
+        ],
+        "checksum": 7821664
+      },
+      "upstream": {
+        "pid": 92512,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Quest star SSR",
+            "iterations": 4528,
+            "samples": [
+              3460.100044169608,
+              3250.4783568904713,
+              3349.243595406344,
+              3513.1680653710364,
+              3328.051236749127,
+              3121.1258833922357,
+              4570.616166077758,
+              4941.088780918724,
+              4329.24757067136,
+              4806.021643109539,
+              4429.402385159009,
+              4439.883171378092
+            ]
+          },
+          {
+            "case": "Reader arrows SSR",
+            "iterations": 2345,
+            "samples": [
+              9293.674626865683,
+              8297.814498933873,
+              10647.761194029874,
+              9746.286567164238,
+              11603.62473347544,
+              9679.335181236718,
+              13848.081023454204,
+              9255.348400852889,
+              11967.252878464831,
+              8530.472921108698,
+              8189.339019189745,
+              8709.221748400767
+            ]
+          },
+          {
+            "case": "Scratch pad SSR",
+            "iterations": 1468,
+            "samples": [
+              19576.549727520527,
+              25513.113079019087,
+              15734.105585831063,
+              13556.51089918268,
+              14552.764305177137,
+              15605.699591280672,
+              13723.94414168945,
+              14630.98910081729,
+              44981.06811989106,
+              20111.489782016302,
+              14700.300408719302,
+              14691.672343324306
+            ]
+          }
+        ],
+        "checksum": 3732864
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 92521,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Quest star SSR",
+            "iterations": 815,
+            "samples": [
+              7096.984049079753,
+              9335.63435582822,
+              5436.196319018399,
+              3803.629447852779,
+              2939.9791411043343,
+              4749.948466257629,
+              3917.3828220858545,
+              3010.224539877284,
+              3918.7116564417456,
+              3748.107975460129,
+              4037.0147239263765,
+              4918.915337423312
+            ]
+          },
+          {
+            "case": "Reader arrows SSR",
+            "iterations": 1279,
+            "samples": [
+              7179.958561376006,
+              10678.557466770908,
+              7476.316653635605,
+              7292.6114151680495,
+              7086.81939014862,
+              7372.45895230644,
+              7098.416731821766,
+              6731.5285379202005,
+              7247.849882720861,
+              9318.836591086829,
+              8582.844409695039,
+              7895.100078186023
+            ]
+          },
+          {
+            "case": "Scratch pad SSR",
+            "iterations": 389,
+            "samples": [
+              13517.673521850902,
+              13443.339331619296,
+              13316.732647814886,
+              17681.447300771073,
+              12853.897172236595,
+              12303.663239074474,
+              13857.434447301017,
+              13625.964010282922,
+              14018.20822622106,
+              15250.964010282562,
+              10985.755784061705,
+              12609.146529563186
+            ]
+          }
+        ],
+        "checksum": 11206656
+      },
+      "vpm": {
+        "pid": 92532,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Quest star SSR",
+            "iterations": 815,
+            "samples": [
+              3412.4748466258147,
+              3869.9901840490847,
+              5380.469938650317,
+              3355.725153374231,
+              3770.7570552147386,
+              3218.353374233108,
+              3414.1104294478864,
+              3373.0061349692846,
+              3374.693251533766,
+              3291.3595092024498,
+              3127.555828220823,
+              4024.3349693252185
+            ]
+          },
+          {
+            "case": "Reader arrows SSR",
+            "iterations": 1279,
+            "samples": [
+              4136.076622361242,
+              3675.1368256450614,
+              4369.364347146157,
+              3756.711493354116,
+              3952.8928850664493,
+              4573.918686473831,
+              6024.23768569189,
+              4159.206411258776,
+              4071.0516028146744,
+              3904.1243158717866,
+              4591.901485535529,
+              3934.4534792807463
+            ]
+          },
+          {
+            "case": "Scratch pad SSR",
+            "iterations": 389,
+            "samples": [
+              11537.809768637497,
+              9471.830334190434,
+              9501.07197943447,
+              7744.642673521767,
+              7517.24678663244,
+              13964.547557840762,
+              7449.550128534702,
+              9736.825192801887,
+              8512.318766066788,
+              8236.074550128616,
+              8502.141388174734,
+              6519.709511568358
+            ]
+          }
+        ],
+        "checksum": 6911584
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 92539,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Quest star SSR",
+            "iterations": 3811,
+            "samples": [
+              6287.577538703747,
+              3629.9635266334344,
+              7010.036735764898,
+              3523.725006559962,
+              5543.9078981894545,
+              8819.557596431383,
+              5731.107320913147,
+              3502.722382576757,
+              3831.4639202309177,
+              4192.840986617692,
+              3840.997638415125,
+              4237.557858829692
+            ]
+          },
+          {
+            "case": "Reader arrows SSR",
+            "iterations": 2210,
+            "samples": [
+              4195.588235294111,
+              4474.999999999971,
+              3977.9601809954743,
+              3774.095022624415,
+              4466.2705882352875,
+              3972.6054298642434,
+              4074.151583710405,
+              4316.252036199082,
+              4046.587782805418,
+              4023.6610859728507,
+              4246.813574660621,
+              3858.5031674208094
+            ]
+          },
+          {
+            "case": "Scratch pad SSR",
+            "iterations": 1305,
+            "samples": [
+              7850.766283525034,
+              7046.3601532567345,
+              7798.499616858259,
+              7031.641379310249,
+              7741.091954023077,
+              10725.766283524978,
+              8986.749425287275,
+              10110.249042145544,
+              8540.357854406055,
+              8623.339463601638,
+              7656.289655172388,
+              8429.948659003914
+            ]
+          }
+        ],
+        "checksum": 6053856
+      },
+      "upstream": {
+        "pid": 92550,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Quest star SSR",
+            "iterations": 3811,
+            "samples": [
+              3778.229598530561,
+              3686.871424822875,
+              3517.0013119916093,
+              3533.3353450537993,
+              3539.305169246917,
+              3192.2177906061447,
+              3384.3917606927334,
+              3637.649698241921,
+              3641.3781159800606,
+              3602.739700865922,
+              3336.0884282340653,
+              3285.325373917592
+            ]
+          },
+          {
+            "case": "Reader arrows SSR",
+            "iterations": 2210,
+            "samples": [
+              6467.213122171958,
+              6592.62805429869,
+              7051.225339366521,
+              6089.6113122171855,
+              6632.409502262416,
+              6744.589140271531,
+              7865.214932126735,
+              6764.649321266927,
+              7911.425339366504,
+              6743.89140271493,
+              7429.977375565615,
+              7087.028959276012
+            ]
+          },
+          {
+            "case": "Scratch pad SSR",
+            "iterations": 1305,
+            "samples": [
+              13752.777777777752,
+              22874.233716474988,
+              14033.30114942535,
+              15016.475095785347,
+              16073.116475095694,
+              15420.529501915695,
+              12977.521839080522,
+              14044.923371647412,
+              16961.143295019127,
+              12630.108812260472,
+              13612.898850574675,
+              13237.356321839112
+            ]
+          }
+        ],
+        "checksum": 4168832
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 92561,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Quest star SSR",
+            "iterations": 2979,
+            "samples": [
+              12677.730110775423,
+              4334.592145015112,
+              4341.79523329975,
+              4056.576367908695,
+              4361.58643840214,
+              4435.604565290362,
+              4428.33165491776,
+              4425.072843235972,
+              3906.3024504867512,
+              5014.476334340349,
+              4599.963746223576,
+              4739.132259147335
+            ]
+          },
+          {
+            "case": "Reader arrows SSR",
+            "iterations": 344,
+            "samples": [
+              12771.075581395251,
+              10337.572674418463,
+              9580.549418604945,
+              6571.343023255776,
+              11674.177325581566,
+              8965.235465116153,
+              6996.607558139553,
+              28776.284883720957,
+              7393.409883720818,
+              13028.101744186093,
+              7447.433139534866,
+              6527.133720930108
+            ]
+          },
+          {
+            "case": "Scratch pad SSR",
+            "iterations": 630,
+            "samples": [
+              14130.488888888847,
+              16184.3253968253,
+              23952.44603174628,
+              28165.60793650773,
+              15331.94444444429,
+              21604.16666666671,
+              25428.37301587331,
+              18279.761904761745,
+              13876.852380952274,
+              30151.984126984196,
+              20635.25079365104,
+              25458.796825396996
+            ]
+          }
+        ],
+        "checksum": 18470850
+      },
+      "vpm": {
+        "pid": 92615,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Quest star SSR",
+            "iterations": 2979,
+            "samples": [
+              3861.3769721383183,
+              5255.0634441087595,
+              5251.510574018127,
+              5637.490433031217,
+              3893.7280966767435,
+              4569.052702249069,
+              3588.8022826451765,
+              4206.165156092651,
+              4299.345417925497,
+              9466.403826787518,
+              8123.559248069804,
+              4607.460557233983
+            ]
+          },
+          {
+            "case": "Reader arrows SSR",
+            "iterations": 344,
+            "samples": [
+              6828.488372093158,
+              8265.988372093207,
+              6113.613372093266,
+              7351.7441860465005,
+              5333.697674418584,
+              7978.680232557961,
+              6198.159883720876,
+              7969.476744186301,
+              7374.6366279070035,
+              6007.145348837243,
+              9100.41279069798,
+              6225.409883721149
+            ]
+          },
+          {
+            "case": "Scratch pad SSR",
+            "iterations": 630,
+            "samples": [
+              13120.833333333314,
+              15319.776190476081,
+              12272.750793650875,
+              12239.68253968256,
+              13467.857142857263,
+              12514.352380952596,
+              13315.542857142804,
+              12559.258730158714,
+              16266.66666666674,
+              14331.746031746026,
+              14221.031746031562,
+              13738.623809523695
+            ]
+          }
+        ],
+        "checksum": 6155904
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 92653,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Quest star SSR",
+            "iterations": 2505,
+            "samples": [
+              6148.569660678628,
+              5349.966467065881,
+              3848.153692614757,
+              5839.720558882248,
+              13279.058283433142,
+              5951.314171656673,
+              5331.420758483035,
+              4181.869461077856,
+              3719.3944111776323,
+              3948.885429141712,
+              3485.578842315352,
+              3561.643512974055
+            ]
+          },
+          {
+            "case": "Reader arrows SSR",
+            "iterations": 1434,
+            "samples": [
+              6465.742677824283,
+              7341.5564853556325,
+              7613.7552301254655,
+              6908.792887029265,
+              6367.329149232861,
+              7876.336820083685,
+              6844.985355648594,
+              6806.921199442115,
+              7343.067642956738,
+              8618.113668061384,
+              6822.582287308244,
+              7350.824965132467
+            ]
+          },
+          {
+            "case": "Scratch pad SSR",
+            "iterations": 874,
+            "samples": [
+              13947.415331807855,
+              15001.716247139562,
+              13492.41990846681,
+              13899.266590388903,
+              12741.227688786981,
+              12239.36956521731,
+              13099.590389015975,
+              14406.178489702395,
+              13889.205949656673,
+              13413.233409610975,
+              12213.9588100686,
+              12185.736842105442
+            ]
+          }
+        ],
+        "checksum": 12498496
+      },
+      "upstream": {
+        "pid": 92656,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Quest star SSR",
+            "iterations": 2505,
+            "samples": [
+              4900.748502994002,
+              4438.040718562859,
+              4548.818762475049,
+              4568.28023952095,
+              4032.684630738526,
+              3599.051896207585,
+              4130.322954091809,
+              3879.8067864271375,
+              3843.9952095808408,
+              3656.8526946107777,
+              3989.3880239520818,
+              4193.629141716569
+            ]
+          },
+          {
+            "case": "Reader arrows SSR",
+            "iterations": 1434,
+            "samples": [
+              9951.882845188256,
+              7588.970013946969,
+              7975.011854951154,
+              8883.019525801948,
+              7946.274755927458,
+              9557.618549511893,
+              10812.674337517405,
+              16653.910739191077,
+              9265.1959553696,
+              12975.418410041786,
+              16121.077405857723,
+              7499.709205020938
+            ]
+          },
+          {
+            "case": "Scratch pad SSR",
+            "iterations": 874,
+            "samples": [
+              24380.481693363963,
+              28779.366132722917,
+              20381.10297482825,
+              130428.585812357,
+              58356.121281464504,
+              38550.10411899307,
+              23768.974828375176,
+              15879.671624713941,
+              16444.125858123432,
+              15485.794050343244,
+              15251.335240274568,
+              14628.813501144004
+            ]
+          }
+        ],
+        "checksum": 4244416
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Quest star SSR",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 4385.4959803483625,
+          "vpmNs": 3499.330058061638,
+          "changePct": -20.20674346203213
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 3921.2078180211984,
+          "vpmNs": 3593.009386042404,
+          "changePct": -8.369830093433217
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 3977.863190184061,
+          "vpmNs": 3393.5840490797905,
+          "changePct": -14.688266367381908
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 3536.320257150358,
+          "vpmNs": 4215.199422723692,
+          "changePct": 19.19733271330999
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 4426.702249076866,
+          "vpmNs": 4588.256629741526,
+          "changePct": 3.6495425166296336
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 4081.5037924151675,
+          "vpmNs": 4756.645109780446,
+          "changePct": 16.541484504312407
+        }
+      ]
+    },
+    {
+      "case": "Reader arrows SSR",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 10306.299885974879,
+          "vpmNs": 4506.152793614633,
+          "changePct": -56.277686041847666
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 9486.5049040512,
+          "vpmNs": 4144.723027718555,
+          "changePct": -56.30927228057874
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 7332.535183737245,
+          "vpmNs": 4103.564112587958,
+          "changePct": -44.03621653682329
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 6754.619230769229,
+          "vpmNs": 4060.3696832579117,
+          "changePct": -39.88751187096139
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 9272.89244186055,
+          "vpmNs": 7090.116279069829,
+          "changePct": -23.539323641208544
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 9411.407252440746,
+          "vpmNs": 7125.174686192449,
+          "changePct": -24.292143618111805
+        }
+      ]
+    },
+    {
+      "case": "Scratch pad SSR",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 12771.961932650083,
+          "vpmNs": 7031.630307467103,
+          "changePct": -44.944791218868794
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 15152.999999999987,
+          "vpmNs": 7326.123637602103,
+          "changePct": -51.65232206426378
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 13480.506426735099,
+          "vpmNs": 8507.230077120761,
+          "changePct": -36.89235546634308
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 14039.112260536382,
+          "vpmNs": 8140.357471264474,
+          "changePct": -42.01657967970789
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 21119.708730158876,
+          "vpmNs": 13391.700000000033,
+          "changePct": -36.591455066438826
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 22075.038901601714,
+          "vpmNs": 13452.826659038892,
+          "changePct": -39.05865027461951
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Quest star SSR",
+      "upstream_ns": 3950,
+      "vpm_ns": 3546,
+      "change_pct": -11.5,
+      "upstream_first_pct": -17.4,
+      "vpm_first_pct": 5.4,
+      "process_range_pct": "-20.2, -8.4, -14.7, 19.2",
+      "control_max_abs_pct": 16.5,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Reader arrows SSR",
+      "upstream_ns": 8410,
+      "vpm_ns": 4124,
+      "change_pct": -50.2,
+      "upstream_first_pct": -50.2,
+      "vpm_first_pct": -48.1,
+      "process_range_pct": "-56.3, -56.3, -44.0, -39.9",
+      "control_max_abs_pct": 24.3,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Scratch pad SSR",
+      "upstream_ns": 13760,
+      "vpm_ns": 7733,
+      "change_pct": -43.5,
+      "upstream_first_pct": -40.9,
+      "vpm_first_pct": -46.8,
+      "process_range_pct": "-44.9, -51.7, -36.9, -42.0",
+      "control_max_abs_pct": 39.1,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}
