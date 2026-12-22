@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "@open-draft/deferred-promise",
+    "version": "2.2.0",
+    "repository": "https://github.com/open-draft/deferred-promise",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-CecwLWx3rhxVQF6V4bAgPS5t+So2sTbPgAzafKkVizyi7tlwpcFpdFqq+wqF2OwNBmqFuu6tOyouTuxgpMfzmA=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "DeferredPromise extends Promise and exposes bound resolve and reject callbacks plus a read-only state. Direct rejection retains the reason synchronously. Settlement state changes on a microtask. Promise chains return native promises and do not expose a second pair of resolver functions."
+  },
+  "caller": {
+    "revision": "f5261facab34f1ced722e960b97909396392a9b9",
+    "scope": "MSW and its interceptors expose a deferred response and race an abort signal against the request listener. The controller reads state and rejectionReason."
+  },
+  "changes": [
+    "Only the first completion attempt can affect state. Later abort notifications cannot overwrite the reported response. Adopting another promise reports its eventual outcome. Both cases have explicit regression coverage."
+  ],
+  "references": [
+    "https://github.com/open-draft/deferred-promise"
+  ]
+}

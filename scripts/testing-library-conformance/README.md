@@ -644,3 +644,13 @@ node scripts/testing-library-conformance/strict-event-emitter-contract.cjs
 bun scripts/testing-library-conformance/strict-event-emitter-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vstrict-event-emitter scripts/testing-library-conformance/strict-event-emitter-contract.cjs
 ```
+
+## open-draft-deferred-promise
+
+MSW and its interceptors expose a deferred response and race an abort signal against the request listener. The controller reads state and rejectionReason. Compare response and abort races with 2.2.0. Reproduce a late rejection overwriting the reported reason upstream. Check nested thenables, self-resolution and duplicate rejection separately.
+
+```sh
+node scripts/testing-library-conformance/open-draft-deferred-promise-contract.cjs
+bun scripts/testing-library-conformance/open-draft-deferred-promise-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vopen-draft-deferred-promise scripts/testing-library-conformance/open-draft-deferred-promise-contract.cjs
+```
