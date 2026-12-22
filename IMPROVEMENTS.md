@@ -342,6 +342,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vwhatwg-mimetype](packages/vwhatwg-mimetype) | whatwg-mimetype 5.0.0 and app 4.0.0 | Shares a constructor across both import forms, defers parameter storage and validates chained writes. | [Caller checks](scripts/testing-library-conformance#mime-types), [measurements](packages/vwhatwg-mimetype/bench/results) |
 | [vwebidl-conversions](packages/vwebidl-conversions) | webidl-conversions 8.0.1 | Covers 34 argument converters. Repairs lone surrogates with native string operations, normalizes wrapped integer zero and checks the actual backing store of foreign views. | [Caller checks](scripts/testing-library-conformance#web-idl-conversions), [measurements](packages/vwebidl-conversions/bench/results) |
 | [vsymbol-tree](packages/vsymbol-tree) | symbol-tree 3.2.4 | Keeps links off caller objects, blocks cycles, counts children directly and repairs sibling ranks on demand. | [Caller checks](scripts/testing-library-conformance#object-trees), [measurements](packages/vsymbol-tree/bench/results) |
+| [vdecimal-js](packages/vdecimal-js) | decimal.js 10.6.0 | Uses scaled integers for step alignment, supports all nine rounding modes and bounds decimal expansion. Covers numeric, range and calendar controls. | [Caller checks](scripts/testing-library-conformance#input-arithmetic), [measurements](packages/vdecimal-js/bench/results) |
 | [varia-query](packages/varia-query) | aria-query 5.3.2 and app 5.3.0 | Indexes 112 HTML descriptors in both directions, with 139 role property sets. [Four context-sensitive descriptors](scripts/testing-library-conformance#role-queries) now return the role that defined them. Removes the structural equality dependency used by the app’s 5.3.0 copy. [Measurements](packages/varia-query/bench/results) include an unchanged Testing Library scratchpad query. |
 | [vansi-styles](packages/vansi-styles) | ansi-styles 7.0.0 and app 5.2.0 | Supports modern underline palettes and the CommonJS style table used by pretty-format. [Testing Library diagnostics](scripts/testing-library-conformance) match byte for byte. Dynamic palette indices and RGB channels must be integers in range. [Local timings](packages/vansi-styles/bench/results) showed no reliable difference. |
 | [vdom-accessibility-api](packages/vdom-accessibility-api) | dom-accessibility-api 0.7.1 and app 0.5.16 / 0.6.3 | Zero runtime dependencies. A hidden label referenced directly retains nested text. [Testing Library comparisons](scripts/dom-accessibility-api-conformance) cover 60 shared cases in jsdom and Chrome. [Name computation measurements](packages/vdom-accessibility-api/bench/results/README.md). |
@@ -557,9 +558,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 228 Node runtime packages' public declarations compile
+recorded by the tests. All 229 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **332 packages**, including seven declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **333 packages**, including seven declaration-only packages and
 browser packages `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

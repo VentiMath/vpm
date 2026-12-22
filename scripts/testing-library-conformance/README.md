@@ -457,3 +457,33 @@ node scripts/testing-library-conformance/symbol-tree-contract.cjs
 bun scripts/testing-library-conformance/symbol-tree-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vsymbol-tree scripts/testing-library-conformance/symbol-tree-contract.cjs
 ```
+
+## Input arithmetic
+
+The [contract](decimal-contract.cjs) compares 96,498 arithmetic results
+with decimal.js 10.6.0, including remainders, 20-digit rounding, all nine
+modes for snapping to a multiple, signed zero and non-finite values.
+A separate process loads the original jsdom dependency. The test compares
+195 input states before and after stepping, recording value, numeric
+value, validity, step mismatch and exceptions. Cases include the duration
+field, contest year and longhand ranges, dates and local reminders.
+
+Both packed replacements together passed the 117 existing site tests
+listed under [Object trees](#object-trees). A trace of those tests alone
+showed no decimal operations. In a separate temporary test, the real WARML
+LocalTimer rendered at 125 seconds. Its numeric input stepped to 126 and
+then 124. Changing it to 120.5 delivered a numeric callback and reported
+a step mismatch. This check passed with original and packed dependencies.
+No changes to the application are required to run the public contract.
+
+The [measurements](../../packages/vdecimal-js/bench/results) show less
+time for the duration arithmetic and date step on both runtimes. The
+jsdom slider cycle was 33% faster on Bun. Node's slider and fractional
+mismatch cases changed direction between processes, and Bun's fractional
+base case overlapped control variation. Those results are inconclusive.
+
+```sh
+node scripts/testing-library-conformance/decimal-contract.cjs
+bun scripts/testing-library-conformance/decimal-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vdecimal-js scripts/testing-library-conformance/decimal-contract.cjs
+```

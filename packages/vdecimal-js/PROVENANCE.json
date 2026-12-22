@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "decimal.js",
+    "version": "10.6.0",
+    "repository": "https://github.com/MikeMcl/decimal.js",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-YpgQiITW3JXGntzdUmyUR1V812Hn8T1YVXhCu+wO3OpS4eU9l4YdD3qjyiKdV6mvV29zapkMeD390UVEf2lkUg=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "The decimal.js 10.6.0 operations used by jsdom HTML inputs, including rounding to step multiples. No general mathematics or mutable global configuration."
+  },
+  "caller": {
+    "revision": "c412579348be20e4de225deb1a29d4e63f01fd95",
+    "scope": "jsdom 27.4.0 in the problem statement, print preview, contest person, trip, club homework, longhand and WARML timer tests."
+  },
+  "changes": [
+    "Align decimal coefficients with integer powers of ten for comparisons and step remainders.",
+    "Round arithmetic results once at 20 significant digits and preserve exact step snapping.",
+    "Bound accepted decimal text and scale."
+  ],
+  "references": [
+    "https://github.com/MikeMcl/decimal.js#readme",
+    "https://www.npmjs.com/package/decimal.js/v/10.6.0"
+  ]
+}

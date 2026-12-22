@@ -1,0 +1,32 @@
+type Input = string | number | bigint | Decimal;
+type Rounding = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+declare class Decimal {
+  constructor(value: Input);
+  static readonly Decimal: typeof Decimal;
+  static readonly default: typeof Decimal;
+  static readonly ROUND_UP: 0;
+  static readonly ROUND_DOWN: 1;
+  static readonly ROUND_CEIL: 2;
+  static readonly ROUND_FLOOR: 3;
+  static readonly ROUND_HALF_UP: 4;
+  static readonly ROUND_HALF_DOWN: 5;
+  static readonly ROUND_HALF_EVEN: 6;
+  static readonly ROUND_HALF_CEIL: 7;
+  static readonly ROUND_HALF_FLOOR: 8;
+  static add(a: Input, b: Input): Decimal;
+  static mul(a: Input, b: Input): Decimal;
+  add(value: Input): Decimal;
+  minus(value: Input): Decimal;
+  mul(value: Input): Decimal;
+  neg(): Decimal;
+  modulo(value: Input): Decimal;
+  toNearest(step?: Input, mode?: Rounding): Decimal;
+  lt(value: Input): boolean;
+  gt(value: Input): boolean;
+  isZero(): boolean;
+  toNumber(): number;
+  toString(): string;
+  toJSON(): string;
+  valueOf(): string;
+}
+export = Decimal;
