@@ -624,3 +624,13 @@ node scripts/testing-library-conformance/open-draft-until-contract.cjs
 bun scripts/testing-library-conformance/open-draft-until-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vopen-draft-until scripts/testing-library-conformance/open-draft-until-contract.cjs
 ```
+
+## outvariant
+
+MSW and its interceptors use invariant for handler setup and request checks. Their diagnostics format strings with positional arguments. Compare 70 format and argument combinations, invariant failures and TypeError selection against outvariant 1.4.3.
+
+```sh
+node scripts/testing-library-conformance/outvariant-contract.cjs
+bun scripts/testing-library-conformance/outvariant-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs voutvariant scripts/testing-library-conformance/outvariant-contract.cjs
+```

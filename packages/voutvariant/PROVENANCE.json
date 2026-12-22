@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "outvariant",
+    "version": "1.4.3",
+    "repository": "https://github.com/open-draft/outvariant",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-+Sl2UErvtsoajRDKCE5/dBz4DIvHXQQnAxtQTF04OJxY0+DyZXSo5P5Bb7XYWOh81syohlYL24hbDwxedPUJCA=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Exports format, InvariantError, invariant and invariant.as. Handles string, numeric and JSON interpolation, printable objects, escaped percent signs and unused arguments. Comparisons cover the message patterns in MSW and its logger."
+  },
+  "caller": {
+    "revision": "f5261facab34f1ced722e960b97909396392a9b9",
+    "scope": "MSW and its interceptors use invariant for handler setup and request checks. Their diagnostics format strings with positional arguments."
+  },
+  "changes": [
+    "Successful assertions skip formatting entirely. Stack trimming and exotic object formatting are outside scope. JSON conversion errors propagate."
+  ],
+  "references": [
+    "https://github.com/open-draft/outvariant"
+  ]
+}
