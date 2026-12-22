@@ -604,3 +604,13 @@ node scripts/testing-library-conformance/set-cookie-parser-contract.cjs
 bun scripts/testing-library-conformance/set-cookie-parser-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vset-cookie-parser scripts/testing-library-conformance/set-cookie-parser-contract.cjs
 ```
+
+## is-node-process
+
+MSW 2.7.5 consults isNodeProcess during worker setup, cookie storage and delay selection. VentiMath starts its demo worker lazily. Compare local and simulated browser, worker and server environments against 1.2.0. Bundle the ESM predicate in browser mode and verify the setupWorker guard allows a page with no process global.
+
+```sh
+node scripts/testing-library-conformance/is-node-process-contract.cjs
+bun scripts/testing-library-conformance/is-node-process-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vis-node-process scripts/testing-library-conformance/is-node-process-contract.cjs
+```

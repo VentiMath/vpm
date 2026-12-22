@@ -1,0 +1,808 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-22T12:07:08.001Z",
+  "runtime": {
+    "node": "24.22.1",
+    "acorn": "8.18.0",
+    "ada": "4.0.0",
+    "amaro": "1.1.11",
+    "ares": "1.34.9",
+    "brotli": "1.2.0",
+    "cldr": "48.0",
+    "icu": "78.3",
+    "llhttp": "9.4.3",
+    "merve": "1.2.2",
+    "modules": "137",
+    "napi": "10",
+    "nbytes": "0.1.4",
+    "ncrypto": "0.0.1",
+    "nghttp2": "1.70.0",
+    "nghttp3": "",
+    "ngtcp2": "",
+    "openssl": "3.5.9",
+    "simdjson": "4.6.11",
+    "simdutf": "6.4.0",
+    "sqlite": "3.53.4",
+    "tz": "2026e",
+    "undici": "7.30.1",
+    "unicode": "17.0",
+    "uv": "1.52.1",
+    "uvwasi": "0.0.23",
+    "v8": "13.6.233.17-node.58",
+    "zlib": "1.3.2.1-motley-285e94b",
+    "zstd": "1.5.7"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/testing-library-conformance/leaves/package-lock.json": "9a27ff20063435551f54b9f2991910aad5226a07fffc4f569f21e2cb2d80e549",
+    "PROVENANCE.json": "1a047faf80976b5f9c522a4bda6fde3d1f11b0974483120b07fcb5d07d34ca77",
+    "bench/compare.cjs": "f293f5e230ba773ef83524a8410ed9fdf14ddcd25cc821c5f7d93a8ca871cd1a",
+    "index.cjs": "b696796165785ed8884458f3fae8a1070559b80cdc971deec7584f55f92d46f0",
+    "package.json": "1f5763b101b8c0320147ee21bde32fbd2eaf80f606cf28ba7739f7c13c46ce3b"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 70879,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "Local process check",
+            "iterations": 113819,
+            "samples": [
+              107.97113838638533,
+              94.19378135460697,
+              105.49570809794479,
+              109.75393387747245,
+              100.79527143974211,
+              101.54206239731494,
+              88.97203454607713,
+              97.35340321036036,
+              97.29812245758596,
+              91.97387958073767,
+              110.38871365940689,
+              113.40190126428791
+            ]
+          }
+        ],
+        "checksum": 48160
+      },
+      "vpm": {
+        "pid": 71009,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "Local process check",
+            "iterations": 113819,
+            "samples": [
+              28.498466864056233,
+              25.688443932910793,
+              25.585578857659996,
+              26.446234811411152,
+              31.09359597255287,
+              25.61596042839946,
+              28.740069759881866,
+              27.172168091443552,
+              26.181920417505147,
+              28.08112880977697,
+              26.175331008004,
+              25.700533302875577
+            ]
+          }
+        ],
+        "checksum": 3872
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 71110,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "Local process check",
+            "iterations": 396702,
+            "samples": [
+              25.465694652409127,
+              25.770500274765432,
+              25.2488013672732,
+              29.097514002954398,
+              77.83140745446205,
+              29.298125545119582,
+              27.504063503587034,
+              25.553922087612367,
+              29.176497723732112,
+              28.231624746031045,
+              26.56706545467372,
+              27.051582800187457
+            ]
+          }
+        ],
+        "checksum": 15968
+      },
+      "upstream": {
+        "pid": 71259,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "Local process check",
+            "iterations": 396702,
+            "samples": [
+              112.19221229033374,
+              109.79673155164313,
+              107.57938704619592,
+              113.58546969765713,
+              104.44899445931728,
+              94.11798024713752,
+              105.82681206547994,
+              99.50017141330258,
+              100.65521474557751,
+              92.67903363229819,
+              96.1777782819345,
+              95.2847905984845
+            ]
+          }
+        ],
+        "checksum": 1312
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 71582,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "Local process check",
+            "iterations": 90279,
+            "samples": [
+              95.21963025731361,
+              98.22375081691219,
+              105.13426156692049,
+              115.26952004342132,
+              137.93767099768502,
+              141.9391552852822,
+              137.74105827490303,
+              132.60050510085415,
+              128.89348574973187,
+              148.91937216850008,
+              168.51278813456065,
+              128.6479469201028
+            ]
+          }
+        ],
+        "checksum": 6816
+      },
+      "vpm": {
+        "pid": 71698,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "Local process check",
+            "iterations": 90279,
+            "samples": [
+              36.209971311157695,
+              116.4611925253936,
+              26.108873602942182,
+              62.82422268744664,
+              35.24999169242045,
+              25.783493392705168,
+              72.00317903388344,
+              30.110823115009918,
+              45.23846077160762,
+              44.25586238217046,
+              30.518359751436897,
+              26.078877701348095
+            ]
+          }
+        ],
+        "checksum": 3872
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 71775,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "Local process check",
+            "iterations": 398675,
+            "samples": [
+              34.011099266319654,
+              29.36790618925181,
+              34.42068602244937,
+              27.158086160406327,
+              29.30561484918799,
+              28.209483915470024,
+              28.266550448360146,
+              27.216820718630434,
+              28.05156581175136,
+              36.125917100395,
+              29.739449426224407,
+              38.27950837148049
+            ]
+          }
+        ],
+        "checksum": 16416
+      },
+      "upstream": {
+        "pid": 71916,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "Local process check",
+            "iterations": 398675,
+            "samples": [
+              102.38467172508942,
+              88.7145945945946,
+              89.53073806985641,
+              100.39767228945874,
+              120.49277732488873,
+              129.67161974038996,
+              209.42068351414073,
+              106.43976923559299,
+              156.336825735248,
+              107.76854580798886,
+              101.4452047407036,
+              93.80395560293442
+            ]
+          }
+        ],
+        "checksum": 1184
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 72220,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "Local process check",
+            "iterations": 109513,
+            "samples": [
+              92.37373645138031,
+              100.9960004748294,
+              88.9327385789813,
+              91.93695725621602,
+              92.18768548026219,
+              105.27554719531021,
+              89.92045693205387,
+              97.96553833791418,
+              92.64386876443854,
+              91.58996648799662,
+              99.35806707879455,
+              94.19353866664254
+            ]
+          }
+        ],
+        "checksum": 8352
+      },
+      "vpm": {
+        "pid": 72354,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "Local process check",
+            "iterations": 109513,
+            "samples": [
+              94.53596376685864,
+              101.41071836220338,
+              113.84493165195028,
+              152.07060348999656,
+              113.94042716389836,
+              662.0793056532099,
+              143.1386410745757,
+              160.8892003689055,
+              152.96090875055896,
+              124.3497666943654,
+              134.29570005387507,
+              165.73260708774308
+            ]
+          }
+        ],
+        "checksum": 1952
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 72513,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "Local process check",
+            "iterations": 44028,
+            "samples": [
+              88.21754338148438,
+              86.9815799036975,
+              87.0989143272462,
+              86.54908240210729,
+              86.41564458980596,
+              86.6465658217498,
+              86.64372671936049,
+              96.77364404469822,
+              87.92036885618312,
+              86.94846461342799,
+              86.55287544289962,
+              86.59546197874009
+            ]
+          }
+        ],
+        "checksum": 8160
+      },
+      "upstream": {
+        "pid": 72597,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "Local process check",
+            "iterations": 44028,
+            "samples": [
+              92.514036522213,
+              91.91026165167635,
+              91.82415735441081,
+              90.52477968565456,
+              88.0339329517579,
+              91.29608430998475,
+              87.55412464795161,
+              87.4850322522036,
+              88.54876442263972,
+              89.13552739166015,
+              89.80648678113945,
+              88.12478422821813
+            ]
+          }
+        ],
+        "checksum": 3232
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Local process check",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 101.16866691852852,
+          "vpmNs": 26.31407761445815,
+          "changePct": -73.9898938911106
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 102.5521046024474,
+          "vpmNs": 27.277823151887247,
+          "changePct": -73.40101087380681
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 130.746995425293,
+          "vpmNs": 35.72998150178907,
+          "changePct": -72.67242632569352
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 104.4122204803412,
+          "vpmNs": 29.3367605192199,
+          "changePct": -71.90294355942422
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 92.50880260790942,
+          "vpmNs": 138.7171705642254,
+          "changePct": 49.950238954195704
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 89.4710070863998,
+          "vpmNs": 86.7975152175889,
+          "changePct": -2.9881097305959448
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Local process check",
+      "upstream_ns": 103,
+      "vpm_ns": 28,
+      "change_pct": -73,
+      "upstream_first_pct": -73.3,
+      "vpm_first_pct": -72.7,
+      "process_range_pct": "-74.0, -73.4, -72.7, -71.9",
+      "control_max_abs_pct": 50,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

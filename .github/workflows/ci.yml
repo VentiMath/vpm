@@ -197,6 +197,11 @@ jobs:
           node --test packages/vis-potential-custom-element-name/test/*.test.cjs
           node scripts/testing-library-conformance/custom-names-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vis-potential-custom-element-name scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vis-node-process on node
+        run: |
+          node --test packages/vis-node-process/test/*.test.cjs
+          node scripts/testing-library-conformance/is-node-process-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vis-node-process scripts/testing-library-conformance/is-node-process-contract.cjs
       - name: Site leaf vset-cookie-parser on node
         run: |
           node --test packages/vset-cookie-parser/test/*.test.cjs
@@ -1845,6 +1850,10 @@ jobs:
         run: |
           bun test packages/vis-potential-custom-element-name/test/*.test.cjs
           bun scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vis-node-process on bun
+        run: |
+          bun test packages/vis-node-process/test/*.test.cjs
+          bun scripts/testing-library-conformance/is-node-process-contract.cjs
       - name: Site leaf vset-cookie-parser on bun
         run: |
           bun test packages/vset-cookie-parser/test/*.test.cjs
