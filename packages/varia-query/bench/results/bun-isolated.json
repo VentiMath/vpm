@@ -1,0 +1,1325 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-22T00:14:22.473Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/testing-library-conformance/caller.cjs": "c5f6306aa2698b2baad1ceedecaca26241b18f54161ad5240676d51e5a1a122b",
+    "../../scripts/testing-library-conformance/package-lock.json": "26d1a9f0c37418aec5275958bcc5d5ab8da1054303abe77acb080303bdaf3589",
+    "PROVENANCE.json": "88d933b7818ee6d9ddf286b0f4c0cd476a9dbdc9b7f7c6654379c0c5d3f0b2e7",
+    "bench/compare.cjs": "48d5ef840141506a30c587bf8fd2fe9fcfa2b36ecd6c56280d0d9c55d36d62e3",
+    "html.cjs": "c440cefb94145a4998b947159ba5108dd7457f58d5b4e62209f27de280273476",
+    "index.cjs": "255b3d16a8852f2ba4d742a2bfe32dc81b434737add14aeeb03b331fc75070f5",
+    "package.json": "f8521f4b08886de9688a68a2f701d116ff8017a6f0a725583982d8eaef97c3ae",
+    "roles.cjs": "96d2d5c9052e98afb9e7d4a1b592834a61d4a0fb120d6e284a8ec93974fe53a1"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 95568,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Eight role and state filters",
+            "iterations": 13413,
+            "samples": [
+              787.8426153731448,
+              770.4030418250951,
+              759.6392305971799,
+              766.3305748154761,
+              779.8031760232647,
+              764.0752255274725,
+              775.0192350704536,
+              770.4341310668774,
+              781.092298516364,
+              773.7269812868102,
+              775.7119958249466,
+              768.9182136733045
+            ]
+          },
+          {
+            "case": "Implicit tag selectors for four roles",
+            "iterations": 19320,
+            "samples": [
+              484.7394927536195,
+              536.984523809525,
+              497.4098343685303,
+              515.1354554865408,
+              508.2147515527957,
+              515.3015010351936,
+              878.4873188405768,
+              514.8874223602435,
+              526.9668737060002,
+              492.9628364389239,
+              510.56765010351717,
+              491.3582815734962
+            ]
+          },
+          {
+            "case": "Scratchpad Undo by role and name",
+            "iterations": 25,
+            "samples": [
+              471563.3200000048,
+              414121.64000000304,
+              401454.9999999963,
+              481651.6400000001,
+              395778.3600000039,
+              440091.6799999959,
+              392361.67999999446,
+              456773.3200000021,
+              430574.9999999989,
+              421739.99999999977,
+              464555.0000000003,
+              393260.00000000023
+            ]
+          }
+        ],
+        "checksum": 17760
+      },
+      "vpm": {
+        "pid": 95584,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Eight role and state filters",
+            "iterations": 13413,
+            "samples": [
+              63.29061358383659,
+              67.85700439871795,
+              63.91813911876603,
+              63.71303958845829,
+              63.25952434205632,
+              63.268843659136536,
+              63.24714828897295,
+              63.337210169239825,
+              63.27197494967614,
+              63.514277193768315,
+              63.576381122792405,
+              63.30612092745955
+            ]
+          },
+          {
+            "case": "Implicit tag selectors for four roles",
+            "iterations": 19320,
+            "samples": [
+              263.32168737060084,
+              281.01278467908935,
+              279.45564182194715,
+              294.77872670807255,
+              285.2937370600401,
+              290.2626811594192,
+              303.99415113871754,
+              291.56744306418216,
+              292.70403726707974,
+              306.19611801242195,
+              282.6539855072457,
+              283.8164078674927
+            ]
+          },
+          {
+            "case": "Scratchpad Undo by role and name",
+            "iterations": 25,
+            "samples": [
+              497811.6399999999,
+              411331.68000000296,
+              453851.6799999979,
+              407641.68000000156,
+              466628.3199999998,
+              435281.6799999982,
+              468519.9999999986,
+              420733.35999999923,
+              448070.00000000244,
+              382230.0000000041,
+              458876.6800000031,
+              410663.32000000327
+            ]
+          }
+        ],
+        "checksum": 15840
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 95587,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Eight role and state filters",
+            "iterations": 151732,
+            "samples": [
+              67.36878179948843,
+              67.88587114122281,
+              67.7721838504732,
+              66.31401418290146,
+              65.85981862758022,
+              63.848871694830166,
+              64.68422613555508,
+              63.86287665093722,
+              64.05839901932369,
+              64.93109561595445,
+              64.59525347322925,
+              64.06635383439215
+            ]
+          },
+          {
+            "case": "Implicit tag selectors for four roles",
+            "iterations": 42775,
+            "samples": [
+              283.02260666276885,
+              280.4558737580355,
+              299.23824663939337,
+              276.2195675043834,
+              269.83829339567467,
+              272.96610169491424,
+              283.9596727060207,
+              293.8895382817078,
+              273.8213442431331,
+              273.48530683810475,
+              276.6101694915253,
+              272.575499707775
+            ]
+          },
+          {
+            "case": "Scratchpad Undo by role and name",
+            "iterations": 23,
+            "samples": [
+              461623.17391303985,
+              427126.82608695386,
+              465702.8695652195,
+              449407.60869565606,
+              432851.4347826058,
+              456347.8260869607,
+              413101.4347826156,
+              463025.3478260823,
+              411998.17391304305,
+              422342.3913043442,
+              478833.3478260899,
+              429827.9130434822
+            ]
+          }
+        ],
+        "checksum": 40832
+      },
+      "upstream": {
+        "pid": 95589,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Eight role and state filters",
+            "iterations": 151732,
+            "samples": [
+              1882.8540321092453,
+              941.8080365381066,
+              846.0122123217251,
+              1300.787460786123,
+              804.73548757019,
+              776.1881738855338,
+              893.4231078480486,
+              938.1184127277047,
+              789.2103050114678,
+              792.9092676561312,
+              778.1886813592389,
+              776.2087694092215
+            ]
+          },
+          {
+            "case": "Implicit tag selectors for four roles",
+            "iterations": 42775,
+            "samples": [
+              1770.9536177673835,
+              1398.3012039742887,
+              591.3276914085328,
+              558.5953477498537,
+              563.4794389246035,
+              537.6914085330204,
+              552.130333138511,
+              547.2287083576898,
+              498.65671537113184,
+              501.93355932203815,
+              513.4404675628252,
+              499.8733839859696
+            ]
+          },
+          {
+            "case": "Scratchpad Undo by role and name",
+            "iterations": 23,
+            "samples": [
+              430146.73913045914,
+              407277.1739130352,
+              472219.1739130484,
+              421918.4782608784,
+              436552.5217391104,
+              598126.8260869436,
+              449967.391304357,
+              485407.6086956648,
+              450090.5652173811,
+              438202.86956523213,
+              444210.17391303636,
+              442942.04347822774
+            ]
+          }
+        ],
+        "checksum": 3712
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 95592,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Eight role and state filters",
+            "iterations": 13336,
+            "samples": [
+              761.694511097781,
+              781.5186712657476,
+              771.6550689862036,
+              778.9535842831456,
+              775.376124775041,
+              768.8525044991012,
+              773.5640371925591,
+              781.2062087582473,
+              773.867051589682,
+              769.1336982603465,
+              765.9718056388746,
+              769.036817636473
+            ]
+          },
+          {
+            "case": "Implicit tag selectors for four roles",
+            "iterations": 22001,
+            "samples": [
+              484.7336484705241,
+              479.48579610017777,
+              495.89600472705837,
+              486.53283941638983,
+              530.4797054679311,
+              521.116449252309,
+              542.151493113948,
+              510.5714740239064,
+              513.1623108040534,
+              516.5901549929548,
+              531.8129630471298,
+              530.4209808645076
+            ]
+          },
+          {
+            "case": "Scratchpad Undo by role and name",
+            "iterations": 23,
+            "samples": [
+              413797.13043477794,
+              484797.1304347795,
+              404661.217391302,
+              401661.2173913037,
+              467097.826086956,
+              418605.0869565228,
+              416509.0869565258,
+              454548.91304348165,
+              399284.3913043524,
+              445331.52173913433,
+              511510.8695652195,
+              425021.73913043324
+            ]
+          }
+        ],
+        "checksum": 17568
+      },
+      "vpm": {
+        "pid": 95620,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Eight role and state filters",
+            "iterations": 13336,
+            "samples": [
+              63.49040191961444,
+              63.54041691661664,
+              63.49977504499128,
+              64.81516196760826,
+              64.85265446910708,
+              63.48732753449284,
+              63.624775044991104,
+              63.565461907619145,
+              63.746625674866515,
+              63.49040191961657,
+              63.755998800241215,
+              63.818461307737586
+            ]
+          },
+          {
+            "case": "Implicit tag selectors for four roles",
+            "iterations": 22001,
+            "samples": [
+              274.9875005681539,
+              278.2638970955853,
+              274.67883278032775,
+              270.3115767465102,
+              276.87186946047854,
+              278.14453888459656,
+              279.32821235398256,
+              281.6273805736122,
+              279.15776555611114,
+              272.67324212535715,
+              272.89100495431995,
+              272.66187900550176
+            ]
+          },
+          {
+            "case": "Scratchpad Undo by role and name",
+            "iterations": 23,
+            "samples": [
+              427742.73913043406,
+              481976.4347826094,
+              405124.9999999982,
+              439286.2608695682,
+              406624.9999999973,
+              389108.6956521715,
+              468445.65217391035,
+              400152.17391303694,
+              456762.6521739128,
+              400027.17391304113,
+              421663.0434782671,
+              480112.34782608843
+            ]
+          }
+        ],
+        "checksum": 15776
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 95626,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Eight role and state filters",
+            "iterations": 154526,
+            "samples": [
+              63.862230304285276,
+              63.575870727256316,
+              64.07200729974242,
+              63.521672728214085,
+              66.26123759108513,
+              65.10716643153911,
+              63.54782366721464,
+              63.72390406792409,
+              63.61982449555415,
+              63.90213944578918,
+              63.921818981918996,
+              64.05826204004535
+            ]
+          },
+          {
+            "case": "Implicit tag selectors for four roles",
+            "iterations": 29720,
+            "samples": [
+              290.09784656797,
+              288.96927994616414,
+              295.9973418573363,
+              286.4148721399729,
+              293.4373485868101,
+              292.052220726784,
+              283.14266487214263,
+              289.74734185733683,
+              296.47261103634156,
+              295.69734185733637,
+              278.54979811574725,
+              291.8573351278593
+            ]
+          },
+          {
+            "case": "Scratchpad Undo by role and name",
+            "iterations": 22,
+            "samples": [
+              498278.40909090976,
+              461560.63636363926,
+              460859.8636363633,
+              491619.3181818265,
+              420448.8636363624,
+              463000.00000000675,
+              472138.22727272514,
+              432155.27272726916,
+              452367.409090915,
+              505384.45454546117,
+              410600.3636363663,
+              465695.0909090938
+            ]
+          }
+        ],
+        "checksum": 43136
+      },
+      "upstream": {
+        "pid": 95652,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Eight role and state filters",
+            "iterations": 154526,
+            "samples": [
+              800.1199345094034,
+              776.4931144273456,
+              775.2791892626476,
+              814.7784709369295,
+              778.0950584367691,
+              781.6643024474847,
+              776.9752339412142,
+              791.2112460039078,
+              769.8952538731347,
+              776.6678423048545,
+              773.4717782120812,
+              804.274575152401
+            ]
+          },
+          {
+            "case": "Implicit tag selectors for four roles",
+            "iterations": 29720,
+            "samples": [
+              485.739098250335,
+              481.0256729475009,
+              480.215343203228,
+              483.1202557200543,
+              479.7947510094099,
+              491.100269179016,
+              479.0236877523474,
+              487.36961641992093,
+              491.04700538356974,
+              472.90262449528933,
+              482.18092193809304,
+              475.97436069986753
+            ]
+          },
+          {
+            "case": "Scratchpad Undo by role and name",
+            "iterations": 22,
+            "samples": [
+              432321.9545454487,
+              435835.2272727188,
+              1088181.8181818207,
+              2496702.6818181816,
+              510924.27272727614,
+              492115.54545453587,
+              488261.3636363699,
+              483274.636363624,
+              535577.6818181849,
+              465852.2727272611,
+              514795.4545454509,
+              442678.0454545513
+            ]
+          }
+        ],
+        "checksum": 3872
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 95654,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Eight role and state filters",
+            "iterations": 12938,
+            "samples": [
+              786.1371154737981,
+              781.0487710619881,
+              779.2742309475975,
+              777.2871386613085,
+              772.6400525583558,
+              794.4427268511367,
+              777.6414438089353,
+              792.2753130313833,
+              789.8792703663606,
+              777.2808007419973,
+              785.8536868140355,
+              780.0857937857448
+            ]
+          },
+          {
+            "case": "Implicit tag selectors for four roles",
+            "iterations": 20969,
+            "samples": [
+              528.0930421097804,
+              530.4874815203385,
+              508.01578520673075,
+              507.98597930278197,
+              496.9021889455853,
+              494.6727073298681,
+              489.81033907196525,
+              490.0805951642928,
+              477.67938385235607,
+              479.61872287662396,
+              491.60269922266025,
+              511.47527302208255
+            ]
+          },
+          {
+            "case": "Scratchpad Undo by role and name",
+            "iterations": 25,
+            "samples": [
+              474046.63999999687,
+              405793.32000000245,
+              419588.31999999343,
+              460248.3200000006,
+              431578.36000000313,
+              451658.36000000127,
+              415281.6800000073,
+              458623.3199999969,
+              401163.32000000513,
+              413773.32000000024,
+              461586.6800000004,
+              384983.3200000012
+            ]
+          }
+        ],
+        "checksum": 17824
+      },
+      "vpm": {
+        "pid": 95656,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Eight role and state filters",
+            "iterations": 12938,
+            "samples": [
+              771.5547225228004,
+              778.5013139588805,
+              751.9354614314406,
+              762.1991807079921,
+              772.156979440407,
+              768.9590353995957,
+              766.6563611068158,
+              773.5546452311046,
+              765.764337610142,
+              778.1953161230474,
+              784.6170196320938,
+              774.4274230947598
+            ]
+          },
+          {
+            "case": "Implicit tag selectors for four roles",
+            "iterations": 20969,
+            "samples": [
+              482.3469407220176,
+              484.0439219800639,
+              492.2008202584776,
+              476.34207639849427,
+              489.61958128666225,
+              480.5267776241091,
+              483.4140397729981,
+              476.0956650293289,
+              472.46130001430913,
+              474.1225141876094,
+              487.9206924507623,
+              483.8928895035528
+            ]
+          },
+          {
+            "case": "Scratchpad Undo by role and name",
+            "iterations": 25,
+            "samples": [
+              437195.0000000016,
+              456334.9999999991,
+              417241.6799999974,
+              440221.6800000042,
+              450266.67999999516,
+              408764.99999999395,
+              458901.679999999,
+              423708.3199999961,
+              445184.99999999226,
+              421476.64000000077,
+              469575.0000000044,
+              418600.0000000058
+            ]
+          }
+        ],
+        "checksum": 4832
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 95658,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Eight role and state filters",
+            "iterations": 6350,
+            "samples": [
+              752.4278740157483,
+              791.7716535433112,
+              748.8779527559035,
+              788.1168503936988,
+              756.1744881889795,
+              810.1508661417345,
+              757.3228346456689,
+              807.1324409448827,
+              758.766299212597,
+              794.2453543307066,
+              757.1718110236225,
+              809.3962204724418
+            ]
+          },
+          {
+            "case": "Implicit tag selectors for four roles",
+            "iterations": 19389,
+            "samples": [
+              468.3669090721541,
+              493.3833101242981,
+              471.7193769663206,
+              492.09820001031505,
+              485.76729073185834,
+              484.16844602609706,
+              476.7608953530387,
+              481.3683016143126,
+              473.2408582185763,
+              495.0917530558563,
+              484.8410438908651,
+              489.2593738717851
+            ]
+          },
+          {
+            "case": "Scratchpad Undo by role and name",
+            "iterations": 24,
+            "samples": [
+              455817.7083333324,
+              406951.3750000056,
+              434164.91666666465,
+              410250.0000000002,
+              408637.16666666506,
+              454609.37499999924,
+              414501.7083333376,
+              438003.45833332697,
+              431199.6666666668,
+              538685.7916666657,
+              402704.874999993,
+              436642.3750000005
+            ]
+          }
+        ],
+        "checksum": 17344
+      },
+      "upstream": {
+        "pid": 95660,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Eight role and state filters",
+            "iterations": 6350,
+            "samples": [
+              760.6102362204749,
+              796.8307086614182,
+              767.0143307086619,
+              801.1023622047272,
+              748.2743307086615,
+              788.6483464566916,
+              750.9710236220467,
+              781.5420472440957,
+              759.5866141732282,
+              794.3963779527576,
+              756.994803149606,
+              798.1166929133848
+            ]
+          },
+          {
+            "case": "Implicit tag selectors for four roles",
+            "iterations": 19389,
+            "samples": [
+              484.01799989685014,
+              492.6075094125546,
+              482.88978286657414,
+              490.6669761204822,
+              481.8518231987208,
+              488.03873330238764,
+              489.22713909949084,
+              490.4198256743495,
+              474.6957037495507,
+              476.97147867347707,
+              478.3597400587941,
+              494.9262468409938
+            ]
+          },
+          {
+            "case": "Scratchpad Undo by role and name",
+            "iterations": 24,
+            "samples": [
+              427034.7083333282,
+              458934.0416666611,
+              415309.04166666954,
+              410765.625000001,
+              480178.7916666645,
+              394637.12500000274,
+              454421.8749999989,
+              421541.6666666746,
+              453538.208333337,
+              421817.70833333116,
+              462609.37499999953,
+              403553.791666667
+            ]
+          }
+        ],
+        "checksum": 5952
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Eight role and state filters",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 772.0805561768439,
+          "vpmNs": 63.321665548349685,
+          "changePct": -91.79856751452164
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 825.3738499459575,
+          "vpmNs": 64.80766087575476,
+          "changePct": -92.14808406154398
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 772.6095530893813,
+          "vpmNs": 63.595118476305124,
+          "changePct": -91.7687895235036
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 777.5351461889917,
+          "vpmNs": 63.882184875037225,
+          "changePct": -91.78401321301692
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 780.5672824238665,
+          "vpmNs": 771.8558509816037,
+          "changePct": -1.1160385066629308
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 774.2781889763787,
+          "vpmNs": 773.4415748031479,
+          "changePct": -0.10805085112068902
+        }
+      ]
+    },
+    {
+      "case": "Implicit tag selectors for four roles",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 512.7275362318803,
+          "vpmNs": 287.77820910972963,
+          "changePct": -43.87307316773751
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 549.6795207481005,
+          "vpmNs": 276.41486849795433,
+          "changePct": -49.713449734899996
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 514.8762328985041,
+          "vpmNs": 275.9296850143162,
+          "changePct": -46.408541046657845
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 481.60329744279693,
+          "vpmNs": 290.97759084791466,
+          "changePct": -39.581478699805636
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 495.7874481377267,
+          "vpmNs": 482.88049024750785,
+          "changePct": -2.603324860018108
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 486.0283665996189,
+          "vpmNs": 484.50474495848107,
+          "changePct": -0.3134840980162257
+        }
+      ]
+    },
+    {
+      "case": "Scratchpad Undo by role and name",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 426157.4999999993,
+          "vpmNs": 441675.8400000003,
+          "changePct": 3.6414565037576674
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 443576.1086956321,
+          "vpmNs": 441129.52173913096,
+          "changePct": -0.551559677931146
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 421813.41304347804,
+          "vpmNs": 424702.8913043506,
+          "changePct": 0.6850133664608515
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 490188.45454545284,
+          "vpmNs": 462280.318181823,
+          "changePct": -5.693348365274897
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 425583.3399999983,
+          "vpmNs": 438708.3400000029,
+          "changePct": 3.084002301406974
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 424426.20833332965,
+          "vpmNs": 432682.2916666657,
+          "changePct": 1.9452340998819873
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Eight role and state filters",
+      "upstream_ns": 775,
+      "vpm_ns": 64,
+      "change_pct": -91.8,
+      "upstream_first_pct": -91.8,
+      "vpm_first_pct": -92,
+      "process_range_pct": "-91.8, -92.1, -91.8, -91.8",
+      "control_max_abs_pct": 1.1,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Implicit tag selectors for four roles",
+      "upstream_ns": 514,
+      "vpm_ns": 282,
+      "change_pct": -45.1,
+      "upstream_first_pct": -45.1,
+      "vpm_first_pct": -44.6,
+      "process_range_pct": "-43.9, -49.7, -46.4, -39.6",
+      "control_max_abs_pct": 2.6,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Scratchpad Undo by role and name",
+      "upstream_ns": 434867,
+      "vpm_ns": 441403,
+      "change_pct": 0.1,
+      "upstream_first_pct": 2.2,
+      "vpm_first_pct": -3.1,
+      "process_range_pct": "3.6, -0.6, 0.7, -5.7",
+      "control_max_abs_pct": 3.1,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}

@@ -36,3 +36,63 @@ small registration form through the caller. The lookup cost is a small part
 of the DOM operation. The first Node recording was sensitive to process order.
 The [second recording](../../packages/vansi-styles/bench/results/node-recheck.json)
 is retained alongside the first.
+
+## Role queries
+
+The comparisons exercise the public role properties and element indexes.
+The runtime defines HTML associations once and builds the forward and
+reverse indexes from them. Published role names, constraints and property
+defaults are compatibility data. The VPM implementation imports no upstream
+role definitions, generation scripts or comparison libraries.
+
+The 5.3.2 control reports four conflicting lookups. For each one,
+`elementRoles.entries()` lists the first role below, but calling
+`elementRoles.get` with a copy of that same descriptor returns the second.
+
+| HTML descriptor | Listed role and VPM result | 5.3.2 lookup |
+| --- | --- | --- |
+| Unscoped `aside` | generic | complementary |
+| Nested `footer` | generic | contentinfo |
+| Nested `header` | generic | banner |
+| Grid-scoped `td` | gridcell | cell |
+
+The 5.3.2 reverse map also repeats an input of type URL with a list in
+the combobox entries. VPM stores it once. Testing Library builds selectors
+from the entries and deduplicates tag names. The fixes affect direct
+lookups and enumeration. They do not imply a change in how the caller
+handles ancestor constraints.
+
+```sh
+node scripts/testing-library-conformance/aria-contract.cjs
+bun scripts/testing-library-conformance/aria-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs varia-query scripts/testing-library-conformance/aria-contract.cjs
+node scripts/testing-library-conformance/aria-browser.cjs
+```
+
+The contract checks all role property sets in 5.3.0 and 5.3.2, all 112
+current HTML descriptors and 55 reverse lists. The browser and jsdom
+checks compare Testing Library DOM 10.4.1 and Jest DOM 6.9.1 before and
+after replacing the role dependency in both. They cover implicit and explicit
+roles, filter errors, checked states, named controls and changing a text
+field into a combobox or a single select into a listbox.
+
+[Benchmarks](../../packages/varia-query/bench/results) compare aria-query
+5.3.0 against VPM in isolated processes. The first two cases measure state
+filter checks and selector construction. The third queries a five-button
+scratchpad in jsdom through the unchanged Testing Library DOM bundle.
+Module setup and DOM construction are outside the timed loop.
+
+## VentiMath comparison
+
+An isolated checkout of VentiMath at `dbce347b` used a frozen Bun 1.4.4
+installation. The control used the original lockfile resolutions. For the
+second run only, the packages packed from VPM were linked at the dependency
+paths used by pretty-format (ansi-styles 5.2.0), Testing Library DOM
+(aria-query 5.3.0) and Jest DOM (aria-query 5.3.2). Bun's resolver confirmed
+the VPM targets from each caller. The suite used the site's original test
+preload with coverage off, running files in separate processes.
+
+All 137 frontend test files containing `ByRole(` passed in both runs.
+The per-file totals matched, with 1,297 passing tests each time. This is
+evidence for the two test dependencies together. Neither was installed
+in the application repository or published.

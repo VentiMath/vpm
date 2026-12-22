@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 21, 2026 the workspace has **319 package folders**. GitHub has
+As of December 21, 2026 the workspace has **320 package folders**. GitHub has
 **32 release families** with 74 published revisions and archives for **103 distinct
-package folders**. The other 216 folders have no published archive. Each family
+package folders**. The other 217 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -120,9 +120,10 @@ entries blurred those boundaries.
 
 | Group | Current state | What stands between it and app use |
 | --- | --- | --- |
-| `vansi-styles` | Unpublished. [Testing Library's diagnostic formatter](../scripts/testing-library-conformance) uses this helper in frontend tests. The current and pinned palettes pass the packed comparison. |
+| `varia-query` | Unpublished. The [Testing Library and Jest DOM comparisons](../scripts/testing-library-conformance#role-queries) cover 139 role property sets and all 112 current HTML descriptors. | Publish and scope to the test tooling. The [combined app comparison](../scripts/testing-library-conformance#ventimath-comparison) covers both installed versions. Other consumers may require additional role metadata. |
+| `vansi-styles` | Unpublished. [Testing Library's diagnostic formatter](../scripts/testing-library-conformance) uses this helper in frontend tests. The current and pinned palettes pass the packed comparison. | Publish and use with pretty-format 27.5.1. The site also installs older and newer copies for other tools. A blanket override is unverified. |
 | `vdom-accessibility-api` | Unpublished. [Verified](../scripts/dom-accessibility-api-conformance) role queries, names and descriptions in jsdom and Chrome for the frontend test path. | Check both Testing Library DOM and Jest DOM in a frozen site install before adopting. No direct production import is needed. |
-| `vdequal` | Unpublished. Verified through [Testing Library DOM and aria-query](../scripts/dequal-conformance) on the frontend test path. | Scope any adoption to `aria-query` 5.3.0. Its 5.3.2 sibling already omits the dependency. No direct site import is needed. |
+| `vdequal` | Unpublished. Verified through [Testing Library DOM and aria-query](../scripts/dequal-conformance) on the frontend test path. | Scope any adoption to `aria-query` 5.3.0. Both 5.3.2 and `varia-query` already omit the dependency. No direct site import is needed. |
 | `vtailwindcss-typography` | Unpublished. [Verified](../scripts/tailwindcss-typography-conformance) regular and compact prose, dark inversion and excluded widgets with the site stylesheet. | Publish the standalone plugin, switch the CSS directive and check the production build. No parser override is needed. |
 | `vpostcss-selector-parser` | Unpublished. The [Typography checks](../scripts/postcss-selector-parser-conformance) cover the Help Center and documentation stylesheet. | VPM Typography emits its own selectors. Check other tooling separately before replacing its parser. |
 | `vutil-deprecate` | Unpublished. [Verified](../scripts/util-deprecate-conformance) legacy selector warnings and browser behavior. | The VPM selector parser eliminates this dependency. Check remaining stream callers separately. |

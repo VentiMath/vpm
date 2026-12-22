@@ -148,6 +148,12 @@ jobs:
           node scripts/mui-icons-material-conformance/browser.cjs
           node scripts/mui-material-conformance/archives.cjs --icons
       - run: npm --prefix scripts/testing-library-conformance ci --ignore-scripts --no-audit --no-fund
+      - name: Testing Library role queries on node
+        run: |
+          node --test packages/varia-query/test/*.test.cjs
+          node scripts/testing-library-conformance/aria-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs varia-query scripts/testing-library-conformance/aria-contract.cjs
+          node scripts/testing-library-conformance/aria-browser.cjs
       - name: Testing Library diagnostic colors on node
         run: |
           node --test packages/vansi-styles/test/*.test.cjs
@@ -1690,6 +1696,10 @@ jobs:
           NODE_ENV=production bun scripts/mui-icons-material-conformance/contract.cjs
           NODE_ENV=development bun scripts/mui-icons-material-conformance/contract.cjs
       - run: npm --prefix scripts/testing-library-conformance ci --ignore-scripts --no-audit --no-fund
+      - name: Testing Library role queries on bun
+        run: |
+          bun test packages/varia-query/test/*.test.cjs
+          bun scripts/testing-library-conformance/aria-contract.cjs
       - name: Testing Library diagnostic colors on bun
         run: |
           bun test packages/vansi-styles/test/*.test.cjs

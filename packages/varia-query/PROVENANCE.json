@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "aria-query",
+    "version": "5.3.2",
+    "repository": "https://github.com/A11yance/aria-query",
+    "checked": "2026-12-21"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "The roles, roleElements and elementRoles indexes used by Testing Library DOM and Jest DOM, including role property defaults and the ARIARole type."
+  },
+  "caller": {
+    "revision": "dbce347b9ad8dc4a6d088e45ab65944df0ea8d09",
+    "scope": "In VentiMath frontend tests, Testing Library DOM 10.4.1 uses aria-query 5.3.0 and Jest DOM 6.9.1 uses 5.3.2 for implicit control roles, supported state filters and matchers."
+  },
+  "changes": [
+    "Construct role capabilities and HTML associations independently from grouped definitions. Pinned releases are test-only controls for public lookup data.",
+    "Index lookup candidates by tag and distinguish ancestor constraints when matching descriptors.",
+    "Keep each relation once in both directions and return short snapshots of immutable element descriptors."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/aria-query/v/5.3.2",
+    "https://www.npmjs.com/package/@testing-library/dom/v/10.4.1"
+  ]
+}
