@@ -300,6 +300,11 @@ jobs:
           node --test packages/vcsstools-css-tokenizer/test/*.test.cjs
           node scripts/testing-library-conformance/css-tokenizer-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vcsstools-css-tokenizer scripts/testing-library-conformance/css-tokenizer-contract.cjs
+      - name: CSS component values for jsdom on node
+        run: |
+          node --test packages/vcsstools-css-parser-algorithms/test/*.test.cjs
+          node scripts/testing-library-conformance/css-parser-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vcsstools-css-parser-algorithms scripts/testing-library-conformance/css-parser-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2016,6 +2021,10 @@ jobs:
           npm --prefix scripts/testing-library-conformance/css-app ci --ignore-scripts --no-audit --no-fund
           bun test packages/vcsstools-css-tokenizer/test/*.test.cjs
           bun scripts/testing-library-conformance/css-tokenizer-contract.cjs
+      - name: CSS component values for jsdom on bun
+        run: |
+          bun test packages/vcsstools-css-parser-algorithms/test/*.test.cjs
+          bun scripts/testing-library-conformance/css-parser-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

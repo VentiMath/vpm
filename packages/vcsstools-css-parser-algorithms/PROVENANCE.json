@@ -1,0 +1,33 @@
+{
+  "upstream": {
+    "name": "@csstools/css-parser-algorithms",
+    "version": "4.0.3",
+    "repository": "https://github.com/csstools/postcss-plugins",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-EpCfUDaJtwohPHC7egoXxPGT/R1/WyyAhw87MKB/7BPPZvZU+IcEqo4er5FpLnby2Gvwt9Lpxy+WNEDyFjoXtA=="
+  },
+  "alsoCompared": {
+    "name": "@csstools/css-parser-algorithms",
+    "version": "4.0.0",
+    "repository": "https://github.com/csstools/postcss-plugins",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-+B87qS7fIG3L5h3qwJ/IFbjoVoOe/bpOdh9hAjXbvx0o8ImEmUsGXN0inFOnk2ChCFgqkkGFQ+TpM5rbhkKe4w=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Component values and lossless traversal for CSS functions, blocks and lists for jsdom CSS calculations and color parsing."
+  },
+  "caller": {
+    "revision": "9db99d166ddd0aa7fdadbab2a3c8942f324f742b",
+    "scope": "VentiMath creates a jsdom window in its site test setup. The style implementation resolves CSS values using @asamuzakjp/css-color, @csstools/css-calc and @csstools/css-color-parser."
+  },
+  "changes": [
+    "Builds nested blocks and functions with an explicit stack.",
+    "Preserves comments, missing closing delimiters and source positions."
+  ],
+  "references": [
+    "https://www.w3.org/TR/css-syntax-3/",
+    "https://www.w3.org/TR/cssom-1/"
+  ]
+}

@@ -760,3 +760,17 @@ node scripts/testing-library-conformance/css-tokenizer-contract.cjs
 bun scripts/testing-library-conformance/css-tokenizer-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vcsstools-css-tokenizer scripts/testing-library-conformance/css-tokenizer-contract.cjs
 ```
+
+## CSS component values
+
+Exercise both VPM packages in jsdom and compare each CSS dependency set with its own controls. The fixture checks 18 values in each set and requires observed calls to the candidate parser and tokenizer from jsdom.
+
+A separate test passes the same tokens through three parsers. It compares node shapes, source positions, traversal, comma grouping and single-value errors on 1,800 generated expressions. It checks 4.0.0’s dropped trailing group explicitly and reproduces the incomplete block failure on both controls. Package tests also exercise nested replacements, deletion during traversal and 12,000 levels of nesting.
+
+```sh
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/css-app ci --ignore-scripts
+node scripts/testing-library-conformance/css-parser-contract.cjs
+bun scripts/testing-library-conformance/css-parser-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vcsstools-css-parser-algorithms scripts/testing-library-conformance/css-parser-contract.cjs
+```

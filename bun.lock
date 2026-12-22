@@ -201,6 +201,13 @@
       "name": "vcssjanus",
       "version": "2.3.1",
     },
+    "packages/vcsstools-css-parser-algorithms": {
+      "name": "vcsstools-css-parser-algorithms",
+      "version": "4.0.3",
+      "dependencies": {
+        "vcsstools-css-tokenizer": "4.0.3",
+      },
+    },
     "packages/vcsstools-css-tokenizer": {
       "name": "vcsstools-css-tokenizer",
       "version": "4.0.3",
@@ -2464,6 +2471,8 @@
     "vcssesc": ["vcssesc@workspace:packages/vcssesc"],
 
     "vcssjanus": ["vcssjanus@workspace:packages/vcssjanus"],
+
+    "vcsstools-css-parser-algorithms": ["vcsstools-css-parser-algorithms@workspace:packages/vcsstools-css-parser-algorithms"],
 
     "vcsstools-css-tokenizer": ["vcsstools-css-tokenizer@workspace:packages/vcsstools-css-tokenizer"],
 

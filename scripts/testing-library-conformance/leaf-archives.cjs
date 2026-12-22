@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vcsstools-css-parser-algorithms": ["vcsstools-css-tokenizer"],
     "vheaders-polyfill": ["vset-cookie-parser"],
     "vto-regex-range": ["vis-number"],
     vsaxes: ["vxmlchars"],
