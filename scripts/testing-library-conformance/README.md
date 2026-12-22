@@ -594,3 +594,13 @@ node scripts/testing-library-conformance/universalify-contract.cjs
 bun scripts/testing-library-conformance/universalify-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vuniversalify scripts/testing-library-conformance/universalify-contract.cjs
 ```
+
+## set-cookie-parser
+
+VentiMath uses react-router 7.5.2. Its response header merger calls splitCookiesString on a parent header before adding missing cookies to a child response. Compare 324 folded header combinations with 2.7.2. Exercise the application router merge pattern with native Headers and a duplicate child value. The general cookie parsing API is outside scope.
+
+```sh
+node scripts/testing-library-conformance/set-cookie-parser-contract.cjs
+bun scripts/testing-library-conformance/set-cookie-parser-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vset-cookie-parser scripts/testing-library-conformance/set-cookie-parser-contract.cjs
+```

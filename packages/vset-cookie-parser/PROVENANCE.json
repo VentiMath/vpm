@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "set-cookie-parser",
+    "version": "2.7.2",
+    "repository": "https://github.com/nfriedly/set-cookie-parser",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-oeM1lpU/UvhTxw+g3cIfxXHyJRc/uidd3yK1P242gzHds0udQBYzs3y8j4gCCW+ZJ7ad0yctld8RYO+bdurlvw=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "The named splitCookiesString export returns individual header values, preserves Expires dates, passes arrays through and returns an empty list for absent headers. Cookie attributes and individual name/value pairs remain opaque."
+  },
+  "caller": {
+    "revision": "f5261facab34f1ced722e960b97909396392a9b9",
+    "scope": "VentiMath uses react-router 7.5.2. Its response header merger calls splitCookiesString on a parent header before adding missing cookies to a child response."
+  },
+  "changes": [
+    "The scanner tests the next field boundary after each comma and keeps the original bytes of each value. The upstream callable parse API, parseString and cookie policy are outside this integration."
+  ],
+  "references": [
+    "https://github.com/nfriedly/set-cookie-parser"
+  ]
+}
