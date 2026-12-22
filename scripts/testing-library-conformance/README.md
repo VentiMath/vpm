@@ -162,3 +162,24 @@ For historical benchmark verification, use the revision that recorded the
 report. The reports hash the entire comparison lockfile, which changes when
 another control is added. For example, `da8ecaf2` contains the indentation
 measurements before the separate 30.5.1 formatter control was added.
+
+## Minimum indentation
+
+VentiMath's contest person view tests check links to results, sources and
+related people with Jest DOM 6.9.1. Failure messages use redent 3.0.0,
+which reaches min-indent 1.0.1 through strip-indent 3.0.0. The fixture
+pins those versions alongside the current strip-indent and redent controls.
+
+The shared fixture generates 1,440 inputs across five line separators. It
+also bundles the original Jest DOM matchers with and without a replacement
+at the requested dependency. Six diagnostic strings must match byte for
+byte, covering incorrect and missing attributes plus four multiline text
+mismatches. The utilities in this fixture are standalone functions.
+[Minimum indentation measurements](../../packages/vmin-indent/bench/results)
+compare link text, matcher output and a 96-line input in separate processes.
+
+```sh
+node scripts/testing-library-conformance/min-contract.cjs
+bun scripts/testing-library-conformance/min-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vmin-indent scripts/testing-library-conformance/min-contract.cjs
+```

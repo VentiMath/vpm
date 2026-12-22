@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "min-indent",
+    "version": "1.0.1",
+    "repository": "https://github.com/thejameskyle/min-indent",
+    "checked": "2026-12-21"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "The min-indent 1.0.1 string API used by strip-indent 3.0.0."
+  },
+  "caller": {
+    "revision": "dbce347b9ad8dc4a6d088e45ab65944df0ea8d09",
+    "scope": "Jest DOM 6.9.1 formats matcher messages for contest links via redent 3.0.0, strip-indent 3.0.0, min-indent 1.0.1 and indent-string 4.0.0."
+  },
+  "changes": [
+    "Scan line starts with bounded working memory.",
+    "Stop as soon as a participating line has zero indentation.",
+    "Provide callable CommonJS, default ESM and strict declarations."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/min-indent/v/1.0.1"
+  ]
+}
