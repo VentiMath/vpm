@@ -674,3 +674,13 @@ node scripts/testing-library-conformance/punycode-contract.cjs
 bun scripts/testing-library-conformance/punycode-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vpunycode scripts/testing-library-conformance/punycode-contract.cjs
 ```
+
+## lz-string
+
+VentiMath uses Testing Library for site tests. The screen.logTestingPlaygroundURL helper compresses unindented element markup for a shareable diagnostic link. Verify 605 examples against the 1.5.0 encoder and decoder and reload Testing Library screen to compare its complete URL offline.
+
+```sh
+node scripts/testing-library-conformance/lz-string-contract.cjs
+bun scripts/testing-library-conformance/lz-string-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vlz-string scripts/testing-library-conformance/lz-string-contract.cjs
+```

@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "lz-string",
+    "version": "1.5.0",
+    "repository": "https://github.com/pieroxy/lz-string",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-h5bgJWpxJNswbU7qCrV0tIKQCaS3blPDrqKWx+QxzuzL1zGUzij9XCWLrSLsJPu5t+eWA/ycetzYAO5IOMcWAQ=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "compressToEncodedURIComponent accepts a JavaScript string and emits the URL alphabet consumed by Testing Playground. Decompression, storage encodings and other compression formats are outside the verified path."
+  },
+  "caller": {
+    "revision": "f5261facab34f1ced722e960b97909396392a9b9",
+    "scope": "VentiMath uses Testing Library for site tests. The screen.logTestingPlaygroundURL helper compresses unindented element markup for a shareable diagnostic link."
+  },
+  "changes": [
+    "Dictionary transitions use numeric pairs of prefix identifier and UTF-16 unit, avoiding repeated string concatenation. The contract checks exact bytes and independent decompression. No page data is sent to the playground."
+  ],
+  "references": [
+    "https://github.com/pieroxy/lz-string"
+  ]
+}
