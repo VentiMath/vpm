@@ -564,3 +564,13 @@ node scripts/testing-library-conformance/entities-contract.cjs
 bun scripts/testing-library-conformance/entities-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs ventities scripts/testing-library-conformance/entities-contract.cjs
 ```
+
+## requires-port
+
+VentiMath loads MSW for retained demo pages. Its bundled tough-cookie dependency uses url-parse to read request URLs. Compare 34,056 scheme, suffix and port combinations and reload url-parse with each implementation to normalize default ports, IPv6 and custom ports. A bundled MSW distribution needs a rebuild for these changes to apply.
+
+```sh
+node scripts/testing-library-conformance/requires-port-contract.cjs
+bun scripts/testing-library-conformance/requires-port-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vrequires-port scripts/testing-library-conformance/requires-port-contract.cjs
+```

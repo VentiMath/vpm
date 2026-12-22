@@ -347,6 +347,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vw3c-xmlserializer](packages/vw3c-xmlserializer) | w3c-xmlserializer 5.0.0 | Walks deep subtrees iteratively, skips occupied namespace prefixes and rejects invalid XML attribute characters in strict mode. Uses vxmlchars for character rules. | [Caller checks](scripts/testing-library-conformance#xml-serialization), [measurements](packages/vw3c-xmlserializer/bench/results) |
 | [vsaxes](packages/vsaxes) | saxes 6.0.0 | Iterative namespace tracking and fragment resolution for jsdom with shared XML character checks. Standalone Node parsing costs more. | [Caller checks](scripts/testing-library-conformance#xml-events), [measurements](packages/vsaxes/bench/results) |
 | [ventities](packages/ventities) | entities 9.0.0, parse5 8.0 and 8.1 | One WHATWG reference table for streaming parse5 and whole-string HTML and XML decoding. Escapes angle brackets in attributes. | [Caller checks](scripts/testing-library-conformance#character-references), [measurements](packages/ventities/bench/results) |
+| [vrequires-port](packages/vrequires-port) | requires-port 1.0.0 | Resolves URL port defaults with an explicit scheme table for the MSW cookie dependency. | [Caller checks](scripts/testing-library-conformance#requires-port), [measurements](packages/vrequires-port/bench/results) |
 | [varia-query](packages/varia-query) | aria-query 5.3.2 and app 5.3.0 | Indexes 112 HTML descriptors in both directions, with 139 role property sets. [Four context-sensitive descriptors](scripts/testing-library-conformance#role-queries) now return the role that defined them. Removes the structural equality dependency used by the app’s 5.3.0 copy. [Measurements](packages/varia-query/bench/results) include an unchanged Testing Library scratchpad query. |
 | [vansi-styles](packages/vansi-styles) | ansi-styles 7.0.0 and app 5.2.0 | Supports modern underline palettes and the CommonJS style table used by pretty-format. [Testing Library diagnostics](scripts/testing-library-conformance) match byte for byte. Dynamic palette indices and RGB channels must be integers in range. [Local timings](packages/vansi-styles/bench/results) showed no reliable difference. |
 | [vdom-accessibility-api](packages/vdom-accessibility-api) | dom-accessibility-api 0.7.1 and app 0.5.16 / 0.6.3 | Zero runtime dependencies. A hidden label referenced directly retains nested text. [Testing Library comparisons](scripts/dom-accessibility-api-conformance) cover 60 shared cases in jsdom and Chrome. [Name computation measurements](packages/vdom-accessibility-api/bench/results/README.md). |
@@ -562,9 +563,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 233 Node runtime packages' public declarations compile
+recorded by the tests. All 234 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **337 packages**, including seven declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **338 packages**, including seven declaration-only packages and
 browser packages `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

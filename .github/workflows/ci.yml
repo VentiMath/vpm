@@ -149,6 +149,7 @@ jobs:
           node scripts/mui-material-conformance/archives.cjs --icons
       - run: npm --prefix scripts/testing-library-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/testing-library-conformance/current ci --ignore-scripts --no-audit --no-fund
+      - run: npm --prefix scripts/testing-library-conformance/leaves ci --ignore-scripts --no-audit --no-fund
       - name: Jest DOM message indentation on node
         run: |
           node --test packages/vindent-string/test/*.test.cjs
@@ -196,6 +197,11 @@ jobs:
           node --test packages/vis-potential-custom-element-name/test/*.test.cjs
           node scripts/testing-library-conformance/custom-names-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vis-potential-custom-element-name scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vrequires-port on node
+        run: |
+          node --test packages/vrequires-port/test/*.test.cjs
+          node scripts/testing-library-conformance/requires-port-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vrequires-port scripts/testing-library-conformance/requires-port-contract.cjs
       - name: HTML references and escaping for parse5 on node
         run: |
           node --test packages/ventities/test/*.test.cjs
@@ -1785,6 +1791,7 @@ jobs:
           NODE_ENV=development bun scripts/mui-icons-material-conformance/contract.cjs
       - run: npm --prefix scripts/testing-library-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/testing-library-conformance/current ci --ignore-scripts --no-audit --no-fund
+      - run: npm --prefix scripts/testing-library-conformance/leaves ci --ignore-scripts --no-audit --no-fund
       - name: Jest DOM message indentation on bun
         run: |
           bun test packages/vindent-string/test/*.test.cjs
@@ -1823,6 +1830,10 @@ jobs:
         run: |
           bun test packages/vis-potential-custom-element-name/test/*.test.cjs
           bun scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vrequires-port on bun
+        run: |
+          bun test packages/vrequires-port/test/*.test.cjs
+          bun scripts/testing-library-conformance/requires-port-contract.cjs
       - name: HTML references and escaping for parse5 on bun
         run: |
           bun test packages/ventities/test/*.test.cjs
