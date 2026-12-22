@@ -4,6 +4,8 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {execFileSync}=require('node:child_process');
 const materialPeers={'vmui-material':'https://github.com/VentiMath/vpm/releases/download/vmui-material-9.5.0-r4/vmui-material-9.5.0.tgz'};
 const configs={
+ 'vcss-escape':{names:['vcss-escape'],direct:['vcss-escape'],fixture:'testing-library',contract:'escape',leaf:true},
+ 'vtesting-library-jest-dom':{names:['vtesting-library-jest-dom','vredent','vstrip-indent','vmin-indent','vindent-string'],direct:['vtesting-library-jest-dom'],fixture:'testing-library',contract:'jest'},
  'vlucide-react':{names:['vlucide-react'],direct:['vlucide-react'],fixture:'lucide-react',leaf:true,react:true},
  'vmui-icons-material':{names:['vmui-icons-material'],direct:['vmui-icons-material'],fixture:'mui-icons-material',leaf:true,peers:materialPeers},
  'vmui-lab':{names:['vmui-lab'],direct:['vmui-lab'],fixture:'mui-lab',leaf:true,peers:materialPeers},

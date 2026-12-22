@@ -297,3 +297,26 @@ The [measurements](../../packages/vtesting-library-jest-dom/bench/results)
 compare matcher calls against 6.9.1 with the same working standalone
 formatters. The wrong-link and missing-title cases include message creation.
 The timed region excludes runner startup, DOM construction and stack traces.
+
+## Published archive checks
+
+Install both comparison fixtures as described above. Use the release's
+commit in `ref` and a fresh output directory. Run the last check after
+publication to verify all public files, including the checksum list.
+
+```sh
+ref=63bbb96877fc556a969e0d7383ffb36ae01556b8
+out=$(mktemp -d)
+for tag in vcss-escape-1.5.1 vtesting-library-jest-dom-8.0.0; do
+  node scripts/pack-app-release.cjs --ref "$ref" --family "${tag%-*}" --tag "$tag" --out "$out/$tag"
+  node scripts/check-app-release.cjs "$out/$tag"
+  node scripts/check-app-release.cjs "$out/$tag" --published
+done
+```
+
+Before publication Bun tries to fetch the embedded GitHub URLs even with
+local overrides. For the staged matcher check, it installs the two standalone
+helpers and we unpack the three other archives into the same directory.
+The public check starts with empty caches and installs only the top-level
+URL. Both npm and Bun must resolve the whole chain without overrides,
+preserve the lockfile on a second install and match every package file hash.

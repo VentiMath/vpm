@@ -1,5 +1,47 @@
 # Installing VPM packages
 
+## Test assertions and CSS identifiers
+
+[The DOM matcher release](https://github.com/VentiMath/vpm/releases/tag/vtesting-library-jest-dom-8.0.0)
+includes eight [documented matchers](../packages/vtesting-library-jest-dom#supported-matchers).
+Check the list before migrating a suite. For VentiMath's contest links the
+only direct test dependency needed for these assertions is the matcher.
+
+```json
+{
+  "devDependencies": {
+    "vtesting-library-jest-dom": "https://github.com/VentiMath/vpm/releases/download/vtesting-library-jest-dom-8.0.0/vtesting-library-jest-dom-8.0.0.tgz"
+  }
+}
+```
+
+Replace the Jest DOM import in the test preload, keeping it after jsdom setup.
+Remove the old TypeScript suppression. The new entry has a module declaration.
+
+```ts
+await import("vtesting-library-jest-dom");
+```
+
+The archive pins `vredent`, `vstrip-indent`, `vmin-indent` and `vindent-string`
+through its dependency tree. No overrides are needed. A failed attribute check
+shows the expected and received values on Bun.
+
+[The separate CSS helper](https://github.com/VentiMath/vpm/releases/tag/vcss-escape-1.5.1)
+is for callers that escape CSS identifiers. The VPM matcher reads form control
+names directly, so installing the matcher alone covers the site's current use.
+
+```json
+{
+  "devDependencies": {
+    "vcss-escape": "https://github.com/VentiMath/vpm/releases/download/vcss-escape-1.5.1/vcss-escape-1.5.1.tgz"
+  }
+}
+```
+
+Use `vcss-escape/pure` for an imported function without global changes.
+The root entry installs `CSS.escape` only when missing.
+See the [verification record](../scripts/release-verification/2026-12-21-dom.json).
+
 ## Line icons and the Astryx neutral theme
 
 [vlucide-react 1.94.0](https://github.com/VentiMath/vpm/releases/tag/vlucide-react-1.94.0)

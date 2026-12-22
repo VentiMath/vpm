@@ -1,0 +1,62 @@
+{
+  "checkedOn": "2026-12-21",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.4.4",
+    "TypeScript 7.1.0-beta"
+  ],
+  "appCommit": "0f2abd96db6e09f9ed0e09fbbb7c5d1dd0ff49da",
+  "publicAssets": "All 12 files from the two public releases matched the staged bytes, including both SHA256SUMS files.",
+  "verification": [
+    "Fresh and locked npm and Bun installs from each public top-level URL passed with empty initial caches and no overrides. The package metadata and every installed file matched the release hashes.",
+    "Node and Bun checked CommonJS and ESM entry points. The TypeScript checks covered strict NodeNext and bundler resolution.",
+    "vcss-escape passed 196,608 comparisons and 22 form assertions on each runtime. Headless Chrome agreed on every UTF-16 code unit, retained native CSS.escape and selected 11 identifiers.",
+    "vtesting-library-jest-dom passed 6,078 comparisons across eight matchers against Jest DOM 6.9.1 and 8.0.0 on each runtime. Bun assertions preserved the expected and received values in failure reports.",
+    "An isolated site checkout switched its preload and devDependency to the public matcher URL alone. The frozen lockfile check, all five PersonView tests, a deliberate failure probe and the site typecheck passed. All five installed package hashes were verified. There was no css.escape or @testing-library/jest-dom in the resulting lockfile. Adoption remains separate."
+  ],
+  "releases": [
+    {
+      "tag": "vcss-escape-1.5.1",
+      "sourceCommit": "63bbb96877fc556a969e0d7383ffb36ae01556b8",
+      "package": "vcss-escape",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vcss-escape-1.5.1/vcss-escape-1.5.1.tgz",
+      "archiveSha256": "a4da5c55b7b55e937a853ef0f9fe05c1006356cd50dc8d5cfbb057413eb2b656",
+      "archives": 1,
+      "assets": 4,
+      "checksumsSha256": "a31c1cf051eb66ae1b00831f708dd90196e12228e132f74af813bf98971eca02"
+    },
+    {
+      "tag": "vtesting-library-jest-dom-8.0.0",
+      "sourceCommit": "63bbb96877fc556a969e0d7383ffb36ae01556b8",
+      "package": "vtesting-library-jest-dom",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vtesting-library-jest-dom-8.0.0/vtesting-library-jest-dom-8.0.0.tgz",
+      "archiveSha256": "059741f0b2b8e2f03072f3e34f2f71f125e171e074f3ef7475fe8a7d3a24054d",
+      "archives": 5,
+      "assets": 8,
+      "checksumsSha256": "3daca6605f7e69e8da7ccfb6356a7eb33f5ce773a88fc6917d083d9a902977f4",
+      "helpers": [
+        {
+          "package": "vredent",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtesting-library-jest-dom-8.0.0/vredent-4.0.0.tgz",
+          "archiveSha256": "976027e3a5a9e8472eb3060cfefc077f84812ef0d631a316589ee780a1143097"
+        },
+        {
+          "package": "vstrip-indent",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtesting-library-jest-dom-8.0.0/vstrip-indent-4.1.1.tgz",
+          "archiveSha256": "1575f1fdb83a1e8574ccd73f4fae507ea09eba9e543f826a27c7a0535650a124"
+        },
+        {
+          "package": "vmin-indent",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtesting-library-jest-dom-8.0.0/vmin-indent-1.0.1.tgz",
+          "archiveSha256": "2bf988df20c4fa1e62cb6e95c323fd3b665ee76bf849ce1f5864c368307c0e8d"
+        },
+        {
+          "package": "vindent-string",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtesting-library-jest-dom-8.0.0/vindent-string-6.0.0.tgz",
+          "archiveSha256": "3851f0e9a96e3271b2b735ff1238fc32213af728e6ad0ed4dfa838752bd9f91b"
+        }
+      ]
+    }
+  ]
+}

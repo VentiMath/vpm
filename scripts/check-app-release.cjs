@@ -31,7 +31,11 @@ async function main(){
   // A standalone leaf installs directly from its tarball with either manager.
   const stagedBun=manager==='bun'&&!published&&!config.leaf;
   const pins=published?consumer.dependencies:local;
-  const dependencies=config.leaf ? {...pins,
+  // Bun resolves nested tarball URLs even with local overrides. Install the
+  // standalone helpers first and extract the remaining staged archives below.
+  const standalone=stagedBun&&config.contract ? Object.fromEntries(manifest.packages
+    .filter(item=>!Object.keys(item.dependencies).length).map(item=>[item.name,local[item.name]])) : null;
+  const dependencies=config.contract ? standalone??pins : config.leaf ? {...pins,
     ...(config.peers||config.react?{...config.peers,react:'19.3.1','react-dom':'19.3.1','@types/react':'19.2.2',csstype:'3.1.3'}:{}),...(family==='vperfect-scrollbar'?{react:'19.3.1','@types/react':'19.2.2'}:{})} :
     {...(stagedBun?{}:pins),react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0'};
   fs.writeFileSync(dir+'/package.json',JSON.stringify({private:true,type:'module',dependencies,...(!published&&!stagedBun&&!config.leaf?{overrides:local}:{})}));
@@ -41,13 +45,19 @@ async function main(){
   run(manager,manager==='npm'?['ci','--ignore-scripts','--no-audit','--no-fund']:['install','--ignore-scripts','--frozen-lockfile'],dir);
   assert.deepEqual(fs.readFileSync(lock),frozen,'locked installation changed its lockfile');
   const modules=dir+'/node_modules';
-  if(stagedBun)for(const item of manifest.packages){const target=modules+'/'+item.name;fs.mkdirSync(target,{recursive:true});run('tar',['-xzf',path.join(directory,item.asset),'-C',target,'--strip-components=1'],dir);}
-  if(stagedBun)console.log('Before publication: Bun frozen peer install plus exact closure extraction; public URL resolution is checked after publication.');
+  if(stagedBun)for(const item of manifest.packages){if(standalone?.[item.name])continue;const target=modules+'/'+item.name;fs.mkdirSync(target,{recursive:true});run('tar',['-xzf',path.join(directory,item.asset),'-C',target,'--strip-components=1'],dir);}
+  if(stagedBun)console.log('Before publication: Bun frozen install plus exact closure extraction; public URL resolution is checked after publication.');
   for(const item of manifest.packages){
    const pkg=modules+'/'+item.name;const metadata=JSON.parse(fs.readFileSync(pkg+'/package.json'));
    assert.equal(metadata.name,item.name);assert.equal(metadata.version,item.version);
    assert.equal(sha(fs.readFileSync(pkg+'/package.json')),item.packageJsonSHA256);
    for(const [file,hash] of Object.entries(item.sourceFiles))assert.equal(sha(fs.readFileSync(pkg+'/'+file)),hash,item.name+'/'+file);
+  }
+  if(config.contract){
+   const control=path.join(fixture,config.contract+'-contract.cjs');
+   require('./testing-library-conformance/installed.cjs')(family,dir,control,manager,stagedBun);
+   if(family==='vcss-escape'&&manager==='npm')process.stdout.write(run('node',[fixture+'/escape-browser.cjs'],dir,{VPM_LEAF_INSTALL:dir}));
+   continue;
   }
   if(config.leaf){
    assert.deepEqual(manifest.packages[0].dependencies,{});
