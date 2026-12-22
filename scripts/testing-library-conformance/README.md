@@ -544,3 +544,13 @@ and serialization. The isolated writes took 69–73% less time on Node
 and 53–74% less on Bun. The round trip did not separate from control
 variation on either runtime. These measurements exclude browser image
 decoding and painting.
+
+## XML events
+
+Compare saxes 6.0.0 and vsaxes across 375 splits and one-unit writes, then use the actual jsdom XML reader for fragments, doctypes, rejection and 12 VLX SVG round trips with 42 paths. The isolated Node parser took about twice as long on these inputs. The DOMParser comparisons were inconclusive on both runtimes.
+
+```sh
+node scripts/testing-library-conformance/saxes-contract.cjs
+bun scripts/testing-library-conformance/saxes-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vsaxes scripts/testing-library-conformance/saxes-contract.cjs
+```

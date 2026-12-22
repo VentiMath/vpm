@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "saxes",
+    "version": "6.0.0",
+    "repository": "https://github.com/lddubeau/saxes",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-xAg7SOnEhrm5zI3puOOKyy1OMcMlIJZYNJY7xLBwSze0UjhPLnWfj2GF2EpT0jmzaJKIWKHLsaSSajf35bcYnA=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "The saxes 6 event interface used by jsdom for XML documents and fragments, with namespace resolution and XML 1.0 and 1.1 characters."
+  },
+  "caller": {
+    "revision": "f5261facab34f1ced722e960b97909396392a9b9",
+    "scope": "jsdom 27.4.0 in the site tests, including a separate VLX parchment formula SVG round trip."
+  },
+  "changes": [
+    "Checks attribute uniqueness after namespace binding. Stops on malformed input instead of attempting recovery.",
+    "Uses the shared VPM XML character tables. No external resource loading or recursive entity expansion."
+  ],
+  "references": [
+    "https://www.w3.org/TR/xml/",
+    "https://www.w3.org/TR/xml-names/",
+    "https://www.w3.org/TR/xml11/"
+  ]
+}
