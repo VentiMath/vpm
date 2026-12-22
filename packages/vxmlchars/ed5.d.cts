@@ -1,0 +1,15 @@
+export declare const CHAR: string;
+export declare const S: string;
+export declare const NAME_START_CHAR: string;
+export declare const NAME_CHAR: string;
+export declare const CHAR_RE: RegExp;
+export declare const S_RE: RegExp;
+export declare const NAME_START_CHAR_RE: RegExp;
+export declare const NAME_CHAR_RE: RegExp;
+export declare const NAME_RE: RegExp;
+export declare const NMTOKEN_RE: RegExp;
+export declare const S_LIST: readonly number[];
+export declare function isChar(code: number): boolean;
+export declare function isS(code: number): boolean;
+export declare function isNameStartChar(code: number): boolean;
+export declare function isNameChar(code: number): boolean;

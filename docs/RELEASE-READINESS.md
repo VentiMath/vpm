@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 22, 2026 the workspace has **333 package folders**. GitHub has
+As of December 22, 2026 the workspace has **334 package folders**. GitHub has
 **34 release families** with 76 published revisions and archives for **109 distinct
-package folders**. The other 224 folders have no published archive. Each family
+package folders**. The other 225 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -133,6 +133,7 @@ entries blurred those boundaries.
 | `vwebidl-conversions` | Unpublished. [Checked with jsdom 27.4.0 and whatwg-url.](../scripts/testing-library-conformance#web-idl-conversions) | Review the signed zero difference before replacing the shared test dependency. |
 | `vsymbol-tree` | Unpublished. [Checked against symbol-tree and real jsdom mutations.](../scripts/testing-library-conformance#object-trees) | Test dependency for jsdom. Verify the resolver before replacing the transitive package. |
 | `vdecimal-js` | Unpublished. [Checked against decimal.js and jsdom input controls.](../scripts/testing-library-conformance#input-arithmetic) | Scope to the jsdom test dependency. Other decimal.js consumers may require a larger API. |
+| `vxmlchars` | Unpublished. [Checked against xmlchars, saxes and jsdom.](../scripts/testing-library-conformance#xml-characters) | Target saxes in the site test environment. The legacy XML 1.0 fourth edition is outside scope. |
 | `varia-query` | Unpublished. The [Testing Library and Jest DOM comparisons](../scripts/testing-library-conformance#role-queries) cover 139 role property sets and all 112 current HTML descriptors. | Publish and scope to the test tooling. The [combined app comparison](../scripts/testing-library-conformance#ventimath-comparison) covers both installed versions. Other consumers may require additional role metadata. |
 | `vansi-styles` | Unpublished. [Testing Library's diagnostic formatter](../scripts/testing-library-conformance) uses this helper in frontend tests. The current and pinned palettes pass the packed comparison. | Publish and use with pretty-format 27.5.1. The site also installs older and newer copies for other tools. A blanket override is unverified. |
 | `vdom-accessibility-api` | Unpublished. [Verified](../scripts/dom-accessibility-api-conformance) role queries, names and descriptions in jsdom and Chrome for the frontend test path. | Check both Testing Library DOM and Jest DOM in a frozen site install before adopting. No direct production import is needed. |

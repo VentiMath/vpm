@@ -487,3 +487,27 @@ node scripts/testing-library-conformance/decimal-contract.cjs
 bun scripts/testing-library-conformance/decimal-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vdecimal-js scripts/testing-library-conformance/decimal-contract.cjs
 ```
+
+## XML characters
+
+The [contract](xmlchars-contract.cjs) checks 12 predicate exports over
+all Unicode code points, including surrogate values. It compares 13,369,344
+predicate results and 209,184 regular expression results per runtime against
+xmlchars 2.2.0. The saxes checks split input at every UTF-16 code unit and
+cover XML 1.0 and 1.1 references, names with and without namespace processing
+and malformed documents. jsdom also parses a standalone SVG.
+
+In an isolated site copy at `4b7e9ecd`, 157 existing tests passed with
+the original packages and with packed vxmlchars. The parchment room tests
+ran in a separate process because the shared test window had a read-only
+matchMedia property after other suites ran, including on the baseline.
+A trace recorded no XML calls in these tests. A separate check used the
+site's VLX parchment renderer to produce six formulas in two display modes.
+Parsing and serializing them exercised the real XML paths and preserved
+42 SVG outlines and the baseline serialization digest.
+
+```sh
+node scripts/testing-library-conformance/xmlchars-contract.cjs
+bun scripts/testing-library-conformance/xmlchars-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vxmlchars scripts/testing-library-conformance/xmlchars-contract.cjs
+```

@@ -1,0 +1,30 @@
+{
+  "upstream": {
+    "name": "xmlchars",
+    "version": "2.2.0",
+    "repository": "https://github.com/lddubeau/xmlchars",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-JZnDKK8B0RCDw84FNdDAIpZK+JuJw+s7Lz8nksI7SIuU3UXJJslUthsi+uWBUYOwPFwW7W7PRLRfUKpxjtjFCw=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "The XML 1.0 fifth edition, XML 1.1 second edition and Namespaces 1.0 third edition entry points of xmlchars 2.2.0 used by saxes 6.0.0."
+  },
+  "caller": {
+    "revision": "4b7e9ecdc5e18dadb9c30e2e89f00fddeaea6f6a",
+    "scope": "jsdom 27.4.0 in the site tests, including a separate VLX parchment formula SVG round trip."
+  },
+  "changes": [
+    "Share range definitions between character tests and Unicode regular expressions.",
+    "Reject non-integral input and values outside the Unicode range.",
+    "Support the three parser subpaths in both CommonJS and ESM."
+  ],
+  "references": [
+    "https://www.w3.org/TR/xml/#charsets",
+    "https://www.w3.org/TR/xml/#NT-NameStartChar",
+    "https://www.w3.org/TR/xml11/#charsets",
+    "https://www.w3.org/TR/xml-names/#NT-NCName",
+    "https://www.npmjs.com/package/xmlchars/v/2.2.0"
+  ]
+}

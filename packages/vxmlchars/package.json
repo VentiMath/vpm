@@ -1,0 +1,83 @@
+{
+  "name": "vxmlchars",
+  "version": "2.2.0",
+  "description": "XML character classes and namespace-aware name checks for saxes",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json",
+    "./xml/1.0/ed5": {
+      "import": {
+        "types": "./ed5.d.mts",
+        "default": "./ed5.mjs"
+      },
+      "require": {
+        "types": "./ed5.d.cts",
+        "default": "./ed5.cjs"
+      }
+    },
+    "./xml/1.1/ed2": {
+      "import": {
+        "types": "./ed2.d.mts",
+        "default": "./ed2.mjs"
+      },
+      "require": {
+        "types": "./ed2.d.cts",
+        "default": "./ed2.cjs"
+      }
+    },
+    "./xmlns/1.0/ed3": {
+      "import": {
+        "types": "./ed3.d.mts",
+        "default": "./ed3.mjs"
+      },
+      "require": {
+        "types": "./ed3.d.cts",
+        "default": "./ed3.cjs"
+      }
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "index.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md",
+    "ed5.cjs",
+    "ed5.mjs",
+    "ed5.d.cts",
+    "ed5.d.mts",
+    "ed2.cjs",
+    "ed2.mjs",
+    "ed2.d.cts",
+    "ed2.d.mts",
+    "ed3.cjs",
+    "ed3.mjs",
+    "ed3.d.cts",
+    "ed3.d.mts"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vxmlchars"
+  }
+}
