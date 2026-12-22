@@ -147,6 +147,12 @@ jobs:
           NODE_ENV=development node scripts/mui-icons-material-conformance/contract.cjs
           node scripts/mui-icons-material-conformance/browser.cjs
           node scripts/mui-material-conformance/archives.cjs --icons
+      - run: npm --prefix scripts/testing-library-conformance ci --ignore-scripts --no-audit --no-fund
+      - name: Testing Library diagnostic colors on node
+        run: |
+          node --test packages/vansi-styles/test/*.test.cjs
+          node scripts/testing-library-conformance/ansi-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vansi-styles scripts/testing-library-conformance/ansi-contract.cjs
       - run: npm --prefix scripts/dom-accessibility-api-conformance ci --ignore-scripts --no-audit --no-fund
       - name: Accessible names and descriptions on node
         run: |
@@ -1683,6 +1689,11 @@ jobs:
           bun test packages/vmui-icons-material/test/*.test.cjs
           NODE_ENV=production bun scripts/mui-icons-material-conformance/contract.cjs
           NODE_ENV=development bun scripts/mui-icons-material-conformance/contract.cjs
+      - run: npm --prefix scripts/testing-library-conformance ci --ignore-scripts --no-audit --no-fund
+      - name: Testing Library diagnostic colors on bun
+        run: |
+          bun test packages/vansi-styles/test/*.test.cjs
+          bun scripts/testing-library-conformance/ansi-contract.cjs
       - run: npm --prefix scripts/dom-accessibility-api-conformance ci --ignore-scripts --no-audit --no-fund
       - name: Accessible names and descriptions on bun
         run: |

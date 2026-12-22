@@ -1,0 +1,1055 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-22T00:02:28.649Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/testing-library-conformance/ansi.cjs": "51f543757cf50c9a351855bd45370e825856da118908760814d9f041a48c73a3",
+    "../../scripts/testing-library-conformance/caller.cjs": "c5f6306aa2698b2baad1ceedecaca26241b18f54161ad5240676d51e5a1a122b",
+    "../../scripts/testing-library-conformance/package-lock.json": "26d1a9f0c37418aec5275958bcc5d5ab8da1054303abe77acb080303bdaf3589",
+    "PROVENANCE.json": "57dbbaa5c99613313e2f30e11ff048a2a5e1f57ea9bf18616dfa16332768b3aa",
+    "bench/compare.cjs": "c4885d9f6a5b98d8d5b166682964984c3f58412179390590b0046b4f3eb6ef61",
+    "index.cjs": "4b877b55b67b80e26d619e0caf98621e1a5ad1cc2ba0ba3a609cdcd4e544a015",
+    "index.mjs": "9de7acab7c972f2683988415a5195aa8ae739defd8a907a1c5d132434bab8810",
+    "package.json": "a019c822cdc7d714be4b3a35cba91734643811a22d7cfe70aacb36606eef530b"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 84176,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Six diagnostic theme entries",
+            "iterations": 539062,
+            "samples": [
+              18.793214880663076,
+              18.95112992568573,
+              18.92569871369155,
+              18.7412746585736,
+              19.02463724024324,
+              18.896017526740902,
+              18.892849060033903,
+              18.861003001510074,
+              18.73014235839298,
+              18.652926750540797,
+              19.29423888161282,
+              19.014820187659367
+            ]
+          },
+          {
+            "case": "Highlighted registration form",
+            "iterations": 599,
+            "samples": [
+              18064.482470784747,
+              18570.95158597667,
+              17163.46744574298,
+              17836.115191986537,
+              16085.21035058431,
+              16955.48080133559,
+              15885.086811352285,
+              18402.267111853118,
+              16191.360601001657,
+              17320.185308848013,
+              16253.547579298962,
+              16976.41903171927
+            ]
+          }
+        ],
+        "checksum": 4914592
+      },
+      "vpm": {
+        "pid": 84178,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Six diagnostic theme entries",
+            "iterations": 539062,
+            "samples": [
+              19.04844155217768,
+              18.96164077601462,
+              18.524384950154165,
+              18.870510256705145,
+              19.107959752310553,
+              18.37381414382763,
+              19.13988186887596,
+              19.23224972266648,
+              19.363032452667817,
+              19.213775038863805,
+              19.432985445087894,
+              19.189659074466434
+            ]
+          },
+          {
+            "case": "Highlighted registration form",
+            "iterations": 599,
+            "samples": [
+              17434.265442404023,
+              16076.447412353842,
+              18449.081803005083,
+              15532.415692821483,
+              16688.509181970057,
+              16281.858096828062,
+              16837.714524206964,
+              17208.12353923212,
+              16594.949916527574,
+              18130.634390651005,
+              15164.02337228718,
+              18081.45575959929
+            ]
+          }
+        ],
+        "checksum": 1048992
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 84180,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Six diagnostic theme entries",
+            "iterations": 527883,
+            "samples": [
+              19.000816468800828,
+              19.3466165798103,
+              19.20998592491139,
+              19.230035822331832,
+              18.71271664365017,
+              19.2210357219308,
+              19.25245177435144,
+              19.335407656620912,
+              19.33959229602016,
+              19.095850785117165,
+              19.230666643934367,
+              19.190095153660984
+            ]
+          },
+          {
+            "case": "Highlighted registration form",
+            "iterations": 593,
+            "samples": [
+              19585.58178752122,
+              16633.57335581783,
+              18036.819561551416,
+              15955.944350758791,
+              17641.02023608756,
+              16056.632377740243,
+              16871.136593591942,
+              16416.033726812933,
+              17031.898819561564,
+              16478.920741989965,
+              17652.052276559876,
+              16298.622259696427
+            ]
+          }
+        ],
+        "checksum": 4099232
+      },
+      "upstream": {
+        "pid": 84214,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Six diagnostic theme entries",
+            "iterations": 527883,
+            "samples": [
+              18.933489049656874,
+              18.6672520236492,
+              18.864422608797753,
+              19.482694081832577,
+              19.408815968690046,
+              18.752261391255207,
+              19.046754678593462,
+              18.848242887154875,
+              19.600856629215237,
+              19.546314240087213,
+              19.61948386290141,
+              19.13752668678475
+            ]
+          },
+          {
+            "case": "Highlighted registration form",
+            "iterations": 593,
+            "samples": [
+              16977.163575042137,
+              20817.38448566624,
+              17012.156829679603,
+              17980.327150084297,
+              17430.156829679647,
+              16204.537942664585,
+              17783.16526138287,
+              15832.209106239306,
+              17773.46880269816,
+              15738.617200674486,
+              17158.516020236202,
+              15721.192242833093
+            ]
+          }
+        ],
+        "checksum": 1085728
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 84227,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Six diagnostic theme entries",
+            "iterations": 452610,
+            "samples": [
+              19.683243852323162,
+              20.7987185435585,
+              20.43490201277039,
+              20.201073772121728,
+              20.02266410375383,
+              19.94018028766488,
+              20.095667351583074,
+              20.21948697554187,
+              20.635867523916907,
+              20.168487218576743,
+              20.043379509953436,
+              21.39102538609393
+            ]
+          },
+          {
+            "case": "Highlighted registration form",
+            "iterations": 568,
+            "samples": [
+              20171.360915492867,
+              19385.343309859054,
+              19720.584507042193,
+              16756.822183098597,
+              17925.9102112676,
+              15706.205985915623,
+              17647.521126760486,
+              16053.991197183026,
+              17772.741197183113,
+              15165.346830985942,
+              18196.30281690145,
+              18988.484154929483
+            ]
+          }
+        ],
+        "checksum": 3843680
+      },
+      "vpm": {
+        "pid": 84252,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Six diagnostic theme entries",
+            "iterations": 452610,
+            "samples": [
+              19.016095534787127,
+              18.86723669384239,
+              18.915660281478488,
+              18.846523497050438,
+              19.053655464969836,
+              18.922840856366374,
+              19.21457546231855,
+              18.870736395572376,
+              18.48832328052848,
+              18.833450431939294,
+              18.728227392236153,
+              19.030363889441265
+            ]
+          },
+          {
+            "case": "Highlighted registration form",
+            "iterations": 568,
+            "samples": [
+              16871.332746478787,
+              18488.26408450712,
+              16329.517605633826,
+              17772.301056338158,
+              15882.556338028198,
+              17182.51056338035,
+              18145.320422535275,
+              16787.485915493005,
+              18521.786971830887,
+              16697.991197182924,
+              17968.823943661908,
+              16169.96654929572
+            ]
+          }
+        ],
+        "checksum": 1085920
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 84257,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Six diagnostic theme entries",
+            "iterations": 521005,
+            "samples": [
+              19.107941382520313,
+              19.235819233980447,
+              19.25325284786132,
+              19.251815241696345,
+              19.433433460331447,
+              19.473901402097898,
+              19.264930278980056,
+              18.98078329382641,
+              19.781159489832156,
+              18.301887697814774,
+              19.428796268749824,
+              19.386810107388566
+            ]
+          },
+          {
+            "case": "Highlighted registration form",
+            "iterations": 524,
+            "samples": [
+              18737.118320610756,
+              23818.702290076326,
+              18588.740458015265,
+              18899.72900763359,
+              18309.63740458013,
+              17277.433206107013,
+              18627.463740458094,
+              15467.080152671693,
+              18026.08206106884,
+              17014.70992366411,
+              18687.580152671708,
+              17112.75572519084
+            ]
+          }
+        ],
+        "checksum": 3722336
+      },
+      "upstream": {
+        "pid": 84272,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Six diagnostic theme entries",
+            "iterations": 521005,
+            "samples": [
+              20.22837208855962,
+              19.619533401790736,
+              20.589773610617986,
+              19.113140948743304,
+              19.385449275918617,
+              19.50269191274556,
+              18.741902668880382,
+              19.3433057264325,
+              19.646404545061987,
+              19.05931804877114,
+              19.407522000748592,
+              20.821218606347355
+            ]
+          },
+          {
+            "case": "Highlighted registration form",
+            "iterations": 524,
+            "samples": [
+              18541.58778625969,
+              17481.631679389397,
+              21194.337786259683,
+              17059.557251908413,
+              20718.671755725187,
+              16630.725190839777,
+              18163.564885496344,
+              16654.0229007632,
+              15625.557251908509,
+              17457.06106870236,
+              16182.013358778633,
+              21664.99618320624
+            ]
+          }
+        ],
+        "checksum": 1085728
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 84274,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Six diagnostic theme entries",
+            "iterations": 439770,
+            "samples": [
+              22.70183050230804,
+              24.768060577119837,
+              24.06162994292476,
+              22.706567069149795,
+              24.394285649316714,
+              23.297973940923637,
+              22.232075857834875,
+              22.26646883598244,
+              22.18413488869184,
+              22.656540919116782,
+              22.24401391636532,
+              22.098105828046425
+            ]
+          },
+          {
+            "case": "Highlighted registration form",
+            "iterations": 535,
+            "samples": [
+              16676.48037383179,
+              19208.177570093514,
+              16772.11775700951,
+              18788.78504672901,
+              16089.252336448615,
+              19005.9196261683,
+              16219.158878504597,
+              17714.407476635548,
+              16489.097196261562,
+              18770.405607476754,
+              15861.915887850495,
+              18167.601869158803
+            ]
+          }
+        ],
+        "checksum": 4065248
+      },
+      "vpm": {
+        "pid": 84276,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Six diagnostic theme entries",
+            "iterations": 439770,
+            "samples": [
+              19.09312367828636,
+              19.204072583395895,
+              19.63848602678678,
+              19.16655297087108,
+              19.16181640402939,
+              19.45467630807016,
+              19.445296404938937,
+              19.205493780840044,
+              19.389019260067723,
+              19.14078040794045,
+              19.064131250426318,
+              21.550376333083108
+            ]
+          },
+          {
+            "case": "Highlighted registration form",
+            "iterations": 535,
+            "samples": [
+              18506.46355140177,
+              19851.480373831775,
+              17838.86168224288,
+              19541.43364485976,
+              16331.775700934495,
+              19055.29532710274,
+              17000.00000000005,
+              18708.95700934572,
+              17315.265420560638,
+              19786.525233644807,
+              15695.715887850425,
+              16298.831775700937
+            ]
+          }
+        ],
+        "checksum": 1122656
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 84278,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Six diagnostic theme entries",
+            "iterations": 285202,
+            "samples": [
+              36.418191317031415,
+              35.709048323644296,
+              34.916189227284534,
+              36.11417170987582,
+              35.23628515929055,
+              35.30859881768014,
+              35.99437240973067,
+              36.11621236877716,
+              35.41773199346423,
+              35.56952616040559,
+              36.085683129851915,
+              35.03276975617287
+            ]
+          },
+          {
+            "case": "Highlighted registration form",
+            "iterations": 642,
+            "samples": [
+              17977.088785046733,
+              17846.44392523359,
+              16975.98598130846,
+              16020.638629283518,
+              18577.168224298952,
+              16509.86448598131,
+              18514.926791277394,
+              17010.70872274147,
+              18449.50778816208,
+              16466.705607476695,
+              19979.230529595086,
+              19376.104361370628
+            ]
+          }
+        ],
+        "checksum": 4123104
+      },
+      "upstream": {
+        "pid": 84325,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Six diagnostic theme entries",
+            "iterations": 285202,
+            "samples": [
+              19.761141226218633,
+              19.757925961248485,
+              19.847630802028036,
+              19.917314745338448,
+              19.118466911171772,
+              19.094217431855395,
+              19.826736839152638,
+              19.810229241029123,
+              19.560259044466786,
+              19.578228764174195,
+              19.517892581398442,
+              19.258718382059044
+            ]
+          },
+          {
+            "case": "Highlighted registration form",
+            "iterations": 642,
+            "samples": [
+              16724.364485981267,
+              17529.205607476764,
+              15934.060747663472,
+              17478.387850467338,
+              15970.470404984502,
+              17593.978193146457,
+              16258.825545171378,
+              17626.168224298937,
+              17777.193146417452,
+              15577.233644859818,
+              18748.83177570091,
+              16164.590342679265
+            ]
+          }
+        ],
+        "checksum": 1049760
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Six diagnostic theme entries",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 18.8944332933874,
+          "vpmNs": 19.123920810593255,
+          "changePct": 1.2145774029971523
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 19.092140682689106,
+          "vpmNs": 19.225535772131316,
+          "changePct": 0.6986911088663783
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 20.184780495349237,
+          "vpmNs": 18.89319833852543,
+          "changePct": -6.398792184643276
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 19.455106956747077,
+          "vpmNs": 19.25909156342069,
+          "changePct": -1.007526680589177
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 22.67918571071241,
+          "vpmNs": 19.20478318211797,
+          "changePct": -15.3197851673895
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 19.66807736271134,
+          "vpmNs": 35.63928724202494,
+          "changePct": 81.20371699164342
+        }
+      ]
+    },
+    {
+      "case": "Highlighted registration form",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 17069.943238731124,
+          "vpmNs": 16763.11185308851,
+          "changePct": -1.7974950552057112
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 17085.336424957903,
+          "vpmNs": 16752.354974704886,
+          "changePct": -1.9489311885401595
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 17849.325704225357,
+          "vpmNs": 17026.921654929567,
+          "changePct": -4.607479648943313
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 17469.34637404588,
+          "vpmNs": 18449.1889312977,
+          "changePct": 5.608925121019803
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 17243.26261682253,
+          "vpmNs": 18172.662616822323,
+          "changePct": 5.389931248237634
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 17101.376168224302,
+          "vpmNs": 17911.766355140164,
+          "changePct": 4.738742537115992
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Six diagnostic theme entries",
+      "upstream_ns": 19,
+      "vpm_ns": 19,
+      "change_pct": -0.2,
+      "upstream_first_pct": -2.6,
+      "vpm_first_pct": -0.2,
+      "process_range_pct": "1.2, 0.7, -6.4, -1.0",
+      "control_max_abs_pct": 81.2,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Highlighted registration form",
+      "upstream_ns": 17277,
+      "vpm_ns": 16895,
+      "change_pct": -1.9,
+      "upstream_first_pct": -3.2,
+      "vpm_first_pct": 1.8,
+      "process_range_pct": "-1.8, -1.9, -4.6, 5.6",
+      "control_max_abs_pct": 5.4,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}

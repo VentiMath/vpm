@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "ansi-styles",
+    "version": "7.0.0",
+    "repository": "https://github.com/chalk/ansi-styles",
+    "checked": "2026-12-21"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Foreground, background, modifier and underline SGR codes, color names and numeric conversion helpers. CommonJS style lookup and named ESM lists."
+  },
+  "caller": {
+    "revision": "0016f83af12327895909cabba4b0af08c11e5cae",
+    "scope": "Testing Library DOM 10.4.1 uses pretty-format 27.5.1 with ansi-styles 5.2.0 for highlighted markup in test diagnostics."
+  },
+  "changes": [
+    "Construct all three palettes from a single set of color names.",
+    "Keep the direct CommonJS style table for pretty-format alongside the current ES module API.",
+    "Reject out-of-range or non-integer dynamic color parameters."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/ansi-styles/v/7.0.0",
+    "https://www.npmjs.com/package/@testing-library/dom/v/10.4.1"
+  ]
+}
