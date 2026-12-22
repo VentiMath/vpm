@@ -164,6 +164,11 @@ jobs:
           node --test packages/vmin-indent/test/*.test.cjs
           node scripts/testing-library-conformance/min-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vmin-indent scripts/testing-library-conformance/min-contract.cjs
+      - name: Jest DOM margin stripping on node
+        run: |
+          node --test packages/vstrip-indent/test/*.test.cjs
+          node scripts/testing-library-conformance/strip-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vstrip-indent scripts/testing-library-conformance/strip-contract.cjs
       - name: Testing Library role queries on node
         run: |
           node --test packages/varia-query/test/*.test.cjs
@@ -1724,6 +1729,10 @@ jobs:
         run: |
           bun test packages/vmin-indent/test/*.test.cjs
           bun scripts/testing-library-conformance/min-contract.cjs
+      - name: Jest DOM margin stripping on bun
+        run: |
+          bun test packages/vstrip-indent/test/*.test.cjs
+          bun scripts/testing-library-conformance/strip-contract.cjs
       - name: Testing Library role queries on bun
         run: |
           bun test packages/varia-query/test/*.test.cjs

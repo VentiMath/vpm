@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 21, 2026 the workspace has **323 package folders**. GitHub has
+As of December 21, 2026 the workspace has **324 package folders**. GitHub has
 **32 release families** with 74 published revisions and archives for **103 distinct
-package folders**. The other 220 folders have no published archive. Each family
+package folders**. The other 221 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -123,6 +123,7 @@ entries blurred those boundaries.
 | `vindent-string` | Unpublished. [Matcher comparisons](../scripts/testing-library-conformance#matcher-indentation) cover the redent 3.0.0 caller in Jest DOM. | Publish for the test stack and verify the app lockfile resolves the redent dependency to this package. |
 | `vpretty-format` | Unpublished. [DOM diagnostics](../scripts/testing-library-conformance#dom-diagnostics) cover the app inspector and Testing Library DOM 10.4.1. | Publish with a pinned vansi-styles archive and verify it under Testing Library. Other Jest serializers need separate work. |
 | `vmin-indent` | Unpublished. [Jest DOM cases](../scripts/testing-library-conformance#minimum-indentation) exercise the app’s minimum indentation dependency. | Package with the test formatter and verify nested resolution. |
+| `vstrip-indent` | Unpublished. [Default and named APIs](../scripts/testing-library-conformance#stripping-margins) checked against the installed and current controls. | Pin vmin-indent when packaging this branch of the Jest DOM dependency tree. |
 | `varia-query` | Unpublished. The [Testing Library and Jest DOM comparisons](../scripts/testing-library-conformance#role-queries) cover 139 role property sets and all 112 current HTML descriptors. | Publish and scope to the test tooling. The [combined app comparison](../scripts/testing-library-conformance#ventimath-comparison) covers both installed versions. Other consumers may require additional role metadata. |
 | `vansi-styles` | Unpublished. [Testing Library's diagnostic formatter](../scripts/testing-library-conformance) uses this helper in frontend tests. The current and pinned palettes pass the packed comparison. | Publish and use with pretty-format 27.5.1. The site also installs older and newer copies for other tools. A blanket override is unverified. |
 | `vdom-accessibility-api` | Unpublished. [Verified](../scripts/dom-accessibility-api-conformance) role queries, names and descriptions in jsdom and Chrome for the frontend test path. | Check both Testing Library DOM and Jest DOM in a frozen site install before adopting. No direct production import is needed. |

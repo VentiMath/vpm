@@ -1956,6 +1956,13 @@
       "name": "vstrip-ansi",
       "version": "7.2.0",
     },
+    "packages/vstrip-indent": {
+      "name": "vstrip-indent",
+      "version": "4.1.1",
+      "dependencies": {
+        "vmin-indent": "1.0.1",
+      },
+    },
     "packages/vstripe": {
       "name": "vstripe",
       "version": "23.1.0",
@@ -2802,6 +2809,8 @@
     "vstring-width": ["vstring-width@workspace:packages/vstring-width"],
 
     "vstrip-ansi": ["vstrip-ansi@workspace:packages/vstrip-ansi"],
+
+    "vstrip-indent": ["vstrip-indent@workspace:packages/vstrip-indent"],
 
     "vstripe": ["vstripe@workspace:packages/vstripe"],
 

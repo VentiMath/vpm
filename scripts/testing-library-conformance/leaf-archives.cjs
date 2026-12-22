@@ -27,7 +27,16 @@ function run(bin, args, cwd = scratch) {
 try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
-  const inputs = name === "vpretty-format" ? ["vansi-styles", name] : [name];
+  const edges = {
+    "vpretty-format": ["vansi-styles"],
+    "vstrip-indent": ["vmin-indent"],
+  };
+  const inputs = new Set();
+  function visit(pkg) {
+    for (const dep of edges[pkg] ?? []) visit(dep);
+    inputs.add(pkg);
+  }
+  visit(name);
   for (const entry of inputs) {
     const folder = path.join(path.dirname(source), entry);
     const [pack] = JSON.parse(
@@ -40,14 +49,12 @@ try {
       pack.files.map((f) => f.path).sort(),
       [...meta.files, "package.json"].sort(),
     );
-    const expected =
-      entry === "vpretty-format"
-        ? {
-            "vansi-styles": require(
-              path.join(path.dirname(folder), "vansi-styles/package.json"),
-            ).version,
-          }
-        : {};
+    const expected = {};
+    for (const dep of edges[entry] ?? []) {
+      expected[dep] = require(
+        path.join(path.dirname(folder), dep, "package.json"),
+      ).version;
+    }
     assert.deepEqual(
       {
         ...meta.dependencies,
@@ -72,8 +79,10 @@ try {
         // A direct local tarball alone does not resolve the nested semver
         // request on Bun with an empty cache. Pin that edge offline as well.
         overrides:
-          !npm && name === "vpretty-format"
-            ? { "vansi-styles": dependencies["vansi-styles"] }
+          !npm && inputs.size > 1
+            ? Object.fromEntries(
+                Object.entries(dependencies).filter(([pkg]) => pkg !== name),
+              )
             : undefined,
       }),
     );

@@ -183,3 +183,21 @@ node scripts/testing-library-conformance/min-contract.cjs
 bun scripts/testing-library-conformance/min-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vmin-indent scripts/testing-library-conformance/min-contract.cjs
 ```
+
+## Stripping margins
+
+The default `vstrip-indent` callable is compared with both 3.0.0 and 4.1.1
+on all 1,440 inputs. The 160 additional `dedent` comparisons cover LF and
+CRLF text with surrounding blank lines. Three explicit differences concern
+whitespace-only text, standalone CR, and Unicode line separators. Jest DOM
+uses the default callable through redent and its six messages stay identical.
+
+The [measurements](../../packages/vstrip-indent/bench/results) time stripping
+including the margin scan. The archive check installs both local packages,
+pinning the nested archive explicitly for Bun's empty offline cache.
+
+```sh
+node scripts/testing-library-conformance/strip-contract.cjs
+bun scripts/testing-library-conformance/strip-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vstrip-indent scripts/testing-library-conformance/strip-contract.cjs
+```
