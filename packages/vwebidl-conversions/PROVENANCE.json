@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "webidl-conversions",
+    "version": "8.0.1",
+    "repository": "https://github.com/jsdom/webidl-conversions",
+    "checked": "2026-12-21",
+    "npmIntegrity": "sha512-BMhLD/Sw+GbJC21C/UgyaZX41nPt8bUTg+jWyDeg7e7YN4xOM05YPSIXceACnXVtqyEw/LMClUQMtMZ+PGGpqQ=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "The 34 converters exposed by webidl-conversions 8.0.1, focusing on jsdom strings, booleans and Web API numeric arguments."
+  },
+  "caller": {
+    "revision": "ea5973e968c6f2826f74eacffc45a1a5ba29ed82",
+    "scope": "jsdom 27.4.0 in the problem statement, print preview, contest person, trip and club homework tests."
+  },
+  "changes": [
+    "Use native Unicode scalar repair and fixed-width integer conversion.",
+    "Validate buffers through intrinsic getters across realms, even with shadowed buffer properties.",
+    "Preserve caller-supplied error contexts and constructors.",
+    "Canonicalize wrapped integer zero, including negative multiples of the modulus."
+  ],
+  "references": [
+    "https://webidl.spec.whatwg.org/#es-type-mapping",
+    "https://www.npmjs.com/package/webidl-conversions/v/8.0.1"
+  ]
+}

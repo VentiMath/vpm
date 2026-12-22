@@ -196,6 +196,11 @@ jobs:
           node --test packages/vis-potential-custom-element-name/test/*.test.cjs
           node scripts/testing-library-conformance/custom-names-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vis-potential-custom-element-name scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Web IDL conversions in jsdom and URLs on node
+        run: |
+          node --test packages/vwebidl-conversions/test/*.test.cjs
+          node scripts/testing-library-conformance/webidl-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vwebidl-conversions scripts/testing-library-conformance/webidl-contract.cjs
       - name: MIME types in jsdom and data URLs on node
         run: |
           node --test packages/vwhatwg-mimetype/test/*.test.cjs
@@ -1788,6 +1793,10 @@ jobs:
         run: |
           bun test packages/vis-potential-custom-element-name/test/*.test.cjs
           bun scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Web IDL conversions in jsdom and URLs on bun
+        run: |
+          bun test packages/vwebidl-conversions/test/*.test.cjs
+          bun scripts/testing-library-conformance/webidl-contract.cjs
       - name: MIME types in jsdom and data URLs on bun
         run: |
           bun test packages/vwhatwg-mimetype/test/*.test.cjs

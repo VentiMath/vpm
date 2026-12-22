@@ -397,3 +397,36 @@ node scripts/testing-library-conformance/mimetype-contract.cjs
 bun scripts/testing-library-conformance/mimetype-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vwhatwg-mimetype scripts/testing-library-conformance/mimetype-contract.cjs
 ```
+
+## Web IDL conversions
+
+The [contract](webidl-contract.cjs) checks 42,054 conversions on each
+runtime, including string coercion, range enforcement, rounding, float
+overflow and views of resizable, shared or detached buffers. It exercises
+all 34 entries of webidl-conversions 8.0.1. Negative multiples of an
+8-, 16- or 32-bit modulus after truncation produce positive integer zero
+in VPM. The 3,420 occurrences in this boundary-heavy corpus explicitly
+assert both upstream's negative zero and VPM's positive zero.
+
+The caller checks substitute the conversion table before loading jsdom
+and whatwg-url. They cover URL scalar repair, element attributes, checkbox
+state, input size, mouse and custom events, a Blob and a window error.
+
+All 71 site tests listed under [MIME types](#mime-types) passed with
+both packed replacements installed together. A separate trace of the
+original dependencies counted 210,939 DOMString and 12,647 boolean calls.
+The mixed benchmark models their approximate 17 to 1 ratio. The jsdom
+benchmark times setting and reading a real attribute. Site timings are
+excluded from the benchmark.
+
+The [recordings](../../packages/vwebidl-conversions/bench/results) show
+lower times for single string arguments on both runtimes. For the mixed
+batch, Node fell from 158 to 52 ns while Bun rose from 33 to 40 ns.
+The difference for the jsdom attribute round trip was within control
+variation on both runtimes.
+
+```sh
+node scripts/testing-library-conformance/webidl-contract.cjs
+bun scripts/testing-library-conformance/webidl-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vwebidl-conversions scripts/testing-library-conformance/webidl-contract.cjs
+```
