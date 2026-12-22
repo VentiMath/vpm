@@ -790,6 +790,11 @@ jobs:
           node scripts/env-paths-conformance/contract.cjs
           node scripts/env-paths-conformance/callers.cjs
           node scripts/env-paths-conformance/archives.cjs
+      - name: Capacitor terminal colors on node
+        run: |
+          node --test packages/vkleur/test/*.test.cjs
+          node scripts/env-paths-conformance/kleur-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vkleur scripts/env-paths-conformance/kleur-contract.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -2258,6 +2263,10 @@ jobs:
       - run: bun scripts/env-paths-conformance/upstream.cjs
       - run: bun scripts/env-paths-conformance/contract.cjs
       - run: bun scripts/env-paths-conformance/callers.cjs
+      - name: Capacitor terminal colors on bun
+        run: |
+          bun test packages/vkleur/test/*.test.cjs
+          bun scripts/env-paths-conformance/kleur-contract.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs

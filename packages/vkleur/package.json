@@ -1,0 +1,56 @@
+{
+  "name": "vkleur",
+  "version": "4.1.5",
+  "description": "Terminal colors and chained styles for Capacitor and prompts",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json",
+    "./colors": {
+      "import": {
+        "types": "./colors.d.mts",
+        "default": "./colors.mjs"
+      },
+      "require": {
+        "types": "./colors.d.cts",
+        "default": "./colors.cjs"
+      }
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "index.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md",
+    "styles.cjs",
+    "colors.cjs",
+    "colors.mjs",
+    "colors.d.mts",
+    "colors.d.cts"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vkleur"
+  }
+}

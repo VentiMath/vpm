@@ -32,3 +32,15 @@ node scripts/env-paths-conformance/archives.cjs
 
 The first three runtime checks also run on Bun. Public release and app adoption
 remain separate from this source verification.
+
+## Capacitor terminal colors
+
+Run the env-paths fixture install above. The color contract uses the pinned Capacitor 8.2.0 and prompts 2.4.2 dependencies. It checks 28,600 styles and combinations across the two installed kleur versions and the 4.1.5 flat entry, then compares 27 simulated terminal environments. The boolean check treats missing TTY information as false.
+
+The unmodified prompt runs with synthetic input and output at three widths, with colors enabled and disabled. The CLI check uses a temporary project with the same `build` web directory and `capacitor.config.json` file name as the application. It verifies the missing directory, missing index and successful build cases without executing a native sync.
+
+```sh
+node scripts/env-paths-conformance/kleur-contract.cjs
+bun scripts/env-paths-conformance/kleur-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vkleur scripts/env-paths-conformance/kleur-contract.cjs
+```

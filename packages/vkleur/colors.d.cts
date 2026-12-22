@@ -1,0 +1,33 @@
+export declare const $: { enabled: boolean };
+export declare const reset: Color;
+export declare const bold: Color;
+export declare const dim: Color;
+export declare const italic: Color;
+export declare const underline: Color;
+export declare const inverse: Color;
+export declare const hidden: Color;
+export declare const strikethrough: Color;
+export declare const black: Color;
+export declare const red: Color;
+export declare const green: Color;
+export declare const yellow: Color;
+export declare const blue: Color;
+export declare const magenta: Color;
+export declare const cyan: Color;
+export declare const white: Color;
+export declare const gray: Color;
+export declare const grey: Color;
+export declare const bgBlack: Color;
+export declare const bgRed: Color;
+export declare const bgGreen: Color;
+export declare const bgYellow: Color;
+export declare const bgBlue: Color;
+export declare const bgMagenta: Color;
+export declare const bgCyan: Color;
+export declare const bgWhite: Color;
+interface Color {
+  (text: string): string;
+  (value?: undefined): undefined;
+  (value: null): null;
+  (value: number | boolean): string | number | boolean;
+}
