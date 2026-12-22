@@ -704,3 +704,13 @@ node scripts/testing-library-conformance/p-try-contract.cjs
 bun scripts/testing-library-conformance/p-try-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vp-try scripts/testing-library-conformance/p-try-contract.cjs
 ```
+
+## is-number
+
+VentiMath uses the Astryx CLI. Its jscodeshift dependency reaches to-regex-range through micromatch, braces and fill-range. Compare 9,009 generated numeric and textual values plus nonfinite and nonprimitive edge cases. Substitute the predicate into to-regex-range and verify accepted endpoints and invalid input.
+
+```sh
+node scripts/testing-library-conformance/is-number-contract.cjs
+bun scripts/testing-library-conformance/is-number-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vis-number scripts/testing-library-conformance/is-number-contract.cjs
+```

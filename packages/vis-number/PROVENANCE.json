@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "is-number",
+    "version": "7.0.0",
+    "repository": "https://github.com/jonschlinkert/is-number",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-41Cifkg6e8TylSpdtTpeLVMqvSBEVzTttHvERD741+pnZ8ANv0004MRL43QKPDlK9cGvNp6NZWZUBlbGXYxxng=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "The CommonJS function and ESM default accept finite primitive numbers and nonblank strings whose numeric conversion is finite. The consuming range compiler is responsible for requiring integer endpoints."
+  },
+  "caller": {
+    "revision": "f5261facab34f1ced722e960b97909396392a9b9",
+    "scope": "VentiMath uses the Astryx CLI. Its jscodeshift dependency reaches to-regex-range through micromatch, braces and fill-range."
+  },
+  "changes": [
+    "Values are type-checked before numeric conversion, so an object cannot trigger coercion. Inputs containing only whitespace fail. Decimal exponents and base prefixes follow JavaScript conversion."
+  ],
+  "references": [
+    "https://github.com/jonschlinkert/is-number"
+  ]
+}
