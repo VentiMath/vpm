@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "to-regex-range",
+    "version": "5.0.1",
+    "repository": "https://github.com/micromatch/to-regex-range",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-65P7iz6X5yEr1cwcgvQxbbIw7Uk3gOy5dIdtZ4rDveLqhrdJP+Li/Hx6tyK0NEb+2GCyneCMJiGqrADCSNk8sQ=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "The callable accepts signed safe integers or decimal strings, including padded and reversed endpoints. It supports wrap, capture, shorthand, relaxZeros, strictZeros and clearCache. Comparison covers the set of strings matched by a pattern. Equivalent expressions may differ in spelling or alternative order."
+  },
+  "caller": {
+    "revision": "f5261facab34f1ced722e960b97909396392a9b9",
+    "scope": "Astryx uses jscodeshift. Its micromatch dependency reaches to-regex-range via braces and fill-range, including unwrapped patterns for larger glob expressions."
+  },
+  "changes": [
+    "Ranges are partitioned by digit count, common prefix and boundary digits. Work scales with endpoint length. A FIFO cache holds at most 256 short requests. Nondecimal, fractional and unsafe endpoints are rejected. No writable upstream cache object is exposed."
+  ],
+  "references": [
+    "https://github.com/micromatch/to-regex-range"
+  ]
+}

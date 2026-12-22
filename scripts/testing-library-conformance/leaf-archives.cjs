@@ -27,6 +27,7 @@ try {
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
     "vheaders-polyfill": ["vset-cookie-parser"],
+    "vto-regex-range": ["vis-number"],
     vsaxes: ["vxmlchars"],
     "vw3c-xmlserializer": ["vxmlchars"],
     "vpretty-format": ["vansi-styles"],

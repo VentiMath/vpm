@@ -714,3 +714,13 @@ node scripts/testing-library-conformance/is-number-contract.cjs
 bun scripts/testing-library-conformance/is-number-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vis-number scripts/testing-library-conformance/is-number-contract.cjs
 ```
+
+## to-regex-range
+
+Astryx uses jscodeshift. Its micromatch dependency reaches to-regex-range via braces and fill-range, including unwrapped patterns for larger glob expressions. Check membership for signed, descending and zero-padded ranges with 5.0.1. Install the replacement under fill-range and exercise its unwrapped numeric branch.
+
+```sh
+node scripts/testing-library-conformance/to-regex-range-contract.cjs
+bun scripts/testing-library-conformance/to-regex-range-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vto-regex-range scripts/testing-library-conformance/to-regex-range-contract.cjs
+```

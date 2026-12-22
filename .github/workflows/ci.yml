@@ -198,6 +198,11 @@ jobs:
           node --test packages/vis-potential-custom-element-name/test/*.test.cjs
           node scripts/testing-library-conformance/custom-names-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vis-potential-custom-element-name scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vto-regex-range on node
+        run: |
+          node --test packages/vto-regex-range/test/*.test.cjs
+          node scripts/testing-library-conformance/to-regex-range-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vto-regex-range scripts/testing-library-conformance/to-regex-range-contract.cjs
       - name: Site leaf vis-number on node
         run: |
           node --test packages/vis-number/test/*.test.cjs
@@ -1902,6 +1907,10 @@ jobs:
         run: |
           bun test packages/vis-potential-custom-element-name/test/*.test.cjs
           bun scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vto-regex-range on bun
+        run: |
+          bun test packages/vto-regex-range/test/*.test.cjs
+          bun scripts/testing-library-conformance/to-regex-range-contract.cjs
       - name: Site leaf vis-number on bun
         run: |
           bun test packages/vis-number/test/*.test.cjs
