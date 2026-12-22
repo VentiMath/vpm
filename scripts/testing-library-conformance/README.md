@@ -82,7 +82,7 @@ filter checks and selector construction. The third queries a five-button
 scratchpad in jsdom through the unchanged Testing Library DOM bundle.
 Module setup and DOM construction are outside the timed loop.
 
-## VentiMath comparison
+## VentiMath comparison for colors and roles
 
 An isolated checkout of VentiMath at `dbce347b` used a frozen Bun 1.4.4
 installation. The control used the original lockfile resolutions. For the
@@ -115,3 +115,50 @@ node scripts/testing-library-conformance/indent-contract.cjs
 bun scripts/testing-library-conformance/indent-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vindent-string scripts/testing-library-conformance/indent-contract.cjs
 ```
+
+## DOM diagnostics
+
+VentiMath at `dbce347b` installs a node inspection hook in its test preload.
+The hook calls `prettyDOM(element, undefined, { highlight: false })`. The
+comparison runs that path, highlighting, custom themes, filtering, truncation,
+depth limits and missing-control errors through Testing Library DOM 10.4.1.
+Its element serializer runs unchanged. The build inputs verify that the VPM
+bundle uses both `vpretty-format` and `vansi-styles`.
+
+In Chrome and jsdom, 49 markup results, two errors and five DOM collections
+match the original, including a second document in an iframe. Direct checks
+compare 24 inputs with 27.5.1 and 30.5.1. Ten option sets run against each
+and two width limits run against 30.5.1 for 528 comparisons. The archive
+test installs both packages offline with npm and Bun. Bun needs a local
+override for the private archive of `vansi-styles` to satisfy the nested
+version. A public release must pin that dependency inside the archive.
+
+```sh
+node scripts/testing-library-conformance/format-contract.cjs
+bun scripts/testing-library-conformance/format-contract.cjs
+node scripts/testing-library-conformance/aria-browser.cjs --format
+node scripts/testing-library-conformance/leaf-archives.cjs vpretty-format scripts/testing-library-conformance/format-contract.cjs
+```
+
+The [benchmarks](../../packages/vpretty-format/bench/results) compare the
+plain inspection hook, a highlighted form and a failed role query. Each case
+uses the original Testing Library code with the appropriate formatter.
+
+### Application comparison for formatting and indentation
+
+An isolated checkout at `dbce347b` used the frozen Bun 1.4.4 lockfile.
+For the candidate run, Testing Library DOM resolved its formatter to packed
+`vpretty-format` with `vansi-styles` and redent resolved its indenter to packed
+`vindent-string`. Both paths were checked from the importing modules.
+
+Two files failed in a first run with four concurrent workers on the original
+dependencies. With two workers, the original and candidate passed all 1,297
+tests in the same 137 site files containing role queries or text assertions.
+A separate probe under the site preload also compared the node inspector,
+a missing button and a text mismatch. All three strings matched byte for byte.
+The two packages are candidates for the test stack. No app pin was changed.
+
+For historical benchmark verification, use the revision that recorded the
+report. The reports hash the entire comparison lockfile, which changes when
+another control is added. For example, `da8ecaf2` contains the indentation
+measurements before the separate 30.5.1 formatter control was added.

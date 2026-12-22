@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "pretty-format",
+    "version": "30.5.1",
+    "repository": "https://github.com/jestjs/jest",
+    "checked": "2026-12-21"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "DOM elements, collections, custom serializer plugins, values, depth and width controls and syntax highlighting for frontend tests."
+  },
+  "caller": {
+    "revision": "dbce347b9ad8dc4a6d088e45ab65944df0ea8d09",
+    "scope": "VentiMath uses prettyDOM for custom Node inspection. Testing Library DOM 10.4.1 invokes pretty-format 27.5.1 with its own DOMElementFilter and DOMCollection."
+  },
+  "changes": [
+    "Use vansi-styles as the sole runtime dependency.",
+    "Keep the DOM serializers independent of any specific browser window.",
+    "Preserve the application plugin interface and support the current collection width option."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/pretty-format/v/30.5.1",
+    "https://www.npmjs.com/package/pretty-format/v/27.5.1"
+  ]
+}

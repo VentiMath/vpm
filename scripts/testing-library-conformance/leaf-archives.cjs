@@ -1,5 +1,5 @@
 "use strict";
-// Exercise a zero-dependency Testing Library helper only through packed entry points.
+// Exercise a Testing Library package and its local dependencies only through packed entry points.
 const fs = require("node:fs"),
   os = require("node:os"),
   path = require("node:path");
@@ -25,23 +25,40 @@ function run(bin, args, cwd = scratch) {
   });
 }
 try {
-  const [pack] = JSON.parse(
-    run("npm", ["pack", "--json", "--ignore-scripts", source]),
-  );
-  assert.equal(pack.name, name);
-  const meta = require(source + "/package.json");
-  assert.deepEqual(
-    pack.files.map((f) => f.path).sort(),
-    [...meta.files, "package.json"].sort(),
-  );
-  assert.deepEqual(
-    {
-      ...meta.dependencies,
-      ...meta.optionalDependencies,
-      ...meta.peerDependencies,
-    },
-    {},
-  );
+  const dependencies = {};
+  // Require local archives for the complete dependency set. No registry fallback.
+  const inputs = name === "vpretty-format" ? ["vansi-styles", name] : [name];
+  for (const entry of inputs) {
+    const folder = path.join(path.dirname(source), entry);
+    const [pack] = JSON.parse(
+      run("npm", ["pack", "--json", "--ignore-scripts", folder]),
+    );
+    const meta = require(folder + "/package.json");
+    assert.equal(pack.name, entry);
+    assert.equal(pack.version, meta.version);
+    assert.deepEqual(
+      pack.files.map((f) => f.path).sort(),
+      [...meta.files, "package.json"].sort(),
+    );
+    const expected =
+      entry === "vpretty-format"
+        ? {
+            "vansi-styles": require(
+              path.join(path.dirname(folder), "vansi-styles/package.json"),
+            ).version,
+          }
+        : {};
+    assert.deepEqual(
+      {
+        ...meta.dependencies,
+        ...meta.optionalDependencies,
+        ...meta.peerDependencies,
+      },
+      expected,
+    );
+    dependencies[entry] = "file:../" + pack.filename;
+    console.log(entry, pack.size, "bytes");
+  }
   for (const manager of ["npm", "bun"]) {
     const dir = path.join(scratch, manager);
     fs.mkdirSync(dir);
@@ -51,7 +68,13 @@ try {
       dir + "/package.json",
       JSON.stringify({
         private: true,
-        dependencies: { [name]: "file:../" + pack.filename },
+        dependencies,
+        // A direct local tarball alone does not resolve the nested semver
+        // request on Bun with an empty cache. Pin that edge offline as well.
+        overrides:
+          !npm && name === "vpretty-format"
+            ? { "vansi-styles": dependencies["vansi-styles"] }
+            : undefined,
       }),
     );
     const flags = [
@@ -106,8 +129,7 @@ try {
     console.log(
       name,
       manager,
-      pack.size,
-      "bytes, fresh and locked installs, both runtimes and strict types passed",
+      "fresh and locked installs, both runtimes and strict types passed",
     );
   }
 } finally {

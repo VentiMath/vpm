@@ -1,0 +1,1326 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-22T01:10:25.749Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/testing-library-conformance/caller.cjs": "af02adb96d619f4102ace9d7ac0c80e0c8d92cbf534f11b51fa5bb92894d9c5b",
+    "../../scripts/testing-library-conformance/package-lock.json": "81720ec44d1b53a6ddf13196c16041d218a2a04366764c3387b69265dad8f0d7",
+    "../vansi-styles/index.cjs": "4b877b55b67b80e26d619e0caf98621e1a5ad1cc2ba0ba3a609cdcd4e544a015",
+    "PROVENANCE.json": "6650038a8d2e9d8bf3852d7e432bef2d1db258fcebc5bd97188fe0dfcccfe082",
+    "bench/compare.cjs": "e23b419a17616e4d43fa5aa08387303725dc212d02fca5ce10663441e7631fc8",
+    "dom.cjs": "e793806c316cf966a6a08b382e8f3f599fe1495d9d3a95dcd6ee03f2e3c05878",
+    "index.cjs": "488975a8d10ea53cb48cc48ec7dd76a63d76d6a6084be812fd240a1b66faba69",
+    "package.json": "0521697cb94f9fb2b9c00aa08bd97b71185386b4d9ae175c2b2e0eed0c69dca1",
+    "values.cjs": "c0818d6a86c45d1e5660ad41761080d8467e1023f33902beef5f6715d7fe9012"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 49153,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "VentiMath plain DOM inspection",
+            "iterations": 557,
+            "samples": [
+              19215.58886894074,
+              18159.111310592543,
+              20901.630161579862,
+              18767.355475762917,
+              19246.858168761042,
+              17220.22800718138,
+              19043.087971274632,
+              17982.12208258543,
+              19990.798922800655,
+              127240.35008976664,
+              34032.9138240574,
+              46247.682226211815
+            ]
+          },
+          {
+            "case": "Highlighted form diagnostic",
+            "iterations": 347,
+            "samples": [
+              24124.161383284965,
+              35921.34870317061,
+              37250.242074928305,
+              59340.175792506925,
+              50511.16714697441,
+              63714.6974063405,
+              262950.048991355,
+              67775.9365994232,
+              41368.99423631132,
+              28370.556195965586,
+              27422.311239192702,
+              36972.740634005946
+            ]
+          },
+          {
+            "case": "Missing control by role and name",
+            "iterations": 5,
+            "samples": [
+              2031466.6000000215,
+              1648241.599999983,
+              2033016.8000000413,
+              2690233.400000034,
+              1593375.0000000144,
+              2082099.9999999914,
+              1638900.0000000123,
+              1583024.9999999977,
+              2384708.3999999994,
+              15744758.400000045,
+              3621058.3999999473,
+              11986708.399999952
+            ]
+          }
+        ],
+        "checksum": 4261369
+      },
+      "vpm": {
+        "pid": 49202,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "VentiMath plain DOM inspection",
+            "iterations": 557,
+            "samples": [
+              18934.021543985615,
+              18440.529622980313,
+              22489.078994614072,
+              18836.400359066312,
+              20806.477558348266,
+              18874.551166965794,
+              21581.312387791797,
+              20544.88330341108,
+              24429.68222621192,
+              68501.04667863554,
+              23799.8940754041,
+              22013.46499102326
+            ]
+          },
+          {
+            "case": "Highlighted form diagnostic",
+            "iterations": 347,
+            "samples": [
+              52304.03458213319,
+              33496.9971181557,
+              28718.420749279143,
+              26498.19884726199,
+              34738.59365994245,
+              30215.65706051868,
+              30872.599423631225,
+              41344.62247838652,
+              23124.400576368975,
+              25288.423631123904,
+              35960.01440922151,
+              24908.861671469393
+            ]
+          },
+          {
+            "case": "Missing control by role and name",
+            "iterations": 5,
+            "samples": [
+              1556883.400000015,
+              2709658.2000000128,
+              3307850.000000008,
+              2470116.6000000285,
+              2203099.999999995,
+              1752541.6000000406,
+              1779866.8000000361,
+              1916891.6000000536,
+              2244800.000000032,
+              2321100.0000000237,
+              1796183.4000000637,
+              2028266.6000000064
+            ]
+          }
+        ],
+        "checksum": 1953152
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 49279,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "VentiMath plain DOM inspection",
+            "iterations": 500,
+            "samples": [
+              20550.58199999985,
+              19360.666000000037,
+              21788.66599999992,
+              18263.91599999988,
+              17930.500000000164,
+              20846.250000000055,
+              19326.831999999966,
+              20882.334000000126,
+              17987.41599999994,
+              21099.918000000114,
+              17381.91599999982,
+              18708.750000000007
+            ]
+          },
+          {
+            "case": "Highlighted form diagnostic",
+            "iterations": 323,
+            "samples": [
+              21562.176470588427,
+              21198.529411764725,
+              24439.888544891703,
+              19867.000000000124,
+              27175.56656346737,
+              30536.50464396286,
+              24797.860681114336,
+              19989.938080495533,
+              19503.739938080525,
+              24503.35294117645,
+              21381.708978328195,
+              20187.306501548246
+            ]
+          },
+          {
+            "case": "Missing control by role and name",
+            "iterations": 6,
+            "samples": [
+              1622062.5000000077,
+              1596395.833333304,
+              1832722.1666666372,
+              1627173.6666666735,
+              1744187.4999999907,
+              1536638.8333333135,
+              1557062.4999999914,
+              1791583.3333333163,
+              2742819.499999996,
+              1840402.8333333523,
+              1608868.166666677,
+              1889284.66666664
+            ]
+          }
+        ],
+        "checksum": 4949184
+      },
+      "upstream": {
+        "pid": 49349,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "VentiMath plain DOM inspection",
+            "iterations": 500,
+            "samples": [
+              19656.834000000003,
+              18161.749999999985,
+              17690.665999999965,
+              21927.91800000009,
+              17809.25000000002,
+              19119.249999999967,
+              17686.083999999937,
+              19220.24999999985,
+              16989.582000000155,
+              16826.500000000124,
+              19769.08400000002,
+              17834.665999999972
+            ]
+          },
+          {
+            "case": "Highlighted form diagnostic",
+            "iterations": 323,
+            "samples": [
+              22264.962848297328,
+              21978.07120743043,
+              24752.19504643961,
+              22263.414860680914,
+              20759.414860681078,
+              26727.68421052646,
+              20143.445820433564,
+              22349.07120743034,
+              22752.708978328043,
+              23545.922600619113,
+              20796.182662538402,
+              19534.185758513824
+            ]
+          },
+          {
+            "case": "Missing control by role and name",
+            "iterations": 6,
+            "samples": [
+              1423354.1666666649,
+              1321604.1666666644,
+              2003131.8333333274,
+              1537305.6666666495,
+              1889479.1666666605,
+              1600708.333333311,
+              1858368.1666666886,
+              1610361.1666666588,
+              1434291.6666666574,
+              1625930.6666666663,
+              1558395.833333331,
+              1701527.83333333
+            ]
+          }
+        ],
+        "checksum": 2642624
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 49449,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "VentiMath plain DOM inspection",
+            "iterations": 507,
+            "samples": [
+              19037.968441814668,
+              20556.952662721982,
+              20009.698224852113,
+              17363.988165680457,
+              20348.043392504955,
+              18041.173570019542,
+              20008.382642997913,
+              17809.911242603568,
+              19349.441814595844,
+              17316.321499013728,
+              19515.532544378635,
+              18309.418145956588
+            ]
+          },
+          {
+            "case": "Highlighted form diagnostic",
+            "iterations": 469,
+            "samples": [
+              19863.452025586157,
+              24859.987206823153,
+              20613.095948827104,
+              23147.121535181224,
+              20967.396588486135,
+              20233.29637526654,
+              22804.904051172543,
+              20459.66737739879,
+              22426.439232409204,
+              19766.791044776113,
+              20384.773987206903,
+              18787.136460554517
+            ]
+          },
+          {
+            "case": "Missing control by role and name",
+            "iterations": 7,
+            "samples": [
+              1768482.1428571402,
+              1518672.571428559,
+              1723458.2857142868,
+              1378172.571428552,
+              1437749.9999999858,
+              1731553.5714285488,
+              1467178.5714285763,
+              1724803.5714285704,
+              1367654.7142857283,
+              1570119.1428571357,
+              1490982.1428571572,
+              1592684.4285714068
+            ]
+          }
+        ],
+        "checksum": 4759040
+      },
+      "vpm": {
+        "pid": 49505,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "VentiMath plain DOM inspection",
+            "iterations": 507,
+            "samples": [
+              19281.804733727782,
+              18401.216962524726,
+              21851.907297830356,
+              17812.869822485154,
+              21713.921104536505,
+              19324.704142011913,
+              20396.120315581808,
+              18049.88362919135,
+              19132.9723865878,
+              19045.44773175534,
+              18021.122287968436,
+              19821.088757396523
+            ]
+          },
+          {
+            "case": "Highlighted form diagnostic",
+            "iterations": 469,
+            "samples": [
+              20758.083155650344,
+              22444.73987206814,
+              19913.558635394285,
+              20873.844349680265,
+              23219.26226012807,
+              19489.428571428532,
+              21701.04904051187,
+              20032.69296375253,
+              22664.978678038315,
+              20356.96375266524,
+              20115.582089552267,
+              21722.281449893497
+            ]
+          },
+          {
+            "case": "Missing control by role and name",
+            "iterations": 7,
+            "samples": [
+              1516898.7142857143,
+              1611112.999999997,
+              1601148.857142854,
+              1662505.9999999912,
+              1425732.142857149,
+              1623291.714285707,
+              1400654.857142854,
+              1627160.7142856997,
+              1436773.8571428552,
+              1590636.8571428563,
+              1442898.857142869,
+              1652029.8571428417
+            ]
+          }
+        ],
+        "checksum": 2408064
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 49507,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "VentiMath plain DOM inspection",
+            "iterations": 553,
+            "samples": [
+              19027.952983725085,
+              18917.117540687144,
+              23804.62567811931,
+              18265.67088607592,
+              20232.142857142975,
+              17989.150090416082,
+              19714.13562386985,
+              17949.21518987347,
+              20220.162748643696,
+              17417.421338155564,
+              19944.01627486439,
+              129542.42133815541
+            ]
+          },
+          {
+            "case": "Highlighted form diagnostic",
+            "iterations": 494,
+            "samples": [
+              20712.88866396762,
+              21940.45141700399,
+              20298.500000000044,
+              23376.265182186187,
+              19636.471659919058,
+              22509.19230769236,
+              20177.631578947417,
+              23372.722672064698,
+              21336.623481781422,
+              20694.838056680175,
+              22093.95951416996,
+              23088.394736842092
+            ]
+          },
+          {
+            "case": "Missing control by role and name",
+            "iterations": 7,
+            "samples": [
+              1611059.4285714473,
+              1544190.4285714177,
+              1740553.5714285634,
+              1410732.1428571467,
+              1782499.9999999946,
+              1461862.999999994,
+              1571107.1428571423,
+              1282743.999999996,
+              1801892.8571428726,
+              1399398.8571428743,
+              1548756.0000000095,
+              1430458.2857142966
+            ]
+          }
+        ],
+        "checksum": 4881344
+      },
+      "upstream": {
+        "pid": 49509,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "VentiMath plain DOM inspection",
+            "iterations": 553,
+            "samples": [
+              18996.53526220617,
+              20090.339963833645,
+              19241.788426763138,
+              20056.660036166297,
+              18187.31103074145,
+              19963.98553345385,
+              17783.52983725116,
+              18079.94394213377,
+              20282.54972875216,
+              17236.211573236822,
+              19326.553345388817,
+              17404.911392405244
+            ]
+          },
+          {
+            "case": "Highlighted form diagnostic",
+            "iterations": 494,
+            "samples": [
+              22247.46963562742,
+              20035.846153846087,
+              22782.641700404925,
+              20207.657894736796,
+              22896.087044534346,
+              19797.487854250936,
+              20342.35829959515,
+              22390.603238866453,
+              20500.423076923063,
+              21860.661943319632,
+              20731.781376518167,
+              22147.014170040395
+            ]
+          },
+          {
+            "case": "Missing control by role and name",
+            "iterations": 7,
+            "samples": [
+              1581809.5714285586,
+              1833130.8571428377,
+              1497226.2857142726,
+              1796666.5714285616,
+              1462238.1428571641,
+              1454583.2857142743,
+              1663476.1428571697,
+              1546958.2857142866,
+              1513648.7142857017,
+              1494285.7142857197,
+              1743946.4285714296,
+              1577523.8571428484
+            ]
+          }
+        ],
+        "checksum": 2362368
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 49511,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "VentiMath plain DOM inspection",
+            "iterations": 572,
+            "samples": [
+              20045.673076923038,
+              18567.45454545456,
+              20549.751748251747,
+              17325.830419580398,
+              18235.79545454538,
+              17899.256993007024,
+              19386.945804195824,
+              17967.14685314681,
+              22975.013986013975,
+              17758.814685314723,
+              19965.108391608333,
+              18029.06468531473
+            ]
+          },
+          {
+            "case": "Highlighted form diagnostic",
+            "iterations": 467,
+            "samples": [
+              22591.45396145609,
+              20289.079229122104,
+              23052.642398286916,
+              20009.546038543966,
+              23711.63597430392,
+              19016.239828693786,
+              19204.7644539614,
+              23072.537473233544,
+              20067.364025695842,
+              22556.20985010718,
+              18998.57387580305,
+              18931.922912205435
+            ]
+          },
+          {
+            "case": "Missing control by role and name",
+            "iterations": 7,
+            "samples": [
+              1388369.1428571378,
+              1431803.5714285478,
+              1676381.0000000244,
+              1249392.8571428633,
+              1704875.0000000317,
+              1330059.428571433,
+              1501166.7142857083,
+              1489351.142857166,
+              1600470.2857142743,
+              1316196.4285714345,
+              1722952.4285714237,
+              1331083.4285714463
+            ]
+          }
+        ],
+        "checksum": 4650176
+      },
+      "vpm": {
+        "pid": 49513,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "VentiMath plain DOM inspection",
+            "iterations": 572,
+            "samples": [
+              36738.781468531495,
+              21366.403846153764,
+              18789.701048951025,
+              21511.145104895193,
+              20849.50349650335,
+              20232.29895104887,
+              19094.842657342593,
+              18666.01048951051,
+              20135.562937062823,
+              17950.540209790353,
+              20647.727272727356,
+              19382.720279720234
+            ]
+          },
+          {
+            "case": "Highlighted form diagnostic",
+            "iterations": 467,
+            "samples": [
+              20998.394004282607,
+              21319.50321199132,
+              23645.610278372387,
+              21401.31905781585,
+              23724.839400428133,
+              20411.670235545986,
+              22741.5246252678,
+              21412.385438972222,
+              20085.3854389721,
+              22145.8779443255,
+              19809.421841541705,
+              22792.203426124186
+            ]
+          },
+          {
+            "case": "Missing control by role and name",
+            "iterations": 7,
+            "samples": [
+              2119726.1428571567,
+              1687297.5714285467,
+              2231023.714285714,
+              2008940.4285714475,
+              1858696.4285714203,
+              1559553.5714285881,
+              1798470.2857142694,
+              1546589.2857142924,
+              2021601.1428571423,
+              1428928.571428579,
+              1570791.7142857306,
+              1440380.9999999858
+            ]
+          }
+        ],
+        "checksum": 2344192
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 49589,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "VentiMath plain DOM inspection",
+            "iterations": 571,
+            "samples": [
+              18400.90542907178,
+              20034.954465849365,
+              18812.609457092753,
+              20514.22942206661,
+              17875.364273204836,
+              19647.767075306525,
+              20236.134851138406,
+              20713.660245183866,
+              18266.63747810858,
+              19822.46059544658,
+              17192.20665499137,
+              18686.733800350237
+            ]
+          },
+          {
+            "case": "Highlighted form diagnostic",
+            "iterations": 510,
+            "samples": [
+              21329.984313725465,
+              21076.225490196073,
+              22857.435294117615,
+              21071.6490196078,
+              22779.98431372551,
+              19899.91764705881,
+              23267.72941176467,
+              19665.03333333317,
+              22258.250980392215,
+              20096.81372549017,
+              20718.464705882358,
+              22727.205882352908
+            ]
+          },
+          {
+            "case": "Missing control by role and name",
+            "iterations": 6,
+            "samples": [
+              1631222.33333335,
+              1479895.8333333302,
+              1995305.5000000102,
+              1383229.1666666758,
+              1817173.6666666523,
+              1573187.5000000175,
+              1678020.833333335,
+              1806138.833333345,
+              1361770.8333333288,
+              1796319.3333333342,
+              1660715.1666666672,
+              2754826.4999999977
+            ]
+          }
+        ],
+        "checksum": 4366464
+      },
+      "upstream": {
+        "pid": 49662,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "VentiMath plain DOM inspection",
+            "iterations": 571,
+            "samples": [
+              19982.194395796836,
+              17894.99474605959,
+              20482.560420315218,
+              18232.851138353653,
+              19199.13835376536,
+              17863.690017513072,
+              19320.271453590216,
+              17833.98949211895,
+              20497.663747810835,
+              18838.36777583188,
+              19784.952714536023,
+              18595.446584938796
+            ]
+          },
+          {
+            "case": "Highlighted form diagnostic",
+            "iterations": 510,
+            "samples": [
+              20354.329411764757,
+              23170.260784313676,
+              20950.98039215698,
+              22881.537254901934,
+              21169.85294117637,
+              23131.535294117508,
+              20288.80784313711,
+              22906.945098039243,
+              19785.456862744948,
+              22698.36666666655,
+              21389.298039215708,
+              19892.482352940988
+            ]
+          },
+          {
+            "case": "Missing control by role and name",
+            "iterations": 6,
+            "samples": [
+              1871847.333333335,
+              1568166.6666666844,
+              1321854.1666666775,
+              1868333.3333333395,
+              1346791.66666668,
+              2001777.8333333356,
+              1544145.8333333079,
+              1691548.6666666765,
+              1388208.3333333337,
+              1312840.3333333458,
+              1763687.4999999842,
+              1496930.6666666474
+            ]
+          }
+        ],
+        "checksum": 2400064
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "VentiMath plain DOM inspection",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 19231.223518850893,
+          "vpmNs": 21193.894973070033,
+          "changePct": 10.205650474059969
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 17998.207999999977,
+          "vpmNs": 19343.749000000003,
+          "changePct": 7.4759720523289275
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 19193.705128205256,
+          "vpmNs": 19207.388560157793,
+          "changePct": 0.07129124815212773
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 19119.161844484654,
+          "vpmNs": 19371.04430379747,
+          "changePct": 1.3174346310870222
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 18401.62499999997,
+          "vpmNs": 20183.930944055846,
+          "changePct": 9.685589963146612
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 19018.75306479862,
+          "vpmNs": 19230.18826619964,
+          "changePct": 1.1117195784636325
+        }
+      ]
+    },
+    {
+      "case": "Highlighted form diagnostic",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 39309.61815561981,
+          "vpmNs": 30544.128242074952,
+          "changePct": -22.298588296746715
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 22264.18885448912,
+          "vpmNs": 21471.942724458313,
+          "changePct": -3.5583875757102423
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 20536.381663112945,
+          "vpmNs": 20815.963752665302,
+          "changePct": 1.3613989754316824
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 21296.221659918898,
+          "vpmNs": 21638.53744939271,
+          "changePct": 1.6074015144107667
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 20178.221627408973,
+          "vpmNs": 21406.852248394036,
+          "changePct": 6.088894470839579
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 21279.57549019604,
+          "vpmNs": 21203.104901960767,
+          "changePct": -0.35936143684117683
+        }
+      ]
+    },
+    {
+      "case": "Missing control by role and name",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 2057558.4000000162,
+          "vpmNs": 2115683.3000000007,
+          "changePct": 2.8249453332641394
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1605534.7499999849,
+          "vpmNs": 1685680.583333332,
+          "changePct": 4.991846693654445
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 1544395.8571428475,
+          "vpmNs": 1595892.8571428552,
+          "changePct": 3.334443029086964
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1562241.0714285676,
+          "vpmNs": 1546473.2142857136,
+          "changePct": -1.0093101142473082
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 1460577.3571428568,
+          "vpmNs": 1742883.9285714081,
+          "changePct": 19.32842310939231
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1556156.2499999963,
+          "vpmNs": 1669368.000000001,
+          "changePct": 7.275088860775059
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "VentiMath plain DOM inspection",
+      "upstream_ns": 19156,
+      "vpm_ns": 19357,
+      "change_pct": 4.4,
+      "upstream_first_pct": 5.1,
+      "vpm_first_pct": 4.4,
+      "process_range_pct": "10.2, 7.5, 0.1, 1.3",
+      "control_max_abs_pct": 9.7,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Highlighted form diagnostic",
+      "upstream_ns": 21780,
+      "vpm_ns": 21555,
+      "change_pct": -1.1,
+      "upstream_first_pct": -10.5,
+      "vpm_first_pct": -1,
+      "process_range_pct": "-22.3, -3.6, 1.4, 1.6",
+      "control_max_abs_pct": 6.1,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Missing control by role and name",
+      "upstream_ns": 1583888,
+      "vpm_ns": 1640787,
+      "change_pct": 3.1,
+      "upstream_first_pct": 3.1,
+      "vpm_first_pct": 2,
+      "process_range_pct": "2.8, 5.0, 3.3, -1.0",
+      "control_max_abs_pct": 19.3,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}
