@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "whatwg-mimetype",
+    "version": "5.0.0",
+    "repository": "https://github.com/jsdom/whatwg-mimetype",
+    "checked": "2026-12-21",
+    "npmIntegrity": "sha512-sXcNcHOC51uPGF0P/D4NVtrkjSU2fNsm9iog4ZvZJsL3rjoDAzXZhkm2MWt1y+PUdggKAYVoMAIYcs78wJ51Cw=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "MIMEType from whatwg-mimetype 4.0.0 and 5.0.0, excluding content sniffing."
+  },
+  "caller": {
+    "revision": "ea5973e968c6f2826f74eacffc45a1a5ba29ed82",
+    "scope": "jsdom 27.4.0 in the problem statement, print preview, contest person, trip and club homework tests."
+  },
+  "changes": [
+    "One constructor for both the default and named APIs.",
+    "Scan parameter delimiters once and defer mutable parameter storage until needed.",
+    "Validate writes and retain a case-insensitive parameter view during iteration."
+  ],
+  "references": [
+    "https://mimesniff.spec.whatwg.org/#parsing-a-mime-type",
+    "https://mimesniff.spec.whatwg.org/#serializing-a-mime-type",
+    "https://www.npmjs.com/package/whatwg-mimetype/v/5.0.0"
+  ]
+}

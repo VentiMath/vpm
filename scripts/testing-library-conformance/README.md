@@ -376,3 +376,24 @@ node scripts/testing-library-conformance/custom-names-contract.cjs
 bun scripts/testing-library-conformance/custom-names-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vis-potential-custom-element-name scripts/testing-library-conformance/custom-names-contract.cjs
 ```
+
+## MIME types
+
+The [contract](mimetype-contract.cjs) compares the same 14,800 inputs
+with each of whatwg-mimetype 4.0.0 and 5.0.0. It checks classification,
+parameter ordering, serialization and rejection. It then substitutes
+one constructor at both resolution sites and opens HTML, XHTML and SVG
+windows, rejects a PNG document and parses four data URLs.
+
+In an isolated site checkout at `ea5973e9`, both jsdom and data-urls
+resolved the same packed vwhatwg-mimetype. All 71 tests in ProblemStatement,
+PrintPreview, PersonView, MyDetailsSection and ClubHomeworkPage passed with
+the original dependencies and again with the replacement. The direct
+parser benchmarks compare against jsdom's 4.0.0. The SVG benchmark keeps
+the entire data-urls caller and compares against its 5.0.0 dependency.
+
+```sh
+node scripts/testing-library-conformance/mimetype-contract.cjs
+bun scripts/testing-library-conformance/mimetype-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vwhatwg-mimetype scripts/testing-library-conformance/mimetype-contract.cjs
+```
