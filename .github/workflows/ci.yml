@@ -147,6 +147,7 @@ jobs:
           NODE_ENV=development node scripts/mui-icons-material-conformance/contract.cjs
           node scripts/mui-icons-material-conformance/browser.cjs
           node scripts/mui-material-conformance/archives.cjs --icons
+      - run: npm --prefix scripts/debug-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/testing-library-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/testing-library-conformance/current ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/testing-library-conformance/leaves ci --ignore-scripts --no-audit --no-fund
@@ -198,6 +199,11 @@ jobs:
           node --test packages/vis-potential-custom-element-name/test/*.test.cjs
           node scripts/testing-library-conformance/custom-names-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vis-potential-custom-element-name scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vhas-flag on node
+        run: |
+          node --test packages/vhas-flag/test/*.test.cjs
+          node scripts/testing-library-conformance/has-flag-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vhas-flag scripts/testing-library-conformance/has-flag-contract.cjs
       - name: Site leaf vto-regex-range on node
         run: |
           node --test packages/vto-regex-range/test/*.test.cjs
@@ -1751,7 +1757,6 @@ jobs:
       - run: node scripts/mime-types-conformance/run.cjs
       - run: node scripts/ms-conformance/run.cjs --upstream
       - run: node scripts/ms-conformance/run.cjs
-      - run: npm --prefix scripts/debug-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/debug-conformance/run.cjs --upstream
       - run: node scripts/debug-conformance/run.cjs
       - run: node scripts/debug-conformance/browser.cjs
@@ -1865,6 +1870,7 @@ jobs:
           bun test packages/vmui-icons-material/test/*.test.cjs
           NODE_ENV=production bun scripts/mui-icons-material-conformance/contract.cjs
           NODE_ENV=development bun scripts/mui-icons-material-conformance/contract.cjs
+      - run: npm --prefix scripts/debug-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/testing-library-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/testing-library-conformance/current ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/testing-library-conformance/leaves ci --ignore-scripts --no-audit --no-fund
@@ -1907,6 +1913,10 @@ jobs:
         run: |
           bun test packages/vis-potential-custom-element-name/test/*.test.cjs
           bun scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vhas-flag on bun
+        run: |
+          bun test packages/vhas-flag/test/*.test.cjs
+          bun scripts/testing-library-conformance/has-flag-contract.cjs
       - name: Site leaf vto-regex-range on bun
         run: |
           bun test packages/vto-regex-range/test/*.test.cjs
@@ -3024,7 +3034,6 @@ jobs:
       - run: bun scripts/mime-types-conformance/run.cjs
       - run: bun scripts/ms-conformance/run.cjs --upstream
       - run: bun scripts/ms-conformance/run.cjs
-      - run: npm --prefix scripts/debug-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun scripts/debug-conformance/run.cjs --upstream
       - run: bun scripts/debug-conformance/run.cjs
       - run: bun scripts/send-conformance/run.cjs --upstream

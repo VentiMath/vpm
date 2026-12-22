@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "has-flag",
+    "version": "4.0.0",
+    "repository": "https://github.com/sindresorhus/has-flag",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "The function accepts a bare short flag, a long name or an already-prefixed token. It searches the given array or the current process arguments. The double-dash separator ends option processing. Combined short options and shell tokenization are outside scope."
+  },
+  "caller": {
+    "revision": "f5261facab34f1ced722e960b97909396392a9b9",
+    "scope": "The site uses sass-embedded 1.86.3. It gets the compiler alertColor default from supports-color 8.1.1, which checks CLI arguments with has-flag 4.0.0."
+  },
+  "changes": [
+    "One pass stops at the first match or option terminator. The default reads argv at call time. No CLI state is captured on import."
+  ],
+  "references": [
+    "https://github.com/sindresorhus/has-flag"
+  ]
+}
