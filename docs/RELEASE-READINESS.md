@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 21, 2026 the workspace has **328 package folders**. GitHub has
+As of December 21, 2026 the workspace has **329 package folders**. GitHub has
 **34 release families** with 76 published revisions and archives for **109 distinct
-package folders**. The other 219 folders have no published archive. Each family
+package folders**. The other 220 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -128,6 +128,7 @@ entries blurred those boundaries.
 | `vcss-escape` | [Published 1.5.1](INSTALLATION.md#test-assertions-and-css-identifiers). [CSS.escape comparisons](../scripts/testing-library-conformance#css-identifiers) cover Chrome and the Jest DOM form lookup. | Standalone option. The current site needs no direct pin after switching matchers. |
 | `vtesting-library-jest-dom` | [Published 8.0.0](INSTALLATION.md#test-assertions-and-css-identifiers). [Preload, matcher and archive checks](../scripts/testing-library-conformance#dom-assertions) cover the contest tests on Bun. | Switch the test preload and remove its obsolete type suppression. Verify the remaining site tests. Eight matchers are supported. |
 | `vxml-name-validator` | Unpublished. [jsdom 27.4.0 checks](../scripts/testing-library-conformance#xml-names) cover the site test preload and print windows. | Pin the transitive dependency for jsdom and the XML serializer when packaging the test environment. |
+| `vis-potential-custom-element-name` | Unpublished. [Registry and print preview checks](../scripts/testing-library-conformance#custom-element-names) exercise the installed jsdom caller. | Resolve jsdom’s transitive import to the VPM package when packaging the test environment. |
 | `varia-query` | Unpublished. The [Testing Library and Jest DOM comparisons](../scripts/testing-library-conformance#role-queries) cover 139 role property sets and all 112 current HTML descriptors. | Publish and scope to the test tooling. The [combined app comparison](../scripts/testing-library-conformance#ventimath-comparison) covers both installed versions. Other consumers may require additional role metadata. |
 | `vansi-styles` | Unpublished. [Testing Library's diagnostic formatter](../scripts/testing-library-conformance) uses this helper in frontend tests. The current and pinned palettes pass the packed comparison. | Publish and use with pretty-format 27.5.1. The site also installs older and newer copies for other tools. A blanket override is unverified. |
 | `vdom-accessibility-api` | Unpublished. [Verified](../scripts/dom-accessibility-api-conformance) role queries, names and descriptions in jsdom and Chrome for the frontend test path. | Check both Testing Library DOM and Jest DOM in a frozen site install before adopting. No direct production import is needed. |

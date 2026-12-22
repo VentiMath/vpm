@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "is-potential-custom-element-name",
+    "version": "1.0.1",
+    "repository": "https://github.com/mathiasbynens/is-potential-custom-element-name",
+    "checked": "2026-12-21",
+    "npmIntegrity": "sha512-bCYeRA2rVibKZd+s2625gGnGF/t7DSqDs4dP7CrLA1m7jKWz6pps0LpYLJN8Q64HtmPKJ1hrN3nzPNKFEKOUiQ=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "The complete potential custom element name predicate. The host registry owns reserved names and registration."
+  },
+  "caller": {
+    "revision": "0f2abd96db6e09f9ed0e09fbbb7c5d1dd0ff49da",
+    "scope": "jsdom 27.4.0 in the problem statement, print preview and contest PersonView tests."
+  },
+  "changes": [
+    "Track the required hyphen during the character scan, without a second pass over the prefix.",
+    "Validate ASCII code units using fixed storage and handle supplementary characters as single code points.",
+    "Provide typed CommonJS and ESM entry points."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/is-potential-custom-element-name/v/1.0.1",
+    "https://www.w3.org/TR/2016/WD-custom-elements-20161013/#prod-potentialcustomelementname"
+  ]
+}

@@ -191,6 +191,11 @@ jobs:
           node --test packages/vxml-name-validator/test/*.test.cjs
           node scripts/testing-library-conformance/xml-names-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vxml-name-validator scripts/testing-library-conformance/xml-names-contract.cjs
+      - name: Potential custom element names in jsdom on node
+        run: |
+          node --test packages/vis-potential-custom-element-name/test/*.test.cjs
+          node scripts/testing-library-conformance/custom-names-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vis-potential-custom-element-name scripts/testing-library-conformance/custom-names-contract.cjs
       - name: Testing Library role queries on node
         run: |
           node --test packages/varia-query/test/*.test.cjs
@@ -1774,6 +1779,10 @@ jobs:
         run: |
           bun test packages/vxml-name-validator/test/*.test.cjs
           bun scripts/testing-library-conformance/xml-names-contract.cjs
+      - name: Potential custom element names in jsdom on bun
+        run: |
+          bun test packages/vis-potential-custom-element-name/test/*.test.cjs
+          bun scripts/testing-library-conformance/custom-names-contract.cjs
       - name: Testing Library role queries on bun
         run: |
           bun test packages/varia-query/test/*.test.cjs

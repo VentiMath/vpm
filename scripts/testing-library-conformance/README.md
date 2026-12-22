@@ -346,3 +346,33 @@ node scripts/testing-library-conformance/xml-names-contract.cjs
 bun scripts/testing-library-conformance/xml-names-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vxml-name-validator scripts/testing-library-conformance/xml-names-contract.cjs
 ```
+
+## Custom element names
+
+jsdom 27.4.0 checks the potential custom element syntax during ordinary
+HTML element creation. Tracing the same 22 tests at `0f2abd96` counted 799
+calls. The most frequent inputs were `div`, `span`, `td`, `input` and `label`.
+The [benchmark](../../packages/vis-potential-custom-element-name/bench/results)
+uses these tags both directly and through jsdom. Separate cases cover
+candidate names and invalid input.
+
+The [contract](custom-names-contract.cjs) compares 3,380,759 inputs with
+is-potential-custom-element-name 1.0.1 on each runtime. It places every
+code point first, before a hyphen and after a hyphen. Other cases cover
+mixed four-character sequences and JavaScript string conversion.
+
+Two independent jsdom windows check registry isolation, upgrading a
+preexisting element, explicitly upgrading a detached element, unknown
+HTML elements and reserved names. The wrapper verifies that jsdom
+rejects all eight reserved names before calling the predicate.
+
+The same ProblemStatement, PrintPreview and PersonView tests passed
+with both packed VPM validators installed together in an isolated site
+copy. The check resolved both imports from jsdom's own directory. The
+site's dependency manifest and the test files were unchanged.
+
+```sh
+node scripts/testing-library-conformance/custom-names-contract.cjs
+bun scripts/testing-library-conformance/custom-names-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vis-potential-custom-element-name scripts/testing-library-conformance/custom-names-contract.cjs
+```
