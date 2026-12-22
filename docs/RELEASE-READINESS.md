@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 22, 2026 the workspace has **357 package folders**. GitHub has
+As of December 22, 2026 the workspace has **358 package folders**. GitHub has
 **34 release families** with 76 published revisions and archives for **109 distinct
-package folders**. The other 248 folders have no published archive. Each family
+package folders**. The other 249 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -137,6 +137,7 @@ entries blurred those boundaries.
 | `vw3c-xmlserializer` | Unpublished. [Checked with jsdom and VLX inline and display formula output.](../scripts/testing-library-conformance#xml-serialization) | Use together with vxmlchars in the frontend test environment. |
 | `vsaxes` | Unpublished. [XML event and SVG round trips](../scripts/testing-library-conformance#xml-events) | Pack with vxmlchars and check the jsdom parser in the site before adoption. |
 | `ventities` | Unpublished. [Character references and parse5](../scripts/testing-library-conformance#character-references) | Review normalized attribute output when moving from entities 6 and test both parse5 entry points. |
+| `vcsstools-css-tokenizer` | Unpublished. [CSS tokenization](../scripts/testing-library-conformance#css-tokenization) | Check the complete pinned style stack when adopting the tokenizer with the component parser. |
 | `vrequires-port` | Unpublished. [Default port decisions for URL parsing](../scripts/testing-library-conformance#requires-port) | Verify the packed dependency in its consuming build before switching the site. |
 | `vquerystringify` | Unpublished. [Flat query parsing and formatting for url-parse](../scripts/testing-library-conformance#querystringify) | Verify the packed dependency in its consuming build before switching the site. |
 | `vuniversalify` | Unpublished. [Callback and promise adapters for file and cookie utilities](../scripts/testing-library-conformance#universalify) | Verify the packed dependency in its consuming build before switching the site. |

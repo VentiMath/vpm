@@ -744,3 +744,19 @@ node scripts/testing-library-conformance/isobject-contract.cjs
 bun scripts/testing-library-conformance/isobject-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs visobject scripts/testing-library-conformance/isobject-contract.cjs
 ```
+
+## CSS tokenization
+
+The two control installations keep each version of the tokenizer with the corresponding CSS calculation and color packages. Combining a 4.0.0 tokenizer with the newer calculation library changes array stringification and can corrupt calc() output.
+
+The contract compares 35,000 generated inputs to 4.0.3 and the application's 4.0.0. There are 1,722 differences against the older control on inputs with supplementary characters. Each must match the current release and the older control must agree when a BMP character is substituted. Additional cases cover error spans, mutations and token predicates.
+
+In fresh processes the fixture bundles the CSS color engine with the tokenizer and parser as external modules. Counted calls verify that jsdom actually runs the candidate. The 18 observations cover the chart palette's computed custom property pattern, color conversions and sizing expressions. This uses synthetic styles without loading a private application checkout.
+
+```sh
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/css-app ci --ignore-scripts
+node scripts/testing-library-conformance/css-tokenizer-contract.cjs
+bun scripts/testing-library-conformance/css-tokenizer-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vcsstools-css-tokenizer scripts/testing-library-conformance/css-tokenizer-contract.cjs
+```

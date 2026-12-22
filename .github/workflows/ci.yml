@@ -294,6 +294,12 @@ jobs:
           node --test packages/ventities/test/*.test.cjs
           node scripts/testing-library-conformance/entities-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs ventities scripts/testing-library-conformance/entities-contract.cjs
+      - name: CSS tokenization for jsdom on node
+        run: |
+          npm --prefix scripts/testing-library-conformance/css-app ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vcsstools-css-tokenizer/test/*.test.cjs
+          node scripts/testing-library-conformance/css-tokenizer-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vcsstools-css-tokenizer scripts/testing-library-conformance/css-tokenizer-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2005,6 +2011,11 @@ jobs:
         run: |
           bun test packages/ventities/test/*.test.cjs
           bun scripts/testing-library-conformance/entities-contract.cjs
+      - name: CSS tokenization for jsdom on bun
+        run: |
+          npm --prefix scripts/testing-library-conformance/css-app ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vcsstools-css-tokenizer/test/*.test.cjs
+          bun scripts/testing-library-conformance/css-tokenizer-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

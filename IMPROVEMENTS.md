@@ -347,6 +347,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vw3c-xmlserializer](packages/vw3c-xmlserializer) | w3c-xmlserializer 5.0.0 | Walks deep subtrees iteratively, skips occupied namespace prefixes and rejects invalid XML attribute characters in strict mode. Uses vxmlchars for character rules. | [Caller checks](scripts/testing-library-conformance#xml-serialization), [measurements](packages/vw3c-xmlserializer/bench/results) |
 | [vsaxes](packages/vsaxes) | saxes 6.0.0 | Iterative namespace tracking and fragment resolution for jsdom with shared XML character checks. Standalone Node parsing costs more. | [Caller checks](scripts/testing-library-conformance#xml-events), [measurements](packages/vsaxes/bench/results) |
 | [ventities](packages/ventities) | entities 9.0.0, parse5 8.0 and 8.1 | One WHATWG reference table for streaming parse5 and whole-string HTML and XML decoding. Escapes angle brackets in attributes. | [Caller checks](scripts/testing-library-conformance#character-references), [measurements](packages/ventities/bench/results) |
+| [vcsstools-css-tokenizer](packages/vcsstools-css-tokenizer) | @csstools/css-tokenizer 4.0.3 and 4.0.0 | Preserves supplementary characters in CSS strings and prevents uppercase exponent-like units from changing a dimension into a number. | [Caller checks](scripts/testing-library-conformance#css-tokenization), [measurements](packages/vcsstools-css-tokenizer/bench/results) |
 | [vrequires-port](packages/vrequires-port) | requires-port 1.0.0 | Resolves URL port defaults with an explicit scheme table for the MSW cookie dependency. | [Caller checks](scripts/testing-library-conformance#requires-port), [measurements](packages/vrequires-port/bench/results) |
 | [vquerystringify](packages/vquerystringify) | querystringify 2.2.0 | Retains first-value query semantics and skips malformed fields independently in the url-parse caller. | [Caller checks](scripts/testing-library-conformance#querystringify), [measurements](packages/vquerystringify/bench/results) |
 | [vuniversalify](packages/vuniversalify) | universalify 2.0.1 | One receiver-preserving callback bridge for jsonfile and both installed adapter versions. | [Caller checks](scripts/testing-library-conformance#universalify), [measurements](packages/vuniversalify/bench/results) |
@@ -582,9 +583,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 253 Node runtime packages' public declarations compile
+recorded by the tests. All 254 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **357 packages**, including seven declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **358 packages**, including seven declaration-only packages and
 browser packages `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

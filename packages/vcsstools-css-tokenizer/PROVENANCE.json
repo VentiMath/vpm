@@ -1,0 +1,33 @@
+{
+  "upstream": {
+    "name": "@csstools/css-tokenizer",
+    "version": "4.0.3",
+    "repository": "https://github.com/csstools/postcss-plugins",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-gdkFe/Z4KU1q8Y5S3GYScXGcOnO56dgWwIs5+97Ij1VIKISItOIUlCXUq4VLbdnRclF+SSQ49sLsn3KeV111AA=="
+  },
+  "alsoCompared": {
+    "name": "@csstools/css-tokenizer",
+    "version": "4.0.0",
+    "repository": "https://github.com/csstools/postcss-plugins",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-QxULHAm7cNu72w97JUNCBFODFaXpbDg+dP8b/oWFAZ2MTRppA3U00Y2L1HqaS4J6yBqxwa/Y3nMBaxVKbB/NsA=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "CSS syntax tokens with UTF-16 source positions and decoded values for jsdom CSS calculations and color parsing."
+  },
+  "caller": {
+    "revision": "9db99d166ddd0aa7fdadbab2a3c8942f324f742b",
+    "scope": "VentiMath creates a jsdom window in its site test setup. The style implementation resolves CSS values using @asamuzakjp/css-color, @csstools/css-calc and @csstools/css-color-parser."
+  },
+  "changes": [
+    "Tracks original source slices separately from decoded CSS values.",
+    "Protects exponent-like units when serializing edited dimensions."
+  ],
+  "references": [
+    "https://www.w3.org/TR/css-syntax-3/",
+    "https://www.w3.org/TR/cssom-1/"
+  ]
+}
