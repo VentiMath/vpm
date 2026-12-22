@@ -201,3 +201,45 @@ node scripts/testing-library-conformance/strip-contract.cjs
 bun scripts/testing-library-conformance/strip-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vstrip-indent scripts/testing-library-conformance/strip-contract.cjs
 ```
+
+## Reindenting diagnostics
+
+This check swaps only redent in the Jest DOM bundle. The formatter's own
+bundle contains exactly four VPM modules. `vredent` combines `vstrip-indent`
+and `vindent-string`, with `vmin-indent` providing the margin measurement.
+
+The fixtures compare 22,176 calls with both redent 3.0.0 and 4.0.0. Separate
+regression cases demonstrate that those versions can add spaces between
+CR and LF when indenting empty lines, and lose a literal `$&` prefix. The
+replacement preserves both. All six matcher diagnostics agree with the
+unchanged library when using standalone matcher utilities.
+
+The [measurements](../../packages/vredent/bench/results) include the original
+Jest DOM attribute matcher reporting a wrong URL. Direct cases for all three
+packages cycle through four values, with input generation and verification
+outside the timed loop.
+
+```sh
+node scripts/testing-library-conformance/redent-contract.cjs
+bun scripts/testing-library-conformance/redent-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vredent scripts/testing-library-conformance/redent-contract.cjs
+```
+
+### Contest links and Bun
+
+In a temporary checkout of VentiMath at `dbce347b` the five PersonView tests
+passed on the original lockfile and again with the four packed VPM modules.
+Bun resolved all four from the corresponding importing modules. A separate
+probe deliberately supplied an incorrect result URL and a missing title.
+
+On Bun 1.4.4, Jest DOM 6.9.1 passes `this.utils.stringify` to a helper as a
+detached function. Both installations reported `Expected this to be instanceof
+ExpectMatcherUtils` before calling redent. Binding the matcher utilities to
+their owner in the probe restored both URLs and the missing title in the
+diagnostics. The baseline and VPM strings then matched byte for byte.
+The VPM indentation packages do not patch the caller.
+
+Run the [standalone reproduction](probes/bun-attribute.test.cjs) with
+`bun test ./scripts/testing-library-conformance/probes/bun-attribute.test.cjs`.
+It checks equivalent native behavior and requires readable diagnostics with
+bound utilities. The check also allows a future Bun or Jest DOM fix.

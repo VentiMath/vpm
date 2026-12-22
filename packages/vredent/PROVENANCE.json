@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "redent",
+    "version": "4.0.0",
+    "repository": "https://github.com/sindresorhus/redent",
+    "checked": "2026-12-21"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "The redent 4.0.0 callable with the CommonJS API used by Jest DOM 6.9.1 via redent 3.0.0."
+  },
+  "caller": {
+    "revision": "dbce347b9ad8dc4a6d088e45ab65944df0ea8d09",
+    "scope": "Jest DOM 6.9.1 formats matcher messages for contest links via redent 3.0.0, strip-indent 3.0.0, min-indent 1.0.1 and indent-string 4.0.0."
+  },
+  "changes": [
+    "Use VPM for both removing the common margin and adding prefixes.",
+    "Keep CRLF together when including empty lines.",
+    "Insert dollar prefixes literally and validate repeat counts."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/redent/v/4.0.0",
+    "https://www.npmjs.com/package/redent/v/3.0.0"
+  ]
+}

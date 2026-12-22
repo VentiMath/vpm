@@ -30,6 +30,7 @@ try {
   const edges = {
     "vpretty-format": ["vansi-styles"],
     "vstrip-indent": ["vmin-indent"],
+    vredent: ["vstrip-indent", "vindent-string"],
   };
   const inputs = new Set();
   function visit(pkg) {
