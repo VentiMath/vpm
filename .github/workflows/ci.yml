@@ -197,6 +197,11 @@ jobs:
           node --test packages/vis-potential-custom-element-name/test/*.test.cjs
           node scripts/testing-library-conformance/custom-names-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vis-potential-custom-element-name scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vuniversalify on node
+        run: |
+          node --test packages/vuniversalify/test/*.test.cjs
+          node scripts/testing-library-conformance/universalify-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vuniversalify scripts/testing-library-conformance/universalify-contract.cjs
       - name: Site leaf vquerystringify on node
         run: |
           node --test packages/vquerystringify/test/*.test.cjs
@@ -1835,6 +1840,10 @@ jobs:
         run: |
           bun test packages/vis-potential-custom-element-name/test/*.test.cjs
           bun scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vuniversalify on bun
+        run: |
+          bun test packages/vuniversalify/test/*.test.cjs
+          bun scripts/testing-library-conformance/universalify-contract.cjs
       - name: Site leaf vquerystringify on bun
         run: |
           bun test packages/vquerystringify/test/*.test.cjs

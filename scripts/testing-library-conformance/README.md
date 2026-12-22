@@ -584,3 +584,13 @@ node scripts/testing-library-conformance/querystringify-contract.cjs
 bun scripts/testing-library-conformance/querystringify-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vquerystringify scripts/testing-library-conformance/querystringify-contract.cjs
 ```
+
+## universalify
+
+Capacitor uses fs-extra and jsonfile for project files. MSW also carries the older adapter under tough-cookie. Compare receiver state, names and callback payloads with 2.0.1 and 0.2.0. Substitute the adapter under jsonfile for an actual write, promise and callback reads and a missing file.
+
+```sh
+node scripts/testing-library-conformance/universalify-contract.cjs
+bun scripts/testing-library-conformance/universalify-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vuniversalify scripts/testing-library-conformance/universalify-contract.cjs
+```

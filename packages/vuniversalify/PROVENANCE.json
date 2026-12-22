@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "universalify",
+    "version": "2.0.1",
+    "repository": "https://github.com/RyanZim/universalify",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-gptHNQghINnc/vTGIk0SOFGFNXw7JVrlRUtConJRlvaw6DuX0wO5Jeko9sWrMBhh+PsYAZ7oXAiOnf/UKogyiw=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "fromCallback wraps a Node-style error-first operation. fromPromise exposes an optional callback without changing the promise returned to promise callers. Both preserve the receiver and the function name. Only the first success value is used."
+  },
+  "caller": {
+    "revision": "f5261facab34f1ced722e960b97909396392a9b9",
+    "scope": "Capacitor uses fs-extra and jsonfile for project files. MSW also carries the older adapter under tough-cookie."
+  },
+  "changes": [
+    "The final function argument selects callback mode. Synchronous exceptions from the promised operation propagate directly. Nonstandard multi-value callbacks and cancellation are outside scope."
+  ],
+  "references": [
+    "https://github.com/RyanZim/universalify"
+  ]
+}
