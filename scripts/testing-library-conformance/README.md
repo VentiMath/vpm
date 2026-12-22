@@ -554,3 +554,13 @@ node scripts/testing-library-conformance/saxes-contract.cjs
 bun scripts/testing-library-conformance/saxes-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vsaxes scripts/testing-library-conformance/saxes-contract.cjs
 ```
+
+## Character references
+
+Compare all 2,231 WHATWG keys, ambiguous prefixes, split input, numeric error callbacks and XML versus HTML behavior against entities 9. Bundle parse5 with each implementation to check DOM serialization and diagnostic codes. The older parse5 8.0 caller uses the EntityDecoder selector interface. Its entities 6 serializer left angle brackets literal in attributes.
+
+```sh
+node scripts/testing-library-conformance/entities-contract.cjs
+bun scripts/testing-library-conformance/entities-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs ventities scripts/testing-library-conformance/entities-contract.cjs
+```

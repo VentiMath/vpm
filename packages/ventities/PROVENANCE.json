@@ -1,0 +1,31 @@
+{
+  "upstream": {
+    "name": "entities",
+    "version": "9.0.0",
+    "repository": "https://github.com/fb55/entities",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "HTML and XML reference decoding, streaming callbacks and serializer escaping for parse5 8.0 and 8.1, plus markdown-it decoding."
+  },
+  "caller": {
+    "revision": "f5261facab34f1ced722e960b97909396392a9b9",
+    "scope": "parse5 8.0.0 via jsdom 27.4.0 in site tests, plus the markdown-it and SVG tools that decode HTML or XML references."
+  },
+  "changes": [
+    "WHATWG data drives bounded named-reference lookahead without generated decoder code.",
+    "Supports both parse5 decoder interfaces. Uses current angle bracket escaping for attributes."
+  ],
+  "references": [
+    "https://html.spec.whatwg.org/entities.json",
+    "https://html.spec.whatwg.org/multipage/parsing.html#character-reference-state"
+  ],
+  "data": {
+    "source": "https://html.spec.whatwg.org/entities.json",
+    "sha256": "d741d877ac77c4194c4ad526b5b4a19aef8dfe411ab840a466891cdbb9f362e6",
+    "projection": "Keys without leading ampersands mapped to characters, sorted by name"
+  }
+}
