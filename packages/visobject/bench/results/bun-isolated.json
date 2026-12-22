@@ -1,0 +1,1052 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-22T12:22:05.120Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/testing-library-conformance/leaves/package-lock.json": "9a27ff20063435551f54b9f2991910aad5226a07fffc4f569f21e2cb2d80e549",
+    "PROVENANCE.json": "9de12098b514e92698ec92c844ce9e58346e286bcae6001eca8da2effa6e6c81",
+    "bench/compare.cjs": "fc74d7acd98877e5ac8669762af255349acf4b3c9517c85688a93726217a7a17",
+    "index.cjs": "6026f71b6f33f2f595d208ea6cb5a3c3185be6634fac78dbd426927e0bbabcb8",
+    "package.json": "771ac5728373755fd59f22a5940451361176c6ae67b56a235cf87581487a47ec"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 24050,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Configuration values",
+            "iterations": 1000000,
+            "samples": [
+              2.8987920000000145,
+              2.9092079999999783,
+              2.875708000000003,
+              2.7826670000000036,
+              2.9194169999999815,
+              2.9022500000000093,
+              2.9259580000000085,
+              2.835000000000008,
+              2.7977089999999976,
+              2.7947079999999858,
+              2.903333000000004,
+              2.8756670000000213
+            ]
+          },
+          {
+            "case": "Nested objects",
+            "iterations": 1000000,
+            "samples": [
+              5.255875000000003,
+              5.359291999999982,
+              5.362541999999962,
+              5.3237080000000105,
+              5.3018749999999955,
+              5.315332999999953,
+              5.2612080000000105,
+              5.393624999999986,
+              5.294791999999973,
+              5.324083999999971,
+              5.317583000000013,
+              5.264749999999992
+            ]
+          }
+        ],
+        "checksum": 2021863
+      },
+      "vpm": {
+        "pid": 24053,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Configuration values",
+            "iterations": 1000000,
+            "samples": [
+              2.417874999999981,
+              2.4282499999999914,
+              2.468541999999985,
+              2.5308339999999987,
+              2.4234999999999904,
+              2.4221670000000017,
+              2.47075000000001,
+              2.544792000000001,
+              2.4767499999999814,
+              2.4287080000000003,
+              2.4565419999999847,
+              2.466625000000022
+            ]
+          },
+          {
+            "case": "Nested objects",
+            "iterations": 1000000,
+            "samples": [
+              5.301124999999956,
+              5.322249999999997,
+              5.291583000000003,
+              5.2540839999999776,
+              5.010458999999969,
+              4.910209000000009,
+              5.0971250000000055,
+              5.04200000000003,
+              5.254166999999995,
+              5.096958000000029,
+              5.024000000000001,
+              5.0257499999999595
+            ]
+          }
+        ],
+        "checksum": 5360
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 24056,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Configuration values",
+            "iterations": 1000000,
+            "samples": [
+              2.4388329999999883,
+              2.409290999999996,
+              2.403500000000008,
+              2.4641249999999957,
+              2.4258749999999907,
+              2.4320419999999956,
+              2.4478329999999744,
+              2.483875000000012,
+              2.4713339999999846,
+              2.5879580000000146,
+              2.9873750000000143,
+              3.3590839999999957
+            ]
+          },
+          {
+            "case": "Nested objects",
+            "iterations": 1000000,
+            "samples": [
+              5.558249999999987,
+              5.234833000000037,
+              5.073874999999987,
+              5.172665999999992,
+              5.059083000000044,
+              5.267333000000008,
+              5.753750000000025,
+              12.575207999999975,
+              5.1283750000000055,
+              5.123917000000006,
+              5.422665999999992,
+              6.202249999999992
+            ]
+          }
+        ],
+        "checksum": 255024
+      },
+      "upstream": {
+        "pid": 24092,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Configuration values",
+            "iterations": 1000000,
+            "samples": [
+              2.931166999999988,
+              2.899834000000027,
+              3.400999999999982,
+              2.9651250000000005,
+              2.8689170000000104,
+              2.9262500000000102,
+              2.9909999999999854,
+              3.38304100000002,
+              3.022790999999984,
+              2.9871250000000202,
+              3.6149999999999802,
+              2.858415999999977
+            ]
+          },
+          {
+            "case": "Nested objects",
+            "iterations": 1000000,
+            "samples": [
+              5.410624999999982,
+              5.398000000000025,
+              5.304666999999995,
+              5.321208000000013,
+              5.410542000000021,
+              5.463333999999975,
+              5.346833000000004,
+              13.787832999999978,
+              32.999915999999985,
+              8.113583000000006,
+              6.506833000000029,
+              7.108124999999973
+            ]
+          }
+        ],
+        "checksum": 4783
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 24097,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Configuration values",
+            "iterations": 1000000,
+            "samples": [
+              3.676042000000024,
+              3.7123339999999985,
+              2.9477080000000058,
+              3.7322079999999858,
+              3.576833000000022,
+              2.923249999999996,
+              3.878332999999998,
+              2.914791999999977,
+              2.9505829999999946,
+              2.9132920000000126,
+              2.974915999999979,
+              2.891333000000003
+            ]
+          },
+          {
+            "case": "Nested objects",
+            "iterations": 1000000,
+            "samples": [
+              5.4162919999999986,
+              5.587625000000003,
+              5.293375000000026,
+              5.285582999999974,
+              5.29079200000001,
+              5.289249999999981,
+              9.380207999999982,
+              6.786459000000036,
+              5.284541999999988,
+              11.694792000000007,
+              23.73479199999997,
+              11.793124999999975
+            ]
+          }
+        ],
+        "checksum": 205327
+      },
+      "vpm": {
+        "pid": 24103,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Configuration values",
+            "iterations": 1000000,
+            "samples": [
+              2.364458000000013,
+              2.415957999999989,
+              2.428083999999984,
+              2.427125000000018,
+              2.4299999999999784,
+              2.4023329999999987,
+              2.405541999999997,
+              2.406166999999982,
+              2.4864159999999913,
+              2.430666000000002,
+              2.4119160000000193,
+              2.5600000000000023
+            ]
+          },
+          {
+            "case": "Nested objects",
+            "iterations": 1000000,
+            "samples": [
+              5.024000000000001,
+              5.105791999999951,
+              4.988083000000017,
+              5.270332999999994,
+              4.990332999999965,
+              6.936416000000008,
+              4.961500000000001,
+              5.005917000000011,
+              5.442624999999964,
+              5.599290999999994,
+              4.968124999999986,
+              4.956542000000013
+            ]
+          }
+        ],
+        "checksum": 5263
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 24115,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Configuration values",
+            "iterations": 1000000,
+            "samples": [
+              2.4698329999999937,
+              2.5097920000000045,
+              2.948915999999997,
+              4.141541999999987,
+              3.1150419999999883,
+              2.5842499999999973,
+              2.8082080000000076,
+              2.9899580000000014,
+              2.417167000000006,
+              2.4265840000000196,
+              2.418042000000014,
+              2.4107079999999996
+            ]
+          },
+          {
+            "case": "Nested objects",
+            "iterations": 962208,
+            "samples": [
+              16.474088762512874,
+              6.273288104027391,
+              9.939941260101733,
+              5.273331753633271,
+              5.91859140643185,
+              6.942149722305326,
+              6.624303684858117,
+              7.658687102996406,
+              6.380593385213998,
+              7.768633185340418,
+              6.521372717749134,
+              4.992207506069367
+            ]
+          }
+        ],
+        "checksum": 186399
+      },
+      "upstream": {
+        "pid": 24122,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Configuration values",
+            "iterations": 1000000,
+            "samples": [
+              3.4914170000000126,
+              2.8801249999999925,
+              3.017707999999999,
+              2.938541999999984,
+              2.921625000000006,
+              3.194333999999998,
+              2.8717910000000018,
+              3.0962499999999977,
+              2.9188749999999857,
+              2.865375,
+              2.9216670000000136,
+              3.032624999999996
+            ]
+          },
+          {
+            "case": "Nested objects",
+            "iterations": 962208,
+            "samples": [
+              5.306544946622762,
+              5.339845438824022,
+              5.297884656955669,
+              5.603518158236059,
+              5.538953116166174,
+              5.596243223918318,
+              5.619844150121405,
+              5.334865226645357,
+              5.3613667730885615,
+              5.324646022481644,
+              5.350324462070565,
+              5.492098382054597
+            ]
+          }
+        ],
+        "checksum": 5040
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 24128,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Configuration values",
+            "iterations": 1000000,
+            "samples": [
+              12.655750000000012,
+              4.780750000000012,
+              4.617499999999978,
+              3.295125000000013,
+              2.926042000000024,
+              3.797458000000006,
+              5.798417000000001,
+              4.978250000000003,
+              3.078292000000033,
+              4.359209000000021,
+              2.927667000000042,
+              3.4556670000000054
+            ]
+          },
+          {
+            "case": "Nested objects",
+            "iterations": 1000000,
+            "samples": [
+              6.251791000000026,
+              9.858999999999982,
+              5.315249999999992,
+              5.317165999999986,
+              5.804957999999999,
+              5.285875000000033,
+              5.726583000000005,
+              8.106875000000002,
+              8.913667000000032,
+              5.2830000000000155,
+              6.0981669999999895,
+              5.326333000000091
+            ]
+          }
+        ],
+        "checksum": 133584
+      },
+      "vpm": {
+        "pid": 24145,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Configuration values",
+            "iterations": 1000000,
+            "samples": [
+              3.195666999999986,
+              3.2980830000000196,
+              3.202416999999997,
+              3.2041670000000124,
+              3.1958339999999907,
+              3.193458000000021,
+              3.193125000000009,
+              3.227291000000008,
+              3.2050000000000125,
+              3.2057499999999948,
+              3.2983329999999853,
+              3.1980000000000075
+            ]
+          },
+          {
+            "case": "Nested objects",
+            "iterations": 1000000,
+            "samples": [
+              6.356249999999989,
+              5.478125000000034,
+              5.320791999999983,
+              8.923416000000032,
+              6.131792000000019,
+              7.0142079999999964,
+              5.803041000000007,
+              7.736166000000026,
+              5.395042000000046,
+              5.40629100000001,
+              5.310374999999965,
+              5.3292920000000095
+            ]
+          }
+        ],
+        "checksum": 4784
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 24161,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Configuration values",
+            "iterations": 1000000,
+            "samples": [
+              6.333540999999998,
+              5.202042000000006,
+              5.317874999999987,
+              8.501625000000018,
+              3.1329999999999814,
+              2.8819999999999766,
+              2.873124999999959,
+              2.8980409999999783,
+              2.8935839999999757,
+              2.8769169999999917,
+              3.8204579999999737,
+              3.2772919999999885
+            ]
+          },
+          {
+            "case": "Nested objects",
+            "iterations": 1000000,
+            "samples": [
+              5.343415999999991,
+              5.334249999999997,
+              5.417750000000012,
+              5.499416999999994,
+              5.289083000000005,
+              5.295292000000018,
+              5.267750000000035,
+              5.331125000000043,
+              5.307667000000038,
+              5.655334000000039,
+              5.403082999999981,
+              5.33479200000005
+            ]
+          }
+        ],
+        "checksum": 224463
+      },
+      "upstream": {
+        "pid": 24173,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Configuration values",
+            "iterations": 1000000,
+            "samples": [
+              3.0982919999999865,
+              2.899916000000019,
+              2.9398330000000215,
+              3.342208999999997,
+              2.9080840000000023,
+              2.8962910000000193,
+              2.9092500000000143,
+              3.8569579999999917,
+              2.8898750000000177,
+              2.8726669999999785,
+              2.871040999999991,
+              2.8842089999999985
+            ]
+          },
+          {
+            "case": "Nested objects",
+            "iterations": 1000000,
+            "samples": [
+              12.694541000000015,
+              9.192625000000021,
+              8.42983300000003,
+              5.916832999999997,
+              8.74516699999998,
+              5.910832999999968,
+              6.170500000000004,
+              8.344375000000014,
+              5.383624999999995,
+              5.476750000000038,
+              5.476583000000005,
+              5.413875000000019
+            ]
+          }
+        ],
+        "checksum": 4240
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Configuration values",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 2.8872500000000088,
+          "vpmNs": 2.4615835000000033,
+          "changePct": -14.74297341761206
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 2.9761250000000103,
+          "vpmNs": 2.455978999999985,
+          "changePct": -17.477290100383
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 2.962749499999987,
+          "vpmNs": 2.4215415000000036,
+          "changePct": -18.267086029378643
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 2.930104499999999,
+          "vpmNs": 2.547021000000001,
+          "changePct": -13.074055891180603
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 4.078333500000014,
+          "vpmNs": 3.2032920000000047,
+          "changePct": -21.455859360202055
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 2.9040000000000106,
+          "vpmNs": 3.205145999999985,
+          "changePct": 10.370041322313138
+        }
+      ]
+    },
+    {
+      "case": "Nested objects",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 5.316457999999983,
+          "vpmNs": 5.097041500000017,
+          "changePct": -4.127118092533911
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 5.436979499999978,
+          "vpmNs": 5.251083000000023,
+          "changePct": -3.419113498587889
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 5.501958500000001,
+          "vpmNs": 5.014958500000006,
+          "changePct": -8.851393553768073
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 5.355845617579563,
+          "vpmNs": 6.572838201303625,
+          "changePct": 22.722697228790743
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 5.765770500000002,
+          "vpmNs": 5.640583000000021,
+          "changePct": -2.171218920350393
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 6.0436665000000005,
+          "vpmNs": 5.334521000000024,
+          "changePct": -11.733696755106804
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Configuration values",
+      "upstream_ns": 3,
+      "vpm_ns": 2,
+      "change_pct": -16.1,
+      "upstream_first_pct": -16.5,
+      "vpm_first_pct": -15.3,
+      "process_range_pct": "-14.7, -17.5, -18.3, -13.1",
+      "control_max_abs_pct": 21.5,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Nested objects",
+      "upstream_ns": 5,
+      "vpm_ns": 5,
+      "change_pct": -3.8,
+      "upstream_first_pct": -6.5,
+      "vpm_first_pct": 9.7,
+      "process_range_pct": "-4.1, -3.4, -8.9, 22.7",
+      "control_max_abs_pct": 11.7,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}

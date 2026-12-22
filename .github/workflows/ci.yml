@@ -199,6 +199,11 @@ jobs:
           node --test packages/vis-potential-custom-element-name/test/*.test.cjs
           node scripts/testing-library-conformance/custom-names-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vis-potential-custom-element-name scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf visobject on node
+        run: |
+          node --test packages/visobject/test/*.test.cjs
+          node scripts/testing-library-conformance/isobject-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs visobject scripts/testing-library-conformance/isobject-contract.cjs
       - name: Site leaf vhas-flag on node
         run: |
           node --test packages/vhas-flag/test/*.test.cjs
@@ -1913,6 +1918,10 @@ jobs:
         run: |
           bun test packages/vis-potential-custom-element-name/test/*.test.cjs
           bun scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf visobject on bun
+        run: |
+          bun test packages/visobject/test/*.test.cjs
+          bun scripts/testing-library-conformance/isobject-contract.cjs
       - name: Site leaf vhas-flag on bun
         run: |
           bun test packages/vhas-flag/test/*.test.cjs

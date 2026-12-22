@@ -734,3 +734,13 @@ node scripts/testing-library-conformance/has-flag-contract.cjs
 bun scripts/testing-library-conformance/has-flag-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vhas-flag scripts/testing-library-conformance/has-flag-contract.cjs
 ```
+
+## isobject
+
+The Astryx CLI includes jscodeshift and Babel register. Their clone-deep dependency uses is-plain-object, which first checks candidates with isobject. Check primitive, null-prototype, collection and tagged inputs against 3.0.1. Reload is-plain-object 2.0.4 with both predicates and compare all 24 decisions.
+
+```sh
+node scripts/testing-library-conformance/isobject-contract.cjs
+bun scripts/testing-library-conformance/isobject-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs visobject scripts/testing-library-conformance/isobject-contract.cjs
+```

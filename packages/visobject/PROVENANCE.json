@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "isobject",
+    "version": "3.0.1",
+    "repository": "https://github.com/jonschlinkert/isobject",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-WhB9zCku7EGTj/HQQRz5aUQEUeoQZH2bWcltRErOpymJ4boYE6wL9Tbr23krRPSZ+C5zqNSrSw+Cc7sZZ4b7vg=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "The predicate accepts object values other than null and arrays. Dates, typed arrays, maps and class instances pass this first check. The higher-level caller decides whether an object is plain and how to clone it."
+  },
+  "caller": {
+    "revision": "f5261facab34f1ced722e960b97909396392a9b9",
+    "scope": "The Astryx CLI includes jscodeshift and Babel register. Their clone-deep dependency uses is-plain-object, which first checks candidates with isobject."
+  },
+  "changes": [
+    "Array.isArray handles arrays created in another realm without inspecting caller properties or relying on a constructor. The function is also exposed as a TypeScript type guard."
+  ],
+  "references": [
+    "https://github.com/jonschlinkert/isobject"
+  ]
+}
