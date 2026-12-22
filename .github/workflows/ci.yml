@@ -795,6 +795,12 @@ jobs:
           node --test packages/vkleur/test/*.test.cjs
           node scripts/env-paths-conformance/kleur-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vkleur scripts/env-paths-conformance/kleur-contract.cjs
+      - name: Capacitor home paths on node
+        run: |
+          npm --prefix scripts/env-paths-conformance/current ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vuntildify/test/*.test.cjs
+          node scripts/env-paths-conformance/untildify-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vuntildify scripts/env-paths-conformance/untildify-contract.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -2267,6 +2273,11 @@ jobs:
         run: |
           bun test packages/vkleur/test/*.test.cjs
           bun scripts/env-paths-conformance/kleur-contract.cjs
+      - name: Capacitor home paths on bun
+        run: |
+          npm --prefix scripts/env-paths-conformance/current ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vuntildify/test/*.test.cjs
+          bun scripts/env-paths-conformance/untildify-contract.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs

@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 22, 2026 the workspace has **356 package folders**. GitHub has
+As of December 22, 2026 the workspace has **357 package folders**. GitHub has
 **34 release families** with 76 published revisions and archives for **109 distinct
-package folders**. The other 247 folders have no published archive. Each family
+package folders**. The other 248 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -156,6 +156,7 @@ entries blurred those boundaries.
 | `vhas-flag` | Unpublished. [Exact command-line flag checks for Sass color selection](../scripts/testing-library-conformance#has-flag) | Verify the packed dependency in its consuming build before switching the site. |
 | `visobject` | Unpublished. [Non-array object checks for nested configuration cloning](../scripts/testing-library-conformance#isobject) | Verify the packed dependency in its consuming build before switching the site. |
 | `vkleur` | Unpublished. [Capacitor terminal colors](../scripts/env-paths-conformance#capacitor-terminal-colors) | Check both the CLI and nested prompts resolution when adopting. |
+| `vuntildify` | Unpublished. [Capacitor home paths](../scripts/env-paths-conformance#capacitor-home-paths) | Account for newly expanded current-user names when replacing the Ionic 4.0.0 dependency. |
 | `varia-query` | Unpublished. The [Testing Library and Jest DOM comparisons](../scripts/testing-library-conformance#role-queries) cover 139 role property sets and all 112 current HTML descriptors. | Publish and scope to the test tooling. The [combined app comparison](../scripts/testing-library-conformance#ventimath-comparison) covers both installed versions. Other consumers may require additional role metadata. |
 | `vansi-styles` | Unpublished. [Testing Library's diagnostic formatter](../scripts/testing-library-conformance) uses this helper in frontend tests. The current and pinned palettes pass the packed comparison. | Publish and use with pretty-format 27.5.1. The site also installs older and newer copies for other tools. A blanket override is unverified. |
 | `vdom-accessibility-api` | Unpublished. [Verified](../scripts/dom-accessibility-api-conformance) role queries, names and descriptions in jsdom and Chrome for the frontend test path. | Check both Testing Library DOM and Jest DOM in a frozen site install before adopting. No direct production import is needed. |

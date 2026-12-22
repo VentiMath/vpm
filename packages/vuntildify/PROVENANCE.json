@@ -1,0 +1,33 @@
+{
+  "upstream": {
+    "name": "untildify",
+    "version": "6.0.0",
+    "repository": "https://github.com/sindresorhus/untildify",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-sA2YTBvW2F463GvSbiZtso+dpuQV+B7xX9saX30SGrR5Fyx4AUcvA/zN+ShAkABKUKVyDaHECsJrHv5ToTuHsQ=="
+  },
+  "alsoCompared": {
+    "name": "untildify",
+    "version": "4.0.0",
+    "repository": "https://github.com/sindresorhus/untildify",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-KK8xQ1mkzZeg9inewmFVDNkg3l5LUhoq9kN6iWYB/CC9YMG8HA+c1Q8HwDe6dEX7kErrEVNVBO3fWsVq5iDgtw=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Expand tilde and current-account paths while preserving the remainder of the string. Compare version 6 behavior with the installed version 4."
+  },
+  "caller": {
+    "revision": "9db99d166ddd0aa7fdadbab2a3c8942f324f742b",
+    "scope": "VentiMath runs Capacitor 8.2.0 to sync iOS and Android. Its checkWebDir uses @ionic/utils-terminal 2.3.5, which formats paths with untildify 4.0.0."
+  },
+  "changes": [
+    "Look up the current username only for named paths. Preserve literal names when no account entry is available.",
+    "Support both path separators without interpreting other shell syntax.",
+    "Preserve the complete suffix after a named account. The 6.0.0 control truncates it at a line terminator."
+  ],
+  "references": [
+    "https://github.com/sindresorhus/untildify"
+  ]
+}

@@ -44,3 +44,20 @@ node scripts/env-paths-conformance/kleur-contract.cjs
 bun scripts/env-paths-conformance/kleur-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vkleur scripts/env-paths-conformance/kleur-contract.cjs
 ```
+
+## Capacitor home paths
+
+Compare the installed untildify 4.0.0 under Ionic with 6.0.0 in a separate fixture. There are 803 shared results and 61 current-account expansions on the recorded machine. The number depends on the local username. Eight additional cases show the 6.0.0 control truncating a named path at a line terminator. VPM preserves the entire suffix.
+
+The test covers account lookup failure and simulated home directory values, then runs the Capacitor build directory checks with the path helper alone and, in the workspace, together with vkleur. No device or mobile project is modified.
+
+```sh
+npm --prefix scripts/env-paths-conformance ci --ignore-scripts
+npm --prefix scripts/env-paths-conformance/current ci --ignore-scripts
+```
+
+```sh
+node scripts/env-paths-conformance/untildify-contract.cjs
+bun scripts/env-paths-conformance/untildify-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vuntildify scripts/env-paths-conformance/untildify-contract.cjs
+```
