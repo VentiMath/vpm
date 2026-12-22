@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "@testing-library/jest-dom",
+    "version": "8.0.0",
+    "repository": "https://github.com/testing-library/jest-dom",
+    "checked": "2026-12-21"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Eight DOM matchers covering link attributes, text, classes, containment, document membership, emptiness, focus and form values. Root registration and explicit matcher imports."
+  },
+  "caller": {
+    "revision": "0f2abd96db6e09f9ed0e09fbbb7c5d1dd0ff49da",
+    "scope": "The site test preload and all three contest person link checks using toHaveAttribute on Bun with jsdom."
+  },
+  "changes": [
+    "Read the literal attribute once and defer output formatting until a failure.",
+    "Preserve the Bun formatter receiver for both positive and negated failures.",
+    "Group form controls by their literal names without interpolating selectors."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@testing-library/jest-dom/v/8.0.0",
+    "https://www.npmjs.com/package/@testing-library/jest-dom/v/6.9.1"
+  ]
+}

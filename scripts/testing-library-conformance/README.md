@@ -262,3 +262,38 @@ node scripts/testing-library-conformance/leaf-archives.cjs vcss-escape scripts/t
 
 The [benchmarks](../../packages/vcss-escape/bench/results) include the original
 Jest DOM form matcher and direct calls on three groups of identifiers.
+
+## DOM assertions
+
+VentiMath at `0f2abd96` registers Jest DOM 6.9.1 in its test preload.
+The three matcher calls in PersonView check a relative winner URL, an
+external source URL and a person URL. An isolated copy passed all five tests
+with either dependency. With the packed VPM dependency chain installed,
+the original module removed, and its import and obsolete TypeScript
+suppression replaced by `await import("vtesting-library-jest-dom")`,
+the site's typecheck also passed.
+
+The original preload lost the expected and received values on Bun 1.4.4
+for a wrong URL, a missing title and a negated matching URL. Each failed
+with an `ExpectMatcherUtils` receiver error. The VPM preload preserves the
+receiver. The [Bun probe](probes/jest-bun.test.cjs) checks those failure
+messages as well as empty attributes, asymmetric matches and form values.
+
+The [contract](jest-contract.cjs) compares eight matchers with the app
+version and Jest DOM 8.0.0 across HTML, SVG, text, shadow roots and multiple
+windows. Additional checks cover form names containing punctuation and
+controls associated by form ID. VPM groups controls by their actual names.
+This path needs no selector escaping.
+
+```sh
+npm --prefix scripts/testing-library-conformance/current ci --ignore-scripts --no-audit --no-fund
+node scripts/testing-library-conformance/jest-contract.cjs
+bun scripts/testing-library-conformance/jest-contract.cjs
+bun test ./scripts/testing-library-conformance/probes/jest-bun.test.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vtesting-library-jest-dom scripts/testing-library-conformance/jest-contract.cjs
+```
+
+The [measurements](../../packages/vtesting-library-jest-dom/bench/results)
+compare matcher calls against 6.9.1 with the same working standalone
+formatters. The wrong-link and missing-title cases include message creation.
+The timed region excludes runner startup, DOM construction and stack traces.

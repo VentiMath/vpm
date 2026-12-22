@@ -1,0 +1,12 @@
+"use strict";
+const runner =
+  typeof expect !== "undefined"
+    ? expect
+    : typeof process !== "undefined" && process.versions?.bun
+      ? require("bun:test").expect
+      : undefined;
+if (typeof runner?.extend !== "function")
+  throw new Error(
+    "Install an expect runner first or import vtesting-library-jest-dom/matchers and call expect.extend(matchers).",
+  );
+runner.extend(require("./matchers.cjs"));

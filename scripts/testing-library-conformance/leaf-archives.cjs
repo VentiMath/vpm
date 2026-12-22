@@ -11,14 +11,14 @@ assert.match(name, /^v[a-z][a-z-]+$/);
 const source = path.resolve(__dirname, "../../packages", name);
 const control = path.resolve(process.argv[3]);
 const scratch = fs.mkdtempSync(path.join(os.tmpdir(), name + "-"));
-function run(bin, args, cwd = scratch) {
+function run(bin, args, cwd = scratch, install = cwd) {
   return execFileSync(bin, args, {
     cwd,
     timeout: 120000,
     encoding: "utf8",
     env: {
       ...process.env,
-      VPM_LEAF_INSTALL: cwd,
+      VPM_LEAF_INSTALL: install,
       npm_config_cache: scratch + "/npm-cache",
       BUN_INSTALL_CACHE_DIR: scratch + "/bun-cache",
     },
@@ -30,6 +30,7 @@ try {
   const edges = {
     "vpretty-format": ["vansi-styles"],
     "vstrip-indent": ["vmin-indent"],
+    "vtesting-library-jest-dom": ["vredent"],
     vredent: ["vstrip-indent", "vindent-string"],
   };
   const inputs = new Set();
@@ -113,6 +114,9 @@ try {
         dir,
       );
       process.stdout.write(run(runtime, [control], dir));
+    }
+    if (name === "vtesting-library-jest-dom") {
+      run("bun", ["test", "./probes/jest-bun.test.cjs"], __dirname, dir);
     }
     fs.copyFileSync(source + "/test/types.ts", dir + "/require.cts");
     fs.copyFileSync(source + "/test/import.mts", dir + "/import.mts");

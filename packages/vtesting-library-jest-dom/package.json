@@ -1,0 +1,61 @@
+{
+  "name": "vtesting-library-jest-dom",
+  "version": "8.0.0",
+  "description": "DOM assertions for Bun and Jest with bound failure diagnostics",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./matchers": {
+      "import": {
+        "types": "./matchers.d.mts",
+        "default": "./matchers.mjs"
+      },
+      "require": {
+        "types": "./matchers.d.cts",
+        "default": "./matchers.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "./index.cjs",
+    "./index.mjs"
+  ],
+  "files": [
+    "index.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md",
+    "matchers.cjs",
+    "matchers.mjs",
+    "matchers.d.cts",
+    "matchers.d.mts"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vtesting-library-jest-dom"
+  },
+  "dependencies": {
+    "vredent": "4.0.0"
+  }
+}
