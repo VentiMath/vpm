@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "strict-event-emitter",
+    "version": "0.5.1",
+    "repository": "https://github.com/open-draft/strict-event-emitter",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-vMgjE/GGEPEFnhFub6pa4FmJBRBVOLpIII2hvCZ8Kzb7K0hlHo7mQv6xYrBvCL2LtAIBwFUK8wvuJgTVSQ5MFQ=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Emitter implements ordered registration, prepending, once, emit, off, removeAllListeners, listener snapshots and counts. The generic event map carries argument tuples. Listener warning formatting and private methods are outside the comparison."
+  },
+  "caller": {
+    "revision": "f5261facab34f1ced722e960b97909396392a9b9",
+    "scope": "MSW setup forwards request events to a public emitter. The browser interceptors register listeners, use once, inspect counts and remove handlers during cleanup."
+  },
+  "changes": [
+    "A listener list changes only on subscription edits. Dispatch keeps its original snapshot. Clearing an empty-string event leaves other events alone, and off accepts the original callback for a pending once subscription. Both differ from 0.5.1."
+  ],
+  "references": [
+    "https://github.com/open-draft/strict-event-emitter"
+  ]
+}

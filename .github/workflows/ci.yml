@@ -197,6 +197,11 @@ jobs:
           node --test packages/vis-potential-custom-element-name/test/*.test.cjs
           node scripts/testing-library-conformance/custom-names-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vis-potential-custom-element-name scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vstrict-event-emitter on node
+        run: |
+          node --test packages/vstrict-event-emitter/test/*.test.cjs
+          node scripts/testing-library-conformance/strict-event-emitter-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vstrict-event-emitter scripts/testing-library-conformance/strict-event-emitter-contract.cjs
       - name: Site leaf voutvariant on node
         run: |
           node --test packages/voutvariant/test/*.test.cjs
@@ -1860,6 +1865,10 @@ jobs:
         run: |
           bun test packages/vis-potential-custom-element-name/test/*.test.cjs
           bun scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vstrict-event-emitter on bun
+        run: |
+          bun test packages/vstrict-event-emitter/test/*.test.cjs
+          bun scripts/testing-library-conformance/strict-event-emitter-contract.cjs
       - name: Site leaf voutvariant on bun
         run: |
           bun test packages/voutvariant/test/*.test.cjs

@@ -634,3 +634,13 @@ node scripts/testing-library-conformance/outvariant-contract.cjs
 bun scripts/testing-library-conformance/outvariant-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs voutvariant scripts/testing-library-conformance/outvariant-contract.cjs
 ```
+
+## strict-event-emitter
+
+MSW setup forwards request events to a public emitter. The browser interceptors register listeners, use once, inspect counts and remove handlers during cleanup. Compare 200 mock request lifecycles, including event forwarding, prepend, once and cleanup. Pin the upstream empty-name clearing behavior separately. Last-listener removal also drops the unused key.
+
+```sh
+node scripts/testing-library-conformance/strict-event-emitter-contract.cjs
+bun scripts/testing-library-conformance/strict-event-emitter-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vstrict-event-emitter scripts/testing-library-conformance/strict-event-emitter-contract.cjs
+```
