@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "path-exists",
+    "version": "4.0.0",
+    "repository": "https://github.com/sindresorhus/path-exists",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-ak9Qy5Q7jYb2Wwcey5Fpvg2KoAc/ZIhLSLOSBmRmygPsGwkVVt0fZa0qrtMz+m6tJTAHfZQ8FnmB4MG4LWy7/w=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Use the callable for promise-based access checks or sync for a synchronous check. Both follow symlinks and report missing paths and inaccessible targets as false. This is a point-in-time observation only."
+  },
+  "caller": {
+    "revision": "f5261facab34f1ced722e960b97909396392a9b9",
+    "scope": "The site installs find-up 4 through yargs. The Astryx toolchain also reaches locate-path 3 through Babel register, find-cache-dir and pkg-dir."
+  },
+  "changes": [
+    "The asynchronous path uses the native promises API. Both forms report malformed paths as false, matching 4.0.0. The older 3.0.0 asynchronous function can reject malformed arguments. The callers supply resolved file paths."
+  ],
+  "references": [
+    "https://github.com/sindresorhus/path-exists"
+  ]
+}

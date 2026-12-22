@@ -684,3 +684,13 @@ node scripts/testing-library-conformance/lz-string-contract.cjs
 bun scripts/testing-library-conformance/lz-string-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vlz-string scripts/testing-library-conformance/lz-string-contract.cjs
 ```
+
+## path-exists
+
+The site installs find-up 4 through yargs. The Astryx toolchain also reaches locate-path 3 through Babel register, find-cache-dir and pkg-dir. Compare 4.0.0 and 3.0.0 on files, directories, missing parents and a symlink before removal and after restoration. Check synchronous discovery order and async results.
+
+```sh
+node scripts/testing-library-conformance/path-exists-contract.cjs
+bun scripts/testing-library-conformance/path-exists-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vpath-exists scripts/testing-library-conformance/path-exists-contract.cjs
+```

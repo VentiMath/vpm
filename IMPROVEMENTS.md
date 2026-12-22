@@ -359,6 +359,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vheaders-polyfill](packages/vheaders-polyfill) | headers-polyfill 4.0.3 | Shares the VPM cookie splitter and uses platform headers for mock multipart fields, including values containing colons. | [Caller checks](scripts/testing-library-conformance#headers-polyfill), [measurements](packages/vheaders-polyfill/bench/results) |
 | [vpunycode](packages/vpunycode) | punycode 2.3.1 | Encodes and decodes internationalized labels for tr46 with checked integer arithmetic. | [Caller checks](scripts/testing-library-conformance#punycode), [measurements](packages/vpunycode/bench/results) |
 | [vlz-string](packages/vlz-string) | lz-string 1.5.0 | Builds Testing Playground URLs with numeric prefix transitions and exact UTF-16 stream output. | [Caller checks](scripts/testing-library-conformance#lz-string), [measurements](packages/vlz-string/bench/results) |
+| [vpath-exists](packages/vpath-exists) | path-exists 4.0.0 | Uses native file access for both discovery paths and observes changing symlink targets without caching. | [Caller checks](scripts/testing-library-conformance#path-exists), [measurements](packages/vpath-exists/bench/results) |
 | [varia-query](packages/varia-query) | aria-query 5.3.2 and app 5.3.0 | Indexes 112 HTML descriptors in both directions, with 139 role property sets. [Four context-sensitive descriptors](scripts/testing-library-conformance#role-queries) now return the role that defined them. Removes the structural equality dependency used by the app’s 5.3.0 copy. [Measurements](packages/varia-query/bench/results) include an unchanged Testing Library scratchpad query. |
 | [vansi-styles](packages/vansi-styles) | ansi-styles 7.0.0 and app 5.2.0 | Supports modern underline palettes and the CommonJS style table used by pretty-format. [Testing Library diagnostics](scripts/testing-library-conformance) match byte for byte. Dynamic palette indices and RGB channels must be integers in range. [Local timings](packages/vansi-styles/bench/results) showed no reliable difference. |
 | [vdom-accessibility-api](packages/vdom-accessibility-api) | dom-accessibility-api 0.7.1 and app 0.5.16 / 0.6.3 | Zero runtime dependencies. A hidden label referenced directly retains nested text. [Testing Library comparisons](scripts/dom-accessibility-api-conformance) cover 60 shared cases in jsdom and Chrome. [Name computation measurements](packages/vdom-accessibility-api/bench/results/README.md). |
@@ -574,9 +575,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 245 Node runtime packages' public declarations compile
+recorded by the tests. All 246 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **349 packages**, including seven declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **350 packages**, including seven declaration-only packages and
 browser packages `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,
