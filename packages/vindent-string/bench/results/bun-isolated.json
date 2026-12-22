@@ -1,0 +1,1323 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-22T01:03:49.216Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/testing-library-conformance/caller.cjs": "af02adb96d619f4102ace9d7ac0c80e0c8d92cbf534f11b51fa5bb92894d9c5b",
+    "../../scripts/testing-library-conformance/package-lock.json": "d7103400f0baf4c048d57df7058fd64c9f9d3aa8e5502ef0cc6d90c85998ed86",
+    "PROVENANCE.json": "06e3bb26c20b5dbf1e688db58e647c010fe61a537fcd824d199a7f33924cf5e0",
+    "bench/compare.cjs": "9d883c5537b6323b57ae5402bc20aba4166b3cf91acc0e11698e7002be2909ac",
+    "index.cjs": "76a25cf6bf6d8d11eaf69cbb7243e15e0da50e6a58d47f564fcfb5d768ca7f01",
+    "package.json": "2bc895c7f971547e5394de6b30042f30638ec1835955373a48273ea4054fcc4a"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 45047,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Two-line expected value",
+            "iterations": 95288,
+            "samples": [
+              102.56713332213914,
+              106.36483082864571,
+              104.42815464696498,
+              102.28115817311713,
+              102.49541390311504,
+              103.28687767609757,
+              102.38610318193273,
+              103.24970615397535,
+              107.05353244899676,
+              100.28151498614687,
+              102.407532952733,
+              195.2807908655863
+            ]
+          },
+          {
+            "case": "Multiline element diagnostic",
+            "iterations": 3195,
+            "samples": [
+              3227.582159624425,
+              2978.964319248823,
+              3117.74898278562,
+              2924.3871674491534,
+              3133.4247261345936,
+              3044.1705790297415,
+              3216.7057902973415,
+              3150.1696400626015,
+              2985.4200312988987,
+              3122.45696400624,
+              3001.525821596246,
+              3099.2306729264637
+            ]
+          },
+          {
+            "case": "Redent matcher value",
+            "iterations": 26862,
+            "samples": [
+              405.1680813044469,
+              401.7168118531726,
+              401.47636065818205,
+              412.2102598466254,
+              398.419067828157,
+              390.1732559005271,
+              391.7321122775656,
+              436.4839922567191,
+              392.2548581639484,
+              402.7808800536096,
+              385.0730772094373,
+              404.6515523788276
+            ]
+          }
+        ],
+        "checksum": 4223264
+      },
+      "vpm": {
+        "pid": 45049,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Two-line expected value",
+            "iterations": 95288,
+            "samples": [
+              96.80521156913787,
+              104.72287171522132,
+              99.84555243052641,
+              95.69104189404733,
+              98.28055998656706,
+              97.10605742590876,
+              97.67319074804837,
+              99.04229283855268,
+              98.48170808496388,
+              101.44859793468217,
+              299.24063890521387,
+              341.2129544118884
+            ]
+          },
+          {
+            "case": "Multiline element diagnostic",
+            "iterations": 3195,
+            "samples": [
+              4075.8478873239437,
+              3103.3255086071954,
+              2802.0475743348966,
+              2810.458841940537,
+              3051.34334898276,
+              2877.1909233176902,
+              3347.052582159637,
+              3350.078247261334,
+              2862.154616588387,
+              2663.6932707355177,
+              3021.726447574325,
+              3344.209702660409
+            ]
+          },
+          {
+            "case": "Redent matcher value",
+            "iterations": 26862,
+            "samples": [
+              405.88627056808883,
+              423.20314943042047,
+              450.5295584841039,
+              420.4126647308477,
+              423.0434070434066,
+              432.47431315613085,
+              433.08082048991173,
+              437.59619536892444,
+              440.0206239297154,
+              398.86583277492394,
+              413.86840145931586,
+              429.11298488570833
+            ]
+          }
+        ],
+        "checksum": 3181856
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 45053,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Two-line expected value",
+            "iterations": 100242,
+            "samples": [
+              103.62505736118598,
+              96.05713174118642,
+              103.84868617944598,
+              96.40669579617312,
+              135.18368548113543,
+              104.34082520300831,
+              99.23193870832574,
+              113.44920292891182,
+              98.250563636001,
+              102.15445621595781,
+              105.27066499072262,
+              97.99244827517434
+            ]
+          },
+          {
+            "case": "Multiline element diagnostic",
+            "iterations": 3526,
+            "samples": [
+              3020.7626205332126,
+              3058.1866137266165,
+              3379.325014180393,
+              2743.784174702208,
+              2839.3598979012972,
+              3053.28275666479,
+              2893.3045944412806,
+              3072.721781054996,
+              2738.60833806013,
+              2785.1437889960353,
+              2977.0397050482034,
+              2670.5544526375543
+            ]
+          },
+          {
+            "case": "Redent matcher value",
+            "iterations": 25259,
+            "samples": [
+              416.6419098143233,
+              662.2953006849053,
+              485.4738113147769,
+              868.9344787996339,
+              604.5584544122878,
+              470.0997664198884,
+              430.1288649590264,
+              437.12142206738156,
+              406.9688031988602,
+              491.6250841284294,
+              433.5170830199172,
+              492.5504968526064
+            ]
+          }
+        ],
+        "checksum": 3734688
+      },
+      "upstream": {
+        "pid": 45059,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Two-line expected value",
+            "iterations": 100242,
+            "samples": [
+              115.5624189461502,
+              109.74898745037024,
+              113.06471339358723,
+              107.05966560922569,
+              105.47682608088391,
+              108.48371939905411,
+              101.87886315117403,
+              104.81717244268891,
+              105.90703497535961,
+              123.35231739191184,
+              280.5036810917578,
+              165.08382713832538
+            ]
+          },
+          {
+            "case": "Multiline element diagnostic",
+            "iterations": 3526,
+            "samples": [
+              3119.9188882586654,
+              3090.0453771979496,
+              3167.281055019845,
+              3097.9980147475894,
+              3183.305161656267,
+              3301.604934770261,
+              3107.309982983545,
+              3154.4242768009244,
+              3163.2041973908113,
+              3232.4517867271547,
+              3181.1188315371587,
+              3196.1735677822
+            ]
+          },
+          {
+            "case": "Redent matcher value",
+            "iterations": 25259,
+            "samples": [
+              413.58193119284414,
+              450.3460944613824,
+              432.1726909220472,
+              436.02446652677924,
+              415.0385209232324,
+              426.6086543410228,
+              415.9771566570324,
+              415.37341145730466,
+              415.68351874579156,
+              391.1262520289753,
+              387.92446256779334,
+              407.4554416247679
+            ]
+          }
+        ],
+        "checksum": 2728160
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 45100,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Two-line expected value",
+            "iterations": 99892,
+            "samples": [
+              106.04160493332786,
+              104.44321867617026,
+              104.73603491771104,
+              101.4061886837786,
+              100.97112881912436,
+              103.54849237176136,
+              101.69816401713867,
+              103.06589116245542,
+              112.00762823849769,
+              102.84398150001974,
+              113.17556961518457,
+              106.47249028951241
+            ]
+          },
+          {
+            "case": "Multiline element diagnostic",
+            "iterations": 3282,
+            "samples": [
+              3109.1179159049634,
+              3023.029555149282,
+              3294.802254722726,
+              3086.2026203534438,
+              2996.166057282127,
+              3123.5399146861887,
+              3010.892748324196,
+              3065.585009140759,
+              3070.4981718464232,
+              3109.815965874464,
+              3079.321450335181,
+              2954.575563680678
+            ]
+          },
+          {
+            "case": "Redent matcher value",
+            "iterations": 25789,
+            "samples": [
+              382.171972546433,
+              381.9231843033814,
+              416.8056147970074,
+              400.6714878436524,
+              396.48687424871156,
+              403.2743029974015,
+              410.09248129047256,
+              404.85610143859765,
+              401.4970723952062,
+              396.51754624064364,
+              437.3230834852042,
+              400.7716468261671
+            ]
+          }
+        ],
+        "checksum": 4032800
+      },
+      "vpm": {
+        "pid": 45102,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Two-line expected value",
+            "iterations": 99892,
+            "samples": [
+              99.24718696191874,
+              101.33777479678038,
+              114.34307051615734,
+              108.92722139911125,
+              101.72569374924899,
+              103.38415488727819,
+              100.77174348296195,
+              106.54632002562767,
+              101.44038561646579,
+              105.95317943378885,
+              107.56742281664171,
+              101.86668602090234
+            ]
+          },
+          {
+            "case": "Multiline element diagnostic",
+            "iterations": 3282,
+            "samples": [
+              2629.913162705647,
+              2815.8516148689823,
+              2726.3354661791427,
+              2731.489945155422,
+              2799.2205971968024,
+              2613.078915295566,
+              2878.631017672124,
+              2719.7464960389925,
+              2807.4472882388636,
+              3120.4421084704245,
+              3070.5615478366863,
+              3712.3957952467968
+            ]
+          },
+          {
+            "case": "Redent matcher value",
+            "iterations": 25789,
+            "samples": [
+              995.5246035131258,
+              923.6027763775264,
+              676.8050331536693,
+              570.8167047966172,
+              471.709527317851,
+              427.9134126953375,
+              437.4410019775868,
+              506.47725774554726,
+              507.08635464733214,
+              1792.4389856140194,
+              1040.3595719105047,
+              729.8896816472097
+            ]
+          }
+        ],
+        "checksum": 3180832
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 45104,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Two-line expected value",
+            "iterations": 65413,
+            "samples": [
+              99.55972054484609,
+              100.88908932475194,
+              102.02291593414178,
+              101.06998608839255,
+              98.77496827847703,
+              99.32022686621936,
+              106.35755889502084,
+              99.75718893797875,
+              112.18909085349975,
+              99.6234234785132,
+              104.25806796814115,
+              109.14050723862223
+            ]
+          },
+          {
+            "case": "Multiline element diagnostic",
+            "iterations": 3512,
+            "samples": [
+              2829.608200455585,
+              2756.228644646936,
+              2995.574601366748,
+              2763.8214692482957,
+              2754.2471526195864,
+              2690.311788154881,
+              2776.3502277904317,
+              2671.2579726651343,
+              2767.71298405469,
+              2995.100227790422,
+              2697.7269362186835,
+              3714.633257403191
+            ]
+          },
+          {
+            "case": "Redent matcher value",
+            "iterations": 25680,
+            "samples": [
+              397.28551401868935,
+              430.1158489096587,
+              526.3823987538957,
+              505.0574376947041,
+              1042.344898753895,
+              1752.9302959501572,
+              1336.3236760124596,
+              515.370249221182,
+              451.1195482866038,
+              636.9207554517142,
+              497.93773364486157,
+              453.24669003115156
+            ]
+          }
+        ],
+        "checksum": 3992608
+      },
+      "upstream": {
+        "pid": 45134,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Two-line expected value",
+            "iterations": 65413,
+            "samples": [
+              115.08097778729007,
+              139.29761668169934,
+              111.13871860333562,
+              104.43515814899203,
+              102.57072753122439,
+              101.72034610857156,
+              111.12787977924908,
+              113.55860455872657,
+              110.71320685490707,
+              113.45157690367412,
+              129.12315594759423,
+              114.29047742803444
+            ]
+          },
+          {
+            "case": "Multiline element diagnostic",
+            "iterations": 3512,
+            "samples": [
+              2999.252562642379,
+              2957.028473804102,
+              3075.7995444191365,
+              3281.7958428246006,
+              3017.7369020501183,
+              3257.592824601357,
+              3277.263667425951,
+              3329.228359908868,
+              3165.8835421412464,
+              3126.649202733504,
+              3162.6566059225574,
+              3444.3337129840525
+            ]
+          },
+          {
+            "case": "Redent matcher value",
+            "iterations": 25680,
+            "samples": [
+              398.5153816199381,
+              408.1110591900297,
+              436.09489875389613,
+              409.7530763239886,
+              918.6023364485972,
+              412.7255451713397,
+              413.77044392523413,
+              417.40330996884865,
+              402.0362538940772,
+              410.56433021806663,
+              414.4794781931453,
+              437.89587227414046
+            ]
+          }
+        ],
+        "checksum": 2916448
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 45153,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Two-line expected value",
+            "iterations": 86272,
+            "samples": [
+              113.53674425074178,
+              101.61273646142433,
+              107.5237736461426,
+              123.84136220326415,
+              109.88646374258178,
+              108.18834616097904,
+              107.1176047848669,
+              110.08882372032598,
+              112.11875231824924,
+              109.62952058605363,
+              111.735267525964,
+              107.41318156528192
+            ]
+          },
+          {
+            "case": "Multiline element diagnostic",
+            "iterations": 3214,
+            "samples": [
+              3293.520535158716,
+              3355.8911014312453,
+              3011.8363410080765,
+              3189.4707529558077,
+              3381.2874922215483,
+              3311.449906658379,
+              4583.566894835096,
+              3192.141257000626,
+              3242.364343497212,
+              3361.737710018664,
+              8593.406347230852,
+              3240.2121966396994
+            ]
+          },
+          {
+            "case": "Redent matcher value",
+            "iterations": 25224,
+            "samples": [
+              407.9530605772283,
+              403.11639708214597,
+              408.53615604186683,
+              407.03135902315427,
+              404.80133999365944,
+              404.01502537266117,
+              400.5758404693924,
+              427.0057088487166,
+              404.6311449413254,
+              407.6094988899484,
+              395.5293767840174,
+              399.0329844592446
+            ]
+          }
+        ],
+        "checksum": 3660384
+      },
+      "vpm": {
+        "pid": 45161,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Two-line expected value",
+            "iterations": 86272,
+            "samples": [
+              105.27555869807095,
+              107.42429757047474,
+              104.5279233123145,
+              105.75708225148365,
+              100.62603162091983,
+              105.68029024480695,
+              102.82112388724045,
+              103.82762657640973,
+              106.09516413204713,
+              100.59946448442085,
+              107.41993926186952,
+              104.45788900222571
+            ]
+          },
+          {
+            "case": "Multiline element diagnostic",
+            "iterations": 3214,
+            "samples": [
+              6473.825451151211,
+              3339.271001866814,
+              3786.247666459271,
+              5987.061605476021,
+              4123.535158680787,
+              3754.5762289981135,
+              3121.4607965152463,
+              3412.8161169881796,
+              3655.102675793387,
+              3432.5995644057257,
+              3950.4642190417153,
+              4101.353453640312
+            ]
+          },
+          {
+            "case": "Redent matcher value",
+            "iterations": 25224,
+            "samples": [
+              415.0164525848368,
+              431.5978829685961,
+              415.1205201395498,
+              416.59395813511236,
+              424.0158182683164,
+              426.43081985411305,
+              428.96316999683177,
+              455.85224389470415,
+              449.6263479226122,
+              732.7743418966083,
+              510.76189343482474,
+              524.2824294322882
+            ]
+          }
+        ],
+        "checksum": 3000608
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 45167,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Two-line expected value",
+            "iterations": 81898,
+            "samples": [
+              472.91803218637824,
+              189.63476519573132,
+              260.1060709663239,
+              219.52560502087945,
+              176.90348970670843,
+              214.0065569366771,
+              180.87641944858257,
+              153.4947861974653,
+              141.10488656621683,
+              128.94799628806572,
+              645.1317492490656,
+              145.6659503284575
+            ]
+          },
+          {
+            "case": "Multiline element diagnostic",
+            "iterations": 1239,
+            "samples": [
+              6045.163841807911,
+              15583.232445520605,
+              8274.81840193709,
+              8685.129136400275,
+              3879.4390637610495,
+              4164.648910411597,
+              5210.048426150195,
+              6190.543179983839,
+              5127.287328490722,
+              5622.8482647296505,
+              4006.894269572277,
+              4887.342211460883
+            ]
+          },
+          {
+            "case": "Redent matcher value",
+            "iterations": 5106,
+            "samples": [
+              983.0591461026453,
+              608.377399138238,
+              758.8213866039991,
+              633.9925577751891,
+              402.3862122992513,
+              696.1580493536752,
+              757.4747356051453,
+              507.6625538581857,
+              677.8627105366103,
+              677.9441833137522,
+              1148.1999608303947,
+              1504.5697218958032
+            ]
+          }
+        ],
+        "checksum": 3255968
+      },
+      "upstream": {
+        "pid": 45188,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Two-line expected value",
+            "iterations": 81898,
+            "samples": [
+              206.39850790007054,
+              142.5584263351975,
+              136.0864489975338,
+              159.89909399496935,
+              199.64874600112293,
+              136.9447361351921,
+              117.80049573860174,
+              122.05628953088008,
+              197.32727294927832,
+              196.6729956775501,
+              193.79340154826716,
+              175.23932208356715
+            ]
+          },
+          {
+            "case": "Multiline element diagnostic",
+            "iterations": 1239,
+            "samples": [
+              4580.205811138049,
+              5979.217110573004,
+              4177.832122679578,
+              4606.941081517329,
+              3349.2397094430335,
+              3355.360774818389,
+              6840.8660209846375,
+              5529.22437449551,
+              4564.669087974253,
+              5872.108151735249,
+              5339.824051654555,
+              4872.544794188812
+            ]
+          },
+          {
+            "case": "Redent matcher value",
+            "iterations": 5106,
+            "samples": [
+              2563.2914218566398,
+              1557.9138268703452,
+              453.7309048178528,
+              1527.5983157069768,
+              978.0650215432656,
+              831.66862514688,
+              906.8660399529695,
+              758.4622013317866,
+              1993.5452408930632,
+              670.9099099099279,
+              1169.3840579710104,
+              519.4541715628669
+            ]
+          }
+        ],
+        "checksum": 4412768
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Two-line expected value",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 102.90841973805725,
+          "vpmNs": 98.76200046175828,
+          "changePct": -4.029232289110308
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 109.11635342471217,
+          "vpmNs": 102.8897567885719,
+          "changePct": -5.706382628004958
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 103.99585552396582,
+          "vpmNs": 102.62542045409026,
+          "changePct": -1.3177785431648603
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 112.29514775350486,
+          "vpmNs": 100.97953770657224,
+          "changePct": -10.076668737077688
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 109.7579921643177,
+          "vpmNs": 104.90174100519272,
+          "changePct": -4.424508013826212
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 167.56920803926823,
+          "vpmNs": 185.25559232215693,
+          "changePct": 10.554674387876828
+        }
+      ]
+    },
+    {
+      "case": "Multiline element diagnostic",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 3108.4898278560418,
+          "vpmNs": 3036.5348982785426,
+          "changePct": -2.3147873585652734
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 3165.242626205328,
+          "vpmNs": 2935.172149744742,
+          "changePct": -7.268652158157229
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 3074.909811090802,
+          "vpmNs": 2803.333942717833,
+          "changePct": -8.831994596831105
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 3164.270074031902,
+          "vpmNs": 2765.767226651493,
+          "changePct": -12.593831691257574
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 3302.4852209085475,
+          "vpmNs": 3770.411947728692,
+          "changePct": 14.168927202387692
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 4739.7429378530705,
+          "vpmNs": 5416.448345439923,
+          "changePct": 14.277259683905452
+        }
+      ]
+    },
+    {
+      "case": "Redent matcher value",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 401.5965862556773,
+          "vpmNs": 426.1580671580644,
+          "changePct": 6.1159585870458555
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 415.52846510154814,
+          "vpmNs": 477.7867888673327,
+          "changePct": 14.9829263202389
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 401.13435961068666,
+          "vpmNs": 623.8108689751432,
+          "changePct": 55.51170176012121
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 413.2479945482869,
+          "vpmNs": 510.2138434579431,
+          "changePct": 23.464324131965263
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 404.7162424674924,
+          "vpmNs": 430.2805264827139,
+          "changePct": 6.316594525428498
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 942.4655307481175,
+          "vpmNs": 687.0511163337137,
+          "changePct": -27.100663746467102
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Two-line expected value",
+      "upstream_ns": 107,
+      "vpm_ns": 102,
+      "change_pct": -4.9,
+      "upstream_first_pct": -2.7,
+      "vpm_first_pct": -7.9,
+      "process_range_pct": "-4.0, -5.7, -1.3, -10.1",
+      "control_max_abs_pct": 10.6,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Multiline element diagnostic",
+      "upstream_ns": 3136,
+      "vpm_ns": 2869,
+      "change_pct": -8.1,
+      "upstream_first_pct": -5.6,
+      "vpm_first_pct": -9.9,
+      "process_range_pct": "-2.3, -7.3, -8.8, -12.6",
+      "control_max_abs_pct": 14.3,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Redent matcher value",
+      "upstream_ns": 407,
+      "vpm_ns": 494,
+      "change_pct": 19.2,
+      "upstream_first_pct": 30.8,
+      "vpm_first_pct": 19.2,
+      "process_range_pct": "6.1, 15.0, 55.5, 23.5",
+      "control_max_abs_pct": 27.1,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}

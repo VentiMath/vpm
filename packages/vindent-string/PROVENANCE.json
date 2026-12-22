@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "indent-string",
+    "version": "6.0.0",
+    "repository": "https://github.com/sindresorhus/indent-string",
+    "checked": "2026-12-21"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Repeated indentation, optional empty lines, line endings and whitespace preservation."
+  },
+  "caller": {
+    "revision": "dbce347b9ad8dc4a6d088e45ab65944df0ea8d09",
+    "scope": "Jest DOM 6.9.1 renders expected and received values through redent 3.0.0 and indent-string 4.0.0."
+  },
+  "changes": [
+    "Insert dollar signs literally, including replacement directives.",
+    "Treat CRLF as one boundary even when indenting empty lines.",
+    "Reject non-integral and non-finite repeat counts."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/indent-string/v/6.0.0",
+    "https://www.npmjs.com/package/indent-string/v/4.0.0"
+  ]
+}

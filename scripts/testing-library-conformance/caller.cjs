@@ -9,11 +9,11 @@ function directory(name) {
     ? path.join(process.env.VPM_LEAF_INSTALL, "node_modules", name)
     : path.resolve(__dirname, "../../packages", name);
 }
-function bundle(name, useVpm) {
+function bundle(name, useVpm, request = "@testing-library/dom") {
   const upstream = name.slice(1);
   const build = buildSync({
     stdin: {
-      contents: "module.exports = require('@testing-library/dom')",
+      contents: "module.exports = require(" + JSON.stringify(request) + ")",
       resolveDir: __dirname,
     },
     alias: useVpm

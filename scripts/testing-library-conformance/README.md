@@ -96,3 +96,22 @@ All 137 frontend test files containing `ByRole(` passed in both runs.
 The per-file totals matched, with 1,297 passing tests each time. This is
 evidence for the two test dependencies together. Neither was installed
 in the application repository or published.
+
+## Matcher indentation
+
+Jest DOM 6.9.1 sends both halves of its assertion messages through redent
+3.0.0. The control pins indent-string 4.0.0 there and compares the modern
+6.0.0 API separately. The generated cases span five line endings, whitespace,
+Unicode and multiline values. For blank CRLF lines the current version is
+the reference. Both upstream versions interpret dollar replacement tokens
+in prefixes. The VPM tests require literal insertion.
+
+The caller check compares five real `toHaveTextContent` failure messages with
+and without the alias. The [benchmarks](../../packages/vindent-string/bench/results)
+time single calls and the unmodified redent caller in isolated processes.
+
+```sh
+node scripts/testing-library-conformance/indent-contract.cjs
+bun scripts/testing-library-conformance/indent-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vindent-string scripts/testing-library-conformance/indent-contract.cjs
+```
