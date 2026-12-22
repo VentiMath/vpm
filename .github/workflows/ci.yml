@@ -196,6 +196,11 @@ jobs:
           node --test packages/vis-potential-custom-element-name/test/*.test.cjs
           node scripts/testing-library-conformance/custom-names-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vis-potential-custom-element-name scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: XML serialization in jsdom and VLX on node
+        run: |
+          node --test packages/vw3c-xmlserializer/test/*.test.cjs
+          node scripts/testing-library-conformance/xmlserializer-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vw3c-xmlserializer scripts/testing-library-conformance/xmlserializer-contract.cjs
       - name: XML character classes in saxes and jsdom on node
         run: |
           node --test packages/vxmlchars/test/*.test.cjs
@@ -1808,6 +1813,10 @@ jobs:
         run: |
           bun test packages/vis-potential-custom-element-name/test/*.test.cjs
           bun scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: XML serialization in jsdom and VLX on bun
+        run: |
+          bun test packages/vw3c-xmlserializer/test/*.test.cjs
+          bun scripts/testing-library-conformance/xmlserializer-contract.cjs
       - name: XML character classes in saxes and jsdom on bun
         run: |
           bun test packages/vxmlchars/test/*.test.cjs

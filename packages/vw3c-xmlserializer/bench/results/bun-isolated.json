@@ -1,0 +1,1620 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-22T11:16:56.047Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/testing-library-conformance/package-lock.json": "bcff091af73c0c8aa39074ba9d3e6a5d11b689bf36e190952e5125775e3e425b",
+    "../vlx/diagrams.cjs": "9acc8a0cdee8f2ac4a083372178582cd76968b5b9f17e08832359e26490f8ae5",
+    "../vlx/dom.cjs": "d1a49fcfc1c5eb377e0461ce8ef1e769cd37c71a4e99b52dafa6a139993a4de2",
+    "../vlx/equations.cjs": "39bc1b02f6aa7945b9708747e161b5e008dca618459010c5ebe33d0c11857c9f",
+    "../vlx/font/glyphs.json": "218cefd2c69cf75fd2446dcdf7cb59793e0dabe9690413bec46cd28ccd3ce384",
+    "../vlx/index.cjs": "98c697e45af65d830e3e1e8aaa9fd6751d351b285a145690fbf8a21bc9312d0d",
+    "../vlx/layout.cjs": "2894af59db43697dffbcec8db14f546561304fe59144ce6800e6d26996e30e7d",
+    "../vlx/macros.cjs": "d5107a8e2a19745d8b9232ef4a45011af31e3daeb0ca929fa295e09dcef5fcec",
+    "../vlx/markup.cjs": "5dab2461a6ebd4d0475817b50f32e69d1853142dbb72989f9e38e4c216e42c12",
+    "../vlx/math-cache.cjs": "dedc41d99055bd0dc622a6c52f1550804e66cac9d59a7e29b6b303cb5b76f5c0",
+    "../vlx/nodes.cjs": "302724654d5458c1e4337ae6077c3c1a725f709ffb9746dd1690134864669019",
+    "../vlx/png.cjs": "7ac99712cf1ba002ae99ff17c44481261d6a2329813fe96c62a408f7f0a19efe",
+    "../vlx/problem-prose.cjs": "f1426e80895ffb1c039d8a5ed8084c7e8a9c5d5336ddb3189a55980d26eb1521",
+    "../vlx/problem.cjs": "20903b664d7f8d75edcbe110717656b2aa04841a613a90b04412af097e026087",
+    "../vlx/raster-paths.cjs": "a2d7459384c7e14a10abbab506a9b395299c71be6518e4e88dac6ff988d4c0f2",
+    "../vlx/raster-png.cjs": "641418faf949cdd3ccec4cc974445739abf61feecb522414a1f7ef650fcac0bc",
+    "../vlx/raster.cjs": "638adfd771a6b1f186a3456dbead6b4b7b9249616effd875b6773c83b04ee346",
+    "../vlx/react-renderer.cjs": "c874c3e297e38072a7b86c47fff2f3c4ca6048f350591a5eb294c8cd9c85cb28",
+    "../vlx/react.cjs": "0c07d7fb54f8329a8efa1fc250259cc0dbe882fcd22fb8b2e37f2dd3096f984f",
+    "../vlx/render-tree.cjs": "1051d0bd600d3f1707634d8a71163797af5b45acd36e06fd12416b03ad739175",
+    "../vlx/selection-output.cjs": "6947be7d497c693c8c59dd7aa4065f3b3827e1e18418ff158a205012666000f4",
+    "../vlx/selection-tex.cjs": "13a04a617b3fdc1c83d975e7a3cfc6d13316f1d2ff5de366ab4e54339a886e3f",
+    "../vlx/source.cjs": "eb15cd301ed481f9786db8fb57a5201753bf64afb3d6a01eb1e13778666d4a22",
+    "../vlx/styles.cjs": "8fc48c1e815f24d7477a1169fa4eaa7604bb27b0007ebc2ad6fb80551f66a2db",
+    "../vlx/tex.cjs": "3f01fb9077937f8749501cbbbb5728f30a27c644c8217078dcacc09c0b427dc8",
+    "../vlx/typography.cjs": "339126be881984ede33a147bb4b4dcf99f224bf93d0efd7a2444c583be91926b",
+    "../vxmlchars/ed3.cjs": "b5fc34e7eeb86e3b59e0488a63298b5b1216451a3363677a9701b6b32c3d146e",
+    "../vxmlchars/ed5.cjs": "2adaa52c05ae00f03cb06baa5dd798f91a8ba2f1e01cd88b1c9203c04110805a",
+    "../vxmlchars/index.cjs": "7c4b37c592caa74b86dd5b8f462f0e4f04d98ea67f2114dffb40acc844fe02b0",
+    "PROVENANCE.json": "0305df3072e4aab6dc547ee662860851a1fc46fbc70099acc67f5b03b8613fe1",
+    "bench/compare.cjs": "54acb83701c95f11ef928cc5a1aa45fe893a6953b06acf22a7a92eda22d71ac5",
+    "index.cjs": "f12a99aca98f20a8a2cc464d81819f154e3eafcf87ac874ec351b75b0df5f288",
+    "package.json": "3c646d84797031d38f2e831ab9c354fdc6db07b5277ba5193a813406e1cf470a"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 95982,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inline VLX power",
+            "iterations": 493,
+            "samples": [
+              22410.07505070978,
+              20942.78296146045,
+              21671.567951318433,
+              19784.39756592284,
+              19374.661257606647,
+              22253.29614604458,
+              19886.663286004055,
+              21666.752535496867,
+              27039.553752535558,
+              19544.624746450263,
+              19833.164300203007,
+              20994.67545638942
+            ]
+          },
+          {
+            "case": "Display VLX sum",
+            "iterations": 179,
+            "samples": [
+              46857.541899441596,
+              47746.039106144875,
+              55170.39106145245,
+              45822.162011173365,
+              46136.17318435755,
+              46726.72625698351,
+              52556.56424581035,
+              51284.217877095194,
+              46657.592178771105,
+              48387.10055865862,
+              53225.79329608947,
+              74355.21229050266
+            ]
+          },
+          {
+            "case": "Strict VLX fraction",
+            "iterations": 234,
+            "samples": [
+              48321.222222222445,
+              45461.89316239338,
+              47782.76068376004,
+              58976.85042735123,
+              46070.68803418742,
+              45547.0085470091,
+              48067.84188034198,
+              44920.76068376046,
+              47078.52564102532,
+              49694.799145298864,
+              43959.935897435724,
+              45111.46581196557
+            ]
+          },
+          {
+            "case": "jsdom SVG round trip",
+            "iterations": 37,
+            "samples": [
+              367095.7297297263,
+              443611.48648649023,
+              309048.405405409,
+              339216.2162162205,
+              403191.43243243307,
+              328823.189189187,
+              345981.9999999999,
+              362866.0000000014,
+              332779.2702702691,
+              312887.3783783805,
+              416215.08108108025,
+              328764.64864864683
+            ]
+          }
+        ],
+        "checksum": 27845952
+      },
+      "vpm": {
+        "pid": 96108,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inline VLX power",
+            "iterations": 493,
+            "samples": [
+              5314.56997971607,
+              6878.042596348987,
+              5398.580121703717,
+              5536.172413793097,
+              5302.231237322581,
+              5704.9533468559985,
+              5453.263691683501,
+              5231.829614604481,
+              8323.529411764814,
+              6439.823529411836,
+              5220.166328600355,
+              5281.269776876218
+            ]
+          },
+          {
+            "case": "Display VLX sum",
+            "iterations": 179,
+            "samples": [
+              13767.45810055876,
+              13410.843575419494,
+              13385.240223463412,
+              13851.25698324025,
+              19428.77094972075,
+              13522.111731843872,
+              12943.89944134078,
+              12954.837988827141,
+              13426.212290502599,
+              13864.988826815932,
+              13437.15083798896,
+              13422.01675977677
+            ]
+          },
+          {
+            "case": "Strict VLX fraction",
+            "iterations": 234,
+            "samples": [
+              21430.021367521465,
+              20819.44444444453,
+              21794.871794872375,
+              24802.35042734961,
+              21444.79914529983,
+              22594.726495726794,
+              20738.42735042696,
+              21440.529914530205,
+              21900.106837606512,
+              22292.910256410283,
+              21094.55128205203,
+              25725.782051281345
+            ]
+          },
+          {
+            "case": "jsdom SVG round trip",
+            "iterations": 37,
+            "samples": [
+              212618.24324324154,
+              277507.8918918946,
+              292444.81081081467,
+              236006.75675675736,
+              265833.3513513507,
+              239467.3513513533,
+              345148.6486486509,
+              278166.64864864736,
+              277078.837837833,
+              347085.594594595,
+              315472.9729729703,
+              313631.75675675995
+            ]
+          }
+        ],
+        "checksum": 33870728
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 96204,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inline VLX power",
+            "iterations": 1960,
+            "samples": [
+              5705.505612244902,
+              5322.661734693871,
+              5753.847448979555,
+              5524.38316326533,
+              5722.045408163244,
+              5183.92857142855,
+              5584.375000000006,
+              5518.728571428603,
+              5162.053571428559,
+              5504.889285714282,
+              5130.697448979571,
+              5451.084183673466
+            ]
+          },
+          {
+            "case": "Display VLX sum",
+            "iterations": 718,
+            "samples": [
+              14493.848189415137,
+              12556.232590529336,
+              14456.534818941436,
+              12623.664345403951,
+              12833.44986072427,
+              13405.408077994454,
+              12903.494428969414,
+              13703.342618384479,
+              12629.643454038995,
+              12171.541782729737,
+              13433.554317548804,
+              12437.73259052926
+            ]
+          },
+          {
+            "case": "Strict VLX fraction",
+            "iterations": 392,
+            "samples": [
+              23082.2704081634,
+              21164.540816326335,
+              20983.948979591685,
+              21186.22448979608,
+              23372.872448979193,
+              21712.05357142855,
+              20602.99744897984,
+              21625.849489796034,
+              21694.196428571253,
+              23349.594387755176,
+              21732.035714286,
+              22166.88010204094
+            ]
+          },
+          {
+            "case": "jsdom SVG round trip",
+            "iterations": 6,
+            "samples": [
+              225486.16666665566,
+              875444.3333333484,
+              272645.83333336154,
+              254020.8333333188,
+              231541.66666665787,
+              322111.166666673,
+              294305.66666667344,
+              314402.83333336085,
+              271264.00000001164,
+              358833.3333333367,
+              254006.83333335412,
+              307291.6666666667
+            ]
+          }
+        ],
+        "checksum": 37657098
+      },
+      "upstream": {
+        "pid": 96289,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inline VLX power",
+            "iterations": 1960,
+            "samples": [
+              20105.952040816355,
+              20699.532142857108,
+              20511.266836734703,
+              25132.461734693836,
+              22616.007653061264,
+              22837.393367346955,
+              22149.446938775505,
+              20093.367346938736,
+              34623.19285714284,
+              36716.09285714284,
+              21173.511734693944,
+              27866.73010204087
+            ]
+          },
+          {
+            "case": "Display VLX sum",
+            "iterations": 718,
+            "samples": [
+              45158.65738161555,
+              94495.6476323122,
+              47082.7534818942,
+              51865.36768802211,
+              177949.57103064048,
+              251570.85654596117,
+              50730.094707520766,
+              45913.35793871878,
+              62875.75348189376,
+              49098.82729805019,
+              48367.74651810611,
+              50097.43454039016
+            ]
+          },
+          {
+            "case": "Strict VLX fraction",
+            "iterations": 392,
+            "samples": [
+              63755.42091836674,
+              64952.59438775505,
+              48205.57142857162,
+              53246.91581632713,
+              48638.17857142874,
+              49899.977040816026,
+              45737.67091836795,
+              58805.165816326684,
+              48665.81632653119,
+              46408.69642857097,
+              48544.7499999994,
+              50588.11479591905
+            ]
+          },
+          {
+            "case": "jsdom SVG round trip",
+            "iterations": 6,
+            "samples": [
+              221757.00000002506,
+              296715.33333339536,
+              247458.33333334606,
+              296020.8333333109,
+              237451.33333333491,
+              242479.1666666503,
+              231874.99999994543,
+              229520.83333332968,
+              330083.33333327755,
+              247472.1666666634,
+              340659.8333333477,
+              278423.6666666402
+            ]
+          }
+        ],
+        "checksum": 17869088
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 96407,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inline VLX power",
+            "iterations": 442,
+            "samples": [
+              19883.576923076944,
+              17775.074660633487,
+              17255.563348416286,
+              17505.65610859731,
+              18991.893665158448,
+              17699.8484162897,
+              17802.694570135718,
+              19555.995475113148,
+              18060.332579185502,
+              17575.321266968396,
+              20314.104072398335,
+              17878.486425339346
+            ]
+          },
+          {
+            "case": "Display VLX sum",
+            "iterations": 222,
+            "samples": [
+              46396.58558558542,
+              42497.55855855884,
+              42299.92342342339,
+              46024.02702702674,
+              42014.63963963935,
+              43338.027027026976,
+              44615.42792792797,
+              41669.29279279282,
+              42713.40090090111,
+              46286.599099099054,
+              42402.40090090126,
+              42649.396396396376
+            ]
+          },
+          {
+            "case": "Strict VLX fraction",
+            "iterations": 241,
+            "samples": [
+              41546.68049792477,
+              43181.01659750975,
+              48830.04979253175,
+              42850.10373443972,
+              44092.15352697102,
+              44100.44813278044,
+              41530.775933609475,
+              41090.24896265547,
+              44865.66390041505,
+              41473.029045642696,
+              41356.32780083018,
+              50167.7012448133
+            ]
+          },
+          {
+            "case": "jsdom SVG round trip",
+            "iterations": 33,
+            "samples": [
+              291595.9696969725,
+              289118.69696969807,
+              335186.84848484717,
+              280631.3333333312,
+              319486.1212121147,
+              402114.9090909107,
+              439585.84848484973,
+              445892.696969698,
+              351845.93939393514,
+              399686.87878788175,
+              309151.5151515151,
+              366813.151515151
+            ]
+          }
+        ],
+        "checksum": 25979840
+      },
+      "vpm": {
+        "pid": 96464,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inline VLX power",
+            "iterations": 442,
+            "samples": [
+              5313.914027149311,
+              5343.986425339308,
+              6936.368778280427,
+              5410.443438914139,
+              5222.94570135744,
+              5042.3257918552945,
+              5300.339366515891,
+              5481.617647058898,
+              5206.070135746619,
+              8822.96380090494,
+              5251.036199095065,
+              5166.384615384641
+            ]
+          },
+          {
+            "case": "Display VLX sum",
+            "iterations": 222,
+            "samples": [
+              17797.860360360573,
+              14012.950450450291,
+              14565.315315315023,
+              14476.72972972982,
+              13760.513513513639,
+              13695.945945945728,
+              14605.108108108234,
+              22609.423423423712,
+              14183.558558558845,
+              14114.301801801807,
+              14518.207207207557,
+              13770.270270270345
+            ]
+          },
+          {
+            "case": "Strict VLX fraction",
+            "iterations": 241,
+            "samples": [
+              22160.962655601983,
+              26173.410788381534,
+              24535.78838174289,
+              22391.07883817431,
+              22158.713692946403,
+              22146.439834024623,
+              22382.780082987312,
+              21595.605809128894,
+              25307.398340248757,
+              21261.75518672169,
+              22370.67634854738,
+              21956.25726141093
+            ]
+          },
+          {
+            "case": "jsdom SVG round trip",
+            "iterations": 33,
+            "samples": [
+              259849.7575757557,
+              264460.84848484903,
+              307641.42424243,
+              382021.4545454485,
+              313440.6666666619,
+              272780.3030303,
+              243886.36363635832,
+              379792.93939394085,
+              316063.1515151539,
+              440097.21212121414,
+              327171.7272727225,
+              414826.9999999973
+            ]
+          }
+        ],
+        "checksum": 28329418
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 96522,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inline VLX power",
+            "iterations": 1983,
+            "samples": [
+              6049.525466464964,
+              5998.004034291514,
+              5083.564800806836,
+              5633.488653555266,
+              4605.08068582957,
+              5117.519919314129,
+              5070.936459909214,
+              4642.187594553659,
+              5033.976298537593,
+              4632.458900655551,
+              5096.255673222375,
+              4639.350983358554
+            ]
+          },
+          {
+            "case": "Display VLX sum",
+            "iterations": 783,
+            "samples": [
+              12725.20178799492,
+              11353.288633460934,
+              13012.344827586221,
+              11761.973180076724,
+              11700.724137931136,
+              12915.335887611747,
+              11717.27330779054,
+              13014.952745849261,
+              11715.72924648798,
+              12979.67177522339,
+              11406.87484035766,
+              13020.168582375489
+            ]
+          },
+          {
+            "case": "Strict VLX fraction",
+            "iterations": 482,
+            "samples": [
+              21002.421161825656,
+              23226.14107883804,
+              20945.798755186675,
+              20720.002074688982,
+              20634.595435684885,
+              22185.94398340272,
+              21046.506224066106,
+              21163.209543568602,
+              22893.931535269825,
+              20963.43360995875,
+              21000.950207468988,
+              21174.707468880024
+            ]
+          },
+          {
+            "case": "jsdom SVG round trip",
+            "iterations": 38,
+            "samples": [
+              266424.34210525843,
+              281600.8684210553,
+              360803.7368421061,
+              282087.73684210837,
+              330948.4473684219,
+              359651.31578947016,
+              296664.4736842095,
+              303116.2368421112,
+              284419.9736842101,
+              384820.157894733,
+              411959.421052631,
+              336491.2105263209
+            ]
+          }
+        ],
+        "checksum": 37101152
+      },
+      "upstream": {
+        "pid": 96539,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inline VLX power",
+            "iterations": 1983,
+            "samples": [
+              18682.551689359563,
+              18501.722642460893,
+              19749.979324256194,
+              20677.634896621264,
+              19127.962682803827,
+              19692.427130610173,
+              18363.42259203228,
+              18477.202218860337,
+              19112.203731719612,
+              18564.38073625815,
+              19008.594049420113,
+              19111.90973272818
+            ]
+          },
+          {
+            "case": "Display VLX sum",
+            "iterations": 783,
+            "samples": [
+              44954.34227330766,
+              44417.99744572151,
+              45952.16091954025,
+              45882.9821200508,
+              44844.61430395886,
+              47164.856960408644,
+              44142.02937420168,
+              45280.172413793145,
+              45297.20178799491,
+              43915.122605363824,
+              43084.13154533828,
+              45224.08429118781
+            ]
+          },
+          {
+            "case": "Strict VLX fraction",
+            "iterations": 482,
+            "samples": [
+              48215.85269709548,
+              52396.43983402515,
+              43521.69917012486,
+              48089.9045643152,
+              52130.27385892121,
+              42576.76348547798,
+              45314.056016597446,
+              44231.58713692964,
+              41103.215767635484,
+              46187.4128630708,
+              43379.06224066376,
+              42340.33402489561
+            ]
+          },
+          {
+            "case": "jsdom SVG round trip",
+            "iterations": 38,
+            "samples": [
+              312106.34210527275,
+              310464.8947368404,
+              302911.18421052344,
+              316998.8947368342,
+              489526.31578948203,
+              374524.10526315076,
+              295347.57894736546,
+              327569.07894737483,
+              327827.84210527147,
+              363887.0526315857,
+              470638.15789472667,
+              416497.78947368375
+            ]
+          }
+        ],
+        "checksum": 13242016
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 96663,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inline VLX power",
+            "iterations": 535,
+            "samples": [
+              19999.689719626185,
+              18417.132710280457,
+              18410.201869158926,
+              19845.794392523378,
+              18063.472897196225,
+              18154.829906542032,
+              19265.186915888047,
+              17966.667289719626,
+              19677.181308411193,
+              18156.308411214915,
+              17922.74205607474,
+              19757.78691588768
+            ]
+          },
+          {
+            "case": "Display VLX sum",
+            "iterations": 228,
+            "samples": [
+              47553.3596491229,
+              42881.21491228082,
+              42459.6140350877,
+              46303.72807017523,
+              42870.982456140366,
+              41333.333333333234,
+              46195.35964912296,
+              43500.17982456148,
+              42383.58771929821,
+              42576.75438596533,
+              46548.42543859679,
+              42804.64473684207
+            ]
+          },
+          {
+            "case": "Strict VLX fraction",
+            "iterations": 226,
+            "samples": [
+              43064.15929203472,
+              42532.63274336252,
+              48940.818584071116,
+              42778.942477876684,
+              42761.98230088559,
+              47476.58849557503,
+              42344.5796460173,
+              40752.026548673195,
+              41328.911504424716,
+              46288.163716814335,
+              42794.98672566403,
+              42518.619469026904
+            ]
+          },
+          {
+            "case": "jsdom SVG round trip",
+            "iterations": 44,
+            "samples": [
+              528221.5909090888,
+              340787.8636363648,
+              296771.7727272698,
+              335360.7954545468,
+              352069.1363636336,
+              275038.81818181626,
+              374407.18181817996,
+              329818.1818181857,
+              344326.7045454532,
+              422701.70454545243,
+              362389.20454545366,
+              349812.50000000006
+            ]
+          }
+        ],
+        "checksum": 28052320
+      },
+      "vpm": {
+        "pid": 96744,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inline VLX power",
+            "iterations": 535,
+            "samples": [
+              20090.18691588782,
+              18822.506542056082,
+              20847.429906542024,
+              19609.424299065406,
+              19209.813084112116,
+              20120.248598130776,
+              19073.831775700928,
+              19109.11214953256,
+              29755.061682242944,
+              23273.51962616818,
+              19525.23364485986,
+              20623.05420560742
+            ]
+          },
+          {
+            "case": "Display VLX sum",
+            "iterations": 228,
+            "samples": [
+              44999.999999999956,
+              47035.451754386246,
+              42863.48684210526,
+              43019.55263157883,
+              46911.18421052621,
+              169323.28070175461,
+              202995.79385964922,
+              60033.807017544044,
+              76150.03508771885,
+              56999.451754385766,
+              50027.596491228105,
+              50842.285087719276
+            ]
+          },
+          {
+            "case": "Strict VLX fraction",
+            "iterations": 226,
+            "samples": [
+              60414.08849557583,
+              54200.960176991124,
+              45656.89380530958,
+              46068.216814159416,
+              61320.05752212347,
+              72670.17256637108,
+              77366.52212389422,
+              56041.84955752188,
+              54306.415929203366,
+              45196.5353982297,
+              51991.150442477876,
+              129663.16371681444
+            ]
+          },
+          {
+            "case": "jsdom SVG round trip",
+            "iterations": 44,
+            "samples": [
+              313904.34090909286,
+              293190.3409090947,
+              329869.318181817,
+              301809.6590909119,
+              309263.2499999995,
+              358496.22727272904,
+              342739.5909090892,
+              398056.8181818182,
+              319258.52272727503,
+              340911.00000000035,
+              365805.8863636339,
+              350660.02272726974
+            ]
+          }
+        ],
+        "checksum": 17469440
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 96800,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inline VLX power",
+            "iterations": 526,
+            "samples": [
+              19675.38022813685,
+              18111.13688212926,
+              19388.623574144505,
+              17567.252851710975,
+              17694.94676806086,
+              19622.306083650263,
+              17617.39543726236,
+              17382.049429657836,
+              19424.904942965943,
+              17699.14448669203,
+              17361.37452471498,
+              19292.45817490514
+            ]
+          },
+          {
+            "case": "Display VLX sum",
+            "iterations": 223,
+            "samples": [
+              45473.46636771297,
+              41970.479820627836,
+              41622.75784753369,
+              44369.20627802724,
+              40448.43049327346,
+              40170.03139013431,
+              46521.86098654703,
+              41535.6905829598,
+              41808.4843049329,
+              41909.569506726315,
+              43773.91928251108,
+              42773.35426008965
+            ]
+          },
+          {
+            "case": "Strict VLX fraction",
+            "iterations": 207,
+            "samples": [
+              43857.48792270458,
+              43565.82125603891,
+              50068.03381642482,
+              42917.07246376802,
+              43781.599033815626,
+              46099.63768115963,
+              41402.975845410736,
+              41216.99033816435,
+              46664.053140096476,
+              42100.647342994605,
+              39439.613526569985,
+              40669.48792270536
+            ]
+          },
+          {
+            "case": "jsdom SVG round trip",
+            "iterations": 40,
+            "samples": [
+              278052.0749999994,
+              251659.3750000027,
+              309201.0499999958,
+              270689.57500000007,
+              376953.125,
+              291122.92500000197,
+              296169.77499999845,
+              332459.3749999963,
+              298640.6250000016,
+              299669.79999999807,
+              347882.2999999977,
+              334009.3749999994
+            ]
+          }
+        ],
+        "checksum": 25666912
+      },
+      "upstream": {
+        "pid": 96833,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inline VLX power",
+            "iterations": 526,
+            "samples": [
+              18440.749049429676,
+              18318.916349809944,
+              20079.847908745163,
+              18137.199619771854,
+              18104.16730038019,
+              20223.621673003832,
+              18654.309885931536,
+              18815.747148288992,
+              19154.78517110269,
+              18202.709125475336,
+              19632.524714828785,
+              18565.98479087456
+            ]
+          },
+          {
+            "case": "Display VLX sum",
+            "iterations": 223,
+            "samples": [
+              43346.596412556064,
+              46860.61434977591,
+              42706.65022421538,
+              44507.098654708396,
+              46431.42600896848,
+              44205.15695067269,
+              42826.23318385653,
+              43458.520179372055,
+              47619.7668161433,
+              43413.49327354296,
+              42866.40807174892,
+              46094.73094170414
+            ]
+          },
+          {
+            "case": "Strict VLX fraction",
+            "iterations": 207,
+            "samples": [
+              43370.37198067686,
+              47615.14009661756,
+              45115.94202898523,
+              43513.888888888454,
+              43585.34299516894,
+              49613.52657004822,
+              43121.17391304378,
+              42174.9227053143,
+              46355.07246376764,
+              42832.72946859933,
+              42614.13043478231,
+              43001.00483091785
+            ]
+          },
+          {
+            "case": "jsdom SVG round trip",
+            "iterations": 40,
+            "samples": [
+              283886.47499999707,
+              332478.1250000001,
+              292268.7499999995,
+              292556.2499999955,
+              562594.7999999995,
+              388189.57500000123,
+              300859.3749999989,
+              344815.62500000105,
+              310005.20000000054,
+              340655.22500000044,
+              465592.70000000193,
+              366004.17500000045
+            ]
+          }
+        ],
+        "checksum": 18178592
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Inline VLX power",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 20968.729208924935,
+          "vpmNs": 5425.921906693609,
+          "changePct": -74.1237446836589
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 22382.727295918383,
+          "vpmNs": 5511.808928571442,
+          "changePct": -75.37472151762063
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 17840.590497737532,
+          "vpmNs": 5307.126696832601,
+          "changePct": -70.25251659968525
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 19060.25189107415,
+          "vpmNs": 5077.250630358025,
+          "changePct": -73.36210109198146
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 18413.66728971969,
+          "vpmNs": 19849.805607476614,
+          "changePct": 7.7993063258980255
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 18610.147338403047,
+          "vpmNs": 17905.140684410646,
+          "changePct": -3.788291630220364
+        }
+      ]
+    },
+    {
+      "case": "Display VLX sum",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 48066.56983240174,
+          "vpmNs": 13431.68156424578,
+          "changePct": -72.0560846944575
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 50413.76462395546,
+          "vpmNs": 12868.47214484684,
+          "changePct": -74.47428843920925
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 42681.39864864874,
+          "vpmNs": 14330.144144144331,
+          "changePct": -66.42531735637485
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 45089.213282247736,
+          "vpmNs": 12243.587484035823,
+          "changePct": -72.84586136512544
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 42876.09868421059,
+          "vpmNs": 50434.940789473694,
+          "changePct": 17.62950067107363
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 43831.83856502237,
+          "vpmNs": 41940.024663677075,
+          "changePct": -4.316072433372565
+        }
+      ]
+    },
+    {
+      "case": "Strict VLX fraction",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 46574.60683760637,
+          "vpmNs": 21619.835470086102,
+          "changePct": -53.58020831937693
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 49282.89668367361,
+          "vpmNs": 21703.1249999999,
+          "changePct": -55.962156325138054
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 43015.56016597473,
+          "vpmNs": 22265.81950207468,
+          "changePct": -48.23775532350984
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 44772.82157676354,
+          "vpmNs": 21024.46369294588,
+          "changePct": -53.04190588725979
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 42770.46238938114,
+          "vpmNs": 55174.13274336262,
+          "changePct": 29.000552393048284
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 43442.13043478265,
+          "vpmNs": 43241.44685990346,
+          "changePct": -0.46195610774768525
+        }
+      ]
+    },
+    {
+      "case": "jsdom SVG round trip",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 342599.1081081102,
+          "vpmNs": 277837.270270271,
+          "changePct": -18.903095864862273
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 247465.25000000471,
+          "vpmNs": 283475.75000001746,
+          "changePct": 14.551740092805776
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 343516.3939393911,
+          "vpmNs": 314751.9090909079,
+          "changePct": -8.373540639099264
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 327698.4605263232,
+          "vpmNs": 317032.3421052665,
+          "changePct": -3.2548576529549678
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 347069.6022727266,
+          "vpmNs": 335390.1590909087,
+          "changePct": -3.365158776607635
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 336566.6750000003,
+          "vpmNs": 299155.2124999998,
+          "changePct": -11.115616987332588
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Inline VLX power",
+      "upstream_ns": 20014,
+      "vpm_ns": 5367,
+      "change_pct": -73.7,
+      "upstream_first_pct": -72.2,
+      "vpm_first_pct": -74.4,
+      "process_range_pct": "-74.1, -75.4, -70.3, -73.4",
+      "control_max_abs_pct": 7.8,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Display VLX sum",
+      "upstream_ns": 46578,
+      "vpm_ns": 13150,
+      "change_pct": -72.5,
+      "upstream_first_pct": -69.2,
+      "vpm_first_pct": -73.7,
+      "process_range_pct": "-72.1, -74.5, -66.4, -72.8",
+      "control_max_abs_pct": 17.6,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Strict VLX fraction",
+      "upstream_ns": 45674,
+      "vpm_ns": 21661,
+      "change_pct": -53.3,
+      "upstream_first_pct": -50.9,
+      "vpm_first_pct": -54.5,
+      "process_range_pct": "-53.6, -56.0, -48.2, -53.0",
+      "control_max_abs_pct": 29,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "jsdom SVG round trip",
+      "upstream_ns": 335149,
+      "vpm_ns": 299114,
+      "change_pct": -5.8,
+      "upstream_first_pct": -13.6,
+      "vpm_first_pct": 5.6,
+      "process_range_pct": "-18.9, 14.6, -8.4, -3.3",
+      "control_max_abs_pct": 11.1,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}

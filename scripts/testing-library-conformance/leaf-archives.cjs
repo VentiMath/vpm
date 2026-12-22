@@ -6,7 +6,7 @@ const fs = require("node:fs"),
 const { execFileSync } = require("node:child_process");
 const assert = require("node:assert/strict");
 const name = process.argv[2];
-assert.match(name, /^v[a-z][a-z-]+$/);
+assert.match(name, /^v[a-z][a-z0-9-]+$/);
 const source = path.resolve(__dirname, "../../packages", name);
 const control = path.resolve(process.argv[3]);
 const scratch = fs.mkdtempSync(path.join(os.tmpdir(), name + "-"));
@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vw3c-xmlserializer": ["vxmlchars"],
     "vpretty-format": ["vansi-styles"],
     "vstrip-indent": ["vmin-indent"],
     "vtesting-library-jest-dom": ["vredent"],

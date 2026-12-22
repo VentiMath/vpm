@@ -511,3 +511,36 @@ node scripts/testing-library-conformance/xmlchars-contract.cjs
 bun scripts/testing-library-conformance/xmlchars-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vxmlchars scripts/testing-library-conformance/xmlchars-contract.cjs
 ```
+
+## XML serialization
+
+The [contract](xmlserializer-contract.cjs) compares 2,340 outputs on
+each runtime against w3c-xmlserializer 5.0.0, covering XML, SVG, XHTML,
+MathML, fragments, comments, processing instructions and VLX formulas.
+Five malformed cases exercise strict failure and permissive output.
+The contract also reproduces two upstream differences. A generated prefix
+can duplicate an existing namespace declaration, and a NUL in an attribute
+survives strict mode. The replacement reserves declared prefixes and
+checks strict attribute text. Separate unit tests include 20,000 nested
+elements.
+
+The [site sample](#xml-characters) also passed with both packed packages
+installed together. A separate test passed the actual parchment renderer's
+XML through DOMParser, XMLSerializer and the strict outerHTML getter. All
+12 formula outputs had the same combined serialization digest as the
+baseline. Reparsed roots compared equal with isEqualNode. This check
+exercises a jsdom conversion of the generated SVG. The site normally
+hands that SVG to the browser as a Blob.
+
+```sh
+node scripts/testing-library-conformance/xmlserializer-contract.cjs
+bun scripts/testing-library-conformance/xmlserializer-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vw3c-xmlserializer scripts/testing-library-conformance/xmlserializer-contract.cjs
+```
+
+The [serializer measurements](../../packages/vw3c-xmlserializer/bench/results)
+time three already-parsed formula trees and one end-to-end jsdom parse
+and serialization. The isolated writes took 69–73% less time on Node
+and 53–74% less on Bun. The round trip did not separate from control
+variation on either runtime. These measurements exclude browser image
+decoding and painting.
