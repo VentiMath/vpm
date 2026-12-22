@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "xml-name-validator",
+    "version": "5.0.0",
+    "repository": "https://github.com/jsdom/xml-name-validator",
+    "checked": "2026-12-21",
+    "npmIntegrity": "sha512-EvGK8EJ3DhaHfbRlETOWAS5pO9MZITeauHKJyb8wyajUfQUenkIg2MvLDTZ4T/TgIcm3HU0TFBgWWboAZ30UHg=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "The name and qname predicates, including string conversion, astral characters and namespace separator rules."
+  },
+  "caller": {
+    "revision": "0f2abd96db6e09f9ed0e09fbbb7c5d1dd0ff49da",
+    "scope": "jsdom 27.4.0 in the problem statement, print preview and contest PersonView tests."
+  },
+  "changes": [
+    "Classify ASCII code units with a fixed lookup table and check non-ASCII code points on demand.",
+    "Check the prefix and local name in one pass without splitting or caching the input.",
+    "Ship both module formats with declarations."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/xml-name-validator/v/5.0.0",
+    "https://www.w3.org/TR/xml/#NT-Name",
+    "https://www.w3.org/TR/xml-names/#NT-QName"
+  ]
+}

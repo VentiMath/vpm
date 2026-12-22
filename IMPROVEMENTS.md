@@ -337,6 +337,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vredent](packages/vredent) | redent 4.0.0 and app 3.0.0 | Uses only VPM packages to strip and add indentation. Preserves CRLF and literal dollar prefixes. | [Matcher comparisons](scripts/testing-library-conformance#reindenting-diagnostics), [measurements](packages/vredent/bench/results) |
 | [vcss-escape](packages/vcss-escape) | css.escape 1.5.1 | Retains Unicode identifiers and escapes reserved ASCII characters. A pure entry point avoids global installation. | [Browser and form checks](scripts/testing-library-conformance#css-identifiers), [measurements](packages/vcss-escape/bench/results) |
 | [vtesting-library-jest-dom](packages/vtesting-library-jest-dom) | @testing-library/jest-dom 8.0.0 and app 6.9.1 | Keeps the formatter bound on Bun and formats the captured attribute only on failure. Covers eight matchers including the contest link assertions. | [Comparisons and Bun regression](scripts/testing-library-conformance#dom-assertions), [measurements](packages/vtesting-library-jest-dom/bench/results) |
+| [vxml-name-validator](packages/vxml-name-validator) | xml-name-validator 5.0.0 | Scans XML names and namespace-qualified names with fixed storage. Handles astral characters and standalone surrogates. | [Unicode and jsdom checks](scripts/testing-library-conformance#xml-names), [measurements](packages/vxml-name-validator/bench/results) |
 | [varia-query](packages/varia-query) | aria-query 5.3.2 and app 5.3.0 | Indexes 112 HTML descriptors in both directions, with 139 role property sets. [Four context-sensitive descriptors](scripts/testing-library-conformance#role-queries) now return the role that defined them. Removes the structural equality dependency used by the app’s 5.3.0 copy. [Measurements](packages/varia-query/bench/results) include an unchanged Testing Library scratchpad query. |
 | [vansi-styles](packages/vansi-styles) | ansi-styles 7.0.0 and app 5.2.0 | Supports modern underline palettes and the CommonJS style table used by pretty-format. [Testing Library diagnostics](scripts/testing-library-conformance) match byte for byte. Dynamic palette indices and RGB channels must be integers in range. [Local timings](packages/vansi-styles/bench/results) showed no reliable difference. |
 | [vdom-accessibility-api](packages/vdom-accessibility-api) | dom-accessibility-api 0.7.1 and app 0.5.16 / 0.6.3 | Zero runtime dependencies. A hidden label referenced directly retains nested text. [Testing Library comparisons](scripts/dom-accessibility-api-conformance) cover 60 shared cases in jsdom and Chrome. [Name computation measurements](packages/vdom-accessibility-api/bench/results/README.md). |
@@ -552,9 +553,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 223 Node runtime packages' public declarations compile
+recorded by the tests. All 224 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **327 packages**, including seven declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **328 packages**, including seven declaration-only packages and
 browser packages `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

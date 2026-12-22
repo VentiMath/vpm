@@ -320,3 +320,29 @@ helpers and we unpack the three other archives into the same directory.
 The public check starts with empty caches and installs only the top-level
 URL. Both npm and Bun must resolve the whole chain without overrides,
 preserve the lockfile on a second install and match every package file hash.
+
+## XML names
+
+The site at `0f2abd96` creates jsdom 27.4.0 windows in the test preload
+and in print preview tests. Tracing the original ProblemStatement,
+PrintPreview and PersonView files recorded 3,110 `name` calls and 1,260
+`qname` calls. Common names included `class`, `data-direction`,
+`transform`, `style`, `g` and `mrow`.
+
+[The contract](xml-names-contract.cjs) compares all code points in five
+positions against xml-name-validator 5.0.0. Short mixed sequences and
+conversion cases bring the total to 5,578,766 checks per runtime. A
+forwarding wrapper also compares the actual calls from unmodified jsdom
+during HTML, MathML and SVG creation, XML serialization and parsing,
+including invalid names and namespace errors.
+
+All 22 tests in those three files passed in a temporary site copy using
+the original lockfile and again with the packed replacement resolved
+from jsdom. [Measurements](../../packages/vxml-name-validator/bench/results)
+include the predicates and a jsdom SVG group with two attributes.
+
+```sh
+node scripts/testing-library-conformance/xml-names-contract.cjs
+bun scripts/testing-library-conformance/xml-names-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vxml-name-validator scripts/testing-library-conformance/xml-names-contract.cjs
+```
