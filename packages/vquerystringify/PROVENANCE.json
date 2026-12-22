@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "querystringify",
+    "version": "2.2.0",
+    "repository": "https://github.com/unshiftio/querystringify",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-FIqgj2EUvTa7R50u0rGsyTftzjYmv/a3hO345bZNrqabNqjtgiDMgmo4mkUjd+nzU5oF3dClKqFIPUKybUyqoQ=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "The parse and stringify functions support form-style plus signs, first values for duplicate keys, optional prefixes and flat fields. The query input is the query portion of a URL. Nested objects and array notation are not interpreted."
+  },
+  "caller": {
+    "revision": "f5261facab34f1ced722e960b97909396392a9b9",
+    "scope": "The MSW demo handlers use a bundled tough-cookie build whose URL parser depends on querystringify."
+  },
+  "changes": [
+    "Each field is decoded independently so malformed percent escapes leave neighboring values intact. Object prototype names are ignored during parsing, and serialization only reads enumerable own properties."
+  ],
+  "references": [
+    "https://github.com/unshiftio/querystringify"
+  ]
+}

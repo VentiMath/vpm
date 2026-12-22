@@ -197,6 +197,11 @@ jobs:
           node --test packages/vis-potential-custom-element-name/test/*.test.cjs
           node scripts/testing-library-conformance/custom-names-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vis-potential-custom-element-name scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vquerystringify on node
+        run: |
+          node --test packages/vquerystringify/test/*.test.cjs
+          node scripts/testing-library-conformance/querystringify-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vquerystringify scripts/testing-library-conformance/querystringify-contract.cjs
       - name: Site leaf vrequires-port on node
         run: |
           node --test packages/vrequires-port/test/*.test.cjs
@@ -1830,6 +1835,10 @@ jobs:
         run: |
           bun test packages/vis-potential-custom-element-name/test/*.test.cjs
           bun scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vquerystringify on bun
+        run: |
+          bun test packages/vquerystringify/test/*.test.cjs
+          bun scripts/testing-library-conformance/querystringify-contract.cjs
       - name: Site leaf vrequires-port on bun
         run: |
           bun test packages/vrequires-port/test/*.test.cjs

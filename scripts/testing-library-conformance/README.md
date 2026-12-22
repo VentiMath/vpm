@@ -574,3 +574,13 @@ node scripts/testing-library-conformance/requires-port-contract.cjs
 bun scripts/testing-library-conformance/requires-port-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vrequires-port scripts/testing-library-conformance/requires-port-contract.cjs
 ```
+
+## querystringify
+
+The MSW demo handlers use a bundled tough-cookie build whose URL parser depends on querystringify. Compare 2,197 query triples and 45 formatter combinations. Run parsing and reserialization through url-parse 1.5.10 with each dependency. The bundled cookie caller must be rebuilt before app adoption.
+
+```sh
+node scripts/testing-library-conformance/querystringify-contract.cjs
+bun scripts/testing-library-conformance/querystringify-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vquerystringify scripts/testing-library-conformance/querystringify-contract.cjs
+```
