@@ -198,6 +198,11 @@ jobs:
           node --test packages/vis-potential-custom-element-name/test/*.test.cjs
           node scripts/testing-library-conformance/custom-names-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vis-potential-custom-element-name scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vpunycode on node
+        run: |
+          node --test packages/vpunycode/test/*.test.cjs
+          node scripts/testing-library-conformance/punycode-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vpunycode scripts/testing-library-conformance/punycode-contract.cjs
       - name: Site leaf vheaders-polyfill on node
         run: |
           node --test packages/vheaders-polyfill/test/*.test.cjs
@@ -1877,6 +1882,10 @@ jobs:
         run: |
           bun test packages/vis-potential-custom-element-name/test/*.test.cjs
           bun scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vpunycode on bun
+        run: |
+          bun test packages/vpunycode/test/*.test.cjs
+          bun scripts/testing-library-conformance/punycode-contract.cjs
       - name: Site leaf vheaders-polyfill on bun
         run: |
           bun test packages/vheaders-polyfill/test/*.test.cjs

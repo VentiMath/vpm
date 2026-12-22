@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "punycode",
+    "version": "2.3.1",
+    "repository": "https://github.com/mathiasbynens/punycode.js",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "encode and decode operate on one label with no xn-- prefix. The module is implemented from RFC 3492. It leaves IDNA mapping, Unicode normalization, label limits and domain validation to tr46."
+  },
+  "caller": {
+    "revision": "f5261facab34f1ced722e960b97909396392a9b9",
+    "scope": "The site test DOM uses whatwg-url. Its tr46 processor calls the npm punycode label codec before and after its own domain mapping and validation."
+  },
+  "changes": [
+    "Arithmetic checks reject truncated digits, oversized deltas and points outside Unicode. This scope excludes the email and whole-domain convenience API. Use the npm control via punycode/ to avoid timing a runtime built-in."
+  ],
+  "references": [
+    "https://github.com/mathiasbynens/punycode.js",
+    "https://www.rfc-editor.org/rfc/rfc3492.html"
+  ]
+}

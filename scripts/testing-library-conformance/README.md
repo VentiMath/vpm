@@ -664,3 +664,13 @@ node scripts/testing-library-conformance/headers-polyfill-contract.cjs
 bun scripts/testing-library-conformance/headers-polyfill-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vheaders-polyfill scripts/testing-library-conformance/headers-polyfill-contract.cjs
 ```
+
+## punycode
+
+The site test DOM uses whatwg-url. Its tr46 processor calls the npm punycode label codec before and after its own domain mapping and validation. Compare 4,096 generated labels against npm punycode 2.3.1. Load tr46 with each codec for domain mapping, including invalid input, and verify that it actually calls the replacement.
+
+```sh
+node scripts/testing-library-conformance/punycode-contract.cjs
+bun scripts/testing-library-conformance/punycode-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vpunycode scripts/testing-library-conformance/punycode-contract.cjs
+```
