@@ -10,7 +10,7 @@ function directory(name) {
     : path.resolve(__dirname, "../../packages", name);
 }
 function bundle(name, useVpm, request = "@testing-library/dom") {
-  const upstream = name.slice(1);
+  const upstream = name === "vcss-escape" ? "css.escape" : name.slice(1);
   const build = buildSync({
     stdin: {
       contents: "module.exports = require(" + JSON.stringify(request) + ")",

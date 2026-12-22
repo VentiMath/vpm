@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "css.escape",
+    "version": "1.5.1",
+    "repository": "https://github.com/mathiasbynens/CSS.escape",
+    "checked": "2026-12-21"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "The callable css.escape 1.5.1 API and global polyfill for browser and DOM tests."
+  },
+  "caller": {
+    "revision": "0f2abd96db6e09f9ed0e09fbbb7c5d1dd0ff49da",
+    "scope": "Jest DOM 6.9.1 uses css.escape 1.5.1 for named fields when comparing form values. VentiMath loads Jest DOM from its test preload."
+  },
+  "changes": [
+    "Skip allocation for already-safe identifiers.",
+    "Keep existing host implementations and offer a pure entry without global changes.",
+    "Verify every UTF-16 code unit against the published helper and browser output."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/css.escape/v/1.5.1",
+    "https://www.npmjs.com/package/@testing-library/jest-dom/v/6.9.1"
+  ]
+}

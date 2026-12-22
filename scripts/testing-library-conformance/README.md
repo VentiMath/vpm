@@ -243,3 +243,22 @@ Run the [standalone reproduction](probes/bun-attribute.test.cjs) with
 `bun test ./scripts/testing-library-conformance/probes/bun-attribute.test.cjs`.
 It checks equivalent native behavior and requires readable diagnostics with
 bound utilities. The check also allows a future Bun or Jest DOM fix.
+
+## CSS identifiers
+
+`vcss-escape` covers the css.escape 1.5.1 callable and its polyfill behavior.
+Every UTF-16 code unit is checked in three positions against the installed
+package. Chrome compares all single code units with its own implementation,
+keeps the browser function intact and selects eleven target IDs. The form
+check runs Jest DOM 6.9.1 unchanged with each escape function. It checks
+positive and negative results for eleven field names.
+
+```sh
+node scripts/testing-library-conformance/escape-contract.cjs
+bun scripts/testing-library-conformance/escape-contract.cjs
+node scripts/testing-library-conformance/escape-browser.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vcss-escape scripts/testing-library-conformance/escape-contract.cjs
+```
+
+The [benchmarks](../../packages/vcss-escape/bench/results) include the original
+Jest DOM form matcher and direct calls on three groups of identifiers.

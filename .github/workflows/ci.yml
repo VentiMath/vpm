@@ -174,6 +174,12 @@ jobs:
           node --test packages/vredent/test/*.test.cjs
           node scripts/testing-library-conformance/redent-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vredent scripts/testing-library-conformance/redent-contract.cjs
+      - name: CSS identifiers for named controls on node
+        run: |
+          node --test packages/vcss-escape/test/*.test.cjs
+          node scripts/testing-library-conformance/escape-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vcss-escape scripts/testing-library-conformance/escape-contract.cjs
+          node scripts/testing-library-conformance/escape-browser.cjs
       - name: Testing Library role queries on node
         run: |
           node --test packages/varia-query/test/*.test.cjs
@@ -1743,6 +1749,10 @@ jobs:
           bun test packages/vredent/test/*.test.cjs
           bun scripts/testing-library-conformance/redent-contract.cjs
           bun test ./scripts/testing-library-conformance/probes/bun-attribute.test.cjs
+      - name: CSS identifiers for named controls on bun
+        run: |
+          bun test packages/vcss-escape/test/*.test.cjs
+          bun scripts/testing-library-conformance/escape-contract.cjs
       - name: Testing Library role queries on bun
         run: |
           bun test packages/varia-query/test/*.test.cjs
