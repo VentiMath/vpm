@@ -654,3 +654,13 @@ node scripts/testing-library-conformance/open-draft-deferred-promise-contract.cj
 bun scripts/testing-library-conformance/open-draft-deferred-promise-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vopen-draft-deferred-promise scripts/testing-library-conformance/open-draft-deferred-promise-contract.cjs
 ```
+
+## headers-polyfill
+
+MSW 2.7.5 reads Content-Disposition and Content-Type from multipart sections and calls Headers.prototype.getSetCookie on a response header bag. Compare 18 multipart sections and four borrowed cookie getter cases against 4.0.3. Test compact fields and invalid names independently.
+
+```sh
+node scripts/testing-library-conformance/headers-polyfill-contract.cjs
+bun scripts/testing-library-conformance/headers-polyfill-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vheaders-polyfill scripts/testing-library-conformance/headers-polyfill-contract.cjs
+```

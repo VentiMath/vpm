@@ -198,6 +198,11 @@ jobs:
           node --test packages/vis-potential-custom-element-name/test/*.test.cjs
           node scripts/testing-library-conformance/custom-names-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vis-potential-custom-element-name scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vheaders-polyfill on node
+        run: |
+          node --test packages/vheaders-polyfill/test/*.test.cjs
+          node scripts/testing-library-conformance/headers-polyfill-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vheaders-polyfill scripts/testing-library-conformance/headers-polyfill-contract.cjs
       - name: Site leaf vopen-draft-deferred-promise on node
         run: |
           node --test packages/vopen-draft-deferred-promise/test/*.test.cjs
@@ -1872,6 +1877,10 @@ jobs:
         run: |
           bun test packages/vis-potential-custom-element-name/test/*.test.cjs
           bun scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vheaders-polyfill on bun
+        run: |
+          bun test packages/vheaders-polyfill/test/*.test.cjs
+          bun scripts/testing-library-conformance/headers-polyfill-contract.cjs
       - name: Site leaf vopen-draft-deferred-promise on bun
         run: |
           bun test packages/vopen-draft-deferred-promise/test/*.test.cjs

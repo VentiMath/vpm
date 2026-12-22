@@ -791,6 +791,13 @@
         "vjws": "workspace:*",
       },
     },
+    "packages/vheaders-polyfill": {
+      "name": "vheaders-polyfill",
+      "version": "4.0.3",
+      "dependencies": {
+        "vset-cookie-parser": "2.7.2",
+      },
+    },
     "packages/vhello-pangea-dnd": {
       "name": "vhello-pangea-dnd",
       "version": "18.0.1",
@@ -2572,6 +2579,8 @@
     "vgrpc-proto-loader": ["vgrpc-proto-loader@workspace:packages/vgrpc-proto-loader"],
 
     "vgtoken": ["vgtoken@workspace:packages/vgtoken"],
+
+    "vheaders-polyfill": ["vheaders-polyfill@workspace:packages/vheaders-polyfill"],
 
     "vhello-pangea-dnd": ["vhello-pangea-dnd@workspace:packages/vhello-pangea-dnd"],
 

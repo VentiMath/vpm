@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "name": "headers-polyfill",
+    "version": "4.0.3",
+    "repository": "https://github.com/mswjs/headers-polyfill",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-IScLbePpkvO846sIwOtOTDjutRMWdXdJmXdMvk6gCBHxFO8d+QKOQedyZSxFTTFYRSmlgSTDtXqqq4pcenBXLQ=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "This adapter uses the platform Headers class on Node 24, Bun and current browsers. It implements stringToHeaders and a borrowable getSetCookie method. It does not install a global polyfill or provide the upstream header conversion utility collection."
+  },
+  "caller": {
+    "revision": "f5261facab34f1ced722e960b97909396392a9b9",
+    "scope": "MSW 2.7.5 reads Content-Disposition and Content-Type from multipart sections and calls Headers.prototype.getSetCookie on a response header bag."
+  },
+  "changes": [
+    "Header names and values use platform validation. Splitting at the first colon supports compact fields without a space and preserves colons in their values. Invalid field lines are rejected. Combined cookies use the same VPM splitter as React Router."
+  ],
+  "references": [
+    "https://github.com/mswjs/headers-polyfill"
+  ]
+}
