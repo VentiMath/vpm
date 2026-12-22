@@ -7,10 +7,11 @@ const { buildSync } = require("esbuild");
 const path = require("node:path");
 const tokenId = "@csstools/css-tokenizer",
   parseId = "@csstools/css-parser-algorithms";
+const calcId = "@csstools/css-calc";
 const app = createRequire(path.resolve(__dirname, "css-app/package.json"));
 // The color engine imports ESM-only helpers. Leave those edges external
 // so that both runtimes execute the same callers and can count actual calls.
-function run(mode, baseline) {
+function run(mode, baseline, suite) {
   const load = baseline === "app" ? app : require;
   const file = require.resolve("@asamuzakjp/css-color");
   const built = buildSync({
@@ -19,11 +20,13 @@ function run(mode, baseline) {
     format: "cjs",
     write: false,
     bundle: true,
-    external: [tokenId, parseId],
+    external:
+      suite === "calc" ? [tokenId, parseId, calcId] : [tokenId, parseId],
   });
-  let seen = { tokens: 0, values: 0, colors: 0 };
+  let seen = { tokens: 0, values: 0, colors: 0, calculations: 0 };
   const imports = {};
   for (const [id, name, method, key] of [
+    [calcId, "vcsstools-css-calc", "calc", "calculations"],
     [tokenId, "vcsstools-css-tokenizer", "tokenize", "tokens"],
     [
       parseId,
@@ -33,7 +36,9 @@ function run(mode, baseline) {
     ],
   ]) {
     const ref =
-      mode === "reference" || (mode === "tokens" && id === parseId)
+      mode === "reference" ||
+      (mode === "tokens" && id === parseId) ||
+      (id === calcId && mode !== "calc")
         ? load(id)
         : require(directory(name));
     imports[id] = { ...ref };
@@ -81,6 +86,8 @@ function run(mode, baseline) {
       "hsl(from blue h s l)",
       "invalid-color",
       "transparent",
+      "rgb(calc(10 + 40) calc(60 / 2) 0)",
+      "hsl(calc(90deg + 0.25turn) 50% 60%)",
     ]) {
       root.style.setProperty("--chart-series-test", v);
       const value = w
@@ -100,6 +107,11 @@ function run(mode, baseline) {
     }
     for (const v of [
       "calc(1px + 2px)",
+      "calc(1in + 2px)",
+      "calc((18px - 2px) / 2)",
+      "calc(100dvh - var(--offset))",
+      "calc(var(--inset, 0rem) + var(--gap))",
+      "clamp(1rem, 1.5vw, 1.5rem)",
       "calc(100% - 2rem)",
       "min(10px, 12px)",
       "clamp(0px, 2vw, 10px)",
@@ -109,6 +121,7 @@ function run(mode, baseline) {
       rows.push([el.style.width, w.getComputedStyle(el).width]);
     }
     assert.ok(seen.colors > 0, JSON.stringify(seen));
+    if (mode === "calc") assert.ok(seen.calculations > 0, JSON.stringify(seen));
     assert.ok(seen.tokens > 0, JSON.stringify(seen));
     if (mode === "pair") assert.ok(seen.values > 0, JSON.stringify(seen));
     assert.equal(rows[0][2], "rgb(18, 71, 130)");
@@ -127,12 +140,14 @@ function run(mode, baseline) {
   }
 }
 if (require.main === module)
-  process.stdout.write(JSON.stringify(run(process.argv[2], process.argv[3])));
+  process.stdout.write(
+    JSON.stringify(run(process.argv[2], process.argv[3], process.argv[4])),
+  );
 module.exports = (mode) => {
   for (const baseline of ["app", "current"]) {
     const result = (which) =>
       JSON.parse(
-        execFileSync(process.execPath, [__filename, which, baseline], {
+        execFileSync(process.execPath, [__filename, which, baseline, mode], {
           encoding: "utf8",
           timeout: 45000,
         }),

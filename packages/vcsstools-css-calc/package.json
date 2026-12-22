@@ -1,0 +1,45 @@
+{
+  "name": "vcsstools-css-calc",
+  "version": "3.4.4",
+  "description": "CSS math over tokens and component values for jsdom style calculations",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "index.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vcsstools-css-calc"
+  },
+  "dependencies": {
+    "vcsstools-css-parser-algorithms": "4.0.3",
+    "vcsstools-css-tokenizer": "4.0.3"
+  }
+}

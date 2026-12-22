@@ -201,6 +201,14 @@
       "name": "vcssjanus",
       "version": "2.3.1",
     },
+    "packages/vcsstools-css-calc": {
+      "name": "vcsstools-css-calc",
+      "version": "3.4.4",
+      "dependencies": {
+        "vcsstools-css-parser-algorithms": "4.0.3",
+        "vcsstools-css-tokenizer": "4.0.3",
+      },
+    },
     "packages/vcsstools-css-parser-algorithms": {
       "name": "vcsstools-css-parser-algorithms",
       "version": "4.0.3",
@@ -2471,6 +2479,8 @@
     "vcssesc": ["vcssesc@workspace:packages/vcssesc"],
 
     "vcssjanus": ["vcssjanus@workspace:packages/vcssjanus"],
+
+    "vcsstools-css-calc": ["vcsstools-css-calc@workspace:packages/vcsstools-css-calc"],
 
     "vcsstools-css-parser-algorithms": ["vcsstools-css-parser-algorithms@workspace:packages/vcsstools-css-parser-algorithms"],
 

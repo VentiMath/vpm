@@ -1,0 +1,33 @@
+{
+  "upstream": {
+    "name": "@csstools/css-calc",
+    "version": "3.4.4",
+    "repository": "https://github.com/csstools/postcss-plugins",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-Jwo1Z8DUsZ8xVOLBdLMfhjJFvWD6pqaUTlBNQZ+qIB2i9g7yG8kd/UBJj2c9J9Twr+u87cjy9BjkmfvMbyOk3Q=="
+  },
+  "alsoCompared": {
+    "name": "@csstools/css-calc",
+    "version": "3.1.1",
+    "repository": "https://github.com/csstools/postcss-plugins",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-HJ26Z/vmsZQqs/o3a6bgKslXGFAungXGbinULZO3eMsOyNJHeBBZfup5FiZInOghgoM4Hwnmw+OgbJCNg1wwUQ=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "CSS math over tokens and component values for jsdom style calculations. See README for limits."
+  },
+  "caller": {
+    "revision": "9db99d166ddd0aa7fdadbab2a3c8942f324f742b",
+    "scope": "VentiMath creates a jsdom window in its site test setup. The style implementation resolves CSS values using @asamuzakjp/css-color, @csstools/css-calc and @csstools/css-color-parser."
+  },
+  "changes": [
+    "Reduces nested expressions iteratively on VPM component values.",
+    "Preserves unresolved browser-dependent units and variables."
+  ],
+  "references": [
+    "https://www.w3.org/TR/css-values-4/#math",
+    "https://www.w3.org/TR/css-syntax-3/"
+  ]
+}

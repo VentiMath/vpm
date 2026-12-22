@@ -751,7 +751,7 @@ The two control installations keep each version of the tokenizer with the corres
 
 The contract compares 35,000 generated inputs to 4.0.3 and the application's 4.0.0. There are 1,722 differences against the older control on inputs with supplementary characters. Each must match the current release and the older control must agree when a BMP character is substituted. Additional cases cover error spans, mutations and token predicates.
 
-In fresh processes the fixture bundles the CSS color engine with the tokenizer and parser as external modules. Counted calls verify that jsdom actually runs the candidate. The 18 observations cover the chart palette's computed custom property pattern, color conversions and sizing expressions. This uses synthetic styles without loading a private application checkout.
+In fresh processes the fixture bundles the CSS color engine with the tokenizer and parser as external modules. Counted calls verify that jsdom actually runs the candidate. The 25 observations cover the chart palette's computed custom property pattern, color conversions and sizing expressions. This uses synthetic styles without loading a private application checkout.
 
 ```sh
 npm --prefix scripts/testing-library-conformance ci --ignore-scripts
@@ -763,7 +763,7 @@ node scripts/testing-library-conformance/leaf-archives.cjs vcsstools-css-tokeniz
 
 ## CSS component values
 
-Exercise both VPM packages in jsdom and compare each CSS dependency set with its own controls. The fixture checks 18 values in each set and requires observed calls to the candidate parser and tokenizer from jsdom.
+Exercise both VPM packages in jsdom and compare each CSS dependency set with its own controls. The fixture checks 25 values in each set and requires observed calls to the candidate parser and tokenizer from jsdom.
 
 A separate test passes the same tokens through three parsers. It compares node shapes, source positions, traversal, comma grouping and single-value errors on 1,800 generated expressions. It checks 4.0.0’s dropped trailing group explicitly and reproduces the incomplete block failure on both controls. Package tests also exercise nested replacements, deletion during traversal and 12,000 levels of nesting.
 
@@ -773,4 +773,18 @@ npm --prefix scripts/testing-library-conformance/css-app ci --ignore-scripts
 node scripts/testing-library-conformance/css-parser-contract.cjs
 bun scripts/testing-library-conformance/css-parser-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vcsstools-css-parser-algorithms scripts/testing-library-conformance/css-parser-contract.cjs
+```
+
+## CSS calculations
+
+Run the CSS tokenizer, component parser and calculation package together through jsdom. Each control uses its matching color stack. The comparison covers 940 expressions in default and canonical units, component-list round trips and 25 style and color observations per stack. The CLI also checks the escaped dimension regression with both reference versions.
+
+An additional local check on application revision `9db99d16` extracted 236 distinct single-line math expressions from CSS, TS and TSX files. Both reference versions and VPM produced the same results in both unit modes on Node and Bun. This sample excludes template interpolation and multiline expressions. Application sources are outside this public fixture.
+
+```sh
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/css-app ci --ignore-scripts
+node scripts/testing-library-conformance/css-calc-contract.cjs
+bun scripts/testing-library-conformance/css-calc-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vcsstools-css-calc scripts/testing-library-conformance/css-calc-contract.cjs
 ```
