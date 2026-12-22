@@ -352,6 +352,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vuniversalify](packages/vuniversalify) | universalify 2.0.1 | One receiver-preserving callback bridge for jsonfile and both installed adapter versions. | [Caller checks](scripts/testing-library-conformance#universalify), [measurements](packages/vuniversalify/bench/results) |
 | [vset-cookie-parser](packages/vset-cookie-parser) | set-cookie-parser 2.7.2 | Splits combined Set-Cookie fields without consuming date commas for the React Router header merge. | [Caller checks](scripts/testing-library-conformance#set-cookie-parser), [measurements](packages/vset-cookie-parser/bench/results) |
 | [vis-node-process](packages/vis-node-process) | is-node-process 1.2.0 | Detects Node and Bun for MSW while tolerating missing and null browser process shims. | [Caller checks](scripts/testing-library-conformance#is-node-process), [measurements](packages/vis-node-process/bench/results) |
+| [vopen-draft-until](packages/vopen-draft-until) | @open-draft/until 2.1.0 | Settles MSW request promises, thenables and synchronous failures through one async result path. | [Caller checks](scripts/testing-library-conformance#open-draft-until), [measurements](packages/vopen-draft-until/bench/results) |
 | [varia-query](packages/varia-query) | aria-query 5.3.2 and app 5.3.0 | Indexes 112 HTML descriptors in both directions, with 139 role property sets. [Four context-sensitive descriptors](scripts/testing-library-conformance#role-queries) now return the role that defined them. Removes the structural equality dependency used by the app’s 5.3.0 copy. [Measurements](packages/varia-query/bench/results) include an unchanged Testing Library scratchpad query. |
 | [vansi-styles](packages/vansi-styles) | ansi-styles 7.0.0 and app 5.2.0 | Supports modern underline palettes and the CommonJS style table used by pretty-format. [Testing Library diagnostics](scripts/testing-library-conformance) match byte for byte. Dynamic palette indices and RGB channels must be integers in range. [Local timings](packages/vansi-styles/bench/results) showed no reliable difference. |
 | [vdom-accessibility-api](packages/vdom-accessibility-api) | dom-accessibility-api 0.7.1 and app 0.5.16 / 0.6.3 | Zero runtime dependencies. A hidden label referenced directly retains nested text. [Testing Library comparisons](scripts/dom-accessibility-api-conformance) cover 60 shared cases in jsdom and Chrome. [Name computation measurements](packages/vdom-accessibility-api/bench/results/README.md). |
@@ -567,9 +568,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 238 Node runtime packages' public declarations compile
+recorded by the tests. All 239 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **342 packages**, including seven declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **343 packages**, including seven declaration-only packages and
 browser packages `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

@@ -614,3 +614,13 @@ node scripts/testing-library-conformance/is-node-process-contract.cjs
 bun scripts/testing-library-conformance/is-node-process-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vis-node-process scripts/testing-library-conformance/is-node-process-contract.cjs
 ```
+
+## open-draft-until
+
+MSW uses until for request lookup and deferred browser requests. Its interceptors also use it to settle request listeners. Compare fulfilled, rejected and synchronously thrown values, including falsy reasons. Check the order of a simulated deferred request before and after worker readiness.
+
+```sh
+node scripts/testing-library-conformance/open-draft-until-contract.cjs
+bun scripts/testing-library-conformance/open-draft-until-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vopen-draft-until scripts/testing-library-conformance/open-draft-until-contract.cjs
+```

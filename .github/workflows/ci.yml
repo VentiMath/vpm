@@ -197,6 +197,11 @@ jobs:
           node --test packages/vis-potential-custom-element-name/test/*.test.cjs
           node scripts/testing-library-conformance/custom-names-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vis-potential-custom-element-name scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vopen-draft-until on node
+        run: |
+          node --test packages/vopen-draft-until/test/*.test.cjs
+          node scripts/testing-library-conformance/open-draft-until-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vopen-draft-until scripts/testing-library-conformance/open-draft-until-contract.cjs
       - name: Site leaf vis-node-process on node
         run: |
           node --test packages/vis-node-process/test/*.test.cjs
@@ -1850,6 +1855,10 @@ jobs:
         run: |
           bun test packages/vis-potential-custom-element-name/test/*.test.cjs
           bun scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vopen-draft-until on bun
+        run: |
+          bun test packages/vopen-draft-until/test/*.test.cjs
+          bun scripts/testing-library-conformance/open-draft-until-contract.cjs
       - name: Site leaf vis-node-process on bun
         run: |
           bun test packages/vis-node-process/test/*.test.cjs
