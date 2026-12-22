@@ -430,3 +430,30 @@ node scripts/testing-library-conformance/webidl-contract.cjs
 bun scripts/testing-library-conformance/webidl-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vwebidl-conversions scripts/testing-library-conformance/webidl-contract.cjs
 ```
+
+## Object trees
+
+The [symbol-tree contract](symbol-tree-contract.cjs) runs 5,000 seeded
+edits on the same objects in independent trees, then compares every pair
+of nodes. The 200,272 comparisons include parent and sibling links, child
+counts, index invalidation, traversal bounds, filtering and position bits.
+The caller checks substitute the package before loading jsdom and exercise
+live collections, ranges, a node iterator, fragments, SVG and shadow slots.
+
+An isolated site checkout at `c4125793` passed 117 tests in eight files
+with the original dependencies and again with packed vsymbol-tree.
+The files cover problem statements, print preview, contest people, trip
+details, club homework, the longhand desk and two WARML timer suites.
+A trace counted over four million parent calls and over half a million
+child iterators, including calls made by the original library itself.
+
+In the [recordings](../../packages/vsymbol-tree/bench/results), the weak
+map lookup for a single parent cost 11 ns against 5 ns on Node. Iteration
+uses record links directly. Moving a list item and checking its live
+collection took 36% less time on Node and 23% less on Bun.
+
+```sh
+node scripts/testing-library-conformance/symbol-tree-contract.cjs
+bun scripts/testing-library-conformance/symbol-tree-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vsymbol-tree scripts/testing-library-conformance/symbol-tree-contract.cjs
+```

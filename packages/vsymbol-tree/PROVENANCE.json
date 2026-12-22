@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "symbol-tree",
+    "version": "3.2.4",
+    "repository": "https://github.com/jsdom/js-symbol-tree",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-9QNk5KwDF+Bvz+PyObkmSYjI5ksVUYtjW7AU22r2NKcfLJcXp96hkDWU3+XndOsUb+AQ9QhfzfCT2O+CNWT5Tw=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "The public symbol-tree 3.2.4 tree, iterators and position flags used by jsdom 27.4.0."
+  },
+  "caller": {
+    "revision": "c412579348be20e4de225deb1a29d4e63f01fd95",
+    "scope": "jsdom 27.4.0 in the problem statement, print preview, contest person, trip, club homework, longhand and WARML timer tests."
+  },
+  "changes": [
+    "Store per-tree links outside user objects, including frozen objects.",
+    "Cache child counts and lazily repair sibling indexes after edits.",
+    "Reject cycles before changing links."
+  ],
+  "references": [
+    "https://github.com/jsdom/js-symbol-tree#readme",
+    "https://www.npmjs.com/package/symbol-tree/v/3.2.4"
+  ]
+}

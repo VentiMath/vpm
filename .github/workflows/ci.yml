@@ -196,6 +196,11 @@ jobs:
           node --test packages/vis-potential-custom-element-name/test/*.test.cjs
           node scripts/testing-library-conformance/custom-names-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vis-potential-custom-element-name scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Ordered DOM trees in jsdom on node
+        run: |
+          node --test packages/vsymbol-tree/test/*.test.cjs
+          node scripts/testing-library-conformance/symbol-tree-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vsymbol-tree scripts/testing-library-conformance/symbol-tree-contract.cjs
       - name: Web IDL conversions in jsdom and URLs on node
         run: |
           node --test packages/vwebidl-conversions/test/*.test.cjs
@@ -1793,6 +1798,10 @@ jobs:
         run: |
           bun test packages/vis-potential-custom-element-name/test/*.test.cjs
           bun scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Ordered DOM trees in jsdom on bun
+        run: |
+          bun test packages/vsymbol-tree/test/*.test.cjs
+          bun scripts/testing-library-conformance/symbol-tree-contract.cjs
       - name: Web IDL conversions in jsdom and URLs on bun
         run: |
           bun test packages/vwebidl-conversions/test/*.test.cjs
