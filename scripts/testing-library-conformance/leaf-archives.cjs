@@ -26,7 +26,11 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
-    "vcsstools-css-calc": ["vcsstools-css-parser-algorithms", "vcsstools-css-tokenizer"],
+    "vcsstools-color-helpers": ["vcss-color-keywords"],
+    "vcsstools-css-calc": [
+      "vcsstools-css-parser-algorithms",
+      "vcsstools-css-tokenizer",
+    ],
     "vcsstools-css-parser-algorithms": ["vcsstools-css-tokenizer"],
     "vheaders-polyfill": ["vset-cookie-parser"],
     "vto-regex-range": ["vis-number"],
@@ -53,7 +57,20 @@ try {
     assert.equal(pack.version, meta.version);
     assert.deepEqual(
       pack.files.map((f) => f.path).sort(),
-      [...meta.files, "package.json"].sort(),
+      (entry === "vcss-color-keywords"
+        ? [
+            "index.cjs",
+            "index.mjs",
+            "index.d.mts",
+            "index.d.cts",
+            "index.json",
+            "LICENSE",
+            "PROVENANCE.json",
+            "README.md",
+            "package.json",
+          ]
+        : [...meta.files, "package.json"]
+      ).sort(),
     );
     const expected = {};
     for (const dep of edges[entry] ?? []) {

@@ -7,6 +7,7 @@ const { buildSync } = require("esbuild");
 const path = require("node:path");
 const tokenId = "@csstools/css-tokenizer",
   parseId = "@csstools/css-parser-algorithms";
+const helperId = "@csstools/color-helpers";
 const calcId = "@csstools/css-calc";
 const app = createRequire(path.resolve(__dirname, "css-app/package.json"));
 // The color engine imports ESM-only helpers. Leave those edges external
@@ -14,16 +15,25 @@ const app = createRequire(path.resolve(__dirname, "css-app/package.json"));
 function run(mode, baseline, suite) {
   const load = baseline === "app" ? app : require;
   const file = require.resolve("@asamuzakjp/css-color");
+  const checkHelpers = suite === "helpers" || suite === "integrated";
+  const external = [tokenId, parseId];
+  if (suite === "calc" || suite === "integrated") external.push(calcId);
+  if (checkHelpers) external.push(helperId);
   const built = buildSync({
     entryPoints: [load.resolve("@asamuzakjp/css-color")],
     platform: "node",
     format: "cjs",
     write: false,
     bundle: true,
-    external:
-      suite === "calc" ? [tokenId, parseId, calcId] : [tokenId, parseId],
+    external,
   });
-  let seen = { tokens: 0, values: 0, colors: 0, calculations: 0 };
+  let seen = {
+    conversions: 0,
+    tokens: 0,
+    values: 0,
+    colors: 0,
+    calculations: 0,
+  };
   const imports = {};
   for (const [id, name, method, key] of [
     [calcId, "vcsstools-css-calc", "calc", "calculations"],
@@ -35,10 +45,12 @@ function run(mode, baseline, suite) {
       "values",
     ],
   ]) {
+    if (!external.includes(id)) continue;
     const ref =
       mode === "reference" ||
+      mode === "helpers" ||
       (mode === "tokens" && id === parseId) ||
-      (id === calcId && mode !== "calc")
+      (id === calcId && mode !== "calc" && mode !== "integrated")
         ? load(id)
         : require(directory(name));
     imports[id] = { ...ref };
@@ -54,6 +66,23 @@ function run(mode, baseline, suite) {
         return ref[fn](...args);
       };
     }
+  }
+  if (checkHelpers) {
+    const palette =
+      mode === "reference"
+        ? load(helperId)
+        : require(directory("vcsstools-color-helpers"));
+    imports[helperId] = Object.fromEntries(
+      Object.entries(palette).map(([k, fn]) => [
+        k,
+        typeof fn !== "function"
+          ? fn
+          : (...args) => {
+              seen.conversions++;
+              return fn(...args);
+            },
+      ]),
+    );
   }
   const result = { exports: {} };
   new Function("exports", "module", "require", built.outputFiles[0].text)(
@@ -77,6 +106,21 @@ function run(mode, baseline, suite) {
   try {
     for (const v of [
       "#124782",
+      ...(checkHelpers
+        ? [
+            "rgb(from hsl(120 70% 50%) r g b)",
+            "hsl(from rgb(45 50 60) h s l)",
+            "rgb(from color(display-p3 1 0 0) r g b)",
+            "rgb(from rebeccapurple r g b)",
+            "hsl(from #456 h s l)",
+            "lab(from red l a b)",
+            "oklch(from #6246ea l c h)",
+            "color(from #78a display-p3 r g b)",
+            "color(display-p3 .4 .7 .8)",
+            "color-mix(in oklch, teal, gold)",
+            "color(from #f89 srgb r g b / .7)",
+          ]
+        : []),
       "rgb(35 40 90 / .8)",
       "hsl(214 46% 36%)",
       "oklch(60% 0.15 253)",
@@ -120,8 +164,10 @@ function run(mode, baseline, suite) {
       el.style.width = v;
       rows.push([el.style.width, w.getComputedStyle(el).width]);
     }
+
     assert.ok(seen.colors > 0, JSON.stringify(seen));
-    if (mode === "calc") assert.ok(seen.calculations > 0, JSON.stringify(seen));
+    if (mode === "calc" || mode === "integrated")
+      assert.ok(seen.calculations > 0, JSON.stringify(seen));
     assert.ok(seen.tokens > 0, JSON.stringify(seen));
     if (mode === "pair") assert.ok(seen.values > 0, JSON.stringify(seen));
     assert.equal(rows[0][2], "rgb(18, 71, 130)");
@@ -134,7 +180,19 @@ function run(mode, baseline, suite) {
     ]) {
       rows.push([colors.resolve(color), colors.convert.colorToHex(color)]);
     }
-    return { rows, fromDOM };
+    if (checkHelpers) {
+      for (const css of [
+        "rgb(from hsl(120 70% 50%) r g b)",
+        "hsl(from #567 h s l)",
+        "oklch(from #2255bb l c h)",
+        "rgb(from rebeccapurple calc(r / 2) g b)",
+        "lab(from color(display-p3 0.5 0.6 0.2) l a b)",
+      ]) {
+        rows.push([colors.resolve(css), colors.convert.colorToHex(css)]);
+      }
+      assert.ok(seen.conversions > fromDOM.conversions, JSON.stringify(seen));
+    }
+    return { rows, fromDOM, conversions: seen.conversions };
   } finally {
     w.close();
   }
@@ -162,6 +220,8 @@ module.exports = (mode) => {
       candidate.rows.length,
       "calls from jsdom",
       candidate.fromDOM,
+      "total conversions",
+      candidate.conversions,
     );
   }
 };

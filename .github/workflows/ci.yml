@@ -310,6 +310,11 @@ jobs:
           node --test packages/vcsstools-css-calc/test/*.test.cjs
           node scripts/testing-library-conformance/css-calc-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vcsstools-css-calc scripts/testing-library-conformance/css-calc-contract.cjs
+      - name: CSS color conversions for jsdom on node
+        run: |
+          node --test packages/vcsstools-color-helpers/test/*.test.cjs
+          node scripts/testing-library-conformance/color-helpers-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vcsstools-color-helpers scripts/testing-library-conformance/color-helpers-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2034,6 +2039,10 @@ jobs:
         run: |
           bun test packages/vcsstools-css-calc/test/*.test.cjs
           bun scripts/testing-library-conformance/css-calc-contract.cjs
+      - name: CSS color conversions for jsdom on bun
+        run: |
+          bun test packages/vcsstools-color-helpers/test/*.test.cjs
+          bun scripts/testing-library-conformance/color-helpers-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

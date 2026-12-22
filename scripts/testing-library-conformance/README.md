@@ -788,3 +788,19 @@ node scripts/testing-library-conformance/css-calc-contract.cjs
 bun scripts/testing-library-conformance/css-calc-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vcsstools-css-calc scripts/testing-library-conformance/css-calc-contract.cjs
 ```
+
+## CSS color conversions
+
+The caller probe compares 41 observations per reference stack, first substituting only the color helpers and then all four VPM CSS packages together. The jsdom style cases exercise the CSS engine but can bypass the color helpers. Additional relative-color requests go directly through the unchanged color engine and its CSS color parser. The fixture counts conversions separately and fails if that path goes unused.
+
+On each runtime the numerical check covers 512 deterministic inputs per function, the 148 named colors and both reference surfaces. It checks all 74 exports of 6.1.3 and the 47 exports of 6.0.2. Absolute numeric tolerance is 1e-7. The older ray mapper differs on 183 of 512 inputs. The contract counts those differences and requires agreement with 6.1.3. Unit tests also cover near-black colors, achromatic hue, triplets with out-of-range channels and a frozen palette.
+
+A local check at application revision `9db99d16` sampled 1,479 distinct three- and six-digit hex strings from CSS, TS and TSX source. The largest absolute difference from either reference was below 1e-13 across XYZ D50, OKLab, the sRGB round trip and contrast against white on Node and Bun. The sample can include non-color strings. No application source is included here.
+
+```sh
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/css-app ci --ignore-scripts
+node scripts/testing-library-conformance/color-helpers-contract.cjs
+bun scripts/testing-library-conformance/color-helpers-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vcsstools-color-helpers scripts/testing-library-conformance/color-helpers-contract.cjs
+```
