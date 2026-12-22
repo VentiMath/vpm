@@ -198,6 +198,11 @@ jobs:
           node --test packages/vis-potential-custom-element-name/test/*.test.cjs
           node scripts/testing-library-conformance/custom-names-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vis-potential-custom-element-name scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vp-try on node
+        run: |
+          node --test packages/vp-try/test/*.test.cjs
+          node scripts/testing-library-conformance/p-try-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vp-try scripts/testing-library-conformance/p-try-contract.cjs
       - name: Site leaf vpath-exists on node
         run: |
           node --test packages/vpath-exists/test/*.test.cjs
@@ -1892,6 +1897,10 @@ jobs:
         run: |
           bun test packages/vis-potential-custom-element-name/test/*.test.cjs
           bun scripts/testing-library-conformance/custom-names-contract.cjs
+      - name: Site leaf vp-try on bun
+        run: |
+          bun test packages/vp-try/test/*.test.cjs
+          bun scripts/testing-library-conformance/p-try-contract.cjs
       - name: Site leaf vpath-exists on bun
         run: |
           bun test packages/vpath-exists/test/*.test.cjs

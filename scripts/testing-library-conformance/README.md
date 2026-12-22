@@ -694,3 +694,13 @@ node scripts/testing-library-conformance/path-exists-contract.cjs
 bun scripts/testing-library-conformance/path-exists-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vpath-exists scripts/testing-library-conformance/path-exists-contract.cjs
 ```
+
+## p-try
+
+The site toolchain uses p-limit 2.3.0 via p-locate when locating package files. The queue passes each operation and its arguments directly to p-try. Run the unchanged p-limit 2.3.0 queue with both implementations. Verify 64 invocations, the concurrency ceiling of two, failures, scheduling order and final queue state.
+
+```sh
+node scripts/testing-library-conformance/p-try-contract.cjs
+bun scripts/testing-library-conformance/p-try-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vp-try scripts/testing-library-conformance/p-try-contract.cjs
+```
