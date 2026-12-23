@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 23, 2026 the workspace has **369 package folders**. GitHub has
+As of December 23, 2026 the workspace has **370 package folders**. GitHub has
 **34 release families** with 76 published revisions and archives for **109 distinct
-package folders**. The other 260 folders have no published archive. Each family
+package folders**. The other 261 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -149,6 +149,7 @@ entries blurred those boundaries.
 | `vcssstyle` | Unpublished. [CSS declarations](../scripts/testing-library-conformance#css-declarations) | Tested with vcss-tree in jsdom 27.4.0. Verify the combined dependency set before switching the test runtime. |
 | `vacemir-cssom` | Unpublished. [Stylesheet rules](../scripts/testing-library-conformance#stylesheet-rules) | Tested in jsdom and with dynamically inserted theme styles. Check declaration differences before adoption. |
 | `vasamuzakjp-nwsapi` | Unpublished. [DOM selector matching](../scripts/testing-library-conformance#dom-selector-matching) | Verified under DOM Selector in jsdom with the VPM CSS packages. Check the parent selector engine before adoption. |
+| `vbidi-js` | Unpublished. [Paragraph direction](../scripts/testing-library-conformance#paragraph-direction) | Base direction for jsdom selectors. Visual text layout is outside this API.  |
 | `vrequires-port` | Unpublished. [Default port decisions for URL parsing](../scripts/testing-library-conformance#requires-port) | Verify the packed dependency in its consuming build before switching the site. |
 | `vquerystringify` | Unpublished. [Flat query parsing and formatting for url-parse](../scripts/testing-library-conformance#querystringify) | Verify the packed dependency in its consuming build before switching the site. |
 | `vuniversalify` | Unpublished. [Callback and promise adapters for file and cookie utilities](../scripts/testing-library-conformance#universalify) | Verify the packed dependency in its consuming build before switching the site. |

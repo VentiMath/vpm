@@ -915,3 +915,19 @@ node scripts/testing-library-conformance/nwsapi-contract.cjs
 bun scripts/testing-library-conformance/nwsapi-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vasamuzakjp-nwsapi scripts/testing-library-conformance/nwsapi-contract.cjs
 ```
+
+## Paragraph direction
+
+The contract compares 1,452 paragraph results per control (bidi-js 1.0.3 and
+1.1.0), checks two supplementary-character corrections, then substitutes the
+package for the direction service inside jsdom. It exercises HTML text,
+a bidirectional isolate and a form control. See the [Unicode verification
+instructions](../../packages/vbidi-js#direction-data) for the separate data check.
+
+```sh
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/selector-current ci --ignore-scripts
+node scripts/testing-library-conformance/bidi-contract.cjs
+bun scripts/testing-library-conformance/bidi-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vbidi-js scripts/testing-library-conformance/bidi-contract.cjs
+```

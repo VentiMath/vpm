@@ -359,6 +359,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vcssstyle](packages/vcssstyle) | cssstyle 6.2.0 and 5.3.7 | Preserves priorities on unresolved colors, batches declaration replacement and normalizes repeated values with a bounded cache. | [Caller checks](scripts/testing-library-conformance#css-declarations), [measurements](packages/vcssstyle/bench/results) |
 | [vacemir-cssom](packages/vacemir-cssom) | @acemir/cssom 0.10.1 and 0.9.31 | Uses live rule lists and vcssstyle declarations, retaining important priorities for unresolved color variables. | [Caller checks](scripts/testing-library-conformance#stylesheet-rules), [measurements](packages/vacemir-cssom/bench/results) |
 | [vasamuzakjp-nwsapi](packages/vasamuzakjp-nwsapi) | @asamuzakjp/nwsapi 2.3.9 | Evaluates parsed selectors without generating JavaScript and retains only bounded syntax plans between calls. | [Caller checks](scripts/testing-library-conformance#dom-selector-matching), [measurements](packages/vasamuzakjp-nwsapi/bench/results) |
+| [vbidi-js](packages/vbidi-js) | bidi-js 1.1.0 and 1.0.3 | Reads whole Unicode scalars for automatic paragraph direction and skips character reordering work that selectors never read. | [Caller checks](scripts/testing-library-conformance#paragraph-direction), [measurements](packages/vbidi-js/bench/results) |
 | [vrequires-port](packages/vrequires-port) | requires-port 1.0.0 | Resolves URL port defaults with an explicit scheme table for the MSW cookie dependency. | [Caller checks](scripts/testing-library-conformance#requires-port), [measurements](packages/vrequires-port/bench/results) |
 | [vquerystringify](packages/vquerystringify) | querystringify 2.2.0 | Retains first-value query semantics and skips malformed fields independently in the url-parse caller. | [Caller checks](scripts/testing-library-conformance#querystringify), [measurements](packages/vquerystringify/bench/results) |
 | [vuniversalify](packages/vuniversalify) | universalify 2.0.1 | One receiver-preserving callback bridge for jsonfile and both installed adapter versions. | [Caller checks](scripts/testing-library-conformance#universalify), [measurements](packages/vuniversalify/bench/results) |
@@ -594,9 +595,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 265 Node runtime packages' public declarations compile
+recorded by the tests. All 266 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **369 packages**, including seven declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **370 packages**, including seven declaration-only packages and
 browser packages `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

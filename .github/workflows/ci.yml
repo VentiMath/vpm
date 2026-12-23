@@ -359,6 +359,12 @@ jobs:
           node --test packages/vasamuzakjp-nwsapi/test/*.test.cjs
           node scripts/testing-library-conformance/nwsapi-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vasamuzakjp-nwsapi scripts/testing-library-conformance/nwsapi-contract.cjs
+      - name: Paragraph direction for jsdom on node
+        run: |
+          npm --prefix scripts/testing-library-conformance/selector-current ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vbidi-js/test/*.test.cjs
+          node scripts/testing-library-conformance/bidi-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbidi-js scripts/testing-library-conformance/bidi-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2123,6 +2129,11 @@ jobs:
         run: |
           bun test packages/vasamuzakjp-nwsapi/test/*.test.cjs
           bun scripts/testing-library-conformance/nwsapi-contract.cjs
+      - name: Paragraph direction for jsdom on bun
+        run: |
+          npm --prefix scripts/testing-library-conformance/selector-current ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vbidi-js/test/*.test.cjs
+          bun scripts/testing-library-conformance/bidi-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

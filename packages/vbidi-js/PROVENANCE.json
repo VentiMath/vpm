@@ -1,0 +1,34 @@
+{
+  "upstream": {
+    "name": "bidi-js",
+    "version": "1.1.0",
+    "repository": "https://github.com/lojjic/bidi-js",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-fX1Onk0tdVPC7obPWB5EbJ1z7NVhLq4m2xZLq2YXBkxzMXIGRpNMU88n0EPgWseKl12J7zXs7qrDxPK4sRs2fg=="
+  },
+  "alsoCompared": {
+    "name": "bidi-js",
+    "version": "1.0.3",
+    "repository": "https://github.com/lojjic/bidi-js",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-RKshQI1R3YQ+n9YJz2QQ147P66ELpa1FQEg20Dk8oW9t2KgLbpDLLp9aGZ7y8WHSshDknG0bknqGw5/tyCs5tw=="
+  },
+  "caller": {
+    "revision": "804cb1954c49f40bb17b714108ce304311e33994",
+    "scope": "DOM Selector uses paragraphs[0].level for direction queries in jsdom."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Unicode paragraph direction for DOM selectors and mixed-script text. See README for limits."
+  },
+  "changes": [
+    "Resolves paragraph direction by Unicode scalar value, with UTF-16 offsets.",
+    "Skips embedded isolates without computing unused visual order."
+  ],
+  "references": [
+    "https://www.unicode.org/reports/tr9/tr9-52.html",
+    "https://www.unicode.org/Public/18.0.0/ucd/extracted/DerivedBidiClass.txt",
+    "https://www.unicode.org/Public/18.0.0/ucd/BidiCharacterTest.txt"
+  ]
+}
