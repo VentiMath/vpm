@@ -1,0 +1,40 @@
+{
+  "upstream": {
+    "name": "@csstools/css-syntax-patches-for-csstree",
+    "version": "1.1.17",
+    "repository": "https://github.com/csstools/postcss-plugins",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-IPx9W33+t0Yt5TVb+Y7oICrThOIry0TY6GuXfSHOatxA0uiHqbzi98Gai905lpBAX1m/LH7iI96e9jcI7Dkvxw=="
+  },
+  "alsoCompared": {
+    "name": "@csstools/css-syntax-patches-for-csstree",
+    "version": "1.1.0",
+    "repository": "https://github.com/csstools/postcss-plugins",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-H4tuz2nhWgNKLt1inYpoVCfbJbMwX/lQKp3g69rrrIMIYlFD9+zTykOKhNR8uGrAmbS/kT9n6hTFkmDkxLgeTA=="
+  },
+  "caller": {
+    "revision": "804cb1954c49f40bb17b714108ce304311e33994",
+    "scope": "The site tests use jsdom 27.4.0 and cssstyle 5.3.7 for calendar chip backgrounds, readable foregrounds and inline text colors."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "CSS Tree grammar extensions for jsdom style declarations. See README for limits."
+  },
+  "changes": [
+    "Extends CSS Tree rather than replacing unaffected rules.",
+    "Generates channel alternatives per color space."
+  ],
+  "references": [
+    "https://www.w3.org/TR/css-color-4/",
+    "https://www.w3.org/TR/css-color-5/",
+    "https://www.w3.org/TR/css-images-3/",
+    "https://www.w3.org/TR/css-display-3/",
+    "https://www.w3.org/TR/css-sizing-4/",
+    "https://www.w3.org/TR/css-grid-2/",
+    "https://www.w3.org/TR/css-backgrounds-3/",
+    "https://www.w3.org/TR/css-anchor-position-1/",
+    "https://www.w3.org/TR/css-fonts-4/"
+  ]
+}

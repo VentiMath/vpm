@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 22, 2026 the workspace has **363 package folders**. GitHub has
+As of December 22, 2026 the workspace has **364 package folders**. GitHub has
 **34 release families** with 76 published revisions and archives for **109 distinct
-package folders**. The other 254 folders have no published archive. Each family
+package folders**. The other 255 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -143,6 +143,7 @@ entries blurred those boundaries.
 | `vcsstools-color-helpers` | Unpublished. [CSS color conversions](../scripts/testing-library-conformance#css-color-conversions) | The jsdom color parser uses these conversions. Check the consuming color stack together before switching the application. |
 | `vcsstools-css-color-parser` | Unpublished. [CSS color parsing](../scripts/testing-library-conformance#css-color-parsing) | Verify with the CSS color engine and jsdom when adopting the complete style stack. |
 | `vasamuzakjp-css-color` | Unpublished. [CSS style resolution](../scripts/testing-library-conformance#css-style-resolution) | Tested at the cssstyle boundary. Verify the app-wide dependency mapping and full site suite before adoption. |
+| `vcsstools-css-syntax-patches-for-csstree` | Unpublished. [CSS syntax patches](../scripts/testing-library-conformance#css-syntax-patches) | Scope covers the cssstyle fork against CSS Tree 3.2.1. Check other draft rules before broader replacement. |
 | `vrequires-port` | Unpublished. [Default port decisions for URL parsing](../scripts/testing-library-conformance#requires-port) | Verify the packed dependency in its consuming build before switching the site. |
 | `vquerystringify` | Unpublished. [Flat query parsing and formatting for url-parse](../scripts/testing-library-conformance#querystringify) | Verify the packed dependency in its consuming build before switching the site. |
 | `vuniversalify` | Unpublished. [Callback and promise adapters for file and cookie utilities](../scripts/testing-library-conformance#universalify) | Verify the packed dependency in its consuming build before switching the site. |

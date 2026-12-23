@@ -831,3 +831,17 @@ node scripts/testing-library-conformance/css-color-contract.cjs
 bun scripts/testing-library-conformance/css-color-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vasamuzakjp-css-color scripts/testing-library-conformance/css-color-contract.cjs
 ```
+
+## CSS syntax patches
+
+The two reference forks use @csstools/css-syntax-patches-for-csstree 1.1.0 and 1.1.17 with CSS Tree 3.2.1. Fresh processes exercise the actual cssstyle and jsdom modules. They compare 177 lexer decisions, corresponding inline declarations and six computed values. Checks include rejected values and features missing from the unpatched host.
+
+A local run against the caller revision recorded in PROVENANCE.json passed 27 calendar and content tests. All 411 distinct lexer observations agreed. Including declarations parsed from site stylesheets gave 1,843 distinct property/value inputs with the same acceptance decisions. These site checks require the private checkout and are separate from CI.
+
+```sh
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/css-grammar ci --ignore-scripts
+node scripts/testing-library-conformance/syntax-patches-contract.cjs
+bun scripts/testing-library-conformance/syntax-patches-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vcsstools-css-syntax-patches-for-csstree scripts/testing-library-conformance/syntax-patches-contract.cjs
+```
