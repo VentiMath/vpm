@@ -1,0 +1,32 @@
+{
+  "upstream": {
+    "name": "whatwg-url",
+    "version": "17.3.2",
+    "repository": "https://github.com/jsdom/whatwg-url",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-geKklwTwLAni5atRuPoIyfEM4UnKir8/tK6UuloFwdtsZzf/7AHzqlKg0CAuY+ofhevq26WEub66RWVn9TTAAg=="
+  },
+  "alsoCompared": {
+    "name": "whatwg-url",
+    "version": "15.1.0",
+    "repository": "https://github.com/jsdom/whatwg-url",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-2ytDk0kiEj/yu90JOAp44PVPUkO9+jVhyf+SybKlRHSDlvOOZhdPIrr7xTH64l4WixO2cP+wQIcgujkGBPPz6g=="
+  },
+  "caller": {
+    "revision": "19b3f70f362b899492f687815e974fc0cc6634f8",
+    "scope": "jsdom 27.4.0 URL, location, document and hyperlink records."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "URL records, serialization and window interfaces for jsdom. See README for limits."
+  },
+  "changes": [
+    "Translates runtime URLs into mutable jsdom URL records.",
+    "Uses native hostname handling for the jsdom URL path."
+  ],
+  "references": [
+    "https://url.spec.whatwg.org/"
+  ]
+}

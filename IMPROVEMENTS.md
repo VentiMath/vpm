@@ -363,6 +363,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vasamuzakjp-dom-selector](packages/vasamuzakjp-dom-selector) | @asamuzakjp/dom-selector 10.0.10 and 6.8.1 | Reuses compiled selectors after DOM mutations while evaluating live form, focus and direction state. Separates pseudo-element styling from element queries. | [Caller checks](scripts/testing-library-conformance#dom-selector-queries), [measurements](packages/vasamuzakjp-dom-selector/bench/results) |
 | [vexodus-bytes](packages/vexodus-bytes) | @exodus/bytes 1.16.0 and 1.15.0 | Resolves standard labels and respects byte view boundaries with independent streaming state and reusable one-shot decoders. | [Caller checks](scripts/testing-library-conformance#byte-decoding), [measurements](packages/vexodus-bytes/bench/results) |
 | [vhtml-encoding-sniffer](packages/vhtml-encoding-sniffer) | html-encoding-sniffer 7.0.0 and 6.0.0 | Bounds HTML encoding detection to the first 1,024 bytes and handles XML signatures and incomplete tags as in 7.0.0. | [Caller checks](scripts/testing-library-conformance#html-encoding-detection), [measurements](packages/vhtml-encoding-sniffer/bench/results) |
+| [vwhatwg-url](packages/vwhatwg-url) | whatwg-url 17.3.2 and 15.1.0 | Builds mutable records over the native URL parser and isolates URL constructors per jsdom window. This path no longer needs tr46 or a separate Web IDL generator. | [Caller checks](scripts/testing-library-conformance#url-records), [measurements](packages/vwhatwg-url/bench/results) |
 | [vrequires-port](packages/vrequires-port) | requires-port 1.0.0 | Resolves URL port defaults with an explicit scheme table for the MSW cookie dependency. | [Caller checks](scripts/testing-library-conformance#requires-port), [measurements](packages/vrequires-port/bench/results) |
 | [vquerystringify](packages/vquerystringify) | querystringify 2.2.0 | Retains first-value query semantics and skips malformed fields independently in the url-parse caller. | [Caller checks](scripts/testing-library-conformance#querystringify), [measurements](packages/vquerystringify/bench/results) |
 | [vuniversalify](packages/vuniversalify) | universalify 2.0.1 | One receiver-preserving callback bridge for jsonfile and both installed adapter versions. | [Caller checks](scripts/testing-library-conformance#universalify), [measurements](packages/vuniversalify/bench/results) |
@@ -598,9 +599,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 269 Node runtime packages' public declarations compile
+recorded by the tests. All 270 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **373 packages**, including seven declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **374 packages**, including seven declaration-only packages and
 browser packages `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

@@ -381,6 +381,12 @@ jobs:
           node --test packages/vhtml-encoding-sniffer/test/*.test.cjs
           node scripts/testing-library-conformance/html-encoding-sniffer-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vhtml-encoding-sniffer scripts/testing-library-conformance/html-encoding-sniffer-contract.cjs
+      - name: URL records for jsdom on node
+        run: |
+          npm --prefix scripts/testing-library-conformance/url-current ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vwhatwg-url/test/*.test.cjs
+          node scripts/testing-library-conformance/whatwg-url-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vwhatwg-url scripts/testing-library-conformance/whatwg-url-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2163,6 +2169,11 @@ jobs:
         run: |
           bun test packages/vhtml-encoding-sniffer/test/*.test.cjs
           bun scripts/testing-library-conformance/html-encoding-sniffer-contract.cjs
+      - name: URL records for jsdom on bun
+        run: |
+          npm --prefix scripts/testing-library-conformance/url-current ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vwhatwg-url/test/*.test.cjs
+          bun scripts/testing-library-conformance/whatwg-url-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

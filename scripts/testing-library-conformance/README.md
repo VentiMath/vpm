@@ -991,3 +991,23 @@ node scripts/testing-library-conformance/html-encoding-sniffer-contract.cjs
 bun scripts/testing-library-conformance/html-encoding-sniffer-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vhtml-encoding-sniffer scripts/testing-library-conformance/html-encoding-sniffer-contract.cjs
 ```
+
+## URL records
+
+The contract compares 640 inputs per reference against whatwg-url 15.1.0
+and 17.3.2. Checks cover independent records, empty delimiters, origins, host
+formats, path and component updates, percent escapes and both window
+installers. A jsdom scene mutates a hyperlink and pushes a history entry.
+
+In a temporary VentiMath checkout at `19b3f70f`, 103 tests across 11 files
+passed with the reference and with VPM. Both runs used 20 window installations,
+3,701 URL parses and 3,556 host serializations. No app changes are required for
+the local substitution.
+
+```sh
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/url-current ci --ignore-scripts
+node scripts/testing-library-conformance/whatwg-url-contract.cjs
+bun scripts/testing-library-conformance/whatwg-url-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vwhatwg-url scripts/testing-library-conformance/whatwg-url-contract.cjs
+```
