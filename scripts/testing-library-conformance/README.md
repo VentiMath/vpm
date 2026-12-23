@@ -1045,3 +1045,22 @@ node scripts/testing-library-conformance/tldts-core-contract.cjs
 bun scripts/testing-library-conformance/tldts-core-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vtldts-core scripts/testing-library-conformance/tldts-core-contract.cjs
 ```
+
+## Cookie domains
+
+Check every ICANN and private rule against tldts 7.6.10 with private
+matching enabled and disabled. Of 63,792 probes, 63,726 match and 66
+test explicit differences in the private data. Check 527 alternate Unicode
+and mixed spellings. Compare stable domain fields
+with both 7.0.25 and 7.6.10. Install vtldts under the unchanged jsdom
+cookie jar and verify host-only cookies, shared domains and rejected
+public suffixes. The raw suffix snapshot is only needed to regenerate the
+data file.
+
+```sh
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/domain-app ci --ignore-scripts
+node scripts/testing-library-conformance/tldts-contract.cjs
+bun scripts/testing-library-conformance/tldts-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vtldts scripts/testing-library-conformance/tldts-contract.cjs
+```

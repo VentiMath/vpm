@@ -2308,6 +2308,13 @@
       "name": "vtiny-invariant",
       "version": "1.3.3",
     },
+    "packages/vtldts": {
+      "name": "vtldts",
+      "version": "7.6.10",
+      "dependencies": {
+        "vtldts-core": "7.6.10",
+      },
+    },
     "packages/vtldts-core": {
       "name": "vtldts-core",
       "version": "7.6.10",
@@ -3208,6 +3215,8 @@
     "vtesting-library-jest-dom": ["vtesting-library-jest-dom@workspace:packages/vtesting-library-jest-dom"],
 
     "vtiny-invariant": ["vtiny-invariant@workspace:packages/vtiny-invariant"],
+
+    "vtldts": ["vtldts@workspace:packages/vtldts"],
 
     "vtldts-core": ["vtldts-core@workspace:packages/vtldts-core"],
 

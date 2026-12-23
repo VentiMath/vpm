@@ -398,6 +398,11 @@ jobs:
           node --test packages/vtldts-core/test/*.test.cjs
           node scripts/testing-library-conformance/tldts-core-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vtldts-core scripts/testing-library-conformance/tldts-core-contract.cjs
+      - name: Cookie domains for jsdom on node
+        run: |
+          node --test packages/vtldts/test/*.test.cjs
+          node scripts/testing-library-conformance/tldts-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vtldts scripts/testing-library-conformance/tldts-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2194,6 +2199,10 @@ jobs:
           npm --prefix scripts/testing-library-conformance/domain-app ci --ignore-scripts --no-audit --no-fund
           bun test packages/vtldts-core/test/*.test.cjs
           bun scripts/testing-library-conformance/tldts-core-contract.cjs
+      - name: Cookie domains for jsdom on bun
+        run: |
+          bun test packages/vtldts/test/*.test.cjs
+          bun scripts/testing-library-conformance/tldts-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

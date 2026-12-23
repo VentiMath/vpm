@@ -1,0 +1,40 @@
+{
+  "upstream": {
+    "name": "tldts",
+    "version": "7.6.10",
+    "repository": "https://github.com/remusao/tldts",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-wtF8fVtodOhD/V/JmDIE9HrE1y6tTaLWlCQXHiJ3C7dMEMQqd6QPVMnY4zHlYaLwHZ27vrNSMkb2HAGgPobH7Q=="
+  },
+  "alsoCompared": {
+    "name": "tldts",
+    "version": "7.0.25",
+    "repository": "https://github.com/remusao/tldts",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-keinCnPbwXEUG3ilrWQZU+CqcTTzHq9m2HhoUP2l7Xmi8l1LuijAXLpAJ5zRW+ifKTNscs4NdCkfkDCBYm352w=="
+  },
+  "caller": {
+    "revision": "19b3f70f362b899492f687815e974fc0cc6634f8",
+    "scope": "getDomain in tough-cookie 6.0.1 via jsdom 27.4.0."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Public suffix matching for jsdom cookie domains. See README for limits."
+  },
+  "changes": [
+    "Resolves wildcard, exact and exception rules from an independently generated Public Suffix List index."
+  ],
+  "references": [
+    "https://publicsuffix.org/list/",
+    "https://github.com/publicsuffix/list/wiki/Format"
+  ],
+  "suffixData": {
+    "source": "https://publicsuffix.org/list/public_suffix_list.dat",
+    "snapshot": "2026-12-22_15-21-24_UTC",
+    "revision": "fe28800c4579a7f3e65de62170b99e847a0c4f8e",
+    "sha256": "b16474c7928c9cfba39539a6b40d546266e4b1f5576b4d8d5fe849ec5b2a0272",
+    "license": "MPL-2.0",
+    "format": "Public Suffix List rules sorted by section and indexed under ASCII and Unicode spellings by build-rules.cjs"
+  }
+}

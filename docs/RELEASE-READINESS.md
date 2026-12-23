@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 23, 2026 the workspace has **376 package folders**. GitHub has
+As of December 23, 2026 the workspace has **377 package folders**. GitHub has
 **34 release families** with 76 published revisions and archives for **109 distinct
-package folders**. The other 267 folders have no published archive. Each family
+package folders**. The other 268 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -156,6 +156,7 @@ entries blurred those boundaries.
 | `vwhatwg-url` | Unpublished. [URL records](../scripts/testing-library-conformance#url-records) | jsdom records, window installers and component updates. The new upstream validation diagnostics are outside scope. |
 | `vdata-urls` | Unpublished. [Data URLs](../scripts/testing-library-conformance#data-urls) | Inline resources and XHR in jsdom 27.4, including binary bytes. Application limits remain with the caller. |
 | `vtldts-core` | Unpublished. [Cookie hostnames](../scripts/testing-library-conformance#cookie-hostnames) | Hostname and registrable domain stages for vtldts. No rule table or custom suffix API. |
+| `vtldts` | Unpublished. [Cookie domains](../scripts/testing-library-conformance#cookie-domains) | Cookie domain lookups through tough-cookie 6.0.1. Review private rules when refreshing the data. |
 | `vrequires-port` | Unpublished. [Default port decisions for URL parsing](../scripts/testing-library-conformance#requires-port) | Verify the packed dependency in its consuming build before switching the site. |
 | `vquerystringify` | Unpublished. [Flat query parsing and formatting for url-parse](../scripts/testing-library-conformance#querystringify) | Verify the packed dependency in its consuming build before switching the site. |
 | `vuniversalify` | Unpublished. [Callback and promise adapters for file and cookie utilities](../scripts/testing-library-conformance#universalify) | Verify the packed dependency in its consuming build before switching the site. |
