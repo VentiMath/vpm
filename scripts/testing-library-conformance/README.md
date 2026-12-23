@@ -955,3 +955,18 @@ node scripts/testing-library-conformance/dom-selector-contract.cjs
 bun scripts/testing-library-conformance/dom-selector-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vasamuzakjp-dom-selector scripts/testing-library-conformance/dom-selector-contract.cjs
 ```
+
+## Byte decoding
+
+The two jsdom encoding paths are checked against @exodus/bytes 1.15.0
+and 1.16.0. All 228 labels are checked in canonical and whitespace-padded
+mixed-case forms. The suite also checks 3,584 byte cases and exercises
+document decoding and FileReader through the installed jsdom consumer.
+
+```sh
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/encoding-current ci --ignore-scripts
+node scripts/testing-library-conformance/bytes-contract.cjs
+bun scripts/testing-library-conformance/bytes-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vexodus-bytes scripts/testing-library-conformance/bytes-contract.cjs
+```

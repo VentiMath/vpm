@@ -1,0 +1,33 @@
+{
+  "upstream": {
+    "name": "@exodus/bytes",
+    "version": "1.16.0",
+    "repository": "https://github.com/ExodusOSS/bytes",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-IcpW84uEn3N7ETtNZMlxKhfl6Pec8rUNGOTBtWbK1FKhJxIFAptZyVrvVRVBimAJxJCgc3PxepxkdWWG4DVzfA=="
+  },
+  "alsoCompared": {
+    "name": "@exodus/bytes",
+    "version": "1.15.0",
+    "repository": "https://github.com/ExodusOSS/bytes",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-UY0nlA+feH81UGSHv92sLEPLCeZFjXOuHhrIo0HQydScuQc8s0A7kL/UdgwgDq8g8ilksmuoF35YVTNphV2aBQ=="
+  },
+  "caller": {
+    "revision": "19b3f70f362b899492f687815e974fc0cc6634f8",
+    "scope": "jsdom 27.4.0 TextDecoder, TextEncoder, FileReader and byte decoding."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Encoding labels, byte order marks and decoding for jsdom. See README for limits."
+  },
+  "changes": [
+    "Normalizes the WHATWG label set with ASCII whitespace rules.",
+    "Isolates the two encoding entry points required by jsdom."
+  ],
+  "references": [
+    "https://encoding.spec.whatwg.org/",
+    "https://encoding.spec.whatwg.org/encodings.json"
+  ]
+}

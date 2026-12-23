@@ -370,6 +370,12 @@ jobs:
           node --test packages/vasamuzakjp-dom-selector/test/*.test.cjs
           node scripts/testing-library-conformance/dom-selector-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vasamuzakjp-dom-selector scripts/testing-library-conformance/dom-selector-contract.cjs
+      - name: Byte decoding for jsdom on node
+        run: |
+          npm --prefix scripts/testing-library-conformance/encoding-current ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vexodus-bytes/test/*.test.cjs
+          node scripts/testing-library-conformance/bytes-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vexodus-bytes scripts/testing-library-conformance/bytes-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2143,6 +2149,11 @@ jobs:
         run: |
           bun test packages/vasamuzakjp-dom-selector/test/*.test.cjs
           bun scripts/testing-library-conformance/dom-selector-contract.cjs
+      - name: Byte decoding for jsdom on bun
+        run: |
+          npm --prefix scripts/testing-library-conformance/encoding-current ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vexodus-bytes/test/*.test.cjs
+          bun scripts/testing-library-conformance/bytes-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs
