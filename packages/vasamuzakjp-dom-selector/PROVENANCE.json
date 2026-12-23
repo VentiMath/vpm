@@ -1,0 +1,33 @@
+{
+  "upstream": {
+    "name": "@asamuzakjp/dom-selector",
+    "version": "10.0.10",
+    "repository": "https://github.com/asamuzaK/domSelector",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-dbg7BHGMB3Lvv1LGKclZqA3tM0jaNMfq6XI6kioELBm2F/lkFKNPkz9Kh1r+EkXFrnjOOUBvqcZrkKUp5lYskg=="
+  },
+  "alsoCompared": {
+    "name": "@asamuzakjp/dom-selector",
+    "version": "6.8.1",
+    "repository": "https://github.com/asamuzaK/domSelector",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-MvRz1nCqW0fsy8Qz4dnLIvhOlMzqDVBabZx6lH+YywFDdjXhMY37SmpV1XFX3JzG5GWHn63j6HX6QPr3lZXHvQ=="
+  },
+  "caller": {
+    "revision": "804cb1954c49f40bb17b714108ce304311e33994",
+    "scope": "jsdom 27.4.0 style checks, Element and ParentNode queries in VentiMath tests."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "DOM queries, style matching and directionality for jsdom. See README for limits."
+  },
+  "changes": [
+    "Reuses VPM selector and direction primitives with a bounded selector cache.",
+    "Wraps jsdom nodes at the caller boundary and reads live DOM state."
+  ],
+  "references": [
+    "https://drafts.csswg.org/selectors/",
+    "https://html.spec.whatwg.org/multipage/dom.html#the-dir-attribute"
+  ]
+}

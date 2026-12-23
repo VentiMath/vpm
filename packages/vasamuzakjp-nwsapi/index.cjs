@@ -84,11 +84,11 @@ function attribute(part) {
     return false;
   };
 }
-function positional(name, expr) {
+function positional(name, expr, resolve) {
   const reverse = name.includes("last"),
     byType = name.endsWith("of-type");
   const prev = reverse ? "nextElementSibling" : "previousElementSibling";
-  const filter = expr?.selector ? list(expr.selector) : null;
+  const filter = expr?.selector ? list(expr.selector, resolve) : null;
   const term = expr?.nth;
   const a = term?.type === "Identifier" ? 2 : Number(term?.a ?? 0);
   const b =
@@ -124,17 +124,20 @@ function disabled(el) {
   }
   return false;
 }
-function pseudo(part) {
+function pseudo(part, resolve) {
   const key = unescapeName(part.name).toLowerCase();
   const arg = part.children?.[0];
+  const handler = resolve?.(key, part);
+  if (handler) return handler;
   if (arg) {
-    if (key === "is" || key === "where" || key === "matches") return list(arg);
+    if (key === "is" || key === "where" || key === "matches")
+      return list(arg, resolve, key !== "matches");
     if (key === "not") {
-      const accept = list(arg);
+      const accept = list(arg, resolve);
       return (el, scope) => !accept(el, scope);
     }
-    if (key === "has") return relative(arg);
-    if (arg.type === "Nth") return positional(key, arg);
+    if (key === "has") return relative(arg, resolve);
+    if (arg.type === "Nth") return positional(key, arg, resolve);
     syntax("Unsupported functional selector :" + key);
   }
   switch (key) {
@@ -203,7 +206,7 @@ function pseudo(part) {
       syntax("Unsupported pseudo-class :" + key);
   }
 }
-function atom(part) {
+function atom(part, resolve) {
   switch (part.type) {
     case "ClassSelector": {
       const key = unescapeName(part.name);
@@ -223,16 +226,16 @@ function atom(part) {
         el.localName === tag || (htmlElement(el) && el.localName === lower);
     }
     case "PseudoClassSelector":
-      return pseudo(part);
+      return pseudo(part, resolve);
     case "PseudoElementSelector":
-      return () => false;
+      return resolve?.("::" + part.name.toLowerCase(), part) ?? (() => false);
     case "AttributeSelector":
       return attribute(part);
     default:
       syntax("Unsupported selector");
   }
 }
-function compound(parts) {
+function compound(parts, resolve) {
   if (!parts.length) syntax("Missing selector");
   if (
     parts.length > 1 &&
@@ -240,20 +243,21 @@ function compound(parts) {
     parts[0].name === "*"
   )
     parts = parts.slice(1);
-  const tests = parts.map(atom);
+  const tests = parts.map((part) => atom(part, resolve));
   if (tests.length === 1) return tests[0];
   return (el, scope) => {
     for (const test of tests) if (!test(el, scope)) return false;
     return true;
   };
 }
-function chain(selector, allowLeading) {
+function chain(selector, allowLeading, resolve) {
   const steps = [];
   let block = [],
     relation = null;
   for (const part of selector.children) {
     if (part.type === "Combinator") {
-      if (block.length) steps.push({ relation, match: compound(block) });
+      if (block.length)
+        steps.push({ relation, match: compound(block, resolve) });
       else if (!allowLeading || relation) syntax("Unexpected combinator");
       relation = part.name;
       block = [];
@@ -263,14 +267,14 @@ function chain(selector, allowLeading) {
       block.push(part);
     }
   }
-  steps.push({ relation, match: compound(block) });
+  steps.push({ relation, match: compound(block, resolve) });
   if (steps.length > 128) syntax("Selector is too long");
   return steps;
 }
 // Candidates enter on the right. Backtrack across every eligible
 // ancestor or sibling so a nearer partial match cannot hide a valid one.
-function path(selector) {
-  const steps = chain(selector, false);
+function path(selector, resolve) {
+  const steps = chain(selector, false, resolve);
   if (steps.length === 1) return steps[0].match;
   // With descendant steps only, the nearest matching ancestor has
   // all the same higher candidates as any more distant match.
@@ -316,8 +320,16 @@ function path(selector) {
   return (el, scope) =>
     accept(el, scope, steps.length - 1, branching ? [] : null);
 }
-function list(selectors) {
-  const paths = selectors.children.map(path);
+function list(selectors, resolve, forgiving = false) {
+  const paths = selectors.children.map((branch) => {
+    if (!forgiving) return path(branch, resolve);
+    try {
+      return path(branch, resolve);
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) throw error;
+      return () => false;
+    }
+  });
   // Cheap single-tag branches can satisfy a role query before reading
   // any attribute, without changing the order of matching elements.
   const tags = [],
@@ -345,8 +357,10 @@ function nextInTree(node, root) {
   return null;
 }
 // :has starts from its subject and follows the relative selector forwards.
-function relative(selectors) {
-  const paths = selectors.children.map((branch) => chain(branch, true));
+function relative(selectors, resolve) {
+  const paths = selectors.children.map((branch) =>
+    chain(branch, true, resolve),
+  );
   function step(root, scope, steps, i) {
     const { relation, match } = steps[i];
     const sibling = relation === "+" || relation === "~";
@@ -386,7 +400,7 @@ function createEngine(environment) {
     if (result) return result;
     try {
       const ast = parse(selector, { context: "selectorList" });
-      const match = list(ast);
+      const match = list(ast, environment.resolvePseudo);
       const nodes = ast.children.length === 1 ? ast.children[0].children : null;
       // Restrict the candidate set only when every match must carry
       // the class or tag in the rightmost compound. Lists keep tree order.
@@ -480,6 +494,7 @@ function createEngine(environment) {
   return {
     Version: "vasamuzakjp-nwsapi-2.3.9",
     configure,
+    compile: (ast, resolve = environment.resolvePseudo) => list(ast, resolve),
     match,
     closest,
     select: (input, root = document, callback) =>

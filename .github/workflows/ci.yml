@@ -365,6 +365,11 @@ jobs:
           node --test packages/vbidi-js/test/*.test.cjs
           node scripts/testing-library-conformance/bidi-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbidi-js scripts/testing-library-conformance/bidi-contract.cjs
+      - name: DOM selector queries for jsdom on node
+        run: |
+          node --test packages/vasamuzakjp-dom-selector/test/*.test.cjs
+          node scripts/testing-library-conformance/dom-selector-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vasamuzakjp-dom-selector scripts/testing-library-conformance/dom-selector-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2134,6 +2139,10 @@ jobs:
           npm --prefix scripts/testing-library-conformance/selector-current ci --ignore-scripts --no-audit --no-fund
           bun test packages/vbidi-js/test/*.test.cjs
           bun scripts/testing-library-conformance/bidi-contract.cjs
+      - name: DOM selector queries for jsdom on bun
+        run: |
+          bun test packages/vasamuzakjp-dom-selector/test/*.test.cjs
+          bun scripts/testing-library-conformance/dom-selector-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

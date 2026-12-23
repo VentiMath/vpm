@@ -931,3 +931,27 @@ node scripts/testing-library-conformance/bidi-contract.cjs
 bun scripts/testing-library-conformance/bidi-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vbidi-js scripts/testing-library-conformance/bidi-contract.cjs
 ```
+
+## DOM selector queries
+
+The fixture exercises the selector operations jsdom uses. Two reference
+versions (6.8.1 and 10.0.10) give 4,628 selector and element comparisons.
+Checks include ordered queries, nearest ancestors and the distinction between
+a pseudo-element style rule and a DOM query. A separate process substitutes
+the VPM implementation before loading jsdom and checks all six entry points.
+
+A local application run at `804cb195` compared both engines on the same live
+nodes with VPM CSS parsing, declarations and rules. Across 348 tests in 32
+files, 980 distinct selectors produced 2,030,349 calls excluding mutation
+notifications. Match decisions, pseudo-element names, selected element
+identity and order, and thrown error names agreed. Missing and null
+pseudo-elements both mean no pseudo-element. This comparison omits the
+diagnostic syntax trees. Private test inputs are excluded from the fixture.
+
+```sh
+npm --prefix scripts/testing-library-conformance/selector-current ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+node scripts/testing-library-conformance/dom-selector-contract.cjs
+bun scripts/testing-library-conformance/dom-selector-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vasamuzakjp-dom-selector scripts/testing-library-conformance/dom-selector-contract.cjs
+```
