@@ -87,6 +87,8 @@ function run(mode) {
   if (mode.includes("patch")) replace(patches, require(directory(local)));
   else if (!mode.includes("current"))
     replace(patches, require("./css-grammar/node_modules/" + patches));
+  if (mode.includes("tree"))
+    replace("css-tree", require(directory("vcss-tree")));
   const tree = require("css-tree");
   const lexer = tree.fork(require(patches).next).lexer;
   const match = cases.map(

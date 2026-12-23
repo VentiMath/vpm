@@ -337,6 +337,11 @@ jobs:
           node --test packages/vmdn-data/test/*.test.cjs
           node scripts/testing-library-conformance/mdn-data-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vmdn-data scripts/testing-library-conformance/mdn-data-contract.cjs
+      - name: CSS parsing and matching for jsdom on node
+        run: |
+          node --test packages/vcss-tree/test/*.test.cjs
+          node scripts/testing-library-conformance/css-tree-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vcss-tree scripts/testing-library-conformance/css-tree-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2083,6 +2088,10 @@ jobs:
         run: |
           bun test packages/vmdn-data/test/*.test.cjs
           bun scripts/testing-library-conformance/mdn-data-contract.cjs
+      - name: CSS parsing and matching for jsdom on bun
+        run: |
+          bun test packages/vcss-tree/test/*.test.cjs
+          bun scripts/testing-library-conformance/css-tree-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "css-tree",
+    "version": "3.2.1",
+    "repository": "https://github.com/csstree/csstree",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-X7sjQzceUhu1u7Y/ylrRZFU2FS6LRiFVp6rKLPg23y3x3c3DOKAwuXGDp+PAGjh6CSnCjYeAul8pcT8bAl+lSA=="
+  },
+  "caller": {
+    "revision": "804cb1954c49f40bb17b714108ce304311e33994",
+    "scope": "jsdom 27.4.0 with cssstyle 5.3.7 and DOM Selector 6.8.1, including selectors and styles for tables, calendar, content and dialog tests."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "CSS value and selector trees, traversal and declaration validation for jsdom. See README for limits."
+  },
+  "changes": [
+    "Builds CSS trees from VPM tokens.",
+    "Interprets VPM syntax definitions with lazy per-fork compilation."
+  ],
+  "references": [
+    "https://www.w3.org/TR/css-syntax-3/",
+    "https://www.w3.org/TR/css-values-4/",
+    "https://www.w3.org/TR/selectors-4/",
+    "https://www.w3.org/TR/cssom-1/"
+  ]
+}

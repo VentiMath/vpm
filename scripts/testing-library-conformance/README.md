@@ -859,3 +859,17 @@ node scripts/testing-library-conformance/mdn-data-contract.cjs
 bun scripts/testing-library-conformance/mdn-data-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vmdn-data scripts/testing-library-conformance/mdn-data-contract.cjs
 ```
+
+## CSS parsing and matching
+
+The reference is css-tree 3.2.1. Tests compare trees and serialization for selectors, values, rules and raw declaration lists. Fresh jsdom processes substitute the parser under cssstyle and DOM Selector. Both syntax patch versions run the 177 declaration checks.
+
+A private replay from nine VentiMath test files and site stylesheets matched 293 selectors and 1,404 values in tree shape and serialization. The base matcher and the app and VPM forks matched their respective CSS Tree decisions for all 2,201 property/value inputs. The public checks use synthetic cases.
+
+```sh
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/css-grammar ci --ignore-scripts
+node scripts/testing-library-conformance/css-tree-contract.cjs
+bun scripts/testing-library-conformance/css-tree-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vcss-tree scripts/testing-library-conformance/css-tree-contract.cjs
+```
