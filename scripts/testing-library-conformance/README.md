@@ -888,3 +888,17 @@ node scripts/testing-library-conformance/cssstyle-contract.cjs
 bun scripts/testing-library-conformance/cssstyle-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vcssstyle scripts/testing-library-conformance/cssstyle-contract.cjs
 ```
+
+## Stylesheet rules
+
+The controls pin @acemir/cssom 0.9.31 and 0.10.1. Thirteen fixtures compare rule types, text, order and ownership. They cover the newer spacing after media and supports feature colons. Eighty additional fixtures use 0.10.1 with its declaration hook set to vcssstyle. A jsdom check exercises computed color, rule mutation and style element removal.
+
+In a private replay at VentiMath revision 804cb195 all 721 distinct sheet and rule inputs serialized identically with the same declaration engine on both sides. The installed 0.9.31 pair matched 554 byte for byte. All 922 rules had matching structure and selector text. Differences include declaration aliases, zero dimensions, shorthand expansion, priority and order. The benchmark uses the unmodified 0.10.1 control with the installed cssstyle dependency.
+
+```sh
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/cssom ci --ignore-scripts
+node scripts/testing-library-conformance/cssom-contract.cjs
+bun scripts/testing-library-conformance/cssom-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vacemir-cssom scripts/testing-library-conformance/cssom-contract.cjs
+```

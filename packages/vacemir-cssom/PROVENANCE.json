@@ -1,0 +1,33 @@
+{
+  "upstream": {
+    "name": "@acemir/cssom",
+    "version": "0.10.1",
+    "repository": "https://github.com/acemir/CSSOM",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-VvOfZi5LYoDC4LG51nMG7J9Gw3qOA3augqsQDCk6ZJ1XmNsRBppfIhOfqlrfDrM319e2ueouDhyH+RAfCce1Qg=="
+  },
+  "caller": {
+    "revision": "804cb1954c49f40bb17b714108ce304311e33994",
+    "scope": "jsdom 27.4.0 style sheets, theme rule insertion and computed style lookups."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Live stylesheet rules and grouped CSS declarations for jsdom. See README for limits."
+  },
+  "changes": [
+    "Uses vcssstyle for declaration normalization and priority handling.",
+    "Scans CSS blocks without splitting quoted strings or embedded URLs."
+  ],
+  "references": [
+    "https://drafts.csswg.org/cssom/",
+    "https://drafts.csswg.org/css-syntax/"
+  ],
+  "alsoCompared": {
+    "name": "@acemir/cssom",
+    "version": "0.9.31",
+    "repository": "https://github.com/acemir/CSSOM",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-ZnR3GSaH+/vJ0YlHau21FjfLYjMpYVIzTD8M8vIEQvIGxeOXyXdzCI140rrCY862p/C/BbzWsjc1dgnM9mkoTA=="
+  }
+}

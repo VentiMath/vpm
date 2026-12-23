@@ -348,6 +348,12 @@ jobs:
           node --test packages/vcssstyle/test/*.test.cjs
           node scripts/testing-library-conformance/cssstyle-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vcssstyle scripts/testing-library-conformance/cssstyle-contract.cjs
+      - name: Stylesheet rules for jsdom on node
+        run: |
+          npm --prefix scripts/testing-library-conformance/cssom ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vacemir-cssom/test/*.test.cjs
+          node scripts/testing-library-conformance/cssom-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vacemir-cssom scripts/testing-library-conformance/cssom-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2103,6 +2109,11 @@ jobs:
           npm --prefix scripts/testing-library-conformance/cssstyle-current ci --ignore-scripts --no-audit --no-fund
           bun test packages/vcssstyle/test/*.test.cjs
           bun scripts/testing-library-conformance/cssstyle-contract.cjs
+      - name: Stylesheet rules for jsdom on bun
+        run: |
+          npm --prefix scripts/testing-library-conformance/cssom ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vacemir-cssom/test/*.test.cjs
+          bun scripts/testing-library-conformance/cssom-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

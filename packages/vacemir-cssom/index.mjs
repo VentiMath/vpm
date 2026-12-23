@@ -1,0 +1,28 @@
+import api from "./index.cjs";
+export default api;
+export const {
+  setup,
+  parse,
+  CSSStyleDeclaration,
+  StyleSheet,
+  MediaList,
+  CSSStyleSheet,
+  CSSRule,
+  CSSRuleList,
+  CSSGroupingRule,
+  CSSNestedDeclarations,
+  CSSStyleRule,
+  CSSMediaRule,
+  CSSImportRule,
+  CSSConditionRule,
+  CSSContainerRule,
+  CSSScopeRule,
+  CSSSupportsRule,
+  CSSLayerBlockRule,
+  CSSLayerStatementRule,
+  CSSKeyframesRule,
+  CSSKeyframeRule,
+  CSSFontFaceRule,
+  CSSNamespaceRule,
+  CSSStartingStyleRule,
+} = api;

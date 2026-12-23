@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vacemir-cssom": ["vcssstyle"],
     vcssstyle: [
       "vcss-tree",
       "vcsstools-css-syntax-patches-for-csstree",
