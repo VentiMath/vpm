@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vhtml-encoding-sniffer": ["vexodus-bytes"],
     "vasamuzakjp-dom-selector": ["vasamuzakjp-nwsapi", "vcss-tree", "vbidi-js"],
     "vasamuzakjp-nwsapi": ["vcss-tree"],
     "vacemir-cssom": ["vcssstyle"],

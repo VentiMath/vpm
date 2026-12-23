@@ -1,0 +1,32 @@
+{
+  "upstream": {
+    "name": "html-encoding-sniffer",
+    "version": "7.0.0",
+    "repository": "https://github.com/jsdom/html-encoding-sniffer",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-UikN5yr7xsCDAq87Or5or0PAlD3HJJOKVzM05az588WnpDJ4Ux7a2A53Qi6gofGg2/EtvF/H4hCi/TXfCW4Y6w=="
+  },
+  "alsoCompared": {
+    "name": "html-encoding-sniffer",
+    "version": "6.0.0",
+    "repository": "https://github.com/jsdom/html-encoding-sniffer",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-CV9TW3Y3f8/wT0BRFc1/KAVQ3TUHiXmaAb6VW9vtiMFf7SLoMd1PdAc4W3KFOFETBJUb90KatHqlsZMWV+R9Gg=="
+  },
+  "caller": {
+    "revision": "19b3f70f362b899492f687815e974fc0cc6634f8",
+    "scope": "jsdom 27.4.0 document and frame charset selection."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "HTML byte encoding detection for jsdom documents and frames. See README for limits."
+  },
+  "changes": [
+    "Scans a bounded HTML prefix before decoding the document.",
+    "Reuses VPM character encoding labels and BOM detection."
+  ],
+  "references": [
+    "https://html.spec.whatwg.org/multipage/parsing.html#prescan-a-byte-stream-to-determine-its-encoding"
+  ]
+}

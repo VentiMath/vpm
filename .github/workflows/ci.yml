@@ -376,6 +376,11 @@ jobs:
           node --test packages/vexodus-bytes/test/*.test.cjs
           node scripts/testing-library-conformance/bytes-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vexodus-bytes scripts/testing-library-conformance/bytes-contract.cjs
+      - name: HTML encoding detection for jsdom on node
+        run: |
+          node --test packages/vhtml-encoding-sniffer/test/*.test.cjs
+          node scripts/testing-library-conformance/html-encoding-sniffer-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vhtml-encoding-sniffer scripts/testing-library-conformance/html-encoding-sniffer-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2154,6 +2159,10 @@ jobs:
           npm --prefix scripts/testing-library-conformance/encoding-current ci --ignore-scripts --no-audit --no-fund
           bun test packages/vexodus-bytes/test/*.test.cjs
           bun scripts/testing-library-conformance/bytes-contract.cjs
+      - name: HTML encoding detection for jsdom on bun
+        run: |
+          bun test packages/vhtml-encoding-sniffer/test/*.test.cjs
+          bun scripts/testing-library-conformance/html-encoding-sniffer-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

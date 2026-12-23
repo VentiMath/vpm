@@ -970,3 +970,24 @@ node scripts/testing-library-conformance/bytes-contract.cjs
 bun scripts/testing-library-conformance/bytes-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vexodus-bytes scripts/testing-library-conformance/bytes-contract.cjs
 ```
+
+## HTML encoding detection
+
+Both reference versions agree with VPM on 1,933 shared inputs. The test
+also compares 5,400 generated combinations against 7.0.0 and guards four
+version differences. Four binary jsdom documents exercise the paired packages.
+
+In a temporary checkout at `19b3f70f`, 86 tests in eight files passed with
+the pair installed. The normal app harness creates jsdom documents from
+strings and does not need a byte prescan. A second pass gave jsdom the same
+markup as UTF-8 bytes. All 86 tests passed, with 17 prescans and 17 decodes.
+The sample includes calendar, notes, homework, writeups, problem statements
+and print previews.
+
+```sh
+npm --prefix scripts/testing-library-conformance/encoding-current ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+node scripts/testing-library-conformance/html-encoding-sniffer-contract.cjs
+bun scripts/testing-library-conformance/html-encoding-sniffer-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vhtml-encoding-sniffer scripts/testing-library-conformance/html-encoding-sniffer-contract.cjs
+```

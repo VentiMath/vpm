@@ -921,6 +921,13 @@
       "name": "vhookform-resolvers",
       "version": "7.0.6",
     },
+    "packages/vhtml-encoding-sniffer": {
+      "name": "vhtml-encoding-sniffer",
+      "version": "7.0.0",
+      "dependencies": {
+        "vexodus-bytes": "1.16.0",
+      },
+    },
     "packages/vhtml-entities": {
       "name": "vhtml-entities",
       "version": "0.1.0",
@@ -2765,6 +2772,8 @@
     "vhoist-non-react-statics": ["vhoist-non-react-statics@workspace:packages/vhoist-non-react-statics"],
 
     "vhookform-resolvers": ["vhookform-resolvers@workspace:packages/vhookform-resolvers"],
+
+    "vhtml-encoding-sniffer": ["vhtml-encoding-sniffer@workspace:packages/vhtml-encoding-sniffer"],
 
     "vhtml-entities": ["vhtml-entities@workspace:packages/vhtml-entities"],
 

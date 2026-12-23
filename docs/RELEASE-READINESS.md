@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 23, 2026 the workspace has **372 package folders**. GitHub has
+As of December 23, 2026 the workspace has **373 package folders**. GitHub has
 **34 release families** with 76 published revisions and archives for **109 distinct
-package folders**. The other 263 folders have no published archive. Each family
+package folders**. The other 264 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -152,6 +152,7 @@ entries blurred those boundaries.
 | `vbidi-js` | Unpublished. [Paragraph direction](../scripts/testing-library-conformance#paragraph-direction) | Base direction for jsdom selectors. Visual text layout is outside this API.  |
 | `vasamuzakjp-dom-selector` | Unpublished. [DOM selector queries](../scripts/testing-library-conformance#dom-selector-queries) | DOM queries and style matching for jsdom 27.4. Standalone diagnostics, native browser state and shadow composition remain outside scope. |
 | `vexodus-bytes` | Unpublished. [Byte decoding](../scripts/testing-library-conformance#byte-decoding) | The encoding.js and encoding-lite.js calls in jsdom. Other byte APIs are outside scope. |
+| `vhtml-encoding-sniffer` | Unpublished. [HTML encoding detection](../scripts/testing-library-conformance#html-encoding-detection) | HTML document and frame encoding selection in jsdom. The app test harness normally supplies strings. |
 | `vrequires-port` | Unpublished. [Default port decisions for URL parsing](../scripts/testing-library-conformance#requires-port) | Verify the packed dependency in its consuming build before switching the site. |
 | `vquerystringify` | Unpublished. [Flat query parsing and formatting for url-parse](../scripts/testing-library-conformance#querystringify) | Verify the packed dependency in its consuming build before switching the site. |
 | `vuniversalify` | Unpublished. [Callback and promise adapters for file and cookie utilities](../scripts/testing-library-conformance#universalify) | Verify the packed dependency in its consuming build before switching the site. |
