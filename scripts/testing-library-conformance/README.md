@@ -804,3 +804,15 @@ node scripts/testing-library-conformance/color-helpers-contract.cjs
 bun scripts/testing-library-conformance/color-helpers-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vcsstools-color-helpers scripts/testing-library-conformance/color-helpers-contract.cjs
 ```
+
+## CSS color parsing
+
+Both controls use their own matching tokenizer and component parser. The checks cover 1,064 inputs and 529 RGB serializations per stack, plus gamut checks against the current release. Relative color requests exercise the new parser under the unchanged CSS color engine. The fixture separately counts calls from jsdom and from direct color requests. The archive check runs with only local VPM packages installed in each consumer.
+
+```sh
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/css-app ci --ignore-scripts
+node scripts/testing-library-conformance/color-parser-contract.cjs
+bun scripts/testing-library-conformance/color-parser-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vcsstools-css-color-parser scripts/testing-library-conformance/color-parser-contract.cjs
+```

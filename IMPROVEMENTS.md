@@ -351,6 +351,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vcsstools-css-parser-algorithms](packages/vcsstools-css-parser-algorithms) | @csstools/css-parser-algorithms 4.0.3 and 4.0.0 | Preserves source text across unfinished nested blocks. Keeps trailing empty comma groups and walks deep trees iteratively. | [Caller checks](scripts/testing-library-conformance#css-component-values), [measurements](packages/vcsstools-css-parser-algorithms/bench/results) |
 | [vcsstools-css-calc](packages/vcsstools-css-calc) | @csstools/css-calc 3.4.4 and 3.1.1 | Reduces CSS math over the VPM parser and preserves an escaped dimension where both controls emit scientific notation. | [Caller checks](scripts/testing-library-conformance#css-calculations), [measurements](packages/vcsstools-css-calc/bench/results) |
 | [vcsstools-color-helpers](packages/vcsstools-color-helpers) | @csstools/color-helpers 6.1.3 and 6.0.2 | Derives color transforms from the primaries, reuses 148 CSS names, preserves palette inputs during gamut mapping and handles a missing hue at zero chroma. | [Caller checks](scripts/testing-library-conformance#css-color-conversions), [measurements](packages/vcsstools-color-helpers/bench/results) |
+| [vcsstools-css-color-parser](packages/vcsstools-css-color-parser) | @csstools/css-color-parser 4.2.8 and 4.0.2 | Parses component values without editing the source tree. Keeps numeric channels intact through formatting and serializes neutral OKLCH without NaN. | [Caller checks](scripts/testing-library-conformance#css-color-parsing), [measurements](packages/vcsstools-css-color-parser/bench/results) |
 | [vrequires-port](packages/vrequires-port) | requires-port 1.0.0 | Resolves URL port defaults with an explicit scheme table for the MSW cookie dependency. | [Caller checks](scripts/testing-library-conformance#requires-port), [measurements](packages/vrequires-port/bench/results) |
 | [vquerystringify](packages/vquerystringify) | querystringify 2.2.0 | Retains first-value query semantics and skips malformed fields independently in the url-parse caller. | [Caller checks](scripts/testing-library-conformance#querystringify), [measurements](packages/vquerystringify/bench/results) |
 | [vuniversalify](packages/vuniversalify) | universalify 2.0.1 | One receiver-preserving callback bridge for jsonfile and both installed adapter versions. | [Caller checks](scripts/testing-library-conformance#universalify), [measurements](packages/vuniversalify/bench/results) |
@@ -586,9 +587,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 257 Node runtime packages' public declarations compile
+recorded by the tests. All 258 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **361 packages**, including seven declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **362 packages**, including seven declaration-only packages and
 browser packages `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

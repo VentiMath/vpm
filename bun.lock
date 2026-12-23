@@ -216,6 +216,16 @@
         "vcsstools-css-tokenizer": "4.0.3",
       },
     },
+    "packages/vcsstools-css-color-parser": {
+      "name": "vcsstools-css-color-parser",
+      "version": "4.2.8",
+      "dependencies": {
+        "vcsstools-color-helpers": "6.1.3",
+        "vcsstools-css-calc": "3.4.4",
+        "vcsstools-css-parser-algorithms": "4.0.3",
+        "vcsstools-css-tokenizer": "4.0.3",
+      },
+    },
     "packages/vcsstools-css-parser-algorithms": {
       "name": "vcsstools-css-parser-algorithms",
       "version": "4.0.3",
@@ -2490,6 +2500,8 @@
     "vcsstools-color-helpers": ["vcsstools-color-helpers@workspace:packages/vcsstools-color-helpers"],
 
     "vcsstools-css-calc": ["vcsstools-css-calc@workspace:packages/vcsstools-css-calc"],
+
+    "vcsstools-css-color-parser": ["vcsstools-css-color-parser@workspace:packages/vcsstools-css-color-parser"],
 
     "vcsstools-css-parser-algorithms": ["vcsstools-css-parser-algorithms@workspace:packages/vcsstools-css-parser-algorithms"],
 

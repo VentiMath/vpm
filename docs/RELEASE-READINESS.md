@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 22, 2026 the workspace has **361 package folders**. GitHub has
+As of December 22, 2026 the workspace has **362 package folders**. GitHub has
 **34 release families** with 76 published revisions and archives for **109 distinct
-package folders**. The other 252 folders have no published archive. Each family
+package folders**. The other 253 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -141,6 +141,7 @@ entries blurred those boundaries.
 | `vcsstools-css-parser-algorithms` | Unpublished. [CSS component values](../scripts/testing-library-conformance#css-component-values) | Pack together with the VPM tokenizer. Verify computed styles in the consuming site before adoption. |
 | `vcsstools-css-calc` | Unpublished. [CSS calculations](../scripts/testing-library-conformance#css-calculations) | Test alongside the tokenizer and component parser in the application’s jsdom stack. |
 | `vcsstools-color-helpers` | Unpublished. [CSS color conversions](../scripts/testing-library-conformance#css-color-conversions) | The jsdom color parser uses these conversions. Check the consuming color stack together before switching the application. |
+| `vcsstools-css-color-parser` | Unpublished. [CSS color parsing](../scripts/testing-library-conformance#css-color-parsing) | Verify with the CSS color engine and jsdom when adopting the complete style stack. |
 | `vrequires-port` | Unpublished. [Default port decisions for URL parsing](../scripts/testing-library-conformance#requires-port) | Verify the packed dependency in its consuming build before switching the site. |
 | `vquerystringify` | Unpublished. [Flat query parsing and formatting for url-parse](../scripts/testing-library-conformance#querystringify) | Verify the packed dependency in its consuming build before switching the site. |
 | `vuniversalify` | Unpublished. [Callback and promise adapters for file and cookie utilities](../scripts/testing-library-conformance#universalify) | Verify the packed dependency in its consuming build before switching the site. |

@@ -26,6 +26,12 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vcsstools-css-color-parser": [
+      "vcsstools-css-parser-algorithms",
+      "vcsstools-css-tokenizer",
+      "vcsstools-css-calc",
+      "vcsstools-color-helpers",
+    ],
     "vcsstools-color-helpers": ["vcss-color-keywords"],
     "vcsstools-css-calc": [
       "vcsstools-css-parser-algorithms",

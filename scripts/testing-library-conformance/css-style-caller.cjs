@@ -17,6 +17,8 @@ function run(mode, baseline, suite) {
   const file = require.resolve("@asamuzakjp/css-color");
   const checkHelpers = suite === "helpers" || suite === "integrated";
   const external = [tokenId, parseId];
+  const colorId = "@csstools/css-color-parser";
+  if (suite === "color-parser") external.push(colorId);
   if (suite === "calc" || suite === "integrated") external.push(calcId);
   if (checkHelpers) external.push(helperId);
   const built = buildSync({
@@ -84,6 +86,19 @@ function run(mode, baseline, suite) {
       ]),
     );
   }
+  if (suite === "color-parser") {
+    const parser =
+      mode === "reference"
+        ? load(colorId)
+        : require(directory("vcsstools-css-color-parser"));
+    imports[colorId] = {
+      ...parser,
+      color(node) {
+        seen.conversions++;
+        return parser.color(node);
+      },
+    };
+  }
   const result = { exports: {} };
   new Function("exports", "module", "require", built.outputFiles[0].text)(
     result.exports,
@@ -106,7 +121,7 @@ function run(mode, baseline, suite) {
   try {
     for (const v of [
       "#124782",
-      ...(checkHelpers
+      ...(checkHelpers || suite === "color-parser"
         ? [
             "rgb(from hsl(120 70% 50%) r g b)",
             "hsl(from rgb(45 50 60) h s l)",
@@ -180,7 +195,7 @@ function run(mode, baseline, suite) {
     ]) {
       rows.push([colors.resolve(color), colors.convert.colorToHex(color)]);
     }
-    if (checkHelpers) {
+    if (checkHelpers || suite === "color-parser") {
       for (const css of [
         "rgb(from hsl(120 70% 50%) r g b)",
         "hsl(from #567 h s l)",
