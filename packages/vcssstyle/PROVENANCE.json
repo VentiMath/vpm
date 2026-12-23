@@ -1,0 +1,35 @@
+{
+  "upstream": {
+    "name": "cssstyle",
+    "version": "6.2.0",
+    "repository": "https://github.com/jsdom/cssstyle",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-Fm5NvhYathRnXNVndkUsCCuR63DCLVVwGOOwQw782coXFi5HhkXdu289l59HlXZBawsyNccXfWRYvLzcDCdDig=="
+  },
+  "caller": {
+    "revision": "804cb1954c49f40bb17b714108ce304311e33994",
+    "scope": "jsdom 27.4.0 with cssstyle 5.3.7 and DOM Selector 6.8.1, including selectors and styles for tables, calendar, content and dialog tests."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "CSS style declarations for inline and computed styles in jsdom. See README for limits."
+  },
+  "changes": [
+    "Uses VPM CSS Tree and VPM color resolution.",
+    "Keeps declaration order and priorities with style callbacks."
+  ],
+  "references": [
+    "https://www.w3.org/TR/css-syntax-3/",
+    "https://www.w3.org/TR/css-values-4/",
+    "https://www.w3.org/TR/selectors-4/",
+    "https://www.w3.org/TR/cssom-1/"
+  ],
+  "alsoCompared": {
+    "name": "cssstyle",
+    "version": "5.3.7",
+    "repository": "https://github.com/jsdom/cssstyle",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-7D2EPVltRrsTkhpQmksIu+LxeWAIEk6wRDMJ1qljlv+CKHJM+cJLlfhWIzNA44eAsHXSNe3+vO6DW1yCYx8SuQ=="
+  }
+}

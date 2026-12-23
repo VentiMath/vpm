@@ -96,6 +96,10 @@ function run(mode) {
       !!lexer.matchProperty(prop, tree.parse(value, { context: "value" }))
         .matched,
   );
+  if (mode.includes("modern"))
+    replace("cssstyle", require("./cssstyle-current/node_modules/cssstyle"));
+  if (mode.includes("style"))
+    replace("cssstyle", require(directory("vcssstyle")));
   const { JSDOM } = require("jsdom");
   const { window } = new JSDOM("<main><span></span></main>"),
     el = window.document.querySelector("span");
@@ -120,17 +124,17 @@ function run(mode) {
   window.close();
   return { match, specified, computed };
 }
+function snapshot(mode) {
+  return JSON.parse(
+    execFileSync(process.execPath, [__filename, mode], {
+      encoding: "utf8",
+      timeout: 25000,
+    }),
+  );
+}
 if (require.main === module) console.log(JSON.stringify(run(process.argv[2])));
 else
   module.exports = function compare(...modes) {
-    function snapshot(mode) {
-      return JSON.parse(
-        execFileSync(process.execPath, [__filename, mode], {
-          encoding: "utf8",
-          timeout: 25000,
-        }),
-      );
-    }
     const control = snapshot("app");
     for (const mode of modes) {
       const candidate = snapshot(mode);
@@ -151,3 +155,6 @@ else
       );
     }
   };
+
+module.exports.snapshot = snapshot;
+module.exports.cases = cases;

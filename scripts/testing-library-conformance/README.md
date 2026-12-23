@@ -873,3 +873,18 @@ node scripts/testing-library-conformance/css-tree-contract.cjs
 bun scripts/testing-library-conformance/css-tree-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vcss-tree scripts/testing-library-conformance/css-tree-contract.cjs
 ```
+
+## CSS declarations
+
+The contract checks 177 declarations and six computed values in separate jsdom processes using the installed cssstyle 5.3.7, a pinned 6.2.0 and the two VPM packages together. It also compares nine callback and index snapshots, exercises live DOM mutations and checks that unresolved color variables keep their priority. The app and current controls disagree on zero gaps and negative grid lines. The tests pin both decisions.
+
+In a private Bun replay of VentiMath revision 804cb195, 180 tests across 24 files passed with both packages substituted. The selector sample grew to 327 matching trees and serializations. Replaying 2,627 observed style writes individually against 6.2.0 gave identical property values. Seven border-color writes differed in priority and serialized text because VPM kept !important on var() values. The public tests use synthetic equivalents.
+
+```sh
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/css-grammar ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/cssstyle-current ci --ignore-scripts
+node scripts/testing-library-conformance/cssstyle-contract.cjs
+bun scripts/testing-library-conformance/cssstyle-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vcssstyle scripts/testing-library-conformance/cssstyle-contract.cjs
+```

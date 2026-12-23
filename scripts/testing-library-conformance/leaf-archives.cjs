@@ -26,6 +26,11 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    vcssstyle: [
+      "vcss-tree",
+      "vcsstools-css-syntax-patches-for-csstree",
+      "vasamuzakjp-css-color",
+    ],
     "vcss-tree": ["vcsstools-css-tokenizer", "vmdn-data"],
     "vasamuzakjp-css-color": [
       "vcsstools-css-parser-algorithms",

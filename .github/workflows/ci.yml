@@ -342,6 +342,12 @@ jobs:
           node --test packages/vcss-tree/test/*.test.cjs
           node scripts/testing-library-conformance/css-tree-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vcss-tree scripts/testing-library-conformance/css-tree-contract.cjs
+      - name: CSS declarations for jsdom on node
+        run: |
+          npm --prefix scripts/testing-library-conformance/cssstyle-current ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vcssstyle/test/*.test.cjs
+          node scripts/testing-library-conformance/cssstyle-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vcssstyle scripts/testing-library-conformance/cssstyle-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2092,6 +2098,11 @@ jobs:
         run: |
           bun test packages/vcss-tree/test/*.test.cjs
           bun scripts/testing-library-conformance/css-tree-contract.cjs
+      - name: CSS declarations for jsdom on bun
+        run: |
+          npm --prefix scripts/testing-library-conformance/cssstyle-current ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vcssstyle/test/*.test.cjs
+          bun scripts/testing-library-conformance/cssstyle-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs
