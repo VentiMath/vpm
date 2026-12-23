@@ -1,0 +1,45 @@
+{
+  "@font-face": {
+    "syntax": "@font-face { <declaration-list> }",
+    "descriptors": {
+      "font-display": {
+        "syntax": "auto | block | swap | fallback | optional"
+      },
+      "font-family": {
+        "syntax": "<family-name>"
+      },
+      "font-style": {
+        "syntax": "<'font-style'>"
+      },
+      "font-weight": {
+        "syntax": "<'font-weight'>{1,2}"
+      },
+      "src": {
+        "syntax": "[ local( <family-name> ) | <url> [ format( <string> ) ]? ]#"
+      }
+    }
+  },
+  "@media": {
+    "syntax": "@media <media-query-list> { <declaration-list> }"
+  },
+  "@keyframes": {
+    "syntax": "@keyframes <custom-ident> | <string> { <declaration-list> }"
+  },
+  "@layer": {
+    "syntax": "@layer <custom-ident>? { <declaration-list> }"
+  },
+  "@property": {
+    "syntax": "@property <custom-property-name> { <declaration-list> }",
+    "descriptors": {
+      "inherits": {
+        "syntax": "true | false"
+      },
+      "initial-value": {
+        "syntax": "<declaration-value>"
+      },
+      "syntax": {
+        "syntax": "<string>"
+      }
+    }
+  }
+}

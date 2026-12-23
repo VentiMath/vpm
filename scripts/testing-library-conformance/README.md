@@ -845,3 +845,17 @@ node scripts/testing-library-conformance/syntax-patches-contract.cjs
 bun scripts/testing-library-conformance/syntax-patches-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vcsstools-css-syntax-patches-for-csstree scripts/testing-library-conformance/syntax-patches-contract.cjs
 ```
+
+## CSS grammar data
+
+VentiMath uses CSS Tree in its jsdom test environment. The comparison runs the same 177 valid and invalid declarations through fresh processes with mdn-data 2.27.1, 2.39.0 and VPM, checking inline and computed styles as well as lexer results. Each fork checks for missing grammar references. Tests cover grid layout, anchors, table captions, motion values, gradients and font descriptors. In the workspace, the VPM syntax patch is exercised together with these tables. The independent archive checks use the upstream patch controls.
+
+An isolated copy of the site at the revision in PROVENANCE.json passed 67 tests in nine files with both substitutions. A separate replay of 2,201 distinct property/value inputs from those runs and the site stylesheets found no differences in CSS Tree acceptance. That corpus stays in the private workspace. The isolated benchmark decodes only the three input files, then separately measures fork setup and warm lexer work.
+
+```sh
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/css-grammar ci --ignore-scripts
+node scripts/testing-library-conformance/mdn-data-contract.cjs
+bun scripts/testing-library-conformance/mdn-data-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vmdn-data scripts/testing-library-conformance/mdn-data-contract.cjs
+```

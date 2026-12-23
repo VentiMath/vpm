@@ -1,0 +1,40 @@
+{
+  "upstream": {
+    "name": "mdn-data",
+    "version": "2.39.0",
+    "repository": "https://github.com/mdn/data",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-fBXxz7+F85pp4R5XvwTjEjVDF79jX0okIyEBCshHIUL4mG9PphOQ1COprPy1psbmoQz40bAOD/BTP3Lfbey/2g=="
+  },
+  "alsoCompared": {
+    "name": "mdn-data",
+    "version": "2.27.1",
+    "repository": "https://github.com/mdn/data",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-9Yubnt3e8A0OKwxYSXyhLymGW4sCufcLG6VdiDdUGVkPhpqLxlvP5vl1983gQjJl3tqbrM731mjaZaP68AgosQ=="
+  },
+  "caller": {
+    "revision": "804cb1954c49f40bb17b714108ce304311e33994",
+    "scope": "The site tests use jsdom 27.4.0 and cssstyle 5.3.7 for calendar chip backgrounds, readable foregrounds and inline text colors."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "CSS property, syntax and at-rule records for CSS Tree. See README for limits."
+  },
+  "changes": [
+    "Generates only the three CSS Tree JSON inputs from locally authored rules.",
+    "Shares grammar definitions across physical and logical property families."
+  ],
+  "references": [
+    "https://www.w3.org/TR/css-color-4/",
+    "https://www.w3.org/TR/css-color-5/",
+    "https://www.w3.org/TR/css-images-3/",
+    "https://www.w3.org/TR/css-display-3/",
+    "https://www.w3.org/TR/css-sizing-4/",
+    "https://www.w3.org/TR/css-grid-2/",
+    "https://www.w3.org/TR/css-backgrounds-3/",
+    "https://www.w3.org/TR/css-anchor-position-1/",
+    "https://www.w3.org/TR/css-fonts-4/"
+  ]
+}

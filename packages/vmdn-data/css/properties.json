@@ -1,0 +1,935 @@
+{
+  "-ms-overflow-style": {
+    "syntax": "auto | none | scrollbar | -ms-autohiding-scrollbar"
+  },
+  "-webkit-overflow-scrolling": {
+    "syntax": "touch | auto"
+  },
+  "-webkit-tap-highlight-color": {
+    "syntax": "<color>"
+  },
+  "-webkit-text-fill-color": {
+    "syntax": "<color>"
+  },
+  "-webkit-text-stroke-color": {
+    "syntax": "<color>"
+  },
+  "-webkit-touch-callout": {
+    "syntax": "default | none"
+  },
+  "accent-color": {
+    "syntax": "auto | <color>"
+  },
+  "align-content": {
+    "syntax": "normal | stretch | space-evenly | space-between | space-around | <baseline-position> | [ safe | unsafe ]? [ center | start | end | flex-start | flex-end ]"
+  },
+  "align-items": {
+    "syntax": "normal | stretch | <baseline-position> | [ safe | unsafe ]? [ <self-position> ]"
+  },
+  "align-self": {
+    "syntax": "auto | <'align-items'>"
+  },
+  "anchor-name": {
+    "syntax": "none | <dashed-ident>#"
+  },
+  "animation": {
+    "syntax": "[ <time> || <easing-function> || <time> || [ infinite | <number> ] || [ normal | reverse | alternate | alternate-reverse ] || <single-animation-fill-mode> || [ running | paused ] || [ <custom-ident> | <string> ] ]#"
+  },
+  "animation-delay": {
+    "syntax": "<time>#"
+  },
+  "animation-direction": {
+    "syntax": "<single-animation-direction>#"
+  },
+  "animation-duration": {
+    "syntax": "[ auto | <time [0s,∞]> ]#"
+  },
+  "animation-fill-mode": {
+    "syntax": "<single-animation-fill-mode>#"
+  },
+  "animation-iteration-count": {
+    "syntax": "[ infinite | <number [0,∞]> ]#"
+  },
+  "animation-name": {
+    "syntax": "[ none | <keyframes-name> ]#"
+  },
+  "animation-play-state": {
+    "syntax": "<single-animation-play-state>#"
+  },
+  "animation-timeline": {
+    "syntax": "<single-animation-timeline>#"
+  },
+  "animation-timing-function": {
+    "syntax": "<easing-function>#"
+  },
+  "appearance": {
+    "syntax": "auto | none | button | textfield | menulist-button | base-select"
+  },
+  "aspect-ratio": {
+    "syntax": "auto || [ <number [0,∞]> [ / <number [0,∞]> ]? ]"
+  },
+  "backdrop-filter": {
+    "syntax": "none | [ <url> | <brightness()> | <contrast()> | <saturate()> | <invert()> | <opacity()> | <sepia()> | <grayscale()> | blur( <length [0,∞]>? ) | hue-rotate( [ <angle> | <zero> ]? ) | drop-shadow( <color>? && <length>{2,3} ) ]+"
+  },
+  "backface-visibility": {
+    "syntax": "visible | hidden"
+  },
+  "background": {
+    "syntax": "[ <bg-layer> , ]* <final-bg-layer>"
+  },
+  "background-attachment": {
+    "syntax": "<attachment>#"
+  },
+  "background-clip": {
+    "syntax": "<bg-clip>#"
+  },
+  "background-color": {
+    "syntax": "<color>"
+  },
+  "background-image": {
+    "syntax": "<bg-image>#"
+  },
+  "background-origin": {
+    "syntax": "<visual-box>#"
+  },
+  "background-position": {
+    "syntax": "<bg-position>#"
+  },
+  "background-repeat": {
+    "syntax": "<repeat-style>#"
+  },
+  "background-size": {
+    "syntax": "<bg-size>#"
+  },
+  "block-size": {
+    "syntax": "auto | <length-percentage [0,∞]> | max-content | min-content | fit-content | fit-content( <length-percentage [0,∞]> ) | stretch | <anchor-size()> | calc-size( [ auto | any | min-content | max-content | <length-percentage> ] , <length-percentage> )"
+  },
+  "border": {
+    "syntax": "<line-width> || <line-style> || <color>"
+  },
+  "border-block": {
+    "syntax": "<line-width> || <line-style> || <color>"
+  },
+  "border-block-color": {
+    "syntax": "<color>{1,2}"
+  },
+  "border-block-end": {
+    "syntax": "<line-width> || <line-style> || <color>"
+  },
+  "border-block-end-color": {
+    "syntax": "<color>"
+  },
+  "border-block-end-style": {
+    "syntax": "<line-style>"
+  },
+  "border-block-end-width": {
+    "syntax": "<line-width>"
+  },
+  "border-block-start": {
+    "syntax": "<line-width> || <line-style> || <color>"
+  },
+  "border-block-start-color": {
+    "syntax": "<color>"
+  },
+  "border-block-start-style": {
+    "syntax": "<line-style>"
+  },
+  "border-block-start-width": {
+    "syntax": "<line-width>"
+  },
+  "border-block-style": {
+    "syntax": "<line-style>{1,2}"
+  },
+  "border-block-width": {
+    "syntax": "<line-width>{1,2}"
+  },
+  "border-bottom": {
+    "syntax": "<line-width> || <line-style> || <color>"
+  },
+  "border-bottom-color": {
+    "syntax": "<color>"
+  },
+  "border-bottom-left-radius": {
+    "syntax": "<length-percentage [0,∞]>{1,2}"
+  },
+  "border-bottom-right-radius": {
+    "syntax": "<length-percentage [0,∞]>{1,2}"
+  },
+  "border-bottom-style": {
+    "syntax": "<line-style>"
+  },
+  "border-bottom-width": {
+    "syntax": "<line-width>"
+  },
+  "border-collapse": {
+    "syntax": "collapse | separate"
+  },
+  "border-color": {
+    "syntax": "<color>{1,4}"
+  },
+  "border-end-end-radius": {
+    "syntax": "<length-percentage [0,∞]>{1,2}"
+  },
+  "border-end-start-radius": {
+    "syntax": "<length-percentage [0,∞]>{1,2}"
+  },
+  "border-image": {
+    "syntax": "<'border-image-source'> || [ <'border-image-slice'> [ / <'border-image-width'>? [ / <'border-image-outset'> ]? ]? ] || <'border-image-repeat'>"
+  },
+  "border-image-outset": {
+    "syntax": "[ <number [0,∞]> | <length [0,∞]> ]{1,4}"
+  },
+  "border-image-repeat": {
+    "syntax": "[ stretch | round | repeat | space ]{1,2}"
+  },
+  "border-image-slice": {
+    "syntax": "<number-percentage>{1,4} && fill?"
+  },
+  "border-image-source": {
+    "syntax": "none | <image>"
+  },
+  "border-image-width": {
+    "syntax": "[ auto | <number [0,∞]> | <length-percentage [0,∞]> ]{1,4}"
+  },
+  "border-inline": {
+    "syntax": "<line-width> || <line-style> || <color>"
+  },
+  "border-inline-color": {
+    "syntax": "<color>{1,2}"
+  },
+  "border-inline-end": {
+    "syntax": "<line-width> || <line-style> || <color>"
+  },
+  "border-inline-end-color": {
+    "syntax": "<color>"
+  },
+  "border-inline-end-style": {
+    "syntax": "<line-style>"
+  },
+  "border-inline-end-width": {
+    "syntax": "<line-width>"
+  },
+  "border-inline-start": {
+    "syntax": "<line-width> || <line-style> || <color>"
+  },
+  "border-inline-start-color": {
+    "syntax": "<color>"
+  },
+  "border-inline-start-style": {
+    "syntax": "<line-style>"
+  },
+  "border-inline-start-width": {
+    "syntax": "<line-width>"
+  },
+  "border-inline-style": {
+    "syntax": "<line-style>{1,2}"
+  },
+  "border-inline-width": {
+    "syntax": "<line-width>{1,2}"
+  },
+  "border-left": {
+    "syntax": "<line-width> || <line-style> || <color>"
+  },
+  "border-left-color": {
+    "syntax": "<color>"
+  },
+  "border-left-style": {
+    "syntax": "<line-style>"
+  },
+  "border-left-width": {
+    "syntax": "<line-width>"
+  },
+  "border-radius": {
+    "syntax": "<length-percentage [0,∞]>{1,4} [ / <length-percentage [0,∞]>{1,4} ]?"
+  },
+  "border-right": {
+    "syntax": "<line-width> || <line-style> || <color>"
+  },
+  "border-right-color": {
+    "syntax": "<color>"
+  },
+  "border-right-style": {
+    "syntax": "<line-style>"
+  },
+  "border-right-width": {
+    "syntax": "<line-width>"
+  },
+  "border-spacing": {
+    "syntax": "<length>{1,2}"
+  },
+  "border-start-end-radius": {
+    "syntax": "<length-percentage [0,∞]>{1,2}"
+  },
+  "border-start-start-radius": {
+    "syntax": "<length-percentage [0,∞]>{1,2}"
+  },
+  "border-style": {
+    "syntax": "<line-style>{1,4}"
+  },
+  "border-top": {
+    "syntax": "<line-width> || <line-style> || <color>"
+  },
+  "border-top-color": {
+    "syntax": "<color>"
+  },
+  "border-top-left-radius": {
+    "syntax": "<length-percentage [0,∞]>{1,2}"
+  },
+  "border-top-right-radius": {
+    "syntax": "<length-percentage [0,∞]>{1,2}"
+  },
+  "border-top-style": {
+    "syntax": "<line-style>"
+  },
+  "border-top-width": {
+    "syntax": "<line-width>"
+  },
+  "border-width": {
+    "syntax": "<line-width>{1,4}"
+  },
+  "bottom": {
+    "syntax": "auto | <length-percentage> | <anchor()> | <anchor-size()>"
+  },
+  "box-shadow": {
+    "syntax": "none | [ inset? && <length>{2,4} && <color>? ]#"
+  },
+  "box-sizing": {
+    "syntax": "content-box | border-box"
+  },
+  "break-after": {
+    "syntax": "<'break-inside'> | always | left | right | page | column | recto | verso"
+  },
+  "break-before": {
+    "syntax": "<'break-inside'> | always | left | right | page | column | recto | verso"
+  },
+  "break-inside": {
+    "syntax": "auto | avoid | avoid-page | avoid-column | avoid-region"
+  },
+  "caption-side": {
+    "syntax": "top | bottom | block-start | block-end | inline-start | inline-end"
+  },
+  "caret-color": {
+    "syntax": "auto | <color>"
+  },
+  "clear": {
+    "syntax": "<'float'> | both"
+  },
+  "clip-path": {
+    "syntax": "none | <url> | [ inset( <length-percentage>{1,4} [ round <'border-radius'> ]? ) | circle( <length-percentage>? [ at <position> ]? ) | polygon( [ <length-percentage>{2} ]# ) ] || <visual-box>"
+  },
+  "color": {
+    "syntax": "<color>"
+  },
+  "color-scheme": {
+    "syntax": "normal | [ light | dark | <custom-ident> ]+ && only?"
+  },
+  "column-gap": {
+    "syntax": "normal | <length-percentage>"
+  },
+  "contain": {
+    "syntax": "none | strict | content | [ size | inline-size ] || style || paint || layout"
+  },
+  "contain-intrinsic-size": {
+    "syntax": "[ auto? [ none | <length [0,∞]> ] ]{1,2}"
+  },
+  "container": {
+    "syntax": "[ none | <custom-ident>+ ] [ / [ normal | size | inline-size | scroll-state ] ]?"
+  },
+  "content": {
+    "syntax": "normal | none | <image> | <content-list> [ / [ <string> | <counter> ]+ ]?"
+  },
+  "content-visibility": {
+    "syntax": "auto | hidden | visible"
+  },
+  "corner-top-left-shape": {
+    "syntax": "round | scoop | square | squircle | bevel | notch"
+  },
+  "counter-increment": {
+    "syntax": "none | [ <custom-ident> <integer>? ]+"
+  },
+  "counter-reset": {
+    "syntax": "none | [ <custom-ident> <integer>? ]+"
+  },
+  "counter-set": {
+    "syntax": "none | [ <custom-ident> <integer>? ]+"
+  },
+  "direction": {
+    "syntax": "rtl | ltr"
+  },
+  "display": {
+    "syntax": "none | contents | <display-internal> | inline-block | inline-flex | inline-grid | inline-table | [ <display-outside> || <display-inside> ] | [ list-item && <display-outside>? && [ flow | flow-root ]? ]"
+  },
+  "dynamic-range-limit": {
+    "syntax": "standard | no-limit | constrained-high"
+  },
+  "empty-cells": {
+    "syntax": "show | hide"
+  },
+  "fill": {
+    "syntax": "none | <color> | <url> [ none | <color> ]? | context-fill | context-stroke"
+  },
+  "fill-opacity": {
+    "syntax": "<alpha-value>"
+  },
+  "fill-rule": {
+    "syntax": "nonzero | evenodd"
+  },
+  "filter": {
+    "syntax": "none | [ <url> | <brightness()> | <contrast()> | <saturate()> | <invert()> | <opacity()> | <sepia()> | <grayscale()> | blur( <length [0,∞]>? ) | hue-rotate( [ <angle> | <zero> ]? ) | drop-shadow( <color>? && <length>{2,3} ) ]+"
+  },
+  "flex": {
+    "syntax": "none | [ <number [0,∞]> <number [0,∞]>? ] || <'flex-basis'>"
+  },
+  "flex-basis": {
+    "syntax": "content | <'width'>"
+  },
+  "flex-direction": {
+    "syntax": "row | row-reverse | column | column-reverse"
+  },
+  "flex-flow": {
+    "syntax": "<'flex-direction'> || <'flex-wrap'>"
+  },
+  "flex-grow": {
+    "syntax": "<number>"
+  },
+  "flex-shrink": {
+    "syntax": "<number>"
+  },
+  "flex-wrap": {
+    "syntax": "wrap | nowrap | wrap-reverse"
+  },
+  "float": {
+    "syntax": "none | left | right | inline-start | inline-end"
+  },
+  "flood-color": {
+    "syntax": "<color>"
+  },
+  "font": {
+    "syntax": "[ <'font-style'> || <font-variant-css2> || <'font-weight'> || <font-width-css3> ]? <'font-size'> [ / <'line-height'> ]? <'font-family'> | caption | icon | menu | message-box | small-caption | status-bar"
+  },
+  "font-family": {
+    "syntax": "[ <generic-family> | <family-name> ]#"
+  },
+  "font-feature-settings": {
+    "syntax": "normal | [ <string> [ on | off | <integer [0,∞]> ]? ]#"
+  },
+  "font-palette": {
+    "syntax": "normal | light | dark | <dashed-ident>"
+  },
+  "font-size": {
+    "syntax": "smaller | larger | xx-small | x-small | small | medium | large | x-large | xx-large | xxx-large | <length-percentage [0,∞]>"
+  },
+  "font-style": {
+    "syntax": "normal | italic | oblique <angle>?"
+  },
+  "font-variant": {
+    "syntax": "normal | none | small-caps | <'font-variant-numeric'>"
+  },
+  "font-variant-numeric": {
+    "syntax": "normal | [ lining-nums | oldstyle-nums ] || [ proportional-nums | tabular-nums ] || [ diagonal-fractions | stacked-fractions ] || ordinal || slashed-zero"
+  },
+  "font-weight": {
+    "syntax": "normal | bold | bolder | lighter | <number [1,1000]>"
+  },
+  "gap": {
+    "syntax": "<'row-gap'> <'column-gap'>?"
+  },
+  "grid-area": {
+    "syntax": "<grid-line> [ / <grid-line> ]{0,3}"
+  },
+  "grid-auto-columns": {
+    "syntax": "<track-size>+"
+  },
+  "grid-auto-flow": {
+    "syntax": "[ row | column ] || dense"
+  },
+  "grid-auto-rows": {
+    "syntax": "<track-size>+"
+  },
+  "grid-column": {
+    "syntax": "<grid-line> [ / <grid-line> ]?"
+  },
+  "grid-column-end": {
+    "syntax": "<grid-line>"
+  },
+  "grid-column-start": {
+    "syntax": "<grid-line>"
+  },
+  "grid-row": {
+    "syntax": "<grid-line> [ / <grid-line> ]?"
+  },
+  "grid-row-end": {
+    "syntax": "<grid-line>"
+  },
+  "grid-row-start": {
+    "syntax": "<grid-line>"
+  },
+  "grid-template-columns": {
+    "syntax": "none | [ <line-names>? [ <track-size> | <track-repeat> ] ]+ <line-names>? | subgrid <line-names>*"
+  },
+  "grid-template-rows": {
+    "syntax": "none | [ <line-names>? [ <track-size> | <track-repeat> ] ]+ <line-names>? | subgrid <line-names>*"
+  },
+  "height": {
+    "syntax": "auto | <length-percentage [0,∞]> | max-content | min-content | fit-content | fit-content( <length-percentage [0,∞]> ) | stretch | <anchor-size()> | calc-size( [ auto | any | min-content | max-content | <length-percentage> ] , <length-percentage> )"
+  },
+  "hyphens": {
+    "syntax": "manual | none | auto"
+  },
+  "image-rendering": {
+    "syntax": "auto | crisp-edges | pixelated | smooth | high-quality"
+  },
+  "inline-size": {
+    "syntax": "auto | <length-percentage [0,∞]> | max-content | min-content | fit-content | fit-content( <length-percentage [0,∞]> ) | stretch | <anchor-size()> | calc-size( [ auto | any | min-content | max-content | <length-percentage> ] , <length-percentage> )"
+  },
+  "inset": {
+    "syntax": "[ auto | <length-percentage> | <anchor()> | <anchor-size()> ]{1,4}"
+  },
+  "inset-block": {
+    "syntax": "[ auto | <length-percentage> | <anchor()> | <anchor-size()> ]{1,2}"
+  },
+  "inset-block-end": {
+    "syntax": "auto | <length-percentage> | <anchor()> | <anchor-size()>"
+  },
+  "inset-block-start": {
+    "syntax": "auto | <length-percentage> | <anchor()> | <anchor-size()>"
+  },
+  "inset-inline": {
+    "syntax": "[ auto | <length-percentage> | <anchor()> | <anchor-size()> ]{1,2}"
+  },
+  "inset-inline-end": {
+    "syntax": "auto | <length-percentage> | <anchor()> | <anchor-size()>"
+  },
+  "inset-inline-start": {
+    "syntax": "auto | <length-percentage> | <anchor()> | <anchor-size()>"
+  },
+  "isolation": {
+    "syntax": "auto | isolate"
+  },
+  "justify-content": {
+    "syntax": "normal | stretch | space-evenly | space-between | space-around | <baseline-position> | [ safe | unsafe ]? [ center | start | end | flex-start | flex-end | left | right ]"
+  },
+  "justify-items": {
+    "syntax": "normal | stretch | <baseline-position> | [ safe | unsafe ]? [ <self-position> | left | right ]"
+  },
+  "justify-self": {
+    "syntax": "auto | <'justify-items'>"
+  },
+  "left": {
+    "syntax": "auto | <length-percentage> | <anchor()> | <anchor-size()>"
+  },
+  "letter-spacing": {
+    "syntax": "normal | <length>"
+  },
+  "lighting-color": {
+    "syntax": "<color>"
+  },
+  "line-height": {
+    "syntax": "normal | <number> | <length-percentage>"
+  },
+  "list-style": {
+    "syntax": "[ inside | outside ] || [ none | <image> ] || <'list-style-type'>"
+  },
+  "list-style-image": {
+    "syntax": "none | <image>"
+  },
+  "list-style-position": {
+    "syntax": "inside | outside"
+  },
+  "list-style-type": {
+    "syntax": "none | <custom-ident> | <string>"
+  },
+  "margin": {
+    "syntax": "[ auto | <length-percentage> | <anchor-size()> ]{1,4}"
+  },
+  "margin-block": {
+    "syntax": "[ auto | <length-percentage> | <anchor-size()> ]{1,2}"
+  },
+  "margin-block-end": {
+    "syntax": "auto | <length-percentage> | <anchor-size()>"
+  },
+  "margin-block-start": {
+    "syntax": "auto | <length-percentage> | <anchor-size()>"
+  },
+  "margin-bottom": {
+    "syntax": "auto | <length-percentage> | <anchor-size()>"
+  },
+  "margin-inline": {
+    "syntax": "[ auto | <length-percentage> | <anchor-size()> ]{1,2}"
+  },
+  "margin-inline-end": {
+    "syntax": "auto | <length-percentage> | <anchor-size()>"
+  },
+  "margin-inline-start": {
+    "syntax": "auto | <length-percentage> | <anchor-size()>"
+  },
+  "margin-left": {
+    "syntax": "auto | <length-percentage> | <anchor-size()>"
+  },
+  "margin-right": {
+    "syntax": "auto | <length-percentage> | <anchor-size()>"
+  },
+  "margin-top": {
+    "syntax": "auto | <length-percentage> | <anchor-size()>"
+  },
+  "max-block-size": {
+    "syntax": "none | <length-percentage [0,∞]> | max-content | min-content | fit-content | fit-content( <length-percentage [0,∞]> ) | stretch | <anchor-size()> | calc-size( [ auto | any | min-content | max-content | <length-percentage> ] , <length-percentage> )"
+  },
+  "max-height": {
+    "syntax": "none | <length-percentage [0,∞]> | max-content | min-content | fit-content | fit-content( <length-percentage [0,∞]> ) | stretch | <anchor-size()> | calc-size( [ auto | any | min-content | max-content | <length-percentage> ] , <length-percentage> )"
+  },
+  "max-inline-size": {
+    "syntax": "none | <length-percentage [0,∞]> | max-content | min-content | fit-content | fit-content( <length-percentage [0,∞]> ) | stretch | <anchor-size()> | calc-size( [ auto | any | min-content | max-content | <length-percentage> ] , <length-percentage> )"
+  },
+  "max-width": {
+    "syntax": "none | <length-percentage [0,∞]> | max-content | min-content | fit-content | fit-content( <length-percentage [0,∞]> ) | stretch | <anchor-size()> | calc-size( [ auto | any | min-content | max-content | <length-percentage> ] , <length-percentage> )"
+  },
+  "min-block-size": {
+    "syntax": "auto | <length-percentage [0,∞]> | max-content | min-content | fit-content | fit-content( <length-percentage [0,∞]> ) | stretch | <anchor-size()> | calc-size( [ auto | any | min-content | max-content | <length-percentage> ] , <length-percentage> )"
+  },
+  "min-height": {
+    "syntax": "auto | <length-percentage [0,∞]> | max-content | min-content | fit-content | fit-content( <length-percentage [0,∞]> ) | stretch | <anchor-size()> | calc-size( [ auto | any | min-content | max-content | <length-percentage> ] , <length-percentage> )"
+  },
+  "min-inline-size": {
+    "syntax": "auto | <length-percentage [0,∞]> | max-content | min-content | fit-content | fit-content( <length-percentage [0,∞]> ) | stretch | <anchor-size()> | calc-size( [ auto | any | min-content | max-content | <length-percentage> ] , <length-percentage> )"
+  },
+  "min-width": {
+    "syntax": "auto | <length-percentage [0,∞]> | max-content | min-content | fit-content | fit-content( <length-percentage [0,∞]> ) | stretch | <anchor-size()> | calc-size( [ auto | any | min-content | max-content | <length-percentage> ] , <length-percentage> )"
+  },
+  "object-fit": {
+    "syntax": "fill | contain | cover | none | scale-down"
+  },
+  "object-position": {
+    "syntax": "<position>"
+  },
+  "opacity": {
+    "syntax": "<alpha-value>"
+  },
+  "order": {
+    "syntax": "<integer>"
+  },
+  "outline": {
+    "syntax": "<'outline-color'> || <'outline-width'> || <'outline-style'>"
+  },
+  "outline-color": {
+    "syntax": "auto | <color>"
+  },
+  "outline-offset": {
+    "syntax": "<length>"
+  },
+  "outline-style": {
+    "syntax": "auto | <line-style>"
+  },
+  "outline-width": {
+    "syntax": "<line-width>"
+  },
+  "overflow": {
+    "syntax": "<'overflow-x'>{1,2}"
+  },
+  "overflow-block": {
+    "syntax": "hidden | visible | clip | scroll | auto | overlay"
+  },
+  "overflow-clip-margin": {
+    "syntax": "<visual-box> || <length [0,∞]>"
+  },
+  "overflow-inline": {
+    "syntax": "hidden | visible | clip | scroll | auto | overlay"
+  },
+  "overflow-wrap": {
+    "syntax": "anywhere | break-word | normal"
+  },
+  "overflow-x": {
+    "syntax": "hidden | visible | clip | scroll | auto | overlay"
+  },
+  "overflow-y": {
+    "syntax": "hidden | visible | clip | scroll | auto | overlay"
+  },
+  "overscroll-behavior": {
+    "syntax": "[ none | contain | auto ]{1,2}"
+  },
+  "padding": {
+    "syntax": "[ <length-percentage [0,∞]> ]{1,4}"
+  },
+  "padding-block": {
+    "syntax": "[ <length-percentage [0,∞]> ]{1,2}"
+  },
+  "padding-block-end": {
+    "syntax": "<length-percentage [0,∞]>"
+  },
+  "padding-block-start": {
+    "syntax": "<length-percentage [0,∞]>"
+  },
+  "padding-bottom": {
+    "syntax": "<length-percentage [0,∞]>"
+  },
+  "padding-inline": {
+    "syntax": "[ <length-percentage [0,∞]> ]{1,2}"
+  },
+  "padding-inline-end": {
+    "syntax": "<length-percentage [0,∞]>"
+  },
+  "padding-inline-start": {
+    "syntax": "<length-percentage [0,∞]>"
+  },
+  "padding-left": {
+    "syntax": "<length-percentage [0,∞]>"
+  },
+  "padding-right": {
+    "syntax": "<length-percentage [0,∞]>"
+  },
+  "padding-top": {
+    "syntax": "<length-percentage [0,∞]>"
+  },
+  "page-break-after": {
+    "syntax": "auto | always | avoid | left | right"
+  },
+  "page-break-before": {
+    "syntax": "auto | always | avoid | left | right"
+  },
+  "place-content": {
+    "syntax": "<'align-content'> <'justify-content'>?"
+  },
+  "place-items": {
+    "syntax": "<'align-items'> <'justify-items'>?"
+  },
+  "place-self": {
+    "syntax": "<'align-self'> <'justify-self'>?"
+  },
+  "pointer-events": {
+    "syntax": "auto | none | visiblePainted | visibleFill | visibleStroke | visible | painted | fill | stroke | all | bounding-box"
+  },
+  "position": {
+    "syntax": "static | relative | absolute | fixed | sticky"
+  },
+  "position-anchor": {
+    "syntax": "auto | <dashed-ident>"
+  },
+  "position-area": {
+    "syntax": "none | <position-area>"
+  },
+  "position-try-fallbacks": {
+    "syntax": "none | [ <position-area> | [ <dashed-ident> || [ flip-block || flip-inline || flip-start ] ] ]#"
+  },
+  "print-color-adjust": {
+    "syntax": "economy | exact"
+  },
+  "resize": {
+    "syntax": "none | both | horizontal | vertical | block | inline"
+  },
+  "right": {
+    "syntax": "auto | <length-percentage> | <anchor()> | <anchor-size()>"
+  },
+  "rotate": {
+    "syntax": "none | [ x | y | z | <number>{3} ]? && <angle>"
+  },
+  "row-gap": {
+    "syntax": "normal | <length-percentage>"
+  },
+  "scale": {
+    "syntax": "none | <number-percentage>{1,3}"
+  },
+  "scroll-behavior": {
+    "syntax": "smooth | auto"
+  },
+  "scroll-margin": {
+    "syntax": "[ <length> ]{1,4}"
+  },
+  "scroll-margin-block": {
+    "syntax": "[ <length> ]{1,2}"
+  },
+  "scroll-margin-block-end": {
+    "syntax": "<length>"
+  },
+  "scroll-margin-block-start": {
+    "syntax": "<length>"
+  },
+  "scroll-margin-bottom": {
+    "syntax": "<length>"
+  },
+  "scroll-margin-inline": {
+    "syntax": "[ <length> ]{1,2}"
+  },
+  "scroll-margin-inline-end": {
+    "syntax": "<length>"
+  },
+  "scroll-margin-inline-start": {
+    "syntax": "<length>"
+  },
+  "scroll-margin-left": {
+    "syntax": "<length>"
+  },
+  "scroll-margin-right": {
+    "syntax": "<length>"
+  },
+  "scroll-margin-top": {
+    "syntax": "<length>"
+  },
+  "scroll-padding": {
+    "syntax": "[ auto | <length-percentage [0,∞]> ]{1,4}"
+  },
+  "scroll-padding-block": {
+    "syntax": "[ auto | <length-percentage [0,∞]> ]{1,2}"
+  },
+  "scroll-padding-block-end": {
+    "syntax": "auto | <length-percentage [0,∞]>"
+  },
+  "scroll-padding-block-start": {
+    "syntax": "auto | <length-percentage [0,∞]>"
+  },
+  "scroll-padding-bottom": {
+    "syntax": "auto | <length-percentage [0,∞]>"
+  },
+  "scroll-padding-inline": {
+    "syntax": "[ auto | <length-percentage [0,∞]> ]{1,2}"
+  },
+  "scroll-padding-inline-end": {
+    "syntax": "auto | <length-percentage [0,∞]>"
+  },
+  "scroll-padding-inline-start": {
+    "syntax": "auto | <length-percentage [0,∞]>"
+  },
+  "scroll-padding-left": {
+    "syntax": "auto | <length-percentage [0,∞]>"
+  },
+  "scroll-padding-right": {
+    "syntax": "auto | <length-percentage [0,∞]>"
+  },
+  "scroll-padding-top": {
+    "syntax": "auto | <length-percentage [0,∞]>"
+  },
+  "scrollbar-color": {
+    "syntax": "auto | <color>{2}"
+  },
+  "scrollbar-width": {
+    "syntax": "auto | thin | none"
+  },
+  "stop-color": {
+    "syntax": "<color>"
+  },
+  "stroke": {
+    "syntax": "none | <color> | <url> [ none | <color> ]? | context-fill | context-stroke"
+  },
+  "stroke-opacity": {
+    "syntax": "<alpha-value>"
+  },
+  "tab-size": {
+    "syntax": "<number [0,∞]> | <length [0,∞]>"
+  },
+  "table-layout": {
+    "syntax": "auto | fixed"
+  },
+  "text-align": {
+    "syntax": "start | end | left | right | center | justify | match-parent"
+  },
+  "text-decoration": {
+    "syntax": "<'text-decoration-line'> || <'text-decoration-style'> || <'text-decoration-color'> || <'text-decoration-thickness'>"
+  },
+  "text-decoration-color": {
+    "syntax": "<color>"
+  },
+  "text-decoration-line": {
+    "syntax": "none | underline || line-through || overline || blink"
+  },
+  "text-decoration-style": {
+    "syntax": "solid | double | dotted | dashed | wavy"
+  },
+  "text-decoration-thickness": {
+    "syntax": "auto | from-font | <length-percentage>"
+  },
+  "text-indent": {
+    "syntax": "<length-percentage> && hanging? && each-line?"
+  },
+  "text-overflow": {
+    "syntax": "[ clip | ellipsis | <string> ]{1,2}"
+  },
+  "text-rendering": {
+    "syntax": "auto | optimizeSpeed | optimizeLegibility | geometricPrecision"
+  },
+  "text-shadow": {
+    "syntax": "none | [ <length>{2,3} && <color>? ]#"
+  },
+  "text-transform": {
+    "syntax": "none | [ capitalize | uppercase | lowercase ] || full-width || full-size-kana"
+  },
+  "text-underline-offset": {
+    "syntax": "auto | <length-percentage>"
+  },
+  "text-wrap": {
+    "syntax": "[ wrap | nowrap ] || [ auto | balance | pretty | stable ]"
+  },
+  "timeline-trigger-name": {
+    "syntax": "[ none | <dashed-ident> ]#"
+  },
+  "timeline-trigger-source": {
+    "syntax": "<single-animation-timeline>#"
+  },
+  "top": {
+    "syntax": "auto | <length-percentage> | <anchor()> | <anchor-size()>"
+  },
+  "touch-action": {
+    "syntax": "auto | none | manipulation | [ pan-left | pan-right | pan-x ] || [ pan-up | pan-down | pan-y ] || pinch-zoom"
+  },
+  "transform": {
+    "syntax": "none | <transform-list>"
+  },
+  "transform-box": {
+    "syntax": "content-box | border-box | fill-box | stroke-box | view-box"
+  },
+  "transform-origin": {
+    "syntax": "<position> <length>?"
+  },
+  "transform-style": {
+    "syntax": "flat | preserve-3d"
+  },
+  "transition": {
+    "syntax": "[ none | [ all | <custom-ident> ] || <time> || <easing-function> || <time> || [ allow-discrete | normal ] ]#"
+  },
+  "transition-delay": {
+    "syntax": "<time>#"
+  },
+  "transition-duration": {
+    "syntax": "<time [0s,∞]>#"
+  },
+  "transition-property": {
+    "syntax": "none | [ all | <custom-ident> ]#"
+  },
+  "transition-timing-function": {
+    "syntax": "<easing-function>#"
+  },
+  "translate": {
+    "syntax": "none | <length-percentage> [ <length-percentage> <length>? ]?"
+  },
+  "unicode-bidi": {
+    "syntax": "normal | embed | isolate | bidi-override | isolate-override | plaintext"
+  },
+  "user-select": {
+    "syntax": "auto | text | none | contain | all"
+  },
+  "vertical-align": {
+    "syntax": "baseline | sub | super | top | text-top | middle | bottom | text-bottom | <length-percentage>"
+  },
+  "visibility": {
+    "syntax": "visible | hidden | collapse"
+  },
+  "white-space": {
+    "syntax": "pre | pre-wrap | pre-line | normal | [ collapse | preserve | preserve-breaks | break-spaces ] || [ wrap | nowrap ]"
+  },
+  "width": {
+    "syntax": "auto | <length-percentage [0,∞]> | max-content | min-content | fit-content | fit-content( <length-percentage [0,∞]> ) | stretch | <anchor-size()> | calc-size( [ auto | any | min-content | max-content | <length-percentage> ] , <length-percentage> )"
+  },
+  "will-change": {
+    "syntax": "auto | [ scroll-position | contents | <custom-ident> ]#"
+  },
+  "word-break": {
+    "syntax": "normal | keep-all | break-all | break-word | auto-phrase"
+  },
+  "word-spacing": {
+    "syntax": "normal | <length>"
+  },
+  "word-wrap": {
+    "syntax": "anywhere | break-word | normal"
+  },
+  "z-index": {
+    "syntax": "auto | <integer>"
+  }
+}

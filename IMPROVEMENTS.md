@@ -354,6 +354,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vcsstools-css-color-parser](packages/vcsstools-css-color-parser) | @csstools/css-color-parser 4.2.8 and 4.0.2 | Parses component values without editing the source tree. Keeps numeric channels intact through formatting and serializes neutral OKLCH without NaN. | [Caller checks](scripts/testing-library-conformance#css-color-parsing), [measurements](packages/vcsstools-css-color-parser/bench/results) |
 | [vasamuzakjp-css-color](packages/vasamuzakjp-css-color) | @asamuzakjp/css-color 8.1.0 and 4.1.2 | Shares one VPM color engine across gradient entry points. Keeps currentColor available for inheritance and preserves subtraction signs in unresolved length arithmetic. | [Caller checks](scripts/testing-library-conformance#css-style-resolution), [measurements](packages/vasamuzakjp-css-color/bench/results) |
 | [vcsstools-css-syntax-patches-for-csstree](packages/vcsstools-css-syntax-patches-for-csstree) | @csstools/css-syntax-patches-for-csstree 1.1.17 and 1.1.0 | Adds relative color channels and modern display and sizing alternatives without duplicating CSS Tree’s unchanged rules. Rejects zero grid lines and negative gaps. | [Caller checks](scripts/testing-library-conformance#css-syntax-patches), [measurements](packages/vcsstools-css-syntax-patches-for-csstree/bench/results) |
+| [vmdn-data](packages/vmdn-data) | mdn-data 2.39.0 and 2.27.1 | Generates the three CSS Tree inputs from local CSS rules and VPM named colors. Tests check the grammar references, actual declarations and both VPM leaves together. | [Caller checks](scripts/testing-library-conformance#css-grammar-data), [measurements](packages/vmdn-data/bench/results) |
 | [vrequires-port](packages/vrequires-port) | requires-port 1.0.0 | Resolves URL port defaults with an explicit scheme table for the MSW cookie dependency. | [Caller checks](scripts/testing-library-conformance#requires-port), [measurements](packages/vrequires-port/bench/results) |
 | [vquerystringify](packages/vquerystringify) | querystringify 2.2.0 | Retains first-value query semantics and skips malformed fields independently in the url-parse caller. | [Caller checks](scripts/testing-library-conformance#querystringify), [measurements](packages/vquerystringify/bench/results) |
 | [vuniversalify](packages/vuniversalify) | universalify 2.0.1 | One receiver-preserving callback bridge for jsonfile and both installed adapter versions. | [Caller checks](scripts/testing-library-conformance#universalify), [measurements](packages/vuniversalify/bench/results) |
@@ -589,9 +590,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 260 Node runtime packages' public declarations compile
+recorded by the tests. All 261 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **364 packages**, including seven declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **365 packages**, including seven declaration-only packages and
 browser packages `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

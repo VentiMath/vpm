@@ -1,0 +1,536 @@
+{
+  "alpha-value": {
+    "syntax": "<number-percentage>"
+  },
+  "anchor()": {
+    "syntax": "anchor( <dashed-ident>? [ top | left | right | bottom | inside | outside | center | start | end | self-start | self-end | <percentage> ] [ , <length-percentage> ]? )"
+  },
+  "anchor-name": {
+    "syntax": "<dashed-ident>"
+  },
+  "anchor-size": {
+    "syntax": "width | height | block | inline | self-block | self-inline"
+  },
+  "anchor-size()": {
+    "syntax": "anchor-size( [ <dashed-ident> || <anchor-size> ]? [ , <length-percentage> ]? )"
+  },
+  "angle-percentage": {
+    "syntax": "<angle> | <percentage>"
+  },
+  "attachment": {
+    "syntax": "scroll | local | fixed"
+  },
+  "attr()": {
+    "syntax": "attr( <wq-name> [ , <string> ]? )"
+  },
+  "baseline-position": {
+    "syntax": "[ first | last ]? baseline"
+  },
+  "basic-shape-rect": {
+    "syntax": "[ auto | <length-percentage> ]{4}"
+  },
+  "bg-clip": {
+    "syntax": "<visual-box> | text"
+  },
+  "bg-image": {
+    "syntax": "none | <image>"
+  },
+  "bg-layer": {
+    "syntax": "<bg-image> || <attachment> || <repeat-style> || [ <bg-position> [ / <bg-size> ]? ] || [ <visual-box> || <bg-clip> ]"
+  },
+  "bg-position": {
+    "syntax": "<position> | [ [ left | right ] <length-percentage> && [ top | bottom ] ] | [ [ top | bottom ] <length-percentage> && [ left | right ] ]"
+  },
+  "bg-size": {
+    "syntax": "cover | contain | [ auto | <length-percentage [0,∞]> ]{1,2}"
+  },
+  "brightness()": {
+    "syntax": "brightness( <number-percentage>? )"
+  },
+  "calc-product": {
+    "syntax": "<calc-value> [ [ '*' | '/' ] <calc-value> ]*"
+  },
+  "calc-sum": {
+    "syntax": "<calc-product> [ [ '+' | '-' ] <calc-product> ]*"
+  },
+  "calc-value": {
+    "syntax": "<dimension> | <number> | <percentage> | ( <calc-sum> ) | pi | e"
+  },
+  "color": {
+    "syntax": "currentcolor | <color-base> | <system-color> | <light-dark()> | <color-mix()>"
+  },
+  "color-base": {
+    "syntax": "<hex-color> | <named-color> | transparent | <color()> | <color-mix()> | <rgb()> | <rgba()> | <hsl()> | <hsla()> | <hwb()> | <lab()> | <oklab()> | <lch()> | <oklch()>"
+  },
+  "color-interpolation-method": {
+    "syntax": "in [ <rectangular-color-space> | <polar-color-space> [ [ shorter | longer | increasing | decreasing ] hue ]? | <custom-color-space> ]"
+  },
+  "color-stop": {
+    "syntax": "<color> <length-percentage>{0,2}"
+  },
+  "color-stop-list": {
+    "syntax": "<color-stop> [ , <length-percentage> ]? , <color-stop>#"
+  },
+  "common-lig-values": {
+    "syntax": "common-ligatures | no-common-ligatures"
+  },
+  "compat-auto": {
+    "syntax": "checkbox | radio | push-button | square-button | button | listbox | menulist | meter | progress-bar | searchfield | textarea"
+  },
+  "compat-special": {
+    "syntax": "textfield | menulist-button"
+  },
+  "conic-gradient()": {
+    "syntax": "conic-gradient( [ [ from <angle> ]? [ at <position> ]? , ]? [ <color> <angle-percentage>{0,2} ]#{2,} )"
+  },
+  "container-name": {
+    "syntax": "<custom-ident>"
+  },
+  "container-query": {
+    "syntax": "[ not ]? ( <mf-plain> )"
+  },
+  "content-replacement": {
+    "syntax": "<image>"
+  },
+  "contextual-alt-values": {
+    "syntax": "contextual | no-contextual"
+  },
+  "contrast()": {
+    "syntax": "contrast( <number-percentage>? )"
+  },
+  "counter": {
+    "syntax": "counter( <custom-ident> [ , <custom-ident> ]? ) | counters( <custom-ident> , <string> [ , <custom-ident> ]? )"
+  },
+  "counter-style-name": {
+    "syntax": "<custom-ident>"
+  },
+  "cubic-bezier()": {
+    "syntax": "cubic-bezier( <number [0,1]> , <number> , <number [0,1]> , <number> )"
+  },
+  "cursor-predefined": {
+    "syntax": "auto | default | none | context-menu | help | pointer | progress | wait | cell | crosshair | text | vertical-text | alias | copy | move | no-drop | not-allowed | grab | grabbing | all-scroll | col-resize | row-resize | n-resize | e-resize | s-resize | w-resize | nw-resize | sw-resize | ne-resize | se-resize | ew-resize | ns-resize | nesw-resize | nwse-resize | zoom-in | zoom-out"
+  },
+  "custom-color-space": {
+    "syntax": "<dashed-ident>"
+  },
+  "custom-params": {
+    "syntax": "<dashed-ident> [ <number-percentage> | none ]+"
+  },
+  "dashndashdigit-ident": {
+    "syntax": "<ident-token>"
+  },
+  "discretionary-lig-values": {
+    "syntax": "discretionary-ligatures | no-discretionary-ligatures"
+  },
+  "display-box": {
+    "syntax": "none | contents"
+  },
+  "display-inside": {
+    "syntax": "flow | flow-root | table | flex | grid | ruby"
+  },
+  "display-internal": {
+    "syntax": "table-row-group | table-header-group | table-footer-group | table-row | table-cell | table-column-group | table-column | table-caption | ruby-base | ruby-text | ruby-base-container | ruby-text-container"
+  },
+  "display-legacy": {
+    "syntax": "inline-block | inline-flex | inline-table | inline-grid"
+  },
+  "display-listitem": {
+    "syntax": "list-item && <display-outside>? && [ flow | flow-root ]?"
+  },
+  "display-outside": {
+    "syntax": "block | inline | run-in"
+  },
+  "easing-function": {
+    "syntax": "ease | linear | ease-in | ease-out | ease-in-out | cubic-bezier( <number>#{4} ) | steps( <integer [1,∞]> [ , [ start | end | jump-both | jump-start | jump-end | jump-none ] ]? )"
+  },
+  "east-asian-variant-values": {
+    "syntax": "jis78 | jis83 | jis90 | jis04 | simplified | traditional"
+  },
+  "east-asian-width-values": {
+    "syntax": "full-width | proportional-width"
+  },
+  "ellipse()": {
+    "syntax": "ellipse( [ <length-percentage> | closest-side | farthest-side ]{0,2} [ at <position> ]? )"
+  },
+  "family-name": {
+    "syntax": "<string> | <custom-ident>+"
+  },
+  "filter-value-list": {
+    "syntax": "[ <url> | <brightness()> | <contrast()> | <saturate()> | <invert()> | <opacity()> | <sepia()> | <grayscale()> | blur( <length [0,∞]>? ) | hue-rotate( [ <angle> | <zero> ]? ) | drop-shadow( <color>? && <length>{2,3} ) ]+"
+  },
+  "final-bg-layer": {
+    "syntax": "<bg-image> || <attachment> || <repeat-style> || [ <bg-position> [ / <bg-size> ]? ] || [ <visual-box> || <bg-clip> ] || <color>"
+  },
+  "font-variant-css2": {
+    "syntax": "normal | small-caps"
+  },
+  "font-width-css3": {
+    "syntax": "ultra-condensed | extra-condensed | condensed | semi-condensed | normal | semi-expanded | expanded | extra-expanded | ultra-expanded"
+  },
+  "generic-complete": {
+    "syntax": "serif | sans-serif | monospace | cursive | fantasy | system-ui | ui-serif | ui-monospace | ui-sans-serif | ui-rounded | math | fangsong"
+  },
+  "generic-incomplete": {
+    "syntax": "emoji"
+  },
+  "geometry-box": {
+    "syntax": "<visual-box> | fill-box | stroke-box | view-box"
+  },
+  "gradient": {
+    "syntax": "<linear-gradient()> | <repeating-linear-gradient()> | <radial-gradient()> | <repeating-radial-gradient()> | <conic-gradient()> | <repeating-conic-gradient()>"
+  },
+  "grayscale()": {
+    "syntax": "grayscale( <number-percentage>? )"
+  },
+  "grid-line": {
+    "syntax": "auto | <custom-ident> | <integer> && <custom-ident>? | span && [ <integer> || <custom-ident> ]"
+  },
+  "historical-lig-values": {
+    "syntax": "historical-ligatures | no-historical-ligatures"
+  },
+  "hsl()": {
+    "syntax": "hsl( [ none | <number> | <angle> ] [ none | <number-percentage> ]{2} [ / [ none | <alpha-value> ] ]? | [ <angle> | <number> ] , <percentage> , <percentage> [ , <alpha-value> ]? )"
+  },
+  "hsla()": {
+    "syntax": "hsla( [ none | <number> | <angle> ] [ none | <number-percentage> ]{2} [ / [ none | <alpha-value> ] ]? | [ <angle> | <number> ] , <percentage> , <percentage> [ , <alpha-value> ]? )"
+  },
+  "hue": {
+    "syntax": "<angle> | <number>"
+  },
+  "hwb()": {
+    "syntax": "hwb( [ none | <number> | <angle> ] [ none | <number-percentage> ]{2} [ / [ none | <alpha-value> ] ]? )"
+  },
+  "image": {
+    "syntax": "<url> | <gradient>"
+  },
+  "image()": {
+    "syntax": "image( [ <url> | <string> ]? , <color> )"
+  },
+  "image-set()": {
+    "syntax": "image-set( [ [ <url> | <string> ] <resolution>? ]# )"
+  },
+  "inflexible-breadth": {
+    "syntax": "auto | min-content | max-content | <length-percentage [0,∞]>"
+  },
+  "invert()": {
+    "syntax": "invert( <number-percentage>? )"
+  },
+  "keyframes-name": {
+    "syntax": "<custom-ident> | <string>"
+  },
+  "lab()": {
+    "syntax": "lab( [ none | <number-percentage> ]{3} [ / [ none | <alpha-value> ] ]? )"
+  },
+  "lch()": {
+    "syntax": "lch( [ none | <number-percentage> ]{2} [ none | <number> | <angle> ] [ / [ none | <alpha-value> ] ]? )"
+  },
+  "leader()": {
+    "syntax": "leader( dotted | solid | space | <string> )"
+  },
+  "length-percentage": {
+    "syntax": "<length> | <percentage>"
+  },
+  "light-dark()": {
+    "syntax": "light-dark( <color> , <color> )"
+  },
+  "line-names": {
+    "syntax": "'[' <custom-ident>* ']'"
+  },
+  "line-style": {
+    "syntax": "none | hidden | solid | dotted | dashed | double | groove | ridge | inset | outset"
+  },
+  "line-width": {
+    "syntax": "thin | medium | thick | <length>"
+  },
+  "linear-gradient()": {
+    "syntax": "linear-gradient( [ [ [ <angle> | <zero> | to <side-or-corner> ] || <color-interpolation-method> ] , ]? <color-stop-list> )"
+  },
+  "matrix()": {
+    "syntax": "matrix( <number>#{6} )"
+  },
+  "matrix3d()": {
+    "syntax": "matrix3d( <number>#{16} )"
+  },
+  "media-feature": {
+    "syntax": "( [ <mf-plain> | <mf-boolean> | <mf-range> ] )"
+  },
+  "media-in-parens": {
+    "syntax": "<media-feature> | ( <media-feature> )"
+  },
+  "media-not": {
+    "syntax": "not ( <mf-plain> )"
+  },
+  "media-query-list": {
+    "syntax": "[ [ only | not ]? <ident> [ and ( <mf-plain> ) ]* | ( <mf-plain> ) ]#"
+  },
+  "mf-boolean": {
+    "syntax": "<ident>"
+  },
+  "mf-name": {
+    "syntax": "<ident>"
+  },
+  "mf-plain": {
+    "syntax": "<ident> : [ <dimension> | <number> | <ident> ]"
+  },
+  "mf-range": {
+    "syntax": "<ident> [ '>' | '<' | '=' ] '='? [ <dimension> | <number> ]"
+  },
+  "mf-value": {
+    "syntax": "<number> | <dimension> | <ident>"
+  },
+  "miterlimit": {
+    "syntax": "<number [1,∞]>"
+  },
+  "n-dimension": {
+    "syntax": "<dimension-token>"
+  },
+  "name": {
+    "syntax": "<custom-ident>"
+  },
+  "named-color": {
+    "syntax": "aliceblue | antiquewhite | aqua | aquamarine | azure | beige | bisque | black | blanchedalmond | blue | blueviolet | brown | burlywood | cadetblue | chartreuse | chocolate | coral | cornflowerblue | cornsilk | crimson | cyan | darkblue | darkcyan | darkgoldenrod | darkgray | darkgreen | darkgrey | darkkhaki | darkmagenta | darkolivegreen | darkorange | darkorchid | darkred | darksalmon | darkseagreen | darkslateblue | darkslategray | darkslategrey | darkturquoise | darkviolet | deeppink | deepskyblue | dimgray | dimgrey | dodgerblue | firebrick | floralwhite | forestgreen | fuchsia | gainsboro | ghostwhite | gold | goldenrod | gray | green | greenyellow | grey | honeydew | hotpink | indianred | indigo | ivory | khaki | lavender | lavenderblush | lawngreen | lemonchiffon | lightblue | lightcoral | lightcyan | lightgoldenrodyellow | lightgray | lightgreen | lightgrey | lightpink | lightsalmon | lightseagreen | lightskyblue | lightslategray | lightslategrey | lightsteelblue | lightyellow | lime | limegreen | linen | magenta | maroon | mediumaquamarine | mediumblue | mediumorchid | mediumpurple | mediumseagreen | mediumslateblue | mediumspringgreen | mediumturquoise | mediumvioletred | midnightblue | mintcream | mistyrose | moccasin | navajowhite | navy | oldlace | olive | olivedrab | orange | orangered | orchid | palegoldenrod | palegreen | paleturquoise | palevioletred | papayawhip | peachpuff | peru | pink | plum | powderblue | purple | rebeccapurple | red | rosybrown | royalblue | saddlebrown | salmon | sandybrown | seagreen | seashell | sienna | silver | skyblue | slateblue | slategray | slategrey | snow | springgreen | steelblue | tan | teal | thistle | tomato | turquoise | violet | wheat | white | whitesmoke | yellow | yellowgreen"
+  },
+  "ndash-dimension": {
+    "syntax": "<dimension-token>"
+  },
+  "ndashdigit-dimension": {
+    "syntax": "<dimension-token>"
+  },
+  "ndashdigit-ident": {
+    "syntax": "<ident-token>"
+  },
+  "number-percentage": {
+    "syntax": "<number> | <percentage>"
+  },
+  "numeric-figure-values": {
+    "syntax": "lining-nums | oldstyle-nums"
+  },
+  "numeric-fraction-values": {
+    "syntax": "diagonal-fractions | stacked-fractions"
+  },
+  "numeric-spacing-values": {
+    "syntax": "proportional-nums | tabular-nums"
+  },
+  "oklab()": {
+    "syntax": "oklab( [ none | <number-percentage> ]{3} [ / [ none | <alpha-value> ] ]? )"
+  },
+  "oklch()": {
+    "syntax": "oklch( [ none | <number-percentage> ]{2} [ none | <number> | <angle> ] [ / [ none | <alpha-value> ] ]? )"
+  },
+  "opacity()": {
+    "syntax": "opacity( <number-percentage>? )"
+  },
+  "overflow-position": {
+    "syntax": "safe | unsafe"
+  },
+  "paint()": {
+    "syntax": "paint( <custom-ident> [ , <declaration-value> ]? )"
+  },
+  "paint-box": {
+    "syntax": "<visual-box> | fill-box | stroke-box"
+  },
+  "path()": {
+    "syntax": "path( [ <'fill-rule'> , ]? <string> )"
+  },
+  "perspective()": {
+    "syntax": "perspective( <length> )"
+  },
+  "polar-color-space": {
+    "syntax": "hsl | hwb | lch | oklch"
+  },
+  "position": {
+    "syntax": "[ left | right | top | bottom | center | <length-percentage> ] | [ left | right | center | <length-percentage> ] [ top | bottom | center | <length-percentage> ] | [ left | right | center ] && [ top | bottom | center ] | [ [ left | right ] <length-percentage> ] && [ [ top | bottom ] <length-percentage> ]"
+  },
+  "predefined-rgb": {
+    "syntax": "srgb | srgb-linear | display-p3 | prophoto-rgb | a98-rgb | rec2020"
+  },
+  "predefined-rgb-params": {
+    "syntax": "<predefined-rgb> [ none | <number-percentage> ]{3}"
+  },
+  "pseudo-class-selector": {
+    "syntax": "':' [ <ident> | <function-token> <any-value>? ')' ]"
+  },
+  "pseudo-page": {
+    "syntax": ": [ first | left | right | blank ]"
+  },
+  "quote": {
+    "syntax": "open-quote | close-quote | no-open-quote | no-close-quote"
+  },
+  "radial-extent": {
+    "syntax": "closest-side | closest-corner | farthest-side | farthest-corner"
+  },
+  "radial-gradient()": {
+    "syntax": "radial-gradient( [ [ circle | ellipse | closest-side | closest-corner | farthest-side | farthest-corner | <length-percentage> ]{0,3} [ at <position> ]? , ]? <color-stop-list> )"
+  },
+  "rectangular-color-space": {
+    "syntax": "<predefined-rgb> | xyz | xyz-d50 | xyz-d65 | lab | oklab"
+  },
+  "repeat-style": {
+    "syntax": "repeat-x | repeat-y | [ repeat | no-repeat | space | round ]{1,2}"
+  },
+  "repeating-conic-gradient()": {
+    "syntax": "repeating-conic-gradient( [ [ from <angle> ]? [ at <position> ]? , ]? [ <color> <angle-percentage>{0,2} ]#{2,} )"
+  },
+  "repeating-linear-gradient()": {
+    "syntax": "repeating-linear-gradient( [ [ [ <angle> | <zero> | to <side-or-corner> ] || <color-interpolation-method> ] , ]? <color-stop-list> )"
+  },
+  "repeating-radial-gradient()": {
+    "syntax": "repeating-radial-gradient( [ [ circle | ellipse | closest-side | closest-corner | farthest-side | farthest-corner | <length-percentage> ]{0,3} [ at <position> ]? , ]? <color-stop-list> )"
+  },
+  "rgb()": {
+    "syntax": "rgb( [ none | <number-percentage> ]{3} [ / [ none | <alpha-value> ] ]? | [ <number>#{3} | <percentage>#{3} ] [ , <alpha-value> ]? )"
+  },
+  "rgba()": {
+    "syntax": "rgba( [ none | <number-percentage> ]{3} [ / [ none | <alpha-value> ] ]? | [ <number>#{3} | <percentage>#{3} ] [ , <alpha-value> ]? )"
+  },
+  "rotate()": {
+    "syntax": "rotate( <angle> | <zero> )"
+  },
+  "rotate3d()": {
+    "syntax": "rotate3d( <number>#{3} , <angle> )"
+  },
+  "rotateX()": {
+    "syntax": "rotateX( <angle> | <zero> )"
+  },
+  "rotateY()": {
+    "syntax": "rotateY( <angle> | <zero> )"
+  },
+  "rotateZ()": {
+    "syntax": "rotateZ( <angle> | <zero> )"
+  },
+  "rounding-strategy": {
+    "syntax": "nearest | up | down | to-zero"
+  },
+  "saturate()": {
+    "syntax": "saturate( <number-percentage>? )"
+  },
+  "scale()": {
+    "syntax": "scale( <number-percentage>#{1,2} )"
+  },
+  "scale3d()": {
+    "syntax": "scale3d( <number-percentage>#{3} )"
+  },
+  "scaleX()": {
+    "syntax": "scaleX( <number-percentage> )"
+  },
+  "scaleY()": {
+    "syntax": "scaleY( <number-percentage> )"
+  },
+  "scaleZ()": {
+    "syntax": "scaleZ( <number-percentage> )"
+  },
+  "scroll()": {
+    "syntax": "scroll( [ root | nearest | self ]? [ x | y | block | inline ]? )"
+  },
+  "scroll-state-query": {
+    "syntax": "( <mf-plain> )"
+  },
+  "selector-list": {
+    "syntax": "<complex-selector>#"
+  },
+  "self-position": {
+    "syntax": "start | end | center | flex-start | flex-end | self-start | self-end"
+  },
+  "sepia()": {
+    "syntax": "sepia( <number-percentage>? )"
+  },
+  "side-or-corner": {
+    "syntax": "[ left | right ] || [ top | bottom ]"
+  },
+  "signed-integer": {
+    "syntax": "<integer>"
+  },
+  "signless-integer": {
+    "syntax": "<integer [0,∞]>"
+  },
+  "single-animation-direction": {
+    "syntax": "normal | reverse | alternate | alternate-reverse"
+  },
+  "single-animation-fill-mode": {
+    "syntax": "both | none | forwards | backwards"
+  },
+  "single-animation-play-state": {
+    "syntax": "running | paused"
+  },
+  "single-animation-timeline": {
+    "syntax": "auto | none | <dashed-ident> | <scroll()> | <view()>"
+  },
+  "skew()": {
+    "syntax": "skew( [ <zero> | <angle> ]#{1,2} )"
+  },
+  "skewX()": {
+    "syntax": "skewX( <angle> | <zero> )"
+  },
+  "skewY()": {
+    "syntax": "skewY( <angle> | <zero> )"
+  },
+  "style-feature": {
+    "syntax": "<declaration> | <custom-property-name>"
+  },
+  "subclass-selector": {
+    "syntax": "<id-selector> | '.' <ident> | <pseudo-class-selector> | '[' <any-value> ']'"
+  },
+  "supports-condition": {
+    "syntax": "not? [ ( <declaration> ) | <supports-selector-fn> ]"
+  },
+  "supports-selector-fn": {
+    "syntax": "selector( <complex-selector> )"
+  },
+  "symbols()": {
+    "syntax": "symbols( [ cyclic | numeric | alphabetic | symbolic | fixed ]? [ <string> | <image> ]+ )"
+  },
+  "system-color": {
+    "syntax": "accentcolor | accentcolortext | activetext | buttonborder | buttonface | buttontext | canvas | canvastext | field | fieldtext | graytext | highlight | highlighttext | linktext | mark | marktext | selecteditem | selecteditemtext | visitedtext"
+  },
+  "system-family-name": {
+    "syntax": "<family-name>"
+  },
+  "target": {
+    "syntax": "target-text( <url> )"
+  },
+  "timeline-range-name": {
+    "syntax": "contain | cover | entry | exit | entry-crossing | exit-crossing"
+  },
+  "track-breadth": {
+    "syntax": "<inflexible-breadth> | <flex [0,∞]>"
+  },
+  "track-repeat": {
+    "syntax": "repeat( [ <integer [1,∞]> | auto-fill | auto-fit ] , [ <line-names>? <track-size> ]+ <line-names>? )"
+  },
+  "track-size": {
+    "syntax": "<track-breadth> | minmax( <inflexible-breadth> , <track-breadth> ) | fit-content( <length-percentage [0,∞]> )"
+  },
+  "transform-function": {
+    "syntax": "<translate()> | <translateX()> | <translateY()> | <translateZ()> | <perspective()> | <translate3d()> | <scale()> | <scaleX()> | <scaleY()> | <scaleZ()> | <scale3d()> | <skew()> | <rotate()> | <rotateX()> | <rotateY()> | <rotateZ()> | <skewX()> | <skewY()> | <rotate3d()> | <matrix()> | <matrix3d()>"
+  },
+  "transform-list": {
+    "syntax": "<transform-function>+"
+  },
+  "translate()": {
+    "syntax": "translate( <length-percentage> [ , <length-percentage> ]? )"
+  },
+  "translate3d()": {
+    "syntax": "translate3d( <length-percentage> , <length-percentage> , <length> )"
+  },
+  "translateX()": {
+    "syntax": "translateX( <length-percentage> )"
+  },
+  "translateY()": {
+    "syntax": "translateY( <length-percentage> )"
+  },
+  "translateZ()": {
+    "syntax": "translateZ( <length> )"
+  },
+  "type-selector": {
+    "syntax": "<wq-name> | '*'"
+  },
+  "view()": {
+    "syntax": "view( [ x | y | block | inline ]? [ auto | <length-percentage> ]{0,2} )"
+  },
+  "visual-box": {
+    "syntax": "content-box | padding-box | border-box"
+  },
+  "wq-name": {
+    "syntax": "<ident>"
+  }
+}

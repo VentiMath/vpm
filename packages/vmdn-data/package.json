@@ -1,0 +1,59 @@
+{
+  "name": "vmdn-data",
+  "version": "2.39.0",
+  "description": "CSS property, syntax and at-rule records for CSS Tree",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json",
+    "./css/at-rules.json": {
+      "types": "./css/at-rules.d.cts",
+      "default": "./css/at-rules.json"
+    },
+    "./css/properties.json": {
+      "types": "./css/properties.d.cts",
+      "default": "./css/properties.json"
+    },
+    "./css/syntaxes.json": {
+      "types": "./css/syntaxes.d.cts",
+      "default": "./css/syntaxes.json"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "index.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md",
+    "css/at-rules.json",
+    "css/properties.json",
+    "css/syntaxes.json",
+    "css/properties.d.cts",
+    "css/at-rules.d.cts",
+    "css/syntaxes.d.cts"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vmdn-data"
+  }
+}

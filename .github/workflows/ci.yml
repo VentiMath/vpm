@@ -332,6 +332,11 @@ jobs:
           node --test packages/vcsstools-css-syntax-patches-for-csstree/test/*.test.cjs
           node scripts/testing-library-conformance/syntax-patches-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vcsstools-css-syntax-patches-for-csstree scripts/testing-library-conformance/syntax-patches-contract.cjs
+      - name: CSS grammar data for jsdom on node
+        run: |
+          node --test packages/vmdn-data/test/*.test.cjs
+          node scripts/testing-library-conformance/mdn-data-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vmdn-data scripts/testing-library-conformance/mdn-data-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2074,6 +2079,10 @@ jobs:
           npm --prefix scripts/testing-library-conformance/css-grammar ci --ignore-scripts --no-audit --no-fund
           bun test packages/vcsstools-css-syntax-patches-for-csstree/test/*.test.cjs
           bun scripts/testing-library-conformance/syntax-patches-contract.cjs
+      - name: CSS grammar data for jsdom on bun
+        run: |
+          bun test packages/vmdn-data/test/*.test.cjs
+          bun scripts/testing-library-conformance/mdn-data-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs
