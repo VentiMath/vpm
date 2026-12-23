@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vtesting-library-react": ["vtesting-library-dom"],
     "vopen-draft-logger": ["vis-node-process", "voutvariant"],
     "vtesting-library-dom": ["vdom-accessibility-api", "varia-query"],
     "vtough-cookie": ["vtldts"],
@@ -100,7 +101,10 @@ try {
         : [...meta.files, "package.json"]
       ).sort(),
     );
-    const expected = {};
+    const expected =
+      entry === "vtesting-library-react"
+        ? { react: "^19.3.0", "react-dom": "^19.3.0" }
+        : {};
     for (const dep of edges[entry] ?? []) {
       expected[dep] = require(
         path.join(path.dirname(folder), dep, "package.json"),
@@ -116,6 +120,25 @@ try {
     );
     dependencies[entry] = "file:../" + pack.filename;
     console.log(entry, pack.size, "bytes");
+  }
+  if (name === "vtesting-library-react") {
+    // Supply React and its types as consumer peers from the pinned fixture.
+    // Repack locally so the install stays offline and never loads workspace peers.
+    for (const peer of [
+      "react",
+      "react-dom",
+      "scheduler",
+      "@types/react",
+      "@types/react-dom",
+      "csstype",
+    ]) {
+      const dir = path.join(__dirname, "react-control/node_modules", peer);
+      const [pack] = JSON.parse(
+        run("npm", ["pack", "--json", "--ignore-scripts", dir]),
+      );
+      assert.equal(pack.name, peer);
+      dependencies[peer] = "file:../" + pack.filename;
+    }
   }
   for (const manager of ["npm", "bun"]) {
     const dir = path.join(scratch, manager);

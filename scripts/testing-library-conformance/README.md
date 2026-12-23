@@ -1130,3 +1130,29 @@ node scripts/testing-library-conformance/leaf-archives.cjs vopen-draft-logger sc
 ```
 
 [Package](../../packages/vopen-draft-logger) · [Measurements](../../packages/vopen-draft-logger/bench/results)
+
+## React component tests
+
+At `19b3f70f`, the 223 site test files importing @testing-library/react
+passed all 2,130 tests with the installed 16.3.2 and again with both VPM
+adapters. The isolated comparison used React 19.3.1, jsdom 27.4 and Bun
+1.4.4, one file per process with three running at a time. A temporary
+import mapping counted 1,962 render calls and 254 renderHook calls.
+The site also type-checked with the VPM declarations. This was a local
+consumer comparison. No application dependencies were changed.
+
+The committed fixture compares 16.3.2 and 16.3.3 with VPM under Node and
+Bun. It covers controlled edits, focus and pointer events, query binding,
+hook updates, effects, hydration, async queries and strict mode. Additional
+checks exercise stale handles, ownership, exception cleanup and overlapping
+waits. The benchmarks compare the installed 16.3.2 to the VPM stack in
+separate processes with the same React, React DOM and jsdom versions.
+
+```sh
+npm --prefix scripts/testing-library-conformance/react-control ci --ignore-scripts --no-audit --no-fund
+node scripts/testing-library-conformance/testing-library-react-contract.cjs
+bun scripts/testing-library-conformance/testing-library-react-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vtesting-library-react scripts/testing-library-conformance/testing-library-react-contract.cjs
+```
+
+[Package](../../packages/vtesting-library-react) · [Measurements](../../packages/vtesting-library-react/bench/results)

@@ -1,0 +1,68 @@
+{
+  "name": "vtesting-library-react",
+  "version": "16.3.3",
+  "description": "React 19 component and hook tests with VPM DOM queries",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json",
+    "./pure": {
+      "import": {
+        "types": "./pure.d.mts",
+        "default": "./pure.mjs"
+      },
+      "require": {
+        "types": "./pure.d.cts",
+        "default": "./pure.cjs"
+      }
+    }
+  },
+  "sideEffects": [
+    "./index.cjs",
+    "./index.mjs"
+  ],
+  "files": [
+    "index.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md",
+    "pure.cjs",
+    "pure.mjs",
+    "pure.d.cts",
+    "pure.d.mts"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vtesting-library-react"
+  },
+  "dependencies": {
+    "vtesting-library-dom": "10.4.2"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "vpm": {
+    "platform": "browser"
+  }
+}

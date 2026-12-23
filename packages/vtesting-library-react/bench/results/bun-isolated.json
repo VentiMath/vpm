@@ -1,0 +1,1598 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-23T21:17:09.745Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/testing-library-conformance/react-control/package-lock.json": "f50a847b8ecc0d02b334428198a0df03d32526c1fd17994eeb820050639f4b49",
+    "../../scripts/testing-library-conformance/react-fixture.cjs": "14d1e60022eab1821d7252703ba4d555c6cab256bcbd431b52fe4b1a907fceb8",
+    "../vtesting-library-dom/async.cjs": "135381cd763d1732358ba49de5ceee6e4c98382937305ccb80bd1bf87736aeb3",
+    "../vtesting-library-dom/events.cjs": "daed2eb6b1bc9d9c59972bf6ff9d13b917d3ab7836114e9def9cf56f2c4da0f7",
+    "../vtesting-library-dom/index.cjs": "406f5a143c33c0ff1951a24352f18cf686eabce66aa3074114c7101673b7b587",
+    "../vtesting-library-dom/queries.cjs": "c3acb476d0b1642320b89ca6859d39a5a7aaa5f70bc11005e8ec1c2e7c99fbdc",
+    "PROVENANCE.json": "29ad52e452ce61efdec3b6022a0cd3cd95e20064338aecf1cff30f57e2d19e06",
+    "bench/compare.cjs": "f3cbc91874d86f9c5a44471dfd99fac4c1f4ccf658fb94415f0fb29a5ca800b8",
+    "index.cjs": "b466b05dfd4299ab37a923c2e4ea0001690b579e689c2339ad0e7e700325034b",
+    "package.json": "12f7e2bfd401494b8b834652548925b7f4bdec195e735201fd97bb37a7c4c18f",
+    "pure.cjs": "3bfd93314c0e8b72a05e7689d5de3e306dadb71f4ed9da7d9539bec443dc18f8"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 88747,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Mount, query, clean up",
+            "iterations": 94,
+            "samples": [
+              90811.61702127663,
+              143503.1063829785,
+              82980.05319148915,
+              85702.56382978657,
+              119358.15957446885,
+              157363.46808510707,
+              95027.92553191521,
+              97227.39361702098,
+              107998.22340425543,
+              152179.52127659493,
+              104157.79787234064,
+              99039.01063829777
+            ]
+          },
+          {
+            "case": "Rerender retained input",
+            "iterations": 640,
+            "samples": [
+              16357.485937500014,
+              13580.07812499995,
+              16335.220312499921,
+              14089.387499999973,
+              13475.58593749998,
+              30203.320312500106,
+              13870.051562499875,
+              16222.13593749997,
+              13797.460937500005,
+              13727.278125000095,
+              13765.754687500119,
+              16516.34062499987
+            ]
+          },
+          {
+            "case": "Hook lifecycle",
+            "iterations": 157,
+            "samples": [
+              72888.53503184768,
+              66373.93630573315,
+              77614.38216560608,
+              89794.84713375743,
+              61982.745222930294,
+              67887.73885350305,
+              131000.52866241982,
+              69095.28025477672,
+              69062.6305732494,
+              105379.24203821788,
+              61526.53503184723,
+              57234.60509554113
+            ]
+          },
+          {
+            "case": "React change event",
+            "iterations": 427,
+            "samples": [
+              19951.21077283355,
+              23915.98360655688,
+              20032.0070257609,
+              19087.042154566236,
+              17976.091334894358,
+              18754.683840749625,
+              18966.43325526927,
+              18644.124121779914,
+              22830.40749414505,
+              19961.45667447285,
+              19369.730679157285,
+              19625.292740047094
+            ]
+          }
+        ],
+        "checksum": 26080
+      },
+      "vpm": {
+        "pid": 88888,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Mount, query, clean up",
+            "iterations": 94,
+            "samples": [
+              95051.41489361669,
+              120341.308510638,
+              72219.41489361729,
+              67291.67021276613,
+              91110.37234042535,
+              145442.81914893622,
+              78908.24468085098,
+              75607.27659574454,
+              76008.42553191545,
+              133060.7234042551,
+              179412.68085106465,
+              88596.18085106368
+            ]
+          },
+          {
+            "case": "Rerender retained input",
+            "iterations": 640,
+            "samples": [
+              9738.085937500075,
+              9409.115625000019,
+              9313.998437500004,
+              12990.950000000012,
+              9132.096874999896,
+              9396.679687499975,
+              9128.190624999988,
+              9033.984374999982,
+              9501.953125000106,
+              8945.573437500087,
+              9233.398437500106,
+              11574.023437499825
+            ]
+          },
+          {
+            "case": "Hook lifecycle",
+            "iterations": 157,
+            "samples": [
+              62807.8598726119,
+              62860.40127388565,
+              108565.01910827961,
+              55194.00636942711,
+              60704.61783439555,
+              76342.62420382131,
+              113355.09554140111,
+              58471.60509554113,
+              56993.63057324755,
+              88765.38853503157,
+              55480.095541402,
+              55090.76433121125
+            ]
+          },
+          {
+            "case": "React change event",
+            "iterations": 427,
+            "samples": [
+              27310.304449648556,
+              19801.032786885098,
+              19139.831381733155,
+              17677.00936768181,
+              17858.606557376817,
+              18070.939110070685,
+              23773.906323185125,
+              18524.39578454321,
+              20599.72599531605,
+              17949.550351288515,
+              16908.66510538595,
+              18101.288056206307
+            ]
+          }
+        ],
+        "checksum": 17504
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 88952,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Mount, query, clean up",
+            "iterations": 128,
+            "samples": [
+              80131.83593749984,
+              80042.64062500033,
+              120478.5156249999,
+              101629.56250000032,
+              69171.87500000032,
+              109376.9531249995,
+              120244.1406250001,
+              78421.22656249994,
+              74680.66406249996,
+              106222.32812499988,
+              66693.67968749996,
+              72133.14062499965
+            ]
+          },
+          {
+            "case": "Rerender retained input",
+            "iterations": 998,
+            "samples": [
+              9340.640280561114,
+              9669.213426853772,
+              8966.349699398861,
+              8534.944889779563,
+              10757.72344689382,
+              9757.723446893888,
+              10554.399799599274,
+              9206.120240481005,
+              9292.459919839655,
+              11857.29759519047,
+              11192.009018036068,
+              9853.247494989948
+            ]
+          },
+          {
+            "case": "Hook lifecycle",
+            "iterations": 94,
+            "samples": [
+              65096.19148936208,
+              57268.61702127755,
+              51940.159574467136,
+              70394.49999999857,
+              76670.21276595858,
+              171701.6808510636,
+              70053.62765957255,
+              107966.30851063796,
+              106718.08510638351,
+              58001.32978723429,
+              126369.6808510647,
+              53127.212765957665
+            ]
+          },
+          {
+            "case": "React change event",
+            "iterations": 561,
+            "samples": [
+              20602.420677361624,
+              18214.126559714976,
+              16443.55258467021,
+              18627.67379679157,
+              16423.573975044324,
+              21389.260249554547,
+              17295.158645276497,
+              16438.873440285042,
+              17650.549019607704,
+              16973.557932264168,
+              20859.105169340648,
+              17258.689839572267
+            ]
+          }
+        ],
+        "checksum": 29088
+      },
+      "upstream": {
+        "pid": 88980,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Mount, query, clean up",
+            "iterations": 128,
+            "samples": [
+              123684.89843749985,
+              87831.70312499955,
+              74654.62499999997,
+              127665.36718749943,
+              109031.90624999936,
+              95339.8437500006,
+              137225.26562500015,
+              129428.3828124998,
+              98609.37499999967,
+              126790.68749999978,
+              78100.58593750035,
+              79752.60937500028
+            ]
+          },
+          {
+            "case": "Rerender retained input",
+            "iterations": 998,
+            "samples": [
+              16513.65230460925,
+              13959.960921843713,
+              13816.091182364718,
+              16014.153306613223,
+              13653.139278557172,
+              13527.972945891743,
+              14149.215430861686,
+              14320.015030060136,
+              14009.519038076136,
+              15674.34869739482,
+              14065.422845691362,
+              13647.795591182357
+            ]
+          },
+          {
+            "case": "Hook lifecycle",
+            "iterations": 94,
+            "samples": [
+              52037.23404255509,
+              59674.6489361715,
+              92760.19148936204,
+              139194.148936169,
+              64798.765957445845,
+              66655.13829787105,
+              64131.648936168815,
+              57270.38297872473,
+              129624.1170212765,
+              61598.85106383124,
+              59785.904255320136,
+              59012.4042553198
+            ]
+          },
+          {
+            "case": "React change event",
+            "iterations": 561,
+            "samples": [
+              23862.29946524045,
+              21527.926916220888,
+              18034.684491978507,
+              18828.506238859485,
+              18781.194295899968,
+              18100.267379679226,
+              24985.442067736018,
+              18810.01247771814,
+              18030.005347593742,
+              17955.509803921344,
+              18559.639928699,
+              21956.550802139278
+            ]
+          }
+        ],
+        "checksum": 15520
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 89024,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Mount, query, clean up",
+            "iterations": 106,
+            "samples": [
+              94527.12264150956,
+              145886.7924528307,
+              78071.93396226407,
+              75128.53773584886,
+              173932.38679245263,
+              110155.66037735881,
+              92769.26415094308,
+              85448.89622641531,
+              180204.40566037648,
+              96694.96226415031,
+              90605.3490566034,
+              145821.15094339623
+            ]
+          },
+          {
+            "case": "Rerender retained input",
+            "iterations": 645,
+            "samples": [
+              13920.993798449517,
+              15182.751937984467,
+              14060.142635658962,
+              13230.813953488496,
+              13238.500775193903,
+              13949.418604651039,
+              15863.631007751903,
+              14042.506976744166,
+              13608.655813953566,
+              14079.198449612282,
+              16441.0852713177,
+              12707.429457364296
+            ]
+          },
+          {
+            "case": "Hook lifecycle",
+            "iterations": 85,
+            "samples": [
+              61846.08235294303,
+              131427.45882353076,
+              62424.999999998094,
+              58356.858823529314,
+              55990.19999999922,
+              57180.38823529241,
+              60890.68235294101,
+              122917.64705882195,
+              160584.79999999903,
+              68542.64705882409,
+              68175.00000000055,
+              64288.71764705946
+            ]
+          },
+          {
+            "case": "React change event",
+            "iterations": 513,
+            "samples": [
+              19975.795321637575,
+              24087.801169590824,
+              19286.30604288495,
+              18787.849902534243,
+              17604.937621832174,
+              21458.333333333456,
+              18302.795321637797,
+              23255.440545809113,
+              18177.144249512712,
+              18993.25730994162,
+              18461.175438596558,
+              18948.666666666544
+            ]
+          }
+        ],
+        "checksum": 25760
+      },
+      "vpm": {
+        "pid": 89159,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Mount, query, clean up",
+            "iterations": 106,
+            "samples": [
+              125518.47169811321,
+              70270.44339622642,
+              64420.20754716953,
+              86920.59433962291,
+              125791.66981132061,
+              71598.66037735883,
+              65926.88679245277,
+              90997.64150943415,
+              138064.0754716976,
+              82743.32075471725,
+              93099.44339622582,
+              128838.83018867948
+            ]
+          },
+          {
+            "case": "Rerender retained input",
+            "iterations": 645,
+            "samples": [
+              9145.026356589178,
+              9343.798449612392,
+              9328.682170542541,
+              9455.103875968918,
+              9815.116279069716,
+              9702.778294573618,
+              12695.089922480533,
+              9064.793798449691,
+              8354.844961240286,
+              9152.778294573667,
+              8539.27751937985,
+              9478.29457364348
+            ]
+          },
+          {
+            "case": "Hook lifecycle",
+            "iterations": 85,
+            "samples": [
+              63601.96470588348,
+              62295.09411764678,
+              99098.03529411714,
+              164970.09411764605,
+              61975.97647058983,
+              63258.32941176539,
+              58792.647058822586,
+              60573.52941176545,
+              59783.823529412126,
+              119946.08235294008,
+              64435.78823529392,
+              52483.341176470916
+            ]
+          },
+          {
+            "case": "React change event",
+            "iterations": 513,
+            "samples": [
+              24687.052631578885,
+              19393.680311890737,
+              18760.4775828461,
+              18251.218323586807,
+              17012.18323586772,
+              17873.619883040963,
+              24049.382066276696,
+              16643.923976608123,
+              18736.678362572784,
+              17155.78167641309,
+              17190.384015594555,
+              20780.865497075967
+            ]
+          }
+        ],
+        "checksum": 17312
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 89226,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Mount, query, clean up",
+            "iterations": 113,
+            "samples": [
+              100823.38053097327,
+              113909.29203539841,
+              66771.3893805309,
+              76976.40707964591,
+              150135.3274336286,
+              80150.07964601675,
+              74855.82300884958,
+              73121.30973451305,
+              151239.68141592963,
+              79152.29203539823,
+              74983.03539822985,
+              111018.80530973438
+            ]
+          },
+          {
+            "case": "Rerender retained input",
+            "iterations": 1036,
+            "samples": [
+              9552.80694980694,
+              9128.94111969112,
+              11192.326254826221,
+              9665.138996138934,
+              9190.356177606176,
+              8490.42760617767,
+              9892.172779922774,
+              10678.933397683351,
+              9612.371621621674,
+              9352.517374517382,
+              9502.212355212352,
+              9371.541505791547
+            ]
+          },
+          {
+            "case": "Hook lifecycle",
+            "iterations": 188,
+            "samples": [
+              59339.53723404271,
+              85953.23404255217,
+              56261.96808510543,
+              83589.7606382973,
+              98719.41489361713,
+              60299.867021277074,
+              82150.70744680926,
+              54758.8617021277,
+              53629.872340425354,
+              117293.43617021259,
+              64720.74468085116,
+              56575.797872340525
+            ]
+          },
+          {
+            "case": "React change event",
+            "iterations": 520,
+            "samples": [
+              18317.467307692295,
+              18212.65961538468,
+              17848.15576923069,
+              21122.436538461916,
+              16254.726923076883,
+              17401.361538461602,
+              17592.70769230782,
+              17668.109615384798,
+              20840.70576923103,
+              16573.959615384672,
+              16576.040384615433,
+              16956.89038461541
+            ]
+          }
+        ],
+        "checksum": 27556
+      },
+      "upstream": {
+        "pid": 89249,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Mount, query, clean up",
+            "iterations": 113,
+            "samples": [
+              81874.99999999936,
+              84099.18584070772,
+              165475.66371681434,
+              91113.56637168156,
+              86166.30088495609,
+              115937.69026548663,
+              140105.82300884943,
+              90532.82300885009,
+              91115.41592920403,
+              125884.5840707966,
+              80268.80530973463,
+              81705.38053097347
+            ]
+          },
+          {
+            "case": "Rerender retained input",
+            "iterations": 1036,
+            "samples": [
+              14582.48841698837,
+              14140.967181467167,
+              16006.112934362884,
+              14166.666988416942,
+              13940.275096525129,
+              15744.007722007715,
+              14178.369691119728,
+              14274.533783783765,
+              15084.298262548284,
+              15003.699806949759,
+              14501.487451737474,
+              16453.82915057912
+            ]
+          },
+          {
+            "case": "Hook lifecycle",
+            "iterations": 188,
+            "samples": [
+              62606.382978723304,
+              90976.06382978692,
+              57107.0478723399,
+              85786.3457446809,
+              91925.75531914798,
+              64410.68085106304,
+              82965.42553191533,
+              55934.39361702133,
+              55490.0265957449,
+              112420.87765957454,
+              64723.40425531978,
+              63255.9840425524
+            ]
+          },
+          {
+            "case": "React change event",
+            "iterations": 520,
+            "samples": [
+              18619.951923076664,
+              17839.423076922965,
+              17947.917307692216,
+              17539.263461538194,
+              17930.928846153794,
+              22866.505769230538,
+              18437.25961538474,
+              18015.144230769063,
+              17863.861538461813,
+              16963.301923076942,
+              17084.69615384598,
+              20490.54615384613
+            ]
+          }
+        ],
+        "checksum": 15328
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 89387,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Mount, query, clean up",
+            "iterations": 108,
+            "samples": [
+              77772.75925925962,
+              79175.54629629661,
+              97088.73148148168,
+              137899.305555555,
+              86945.60185185196,
+              81090.27777777765,
+              140427.083333333,
+              103598.7685185186,
+              87248.45370370342,
+              86432.10185185156,
+              131365.36111111104,
+              76858.40740740729
+            ]
+          },
+          {
+            "case": "Rerender retained input",
+            "iterations": 586,
+            "samples": [
+              15204.209897610945,
+              13799.488054607511,
+              14518.414675767915,
+              16545.933447098992,
+              14905.290102389123,
+              14691.339590443795,
+              14461.320819112625,
+              13402.94368600694,
+              14514.64846416382,
+              16622.65358361768,
+              14395.336177474539,
+              14004.551194539314
+            ]
+          },
+          {
+            "case": "Hook lifecycle",
+            "iterations": 160,
+            "samples": [
+              57696.61249999985,
+              142433.5937500004,
+              66380.20624999967,
+              62509.37500000049,
+              95645.31249999959,
+              57682.81249999916,
+              55387.75625000056,
+              87272.65624999916,
+              90353.65000000013,
+              61054.68750000114,
+              59491.66249999961,
+              88320.83750000094
+            ]
+          },
+          {
+            "case": "React change event",
+            "iterations": 496,
+            "samples": [
+              20631.721774193575,
+              19280.4939516127,
+              19429.602822580797,
+              18133.316532257944,
+              24348.453629032414,
+              20699.260080644974,
+              18707.997983871257,
+              17861.64314516129,
+              18317.709677419203,
+              19324.1754032258,
+              24611.054435483893,
+              19130.377016128732
+            ]
+          }
+        ],
+        "checksum": 26720
+      },
+      "vpm": {
+        "pid": 89450,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Mount, query, clean up",
+            "iterations": 108,
+            "samples": [
+              140377.3148148149,
+              82336.42592592597,
+              77352.62037037092,
+              131552.86111111133,
+              116649.30555555539,
+              91440.20370370366,
+              84334.11111111182,
+              162506.55555555542,
+              92745.75925925888,
+              80764.65740740727,
+              128376.54629629574,
+              82076.00000000071
+            ]
+          },
+          {
+            "case": "Rerender retained input",
+            "iterations": 586,
+            "samples": [
+              13789.035836177482,
+              14167.165529010257,
+              13687.856655290057,
+              13107.580204778238,
+              16112.201365187833,
+              13734.215017064744,
+              12982.295221842976,
+              12977.034129692896,
+              14175.981228669014,
+              17053.754266211672,
+              14277.232081911205,
+              13287.25767918091
+            ]
+          },
+          {
+            "case": "Hook lifecycle",
+            "iterations": 160,
+            "samples": [
+              82195.31249999932,
+              115045.5687499999,
+              65401.562500001375,
+              62880.468749999345,
+              92245.04999999965,
+              52927.34374999952,
+              52933.593749999374,
+              119763.79999999977,
+              67128.64375000009,
+              59688.799999999275,
+              96352.08750000004,
+              55659.11249999971
+            ]
+          },
+          {
+            "case": "React change event",
+            "iterations": 496,
+            "samples": [
+              18889.701612902943,
+              23153.393145161404,
+              19601.647177419254,
+              18175.23387096745,
+              19156.838709677464,
+              18168.42943548357,
+              18615.002016128947,
+              21980.93145161298,
+              19424.981854838607,
+              17642.893145161193,
+              17014.61693548413,
+              18798.217741935594
+            ]
+          }
+        ],
+        "checksum": 15968
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 89535,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Mount, query, clean up",
+            "iterations": 87,
+            "samples": [
+              98813.21839080442,
+              84320.87356321835,
+              166935.82758620684,
+              90441.09195402316,
+              83966.95402298954,
+              82071.36781609226,
+              175010.05747126538,
+              92159.48275862074,
+              83670.01149425223,
+              88927.20689655186,
+              98867.81609195517,
+              162672.4137931038
+            ]
+          },
+          {
+            "case": "Rerender retained input",
+            "iterations": 326,
+            "samples": [
+              15063.776073619687,
+              14712.168711656344,
+              14122.953987729896,
+              13364.647239263984,
+              14164.239263803902,
+              20492.585889570768,
+              13371.549079754792,
+              13934.56134969341,
+              13134.460122699398,
+              14902.098159509089,
+              15087.935582822172,
+              13686.861963190444
+            ]
+          },
+          {
+            "case": "Hook lifecycle",
+            "iterations": 142,
+            "samples": [
+              127914.32394366163,
+              67934.27464788718,
+              97671.36619718297,
+              103993.25352112637,
+              59316.901408450714,
+              55892.02112676016,
+              64921.063380281754,
+              151572.18309859128,
+              68117.37323943694,
+              60355.34507042273,
+              63638.204225353424,
+              126777.28873239458
+            ]
+          },
+          {
+            "case": "React change event",
+            "iterations": 500,
+            "samples": [
+              18478.581999999733,
+              16957.58399999977,
+              18411.415999999917,
+              22189.166000000114,
+              20173.999999999978,
+              18413.33399999985,
+              18309.334000000035,
+              18031.000000000404,
+              18239.832000000206,
+              21741.833999999926,
+              19218.08400000009,
+              17024.41799999997
+            ]
+          }
+        ],
+        "checksum": 26208
+      },
+      "upstream": {
+        "pid": 89628,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Mount, query, clean up",
+            "iterations": 87,
+            "samples": [
+              94746.16091954,
+              166228.9195402302,
+              78991.8620689657,
+              81748.56321839071,
+              79314.17241379232,
+              183208.33333333323,
+              98622.60919540316,
+              92731.3218390807,
+              80769.14942528767,
+              142650.8620689653,
+              170418.10344827568,
+              99898.94252873518
+            ]
+          },
+          {
+            "case": "Rerender retained input",
+            "iterations": 326,
+            "samples": [
+              15669.607361963208,
+              15441.846625766868,
+              15320.039877300562,
+              19348.41717791417,
+              14094.196319018307,
+              14428.297546012232,
+              14522.239263803604,
+              13810.073619632154,
+              13500.51226993861,
+              14860.812883435432,
+              13497.570552147303,
+              12722.392638036572
+            ]
+          },
+          {
+            "case": "Hook lifecycle",
+            "iterations": 142,
+            "samples": [
+              83549.00704225368,
+              109421.9436619718,
+              64073.06338028193,
+              63826.58450704191,
+              98425.17605633775,
+              59122.94366197157,
+              61596.5352112669,
+              68898.18309859083,
+              132405.80985915536,
+              74019.95070422409,
+              65023.76760563398,
+              87750.8802816897
+            ]
+          },
+          {
+            "case": "React change event",
+            "iterations": 500,
+            "samples": [
+              21423.999999999978,
+              24223.083999999744,
+              21753.999999999905,
+              20784.666000000016,
+              20274.49999999999,
+              18248.168000000078,
+              35558.49999999964,
+              22666.416000000027,
+              19416.081999999733,
+              24195.500000000266,
+              25752.418000000034,
+              21329.667999999856
+            ]
+          }
+        ],
+        "checksum": 17184
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Mount, query, clean up",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 101598.40425531921,
+          "vpmNs": 89853.27659574451,
+          "changePct": -11.560346587785887
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 103820.6406249995,
+          "vpmNs": 80087.23828125009,
+          "changePct": -22.860003753468007
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 95611.04245282993,
+          "vpmNs": 88959.11792452853,
+          "changePct": -6.957276437586335
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 90823.19469026582,
+          "vpmNs": 79651.18584070749,
+          "changePct": -12.300832279307306
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 87097.0277777777,
+          "vpmNs": 92092.98148148127,
+          "changePct": 5.736078292419378
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 96684.38505747158,
+          "vpmNs": 91300.28735632195,
+          "changePct": -5.568735528440493
+        }
+      ]
+    },
+    {
+      "case": "Rerender retained input",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 13979.719531249924,
+          "vpmNs": 9355.339062499988,
+          "changePct": -33.07920776531109
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 14037.470941883748,
+          "vpmNs": 9713.46843687383,
+          "changePct": -30.803287308031724
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 13995.962790697602,
+          "vpmNs": 9336.240310077466,
+          "changePct": -33.29333287251388
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 14541.987934362922,
+          "vpmNs": 9527.509652509645,
+          "changePct": -34.48275644627646
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 14516.531569965868,
+          "vpmNs": 13761.625426621113,
+          "changePct": -5.200320336206388
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 14475.268404907918,
+          "vpmNs": 14143.596625766899,
+          "changePct": -2.2912996834557053
+        }
+      ]
+    },
+    {
+      "case": "Hook lifecycle",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 69078.95541401306,
+          "vpmNs": 61756.238853503724,
+          "changePct": -10.600502738673267
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 62865.25000000003,
+          "vpmNs": 70224.06382978556,
+          "changePct": 11.705694051619187
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 63356.858823528775,
+          "vpmNs": 62776.71176470609,
+          "changePct": -0.9156815372406646
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 64567.04255319141,
+          "vpmNs": 62510.30585106411,
+          "changePct": -3.185428077231389
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 64444.79062500008,
+          "vpmNs": 66265.10312500074,
+          "changePct": 2.8246076716936352
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 71459.06690140747,
+          "vpmNs": 68025.82394366206,
+          "changePct": -4.8044889285809855
+        }
+      ]
+    },
+    {
+      "case": "React change event",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 19497.51170960219,
+          "vpmNs": 18312.841920374758,
+          "changePct": -6.076005014752739
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 18795.603386809053,
+          "vpmNs": 17472.853832442102,
+          "changePct": -7.037547702753022
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 18970.96198830408,
+          "vpmNs": 18493.948343079795,
+          "changePct": -2.5144409941803225
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 17939.423076923005,
+          "vpmNs": 17630.40865384631,
+          "changePct": -1.7225438173327223
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 19302.33467741925,
+          "vpmNs": 18843.95967741927,
+          "changePct": -2.37471273636245
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 21588.99999999994,
+          "vpmNs": 18412.374999999884,
+          "changePct": -14.714090509055843
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Mount, query, clean up",
+      "upstream_ns": 98605,
+      "vpm_ns": 84523,
+      "change_pct": -11.9,
+      "upstream_first_pct": -9.3,
+      "vpm_first_pct": -17.6,
+      "process_range_pct": "-11.6, -22.9, -7.0, -12.3",
+      "control_max_abs_pct": 5.7,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Rerender retained input",
+      "upstream_ns": 14017,
+      "vpm_ns": 9441,
+      "change_pct": -33.2,
+      "upstream_first_pct": -33.2,
+      "vpm_first_pct": -32.6,
+      "process_range_pct": "-33.1, -30.8, -33.3, -34.5",
+      "control_max_abs_pct": 5.2,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Hook lifecycle",
+      "upstream_ns": 63962,
+      "vpm_ns": 62644,
+      "change_pct": -2.1,
+      "upstream_first_pct": -5.8,
+      "vpm_first_pct": 4.3,
+      "process_range_pct": "-10.6, 11.7, -0.9, -3.2",
+      "control_max_abs_pct": 4.8,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "React change event",
+      "upstream_ns": 18883,
+      "vpm_ns": 17972,
+      "change_pct": -4.3,
+      "upstream_first_pct": -4.3,
+      "vpm_first_pct": -4.4,
+      "process_range_pct": "-6.1, -7.0, -2.5, -1.7",
+      "control_max_abs_pct": 14.7,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}
