@@ -816,3 +816,18 @@ node scripts/testing-library-conformance/color-parser-contract.cjs
 bun scripts/testing-library-conformance/color-parser-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vcsstools-css-color-parser scripts/testing-library-conformance/color-parser-contract.cjs
 ```
+
+## CSS style resolution
+
+The comparison loads cssstyle and jsdom in fresh processes, replacing the engine at the module boundary. It checks 34 DOM observations and requires nonzero calls to resolve, cssCalc, splitValue and resolveGradient. The direct checks cover 1,036 color values and five gradients against 4.1.2 and 8.1.0. For 24 alpha values the current control emits extra floating-point digits. The test requires numeric agreement within 1e-14 and an exact round trip to the source alpha byte. All specified colors in this corpus match 4.1.2 exactly.
+
+At application revision `804cb195` a separate local test substituted VPM before loading jsdom. All eight calendar-view tests and 19 interactive-content tests passed. A source scan also compared 1,903 distinct hex strings and single-line color and gradient expressions with 4.1.2 on both runtimes. It excluded interpolated expressions and can include inactive values. The public contract uses synthetic cases and contains no application sources.
+
+```sh
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/css-app ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/css-current ci --ignore-scripts
+node scripts/testing-library-conformance/css-color-contract.cjs
+bun scripts/testing-library-conformance/css-color-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vasamuzakjp-css-color scripts/testing-library-conformance/css-color-contract.cjs
+```

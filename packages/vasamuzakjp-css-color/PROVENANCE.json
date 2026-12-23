@@ -1,0 +1,35 @@
+{
+  "upstream": {
+    "name": "@asamuzakjp/css-color",
+    "version": "8.1.0",
+    "repository": "https://github.com/asamuzaK/cssColor",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-f7HZfICjl3lj/3iBnrz3Mr2oRLrsRmiId9oecC+5dRSDNVMMFinRVAZMGxtmvGAqkavclnJRhwh5u0ahWNqQLg=="
+  },
+  "alsoCompared": {
+    "name": "@asamuzakjp/css-color",
+    "version": "4.1.2",
+    "repository": "https://github.com/asamuzaK/cssColor",
+    "checked": "2026-12-22",
+    "npmIntegrity": "sha512-NfBUvBaYgKIuq6E/RBLY1m0IohzNHAYyaJGuTK79Z23uNwmz2jl1mPsC5ZxCCxylinKhT1Amn5oNTlx1wN8cQg=="
+  },
+  "caller": {
+    "revision": "804cb1954c49f40bb17b714108ce304311e33994",
+    "scope": "The site tests use jsdom 27.4.0 and cssstyle 5.3.7 for calendar chip backgrounds, readable foregrounds and inline text colors."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "CSS color and style resolution for jsdom and cssstyle. See README for limits."
+  },
+  "changes": [
+    "Uses the same VPM color parser for computed and specified output.",
+    "Exposes both gradient entry points for cssstyle and newer callers.",
+    "Preserves subtraction of mixed lengths when the reference formatters change the final sign."
+  ],
+  "references": [
+    "https://www.w3.org/TR/css-color-4/",
+    "https://www.w3.org/TR/css-color-5/",
+    "https://www.w3.org/TR/css-images-3/"
+  ]
+}

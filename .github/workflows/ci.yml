@@ -320,6 +320,12 @@ jobs:
           node --test packages/vcsstools-css-color-parser/test/*.test.cjs
           node scripts/testing-library-conformance/color-parser-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vcsstools-css-color-parser scripts/testing-library-conformance/color-parser-contract.cjs
+      - name: CSS style resolution for jsdom on node
+        run: |
+          npm --prefix scripts/testing-library-conformance/css-current ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vasamuzakjp-css-color/test/*.test.cjs
+          node scripts/testing-library-conformance/css-color-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vasamuzakjp-css-color scripts/testing-library-conformance/css-color-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2052,6 +2058,11 @@ jobs:
         run: |
           bun test packages/vcsstools-css-color-parser/test/*.test.cjs
           bun scripts/testing-library-conformance/color-parser-contract.cjs
+      - name: CSS style resolution for jsdom on bun
+        run: |
+          npm --prefix scripts/testing-library-conformance/css-current ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vasamuzakjp-css-color/test/*.test.cjs
+          bun scripts/testing-library-conformance/css-color-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs
