@@ -1028,3 +1028,20 @@ node scripts/testing-library-conformance/data-urls-contract.cjs
 bun scripts/testing-library-conformance/data-urls-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vdata-urls scripts/testing-library-conformance/data-urls-contract.cjs
 ```
+
+## Cookie hostnames
+
+Compare the five stages used by domain helpers across seven suffixes,
+plain hosts, absolute and protocol-relative links, IPs and invalid labels,
+with private rules both enabled and disabled. Reuse a mutable record in
+the unit tests. Compare the common suffix shortcut with 7.6.10 and record
+the older empty-input difference explicitly. Benchmarks use a fixed lookup
+callback to separate host parsing from suffix data.
+
+```sh
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/domain-app ci --ignore-scripts
+node scripts/testing-library-conformance/tldts-core-contract.cjs
+bun scripts/testing-library-conformance/tldts-core-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vtldts-core scripts/testing-library-conformance/tldts-core-contract.cjs
+```
