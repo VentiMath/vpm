@@ -354,6 +354,11 @@ jobs:
           node --test packages/vacemir-cssom/test/*.test.cjs
           node scripts/testing-library-conformance/cssom-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vacemir-cssom scripts/testing-library-conformance/cssom-contract.cjs
+      - name: DOM selector matching for jsdom on node
+        run: |
+          node --test packages/vasamuzakjp-nwsapi/test/*.test.cjs
+          node scripts/testing-library-conformance/nwsapi-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vasamuzakjp-nwsapi scripts/testing-library-conformance/nwsapi-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2114,6 +2119,10 @@ jobs:
           npm --prefix scripts/testing-library-conformance/cssom ci --ignore-scripts --no-audit --no-fund
           bun test packages/vacemir-cssom/test/*.test.cjs
           bun scripts/testing-library-conformance/cssom-contract.cjs
+      - name: DOM selector matching for jsdom on bun
+        run: |
+          bun test packages/vasamuzakjp-nwsapi/test/*.test.cjs
+          bun scripts/testing-library-conformance/nwsapi-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

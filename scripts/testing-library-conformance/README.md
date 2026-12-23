@@ -902,3 +902,16 @@ node scripts/testing-library-conformance/cssom-contract.cjs
 bun scripts/testing-library-conformance/cssom-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vacemir-cssom scripts/testing-library-conformance/cssom-contract.cjs
 ```
+
+## DOM selector matching
+
+The public contract compares match, closest, first and select with @asamuzakjp/nwsapi 2.3.9 across 173 selectors, 25 elements and two query roots. It also checks DOM Selector calls from jsdom, detached fragments, stylesheet matching and changes after a cached selector runs.
+
+A private replay at VentiMath revision 804cb195 used vcss-tree, vcssstyle, vacemir-cssom and vasamuzakjp-nwsapi together. All 180 tests across 24 files passed. A comparison wrapper called both selector engines on the same nodes. The run saw 502,580 match, 904 select and 65 closest calls. There were no exceptions or mismatches in results, element identity or result order. Only counts and synthetic fixtures are recorded here.
+
+```sh
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+node scripts/testing-library-conformance/nwsapi-contract.cjs
+bun scripts/testing-library-conformance/nwsapi-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vasamuzakjp-nwsapi scripts/testing-library-conformance/nwsapi-contract.cjs
+```
