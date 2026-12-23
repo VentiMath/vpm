@@ -368,6 +368,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vtldts-core](packages/vtldts-core) | tldts-core 7.6.10 and 7.0.25 | Supplies cookie-domain boundaries with reusable result records and native numeric-host handling. | [Caller checks](scripts/testing-library-conformance#cookie-hostnames), [measurements](packages/vtldts-core/bench/results) |
 | [vtldts](packages/vtldts) | tldts 7.6.10 and 7.0.25 | Matches all 10,632 rules in the December 22 snapshot with explicit private-domain behavior for jsdom cookies. | [Caller checks](scripts/testing-library-conformance#cookie-domains), [measurements](packages/vtldts/bench/results) |
 | [vtough-cookie](packages/vtough-cookie) | tough-cookie 6.1.1 and 6.0.1 | Implements jsdom document and HTTP cookies using VPM public suffixes and in-memory snapshots. | [Caller checks](scripts/testing-library-conformance#cookie-jars), [measurements](packages/vtough-cookie/bench/results) |
+| [vtesting-library-dom](packages/vtesting-library-dom) | @testing-library/dom 10.4.2 and 10.4.1 | Uses VPM semantics and accessible names for live queries, controls, events and async React updates. | [Caller checks](scripts/testing-library-conformance#react-test-queries), [measurements](packages/vtesting-library-dom/bench/results) |
 | [vrequires-port](packages/vrequires-port) | requires-port 1.0.0 | Resolves URL port defaults with an explicit scheme table for the MSW cookie dependency. | [Caller checks](scripts/testing-library-conformance#requires-port), [measurements](packages/vrequires-port/bench/results) |
 | [vquerystringify](packages/vquerystringify) | querystringify 2.2.0 | Retains first-value query semantics and skips malformed fields independently in the url-parse caller. | [Caller checks](scripts/testing-library-conformance#querystringify), [measurements](packages/vquerystringify/bench/results) |
 | [vuniversalify](packages/vuniversalify) | universalify 2.0.1 | One receiver-preserving callback bridge for jsonfile and both installed adapter versions. | [Caller checks](scripts/testing-library-conformance#universalify), [measurements](packages/vuniversalify/bench/results) |
@@ -605,8 +606,8 @@ version-scoped integration aliases remain limited to their tested baselines.
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
 recorded by the tests. All 274 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **378 packages**, including seven declaration-only packages and
-browser packages `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
+compiler in NodeNext and bundler resolution modes. The catalog covers **379 packages**, including seven declaration-only packages and
+browser packages `vtesting-library-dom`, `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,
 `vemotion-react`, `vemotion-styled`, `vfloating-ui-utils`, `vfloating-ui-core`, `vfloating-ui-dom`, `vfloating-ui-react-dom`, `vfloating-ui-react`, `vtabbable`, `vuse-callback-ref`, `vuse-sidecar`, `vget-nonce`, `vreact-style-singleton`, `vreact-remove-scroll-bar`, `vreact-remove-scroll` and `varia-hidden`, whose declarations are checked with DOM

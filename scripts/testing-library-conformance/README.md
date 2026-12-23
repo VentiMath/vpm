@@ -1081,3 +1081,32 @@ node scripts/testing-library-conformance/tough-cookie-contract.cjs
 bun scripts/testing-library-conformance/tough-cookie-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vtough-cookie scripts/testing-library-conformance/tough-cookie-contract.cjs
 ```
+
+## React test queries
+
+Compare element identities, order, empty results and ambiguous matches
+with DOM Testing Library 10.4.1 and 10.4.2. Check the 17 event methods in
+the app sample against both controls. Exercise controlled input edits,
+wrapper hooks, mutation retries, removal, separate windows and a browser
+bundle. The VPM package loads only its two VPM runtime dependencies.
+Archive checks compile the browser declarations with DOM types in both
+TypeScript resolution modes. The benchmark uses a 12-row practice list
+and compares against 10.4.2.
+
+For the December 23 application check, select the test files that import
+DOM or React Testing Library at the app revision in PROVENANCE.json.
+Run each file in its own Bun process using the normal test setup. Compare
+the installed baseline with a preload that supplies vtough-cookie before
+jsdom and vtesting-library-dom before the unchanged React adapter. Count
+adapter configuration and bound queries to check the substitution. Both
+the baseline and final comparison passed 2,130 tests in 223 files. This
+covers the selected test files only. The application has no dependency
+change from this check.
+
+```sh
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/dom-control ci --ignore-scripts
+node scripts/testing-library-conformance/testing-library-dom-contract.cjs
+bun scripts/testing-library-conformance/testing-library-dom-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vtesting-library-dom scripts/testing-library-conformance/testing-library-dom-contract.cjs
+```

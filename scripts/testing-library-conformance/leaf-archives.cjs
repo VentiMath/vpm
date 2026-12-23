@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vtesting-library-dom": ["vdom-accessibility-api", "varia-query"],
     "vtough-cookie": ["vtldts"],
     "vtldts": ["vtldts-core"],
     "vdata-urls": ["vwhatwg-url","vwhatwg-mimetype"],

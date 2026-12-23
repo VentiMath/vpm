@@ -39,7 +39,12 @@ module.exports = function checkInstalled(
   if (name === "vtesting-library-jest-dom") {
     run("bun", ["test", "./probes/jest-bun.test.cjs"], __dirname);
   }
-  fs.copyFileSync(source + "/test/types.ts", dir + "/require.cts");
+  const browser =
+    require(path.join(source, "package.json")).vpm?.platform === "browser";
+  fs.copyFileSync(
+    source + (browser ? "/test/dom.ts" : "/test/types.ts"),
+    dir + "/require.cts",
+  );
   fs.copyFileSync(source + "/test/import.mts", dir + "/import.mts");
   for (const mode of ["NodeNext", "Bundler"]) {
     clean(
@@ -50,7 +55,7 @@ module.exports = function checkInstalled(
           skipLibCheck: false,
           types: [],
           target: "ES2022",
-          lib: ["ES2022"],
+          lib: browser ? ["ES2022", "DOM", "DOM.Iterable"] : ["ES2022"],
           module: mode === "NodeNext" ? mode : "ESNext",
           moduleResolution: mode,
         },

@@ -408,6 +408,12 @@ jobs:
           node --test packages/vtough-cookie/test/*.test.cjs
           node scripts/testing-library-conformance/tough-cookie-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vtough-cookie scripts/testing-library-conformance/tough-cookie-contract.cjs
+      - name: React test queries on node
+        run: |
+          npm --prefix scripts/testing-library-conformance/dom-control ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vtesting-library-dom/test/*.test.cjs
+          node scripts/testing-library-conformance/testing-library-dom-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vtesting-library-dom scripts/testing-library-conformance/testing-library-dom-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2212,6 +2218,11 @@ jobs:
         run: |
           bun test packages/vtough-cookie/test/*.test.cjs
           bun scripts/testing-library-conformance/tough-cookie-contract.cjs
+      - name: React test queries on bun
+        run: |
+          npm --prefix scripts/testing-library-conformance/dom-control ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vtesting-library-dom/test/*.test.cjs
+          bun scripts/testing-library-conformance/testing-library-dom-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

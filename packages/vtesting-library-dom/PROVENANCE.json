@@ -1,0 +1,34 @@
+{
+  "upstream": {
+    "name": "@testing-library/dom",
+    "version": "10.4.2",
+    "repository": "https://github.com/testing-library/dom-testing-library",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-yzr2S9HyAIdhz2/6qHgbs665Q7PKVcDF05vsOlHPxG1mo36gKVesdYVeDLnXgfjJ03CrKRk08knc6+E/9m8v2Q=="
+  },
+  "alsoCompared": {
+    "name": "@testing-library/dom",
+    "version": "10.4.1",
+    "repository": "https://github.com/testing-library/dom-testing-library",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-o4PXJQidqJl82ckFaXUeoAW+XysPLauYI43Abki5hABd853iMhitooc6znOnczgbTYmEP6U6/y1ZyKAIsvMKGg=="
+  },
+  "caller": {
+    "revision": "19b3f70f362b899492f687815e974fc0cc6634f8",
+    "scope": "DOM queries, events and asynchronous updates for VentiMath React tests"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "DOM queries, events and asynchronous updates for VentiMath React tests. See README for limits."
+  },
+  "changes": [
+    "Uses VPM role, name and description computation.",
+    "Shares bound query implementations between screen and scoped roots."
+  ],
+  "references": [
+    "https://testing-library.com/docs/queries/about/",
+    "https://testing-library.com/docs/dom-testing-library/api-events/",
+    "https://testing-library.com/docs/dom-testing-library/api-async/"
+  ]
+}

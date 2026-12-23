@@ -2297,6 +2297,14 @@
         "vstream-events": "workspace:*",
       },
     },
+    "packages/vtesting-library-dom": {
+      "name": "vtesting-library-dom",
+      "version": "10.4.2",
+      "dependencies": {
+        "varia-query": "5.3.2",
+        "vdom-accessibility-api": "0.7.1",
+      },
+    },
     "packages/vtesting-library-jest-dom": {
       "name": "vtesting-library-jest-dom",
       "version": "8.0.0",
@@ -3218,6 +3226,8 @@
     "vtanstack-virtual-core": ["vtanstack-virtual-core@workspace:packages/vtanstack-virtual-core"],
 
     "vteeny-request": ["vteeny-request@workspace:packages/vteeny-request"],
+
+    "vtesting-library-dom": ["vtesting-library-dom@workspace:packages/vtesting-library-dom"],
 
     "vtesting-library-jest-dom": ["vtesting-library-jest-dom@workspace:packages/vtesting-library-jest-dom"],
 
