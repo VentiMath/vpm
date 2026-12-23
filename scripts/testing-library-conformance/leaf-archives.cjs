@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vtough-cookie": ["vtldts"],
     "vtldts": ["vtldts-core"],
     "vdata-urls": ["vwhatwg-url","vwhatwg-mimetype"],
     "vhtml-encoding-sniffer": ["vexodus-bytes"],

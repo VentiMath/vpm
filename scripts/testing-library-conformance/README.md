@@ -1064,3 +1064,20 @@ node scripts/testing-library-conformance/tldts-contract.cjs
 bun scripts/testing-library-conformance/tldts-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vtldts scripts/testing-library-conformance/tldts-contract.cjs
 ```
+
+## Cookie jars
+
+Compare 2,496 header reads during writes, replacement and expiration
+against tough-cookie 6.0.1 and 6.1.1. Verify two-way JSON snapshots and
+the newer Secure write policy separately. Substitute the jar before
+loading jsdom and check document and HTTP access. The benchmark times
+jar setup, document operations, a domain write, an HTTP header and a
+snapshot round trip in separate processes.
+
+```sh
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/domain-app ci --ignore-scripts
+node scripts/testing-library-conformance/tough-cookie-contract.cjs
+bun scripts/testing-library-conformance/tough-cookie-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vtough-cookie scripts/testing-library-conformance/tough-cookie-contract.cjs
+```

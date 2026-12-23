@@ -1,0 +1,33 @@
+{
+  "upstream": {
+    "name": "tough-cookie",
+    "version": "6.1.1",
+    "repository": "https://github.com/salesforce/tough-cookie",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-rc1lW5ADTz0l5vDXcz/9SU9ud2n5c3eNyDHOaQjf1Qxiu6F4s/DcyCDRsRQ1E2jrgxrS9ig3WhK50nZtuoQ0Dw=="
+  },
+  "alsoCompared": {
+    "name": "tough-cookie",
+    "version": "6.0.1",
+    "repository": "https://github.com/salesforce/tough-cookie",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-LktZQb3IeoUWB9lqR5EWTHgW/VTITCXg4D21M+lvybRVdylLrRMnqaIONLVb5mav8vM19m44HIcGq4qASeu2Qw=="
+  },
+  "caller": {
+    "revision": "19b3f70f362b899492f687815e974fc0cc6634f8",
+    "scope": "In-memory cookie jar for jsdom documents and HTTP resources"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "In-memory cookie jar for jsdom documents and HTTP resources. See README for limits."
+  },
+  "changes": [
+    "Uses vtldts for private and public domain boundaries.",
+    "Handles jsdom cookie access and in-memory snapshots without a persistent store."
+  ],
+  "references": [
+    "https://www.rfc-editor.org/rfc/rfc6265",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie"
+  ]
+}

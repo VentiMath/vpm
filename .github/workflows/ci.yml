@@ -403,6 +403,11 @@ jobs:
           node --test packages/vtldts/test/*.test.cjs
           node scripts/testing-library-conformance/tldts-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vtldts scripts/testing-library-conformance/tldts-contract.cjs
+      - name: Cookie jars on node
+        run: |
+          node --test packages/vtough-cookie/test/*.test.cjs
+          node scripts/testing-library-conformance/tough-cookie-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vtough-cookie scripts/testing-library-conformance/tough-cookie-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2203,6 +2208,10 @@ jobs:
         run: |
           bun test packages/vtldts/test/*.test.cjs
           bun scripts/testing-library-conformance/tldts-contract.cjs
+      - name: Cookie jars on bun
+        run: |
+          bun test packages/vtough-cookie/test/*.test.cjs
+          bun scripts/testing-library-conformance/tough-cookie-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs
