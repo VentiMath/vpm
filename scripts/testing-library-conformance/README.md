@@ -1011,3 +1011,20 @@ node scripts/testing-library-conformance/whatwg-url-contract.cjs
 bun scripts/testing-library-conformance/whatwg-url-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vwhatwg-url scripts/testing-library-conformance/whatwg-url-contract.cjs
 ```
+
+## Data URLs
+
+Compare media types, body bytes and null results with data-urls 6.0.1 and
+8.0.0. Check the same inputs through VPM URL records. Install both VPM
+parsers before loading jsdom and verify its resource loader receives image
+bytes through the record entry and its XMLHttpRequest reads a UTF-8 payload
+through the string entry. These synthetic cases exercise paths the sampled
+site tests did not hit.
+
+```sh
+npm --prefix scripts/testing-library-conformance ci --ignore-scripts
+npm --prefix scripts/testing-library-conformance/url-current ci --ignore-scripts
+node scripts/testing-library-conformance/data-urls-contract.cjs
+bun scripts/testing-library-conformance/data-urls-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vdata-urls scripts/testing-library-conformance/data-urls-contract.cjs
+```

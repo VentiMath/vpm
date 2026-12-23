@@ -387,6 +387,11 @@ jobs:
           node --test packages/vwhatwg-url/test/*.test.cjs
           node scripts/testing-library-conformance/whatwg-url-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vwhatwg-url scripts/testing-library-conformance/whatwg-url-contract.cjs
+      - name: Data URLs for jsdom on node
+        run: |
+          node --test packages/vdata-urls/test/*.test.cjs
+          node scripts/testing-library-conformance/data-urls-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vdata-urls scripts/testing-library-conformance/data-urls-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2174,6 +2179,10 @@ jobs:
           npm --prefix scripts/testing-library-conformance/url-current ci --ignore-scripts --no-audit --no-fund
           bun test packages/vwhatwg-url/test/*.test.cjs
           bun scripts/testing-library-conformance/whatwg-url-contract.cjs
+      - name: Data URLs for jsdom on bun
+        run: |
+          bun test packages/vdata-urls/test/*.test.cjs
+          bun scripts/testing-library-conformance/data-urls-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

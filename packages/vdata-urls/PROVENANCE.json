@@ -1,0 +1,32 @@
+{
+  "upstream": {
+    "name": "data-urls",
+    "version": "8.0.0",
+    "repository": "https://github.com/jsdom/data-urls",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-JQUCCK+/CAGbGGx618PlFZMXH81Jtj7t73CHv9dd/zVWvxgGT2zLFRjnKb+Ng46GIwcy+f7f88qd4duqllK+WQ=="
+  },
+  "alsoCompared": {
+    "name": "data-urls",
+    "version": "6.0.1",
+    "repository": "https://github.com/jsdom/data-urls",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-euIQENZg6x8mj3fO6o9+fOW8MimUI4PpD/fZBhJfeioZVy9TUpM4UY7KjQNVZFlqwJ0UdzRDzkycB997HEq1BQ=="
+  },
+  "caller": {
+    "revision": "19b3f70f362b899492f687815e974fc0cc6634f8",
+    "scope": "jsdom 27.4.0 resources and XMLHttpRequest data URLs."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Data URL decoding and media types for jsdom resources. See README for limits."
+  },
+  "changes": [
+    "Handles URL records and raw strings with a common decoding path.",
+    "Uses VPM URL and MIME parsers."
+  ],
+  "references": [
+    "https://fetch.spec.whatwg.org/#data-urls"
+  ]
+}
