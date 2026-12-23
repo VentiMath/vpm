@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vopen-draft-logger": ["vis-node-process", "voutvariant"],
     "vtesting-library-dom": ["vdom-accessibility-api", "varia-query"],
     "vtough-cookie": ["vtldts"],
     "vtldts": ["vtldts-core"],

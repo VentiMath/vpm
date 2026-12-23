@@ -1110,3 +1110,23 @@ node scripts/testing-library-conformance/testing-library-dom-contract.cjs
 bun scripts/testing-library-conformance/testing-library-dom-contract.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vtesting-library-dom scripts/testing-library-conformance/testing-library-dom-contract.cjs
 ```
+
+## Mock request logging
+
+VentiMath at `19b3f70f` sets up MSW 2.7.5 in its mock adapter. Its
+@mswjs/interceptors 0.37.6 browser build uses this logger. The comparison
+bundles the original BatchInterceptor and FetchInterceptor and serves a
+synthetic response in an isolated environment. It compares diagnostics
+and checks that disposal restores fetch. The 96 logging cases cover output
+channels, nested names, completion callbacks, level filters and quiet
+paths in browser and Node environments. A separate regression checks
+that the VPM version suppresses disabled debug output.
+
+```sh
+npm --prefix scripts/testing-library-conformance/logger-control ci --ignore-scripts --no-audit --no-fund
+node scripts/testing-library-conformance/open-draft-logger-contract.cjs
+bun scripts/testing-library-conformance/open-draft-logger-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vopen-draft-logger scripts/testing-library-conformance/open-draft-logger-contract.cjs
+```
+
+[Package](../../packages/vopen-draft-logger) · [Measurements](../../packages/vopen-draft-logger/bench/results)

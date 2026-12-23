@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "@open-draft/logger",
+    "version": "0.3.0",
+    "repository": "https://github.com/open-draft/logger",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-X2g45fzhxH238HKO4xbSr7+wBS8Fvw6ixhTDuvLd5mqh6bJJCFAPwU9mPDxbcrRtfxv4u5IHCEH77BmxvXmmxQ=="
+  },
+  "caller": {
+    "revision": "19b3f70f362b899492f687815e974fc0cc6634f8",
+    "scope": "Filtered diagnostics for VentiMath mock request handlers"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Filtered diagnostics for VentiMath mock request handlers. See README for limits."
+  },
+  "changes": [
+    "Checks namespace and level before computing diagnostics, including debug calls.",
+    "Uses VPM runtime detection and formatting. Handles circular request metadata."
+  ],
+  "references": [
+    "https://github.com/open-draft/logger#usage",
+    "https://github.com/mswjs/interceptors"
+  ]
+}

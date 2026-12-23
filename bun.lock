@@ -1402,6 +1402,14 @@
       "name": "vopen-draft-deferred-promise",
       "version": "2.2.0",
     },
+    "packages/vopen-draft-logger": {
+      "name": "vopen-draft-logger",
+      "version": "0.3.0",
+      "dependencies": {
+        "vis-node-process": "1.2.0",
+        "voutvariant": "1.4.3",
+      },
+    },
     "packages/vopen-draft-until": {
       "name": "vopen-draft-until",
       "version": "2.1.0",
@@ -2970,6 +2978,8 @@
     "vonce": ["vonce@workspace:packages/vonce"],
 
     "vopen-draft-deferred-promise": ["vopen-draft-deferred-promise@workspace:packages/vopen-draft-deferred-promise"],
+
+    "vopen-draft-logger": ["vopen-draft-logger@workspace:packages/vopen-draft-logger"],
 
     "vopen-draft-until": ["vopen-draft-until@workspace:packages/vopen-draft-until"],
 

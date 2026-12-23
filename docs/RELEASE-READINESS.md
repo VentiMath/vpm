@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 23, 2026 the workspace has **379 package folders**. GitHub has
+As of December 23, 2026 the workspace has **380 package folders**. GitHub has
 **34 release families** with 76 published revisions and archives for **109 distinct
-package folders**. The other 270 folders have no published archive. Each family
+package folders**. The other 271 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -159,6 +159,7 @@ entries blurred those boundaries.
 | `vtldts` | Unpublished. [Cookie domains](../scripts/testing-library-conformance#cookie-domains) | Cookie domain lookups through tough-cookie 6.0.1. Review private rules when refreshing the data. |
 | `vtough-cookie` | Unpublished. [Cookie jars](../scripts/testing-library-conformance#cookie-jars) | Synchronous jsdom jar and trusted snapshots. Excludes persistent and async stores. |
 | `vtesting-library-dom` | Unpublished. [React test queries](../scripts/testing-library-conformance#react-test-queries) | React test adapter on real timers. Diagnostic text differs. Excludes suggestions and custom query builders. |
+| `vopen-draft-logger` | Unpublished. [Mock request logging](../scripts/testing-library-conformance#mock-request-logging) | MSW browser interceptor diagnostics. All levels including debug respect the namespace filter. |
 | `vrequires-port` | Unpublished. [Default port decisions for URL parsing](../scripts/testing-library-conformance#requires-port) | Verify the packed dependency in its consuming build before switching the site. |
 | `vquerystringify` | Unpublished. [Flat query parsing and formatting for url-parse](../scripts/testing-library-conformance#querystringify) | Verify the packed dependency in its consuming build before switching the site. |
 | `vuniversalify` | Unpublished. [Callback and promise adapters for file and cookie utilities](../scripts/testing-library-conformance#universalify) | Verify the packed dependency in its consuming build before switching the site. |

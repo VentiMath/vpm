@@ -414,6 +414,12 @@ jobs:
           node --test packages/vtesting-library-dom/test/*.test.cjs
           node scripts/testing-library-conformance/testing-library-dom-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vtesting-library-dom scripts/testing-library-conformance/testing-library-dom-contract.cjs
+      - name: Mock request logging on node
+        run: |
+          npm --prefix scripts/testing-library-conformance/logger-control ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vopen-draft-logger/test/*.test.cjs
+          node scripts/testing-library-conformance/open-draft-logger-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vopen-draft-logger scripts/testing-library-conformance/open-draft-logger-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2223,6 +2229,11 @@ jobs:
           npm --prefix scripts/testing-library-conformance/dom-control ci --ignore-scripts --no-audit --no-fund
           bun test packages/vtesting-library-dom/test/*.test.cjs
           bun scripts/testing-library-conformance/testing-library-dom-contract.cjs
+      - name: Mock request logging on bun
+        run: |
+          npm --prefix scripts/testing-library-conformance/logger-control ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vopen-draft-logger/test/*.test.cjs
+          bun scripts/testing-library-conformance/open-draft-logger-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs
