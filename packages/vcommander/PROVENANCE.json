@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "commander",
+    "version": "12.1.0",
+    "repository": "https://github.com/tj/commander.js",
+    "checked": "2026-12-24",
+    "npmIntegrity": "sha512-Vw8qHK3bZM9y/P10u3Vib8o/DdkvA2OtPtZvD871QKjy74Wj1WSKFILMPRPSdUSx5RFK1arlJzEtA4PkFgnbuA=="
+  },
+  "caller": {
+    "revision": "16b9e90a2d75d6c38b2ae34b42b5518d6ce8f448",
+    "scope": "Command routing and options for Astryx and Capacitor"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Command routing and options for Astryx and Capacitor. See README for limits."
+  },
+  "changes": [
+    "Resolve inherited flags before routing positional values.",
+    "Run pre-action and post-action hooks in order across nested commands."
+  ],
+  "references": [
+    "https://github.com/tj/commander.js"
+  ]
+}

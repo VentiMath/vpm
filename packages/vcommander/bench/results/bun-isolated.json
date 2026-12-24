@@ -1,0 +1,1322 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-24T21:00:37.192Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/astryx-conformance/package-lock.json": "2f2a574995b0da47f56ca366f3105863d4642b1a3c14d9568296c9f8a330c158",
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "PROVENANCE.json": "5064014af52a9d6de69e29f8823e3da779d03748599db9bfdf5b0ff9e90b69df",
+    "bench/compare.cjs": "460ef19e9908e173148d90fc052e60c111d35fc3e8b4c41c888ed3656f887e20",
+    "index.cjs": "fd2228ec58cf98f7e63e1664fcb8de6c9de4418955f7cdf1fe58651bbf296ec0",
+    "package.json": "4df9bb6b37a24e9b197d5d7ca52cb6da53d425009642fd7245d1d077e5ee192a"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 3163,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register a CLI and route a theme build",
+            "iterations": 2067,
+            "samples": [
+              6349.157232704385,
+              11441.037735849075,
+              15920.113691340113,
+              15086.618771165959,
+              12246.089501693292,
+              15858.470246734387,
+              11374.939525882895,
+              9721.45621673923,
+              6645.279148524405,
+              7297.190130624106,
+              8017.940493468794,
+              7534.510885341036
+            ]
+          },
+          {
+            "case": "Register and parse platform sync",
+            "iterations": 2497,
+            "samples": [
+              5154.752503003585,
+              4852.956748097725,
+              5251.802162595107,
+              4483.213456147408,
+              4451.825790949104,
+              4941.813776531826,
+              4681.3175810973225,
+              3979.7925510612763,
+              4206.964757709278,
+              4765.535442531036,
+              4241.489787745298,
+              7580.0460552663135
+            ]
+          },
+          {
+            "case": "Render command help",
+            "iterations": 1778,
+            "samples": [
+              5737.884701912255,
+              5107.048931383639,
+              7781.8948256466965,
+              9591.277840269997,
+              8564.58548931379,
+              12374.273340832371,
+              5118.063554555683,
+              7981.182227221626,
+              6870.242969628848,
+              5446.59223847018,
+              5154.152418447633,
+              13310.672103487073
+            ]
+          }
+        ],
+        "checksum": 142848
+      },
+      "vpm": {
+        "pid": 3172,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register a CLI and route a theme build",
+            "iterations": 2067,
+            "samples": [
+              3010.6032897919667,
+              3271.5694242864106,
+              2752.0967585873204,
+              3411.1228834058907,
+              3294.5089501693315,
+              4557.289308176099,
+              2649.8147073052637,
+              2588.130624092881,
+              2390.763425253994,
+              2350.44750846636,
+              2336.5186260280652,
+              2499.3347847121267
+            ]
+          },
+          {
+            "case": "Register and parse platform sync",
+            "iterations": 2497,
+            "samples": [
+              1406.4877853424111,
+              1285.3259911894427,
+              1440.144973968767,
+              1356.2106527833419,
+              1511.1633960753081,
+              1250.3504205045986,
+              2248.982378854618,
+              1600.3536243492185,
+              1916.4665598718443,
+              1601.0877052462856,
+              1542.2174609531364,
+              1682.9026832198574
+            ]
+          },
+          {
+            "case": "Render command help",
+            "iterations": 1778,
+            "samples": [
+              5973.776715410542,
+              4136.224971878499,
+              3860.3301462317004,
+              3587.6220472441446,
+              4258.858267716502,
+              3959.739595050645,
+              5091.629358830135,
+              5217.285151856031,
+              4086.3329583802524,
+              3176.3217097862334,
+              4983.924071990979,
+              3803.478065241815
+            ]
+          }
+        ],
+        "checksum": 44512
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 3175,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register a CLI and route a theme build",
+            "iterations": 2980,
+            "samples": [
+              2877.9781879194675,
+              3765.7298657718156,
+              3542.4916107382537,
+              3183.4449664429576,
+              2702.628859060401,
+              2870.609731543624,
+              3931.3899328859156,
+              3243.1208053691194,
+              4034.913422818795,
+              3046.4624161073675,
+              2316.2751677852266,
+              3491.736577181224
+            ]
+          },
+          {
+            "case": "Register and parse platform sync",
+            "iterations": 6714,
+            "samples": [
+              1635.9349121239154,
+              1876.855674709551,
+              1460.8032469466725,
+              1590.2963955912955,
+              1921.134941912407,
+              1931.0271075364765,
+              1710.9894250819143,
+              1827.8720583854638,
+              1511.741584748279,
+              1769.9831694965662,
+              1905.4462317545492,
+              1555.3568662496155
+            ]
+          },
+          {
+            "case": "Render command help",
+            "iterations": 1954,
+            "samples": [
+              3290.4513817810043,
+              4049.087512794277,
+              3404.4907881269223,
+              3141.2487205731422,
+              3512.5598771750524,
+              4869.8183213920165,
+              4139.542988741037,
+              3651.526612077735,
+              3038.681166837266,
+              4312.201125895626,
+              3719.827021494383,
+              4300.878710337757
+            ]
+          }
+        ],
+        "checksum": 144352
+      },
+      "upstream": {
+        "pid": 3178,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register a CLI and route a theme build",
+            "iterations": 2980,
+            "samples": [
+              7545.987248322158,
+              7916.596979865767,
+              8774.426845637578,
+              6763.101006711412,
+              7169.630872483221,
+              6883.934563758382,
+              7823.196308724817,
+              7492.533557046973,
+              7675.5033557046945,
+              7083.03959731542,
+              9342.533557046967,
+              6899.105369127528
+            ]
+          },
+          {
+            "case": "Register and parse platform sync",
+            "iterations": 6714,
+            "samples": [
+              11039.314566577308,
+              5916.207476913908,
+              5576.848078641624,
+              5505.566726243672,
+              7959.258117366691,
+              6968.01459636583,
+              7897.974381888597,
+              6160.119451891576,
+              9389.323354185259,
+              7296.22803098005,
+              5976.026511766449,
+              15875.148942508185
+            ]
+          },
+          {
+            "case": "Render command help",
+            "iterations": 1954,
+            "samples": [
+              10280.172978505614,
+              21901.889457523026,
+              14373.18730808596,
+              16505.6934493348,
+              12500.895598771676,
+              14996.37512794267,
+              14241.87563971346,
+              10605.42476970315,
+              8416.815762538328,
+              8274.884851586668,
+              7687.585465711338,
+              6164.34237461599
+            ]
+          }
+        ],
+        "checksum": 24160
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 3194,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register a CLI and route a theme build",
+            "iterations": 1086,
+            "samples": [
+              21211.325966850844,
+              18431.130755064463,
+              12124.11694290975,
+              12267.112338858213,
+              14287.638121546945,
+              12314.226519337002,
+              11288.290976058908,
+              17519.37569060775,
+              15298.534990791912,
+              20241.09852670344,
+              22749.923572744003,
+              8739.564456721933
+            ]
+          },
+          {
+            "case": "Register and parse platform sync",
+            "iterations": 2256,
+            "samples": [
+              4500.0926418440085,
+              4731.069148936197,
+              4466.533687943266,
+              3984.3014184397425,
+              4210.900709219839,
+              3796.2101063829855,
+              5379.210992907792,
+              3466.607269503528,
+              4125.960549645401,
+              3866.8732269503457,
+              3924.70079787237,
+              3555.9986702127676
+            ]
+          },
+          {
+            "case": "Render command help",
+            "iterations": 2607,
+            "samples": [
+              4686.884925201377,
+              5371.196394323013,
+              4364.275795934013,
+              4826.860375911002,
+              4861.622554660454,
+              4410.465285769152,
+              4831.415420022977,
+              5078.107019562699,
+              4388.265822784847,
+              4640.966628308374,
+              4971.406981204369,
+              4502.429612581519
+            ]
+          }
+        ],
+        "checksum": 69920
+      },
+      "vpm": {
+        "pid": 3201,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register a CLI and route a theme build",
+            "iterations": 1086,
+            "samples": [
+              2986.3029465929944,
+              3838.1289134438503,
+              2809.813996316756,
+              2553.6758747697954,
+              2718.5386740331587,
+              2627.83885819522,
+              2616.751381215468,
+              3012.852670349919,
+              2842.61786372008,
+              2399.9392265193405,
+              1978.0156537753157,
+              2928.560773480668
+            ]
+          },
+          {
+            "case": "Register and parse platform sync",
+            "iterations": 2256,
+            "samples": [
+              1928.948581560272,
+              1868.7389184397337,
+              1312.0753546099234,
+              1444.3705673758982,
+              1808.4370567375909,
+              1931.405141843981,
+              1240.0820035460915,
+              1781.0097517730592,
+              1820.5895390071018,
+              1763.020833333331,
+              1482.1954787234122,
+              1702.441489361705
+            ]
+          },
+          {
+            "case": "Render command help",
+            "iterations": 2607,
+            "samples": [
+              4337.441120061347,
+              3195.451476793263,
+              4134.909474491719,
+              3878.260452627552,
+              5356.156501726104,
+              7923.970847717673,
+              3147.3598005370445,
+              5086.561948599929,
+              6160.673187571925,
+              4697.800920598385,
+              4271.144994246247,
+              4037.175680859253
+            ]
+          }
+        ],
+        "checksum": 66464
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 3205,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register a CLI and route a theme build",
+            "iterations": 2710,
+            "samples": [
+              2664.6217712177126,
+              2850.6918819188136,
+              2873.6162361623597,
+              2830.5350553505527,
+              3088.4992619926197,
+              3006.365313653131,
+              2798.431734317336,
+              2637.1154981549894,
+              2789.9446494465096,
+              2902.536900368989,
+              2650.33837638378,
+              3414.3450184501908
+            ]
+          },
+          {
+            "case": "Register and parse platform sync",
+            "iterations": 4506,
+            "samples": [
+              3320.0918774966813,
+              3429.390590324024,
+              1856.72791833113,
+              2540.3812694185517,
+              14268.826675543725,
+              6931.434087882838,
+              18258.802929427413,
+              7861.0279627163745,
+              7042.1198402130585,
+              2163.0787838437723,
+              2887.298490901026,
+              3219.4205503772746
+            ]
+          },
+          {
+            "case": "Render command help",
+            "iterations": 1548,
+            "samples": [
+              4798.853359173134,
+              3936.7189922481016,
+              4208.252583979311,
+              4489.502583979324,
+              3622.577519379778,
+              5342.485142118946,
+              4752.691214470288,
+              5221.037467700204,
+              5069.9018087854565,
+              3155.7919896640997,
+              4471.73772609824,
+              3557.4664082686954
+            ]
+          }
+        ],
+        "checksum": 89312
+      },
+      "upstream": {
+        "pid": 3234,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register a CLI and route a theme build",
+            "iterations": 2710,
+            "samples": [
+              9925.645756457568,
+              10960.823985239864,
+              21079.397047970473,
+              13984.102214022128,
+              9068.142804428036,
+              11330.227675276741,
+              12480.888560885594,
+              14139.298892988927,
+              12531.642066420693,
+              11899.492619926188,
+              9193.942066420654,
+              7359.17896678969
+            ]
+          },
+          {
+            "case": "Register and parse platform sync",
+            "iterations": 4506,
+            "samples": [
+              3875.6566799822444,
+              6184.0601420328385,
+              4345.0122059476225,
+              4971.084775854424,
+              5984.909010208603,
+              6006.093652907202,
+              4520.87949400799,
+              5279.183311140704,
+              4114.772969374137,
+              4353.704394141147,
+              5437.259431868582,
+              4632.554815801147
+            ]
+          },
+          {
+            "case": "Render command help",
+            "iterations": 1548,
+            "samples": [
+              7144.702842377226,
+              7762.058139534743,
+              8968.803617571104,
+              6398.848191214433,
+              5304.667312661442,
+              5557.009043927739,
+              5866.575581395346,
+              6326.065891472913,
+              4445.251937984437,
+              4110.949612403088,
+              5103.628552971469,
+              4648.821059431517
+            ]
+          }
+        ],
+        "checksum": 24544
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 3258,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register a CLI and route a theme build",
+            "iterations": 206,
+            "samples": [
+              49934.26213592224,
+              91140.16990291266,
+              31080.499999999964,
+              70144.41747572813,
+              48813.51456310657,
+              54707.524271844595,
+              24490.694174757446,
+              49918.28640776695,
+              23509.708737864163,
+              87919.70388349498,
+              11214.805825242976,
+              84565.73786407772
+            ]
+          },
+          {
+            "case": "Register and parse platform sync",
+            "iterations": 621,
+            "samples": [
+              12802.737520128696,
+              9393.452495974294,
+              42026.23349436396,
+              6336.285024154631,
+              4030.8647342994564,
+              4398.818035426761,
+              9559.312399355862,
+              28554.816425120905,
+              31725.442834138503,
+              28639.492753623177,
+              12156.803542673197,
+              13746.578099838904
+            ]
+          },
+          {
+            "case": "Render command help",
+            "iterations": 25,
+            "samples": [
+              4438.359999999193,
+              237408.31999999954,
+              22249.99999999909,
+              23256.679999999506,
+              19884.99999999931,
+              4809.999999997672,
+              3901.639999999134,
+              33823.32000000133,
+              3940.0000000023283,
+              5143.359999997301,
+              4015.000000003965,
+              4060.0000000040386
+            ]
+          }
+        ],
+        "checksum": 146006
+      },
+      "vpm": {
+        "pid": 3260,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register a CLI and route a theme build",
+            "iterations": 206,
+            "samples": [
+              5479.975728155309,
+              9225.728155339639,
+              4983.820388349669,
+              10440.330097087422,
+              6414.033980582397,
+              12986.451456310657,
+              6576.655339805991,
+              11018.402912621348,
+              6188.713592233052,
+              7440.936893203798,
+              4760.718446601907,
+              8054.407766990186
+            ]
+          },
+          {
+            "case": "Register and parse platform sync",
+            "iterations": 621,
+            "samples": [
+              8117.016103059649,
+              10320.719806763325,
+              6500.402576489507,
+              5957.930756843741,
+              3634.9291465378574,
+              3667.9404186795155,
+              4099.906602254428,
+              3712.024154589345,
+              6932.702093397735,
+              6323.938808373498,
+              3936.9967793881233,
+              4187.3317230275225
+            ]
+          },
+          {
+            "case": "Render command help",
+            "iterations": 25,
+            "samples": [
+              3828.32000000235,
+              4386.639999997897,
+              3783.31999999773,
+              3683.359999999993,
+              17813.320000000203,
+              17098.320000000058,
+              40121.680000002016,
+              4574.999999999818,
+              5096.68000000147,
+              4231.67999999805,
+              3921.67999999856,
+              3796.680000000378
+            ]
+          }
+        ],
+        "checksum": 89408
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 3262,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register a CLI and route a theme build",
+            "iterations": 1281,
+            "samples": [
+              6444.769711163159,
+              12551.879781420765,
+              9017.986729117856,
+              18349.791569086643,
+              12106.102263856334,
+              10844.359875097562,
+              6986.371584699459,
+              6384.4652615144305,
+              6803.733801717393,
+              8227.035909445754,
+              6227.946916471513,
+              6867.714285714302
+            ]
+          },
+          {
+            "case": "Register and parse platform sync",
+            "iterations": 2146,
+            "samples": [
+              3365.7581547064547,
+              3842.1672879776634,
+              3382.805219012117,
+              3357.2148182665223,
+              3942.625815470637,
+              4306.209226467852,
+              3934.7623485554336,
+              3811.315470643053,
+              3954.741379310317,
+              3401.6971109039896,
+              3484.4091332711887,
+              3691.4221808014827
+            ]
+          },
+          {
+            "case": "Render command help",
+            "iterations": 2656,
+            "samples": [
+              4347.5779367470095,
+              4113.437876505987,
+              4648.013930722868,
+              4240.587349397603,
+              4006.9182981927765,
+              4446.426204819277,
+              4231.64533132529,
+              4181.397213855447,
+              4413.576054216853,
+              4553.934487951794,
+              4448.136295180729,
+              4307.323042168672
+            ]
+          }
+        ],
+        "checksum": 112544
+      },
+      "upstream": {
+        "pid": 3264,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register a CLI and route a theme build",
+            "iterations": 1281,
+            "samples": [
+              8579.658079625297,
+              13526.3138173302,
+              6256.505074160824,
+              6325.494925839187,
+              6247.170179547203,
+              6189.338017174122,
+              6416.439500390298,
+              6081.218579234952,
+              5537.341139734559,
+              6519.190476190445,
+              6834.406713505051,
+              5666.1131928181
+            ]
+          },
+          {
+            "case": "Register and parse platform sync",
+            "iterations": 2146,
+            "samples": [
+              3546.015843429619,
+              3382.3005591798733,
+              3442.586672879773,
+              4365.4860205032655,
+              3658.512115563855,
+              3294.3462255358722,
+              3450.3341099720255,
+              3830.673345759572,
+              3688.315470643052,
+              3814.596924510746,
+              3541.414259086672,
+              3640.0083876980502
+            ]
+          },
+          {
+            "case": "Render command help",
+            "iterations": 2656,
+            "samples": [
+              4687.437123493981,
+              4701.9171686746995,
+              4580.28990963856,
+              4317.206325301204,
+              4194.575301204832,
+              4745.497740963831,
+              4231.519578313259,
+              4668.878388554208,
+              4487.23004518069,
+              4568.53990963852,
+              4501.0978915662745,
+              4555.1739457831145
+            ]
+          }
+        ],
+        "checksum": 35872
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Register a CLI and route a theme build",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 10548.197871311062,
+          "vpmNs": 2700.9557329462923,
+          "changePct": -74.39414992116957
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 7519.260402684566,
+          "vpmNs": 3213.2828859060382,
+          "changePct": -57.265971467635104
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 14793.086556169428,
+          "vpmNs": 2764.1763351749573,
+          "changePct": -81.31440436936967
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 11614.860147601465,
+          "vpmNs": 2840.613468634683,
+          "changePct": -75.54328306551943
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 49926.274271844595,
+          "vpmNs": 7008.796116504895,
+          "changePct": -85.96170810114418
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 6291.0000000000055,
+          "vpmNs": 7606.703747072606,
+          "changePct": 20.914063695320294
+        }
+      ]
+    },
+    {
+      "case": "Register and parse platform sync",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 4723.426511814179,
+          "vpmNs": 1526.6904285142223,
+          "changePct": -67.67832791098407
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 7132.12131367294,
+          "vpmNs": 1740.4862972892402,
+          "changePct": -75.59651300444699
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 4055.130984042572,
+          "vpmNs": 1772.0152925531952,
+          "changePct": -56.30189753361141
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 4801.819795827785,
+          "vpmNs": 3374.7412339103525,
+          "changePct": -29.719535980033974
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 12479.770531400947,
+          "vpmNs": 5072.631239935632,
+          "changePct": -59.35316897716876
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 3593.0121155638344,
+          "vpmNs": 3751.3688257222675,
+          "changePct": 4.407352523874897
+        }
+      ]
+    },
+    {
+      "case": "Render command help",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 7326.068897637772,
+          "vpmNs": 4111.278965129375,
+          "changePct": -43.881513775347905
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 11553.160184237413,
+          "vpmNs": 3685.676816786059,
+          "changePct": -68.09810685551973
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 4756.87265055619,
+          "vpmNs": 4304.293057153796,
+          "changePct": -9.514225556353217
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 5711.792312661542,
+          "vpmNs": 4480.620155038782,
+          "changePct": -21.554918145282965
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 4976.679999997486,
+          "vpmNs": 4309.1599999979735,
+          "changePct": -13.4129580362782
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 4561.856927710817,
+          "vpmNs": 4327.45048945784,
+          "changePct": -5.138399602782018
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Register a CLI and route a theme build",
+      "upstream_ns": 11082,
+      "vpm_ns": 2802,
+      "change_pct": -75,
+      "upstream_first_pct": -77.9,
+      "vpm_first_pct": -66.4,
+      "process_range_pct": "-74.4, -57.3, -81.3, -75.5",
+      "control_max_abs_pct": 86,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Register and parse platform sync",
+      "upstream_ns": 4763,
+      "vpm_ns": 1756,
+      "change_pct": -62,
+      "upstream_first_pct": -62,
+      "vpm_first_pct": -52.7,
+      "process_range_pct": "-67.7, -75.6, -56.3, -29.7",
+      "control_max_abs_pct": 59.4,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Render command help",
+      "upstream_ns": 6519,
+      "vpm_ns": 4208,
+      "change_pct": -32.7,
+      "upstream_first_pct": -26.7,
+      "vpm_first_pct": -44.8,
+      "process_range_pct": "-43.9, -68.1, -9.5, -21.6",
+      "control_max_abs_pct": 13.4,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}

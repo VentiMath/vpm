@@ -538,6 +538,12 @@ jobs:
           node --test packages/vclack-prompts/test/*.test.cjs
           node scripts/cli-width-conformance/prompts.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vclack-prompts scripts/cli-width-conformance/prompts.cjs
+      - name: Astryx and Capacitor CLI commands on node
+        run: |
+          npm --prefix scripts/astryx-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vcommander/test/*.test.cjs
+          node scripts/astryx-conformance/commander.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vcommander scripts/astryx-conformance/commander.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2451,6 +2457,11 @@ jobs:
         run: |
           bun test packages/vclack-prompts/test/*.test.cjs
           bun scripts/cli-width-conformance/prompts.cjs
+      - name: Astryx and Capacitor CLI commands on bun
+        run: |
+          npm --prefix scripts/astryx-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vcommander/test/*.test.cjs
+          bun scripts/astryx-conformance/commander.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

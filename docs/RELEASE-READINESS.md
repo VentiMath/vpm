@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 24, 2026 the workspace has **400 package folders**. GitHub has
+As of December 24, 2026 the workspace has **401 package folders**. GitHub has
 **35 release families** with 77 published revisions and archives for **113 distinct
-package folders**. The other 287 folders have no published archive. Each family
+package folders**. The other 288 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -180,6 +180,7 @@ entries blurred those boundaries.
 | `vfast-wrap-ansi` | Unpublished. [Astryx CLI ANSI wrapping](../scripts/cli-width-conformance) | Word and grapheme wrapping for styled Astryx CLI prompts through vfast-string-width. |
 | `vclack-core` | Unpublished. [Astryx CLI input and redraws](../scripts/cli-width-conformance) | Interactive input and terminal redraws for Astryx setup through vfast-wrap-ansi. |
 | `vclack-prompts` | Unpublished. [Astryx CLI questions and progress](../scripts/cli-width-conformance) | Astryx setup questions, command logs and progress indicators through vclack-core. |
+| `vcommander` | Unpublished. [Astryx and Capacitor CLI commands](../scripts/astryx-conformance) | Command routing and options for Astryx and Capacitor. |
 | `vrequires-port` | Unpublished. [Default port decisions for URL parsing](../scripts/testing-library-conformance#requires-port) | Verify the packed dependency in its consuming build before switching the site. |
 | `vquerystringify` | Unpublished. [Flat query parsing and formatting for url-parse](../scripts/testing-library-conformance#querystringify) | Verify the packed dependency in its consuming build before switching the site. |
 | `vuniversalify` | Unpublished. [Callback and promise adapters for file and cookie utilities](../scripts/testing-library-conformance#universalify) | Verify the packed dependency in its consuming build before switching the site. |
