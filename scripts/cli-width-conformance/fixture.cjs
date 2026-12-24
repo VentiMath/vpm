@@ -95,6 +95,31 @@ async function withStack(names, check) {
         : require.resolve(
             path.resolve(__dirname, "../../packages", "v" + name),
           );
+    // Materialize a complete consumer tree. A symlink to the root alone
+    // depends on whether the runtime resolves imports at the link or target.
+    const copied = new Set();
+    function install(alias, file) {
+      if (copied.has(alias)) return;
+      copied.add(alias);
+      const dir = path.dirname(file);
+      const manifest = JSON.parse(
+        fs.readFileSync(path.join(dir, "package.json")),
+      );
+      const dest = path.join(modules, alias);
+      fs.mkdirSync(dest, { recursive: true });
+      // Copy the public entry files only, never workspace node_modules.
+      for (const item of ["package.json", ...manifest.files]) {
+        for (const part of fs.globSync(item, { cwd: dir })) {
+          fs.cpSync(path.join(dir, part), path.join(dest, part), {
+            recursive: true,
+          });
+        }
+      }
+      a.deepEqual(fs.readFileSync(load.resolve(alias)), fs.readFileSync(file));
+      for (const dep of Object.keys(manifest.dependencies ?? {})) {
+        install(dep, createRequire(file).resolve(dep));
+      }
+    }
     const packages = [
       "@clack/prompts",
       "@clack/core",
@@ -105,11 +130,7 @@ async function withStack(names, check) {
     for (const name of new Set([...packages, ...names])) {
       const target = path.join(modules, name);
       if (names.includes(name)) {
-        fs.symlinkSync(path.dirname(resolve(name)), target, "dir");
-        a.equal(
-          fs.realpathSync(load.resolve(name)),
-          fs.realpathSync(resolve(name)),
-        );
+        install(name, resolve(name));
       } else
         fs.cpSync(path.join(__dirname, "node_modules", name), target, {
           recursive: true,
