@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "prismjs",
+    "version": "1.30.0",
+    "repository": "https://github.com/PrismJS/prism",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-DEvV2ZF2r2/63V+tK8hQvrR2ZGn10srHbXviTlcv7Kpzw8jWiNTqbVgjO3IY8RxrrOUF8VPMQQFysYYYv0YZxw=="
+  },
+  "caller": {
+    "revision": "3fd5d6f1f9f7df85a679052cfa588d332295a2df",
+    "scope": "FuseHighlight code blocks and formatted settings"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "FuseHighlight code blocks and formatted settings. See README for limits."
+  },
+  "changes": [
+    "Creates text and token nodes in the owning document without parsing HTML.",
+    "Provides Bash and TSX alongside the other supported grammars without global registration."
+  ],
+  "references": [
+    "https://github.com/PrismJS/prism"
+  ]
+}

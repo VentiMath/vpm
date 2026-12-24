@@ -456,6 +456,13 @@ jobs:
           node scripts/postcss-conformance/contract.cjs
           node scripts/postcss-conformance/vite.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vpostcss scripts/postcss-conformance/contract.cjs
+      - name: Code examples and JSON settings on node
+        run: |
+          npm --prefix scripts/reader-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vprismjs/test/*.test.cjs
+          node scripts/reader-conformance/contract.cjs
+          node scripts/reader-conformance/browser.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vprismjs scripts/reader-conformance/contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2299,6 +2306,11 @@ jobs:
           bun test packages/vpostcss/test/*.test.cjs
           bun scripts/postcss-conformance/contract.cjs
           bun scripts/postcss-conformance/vite.cjs
+      - name: Code examples and JSON settings on bun
+        run: |
+          npm --prefix scripts/reader-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vprismjs/test/*.test.cjs
+          bun scripts/reader-conformance/contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs
