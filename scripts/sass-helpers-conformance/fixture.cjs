@@ -11,7 +11,7 @@ function entry(name) {
   );
   return createRequire(file).resolve(name);
 }
-function fixture(root, packages) {
+function fixture(root, packages, packed = {}) {
   const base = p.join(root, "node_modules"),
     tmp = fs.mkdtempSync(p.join(base, ".vpm-sass-"));
   const modules = p.join(tmp, "node_modules");
@@ -24,7 +24,9 @@ function fixture(root, packages) {
     copy("sass-embedded");
     if (packages.includes("sync-message-port")) copy("sync-child-process");
     for (const name of packages) {
-      const file = entry("v" + name);
+      const file = packed[name]
+        ? require.resolve(p.resolve(packed[name]))
+        : entry("v" + name);
       fs.symlinkSync(p.dirname(file), p.join(modules, name), "dir");
       const parent =
         name === "sync-message-port" ? "sync-child-process" : "sass-embedded";

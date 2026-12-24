@@ -38,3 +38,18 @@ using either port implementation. Version 1.1.1 respects byte offsets and
 lengths on child output. Updating that one lock entry allowed the same
 48 compiles to complete. This is a caller requirement for the tested Bun
 configuration.
+
+## Application upgrade check
+
+In a separate application checkout, a clean frozen install with Sass Embedded
+2.3.0 and sync-child-process 1.1.1 passed typechecking and the production
+build. All 44 emitted CSS paths and SHA-256 hashes matched the old build.
+Seven of the 16 editor stylesheets changed their unbundled compiler output.
+A Chrome comparison of 81 example elements in light and dark themes at
+390 and 1,200 pixels found no computed-style differences.
+
+With the compiler fixed at 2.3.0, substituting both VPM helpers produced
+identical CSS for all 16 editor stylesheets in synchronous and asynchronous
+runs on Node and Bun. Reusing a synchronous compiler for three passes also
+succeeded in all four runtime and implementation combinations. These are
+application observations. The public fixtures above use smaller examples.

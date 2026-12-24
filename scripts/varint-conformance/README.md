@@ -1,7 +1,17 @@
-# Sass compilation IDs
+# Compiler IDs and standalone buffer checks
 
-Install the pinned controls with `npm ci --prefix scripts/varint-conformance --ignore-scripts`. Run `caller.cjs` here with Node or Bun. It loads an unchanged copy of Sass Embedded 1.86.3 against VPM, then verifies a synchronous stylesheet and 132 concurrent replies. A separate upstream compile checks the output. `archives.cjs` exercises both runtimes after clean and frozen installs with npm and Bun. Unit tests compare wire bytes, widths, offsets and decoded values against varint 6.0.0.
+Install the controls with `npm ci --ignore-scripts` in this directory and
+in [sass-helpers-conformance](../sass-helpers-conformance). Only the latter
+installs a compiler. The shared compiler version is Sass Embedded 2.3.0.
 
-[Package](../../packages/vvarint)
+Run `caller.cjs` with Node 24 and Bun. The unchanged Sass host uses vvarint,
+vsupports-color and vsync-message-port together. It checks synchronous CSS
+against the reference compiler and verifies 132 concurrent replies by ID.
+`node archives.cjs` repeats the checks using fresh and frozen npm and Bun
+installs of [vvarint](../../packages/vvarint).
 
-Set `VBUFFER_BUILDER_PACKAGE=./packages/vbuffer-builder` when running the caller from the repository root to check both VPM leaves together. `builder-archives.cjs` repeats this with independently packed buffer-builder installs.
+Sass Embedded 2.3.0 no longer imports buffer-builder. Its 0.2.0 control
+remains a standalone test and benchmark fixture for
+[vbuffer-builder](../../packages/vbuffer-builder). Run
+`node builder-archives.cjs` to check its packed CJS and ESM entry points
+and packet header bytes without loading a compiler.

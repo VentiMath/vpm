@@ -16,8 +16,7 @@ try {
       assert.equal(createRequire(import.meta.url)('vbuffer-builder'),Builder);const header=new Builder(8).appendUInt8(128).appendUInt8(1);assert.deepEqual([...header.get()],[128,1]);`);
     for(const bin of ['node','bun']){
       run(bin,['check.mjs'],cwd);
-      run(bin,[__dirname+'/caller.cjs'],cwd,{VBUFFER_BUILDER_PACKAGE:cwd+'/node_modules/vbuffer-builder'});
     }
   }
-  console.log('Fresh/frozen npm and Bun installs pass CJS, ESM and Sass compiler checks');
+  console.log('Fresh/frozen npm and Bun installs pass standalone CJS, ESM and packet header checks');
 }finally{fs.rmSync(folder,{recursive:true,force:true})}

@@ -12,6 +12,6 @@
   },
   "caller": {
     "revision": "aa110e55",
-    "scope": "App-pinned Sass Embedded 1.86.3 writes packet length headers with appendUInt8, length and copy."
+    "scope": "The original compiler caller used appendUInt8, length and copy for packet headers. Sass Embedded 2.3.0 omits this dependency. The package is tested independently."
   }
 }

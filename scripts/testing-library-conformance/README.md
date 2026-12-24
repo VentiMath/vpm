@@ -727,7 +727,7 @@ node scripts/testing-library-conformance/leaf-archives.cjs vto-regex-range scrip
 
 ## has-flag
 
-The site uses sass-embedded 1.86.3. It gets the compiler alertColor default from supports-color 8.1.1, which checks CLI arguments with has-flag 4.0.0. Compare 4,860 argument combinations, then reload supports-color 8.1.1 for each of 15 flags against both implementations. Reuse the pinned debug fixture for the controls.
+Sass Embedded 2.3.0 reads the compiler alertColor default from supports-color 8.1.1. VPM checks that path with vsupports-color and vhas-flag. Compare 4,860 argument combinations, then reload supports-color 8.1.1 for each of 15 flags against both implementations. Reuse the pinned debug fixture for the controls.
 
 ```sh
 node scripts/testing-library-conformance/has-flag-contract.cjs

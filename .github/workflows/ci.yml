@@ -2606,7 +2606,7 @@ jobs:
       - run: bun scripts/base64-js-conformance/caller.cjs
       - run: bun test packages/vvarint/test
       - run: bun test packages/vbuffer-builder/test
-      - run: VBUFFER_BUILDER_PACKAGE=./packages/vbuffer-builder bun scripts/varint-conformance/caller.cjs
+      - run: bun scripts/varint-conformance/caller.cjs
       - run: npm --prefix scripts/source-map-conformance ci --ignore-scripts
       - run: bun test packages/vsource-map-js/test
       - run: bun scripts/source-map-conformance/caller.cjs

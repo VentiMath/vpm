@@ -23,25 +23,25 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-22T12:21:24.574Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-24T08:55:07.915Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Color flag | 22 | 18 | -19.4% | -13.7% | -19.4% | 164.7% | unestablished at this precision |
-| Option terminator | 25 | 13 | -47.6% | -49.3% | -45.3% | 7.4% | lower time in every pair, beyond control spread |
+| Color flag | 22 | 18 | -18.2% | -15.8% | -20.8% | 2.8% | lower time in every pair, beyond control spread |
+| Option terminator | 24 | 13 | -46.2% | -45.3% | -46.7% | 17.4% | lower time in every pair, beyond control spread |
 
 ## Bun 1.4.4
 
-Recorded 2026-12-22T12:21:32.716Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-24T08:55:15.817Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Color flag | 6 | 10 | 79.7% | 79.7% | 73.7% | 11.7% | higher time in every pair, beyond control spread |
-| Option terminator | 32 | 7 | -78.5% | -78.5% | -79.3% | 10.5% | lower time in every pair, beyond control spread |
+| Color flag | 6 | 9 | 58.1% | 68.2% | 55.4% | 0.7% | higher time in every pair, beyond control spread |
+| Option terminator | 32 | 7 | -79.2% | -78.9% | -81.6% | 2.2% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

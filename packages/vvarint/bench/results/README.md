@@ -4,9 +4,9 @@ The fixture writes, reads and sizes IDs ranging from one byte to the maximum saf
 
 | Operation | Node 24 upstream → VPM (ns) | Paired change | Bun 1.4.4 upstream → VPM (ns) | Paired change |
 |---|---:|---:|---:|---:|
-| write compilation ID to Buffer | 91 → 9 | -90.5% | 9 → 38 | +346.4% |
-| read compilation ID from Buffer | 16 → 14 | -7.7% † | 14 → 11 | -22.3% |
-| size outgoing compilation ID | 7 → 9 | +31.7% † | 7 → 5 | -26.2% |
+| write compilation ID to Buffer | 93 → 9 | -90.6% | 8 → 37 | +340.6% |
+| read compilation ID from Buffer | 15 → 15 | -3.6% † | 14 → 11 | -21.6% |
+| size outgoing compilation ID | 7 → 9 | +35.7% | 7 → 5 | -22.1% † |
 
 Four comparison pairs alternate execution order in fresh processes. Two identical-source pairs measure run-to-run variation. † marks differences unresolved at this precision.
 
