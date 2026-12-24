@@ -1,0 +1,30 @@
+# Terminal widths for Astryx
+
+Astryx CLI 0.1.2 uses Clack for interactive project setup. This fixture pins
+the prompt stack used by the application, including @clack/prompts 1.6.0,
+fast-wrap-ansi 0.2.2, fast-string-width 3.0.2 and fast-string-truncated-width
+3.0.3. The application uses this path in developer tooling.
+
+Run from the repository root.
+
+```sh
+npm --prefix scripts/cli-width-conformance ci --ignore-scripts --no-audit --no-fund
+node scripts/cli-width-conformance/width.cjs
+bun scripts/cli-width-conformance/width.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vfast-string-truncated-width scripts/cli-width-conformance/width.cjs
+```
+
+The comparison installs the [VPM leaf](../../packages/vfast-string-truncated-width)
+under the original import in a temporary dependency tree. Resolution checks
+confirm that Clack and fast-wrap-ansi use the unchanged width caller.
+Each runtime compares 1,323 measurements with three sets of widths, 576
+plain truncations, 168 wraps and three terminal transcripts. The interactive
+checks render a note and log line, press Down and Enter in a selector,
+then compare both output and selection at 26, 42 and 80 columns.
+
+The direct checks also reproduce two upstream results outside Clack's
+unlimited-width path. With two columns, `x界!` retains only `x` but reports
+width two. With a single column reserved for an ellipsis, a styled label
+can return a negative infinite slice index. VPM reports one column for the
+first case and an offset immediately after the opening style for the second.
+See the [isolated measurements](../../packages/vfast-string-truncated-width/bench/results).

@@ -512,6 +512,12 @@ jobs:
           node --test packages/vsync-child-process/test/*.test.cjs
           node scripts/sass-helpers-conformance/child.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vsync-child-process scripts/sass-helpers-conformance/child.cjs
+      - name: Astryx CLI truncated width on node
+        run: |
+          npm --prefix scripts/cli-width-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vfast-string-truncated-width/test/*.test.cjs
+          node scripts/cli-width-conformance/width.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vfast-string-truncated-width scripts/cli-width-conformance/width.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2404,6 +2410,11 @@ jobs:
         run: |
           bun test packages/vsync-child-process/test/*.test.cjs
           bun scripts/sass-helpers-conformance/child.cjs
+      - name: Astryx CLI truncated width on bun
+        run: |
+          npm --prefix scripts/cli-width-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vfast-string-truncated-width/test/*.test.cjs
+          bun scripts/cli-width-conformance/width.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

@@ -531,6 +531,13 @@
       "name": "vfast-deep-equal",
       "version": "0.1.0",
     },
+    "packages/vfast-string-truncated-width": {
+      "name": "vfast-string-truncated-width",
+      "version": "3.0.3",
+      "dependencies": {
+        "vget-east-asian-width": "1.7.0",
+      },
+    },
     "packages/vfast-xml-builder": {
       "name": "vfast-xml-builder",
       "version": "0.1.0",
@@ -2817,6 +2824,8 @@
     "vextend": ["vextend@workspace:packages/vextend"],
 
     "vfast-deep-equal": ["vfast-deep-equal@workspace:packages/vfast-deep-equal"],
+
+    "vfast-string-truncated-width": ["vfast-string-truncated-width@workspace:packages/vfast-string-truncated-width"],
 
     "vfast-xml-builder": ["vfast-xml-builder@workspace:packages/vfast-xml-builder"],
 
