@@ -4,6 +4,7 @@ const a = require("node:assert/strict"),
   path = require("node:path");
 const { chromium } = require("playwright-core"),
   scene = require("./vite.cjs");
+const { setTimeout: delay } = require("node:timers/promises");
 const component = (label, extra = false, force = false) =>
   [
     'import {memo,useState,useRef} from "react"',
@@ -80,6 +81,13 @@ async function run(browser, replacement) {
         ]);
         rows.push(row);
       };
+      // On Linux Vite's watcher coalesces saves to the same file for 50 ms.
+      // The browser can paint the previous edit within that window. Separate
+      // the writes while keeping every observed HMR result mandatory.
+      const save = async (source) => {
+        await delay(100);
+        fs.writeFileSync(file, source);
+      };
       try {
         await button.waitFor({ timeout: 12000 });
         await page.evaluate(() => {
@@ -88,19 +96,20 @@ async function run(browser, replacement) {
         });
         await button.click();
         await check("First 1");
-        fs.writeFileSync(file, component("Edited"));
+        await save(component("Edited"));
         await check("Edited 1");
-        fs.writeFileSync(file, component("Hooks", true));
+        await save(component("Hooks", true));
         await check("Hooks 0");
         await page.evaluate(() => {
           window.saved = document.querySelector("button");
         });
         await button.click();
         await check("Hooks 1");
-        fs.writeFileSync(file, component("Reset", true, true));
+        await save(component("Reset", true, true));
         await check("Reset 0");
       } catch (e) {
         console.error(
+          replacement ? "vreact-refresh" : "react-refresh",
           errors,
           rows,
           (await page.locator("body").innerText()).slice(0, 230),
