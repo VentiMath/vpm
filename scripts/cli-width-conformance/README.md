@@ -28,3 +28,20 @@ width two. With a single column reserved for an ellipsis, a styled label
 can return a negative infinite slice index. VPM reports one column for the
 first case and an offset immediately after the opening style for the second.
 See the [isolated measurements](../../packages/vfast-string-truncated-width/bench/results).
+
+## Full labels
+
+With the same fixture installed, run the following from the repository root.
+
+~~~sh
+node scripts/cli-width-conformance/columns.cjs
+bun scripts/cli-width-conformance/columns.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vfast-string-width scripts/cli-width-conformance/columns.cjs
+~~~
+
+Clack and fast-wrap-ansi resolve [vfast-string-width](../../packages/vfast-string-width)
+in a temporary consumer. The test compares 2,704 label measurements across
+four option sets, 390 wraps through the original line wrapper and four
+interactive transcripts from 18 to 80 columns. The
+[measurements](../../packages/vfast-string-width/bench/results) time
+batches of four labels without terminal I/O.

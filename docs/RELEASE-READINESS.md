@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 24, 2026 the workspace has **396 package folders**. GitHub has
+As of December 24, 2026 the workspace has **397 package folders**. GitHub has
 **35 release families** with 77 published revisions and archives for **113 distinct
-package folders**. The other 283 folders have no published archive. Each family
+package folders**. The other 284 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -176,6 +176,7 @@ entries blurred those boundaries.
 | `vsync-message-port` | Unpublished. [Sass worker messages](../scripts/sass-helpers-conformance) | Worker transport for sync-child-process. Both ends of each channel must use VPM together. |
 | `vsync-child-process` | Unpublished. [Sass child process](../scripts/sass-helpers-conformance) | Synchronous compiler transport for Sass Embedded 2.3.0 using vsync-message-port. |
 | `vfast-string-truncated-width` | Unpublished. [Astryx CLI truncated width](../scripts/cli-width-conformance) | Astryx CLI prompt layout through fast-string-width and fast-wrap-ansi. |
+| `vfast-string-width` | Unpublished. [Astryx CLI column counts](../scripts/cli-width-conformance) | Terminal column measurement for Astryx CLI labels and menus through vfast-string-truncated-width. |
 | `vrequires-port` | Unpublished. [Default port decisions for URL parsing](../scripts/testing-library-conformance#requires-port) | Verify the packed dependency in its consuming build before switching the site. |
 | `vquerystringify` | Unpublished. [Flat query parsing and formatting for url-parse](../scripts/testing-library-conformance#querystringify) | Verify the packed dependency in its consuming build before switching the site. |
 | `vuniversalify` | Unpublished. [Callback and promise adapters for file and cookie utilities](../scripts/testing-library-conformance#universalify) | Verify the packed dependency in its consuming build before switching the site. |

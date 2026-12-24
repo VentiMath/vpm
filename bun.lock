@@ -538,6 +538,13 @@
         "vget-east-asian-width": "1.7.0",
       },
     },
+    "packages/vfast-string-width": {
+      "name": "vfast-string-width",
+      "version": "3.0.2",
+      "dependencies": {
+        "vfast-string-truncated-width": "3.0.3",
+      },
+    },
     "packages/vfast-xml-builder": {
       "name": "vfast-xml-builder",
       "version": "0.1.0",
@@ -2826,6 +2833,8 @@
     "vfast-deep-equal": ["vfast-deep-equal@workspace:packages/vfast-deep-equal"],
 
     "vfast-string-truncated-width": ["vfast-string-truncated-width@workspace:packages/vfast-string-truncated-width"],
+
+    "vfast-string-width": ["vfast-string-width@workspace:packages/vfast-string-width"],
 
     "vfast-xml-builder": ["vfast-xml-builder@workspace:packages/vfast-xml-builder"],
 

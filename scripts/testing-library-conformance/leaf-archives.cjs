@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vfast-string-width": ["vfast-string-truncated-width"],
     "vfast-string-truncated-width": ["vget-east-asian-width"],
     "vsync-child-process": ["vsync-message-port"],
     "vsupports-color": ["vhas-flag"],
