@@ -77,3 +77,13 @@ cursor across 17 questions, plus 56 prefixed strings. Cancellation is
 compared through each library's own symbol guard. The separate package
 tests exercise failure cleanup, Unicode edits and terminal resizing.
 These fixtures use synthetic project paths and never install a template.
+
+## CLI menus and output
+
+Run `node scripts/cli-width-conformance/prompts.cjs` and repeat with Bun.
+The [VPM prompts](../../packages/vclack-prompts) and the unmodified reference
+stack receive the same 17 questions. Replay cursor movement and erasure
+before comparing the visible result. Six additional transcripts exercise
+notes, log levels, immediate progress completion and guides across terminal
+widths. These comparisons omit color and spinner animation timing. Package
+tests cover frame cleanup, input cancellation and noninteractive output.

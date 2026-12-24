@@ -533,6 +533,11 @@ jobs:
           node --test packages/vclack-core/test/*.test.cjs
           node scripts/cli-width-conformance/core.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vclack-core scripts/cli-width-conformance/core.cjs
+      - name: Astryx CLI questions and progress on node
+        run: |
+          node --test packages/vclack-prompts/test/*.test.cjs
+          node scripts/cli-width-conformance/prompts.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vclack-prompts scripts/cli-width-conformance/prompts.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2442,6 +2447,10 @@ jobs:
         run: |
           bun test packages/vclack-core/test/*.test.cjs
           bun scripts/cli-width-conformance/core.cjs
+      - name: Astryx CLI questions and progress on bun
+        run: |
+          bun test packages/vclack-prompts/test/*.test.cjs
+          bun scripts/cli-width-conformance/prompts.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

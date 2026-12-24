@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@clack/prompts",
+    "version": "1.6.0",
+    "repository": "https://github.com/bombshell-dev/clack",
+    "checked": "2026-12-24",
+    "npmIntegrity": "sha512-EYlRokl8szrP9Z25qT5aepMdBjzBvHF9ZEhzIiUBc9guz/T31EqRgvD0QSgZcpE93xiwrr+OkB4nz0BZyF6fSA=="
+  },
+  "caller": {
+    "revision": "16b9e90a2d75d6c38b2ae34b42b5518d6ce8f448",
+    "scope": "Astryx setup questions, command logs and progress indicators"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Astryx setup questions, command logs and progress indicators. See README for limits."
+  },
+  "changes": [
+    "Render selected options and validation feedback using VPM terminal primitives.",
+    "Keep spinner progress scoped to the caller's output stream."
+  ],
+  "references": [
+    "https://github.com/bombshell-dev/clack"
+  ]
+}
