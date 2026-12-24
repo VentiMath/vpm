@@ -442,6 +442,13 @@ jobs:
           node --test packages/vtinyglobby/test/*.test.cjs
           node scripts/vite-files-conformance/tinyglobby-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vtinyglobby scripts/vite-files-conformance/tinyglobby-contract.cjs
+      - name: React Fast Refresh in Vite on node
+        run: |
+          npm --prefix scripts/react-refresh-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vreact-refresh/test/*.test.cjs
+          node scripts/react-refresh-conformance/contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vreact-refresh scripts/react-refresh-conformance/contract.cjs
+          node scripts/react-refresh-conformance/browser.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2274,6 +2281,11 @@ jobs:
         run: |
           bun test packages/vtinyglobby/test/*.test.cjs
           bun scripts/vite-files-conformance/tinyglobby-contract.cjs
+      - name: React Fast Refresh in Vite on bun
+        run: |
+          npm --prefix scripts/react-refresh-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vreact-refresh/test/*.test.cjs
+          bun scripts/react-refresh-conformance/contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

@@ -1,0 +1,40 @@
+{
+  "name": "vreact-refresh",
+  "version": "0.19.0",
+  "description": "Fast Refresh Babel instrumentation for the Vite React development plugin",
+  "type": "commonjs",
+  "types": "./index.d.cts",
+  "exports": {
+    "./package.json": "./package.json",
+    "./babel": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "index.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md",
+    "hooks.cjs"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vreact-refresh"
+  }
+}

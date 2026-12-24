@@ -1,0 +1,33 @@
+{
+  "upstream": {
+    "name": "react-refresh",
+    "version": "0.19.0",
+    "repository": "https://github.com/react/react/tree/main/packages/react-refresh",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-5HdstYgoJBbBofjapO5qCPcovECJCBfvjLb+iTcsmqDFVMRdqy0qs7iiInBJTUXmIFc2bjoc5b2HVLp2zRtYhQ=="
+  },
+  "alsoCompared": {
+    "name": "react-refresh",
+    "version": "0.17.0",
+    "repository": "https://github.com/react/react/tree/main/packages/react-refresh",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-z6F7K9bV85EfseRCp2bzrpyQ0Gkw1uLoCel9XBVWPg/TjRj94SkJzUTGfOa4bs7iJvBWtQG0Wq7wnI0syw3EBQ=="
+  },
+  "caller": {
+    "revision": "9b18876183a2ed866ddbb1d249c24343ab390a58",
+    "scope": "Fast Refresh Babel instrumentation for the Vite React development plugin"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Fast Refresh Babel instrumentation for the Vite React development plugin. See README for limits."
+  },
+  "changes": [
+    "Uses the caller's Babel syntax tree and the React runtime already provided by Vite.",
+    "Instruments component identities and hook signatures for development only."
+  ],
+  "references": [
+    "https://github.com/react/react/tree/main/packages/react-refresh",
+    "https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react"
+  ]
+}
