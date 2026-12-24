@@ -1,0 +1,34 @@
+{
+  "upstream": {
+    "name": "picomatch",
+    "version": "4.0.7",
+    "repository": "https://github.com/micromatch/picomatch",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA=="
+  },
+  "alsoCompared": {
+    "name": "picomatch",
+    "version": "4.0.3",
+    "repository": "https://github.com/micromatch/picomatch",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-5gTmgEY/sqK6gFXLIsQNH19lWb4ebPDLA4SdLP7dsWkIXHWlG66oPuVvXSGFPppYZz8ZDZq0dYYrbHfBCVUb1Q=="
+  },
+  "caller": {
+    "revision": "9b18876183a2ed866ddbb1d249c24343ab390a58",
+    "scope": "Build path filters and glob scanning for Vite, Rollup and tinyglobby"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Build path filters and glob scanning for Vite, Rollup and tinyglobby. See README for limits."
+  },
+  "changes": [
+    "Compiles path segments with VPM's bounded matcher.",
+    "Scans glob bases and parts without generating a regular expression."
+  ],
+  "references": [
+    "https://github.com/micromatch/picomatch#readme",
+    "https://vite.dev/guide/features.html#glob-import",
+    "https://github.com/SuperchupuDev/tinyglobby"
+  ]
+}

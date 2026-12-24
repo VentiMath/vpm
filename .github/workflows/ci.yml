@@ -426,6 +426,12 @@ jobs:
           node --test packages/vtesting-library-react/test/*.test.cjs
           node scripts/testing-library-conformance/testing-library-react-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vtesting-library-react scripts/testing-library-conformance/testing-library-react-contract.cjs
+      - name: Vite path filters on node
+        run: |
+          npm --prefix scripts/vite-files-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vpicomatch/test/*.test.cjs
+          node scripts/vite-files-conformance/picomatch-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vpicomatch scripts/vite-files-conformance/picomatch-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2245,6 +2251,11 @@ jobs:
           npm --prefix scripts/testing-library-conformance/react-control ci --ignore-scripts --no-audit --no-fund
           bun test packages/vtesting-library-react/test/*.test.cjs
           bun scripts/testing-library-conformance/testing-library-react-contract.cjs
+      - name: Vite path filters on bun
+        run: |
+          npm --prefix scripts/vite-files-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vpicomatch/test/*.test.cjs
+          bun scripts/vite-files-conformance/picomatch-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

@@ -26,6 +26,9 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    vpicomatch: ["vminimatch"],
+    vminimatch: ["vbrace-expansion"],
+    "vbrace-expansion": ["vbalanced-match"],
     "vtesting-library-react": ["vtesting-library-dom"],
     "vopen-draft-logger": ["vis-node-process", "voutvariant"],
     "vtesting-library-dom": ["vdom-accessibility-api", "varia-query"],
@@ -98,7 +101,12 @@ try {
             "README.md",
             "package.json",
           ]
-        : [...meta.files, "package.json"]
+        : [
+            ...meta.files.flatMap(file => file.includes("*")
+              ? fs.globSync(file, { cwd: folder })
+              : [file]),
+            "package.json",
+          ]
       ).sort(),
     );
     const expected =
