@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 23, 2026 the workspace has **391 package folders**. GitHub has
+As of December 24, 2026 the workspace has **392 package folders**. GitHub has
 **35 release families** with 77 published revisions and archives for **113 distinct
-package folders**. The other 278 folders have no published archive. Each family
+package folders**. The other 279 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -171,6 +171,7 @@ entries blurred those boundaries.
 | `vprop-types` | Unpublished. [Prop types for React components](../scripts/prop-types-conformance) | Explicit checks and library declarations. React 19 elements and bigint children are supported. Production skips validation. |
 | `vreact-apexcharts` | Unpublished. [React ApexCharts for family growth and dashboards](../scripts/react-apexcharts-conformance) | Family growth and dashboard charts. React and the ApexCharts drawing engine remain peers. Browser wrapper only. |
 | `vtapable` | Unpublished. [Tailwind resolver hooks](../scripts/tailwind-resolve-conformance) | Three hooks for the Tailwind resolver. Parallel and waterfall hooks are outside scope. |
+| `venhanced-resolve` | Unpublished. [Tailwind styles and plugin resolution](../scripts/tailwind-resolve-conformance) | Synchronous filesystem configuration used by Tailwind. Requires vtapable. Check the Vite build before switching the application. |
 | `vrequires-port` | Unpublished. [Default port decisions for URL parsing](../scripts/testing-library-conformance#requires-port) | Verify the packed dependency in its consuming build before switching the site. |
 | `vquerystringify` | Unpublished. [Flat query parsing and formatting for url-parse](../scripts/testing-library-conformance#querystringify) | Verify the packed dependency in its consuming build before switching the site. |
 | `vuniversalify` | Unpublished. [Callback and promise adapters for file and cookie utilities](../scripts/testing-library-conformance#universalify) | Verify the packed dependency in its consuming build before switching the site. |
