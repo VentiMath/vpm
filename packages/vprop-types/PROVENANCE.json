@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "prop-types",
+    "version": "15.8.1",
+    "repository": "https://github.com/facebook/prop-types",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-oj87CgZICdulUohogVAR7AjlC0327U4el4L6eAvOqCeudMDVU0NThNaV+b9Df4dXgSP1gXMTnPdhfe/2qDH5cg=="
+  },
+  "caller": {
+    "revision": "3fd5d6f1f9f7df85a679052cfa588d332295a2df",
+    "scope": "MUI picker and timeline declarations and React chart props"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "MUI picker and timeline declarations and React chart props. See README for limits."
+  },
+  "changes": [
+    "Recognizes React 19 elements and bigint children without a runtime dependency on React.",
+    "Keeps development diagnostics out of production bundles."
+  ],
+  "references": [
+    "https://github.com/facebook/prop-types"
+  ]
+}

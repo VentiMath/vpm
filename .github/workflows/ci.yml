@@ -469,6 +469,12 @@ jobs:
           node --test packages/vbabel-runtime/test/*.test.cjs
           node scripts/babel-runtime-conformance/contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbabel-runtime scripts/babel-runtime-conformance/contract.cjs
+      - name: Prop types for React components on node
+        run: |
+          npm --prefix scripts/prop-types-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vprop-types/test/*.test.cjs
+          node scripts/prop-types-conformance/contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vprop-types scripts/prop-types-conformance/contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2326,6 +2332,11 @@ jobs:
           npm --prefix scripts/babel-runtime-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vbabel-runtime/test/*.test.cjs
           bun scripts/babel-runtime-conformance/contract.cjs
+      - name: Prop types for React components on bun
+        run: |
+          npm --prefix scripts/prop-types-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vprop-types/test/*.test.cjs
+          bun scripts/prop-types-conformance/contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs
