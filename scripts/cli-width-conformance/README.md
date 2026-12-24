@@ -45,3 +45,25 @@ four option sets, 390 wraps through the original line wrapper and four
 interactive transcripts from 18 to 80 columns. The
 [measurements](../../packages/vfast-string-width/bench/results) time
 batches of four labels without terminal I/O.
+
+## Wrapping
+
+~~~sh
+node scripts/cli-width-conformance/wrap.cjs
+bun scripts/cli-width-conformance/wrap.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vfast-wrap-ansi scripts/cli-width-conformance/wrap.cjs
+~~~
+
+The fixture resolves [vfast-wrap-ansi](../../packages/vfast-wrap-ansi)
+from Clack core and prompts, with vfast-string-width installed for both
+the wrapper and the direct prompt imports. Each runtime compares 33,600
+generated layouts across seven option combinations and 620 styled or
+linked labels. The interactive check captures a note, log message and
+keyboard selection at 18 terminal sizes from 10 to 80 columns.
+
+The direct test also demonstrates a difference at four columns. The
+family emoji in “A👨‍👩‍👧‍👦Bcd” stays on the first row in VPM. Upstream splits
+the family across rows. The [package tests](../../packages/vfast-wrap-ansi/test/wrap.test.cjs)
+check link terminators, combined colors and intensity, and whole glyphs.
+[Isolated measurements](../../packages/vfast-wrap-ansi/bench/results)
+cover identical output on both sides and exclude terminal I/O.

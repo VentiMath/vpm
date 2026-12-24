@@ -523,6 +523,11 @@ jobs:
           node --test packages/vfast-string-width/test/*.test.cjs
           node scripts/cli-width-conformance/columns.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vfast-string-width scripts/cli-width-conformance/columns.cjs
+      - name: Astryx CLI ANSI wrapping on node
+        run: |
+          node --test packages/vfast-wrap-ansi/test/*.test.cjs
+          node scripts/cli-width-conformance/wrap.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vfast-wrap-ansi scripts/cli-width-conformance/wrap.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2424,6 +2429,10 @@ jobs:
         run: |
           bun test packages/vfast-string-width/test/*.test.cjs
           bun scripts/cli-width-conformance/columns.cjs
+      - name: Astryx CLI ANSI wrapping on bun
+        run: |
+          bun test packages/vfast-wrap-ansi/test/*.test.cjs
+          bun scripts/cli-width-conformance/wrap.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

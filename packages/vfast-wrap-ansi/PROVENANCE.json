@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "fast-wrap-ansi",
+    "version": "0.2.2",
+    "repository": "https://github.com/43081j/fast-wrap-ansi",
+    "checked": "2026-12-24",
+    "npmIntegrity": "sha512-7F2Fl+TjRSenLqlU3UjSH0iyqopqoZIu7eZVpEirP2g1GtWa2G/ecEmBdgz31+Mxr+ELclgg6sokpSFIQiZ02Q=="
+  },
+  "caller": {
+    "revision": "148228cbfcabc8949435d03655082d145b33b00d",
+    "scope": "Word and grapheme wrapping for styled Astryx CLI prompts"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Word and grapheme wrapping for styled Astryx CLI prompts. See README for limits."
+  },
+  "changes": [
+    "Line breaks preserve grapheme boundaries, including flags and joined emoji.",
+    "Track terminal styling and OSC 8 hyperlinks across inserted breaks."
+  ],
+  "references": [
+    "https://github.com/43081j/fast-wrap-ansi"
+  ]
+}
