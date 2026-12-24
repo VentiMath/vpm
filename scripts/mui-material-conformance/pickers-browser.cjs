@@ -161,7 +161,9 @@ require("./compare-scenes.cjs")(
     }
     assert.deepEqual(seen.vpm, seen.upstream);
     console.log(
-      "npm DatePicker and DateTimePicker behave identically on npm and VPM Material in their popup layout (open, flip, choose a day, Grow and Fade exits) and their dialog layout (open, choose, accept, Escape): " +
+      (process.env.VPM_PICKER_RUNTIME === "1"
+        ? "DatePicker and DateTimePicker matched with Babel and VPM runtime helpers across both layouts, with "
+        : "DatePicker and DateTimePicker matched with npm and VPM Material across both layouts, with ") +
         seen.vpm.length +
         " observations.",
     );

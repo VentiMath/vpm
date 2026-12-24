@@ -463,6 +463,12 @@ jobs:
           node scripts/reader-conformance/contract.cjs
           node scripts/reader-conformance/browser.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vprismjs scripts/reader-conformance/contract.cjs
+      - name: Babel runtime helpers for date pickers on node
+        run: |
+          npm --prefix scripts/babel-runtime-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vbabel-runtime/test/*.test.cjs
+          node scripts/babel-runtime-conformance/contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbabel-runtime scripts/babel-runtime-conformance/contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -1191,6 +1197,10 @@ jobs:
           node scripts/date-fns-conformance/types.cjs
           node scripts/date-fns-conformance/browser.cjs
           node scripts/date-fns-conformance/archives.cjs
+      - name: Unchanged MUI pickers with vbabel-runtime prop helpers
+        run: |
+          VPM_PICKER_RUNTIME=1 node scripts/mui-material-conformance/pickers-browser.cjs
+          VPM_PICKER_RUNTIME=1 VPM_REACT_MODE=development node scripts/mui-material-conformance/pickers-browser.cjs
       - name: Unchanged MUI pickers in their popup and dialog layouts on VPM Material
         run: |
           node scripts/mui-material-conformance/pickers-browser.cjs
@@ -2311,6 +2321,11 @@ jobs:
           npm --prefix scripts/reader-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vprismjs/test/*.test.cjs
           bun scripts/reader-conformance/contract.cjs
+      - name: Babel runtime helpers for date pickers on bun
+        run: |
+          npm --prefix scripts/babel-runtime-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vbabel-runtime/test/*.test.cjs
+          bun scripts/babel-runtime-conformance/contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

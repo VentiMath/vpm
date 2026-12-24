@@ -1,0 +1,32 @@
+{
+  "upstream": {
+    "name": "@babel/runtime",
+    "version": "8.1.8",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-Ic76uDp4SBqEaSlti7RZxkC7ncrBzYlSVU3ZuSvvDqk2VKMjYBvFPuAYVLC8gXcky9Y4EBK6bLye4chPwLIyWQ=="
+  },
+  "alsoCompared": {
+    "name": "@babel/runtime",
+    "version": "7.28.6",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-05WQkdpL9COIMz4LjTxGpPNCdlpyimKppYNoJ5Di5EUObifl8t4tuLuUBBZEpoLYOmfvIWrsp9fCl0HoPRVTdA=="
+  },
+  "caller": {
+    "revision": "3fd5d6f1f9f7df85a679052cfa588d332295a2df",
+    "scope": "MUI X 8.7.0 picker props via extends and objectWithoutPropertiesLoose"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "MUI X 8.7.0 picker props via extends and objectWithoutPropertiesLoose. See README for limits."
+  },
+  "changes": [
+    "Supports both current exports and the helpers/esm paths used by the installed pickers.",
+    "Keeps an own __proto__ key as data when extracting remaining props."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}

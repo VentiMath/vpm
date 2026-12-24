@@ -40,10 +40,14 @@ function ownAliases() {
   }
   return alias;
 }
+const runtimeCheck = process.env.VPM_PICKER_RUNTIME === "1"
+  ? require("../babel-runtime-conformance/pickers.cjs")
+  : null;
 for (const own of [false, true]) {
   const dir = path.join(base, "app-" + (own ? "vpm" : "upstream"));
   fs.mkdirSync(dir, { recursive: true });
-  esbuild.buildSync({
+  const result = esbuild.buildSync({
+    metafile: Boolean(runtimeCheck),
     entryPoints: [path.join(__dirname, "pickers-browser-entry.jsx")],
     outfile: path.join(dir, "pickers-browser.js"),
     bundle: true,
@@ -51,7 +55,7 @@ for (const own of [false, true]) {
     platform: "browser",
     format: "iife",
     alias: {
-      ...(own ? ownAliases() : {}),
+      ...(runtimeCheck ? runtimeCheck.aliases(own) : own ? ownAliases() : {}),
       react: pickers + "/react",
       "react-dom": pickers + "/react-dom",
     },
@@ -62,5 +66,6 @@ for (const own of [false, true]) {
     },
     logLevel: "silent",
   });
+  runtimeCheck?.verify(own, result.metafile);
 }
 module.exports = base;
