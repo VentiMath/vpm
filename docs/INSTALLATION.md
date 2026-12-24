@@ -1,5 +1,41 @@
 # Installing VPM packages
 
+## React component and hook tests
+
+Install [vtesting-library-react 16.3.3](https://github.com/VentiMath/vpm/releases/tag/vtesting-library-react-16.3.3)
+alongside matching React and React DOM 19.3 peers. For a test suite the
+single entry from the [consumer manifest](https://github.com/VentiMath/vpm/releases/download/vtesting-library-react-16.3.3/consumer-package.json)
+belongs in devDependencies.
+
+```json
+{
+  "devDependencies": {
+    "vtesting-library-react": "https://github.com/VentiMath/vpm/releases/download/vtesting-library-react-16.3.3/vtesting-library-react-16.3.3.tgz"
+  }
+}
+```
+
+The archive pins `vtesting-library-dom` 10.4.2. That package pins
+`vdom-accessibility-api` 0.7.1 and `varia-query` 5.3.2 from the same
+release. No overrides, aliases or extra VPM pins are needed for callers
+that import the React adapter alone.
+
+In Bun, create the jsdom globals before importing the adapter in the
+preload. Use `vtesting-library-react` in component tests. The default
+entry registers cleanup when the runner provides a global hook. For
+explicit cleanup, use `vtesting-library-react/pure` consistently.
+
+```ts
+const { cleanup, prettyDOM } = await import("vtesting-library-react");
+```
+
+This release targets React 19.3 and real timers. See the [adapter scope](../packages/vtesting-library-react)
+and [DOM query coverage](../packages/vtesting-library-dom) for limitations.
+Jest DOM matchers have a [separate pin](#test-assertions-and-css-identifiers).
+
+[Verification record](../scripts/release-verification/2026-12-23-react.json) ·
+[Checksums](https://github.com/VentiMath/vpm/releases/download/vtesting-library-react-16.3.3/SHA256SUMS)
+
 ## Test assertions and CSS identifiers
 
 [The DOM matcher release](https://github.com/VentiMath/vpm/releases/tag/vtesting-library-jest-dom-8.0.0)

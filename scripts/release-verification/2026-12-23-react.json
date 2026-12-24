@@ -1,0 +1,48 @@
+{
+  "checkedOn": "2026-12-23",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.4.4",
+    "React 19.3.1",
+    "TypeScript 7.1.0-beta"
+  ],
+  "appCommit": "9b18876183a2ed866ddbb1d249c24343ab390a58",
+  "publicAssets": "All seven public files matched the staged bytes, including both manifests and SHA256SUMS.",
+  "verification": [
+    "Clean npm and Bun consumers used the vtesting-library-react release URL with matching React peers and type fixtures. No overrides. The three transitive VPM packages resolved from pinned URLs. After removing node_modules, both managers restored the same packages without changing the lockfiles.",
+    "Fresh and locked installs matched all four package metadata and source hashes. The root and adapter used the same React and React DOM instances. All four packages passed installed tests on Node and Bun and strict NodeNext and Bundler checks.",
+    "Component and hook behavior matched React Testing Library 16.3.2 and 16.3.3. The DOM contract passed 290 comparisons per runtime. The adapter bundle included the VPM DOM package and no upstream Testing Library imports.",
+    "ARIA checks covered 139 property sets, 112 HTML associations and 55 reverse mappings. Chrome matched 60 accessibility scenes against three controls, including generated text. Separate Chrome checks exercised dynamic roles and query filters.",
+    "The application revision identifies the consumer dependency baseline. The application switch and CI timing comparison are separate."
+  ],
+  "releases": [
+    {
+      "tag": "vtesting-library-react-16.3.3",
+      "sourceCommit": "c86c226eea48313bbda6f1a5865eee5a95cf1a34",
+      "package": "vtesting-library-react",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vtesting-library-react-16.3.3/vtesting-library-react-16.3.3.tgz",
+      "archiveSha256": "536398ad6a7c5d65f5d7700e2530fbe53f2b773f1007b9f519d3a67aa460bc7d",
+      "archives": 4,
+      "assets": 7,
+      "checksumsSha256": "d409b936c0d64a18f52f856b2d407f4e9e13b1a5a9ef07b34caff5368c25d150",
+      "helpers": [
+        {
+          "package": "vtesting-library-dom",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtesting-library-react-16.3.3/vtesting-library-dom-10.4.2.tgz",
+          "archiveSha256": "5677e8a04f01a27031add21a3d63dfbed7c7601fb59f5fbd573992769aea6af1"
+        },
+        {
+          "package": "vdom-accessibility-api",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtesting-library-react-16.3.3/vdom-accessibility-api-0.7.1.tgz",
+          "archiveSha256": "98fd3ece336f8759de557e4cfc0f5f05f534927e34ef63056993f349899f759a"
+        },
+        {
+          "package": "varia-query",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtesting-library-react-16.3.3/varia-query-5.3.2.tgz",
+          "archiveSha256": "22af125843ee0282e0b9b3ae61d23ef8f3fe262d79d2223a8dc8e990e42aeef1"
+        }
+      ]
+    }
+  ]
+}

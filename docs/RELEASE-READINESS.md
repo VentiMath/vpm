@@ -1,8 +1,8 @@
 # Release readiness
 
 As of December 23, 2026 the workspace has **383 package folders**. GitHub has
-**34 release families** with 76 published revisions and archives for **109 distinct
-package folders**. The other 274 folders have no published archive. Each family
+**35 release families** with 77 published revisions and archives for **113 distinct
+package folders**. The other 270 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -158,8 +158,8 @@ entries blurred those boundaries.
 | `vtldts-core` | Unpublished. [Cookie hostnames](../scripts/testing-library-conformance#cookie-hostnames) | Hostname and registrable domain stages for vtldts. No rule table or custom suffix API. |
 | `vtldts` | Unpublished. [Cookie domains](../scripts/testing-library-conformance#cookie-domains) | Cookie domain lookups through tough-cookie 6.0.1. Review private rules when refreshing the data. |
 | `vtough-cookie` | Unpublished. [Cookie jars](../scripts/testing-library-conformance#cookie-jars) | Synchronous jsdom jar and trusted snapshots. Excludes persistent and async stores. |
-| `vtesting-library-dom` | Unpublished. [React test queries](../scripts/testing-library-conformance#react-test-queries) | React test adapter on real timers. Diagnostic text differs. Excludes suggestions and custom query builders. |
-| `vtesting-library-react` | Unpublished. [React component tests](../scripts/testing-library-conformance#react-component-tests) | React 19.3 component and hook tests with real timers. Excludes legacy roots and fake timers. |
+| `vtesting-library-dom` | [Published with the React adapter](INSTALLATION.md#react-component-and-hook-tests). [React test queries](../scripts/testing-library-conformance#react-test-queries) | React test adapter on real timers. Diagnostic text differs. Excludes suggestions and custom query builders. |
+| `vtesting-library-react` | [Published with the React adapter](INSTALLATION.md#react-component-and-hook-tests). [React component tests](../scripts/testing-library-conformance#react-component-tests) | React 19.3 component and hook tests with real timers. Excludes legacy roots and fake timers. |
 | `vopen-draft-logger` | Unpublished. [Mock request logging](../scripts/testing-library-conformance#mock-request-logging) | MSW browser interceptor diagnostics. All levels including debug respect the namespace filter. |
 | `vpicomatch` | Unpublished. [Path filters](../scripts/vite-files-conformance#path-filters) | Build patterns for Vite, Rollup and tinyglobby. No regex compiler or legacy micromatch internals. |
 | `vfdir` | Unpublished. [Directory discovery](../scripts/vite-files-conformance#directory-discovery) | Vite and tinyglobby file discovery. Grouped output and legacy count aliases are outside the app scope. |
@@ -183,9 +183,9 @@ entries blurred those boundaries.
 | `visobject` | Unpublished. [Non-array object checks for nested configuration cloning](../scripts/testing-library-conformance#isobject) | Verify the packed dependency in its consuming build before switching the site. |
 | `vkleur` | Unpublished. [Capacitor terminal colors](../scripts/env-paths-conformance#capacitor-terminal-colors) | Check both the CLI and nested prompts resolution when adopting. |
 | `vuntildify` | Unpublished. [Capacitor home paths](../scripts/env-paths-conformance#capacitor-home-paths) | Account for newly expanded current-user names when replacing the Ionic 4.0.0 dependency. |
-| `varia-query` | Unpublished. The [Testing Library and Jest DOM comparisons](../scripts/testing-library-conformance#role-queries) cover 139 role property sets and all 112 current HTML descriptors. | Publish and scope to the test tooling. The [combined app comparison](../scripts/testing-library-conformance#ventimath-comparison) covers both installed versions. Other consumers may require additional role metadata. |
+| `varia-query` | [Published with the React adapter](INSTALLATION.md#react-component-and-hook-tests). The [Testing Library and Jest DOM comparisons](../scripts/testing-library-conformance#role-queries) cover 139 role property sets and all 112 current HTML descriptors. | Used through the test tooling. The [combined app comparison](../scripts/testing-library-conformance#ventimath-comparison) covers both installed versions. Other consumers may require additional role metadata. |
 | `vansi-styles` | Unpublished. [Testing Library's diagnostic formatter](../scripts/testing-library-conformance) uses this helper in frontend tests. The current and pinned palettes pass the packed comparison. | Publish and use with pretty-format 27.5.1. The site also installs older and newer copies for other tools. A blanket override is unverified. |
-| `vdom-accessibility-api` | Unpublished. [Verified](../scripts/dom-accessibility-api-conformance) role queries, names and descriptions in jsdom and Chrome for the frontend test path. | Check both Testing Library DOM and Jest DOM in a frozen site install before adopting. No direct production import is needed. |
+| `vdom-accessibility-api` | [Published with the React adapter](INSTALLATION.md#react-component-and-hook-tests). [Verified](../scripts/dom-accessibility-api-conformance) role queries, names and descriptions in jsdom and Chrome for the frontend test path. | Check both Testing Library DOM and Jest DOM in a frozen site install before adopting. No direct production import is needed. |
 | `vdequal` | Unpublished. Verified through [Testing Library DOM and aria-query](../scripts/dequal-conformance) on the frontend test path. | Scope any adoption to `aria-query` 5.3.0. Both 5.3.2 and `varia-query` already omit the dependency. No direct site import is needed. |
 | `vtailwindcss-typography` | Unpublished. [Verified](../scripts/tailwindcss-typography-conformance) regular and compact prose, dark inversion and excluded widgets with the site stylesheet. | Publish the standalone plugin, switch the CSS directive and check the production build. No parser override is needed. |
 | `vpostcss-selector-parser` | Unpublished. The [Typography checks](../scripts/postcss-selector-parser-conformance) cover the Help Center and documentation stylesheet. | VPM Typography emits its own selectors. Check other tooling separately before replacing its parser. |

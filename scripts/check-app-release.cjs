@@ -38,10 +38,17 @@ async function main(){
   const dependencies=config.contract ? standalone??pins : config.leaf ? {...pins,
     ...(config.peers||config.react?{...config.peers,react:'19.3.1','react-dom':'19.3.1','@types/react':'19.2.2',csstype:'3.1.3'}:{}),...(family==='vperfect-scrollbar'?{react:'19.3.1','@types/react':'19.2.2'}:{})} :
     {...(stagedBun?{}:pins),react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0'};
+  if(config.react && config.contract)Object.assign(dependencies,{react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0'});
   fs.writeFileSync(dir+'/package.json',JSON.stringify({private:true,type:'module',dependencies,...(!published&&!stagedBun&&!config.leaf?{overrides:local}:{})}));
   run(manager,manager==='npm'?['install','--ignore-scripts','--no-audit','--no-fund']:['install','--ignore-scripts'],dir);
   const lock=path.join(dir,manager==='npm'?'package-lock.json':'bun.lock');
   const frozen=fs.readFileSync(lock);
+  const reactTests=family==='vtesting-library-react' ? require('./testing-library-conformance/release-react.cjs') : null;
+  if(reactTests && !stagedBun) {
+   reactTests.verifyInstall(dir,manifest);
+   // Recreate the installation using only the lock and package manager cache.
+   fs.rmSync(path.join(dir,'node_modules'),{recursive:true,force:true});
+  }
   run(manager,manager==='npm'?['ci','--ignore-scripts','--no-audit','--no-fund']:['install','--ignore-scripts','--frozen-lockfile'],dir);
   assert.deepEqual(fs.readFileSync(lock),frozen,'locked installation changed its lockfile');
   const modules=dir+'/node_modules';
@@ -52,6 +59,11 @@ async function main(){
    assert.equal(metadata.name,item.name);assert.equal(metadata.version,item.version);
    assert.equal(sha(fs.readFileSync(pkg+'/package.json')),item.packageJsonSHA256);
    for(const [file,hash] of Object.entries(item.sourceFiles))assert.equal(sha(fs.readFileSync(pkg+'/'+file)),hash,item.name+'/'+file);
+  }
+  if(reactTests){
+   reactTests.verifyInstall(dir,manifest);
+   reactTests.check(dir,manager,stagedBun,run);
+   continue;
   }
   if(config.contract){
    const control=path.join(fixture,config.contract+'-contract.cjs');

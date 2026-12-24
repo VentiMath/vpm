@@ -1156,3 +1156,29 @@ node scripts/testing-library-conformance/leaf-archives.cjs vtesting-library-reac
 ```
 
 [Package](../../packages/vtesting-library-react) · [Measurements](../../packages/vtesting-library-react/bench/results)
+
+### Combined React release
+
+Install the comparison controls for the root of this directory, dom-control,
+react-control and [accessibility API](../dom-accessibility-api-conformance).
+From the VPM root, using Bun 1.4.4, reproduce the release from its source
+commit in a fresh directory.
+
+```sh
+ref=c86c226eea48313bbda6f1a5865eee5a95cf1a34
+out=$(mktemp -d)
+node scripts/pack-app-release.cjs --ref "$ref" --family vtesting-library-react --tag vtesting-library-react-16.3.3 --out "$out"
+node scripts/check-app-release.cjs "$out"
+node scripts/check-app-release.cjs "$out" --published
+```
+
+Before publication the npm check uses local overrides. Bun installs the
+two independent helpers and the React peers, then the checker extracts
+the two archives containing future URLs. After publication both managers
+install only the [consumer pin](../../docs/INSTALLATION.md#react-component-and-hook-tests)
+plus the React peers and type fixtures. The check hashes the fresh install,
+removes node_modules inside the scratch directory, restores from the locked
+dependency graph and checks the hashes again. It verifies that callers see
+the same React, React DOM and DOM adapter instances. All four packages run
+their own installed tests and type checks. The Chrome probes cover names,
+generated text and role lookups with the installed accessibility helpers.

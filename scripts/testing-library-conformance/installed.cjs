@@ -12,6 +12,7 @@ module.exports = function checkInstalled(
   control,
   manager,
   staged = false,
+  { env = {}, importFixture = "import.mts" } = {},
 ) {
   const source = path.resolve(__dirname, "../../packages", name);
   function run(runtime, args, cwd) {
@@ -19,7 +20,7 @@ module.exports = function checkInstalled(
       cwd,
       timeout: 120000,
       encoding: "utf8",
-      env: { ...process.env, VPM_LEAF_INSTALL: dir },
+      env: { ...process.env, ...env, VPM_LEAF_INSTALL: dir },
     });
   }
   const tests = fs
@@ -45,7 +46,7 @@ module.exports = function checkInstalled(
     source + (browser ? "/test/dom.ts" : "/test/types.ts"),
     dir + "/require.cts",
   );
-  fs.copyFileSync(source + "/test/import.mts", dir + "/import.mts");
+  fs.copyFileSync(source + "/test/" + importFixture, dir + "/import.mts");
   for (const mode of ["NodeNext", "Bundler"]) {
     clean(
       compile({
