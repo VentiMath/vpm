@@ -544,6 +544,12 @@ jobs:
           node --test packages/vcommander/test/*.test.cjs
           node scripts/astryx-conformance/commander.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vcommander scripts/astryx-conformance/commander.cjs
+      - name: Astryx theme and plugin imports on node
+        run: |
+          npm --prefix scripts/astryx-conformance/themes ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vjiti/test/*.test.cjs
+          node scripts/astryx-conformance/jiti.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vjiti scripts/astryx-conformance/jiti.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2462,6 +2468,11 @@ jobs:
           npm --prefix scripts/astryx-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vcommander/test/*.test.cjs
           bun scripts/astryx-conformance/commander.cjs
+      - name: Astryx theme and plugin imports on bun
+        run: |
+          npm --prefix scripts/astryx-conformance/themes ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vjiti/test/*.test.cjs
+          bun scripts/astryx-conformance/jiti.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs
