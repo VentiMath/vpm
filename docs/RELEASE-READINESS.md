@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 23, 2026 the workspace has **390 package folders**. GitHub has
+As of December 23, 2026 the workspace has **391 package folders**. GitHub has
 **35 release families** with 77 published revisions and archives for **113 distinct
-package folders**. The other 277 folders have no published archive. Each family
+package folders**. The other 278 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -170,6 +170,7 @@ entries blurred those boundaries.
 | `vbabel-runtime` | Unpublished. [Babel runtime helpers for date pickers](../scripts/babel-runtime-conformance) | Only extends and objectWithoutPropertiesLoose in the date and time pickers. Map just those helper imports. |
 | `vprop-types` | Unpublished. [Prop types for React components](../scripts/prop-types-conformance) | Explicit checks and library declarations. React 19 elements and bigint children are supported. Production skips validation. |
 | `vreact-apexcharts` | Unpublished. [React ApexCharts for family growth and dashboards](../scripts/react-apexcharts-conformance) | Family growth and dashboard charts. React and the ApexCharts drawing engine remain peers. Browser wrapper only. |
+| `vtapable` | Unpublished. [Tailwind resolver hooks](../scripts/tailwind-resolve-conformance) | Three hooks for the Tailwind resolver. Parallel and waterfall hooks are outside scope. |
 | `vrequires-port` | Unpublished. [Default port decisions for URL parsing](../scripts/testing-library-conformance#requires-port) | Verify the packed dependency in its consuming build before switching the site. |
 | `vquerystringify` | Unpublished. [Flat query parsing and formatting for url-parse](../scripts/testing-library-conformance#querystringify) | Verify the packed dependency in its consuming build before switching the site. |
 | `vuniversalify` | Unpublished. [Callback and promise adapters for file and cookie utilities](../scripts/testing-library-conformance#universalify) | Verify the packed dependency in its consuming build before switching the site. |

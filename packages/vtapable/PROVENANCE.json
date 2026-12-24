@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "tapable",
+    "version": "2.3.6",
+    "repository": "https://github.com/webpack/tapable",
+    "checked": "2026-12-24",
+    "npmIntegrity": "sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA=="
+  },
+  "caller": {
+    "revision": "cfb99f415399b876cc272d2d3d530065f3661947",
+    "version": "2.3.0",
+    "scope": "The three hook types used by the Tailwind module resolver"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "The three hook types used by the Tailwind module resolver. See README for limits."
+  },
+  "changes": [
+    "Dispatches without generating source at runtime.",
+    "Keeps the current dispatch stable across listener registration."
+  ],
+  "references": [
+    "https://github.com/webpack/tapable"
+  ]
+}
