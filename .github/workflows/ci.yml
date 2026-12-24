@@ -502,6 +502,11 @@ jobs:
           node --test packages/vsupports-color/test/*.test.cjs
           node scripts/sass-helpers-conformance/colors.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vsupports-color scripts/sass-helpers-conformance/colors.cjs
+      - name: Sass worker messages on node
+        run: |
+          node --test packages/vsync-message-port/test/*.test.cjs
+          node scripts/sass-helpers-conformance/ports.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vsync-message-port scripts/sass-helpers-conformance/ports.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2386,6 +2391,10 @@ jobs:
           npm --prefix scripts/sass-helpers-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vsupports-color/test/*.test.cjs
           bun scripts/sass-helpers-conformance/colors.cjs
+      - name: Sass worker messages on bun
+        run: |
+          bun test packages/vsync-message-port/test/*.test.cjs
+          bun scripts/sass-helpers-conformance/ports.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

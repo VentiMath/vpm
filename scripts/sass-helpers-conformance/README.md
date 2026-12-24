@@ -17,3 +17,24 @@ explicitly enabled or disabled color.
 The [color measurements](../../packages/vsupports-color/bench/results)
 time explicit stream probes. Sass normally reads a snapshot once, so the
 probe timings say little about compilation time.
+
+## Synchronous compiler messages
+
+`ports.cjs` compares 1,024 frames with sync-message-port 1.2.0. An unchanged
+sync-child-process worker echoes binary stdin, writes to stderr and exits
+with a nonzero status. Sass Embedded then compiles 132 stylesheets through
+a single synchronous compiler, receives a syntax error and succeeds again.
+A separate asynchronous compile checks the same CSS. The test driver has a
+process timeout so a failed worker cannot hang the job.
+
+The [port measurements](../../packages/vsync-message-port/bench/results)
+separate local polling, a queued control event and a real worker round trip
+transferring a 4 KiB buffer in both directions. The worker starts before
+the timed blocks. No Sass compilation time is included.
+
+Use sync-child-process 1.1.1 with Sass Embedded 2.3.0. In an isolated Bun
+1.4.4 application install, repeated synchronous compiles stalled with 1.0.2
+using either port implementation. Version 1.1.1 respects byte offsets and
+lengths on child output. Updating that one lock entry allowed the same
+48 compiles to complete. This is a caller requirement for the tested Bun
+configuration.

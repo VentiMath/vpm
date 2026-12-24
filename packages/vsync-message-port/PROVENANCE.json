@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "sync-message-port",
+    "version": "1.2.0",
+    "repository": "https://github.com/sass/sync-message-port",
+    "checked": "2026-12-24",
+    "npmIntegrity": "sha512-gAQ9qrUN/UCypHtGFbbe7Rc/f9bzO88IwrG8TDo/aMKAApKyD6E3W4Cm0EfhfBb6Z6SKt59tTCTfD+n1xmAvMg=="
+  },
+  "caller": {
+    "revision": "cfb99f415399b876cc272d2d3d530065f3661947",
+    "scope": "Worker message delivery for synchronous Sass compiler subprocesses"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Worker message delivery for synchronous Sass compiler subprocesses. See README for limits."
+  },
+  "changes": [
+    "Native message queues hold payloads. A shared change signal wakes blocking receivers on data or close.",
+    "Drains pending packets before returning the closed sentinel."
+  ],
+  "references": [
+    "https://github.com/sass/sync-message-port"
+  ]
+}
