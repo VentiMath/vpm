@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@clack/core",
+    "version": "1.4.2",
+    "repository": "https://github.com/bombshell-dev/clack",
+    "checked": "2026-12-24",
+    "npmIntegrity": "sha512-0Ty/1Gfm+Kb07sXcuESjyKfwEhSy4Ns1AgeEisHb/bDY5fWme0tTeTkU14T1Gmcs17YIjB/teiDe4uaCghbYqQ=="
+  },
+  "caller": {
+    "revision": "16b9e90a2d75d6c38b2ae34b42b5518d6ce8f448",
+    "scope": "Interactive input and terminal redraws for Astryx setup"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Interactive input and terminal redraws for Astryx setup. See README for limits."
+  },
+  "changes": [
+    "Give each interactive question its own keyboard decoder and cleanup.",
+    "Edit text at grapheme boundaries and treat end of input as cancellation."
+  ],
+  "references": [
+    "https://github.com/bombshell-dev/clack"
+  ]
+}

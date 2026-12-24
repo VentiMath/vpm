@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vclack-core": ["vfast-wrap-ansi", "vsisteransi", "vfast-string-width"],
     "vfast-wrap-ansi": ["vfast-string-width", "vstrip-ansi"],
     "vfast-string-width": ["vfast-string-truncated-width"],
     "vfast-string-truncated-width": ["vget-east-asian-width"],

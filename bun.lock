@@ -164,6 +164,15 @@
       "name": "vcapacitor-core",
       "version": "9.2.0",
     },
+    "packages/vclack-core": {
+      "name": "vclack-core",
+      "version": "1.4.2",
+      "dependencies": {
+        "vfast-string-width": "3.0.2",
+        "vfast-wrap-ansi": "0.2.2",
+        "vsisteransi": "2.0.0",
+      },
+    },
     "packages/vclassnames": {
       "name": "vclassnames",
       "version": "2.5.1",
@@ -2719,6 +2728,8 @@
     "vcapacitor-app": ["vcapacitor-app@workspace:packages/vcapacitor-app"],
 
     "vcapacitor-core": ["vcapacitor-core@workspace:packages/vcapacitor-core"],
+
+    "vclack-core": ["vclack-core@workspace:packages/vclack-core"],
 
     "vclassnames": ["vclassnames@workspace:packages/vclassnames"],
 

@@ -67,3 +67,13 @@ the family across rows. The [package tests](../../packages/vfast-wrap-ansi/test/
 check link terminators, combined colors and intensity, and whole glyphs.
 [Isolated measurements](../../packages/vfast-wrap-ansi/bench/results)
 cover identical output on both sides and exclude terminal I/O.
+
+## Interactive input
+
+Run `node scripts/cli-width-conformance/core.cjs` and repeat with Bun.
+The [VPM core](../../packages/vclack-core) and @clack/core 1.4.2 receive
+the same keys on isolated streams. Compare each prompt's state, value and
+cursor across 17 questions, plus 56 prefixed strings. Cancellation is
+compared through each library's own symbol guard. The separate package
+tests exercise failure cleanup, Unicode edits and terminal resizing.
+These fixtures use synthetic project paths and never install a template.
