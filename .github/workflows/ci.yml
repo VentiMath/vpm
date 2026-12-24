@@ -437,6 +437,11 @@ jobs:
           node --test packages/vfdir/test/*.test.cjs
           node scripts/vite-files-conformance/fdir-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vfdir scripts/vite-files-conformance/fdir-contract.cjs
+      - name: Vite glob discovery on node
+        run: |
+          node --test packages/vtinyglobby/test/*.test.cjs
+          node scripts/vite-files-conformance/tinyglobby-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vtinyglobby scripts/vite-files-conformance/tinyglobby-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2265,6 +2270,10 @@ jobs:
         run: |
           bun test packages/vfdir/test/*.test.cjs
           bun scripts/vite-files-conformance/fdir-contract.cjs
+      - name: Vite glob discovery on bun
+        run: |
+          bun test packages/vtinyglobby/test/*.test.cjs
+          bun scripts/vite-files-conformance/tinyglobby-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

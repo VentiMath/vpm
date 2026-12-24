@@ -46,8 +46,7 @@ function stage(root, mode) {
   fs.mkdirSync(mods, { recursive: true });
   for (const name of [
     "vite",
-    "tinyglobby",
-    "tinyglobby-current",
+    ...(mode === "glob" ? [] : ["tinyglobby", "tinyglobby-current"]),
     "@rollup/pluginutils",
     ...(mode === "pair" ? [] : ["fdir"]),
   ]) {
@@ -84,7 +83,7 @@ function stage(root, mode) {
       "const original=require(" + JSON.stringify(target) + ");\n" + script,
     );
   }
-  const candidate = mode !== "site";
+  const candidate = mode !== "site" && mode !== "current";
   shim(
     "picomatch",
     candidate ? folder("vpicomatch") : require.resolve("picomatch"),
@@ -96,6 +95,14 @@ function stage(root, mode) {
       folder("vfdir"),
       "exports.count=0;exports.fdir=class extends original.fdir{crawl(...args){exports.count++;return super.crawl(...args)}}",
     );
+  if (mode === "glob") {
+    for (const name of ["tinyglobby", "tinyglobby-current"])
+      shim(
+        name,
+        folder("vtinyglobby"),
+        "exports.stats={calls:0};exports.glob=(...args)=>{exports.stats.calls++;return original.glob(...args)};exports.globSync=(...args)=>{exports.stats.calls++;return original.globSync(...args)};exports.escapePath=original.escapePath;exports.isDynamicPattern=original.isDynamicPattern;exports.convertPathToPattern=original.convertPathToPattern;",
+      );
+  }
   return createRequire(path.join(root, mode, "package.json"));
 }
 const patterns = [
@@ -138,7 +145,9 @@ async function run(mode, root, files) {
     );
   }
   assert.ok(stats.match > 0, "Rollup used the instrumented matcher");
-  for (const line of ["tinyglobby", "tinyglobby-current"]) {
+  for (const line of mode === "glob" || mode === "current"
+    ? ["tinyglobby-current"]
+    : ["tinyglobby", "tinyglobby-current"]) {
     const { globSync, glob } = request(line);
     const before = stats.match;
     for (const [spec, { cwdOffset, ...options }] of patterns) {
@@ -151,7 +160,9 @@ async function run(mode, root, files) {
       assert.deepEqual(asyncResult, sync, JSON.stringify({ spec, opts }));
       observations.push(sync);
     }
-    assert.ok(stats.match > before && stats.scan > 0);
+    if (mode === "glob")
+      assert.equal(request(line).stats.calls, patterns.length * 2);
+    else assert.ok(stats.match > before && stats.scan > 0);
   }
   if (mode === "pair") assert.ok(request("fdir").count >= patterns.length * 4);
   // Vite uses its own ESM entry, including a real import.meta.glob transform.
@@ -185,6 +196,7 @@ async function run(mode, root, files) {
   if (!process.env.VPM_SOURCE_LIST) {
     const entry = path.join(cwd, "bundle.js");
     const count = mode === "pair" ? request("fdir").count : 0;
+    const globCount = mode === "glob" ? request("tinyglobby").stats.calls : 0;
     const bundle = await vite.build({
       ...config,
       build: {
@@ -204,6 +216,11 @@ async function run(mode, root, files) {
     assert.ok(data.default.includes("./src/components/score.tsx"));
     assert.ok(!data.default.includes("./src/components/score.test.tsx"));
     observations.push(data.default);
+    if (mode === "glob")
+      assert.ok(
+        request("tinyglobby").stats.calls > globCount,
+        "Vite used vtinyglobby",
+      );
     if (mode === "pair")
       assert.ok(
         request("fdir").count > count,
@@ -230,7 +247,11 @@ async function verify(mode) {
       path.join(root, "project/bundle.js"),
       'export default Object.keys(import.meta.glob(["./src/**/*.{ts,tsx}", "!**/*.test.*"], {eager:true, query:"?raw", import:"default"})).sort()',
     );
-    const baseline = await run("site", root, files),
+    const baseline = await run(
+        mode === "glob" ? "current" : "site",
+        root,
+        files,
+      ),
       result = await run(mode, root, files);
     for (let i = 0; i < baseline.length; i++)
       assert.deepEqual(result[i], baseline[i], "caller comparison " + i);
@@ -242,4 +263,4 @@ async function verify(mode) {
     fs.rmSync(root, { recursive: true, force: true });
   }
 }
-module.exports = { verify, folder, fixture, populate };
+module.exports = { verify, folder, fixture, populate, patterns };

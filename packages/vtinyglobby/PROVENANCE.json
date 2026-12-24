@@ -1,0 +1,33 @@
+{
+  "upstream": {
+    "name": "tinyglobby",
+    "version": "0.2.17",
+    "repository": "https://github.com/SuperchupuDev/tinyglobby",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g=="
+  },
+  "alsoCompared": {
+    "name": "tinyglobby",
+    "version": "0.2.15",
+    "repository": "https://github.com/SuperchupuDev/tinyglobby",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-j2Zq4NyQYG5XMST4cbs02Ak8iJUdxRM0XI5QyxXuZOzKOINmWurp3smXu3y5wDcJrptwpSjgXHzIQxR0omXljQ=="
+  },
+  "caller": {
+    "revision": "9b18876183a2ed866ddbb1d249c24343ab390a58",
+    "scope": "Vite file discovery with synchronous and asynchronous glob filters"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Vite file discovery with synchronous and asynchronous glob filters. See README for limits."
+  },
+  "changes": [
+    "Prunes fixed pattern prefixes before directory reads.",
+    "Combines vfdir with vpicomatch for Vite discovery."
+  ],
+  "references": [
+    "https://github.com/SuperchupuDev/tinyglobby",
+    "https://vite.dev/guide/features.html#glob-import"
+  ]
+}

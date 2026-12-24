@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 23, 2026 the workspace has **383 package folders**. GitHub has
+As of December 23, 2026 the workspace has **384 package folders**. GitHub has
 **35 release families** with 77 published revisions and archives for **113 distinct
-package folders**. The other 270 folders have no published archive. Each family
+package folders**. The other 271 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -163,6 +163,7 @@ entries blurred those boundaries.
 | `vopen-draft-logger` | Unpublished. [Mock request logging](../scripts/testing-library-conformance#mock-request-logging) | MSW browser interceptor diagnostics. All levels including debug respect the namespace filter. |
 | `vpicomatch` | Unpublished. [Path filters](../scripts/vite-files-conformance#path-filters) | Build patterns for Vite, Rollup and tinyglobby. No regex compiler or legacy micromatch internals. |
 | `vfdir` | Unpublished. [Directory discovery](../scripts/vite-files-conformance#directory-discovery) | Vite and tinyglobby file discovery. Grouped output and legacy count aliases are outside the app scope. |
+| `vtinyglobby` | Unpublished. [Vite glob discovery](../scripts/vite-files-conformance#vite-glob-discovery) | Vite discovery and build filters. Escaped route groups follow 0.2.17. |
 | `vrequires-port` | Unpublished. [Default port decisions for URL parsing](../scripts/testing-library-conformance#requires-port) | Verify the packed dependency in its consuming build before switching the site. |
 | `vquerystringify` | Unpublished. [Flat query parsing and formatting for url-parse](../scripts/testing-library-conformance#querystringify) | Verify the packed dependency in its consuming build before switching the site. |
 | `vuniversalify` | Unpublished. [Callback and promise adapters for file and cookie utilities](../scripts/testing-library-conformance#universalify) | Verify the packed dependency in its consuming build before switching the site. |

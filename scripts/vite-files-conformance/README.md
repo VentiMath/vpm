@@ -56,3 +56,28 @@ node scripts/testing-library-conformance/leaf-archives.cjs vfdir scripts/vite-fi
 collecting the paths. Setup, sorting and checking the selected files run
 outside timing. The relative walks prune one directory, follow links and
 keep non-test TSX files.
+
+## Vite glob discovery
+
+[vtinyglobby](../../packages/vtinyglobby) matches 33 synchronous and
+asynchronous selections against the installed and current lines. A
+separate case records an upstream difference. An escaped route group
+returns three entries on 0.2.17 and VPM, and none on 0.2.15.
+
+The instrumented Vite build resolves tinyglobby to the VPM entry and
+checks that discovery ran. Vite uses this API internally for HTML entries,
+package paths and CSS dependencies. The fixture also uses a synthetic
+import.meta.glob entry. The application has no direct calls to that API.
+Replaying the 2,500 tracked source filenames at 9b188761 with placeholder
+contents covers 27 filter and discovery observations per runtime. The
+matrix uses 0.2.17 for the route comparison. No private source is shipped.
+
+```sh
+node scripts/vite-files-conformance/tinyglobby-contract.cjs
+bun scripts/vite-files-conformance/tinyglobby-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vtinyglobby scripts/vite-files-conformance/tinyglobby-contract.cjs
+```
+
+[Benchmarks](../../packages/vtinyglobby/bench/results) compare 0.2.15 to VPM
+on a 196-file fixture. Each operation includes planning and walking. Tree
+creation and validation happen outside timing.
