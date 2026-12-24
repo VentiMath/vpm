@@ -1,0 +1,54 @@
+{
+  "name": "vreact-apexcharts",
+  "version": "2.2.1",
+  "description": "React lifecycle adapter for family growth and dashboard charts",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "index.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md",
+    "config.cjs",
+    "lifecycle.cjs"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vreact-apexcharts"
+  },
+  "vpm": {
+    "platform": "browser"
+  },
+  "peerDependencies": {
+    "apexcharts": ">=4.5.0 <9",
+    "react": "^19.3.0"
+  },
+  "dependencies": {
+    "vreact-fast-compare": "3.2.2",
+    "vprop-types": "15.8.1"
+  }
+}

@@ -475,6 +475,14 @@ jobs:
           node --test packages/vprop-types/test/*.test.cjs
           node scripts/prop-types-conformance/contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vprop-types scripts/prop-types-conformance/contract.cjs
+      - name: React ApexCharts for family growth and dashboards on node
+        run: |
+          npm --prefix scripts/react-apexcharts-conformance ci --ignore-scripts --no-audit --no-fund
+          npm --prefix scripts/react-apexcharts-conformance/current ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vreact-apexcharts/test/*.test.cjs
+          node scripts/react-apexcharts-conformance/contract.cjs
+          node scripts/react-apexcharts-conformance/browser.cjs
+          node scripts/react-apexcharts-conformance/archives.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2337,6 +2345,12 @@ jobs:
           npm --prefix scripts/prop-types-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vprop-types/test/*.test.cjs
           bun scripts/prop-types-conformance/contract.cjs
+      - name: React ApexCharts for family growth and dashboards on bun
+        run: |
+          npm --prefix scripts/react-apexcharts-conformance ci --ignore-scripts --no-audit --no-fund
+          npm --prefix scripts/react-apexcharts-conformance/current ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vreact-apexcharts/test/*.test.cjs
+          bun scripts/react-apexcharts-conformance/contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

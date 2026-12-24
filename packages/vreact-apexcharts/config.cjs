@@ -1,0 +1,46 @@
+"use strict";
+const equal = require("vreact-fast-compare");
+// ApexCharts owns its copy. Keep React's props separate, even when a chart
+// annotates individual data points or adjusts a nested axis configuration.
+function copy(value) {
+  if (value == null || typeof value !== "object") return value;
+  if (Array.isArray(value)) return value.map(copy);
+  const proto = Object.getPrototypeOf(value);
+  if (proto !== Object.prototype && proto !== null)
+    return value instanceof Date ? new Date(value.getTime()) : value;
+  const result = { ...value };
+  // Most chart points have only scalar x/y fields. A spread already
+  // detached those, so only revisit fields containing nested objects.
+  for (const key in result)
+    if (Object.hasOwn(result, key) && typeof result[key] === "object")
+      result[key] = copy(result[key]);
+  return result;
+}
+function config(
+  { type, height, width, series, options },
+  includeSeries = true,
+) {
+  const { chart, series: ignored, ...other } = options;
+  const value = {
+    ...copy(other),
+    chart: { ...copy(chart), type, height, width },
+  };
+  if (includeSeries) value.series = copy(series);
+  return value;
+}
+function change(before, after) {
+  if (
+    before.type !== after.type ||
+    before.options.chart?.id !== after.options.chart?.id
+  )
+    return "replace";
+  if (
+    before.width !== after.width ||
+    before.height !== after.height ||
+    !equal(before.options, after.options)
+  )
+    return "options";
+  if (!equal(before.series, after.series)) return "series";
+  return "none";
+}
+module.exports = { copy, config, change };

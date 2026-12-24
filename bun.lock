@@ -1939,6 +1939,18 @@
         "viconv-lite": "workspace:*",
       },
     },
+    "packages/vreact-apexcharts": {
+      "name": "vreact-apexcharts",
+      "version": "2.2.1",
+      "dependencies": {
+        "vprop-types": "15.8.1",
+        "vreact-fast-compare": "3.2.2",
+      },
+      "peerDependencies": {
+        "apexcharts": ">=4.5.0 <9",
+        "react": "^19.3.0",
+      },
+    },
     "packages/vreact-autosuggest": {
       "name": "vreact-autosuggest",
       "version": "10.1.0",
@@ -2589,6 +2601,10 @@
 
     "@typescript/typescript-win32-x64": ["@typescript/typescript-win32-x64@7.1.0-beta", "", { "os": "win32", "cpu": "x64" }, "sha512-UKcHvbybY2tDTvFW2b1vwiAvDlIRooo69lh8CXWVhOQejcvpM5+IgbiFW9EIwR5Wi5X/v+BdN7gdWbigBuJ3rw=="],
 
+    "apex-commons": ["apex-commons@0.11.1", "", {}, "sha512-NZSuYHD8Yhag7c9a7eeRoYjd01XaIRQ5bE2KBgZU3J59FSs9CzZa7kzYIIs5ibLfEGES3ShbD8aDYhqrMisKSQ=="],
+
+    "apexcharts": ["apexcharts@8.10.1", "", { "dependencies": { "apex-commons": "^0.11.0" } }, "sha512-PBhm6fs9pyc2M27EV0dJ8LkHPUQVgQ7IyKEWuEABEnSV9r53tfQapynLsme3kRy11kY3/FeoOGWEZyV0br886w=="],
+
     "csstype": ["csstype@3.2.3", "", {}, "sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ=="],
 
     "react": ["react@19.3.1", "", {}, "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw=="],
@@ -3178,6 +3194,8 @@
     "vrange-parser": ["vrange-parser@workspace:packages/vrange-parser"],
 
     "vraw-body": ["vraw-body@workspace:packages/vraw-body"],
+
+    "vreact-apexcharts": ["vreact-apexcharts@workspace:packages/vreact-apexcharts"],
 
     "vreact-autosuggest": ["vreact-autosuggest@workspace:packages/vreact-autosuggest"],
 

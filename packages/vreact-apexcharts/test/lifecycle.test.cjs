@@ -1,0 +1,170 @@
+"use strict";
+const a = require("node:assert/strict"),
+  test = require("node:test"),
+  session = require("../lifecycle.cjs");
+const { config, change } = require("../config.cjs");
+const make = (extra = {}) => ({
+  series: [{ data: [1, 2] }],
+  options: { chart: { id: "growth" }, xaxis: { type: "datetime" } },
+  height: 320,
+  width: "100%",
+  type: "line",
+  ...extra,
+});
+const tick = () => new Promise((r) => setImmediate(r));
+function harness(hold = {}) {
+  const calls = [],
+    errors = [],
+    ref = { current: null };
+  class Engine {
+    constructor(host, cfg) {
+      this.cfg = cfg;
+      calls.push(["create", cfg.chart.type]);
+    }
+    render() {
+      calls.push(["render", this.cfg.series]);
+      return hold.draw;
+    }
+    updateSeries(s) {
+      calls.push(["series", s]);
+      return hold.update;
+    }
+    updateOptions(o) {
+      calls.push(["options", o]);
+      return hold.update;
+    }
+    destroy() {
+      calls.push(["destroy"]);
+    }
+  }
+  const s = session(
+    {},
+    () => hold.load || Engine,
+    (e) => errors.push(e),
+  );
+  return {
+    s,
+    ref,
+    calls,
+    errors,
+    Engine,
+    update: (x = {}, r = ref) => s.update(make(x), r),
+  };
+}
+test("does not mutate options, dates, arrays or mixed series, keeps callback identity", () => {
+  const formatter = String;
+  const original = make({
+    series: [{ type: "column", data: [{ x: new Date(50), y: 1 }] }],
+    options: {
+      chart: { type: "bar", zoom: { enabled: true } },
+      yaxis: { labels: { formatter } },
+    },
+  });
+  const clone = config(original);
+  clone.series[0].data[0].x.setTime(20);
+  clone.chart.zoom.enabled = false;
+  a.equal(original.series[0].data[0].x.getTime(), 50);
+  a.equal(original.options.chart.zoom.enabled, true);
+  a.equal(clone.chart.type, "line");
+  a.equal(clone.series[0].type, "column");
+  a.equal(clone.yaxis.labels.formatter, formatter);
+  a.equal(change(make(), make()), "none");
+});
+test("a late engine import cannot mount after cleanup", async () => {
+  const pending = Promise.withResolvers(),
+    h = harness({ load: pending.promise });
+  h.update();
+  h.s.dispose();
+  pending.resolve(h.Engine);
+  await tick();
+  a.deepEqual(h.calls, []);
+  a.equal(h.ref.current, null);
+});
+test("retains latest learner data while a render or update is pending", async () => {
+  const draw = Promise.withResolvers(),
+    update = Promise.withResolvers(),
+    h = harness({ draw: draw.promise, update: update.promise });
+  h.update();
+  await tick();
+  h.update({ series: [3] });
+  h.update({ series: [4] });
+  a.equal(h.calls.length, 2);
+  draw.resolve();
+  await tick();
+  a.deepEqual(h.calls[2], ["series", [4]]);
+  h.update({ series: [5], height: 360 });
+  h.update({ series: [6], height: 360 });
+  update.resolve();
+  await tick();
+  a.equal(h.calls.length, 4);
+  a.equal(h.calls[3][0], "options");
+  a.equal(h.calls[3][1].chart.height, 360);
+  a.deepEqual(h.calls[3][1].series, [6]);
+  h.s.dispose();
+  a.equal(h.ref.current, null);
+});
+test("ref changes do not redraw and type-only changes recreate a chart", async () => {
+  const h = harness(),
+    other = { current: null };
+  h.update();
+  await tick();
+  const first = h.ref.current;
+  h.update({}, other);
+  a.equal(h.ref.current, null);
+  a.equal(other.current, first);
+  h.update({ type: "area" }, other);
+  await tick();
+  a.notEqual(other.current, first);
+  h.s.dispose();
+  h.s.dispose();
+  a.equal(other.current, null);
+  a.deepEqual(
+    h.calls.map((x) => x[0]),
+    ["create", "render", "destroy", "create", "render", "destroy"],
+  );
+});
+test("compares dates, callbacks and dimensions without redrawing equal clones", async () => {
+  const h = harness(),
+    f = () => 1;
+  const options = { chart: { id: "growth" }, date: new Date(1000), f };
+  h.update({ options });
+  await tick();
+  h.update({ options: { ...options, date: new Date(1000) } });
+  h.update({ options: { ...options, date: new Date(2000) } });
+  await tick();
+  h.update({ options: { ...options, date: new Date(2000), f: () => 1 } });
+  await tick();
+  a.deepEqual(
+    h.calls.map((x) => x[0]),
+    ["create", "render", "options", "options"],
+  );
+  h.s.dispose();
+});
+test("reports live failures once and ignores settlements of disposed sessions", async () => {
+  for (const dispose of [true, false]) {
+    const p = Promise.withResolvers(),
+      h = harness({ draw: p.promise });
+    h.update();
+    await tick();
+    if (dispose) h.s.dispose();
+    p.reject(Error("render failed"));
+    await tick();
+    a.equal(h.errors.length, dispose ? 0 : 1);
+    h.s.dispose();
+  }
+});
+test("style updates preserve data and combined changes include isolated point values", async () => {
+  const h = harness(),
+    series = [{ data: [{ x: 10, y: 42 }] }];
+  h.update({ series });
+  await tick();
+  h.update({ height: 350, series });
+  await tick();
+  a.equal(Object.hasOwn(h.calls[2][1], "series"), false);
+  const more = [{ data: [{ x: 10, y: 53 }] }];
+  h.update({ height: 370, series: more });
+  await tick();
+  a.deepEqual(h.calls[3][1].series, more);
+  a.notEqual(h.calls[3][1].series[0].data[0], more[0].data[0]);
+  h.s.dispose();
+});
