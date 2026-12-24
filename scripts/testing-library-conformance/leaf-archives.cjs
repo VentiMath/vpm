@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    vfdir: ["vpicomatch"],
     vpicomatch: ["vminimatch"],
     vminimatch: ["vbrace-expansion"],
     "vbrace-expansion": ["vbalanced-match"],

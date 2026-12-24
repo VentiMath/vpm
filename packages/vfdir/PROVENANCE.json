@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "fdir",
+    "version": "6.5.0",
+    "repository": "https://github.com/thecodrr/fdir",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg=="
+  },
+  "caller": {
+    "revision": "9b18876183a2ed866ddbb1d249c24343ab390a58",
+    "scope": "Directory discovery for Vite and tinyglobby with bounded parallel reads"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Directory discovery for Vite and tinyglobby with bounded parallel reads. See README for limits."
+  },
+  "changes": [
+    "Limits simultaneous directory reads and tracks symlink ancestry per branch.",
+    "Uses the same traversal and filters for synchronous and asynchronous discovery."
+  ],
+  "references": [
+    "https://github.com/thecodrr/fdir#readme",
+    "https://vite.dev/guide/features.html#glob-import",
+    "https://github.com/SuperchupuDev/tinyglobby"
+  ]
+}

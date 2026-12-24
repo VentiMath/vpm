@@ -34,3 +34,25 @@ node scripts/testing-library-conformance/leaf-archives.cjs vpicomatch scripts/vi
 installed 4.0.3 with VPM. Extensions, nested globs and Vite exclusions
 measure ten paths per sample. The SVG case creates and applies a filter
 to one module. The scan case splits a route pattern once.
+
+## Directory discovery
+
+[vfdir](../../packages/vfdir) runs 604 direct comparisons with fdir 6.5.0
+per runtime, including pruning, depth, directory-only output, relative
+paths, symlink aliases and Vite-style globs. The caller test then replaces
+both fdir and picomatch together. A separate counter confirms the Vite
+build actually performs a walk through vfdir. The application path replay
+matched all 43 results on each runtime across 64 walks with both packages
+substituted. This exercises filename selection with placeholder contents.
+
+```sh
+node scripts/vite-files-conformance/fdir-contract.cjs
+bun scripts/vite-files-conformance/fdir-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vfdir scripts/vite-files-conformance/fdir-contract.cjs
+```
+
+[Directory timings](../../packages/vfdir/bench/results) cover 160 files in
+16 directories per process. They include constructing a new walker and
+collecting the paths. Setup, sorting and checking the selected files run
+outside timing. The relative walks prune one directory, follow links and
+keep non-test TSX files.

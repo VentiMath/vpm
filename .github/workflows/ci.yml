@@ -432,6 +432,11 @@ jobs:
           node --test packages/vpicomatch/test/*.test.cjs
           node scripts/vite-files-conformance/picomatch-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vpicomatch scripts/vite-files-conformance/picomatch-contract.cjs
+      - name: Vite directory traversal on node
+        run: |
+          node --test packages/vfdir/test/*.test.cjs
+          node scripts/vite-files-conformance/fdir-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vfdir scripts/vite-files-conformance/fdir-contract.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2256,6 +2261,10 @@ jobs:
           npm --prefix scripts/vite-files-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vpicomatch/test/*.test.cjs
           bun scripts/vite-files-conformance/picomatch-contract.cjs
+      - name: Vite directory traversal on bun
+        run: |
+          bun test packages/vfdir/test/*.test.cjs
+          bun scripts/vite-files-conformance/fdir-contract.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

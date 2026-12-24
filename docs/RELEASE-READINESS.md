@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 23, 2026 the workspace has **382 package folders**. GitHub has
+As of December 23, 2026 the workspace has **383 package folders**. GitHub has
 **34 release families** with 76 published revisions and archives for **109 distinct
-package folders**. The other 273 folders have no published archive. Each family
+package folders**. The other 274 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -162,6 +162,7 @@ entries blurred those boundaries.
 | `vtesting-library-react` | Unpublished. [React component tests](../scripts/testing-library-conformance#react-component-tests) | React 19.3 component and hook tests with real timers. Excludes legacy roots and fake timers. |
 | `vopen-draft-logger` | Unpublished. [Mock request logging](../scripts/testing-library-conformance#mock-request-logging) | MSW browser interceptor diagnostics. All levels including debug respect the namespace filter. |
 | `vpicomatch` | Unpublished. [Path filters](../scripts/vite-files-conformance#path-filters) | Build patterns for Vite, Rollup and tinyglobby. No regex compiler or legacy micromatch internals. |
+| `vfdir` | Unpublished. [Directory discovery](../scripts/vite-files-conformance#directory-discovery) | Vite and tinyglobby file discovery. Grouped output and legacy count aliases are outside the app scope. |
 | `vrequires-port` | Unpublished. [Default port decisions for URL parsing](../scripts/testing-library-conformance#requires-port) | Verify the packed dependency in its consuming build before switching the site. |
 | `vquerystringify` | Unpublished. [Flat query parsing and formatting for url-parse](../scripts/testing-library-conformance#querystringify) | Verify the packed dependency in its consuming build before switching the site. |
 | `vuniversalify` | Unpublished. [Callback and promise adapters for file and cookie utilities](../scripts/testing-library-conformance#universalify) | Verify the packed dependency in its consuming build before switching the site. |
