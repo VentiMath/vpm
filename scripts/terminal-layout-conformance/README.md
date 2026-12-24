@@ -17,3 +17,27 @@ Compare column ranges against slice-ansi 10.0.1, then compare padding against
 4.0.0 and run Ionic's own formatter with its original dependency and with
 vslice-ansi. The harness substitutes at the module boundary and counts calls.
 It exercises tables with headers, multiline cells, ANSI and wide characters.
+
+## Wrapping and integration
+
+With the slicing fixture installed, run the following from the workspace root.
+
+```sh
+npm --prefix scripts/terminal-layout-conformance/wrap ci --ignore-scripts
+node scripts/terminal-layout-conformance/wrap.cjs
+bun scripts/terminal-layout-conformance/wrap.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vwrap-ansi scripts/terminal-layout-conformance/wrap.cjs vslice-ansi
+```
+
+The reference matrix includes wrap-ansi 11.0.0 and the application's
+6.2.0, 7.0.0 and 8.1.0. The unchanged consumers cover Ionic's indentation
+and continuation suffixes, CLIUI 6 and 8, both dependency sets of the
+@isaacs/cliui 8 factory and Inquirer's screen line breaks.
+
+The archive check installs vwrap-ansi and vslice-ansi as siblings with
+their own VPM dependencies. It verifies fresh and locked npm and Bun
+installs. For 70 combined table and message cases it substitutes both
+packages plus vstring-width and vstrip-ansi at the Ionic formatter's import
+boundary. The comparison uses the original formatter with its own dependencies.
+This covers terminal output. It does not run a mobile build or change the
+application lockfile.

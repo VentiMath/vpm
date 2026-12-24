@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vwrap-ansi": ["vfast-wrap-ansi", "vstring-width", "vstrip-ansi"],
     "vslice-ansi": ["vansi-styles", "vstring-width", "vstrip-ansi"],
     "vstring-width": ["vstrip-ansi", "vget-east-asian-width"],
     "vclack-prompts": ["vclack-core", "vfast-wrap-ansi", "vsisteransi", "vfast-string-width"],
@@ -92,6 +93,12 @@ try {
     inputs.add(pkg);
   }
   visit(name);
+  // A consumer can exercise sibling packages together without creating
+  // a dependency between them in either published manifest.
+  for (const sibling of process.argv.slice(4)) {
+    assert.match(sibling, /^v[a-z][a-z0-9-]+$/);
+    visit(sibling);
+  }
   for (const entry of inputs) {
     const folder = path.join(path.dirname(source), entry);
     const [pack] = JSON.parse(

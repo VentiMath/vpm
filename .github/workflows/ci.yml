@@ -556,6 +556,12 @@ jobs:
           node --test packages/vslice-ansi/test/*.test.cjs
           node scripts/terminal-layout-conformance/slice.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vslice-ansi scripts/terminal-layout-conformance/slice.cjs
+      - name: Terminal word wrapping for Ionic, CLIUI and command prompts on node
+        run: |
+          npm --prefix scripts/terminal-layout-conformance/wrap ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vwrap-ansi/test/*.test.cjs
+          node scripts/terminal-layout-conformance/wrap.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vwrap-ansi scripts/terminal-layout-conformance/wrap.cjs vslice-ansi
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2484,6 +2490,11 @@ jobs:
           npm --prefix scripts/terminal-layout-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vslice-ansi/test/*.test.cjs
           bun scripts/terminal-layout-conformance/slice.cjs
+      - name: Terminal word wrapping for Ionic, CLIUI and command prompts on bun
+        run: |
+          npm --prefix scripts/terminal-layout-conformance/wrap ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vwrap-ansi/test/*.test.cjs
+          bun scripts/terminal-layout-conformance/wrap.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

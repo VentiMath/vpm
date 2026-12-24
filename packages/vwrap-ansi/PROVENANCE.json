@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "wrap-ansi",
+    "version": "11.0.0",
+    "repository": "https://github.com/chalk/wrap-ansi",
+    "checked": "2026-12-24",
+    "npmIntegrity": "sha512-lhEX8rzE7NDwQTeWYNfmjkLjHboETVPTSwyILt8pJ6gYumUOGyTubEHoExHfM5tVd+WG34HYTeW2AGYdNdRkUQ=="
+  },
+  "caller": {
+    "revision": "16b9e90a2d75d6c38b2ae34b42b5518d6ce8f448",
+    "scope": "Terminal word wrapping for Ionic, CLIUI and command prompts"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Terminal word wrapping for Ionic, CLIUI and command prompts. See README for limits."
+  },
+  "changes": [
+    "Uses the VPM line layout shared with CLI prompts.",
+    "Expands visible tabs at column stops without rewriting hyperlink targets."
+  ],
+  "references": [
+    "https://github.com/chalk/wrap-ansi"
+  ]
+}
