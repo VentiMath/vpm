@@ -496,6 +496,12 @@ jobs:
           node --test packages/venhanced-resolve/test/*.test.cjs
           node scripts/tailwind-resolve-conformance/resolve.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs venhanced-resolve scripts/tailwind-resolve-conformance/resolve.cjs
+      - name: Sass diagnostic color on node
+        run: |
+          npm --prefix scripts/sass-helpers-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vsupports-color/test/*.test.cjs
+          node scripts/sass-helpers-conformance/colors.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vsupports-color scripts/sass-helpers-conformance/colors.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2375,6 +2381,11 @@ jobs:
           npm --prefix scripts/tailwind-resolve-conformance/styles ci --ignore-scripts --no-audit --no-fund
           bun test packages/venhanced-resolve/test/*.test.cjs
           bun scripts/tailwind-resolve-conformance/resolve.cjs
+      - name: Sass diagnostic color on bun
+        run: |
+          npm --prefix scripts/sass-helpers-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vsupports-color/test/*.test.cjs
+          bun scripts/sass-helpers-conformance/colors.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs
