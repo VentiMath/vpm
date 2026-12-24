@@ -1,0 +1,33 @@
+{
+  "upstream": {
+    "name": "postcss",
+    "version": "8.5.35",
+    "repository": "https://github.com/postcss/postcss",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA=="
+  },
+  "alsoCompared": {
+    "name": "postcss",
+    "version": "8.5.8",
+    "repository": "https://github.com/postcss/postcss",
+    "checked": "2026-12-23",
+    "npmIntegrity": "sha512-OW/rX8O/jXnm82Ey1k44pObPtdblfiuWnrd8X7GJ7emImCOstunGbXUpp7HdBrFQX6rJzn3sPT397Wp5aCwCHg=="
+  },
+  "caller": {
+    "revision": "3fd5d6f1f9f7df85a679052cfa588d332295a2df",
+    "scope": "CSS imports and asset URLs in Vite 6.4.1"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "CSS imports and asset URLs in Vite 6.4.1. See README for limits."
+  },
+  "changes": [
+    "Keeps original CSS spelling and each imported file location for Vite asset rewriting.",
+    "Uses vsource-map-js for optional mappings."
+  ],
+  "references": [
+    "https://github.com/postcss/postcss",
+    "https://github.com/vitejs/vite/tree/main/packages/vite"
+  ]
+}

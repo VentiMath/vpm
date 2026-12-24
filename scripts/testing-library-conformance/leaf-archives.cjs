@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    vpostcss: ["vsource-map-js"],
     vtinyglobby: ["vfdir", "vpicomatch"],
     vfdir: ["vpicomatch"],
     vpicomatch: ["vminimatch"],

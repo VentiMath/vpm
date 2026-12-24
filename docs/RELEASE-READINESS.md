@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 23, 2026 the workspace has **385 package folders**. GitHub has
+As of December 23, 2026 the workspace has **386 package folders**. GitHub has
 **35 release families** with 77 published revisions and archives for **113 distinct
-package folders**. The other 272 folders have no published archive. Each family
+package folders**. The other 273 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -165,6 +165,7 @@ entries blurred those boundaries.
 | `vfdir` | Unpublished. [Directory discovery](../scripts/vite-files-conformance#directory-discovery) | Vite and tinyglobby file discovery. Grouped output and legacy count aliases are outside the app scope. |
 | `vtinyglobby` | Unpublished. [Vite glob discovery](../scripts/vite-files-conformance#vite-glob-discovery) | Vite discovery and build filters. Escaped route groups follow 0.2.17. |
 | `vreact-refresh` | Unpublished. [React Fast Refresh in Vite](../scripts/react-refresh-conformance) | Babel transform for the Vite React plugin. That plugin ships its own browser runtime. |
+| `vpostcss` | Unpublished. [Vite CSS processing](../scripts/postcss-conformance) | Imports and URL rewriting with Vite 6.4.1. Custom syntax and arbitrary third-party plugin compatibility remain outside scope. |
 | `vrequires-port` | Unpublished. [Default port decisions for URL parsing](../scripts/testing-library-conformance#requires-port) | Verify the packed dependency in its consuming build before switching the site. |
 | `vquerystringify` | Unpublished. [Flat query parsing and formatting for url-parse](../scripts/testing-library-conformance#querystringify) | Verify the packed dependency in its consuming build before switching the site. |
 | `vuniversalify` | Unpublished. [Callback and promise adapters for file and cookie utilities](../scripts/testing-library-conformance#universalify) | Verify the packed dependency in its consuming build before switching the site. |
