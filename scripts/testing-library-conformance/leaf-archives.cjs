@@ -26,6 +26,8 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vslice-ansi": ["vansi-styles", "vstring-width", "vstrip-ansi"],
+    "vstring-width": ["vstrip-ansi", "vget-east-asian-width"],
     "vclack-prompts": ["vclack-core", "vfast-wrap-ansi", "vsisteransi", "vfast-string-width"],
     "vclack-core": ["vfast-wrap-ansi", "vsisteransi", "vfast-string-width"],
     "vfast-wrap-ansi": ["vfast-string-width", "vstrip-ansi"],

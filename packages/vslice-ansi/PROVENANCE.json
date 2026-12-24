@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "slice-ansi",
+    "version": "10.0.1",
+    "repository": "https://github.com/chalk/slice-ansi",
+    "checked": "2026-12-24",
+    "npmIntegrity": "sha512-CJKEH3zwVX4bOnE+bFbmh+JK/YMT9VAazqBsVBTesnYKXlNtz6oVmrhNp1jHrxHzscuUkWiKZpzNzFraZcrorg=="
+  },
+  "caller": {
+    "revision": "16b9e90a2d75d6c38b2ae34b42b5518d6ce8f448",
+    "scope": "Visible-column slicing for styled Capacitor CLI output"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Visible-column slicing for styled Capacitor CLI output. See README for limits."
+  },
+  "changes": [
+    "Measures the visible string before clipping, so styles cannot split a cluster.",
+    "Keeps complete RGB and hyperlink commands at column boundaries."
+  ],
+  "references": [
+    "https://github.com/chalk/slice-ansi"
+  ]
+}

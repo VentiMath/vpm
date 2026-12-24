@@ -550,6 +550,12 @@ jobs:
           node --test packages/vjiti/test/*.test.cjs
           node scripts/astryx-conformance/jiti.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vjiti scripts/astryx-conformance/jiti.cjs
+      - name: Visible-column slicing for styled Capacitor CLI output on node
+        run: |
+          npm --prefix scripts/terminal-layout-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vslice-ansi/test/*.test.cjs
+          node scripts/terminal-layout-conformance/slice.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vslice-ansi scripts/terminal-layout-conformance/slice.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2473,6 +2479,11 @@ jobs:
           npm --prefix scripts/astryx-conformance/themes ci --ignore-scripts --no-audit --no-fund
           bun test packages/vjiti/test/*.test.cjs
           bun scripts/astryx-conformance/jiti.cjs
+      - name: Visible-column slicing for styled Capacitor CLI output on bun
+        run: |
+          npm --prefix scripts/terminal-layout-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vslice-ansi/test/*.test.cjs
+          bun scripts/terminal-layout-conformance/slice.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

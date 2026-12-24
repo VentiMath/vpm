@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 24, 2026 the workspace has **402 package folders**. GitHub has
+As of December 24, 2026 the workspace has **403 package folders**. GitHub has
 **35 release families** with 77 published revisions and archives for **113 distinct
-package folders**. The other 289 folders have no published archive. Each family
+package folders**. The other 290 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -182,6 +182,7 @@ entries blurred those boundaries.
 | `vclack-prompts` | Unpublished. [Astryx CLI questions and progress](../scripts/cli-width-conformance) | Astryx setup questions, command logs and progress indicators through vclack-core. |
 | `vcommander` | Unpublished. [Astryx and Capacitor CLI commands](../scripts/astryx-conformance) | Command routing and options for Astryx and Capacitor. |
 | `vjiti` | Unpublished. [Astryx theme and plugin imports](../scripts/astryx-conformance) | Project-relative JavaScript and TypeScript imports for theme tooling. |
+| `vslice-ansi` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance) | Visible-column slicing for styled Capacitor CLI output. |
 | `vrequires-port` | Unpublished. [Default port decisions for URL parsing](../scripts/testing-library-conformance#requires-port) | Verify the packed dependency in its consuming build before switching the site. |
 | `vquerystringify` | Unpublished. [Flat query parsing and formatting for url-parse](../scripts/testing-library-conformance#querystringify) | Verify the packed dependency in its consuming build before switching the site. |
 | `vuniversalify` | Unpublished. [Callback and promise adapters for file and cookie utilities](../scripts/testing-library-conformance#universalify) | Verify the packed dependency in its consuming build before switching the site. |

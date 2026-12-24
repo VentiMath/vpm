@@ -1,0 +1,1595 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-24T21:52:26.057Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/terminal-layout-conformance/package-lock.json": "9787019c1a613b2093eb2489b3c52d1e2ffef072c76c84c133eb42742232015f",
+    "../vansi-styles/index.cjs": "4b877b55b67b80e26d619e0caf98621e1a5ad1cc2ba0ba3a609cdcd4e544a015",
+    "../vstring-width/index.cjs": "161e94cdaacff131730df8c3d8780f844317e0f475359fd31beaf565bd1ed6c9",
+    "../vstrip-ansi/index.cjs": "a2117505a802896625b26a09b293df94064ebe9fddbfe5d2e81f51044eb1dd71",
+    "PROVENANCE.json": "fedf819e5eca5f8249d73702da687dd99883903ddd08a5f10c770dc2906ade47",
+    "bench/compare.cjs": "6d32ec0ea2785afccf783567bfaf586452e0795f1954cd79468fd14990c8b106",
+    "index.cjs": "87f50e44784e7437e15c6509c263db407ebaba721729b342a6dfdeb6169a5541",
+    "package.json": "ad5c2deb7052331a582054cef7d82929b88b5870d317fe0eb2f7a1345529f8f0"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 47345,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Ionic fill padding vs 4.0.0",
+            "iterations": 6929,
+            "samples": [
+              1638.8128157021215,
+              1639.8650598931995,
+              1541.3479578582735,
+              1646.8105065666093,
+              1648.9392408716988,
+              1599.4250252561733,
+              1628.0848607302648,
+              1659.107952085442,
+              1604.2117188627449,
+              1638.9210564295006,
+              1592.6661855967632,
+              1625.3186607014034
+            ]
+          },
+          {
+            "case": "Clip a colored platform name",
+            "iterations": 6534,
+            "samples": [
+              1603.3440465258725,
+              1675.0396388123643,
+              1659.601010101013,
+              1674.822773186416,
+              1555.5938169574417,
+              1647.886593204775,
+              1684.6750841750795,
+              1638.9080195898352,
+              1507.2378328741988,
+              1607.0298438934735,
+              1577.44107744108,
+              1518.4866850321366
+            ]
+          },
+          {
+            "case": "Clip a combined and wide label",
+            "iterations": 1611,
+            "samples": [
+              6312.461204221017,
+              6864.396027312221,
+              6832.117318435806,
+              6530.829919304774,
+              6926.055245189317,
+              6599.576039726905,
+              6726.877715704524,
+              6758.793916821852,
+              6321.746741154514,
+              6649.906890130332,
+              6526.8981998758245,
+              6948.893234016127
+            ]
+          },
+          {
+            "case": "Retain an active terminal link",
+            "iterations": 4150,
+            "samples": [
+              2308.584337349411,
+              2591.8674698795508,
+              2565.7228915662863,
+              2611.2850602409803,
+              2271.1445783132544,
+              2487.911807228918,
+              2470.1706024096707,
+              2653.032289156628,
+              2533.955903614444,
+              2571.736867469838,
+              2512.8513253011656,
+              2626.9980722891964
+            ]
+          }
+        ],
+        "checksum": 593504
+      },
+      "vpm": {
+        "pid": 47366,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Ionic fill padding vs 4.0.0",
+            "iterations": 6929,
+            "samples": [
+              30.030740366573504,
+              30.054841968541048,
+              30.048780487806795,
+              30.054841968536945,
+              30.054841968536945,
+              30.0609034492712,
+              29.928561119932628,
+              29.76028286910105,
+              31.943137537882034,
+              30.992928272479336,
+              30.98080531101083,
+              30.992928272479336
+            ]
+          },
+          {
+            "case": "Clip a colored platform name",
+            "iterations": 6534,
+            "samples": [
+              466.0685644322035,
+              471.8651668197128,
+              427.5074992347744,
+              462.7015610651927,
+              440.2165595347407,
+              494.904958677691,
+              419.7786960514258,
+              429.18457300275105,
+              425.6198347107447,
+              556.1166207529852,
+              438.96020814203104,
+              427.72421181512425
+            ]
+          },
+          {
+            "case": "Clip a combined and wide label",
+            "iterations": 1611,
+            "samples": [
+              2847.869025449999,
+              2871.3271260086394,
+              2531.993792675402,
+              2626.939788950944,
+              2604.929857231547,
+              2841.4804469273113,
+              2692.297951582827,
+              3037.1924270639424,
+              2677.3227808814536,
+              3185.2886405958784,
+              2808.090006207304,
+              3031.010552451912
+            ]
+          },
+          {
+            "case": "Retain an active terminal link",
+            "iterations": 4150,
+            "samples": [
+              887.1284337349235,
+              894.6686746988081,
+              947.4600000000015,
+              878.6346987951865,
+              817.740963855432,
+              929.6686746987885,
+              1073.001927710863,
+              967.469879518069,
+              952.4197590361431,
+              944.5783132530022,
+              935.4115662650732,
+              983.8253012048059
+            ]
+          }
+        ],
+        "checksum": 1407456
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 47368,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Ionic fill padding vs 4.0.0",
+            "iterations": 274865,
+            "samples": [
+              30.637465664962786,
+              30.864089644007002,
+              31.01704473104977,
+              30.519072999472435,
+              30.84650646681106,
+              30.471173121350503,
+              30.4501009586523,
+              30.891830534989918,
+              31.04463645789742,
+              31.07570989394798,
+              31.22669310388735,
+              34.0298873992686
+            ]
+          },
+          {
+            "case": "Clip a colored platform name",
+            "iterations": 17282,
+            "samples": [
+              459.9969332253198,
+              491.12758939937765,
+              550.777803494964,
+              491.303552829536,
+              381.1190834394168,
+              394.52175674111845,
+              382.2570304362938,
+              383.4914940400448,
+              392.71108667978257,
+              403.9631987038568,
+              412.0230876056018,
+              368.45179956023406
+            ]
+          },
+          {
+            "case": "Clip a combined and wide label",
+            "iterations": 2768,
+            "samples": [
+              3251.9570086705007,
+              2990.065028901713,
+              3001.460260115607,
+              2990.019869942166,
+              2680.1542630057907,
+              2987.355491329482,
+              2870.153179190779,
+              2953.2453034682026,
+              3068.1296965317806,
+              2997.0195086705194,
+              2988.86054913297,
+              3006.412572254359
+            ]
+          },
+          {
+            "case": "Retain an active terminal link",
+            "iterations": 10837,
+            "samples": [
+              692.5195164713549,
+              718.9912337362712,
+              695.5068745962873,
+              770.8660145796823,
+              702.3584017717158,
+              736.4660884008396,
+              703.7540832333656,
+              739.5343729814699,
+              921.4111839069928,
+              874.9962166651321,
+              1008.4279782227508,
+              886.5999815447045
+            ]
+          }
+        ],
+        "checksum": 545056
+      },
+      "upstream": {
+        "pid": 47370,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Ionic fill padding vs 4.0.0",
+            "iterations": 274865,
+            "samples": [
+              1629.0616921033964,
+              1598.7854619540503,
+              1589.1043494078908,
+              1602.349487930438,
+              1620.8302257471855,
+              1630.237269204884,
+              1595.44109290015,
+              1630.4732905244398,
+              1629.7896239972326,
+              1582.6790715442128,
+              1593.9876521201325,
+              1812.0869954341235
+            ]
+          },
+          {
+            "case": "Clip a colored platform name",
+            "iterations": 17282,
+            "samples": [
+              1716.5933919684876,
+              1712.5381321606176,
+              1696.4881958106773,
+              1699.1330285846416,
+              1716.296782779788,
+              1662.0930447865285,
+              1688.662134012259,
+              1687.336014350202,
+              2636.0037611387856,
+              1731.2184353662751,
+              1855.1238282606441,
+              1969.3081240597364
+            ]
+          },
+          {
+            "case": "Clip a combined and wide label",
+            "iterations": 2768,
+            "samples": [
+              6842.154263005527,
+              7042.49458092455,
+              6613.695447977027,
+              6678.528540462764,
+              7251.986994219806,
+              6841.657875722476,
+              6856.213872832064,
+              6642.807442196861,
+              6596.022760115606,
+              8518.816112717032,
+              14012.027095375774,
+              10720.481213872721
+            ]
+          },
+          {
+            "case": "Retain an active terminal link",
+            "iterations": 10837,
+            "samples": [
+              2501.8840084894696,
+              2516.382947310151,
+              2537.041339854183,
+              2472.68616775864,
+              2370.2016240656285,
+              2535.7417181876363,
+              2441.7120051674065,
+              2485.358863154129,
+              2492.187228937867,
+              2483.1863984497686,
+              2566.1238350097296,
+              2894.055089046682
+            ]
+          }
+        ],
+        "checksum": 108256
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 47436,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Ionic fill padding vs 4.0.0",
+            "iterations": 7194,
+            "samples": [
+              1528.8318042813485,
+              1536.5002780094528,
+              1568.0601890464259,
+              1546.6187100361408,
+              1579.6266333055319,
+              1737.304281345569,
+              1626.3436196830655,
+              1545.3965804837399,
+              1569.5428134556578,
+              1672.649708090078,
+              1562.1408117876022,
+              1514.2132332499336
+            ]
+          },
+          {
+            "case": "Clip a colored platform name",
+            "iterations": 6583,
+            "samples": [
+              1637.8424730366125,
+              1648.0138234847366,
+              1656.8433844751692,
+              1624.6709706820563,
+              1617.157830776245,
+              1623.1581345890925,
+              1655.3307002886133,
+              1615.385690414709,
+              1640.4122740392004,
+              1720.2896855536956,
+              1640.1652741910914,
+              1694.8072307458642
+            ]
+          },
+          {
+            "case": "Clip a combined and wide label",
+            "iterations": 1511,
+            "samples": [
+              6842.2124420913115,
+              6910.958967571135,
+              6392.51025810722,
+              6178.8001323626295,
+              6015.221707478453,
+              6638.1813368630255,
+              6864.631369953708,
+              6367.61019192585,
+              6194.297816015911,
+              6428.083388484476,
+              6601.588352084652,
+              5986.046988749208
+            ]
+          },
+          {
+            "case": "Retain an active terminal link",
+            "iterations": 3690,
+            "samples": [
+              2581.5493224932693,
+              2677.6308943089675,
+              2363.787262872644,
+              2505.070189701857,
+              2398.4642276422396,
+              2530.6119241191986,
+              3338.968021680274,
+              4258.10758807587,
+              3566.440650406536,
+              4080.668563685647,
+              2423.644986449874,
+              2494.1848238482303
+            ]
+          }
+        ],
+        "checksum": 470496
+      },
+      "vpm": {
+        "pid": 47445,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Ionic fill padding vs 4.0.0",
+            "iterations": 7194,
+            "samples": [
+              35.87475674172911,
+              31.003892132335395,
+              31.038504309148937,
+              31.061718098418424,
+              31.03280511537098,
+              31.02112871837926,
+              31.01542952460131,
+              31.01542952460526,
+              31.032805115374934,
+              31.003892132331444,
+              31.02696691687512,
+              31.02696691687512
+            ]
+          },
+          {
+            "case": "Clip a colored platform name",
+            "iterations": 6583,
+            "samples": [
+              445.3516633753642,
+              429.6483366246383,
+              539.9641500835451,
+              473.0366094485846,
+              444.00349384778616,
+              442.4526811484128,
+              460.59304268570526,
+              490.4236670211129,
+              441.54124259456626,
+              446.7694060458745,
+              478.5749658210561,
+              507.38022178337997
+            ]
+          },
+          {
+            "case": "Clip a combined and wide label",
+            "iterations": 1511,
+            "samples": [
+              2958.884844473844,
+              2669.755129053601,
+              2901.775645268048,
+              2886.058239576409,
+              3184.232296492388,
+              2951.1912640635323,
+              3271.343481138308,
+              2917.4665784248577,
+              3244.540039708823,
+              2953.949040370573,
+              2851.5605559231703,
+              3017.0138980807574
+            ]
+          },
+          {
+            "case": "Retain an active terminal link",
+            "iterations": 3690,
+            "samples": [
+              963.1888888888907,
+              940.0745257452644,
+              856.0186991870039,
+              1000.417886178869,
+              1015.0406504065021,
+              1007.4525745257378,
+              1064.724390243917,
+              855.2956639566594,
+              1101.2195121951463,
+              986.3482384823913,
+              965.5260162601484,
+              1000.7341463414732
+            ]
+          }
+        ],
+        "checksum": 1285472
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 47447,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Ionic fill padding vs 4.0.0",
+            "iterations": 299064,
+            "samples": [
+              33.0911610892651,
+              32.719865981863435,
+              37.45435759569854,
+              31.092425032768862,
+              40.5743686970014,
+              47.02993004841769,
+              47.05027017628326,
+              57.33694460048693,
+              55.697245405665655,
+              36.62538118931061,
+              57.67634018136589,
+              33.46440895594267
+            ]
+          },
+          {
+            "case": "Clip a colored platform name",
+            "iterations": 16732,
+            "samples": [
+              517.7927324886402,
+              547.2647621324411,
+              527.2930313172379,
+              993.0398039684441,
+              781.7928520200818,
+              821.5271336361494,
+              494.70326320822414,
+              622.3428759263699,
+              598.635847477889,
+              509.5625149414268,
+              370.58480755438353,
+              389.04996414057
+            ]
+          },
+          {
+            "case": "Clip a combined and wide label",
+            "iterations": 3716,
+            "samples": [
+              2727.058665231453,
+              2768.0524757804296,
+              2612.5538213132454,
+              2860.0532831001174,
+              2837.1455866523074,
+              2678.585844994615,
+              2933.2389666308063,
+              2879.3616792249695,
+              2858.2144779332325,
+              2760.2933261571584,
+              2881.68272335843,
+              2783.6832615715743
+            ]
+          },
+          {
+            "case": "Retain an active terminal link",
+            "iterations": 10699,
+            "samples": [
+              659.5631367417469,
+              663.9522385269831,
+              690.8044677072785,
+              660.1278624170417,
+              668.8513879801812,
+              709.2796523039509,
+              689.4179829890533,
+              902.6272548836308,
+              911.3274137769832,
+              918.8826058510288,
+              958.8707355827548,
+              899.2117954949191
+            ]
+          }
+        ],
+        "checksum": 625952
+      },
+      "upstream": {
+        "pid": 47485,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Ionic fill padding vs 4.0.0",
+            "iterations": 299064,
+            "samples": [
+              1644.268450900142,
+              1844.158079875879,
+              1635.2700960329564,
+              1536.7687484953065,
+              1611.8376835727472,
+              1586.1943430168799,
+              1576.0454551534126,
+              1554.1228900837266,
+              1484.1111200278215,
+              1546.9794926838408,
+              1437.0322907471304,
+              1415.318711045128
+            ]
+          },
+          {
+            "case": "Clip a colored platform name",
+            "iterations": 16732,
+            "samples": [
+              1505.969101123586,
+              1506.9377838872076,
+              1522.927623715058,
+              1698.5890509203314,
+              1485.7035022711311,
+              1548.156227587934,
+              1560.1243126942004,
+              1537.435751852724,
+              1538.97226870663,
+              1519.525998087545,
+              1520.865706430827,
+              1495.5126105665931
+            ]
+          },
+          {
+            "case": "Clip a combined and wide label",
+            "iterations": 3716,
+            "samples": [
+              6290.231431646906,
+              6302.184337998083,
+              5939.955597416534,
+              6377.76964477967,
+              6104.805705059183,
+              6239.2917115179725,
+              6119.180570506167,
+              6126.311894510457,
+              5831.561625403899,
+              6121.412002152727,
+              5692.512109795444,
+              6290.343649085308
+            ]
+          },
+          {
+            "case": "Retain an active terminal link",
+            "iterations": 10699,
+            "samples": [
+              2216.8622301148475,
+              2207.250677633368,
+              2168.6917468921743,
+              2201.48294233104,
+              2228.580521544056,
+              2289.291055238889,
+              2270.025236003389,
+              2257.2281521638274,
+              2215.647163286264,
+              2202.6591270212034,
+              2205.400785120129,
+              2205.622768483063
+            ]
+          }
+        ],
+        "checksum": 113504
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 47572,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Ionic fill padding vs 4.0.0",
+            "iterations": 6016,
+            "samples": [
+              1490.8854720744678,
+              1544.7764295212762,
+              1585.3349401595742,
+              1515.3203124999984,
+              1504.4742353723402,
+              1543.5157912233979,
+              1594.4079122340388,
+              1590.3907912234042,
+              1492.0350731383007,
+              1519.9745678191555,
+              1550.8919547872374,
+              1508.3387632978709
+            ]
+          },
+          {
+            "case": "Clip a colored platform name",
+            "iterations": 6912,
+            "samples": [
+              1505.473668981469,
+              1548.9366319444543,
+              1585.3708043981462,
+              1435.3177083333383,
+              1548.0202546296339,
+              1480.0828993055682,
+              1607.271122685188,
+              1598.789641203705,
+              1519.1754918981478,
+              1547.2789351851864,
+              1445.8791956018536,
+              1420.3016493055604
+            ]
+          },
+          {
+            "case": "Clip a combined and wide label",
+            "iterations": 1570,
+            "samples": [
+              6286.491719745198,
+              6462.499999999989,
+              6334.2089171975185,
+              6251.273885350289,
+              6259.315286624219,
+              5681.8471337579285,
+              6531.952866241986,
+              6013.799999999962,
+              5837.632484076421,
+              6405.228025477688,
+              6603.237579617821,
+              6318.126751592404
+            ]
+          },
+          {
+            "case": "Retain an active terminal link",
+            "iterations": 4450,
+            "samples": [
+              2398.1835955056454,
+              2473.829662921356,
+              2624.887640449436,
+              2517.078651685398,
+              2411.273483146105,
+              2389.6161797752493,
+              2469.1761797752856,
+              2329.7847191011138,
+              2373.876404494388,
+              2325.7957303371,
+              2279.8033707865184,
+              2357.6312359550225
+            ]
+          }
+        ],
+        "checksum": 498592
+      },
+      "vpm": {
+        "pid": 47590,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Ionic fill padding vs 4.0.0",
+            "iterations": 6016,
+            "samples": [
+              1618.704288563829,
+              1647.2185837765978,
+              1559.660405585105,
+              1631.9328457446827,
+              1710.5842752659576,
+              1629.20395611702,
+              1684.7227393617009,
+              1626.2536569148954,
+              1591.3881316489314,
+              1538.3976063829782,
+              1651.436502659576,
+              1609.7144281914857
+            ]
+          },
+          {
+            "case": "Clip a colored platform name",
+            "iterations": 6912,
+            "samples": [
+              1692.8469328703725,
+              1590.7599826388994,
+              1637.7495659722165,
+              1655.5567129629503,
+              1598.3072916666686,
+              1668.8126446759165,
+              1602.1170428240791,
+              1591.658275462959,
+              1515.353732638883,
+              1623.8365162037094,
+              1624.517795138885,
+              1478.8350694444332
+            ]
+          },
+          {
+            "case": "Clip a combined and wide label",
+            "iterations": 1570,
+            "samples": [
+              7092.993630573227,
+              7938.827388534988,
+              6768.3917197452565,
+              7216.560509554094,
+              9255.06878980896,
+              6657.802547770652,
+              9460.828025477742,
+              7474.946496815311,
+              6630.280891719739,
+              8572.69108280253,
+              7661.650955413983,
+              7638.614649681585
+            ]
+          },
+          {
+            "case": "Retain an active terminal link",
+            "iterations": 4450,
+            "samples": [
+              2545.7022471909713,
+              2511.2640449438154,
+              2538.0806741572947,
+              2491.7604494382094,
+              2585.374606741568,
+              2535.290337078611,
+              2577.2098876404925,
+              2705.4213483146095,
+              2649.8408988764018,
+              2383.6797752809093,
+              2723.1460674157165,
+              3059.4755056179647
+            ]
+          }
+        ],
+        "checksum": 161504
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 47638,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Ionic fill padding vs 4.0.0",
+            "iterations": 6001,
+            "samples": [
+              1490.5570738210279,
+              1502.9440093317749,
+              1457.3472754540917,
+              1416.1528078653562,
+              1661.8756873854402,
+              1492.9316780536565,
+              1467.137477087148,
+              1477.5107482086287,
+              1510.095484085981,
+              1488.585235794033,
+              1423.3809365105762,
+              1539.7990334944207
+            ]
+          },
+          {
+            "case": "Clip a colored platform name",
+            "iterations": 5684,
+            "samples": [
+              1654.2267769176738,
+              1658.0239268121081,
+              1723.162913441252,
+              1681.6650246305412,
+              2340.5026389866234,
+              2148.706896551727,
+              1888.2609078114067,
+              1866.474665728348,
+              1721.1910626319611,
+              1626.656755805764,
+              1767.2487684729006,
+              1718.4787121745244
+            ]
+          },
+          {
+            "case": "Clip a combined and wide label",
+            "iterations": 1481,
+            "samples": [
+              6225.945307224799,
+              6866.559756920963,
+              6670.324105334213,
+              6777.993247805573,
+              6299.375422012173,
+              6469.7562457799095,
+              7105.108710330906,
+              6557.365968939899,
+              6814.567859554397,
+              6456.64550979073,
+              6586.400405131665,
+              5927.86428089131
+            ]
+          },
+          {
+            "case": "Retain an active terminal link",
+            "iterations": 3584,
+            "samples": [
+              2478.43415178574,
+              2373.232700892799,
+              2539.504185267827,
+              2232.77064732143,
+              2551.955357142826,
+              2388.590401785708,
+              2416.5156249999723,
+              2608.3055245536,
+              2464.448381696397,
+              2586.9838169643167,
+              2461.309709821423,
+              2478.899274553597
+            ]
+          }
+        ],
+        "checksum": 673056
+      },
+      "upstream": {
+        "pid": 47683,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Ionic fill padding vs 4.0.0",
+            "iterations": 6001,
+            "samples": [
+              1468.4357607065492,
+              1639.4905849025163,
+              1586.2356273954351,
+              1504.3672721213115,
+              1450.6818863522758,
+              1491.9456757207147,
+              1537.3966005665784,
+              1394.9618396933872,
+              1475.2749541743005,
+              1491.063989335103,
+              1542.263789368442,
+              1428.4910848192005
+            ]
+          },
+          {
+            "case": "Clip a colored platform name",
+            "iterations": 5684,
+            "samples": [
+              1563.0131949331542,
+              1606.18983110486,
+              1645.657283603101,
+              1578.612596762849,
+              1635.6513019000563,
+              1569.698627726943,
+              1636.9561928219478,
+              1516.7135819845146,
+              1677.2225545390518,
+              1686.4444053483394,
+              1608.0079169598819,
+              1672.391801548196
+            ]
+          },
+          {
+            "case": "Clip a combined and wide label",
+            "iterations": 1481,
+            "samples": [
+              6941.115462525273,
+              6832.714382174183,
+              7392.330182309243,
+              6730.27819041187,
+              7162.137069547601,
+              6933.940580688752,
+              6984.4139095206165,
+              6805.733963538156,
+              6750.816340310549,
+              6628.178933153265,
+              6890.417285617815,
+              6821.742066171473
+            ]
+          },
+          {
+            "case": "Retain an active terminal link",
+            "iterations": 3584,
+            "samples": [
+              2557.0474330357056,
+              2505.684988839249,
+              2472.3074776785224,
+              2580.8337053571586,
+              2492.2109375000086,
+              2365.222935267879,
+              2607.5728236606897,
+              2455.113002232144,
+              2641.927176339312,
+              2425.269810267837,
+              2693.38281250001,
+              2629.4411272321636
+            ]
+          }
+        ],
+        "checksum": 176992
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Ionic fill padding vs 4.0.0",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 1633.448838216193,
+          "vpmNs": 30.054841968538994,
+          "changePct": -98.16003775169595
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1611.5898568388118,
+          "vpmNs": 30.87796008949846,
+          "changePct": -98.08400630231895
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 1565.100500417014,
+          "vpmNs": 31.02696691687512,
+          "changePct": -98.01757350990508
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1565.0841726185695,
+          "vpmNs": 39.014363146349964,
+          "changePct": -97.5072035211324
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 1531.7451795212767,
+          "vpmNs": 1627.7288065159578,
+          "changePct": 6.266292088131742
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1491.504832527909,
+          "vpmNs": 1489.5711548075305,
+          "changePct": -0.1296460915316766
+        }
+      ]
+    },
+    {
+      "case": "Clip a colored platform name",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 1622.9689317416544,
+          "vpmNs": 439.5883838383859,
+          "changePct": -72.91455336938269
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1714.4174574702029,
+          "vpmNs": 399.2424777224876,
+          "changePct": -76.71264510385876
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 1640.2887741151458,
+          "vpmNs": 453.6812243657899,
+          "changePct": -72.34138088822021
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1521.8966650729426,
+          "vpmNs": 537.2788967248396,
+          "changePct": -64.69675576172654
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 1533.227213541667,
+          "vpmNs": 1612.9767795138941,
+          "changePct": 5.201418633055055
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1621.829609429969,
+          "vpmNs": 1722.1769880366064,
+          "changePct": 6.187294770250684
+        }
+      ]
+    },
+    {
+      "case": "Clip a combined and wide label",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 6688.3923029174275,
+          "vpmNs": 2824.7852265673077,
+          "changePct": -57.76585614849241
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 6849.184067918795,
+          "vpmNs": 2990.0424494219396,
+          "changePct": -56.34454528055195
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 6410.296823295848,
+          "vpmNs": 2952.570152217053,
+          "changePct": -53.94019600641532
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 6123.861948331592,
+          "vpmNs": 2810.414424111941,
+          "changePct": -54.10715578136733
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 6302.309235668801,
+          "vpmNs": 7556.7805732484485,
+          "changePct": 19.904947387852555
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 6861.565833895998,
+          "vpmNs": 6571.883187035783,
+          "changePct": -4.22181545543423
+        }
+      ]
+    },
+    {
+      "case": "Retain an active terminal link",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 2549.8393975903655,
+          "vpmNs": 939.9949397590377,
+          "changePct": -63.13513154407504
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 2497.0356187136686,
+          "vpmNs": 738.0002306911547,
+          "changePct": -70.44494579251013
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 2556.080623306234,
+          "vpmNs": 993.3830623306301,
+          "changePct": -61.13647381569245
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 2211.448920459816,
+          "vpmNs": 700.0420600056148,
+          "changePct": -68.34464257668414
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 2393.8998876404476,
+          "vpmNs": 2561.456067415732,
+          "changePct": 6.999297699973428
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 2531.3662109374773,
+          "vpmNs": 2471.441266741069,
+          "changePct": -2.3672965190688733
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Ionic fill padding vs 4.0.0",
+      "upstream_ns": 1588,
+      "vpm_ns": 31,
+      "change_pct": -98.1,
+      "upstream_first_pct": -98.1,
+      "vpm_first_pct": -97.8,
+      "process_range_pct": "-98.2, -98.1, -98.0, -97.5",
+      "control_max_abs_pct": 6.3,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Clip a colored platform name",
+      "upstream_ns": 1632,
+      "vpm_ns": 447,
+      "change_pct": -72.6,
+      "upstream_first_pct": -72.6,
+      "vpm_first_pct": -70.7,
+      "process_range_pct": "-72.9, -76.7, -72.3, -64.7",
+      "control_max_abs_pct": 6.2,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Clip a combined and wide label",
+      "upstream_ns": 6549,
+      "vpm_ns": 2889,
+      "change_pct": -55.2,
+      "upstream_first_pct": -55.9,
+      "vpm_first_pct": -55.2,
+      "process_range_pct": "-57.8, -56.3, -53.9, -54.1",
+      "control_max_abs_pct": 19.9,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Retain an active terminal link",
+      "upstream_ns": 2523,
+      "vpm_ns": 839,
+      "change_pct": -65.7,
+      "upstream_first_pct": -62.1,
+      "vpm_first_pct": -69.4,
+      "process_range_pct": "-63.1, -70.4, -61.1, -68.3",
+      "control_max_abs_pct": 7,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}
