@@ -53,3 +53,24 @@ identical CSS for all 16 editor stylesheets in synchronous and asynchronous
 runs on Node and Bun. Reusing a synchronous compiler for three passes also
 succeeded in all four runtime and implementation combinations. These are
 application observations. The public fixtures above use smaller examples.
+
+## Interactive child process
+
+Run `node scripts/sass-helpers-conformance/child.cjs` and the same command
+with Bun after installing these fixtures. Each run compares Sass Embedded
+2.3.0 with sync-child-process 1.1.1 and the same compiler with
+[vsync-child-process](../../packages/vsync-child-process). A persistent
+compiler processes 144 successful requests, a syntax error followed by
+recovery and a large UTF-8 response. The checks also start a fresh compiler
+and compare the caller's buffer length after a write.
+
+The [measurements](../../packages/vsync-child-process/bench/results)
+use a fresh buffer on both sides for every binary round trip because
+the upstream writer detaches its input. The warm stylesheet case keeps
+one compiler alive per implementation and excludes launch and shutdown.
+
+An application replay compared all 16 editor stylesheets on Node 24 and
+Bun 1.4.4. Three passes through the same compiler produced identical CSS
+with the original stack and with VPM child processes, message ports,
+diagnostic color detection and varints. The public checks use synthetic
+stylesheets and require no application checkout.

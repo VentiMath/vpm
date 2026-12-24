@@ -279,6 +279,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [venhanced-resolve](packages/venhanced-resolve) | enhanced-resolve 5.27.3 and 5.20.0 | Resolves Tailwind styles and plugins using a bounded file cache, conditional exports and direct filesystem probes. | [Caller checks](scripts/tailwind-resolve-conformance), [measurements](packages/venhanced-resolve/bench/results) |
 | [vsupports-color](packages/vsupports-color) | supports-color 8.1.1 | Sass diagnostics use vhas-flag. Explicit probes forget a removed FORCE_COLOR override. | [Caller checks](scripts/sass-helpers-conformance), [measurements](packages/vsupports-color/bench/results) |
 | [vsync-message-port](packages/vsync-message-port) | sync-message-port 1.2.0 | Worker messages for synchronous Sass compilation. Preserves queued data before close and wakes a waiting reader. | [Caller checks](scripts/sass-helpers-conformance), [measurements](packages/vsync-message-port/bench/results) |
+| [vsync-child-process](packages/vsync-child-process) | sync-child-process 1.1.1 | Keeps input buffers intact and drains both output pipes before reporting the child exit. | [Caller checks](scripts/sass-helpers-conformance), [measurements](packages/vsync-child-process/bench/results) |
 | [vminipass](packages/vminipass) | minipass 7.1.3 | Independent zero-dependency synchronous byte/string/object stream with a head-cursor queue, backpressure, collectors, abort and iterator cleanup. Unchanged glob/path-scurry callers, 30 upstream regression files and 50,000 generated operations. [Scope](packages/vminipass/README.md), [measurements](packages/vminipass/bench/README.md). |
 | [vpath-scurry](packages/vpath-scurry) | path-scurry 3.0.0; app 2.0.2 | Independent cached filesystem paths and iterative traversal using vlru-cache/vminipass. Coalesced directory reads, symlink cycles, Windows 3 root semantics, and corrected resolution after chdir. Unchanged glob callers and selected upstream tests. [Scope](packages/vpath-scurry/README.md), [measurements](packages/vpath-scurry/bench/README.md). |
 | [vresvg](packages/vresvg) | @resvg/resvg-js 2.6.2 app-used handwriting API | Independent shared rasterizer: rounded pen strokes, fractional viewBox sizing and tall-page PNGs; no native addon or platform binaries. Explicit SVG subset, upstream pixel controls and unchanged application caller checks. [Scope](packages/vresvg/README.md), [measurements](packages/vresvg/bench/README.md). |
@@ -619,9 +620,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 286 Node runtime packages' public declarations compile
+recorded by the tests. All 287 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **394 packages**, including seven declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **395 packages**, including seven declaration-only packages and
 browser packages `vtesting-library-react`, `vtesting-library-dom`, `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

@@ -2291,6 +2291,13 @@
       "name": "vsymbol-tree",
       "version": "3.2.4",
     },
+    "packages/vsync-child-process": {
+      "name": "vsync-child-process",
+      "version": "1.1.1",
+      "dependencies": {
+        "vsync-message-port": "1.2.0",
+      },
+    },
     "packages/vsync-message-port": {
       "name": "vsync-message-port",
       "version": "1.2.0",
@@ -3328,6 +3335,8 @@
     "vsupports-color": ["vsupports-color@workspace:packages/vsupports-color"],
 
     "vsymbol-tree": ["vsymbol-tree@workspace:packages/vsymbol-tree"],
+
+    "vsync-child-process": ["vsync-child-process@workspace:packages/vsync-child-process"],
 
     "vsync-message-port": ["vsync-message-port@workspace:packages/vsync-message-port"],
 

@@ -507,6 +507,11 @@ jobs:
           node --test packages/vsync-message-port/test/*.test.cjs
           node scripts/sass-helpers-conformance/ports.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vsync-message-port scripts/sass-helpers-conformance/ports.cjs
+      - name: Sass child process on node
+        run: |
+          node --test packages/vsync-child-process/test/*.test.cjs
+          node scripts/sass-helpers-conformance/child.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vsync-child-process scripts/sass-helpers-conformance/child.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2395,6 +2400,10 @@ jobs:
         run: |
           bun test packages/vsync-message-port/test/*.test.cjs
           bun scripts/sass-helpers-conformance/ports.cjs
+      - name: Sass child process on bun
+        run: |
+          bun test packages/vsync-child-process/test/*.test.cjs
+          bun scripts/sass-helpers-conformance/child.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs
