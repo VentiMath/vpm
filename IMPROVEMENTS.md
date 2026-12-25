@@ -291,6 +291,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vwrap-ansi](packages/vwrap-ansi) | wrap-ansi 11.0.0 | Shares prompt layout and preserves terminal styles across wrapped help lines. | [Caller checks](scripts/terminal-layout-conformance), [measurements](packages/vwrap-ansi/bench/results) |
 | [vcli-width](packages/vcli-width) | cli-width 4.1.0 | Reads current dimensions without filling defaults into caller options. | [Caller checks](scripts/terminal-layout-conformance), [measurements](packages/vcli-width/bench/results) |
 | [vmute-stream](packages/vmute-stream) | mute-stream 4.0.0 | Forwards prompt redraws and discards muted writes without retaining them. | [Caller checks](scripts/terminal-layout-conformance), [measurements](packages/vmute-stream/bench/results) |
+| [vinquirer-ansi](packages/vinquirer-ansi) | @inquirer/ansi 1.0.2 | Reuses short clear sequences and checks numeric positions before emitting control bytes. | [Caller checks](scripts/terminal-layout-conformance), [measurements](packages/vinquirer-ansi/bench/results) |
 | [vminipass](packages/vminipass) | minipass 7.1.3 | Independent zero-dependency synchronous byte/string/object stream with a head-cursor queue, backpressure, collectors, abort and iterator cleanup. Unchanged glob/path-scurry callers, 30 upstream regression files and 50,000 generated operations. [Scope](packages/vminipass/README.md), [measurements](packages/vminipass/bench/README.md). |
 | [vpath-scurry](packages/vpath-scurry) | path-scurry 3.0.0; app 2.0.2 | Independent cached filesystem paths and iterative traversal using vlru-cache/vminipass. Coalesced directory reads, symlink cycles, Windows 3 root semantics, and corrected resolution after chdir. Unchanged glob callers and selected upstream tests. [Scope](packages/vpath-scurry/README.md), [measurements](packages/vpath-scurry/bench/README.md). |
 | [vresvg](packages/vresvg) | @resvg/resvg-js 2.6.2 app-used handwriting API | Independent shared rasterizer: rounded pen strokes, fractional viewBox sizing and tall-page PNGs; no native addon or platform binaries. Explicit SVG subset, upstream pixel controls and unchanged application caller checks. [Scope](packages/vresvg/README.md), [measurements](packages/vresvg/bench/README.md). |
@@ -631,9 +632,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 298 Node runtime packages' public declarations compile
+recorded by the tests. All 299 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **406 packages**, including seven declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **407 packages**, including seven declaration-only packages and
 browser packages `vtesting-library-react`, `vtesting-library-dom`, `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

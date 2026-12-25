@@ -14,7 +14,10 @@ const original = fixture("@inquirer/confirm").default;
 // Keep the hook scheduler and the rest of the caller's dependencies shared.
 function patched(overrides) {
   const utils = load(lib("utils"), overrides);
-  const screen = load(lib("screen-manager"), { "./utils.js": utils });
+  const screen = load(lib("screen-manager"), {
+    ...overrides,
+    "./utils.js": utils,
+  });
   const prompt = load(lib("create-prompt"), {
     ...overrides,
     "./screen-manager.js": screen,
@@ -91,4 +94,4 @@ async function confirmations(overrides) {
     }
   return count;
 }
-module.exports = { fixture, confirmations };
+module.exports = { fixture, lib, confirmations };

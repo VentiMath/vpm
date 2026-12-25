@@ -574,6 +574,11 @@ jobs:
           node --test packages/vmute-stream/test/*.test.cjs
           node scripts/terminal-layout-conformance/mute.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vmute-stream scripts/terminal-layout-conformance/mute.cjs vcli-width
+      - name: Inquirer cursor positioning and clearing for MSW on node
+        run: |
+          node --test packages/vinquirer-ansi/test/*.test.cjs
+          node scripts/terminal-layout-conformance/ansi.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vinquirer-ansi scripts/terminal-layout-conformance/ansi.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2517,6 +2522,10 @@ jobs:
           npm --prefix scripts/terminal-layout-conformance/mute ci --ignore-scripts --no-audit --no-fund
           bun test packages/vmute-stream/test/*.test.cjs
           bun scripts/terminal-layout-conformance/mute.cjs
+      - name: Inquirer cursor positioning and clearing for MSW on bun
+        run: |
+          bun test packages/vinquirer-ansi/test/*.test.cjs
+          bun scripts/terminal-layout-conformance/ansi.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

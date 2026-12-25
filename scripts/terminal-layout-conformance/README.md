@@ -89,3 +89,14 @@ node scripts/testing-library-conformance/leaf-archives.cjs vmute-stream scripts/
 The stream matrix compares 1,536 event traces with mute-stream 2.0.0 and
 4.0.0. It runs the 80 confirmations with vmute-stream alone and then again
 with both VPM packages. The sibling archives share no runtime dependency.
+
+The ANSI checks use the same prompts fixture. They compare all seven
+exports with `@inquirer/ansi` 1.0.2 and exercise the real screen manager
+with hints, changes in width, cursor repositioning and both cleanup modes.
+The confirmation matrix also counts calls to the replacement at runtime.
+
+```sh
+node scripts/terminal-layout-conformance/ansi.cjs
+bun scripts/terminal-layout-conformance/ansi.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vinquirer-ansi scripts/terminal-layout-conformance/ansi.cjs
+```

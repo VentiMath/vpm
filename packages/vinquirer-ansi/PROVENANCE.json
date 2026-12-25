@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@inquirer/ansi",
+    "version": "1.0.2",
+    "repository": "https://github.com/SBoudrias/Inquirer.js",
+    "checked": "2026-12-24",
+    "npmIntegrity": "sha512-S8qNSZiYzFd0wAcyG5AXCvUHC5Sr7xpZ9wZ2py9XR88jUz8wooStVx5M6dRzczbBWjic9NP7+rY0Xi7qqK/aMQ=="
+  },
+  "caller": {
+    "revision": "16b9e90a2d75d6c38b2ae34b42b5518d6ce8f448",
+    "scope": "Cursor positioning and line clearing for Inquirer setup prompts"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Cursor positioning and line clearing for Inquirer setup prompts. See README for limits."
+  },
+  "changes": [
+    "Validates terminal counts and zero-based positions before formatting control sequences.",
+    "Bounds repeated erasure and reuses short redraw sequences."
+  ],
+  "references": [
+    "https://github.com/SBoudrias/Inquirer.js"
+  ]
+}
