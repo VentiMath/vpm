@@ -48,7 +48,8 @@ async function run(label, target) {
     original = proto.process;
   const calls = [];
   proto.process = function (...args) {
-    calls.push(this.plugins.map((p) => p.postcssPlugin));
+    const file = path.relative(project, args[1].from);
+    calls.push({ file, plugins: this.plugins.map((p) => p.postcssPlugin) });
     return original.apply(this, args);
   };
   try {
@@ -74,8 +75,16 @@ async function run(label, target) {
     a.match(css, /url\(data:/);
     a.equal((css.match(/\.nested/g) || []).length, 1);
     a.ok(!css.includes("@import"));
-    a.ok(calls.flat().includes("postcss-import"));
-    a.ok(calls.flat().includes("vite-url-rewrite"));
+    // Independent stylesheets start concurrently. Keep every invocation
+    // and the exact plugin order for each file, including repeated calls.
+    calls.sort((left, right) => left.file.localeCompare(right.file));
+    a.deepEqual(calls.find((c) => c.file === "top.css")?.plugins, [
+      "postcss-import",
+      "vite-url-rewrite",
+    ]);
+    a.deepEqual(calls.find((c) => c.file === "plain.css")?.plugins, [
+      "vite-url-rewrite",
+    ]);
     return {
       css,
       assets: out.output
