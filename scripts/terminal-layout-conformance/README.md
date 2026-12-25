@@ -100,3 +100,30 @@ node scripts/terminal-layout-conformance/ansi.cjs
 bun scripts/terminal-layout-conformance/ansi.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vinquirer-ansi scripts/terminal-layout-conformance/ansi.cjs
 ```
+
+The Figures checks compare the 18 documented glyphs against
+`@inquirer/figures` 1.0.15 for 48 simulated host environments, including
+traditional Windows consoles, Windows Terminal, VS Code and the Linux virtual
+console. They check the separator constructor and recorded completion marks.
+Confirmations run with Figures alone, with all four VPM prompt helpers and
+with the four helpers using a simulated legacy Windows glyph choice. The
+terminal streams still run on the test host.
+
+```sh
+node scripts/terminal-layout-conformance/figures.cjs
+bun scripts/terminal-layout-conformance/figures.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vinquirer-figures scripts/terminal-layout-conformance/figures.cjs vinquirer-ansi vcli-width vmute-stream
+```
+
+To check the MSW caller itself, point the optional probe at the unpacked
+directories for `msw` 2.7.5 and `picocolors` 1.1.1 after installing the prompts
+fixture. It calls the original CLI initializer in temporary projects. Twelve
+comparisons cover yes, no, and accepting the default at 12 and 80 columns,
+with and without color. The probe checks terminal bytes, copied worker
+contents and the resulting manifest, including retention of an earlier path.
+MSW overrides Inquirer's completion prefix with its own question mark.
+
+```sh
+node scripts/terminal-layout-conformance/msw-init.cjs /path/to/msw /path/to/picocolors
+bun scripts/terminal-layout-conformance/msw-init.cjs /path/to/msw /path/to/picocolors
+```

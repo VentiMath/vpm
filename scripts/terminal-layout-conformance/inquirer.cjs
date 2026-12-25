@@ -22,7 +22,18 @@ function patched(overrides) {
     ...overrides,
     "./screen-manager.js": screen,
   });
-  const api = load(core, { "./lib/create-prompt.js": prompt });
+  const deps = { "./lib/create-prompt.js": prompt };
+  if (overrides["@inquirer/figures"]) {
+    // Theme captures the done glyph at module initialization. Both the
+    // prompt and usePrefix must resolve the same theme.
+    const theme = load(lib("theme"), overrides);
+    const make = load(lib("make-theme"), { "./theme.js": theme });
+    deps["./lib/make-theme.js"] = make;
+    deps["./lib/use-prefix.js"] = load(lib("use-prefix"), {
+      "./make-theme.js": make,
+    });
+  }
+  const api = load(core, deps);
   return load(entry, { "@inquirer/core": api }).default;
 }
 
@@ -64,7 +75,8 @@ async function capture(confirm, columns, inputText, clear, config) {
     output.destroy();
   }
 }
-async function confirmations(overrides) {
+async function confirmations(overrides, { baseline, observe } = {}) {
+  const reference = baseline ? patched(baseline) : original;
   const alternate = patched(overrides);
   let count = 0;
   for (const config of [
@@ -78,20 +90,25 @@ async function confirmations(overrides) {
       for (const inputText of ["y", "n", "", null]) {
         for (const clear of [true, false]) {
           const control = await capture(
-            original,
+            reference,
             width,
             inputText,
             clear,
             config,
           );
-          assert.deepEqual(
-            await capture(alternate, width, inputText, clear, config),
-            control,
+          const actual = await capture(
+            alternate,
+            width,
+            inputText,
+            clear,
+            config,
           );
+          assert.deepEqual(actual, control);
+          observe?.(actual, config);
           count++;
         }
       }
     }
   return count;
 }
-module.exports = { fixture, lib, confirmations };
+module.exports = { fixture, lib, confirmations, patched, capture };

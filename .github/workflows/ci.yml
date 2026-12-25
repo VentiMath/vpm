@@ -579,6 +579,11 @@ jobs:
           node --test packages/vinquirer-ansi/test/*.test.cjs
           node scripts/terminal-layout-conformance/ansi.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vinquirer-ansi scripts/terminal-layout-conformance/ansi.cjs
+      - name: Inquirer prompt symbols and fallbacks for MSW on node
+        run: |
+          node --test packages/vinquirer-figures/test/*.test.cjs
+          node scripts/terminal-layout-conformance/figures.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vinquirer-figures scripts/terminal-layout-conformance/figures.cjs vinquirer-ansi vcli-width vmute-stream
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2526,6 +2531,10 @@ jobs:
         run: |
           bun test packages/vinquirer-ansi/test/*.test.cjs
           bun scripts/terminal-layout-conformance/ansi.cjs
+      - name: Inquirer prompt symbols and fallbacks for MSW on bun
+        run: |
+          bun test packages/vinquirer-figures/test/*.test.cjs
+          bun scripts/terminal-layout-conformance/figures.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@inquirer/figures",
+    "version": "1.0.15",
+    "repository": "https://github.com/SBoudrias/Inquirer.js",
+    "checked": "2026-12-24",
+    "npmIntegrity": "sha512-t2IEY+unGHOzAaVM5Xx6DEWKeXlDDcNPeDyUpsRc6CUhBfU3VQOEl+Vssh7VNp1dR8MdUJBWhuObjXCsVpjN5g=="
+  },
+  "caller": {
+    "revision": "16b9e90a2d75d6c38b2ae34b42b5518d6ce8f448",
+    "scope": "Terminal symbols for Inquirer confirmation prompts and separators"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Terminal symbols for Inquirer confirmation prompts and separators. See README for limits."
+  },
+  "changes": [
+    "Selects a compact immutable set of prompt glyphs for the host terminal.",
+    "Replaces supported glyphs in a single pass when fallback output is requested."
+  ],
+  "references": [
+    "https://github.com/SBoudrias/Inquirer.js"
+  ]
+}
