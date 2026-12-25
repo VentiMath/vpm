@@ -1,0 +1,1593 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-25T00:21:55.758Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/terminal-layout-conformance/mute/package-lock.json": "1164b441ab17e07eb24dc3555f0e9486f0c3c4f7e80d6334d0f08a46f7931a99",
+    "../../scripts/terminal-layout-conformance/prompts/package-lock.json": "0fac13386fb19c971a8e7dddd3490500bb0f44a5789c78d37523ff894c894657",
+    "PROVENANCE.json": "e84ba0f65dc405f44ed9001f9e72ad0ba6d0c29114edf42eb89f9719ad961731",
+    "bench/compare.cjs": "6bef53ec4f63e0a227ea290a334654f0c41b67672cb6d8d80cfd3b997307b5c6",
+    "index.cjs": "182ca1897aa9152a16c44be951f2014fd2fddf66a4fb77d034f730b9555bafd0",
+    "package.json": "54daa4deac4a0ee511106f84fe2dcea21cdda4e33cb48f14a27138a91d391179"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 41768,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inquirer output setup and end",
+            "iterations": 393912,
+            "samples": [
+              34.7376672962489,
+              36.317014967810096,
+              36.052151241901775,
+              35.542308942098735,
+              37.45739149860877,
+              39.26215499908602,
+              36.68321350961646,
+              35.53945297426835,
+              37.25070574138398,
+              38.587298686000906,
+              37.4268237575906,
+              35.80706858384624
+            ]
+          },
+          {
+            "case": "Suppress a line of echo",
+            "iterations": 1000000,
+            "samples": [
+              6.936083000000053,
+              6.9018330000000105,
+              6.776749999999993,
+              6.929416999999944,
+              6.826999999999998,
+              6.973875000000021,
+              6.784791000000041,
+              6.763208999999961,
+              7.005709000000024,
+              6.9225830000000315,
+              6.932042000000024,
+              6.846875000000068
+            ]
+          },
+          {
+            "case": "Redraw and mute again",
+            "iterations": 1000000,
+            "samples": [
+              3.4876669999999876,
+              3.5247079999999187,
+              3.527749999999969,
+              3.520915999999943,
+              3.5585419999999885,
+              3.5233329999999796,
+              3.519125000000031,
+              3.518957999999998,
+              3.527166999999963,
+              3.5102920000000495,
+              3.3701670000000377,
+              3.4311250000000655
+            ]
+          },
+          {
+            "case": "Optional masking of changing input",
+            "iterations": 91719,
+            "samples": [
+              111.22422834963419,
+              105.90726021871146,
+              113.45931595416464,
+              110.63819928259207,
+              111.48271350538101,
+              110.48873188761326,
+              115.47634623142392,
+              107.48682388600034,
+              113.42570241716508,
+              107.14973996663743,
+              109.70963486300417,
+              103.44139164186225
+            ]
+          }
+        ],
+        "checksum": 8253460
+      },
+      "vpm": {
+        "pid": 41782,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inquirer output setup and end",
+            "iterations": 393912,
+            "samples": [
+              35.04610928329169,
+              35.68098204675159,
+              35.327370072503435,
+              33.08162736854932,
+              35.670614248867636,
+              35.329167428258096,
+              33.26419606409565,
+              33.97163325818971,
+              34.90616685960314,
+              34.19143615832975,
+              33.005150896646974,
+              34.51870976258654
+            ]
+          },
+          {
+            "case": "Suppress a line of echo",
+            "iterations": 1000000,
+            "samples": [
+              6.890833999999927,
+              6.903832999999963,
+              7.058750000000032,
+              7.202125000000024,
+              7.1141249999999445,
+              6.980457999999999,
+              7.140625,
+              7.160082999999986,
+              7.163999999999987,
+              7.113833999999997,
+              7.033542000000011,
+              7.030250000000024
+            ]
+          },
+          {
+            "case": "Redraw and mute again",
+            "iterations": 1000000,
+            "samples": [
+              3.637666999999965,
+              3.7578750000000127,
+              3.7966250000000628,
+              3.8543750000000045,
+              3.8323330000000624,
+              3.665707999999995,
+              3.7851249999999936,
+              3.835083999999938,
+              3.7937500000000455,
+              3.7547080000000506,
+              3.7893750000000637,
+              3.7887499999999363
+            ]
+          },
+          {
+            "case": "Optional masking of changing input",
+            "iterations": 91719,
+            "samples": [
+              40.08438818565189,
+              36.76674407701907,
+              35.78138662654418,
+              36.83805972590283,
+              36.45828018185893,
+              36.36651075567917,
+              40.12617887242576,
+              34.631145128054136,
+              34.51620711084956,
+              35.86452098256596,
+              37.44543660528298,
+              36.2193220597683
+            ]
+          }
+        ],
+        "checksum": 146708
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 41788,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inquirer output setup and end",
+            "iterations": 404005,
+            "samples": [
+              34.962955904011125,
+              34.875909951609465,
+              33.22627937773042,
+              32.79126000915834,
+              33.600759891585405,
+              34.09528842464827,
+              34.600438113389664,
+              35.44593259984406,
+              35.43768022672989,
+              34.306092746376855,
+              33.772168661279025,
+              34.46388782317052
+            ]
+          },
+          {
+            "case": "Suppress a line of echo",
+            "iterations": 1000000,
+            "samples": [
+              7.055958000000032,
+              7.187583999999902,
+              7.213792000000012,
+              6.971541000000002,
+              6.993708999999967,
+              7.1766249999999445,
+              7.2022080000000415,
+              7.2293750000000045,
+              7.244209000000069,
+              7.199833000000012,
+              7.198750000000018,
+              7.05920900000001
+            ]
+          },
+          {
+            "case": "Redraw and mute again",
+            "iterations": 1000000,
+            "samples": [
+              3.7500409999998965,
+              3.7018750000000864,
+              3.775416999999948,
+              3.673291000000063,
+              3.6539169999999785,
+              3.766917000000035,
+              3.678957999999966,
+              3.78225000000009,
+              3.6808340000000044,
+              3.728207999999995,
+              3.7858750000000327,
+              3.791082999999958
+            ]
+          },
+          {
+            "case": "Optional masking of changing input",
+            "iterations": 275598,
+            "samples": [
+              35.90147606296074,
+              38.2637646136766,
+              35.6228419654719,
+              36.042231801391566,
+              37.654783416425225,
+              34.96684301047183,
+              38.014760629612454,
+              36.3068055646267,
+              36.708811384697775,
+              35.83328979165308,
+              37.36480671122491,
+              36.77215727254904
+            ]
+          }
+        ],
+        "checksum": 7902948
+      },
+      "upstream": {
+        "pid": 41821,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inquirer output setup and end",
+            "iterations": 404005,
+            "samples": [
+              34.26411801834141,
+              35.05907600153462,
+              34.598787143723534,
+              35.026999665845786,
+              36.03657875521333,
+              35.05567257830967,
+              34.117050531552806,
+              34.29670919914358,
+              35.73367408819194,
+              34.84342272991666,
+              34.466672442172765,
+              34.264736822564046
+            ]
+          },
+          {
+            "case": "Suppress a line of echo",
+            "iterations": 1000000,
+            "samples": [
+              6.972417000000064,
+              6.974667000000068,
+              6.795791999999892,
+              6.74291699999992,
+              6.960083000000054,
+              6.9325000000000045,
+              6.91866600000003,
+              6.823541999999975,
+              6.905374999999935,
+              6.860000000000014,
+              6.814915999999926,
+              6.789875000000052
+            ]
+          },
+          {
+            "case": "Redraw and mute again",
+            "iterations": 1000000,
+            "samples": [
+              3.515749999999912,
+              3.5162500000000136,
+              3.518165999999951,
+              3.538874999999962,
+              3.430041000000074,
+              3.4093330000000606,
+              3.550041999999962,
+              3.5168750000000273,
+              3.439042000000086,
+              3.5165829999999687,
+              3.5257080000000087,
+              3.569250000000011
+            ]
+          },
+          {
+            "case": "Optional masking of changing input",
+            "iterations": 275598,
+            "samples": [
+              110.67599547166556,
+              110.04161858939487,
+              111.77103970275486,
+              107.3863344436458,
+              110.11842248492343,
+              109.39801812785313,
+              108.22435939302895,
+              108.4552210103121,
+              109.49220966770403,
+              109.36868917771498,
+              108.66279871406883,
+              108.80657697080551
+            ]
+          }
+        ],
+        "checksum": 141372
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 41859,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inquirer output setup and end",
+            "iterations": 404274,
+            "samples": [
+              36.41764743713425,
+              35.18735560535678,
+              36.75116628821046,
+              34.5798888872399,
+              36.16730237413232,
+              34.481975096098274,
+              36.69077160539633,
+              36.51442833325918,
+              34.156186150976886,
+              32.90198479249226,
+              35.4672820908592,
+              33.15088529066919
+            ]
+          },
+          {
+            "case": "Suppress a line of echo",
+            "iterations": 1000000,
+            "samples": [
+              7.012083000000075,
+              6.9814589999999725,
+              6.749749999999949,
+              6.997916999999916,
+              6.986208999999917,
+              6.9554580000000215,
+              7.007292000000007,
+              7.064333000000033,
+              6.973999999999933,
+              6.9480420000001,
+              6.967333999999937,
+              6.990499999999997
+            ]
+          },
+          {
+            "case": "Redraw and mute again",
+            "iterations": 1000000,
+            "samples": [
+              3.5682500000000346,
+              3.57158400000003,
+              3.5699999999999363,
+              3.5317909999999983,
+              3.463540999999964,
+              3.525041999999985,
+              3.5901249999999436,
+              3.440832999999998,
+              3.541874999999891,
+              3.5323329999999937,
+              3.522666000000072,
+              3.541249999999991
+            ]
+          },
+          {
+            "case": "Optional masking of changing input",
+            "iterations": 93324,
+            "samples": [
+              112.89656465646617,
+              107.06294200848636,
+              113.98997042561314,
+              109.94314431443206,
+              109.32253225322378,
+              105.79316145900366,
+              112.02727058420136,
+              109.8074021687881,
+              113.2702627405609,
+              105.75610775363165,
+              114.00872230080203,
+              110.52444172988817
+            ]
+          }
+        ],
+        "checksum": 8319164
+      },
+      "vpm": {
+        "pid": 41899,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inquirer output setup and end",
+            "iterations": 404274,
+            "samples": [
+              33.69692832089129,
+              32.22546094975191,
+              35.55303333877517,
+              33.92439286226677,
+              33.21324151441848,
+              34.22647758698314,
+              39.16959784700469,
+              33.47265715826397,
+              36.20698338255737,
+              32.89044064174291,
+              32.87621761478614,
+              34.6146227558538
+            ]
+          },
+          {
+            "case": "Suppress a line of echo",
+            "iterations": 1000000,
+            "samples": [
+              7.264167000000043,
+              7.14816600000006,
+              6.876916999999935,
+              6.9721250000000055,
+              7.227833999999916,
+              7.108084000000076,
+              7.16212500000006,
+              7.0334170000000995,
+              7.048832999999945,
+              7.205667000000062,
+              7.088625000000093,
+              7.139042000000018
+            ]
+          },
+          {
+            "case": "Redraw and mute again",
+            "iterations": 1000000,
+            "samples": [
+              3.7155840000000353,
+              3.837417000000073,
+              3.739832999999976,
+              3.7053750000000036,
+              3.700166999999965,
+              3.8252089999999725,
+              3.7482089999999744,
+              3.7579170000000204,
+              3.6957089999999653,
+              3.7309159999999792,
+              3.8209580000000187,
+              3.845957999999996
+            ]
+          },
+          {
+            "case": "Optional masking of changing input",
+            "iterations": 93324,
+            "samples": [
+              36.92289228922874,
+              42.49799622819453,
+              36.56302773134418,
+              36.47373665937992,
+              45.85146371780161,
+              35.921456431356646,
+              36.361664737901165,
+              40.8076486220045,
+              37.430532338949085,
+              36.449177060561546,
+              36.71930050147848,
+              38.09711328275835
+            ]
+          }
+        ],
+        "checksum": 146644
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 41957,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inquirer output setup and end",
+            "iterations": 410868,
+            "samples": [
+              34.1808877790434,
+              33.47009501835139,
+              33.661256169864764,
+              37.90055443597464,
+              34.71897543736667,
+              35.32521393732296,
+              35.61109164013749,
+              32.833335767205,
+              33.3608750255556,
+              34.74433151279727,
+              34.35450314942995,
+              33.56359950154308
+            ]
+          },
+          {
+            "case": "Suppress a line of echo",
+            "iterations": 1000000,
+            "samples": [
+              7.319000000000074,
+              7.298082999999906,
+              7.195667000000071,
+              8.022874999999999,
+              7.13083400000005,
+              6.990750000000048,
+              7.134834000000069,
+              6.989916999999991,
+              7.055000000000064,
+              7.15887500000008,
+              7.226875000000064,
+              7.24249999999995
+            ]
+          },
+          {
+            "case": "Redraw and mute again",
+            "iterations": 1000000,
+            "samples": [
+              3.8444580000000315,
+              3.794375000000059,
+              3.7882090000000517,
+              3.8105419999999413,
+              3.7990420000000995,
+              3.780666999999994,
+              4.098917000000029,
+              3.7993750000000546,
+              3.774250000000052,
+              3.7682079999999587,
+              3.8084579999999733,
+              3.7073749999999563
+            ]
+          },
+          {
+            "case": "Optional masking of changing input",
+            "iterations": 278897,
+            "samples": [
+              37.02979953172713,
+              35.69179302753352,
+              38.177925900960126,
+              36.025098871626334,
+              36.675575570909224,
+              35.57959390025671,
+              37.06699964503085,
+              36.24994173476193,
+              37.41629347034969,
+              36.00134458240851,
+              37.138413105912896,
+              36.22379588163334
+            ]
+          }
+        ],
+        "checksum": 7738876
+      },
+      "upstream": {
+        "pid": 42007,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inquirer output setup and end",
+            "iterations": 410868,
+            "samples": [
+              34.76694461481548,
+              34.36941304749947,
+              35.98134437337544,
+              37.4263559099273,
+              36.75288170409954,
+              36.13082547192779,
+              35.890074184409585,
+              35.479969235861645,
+              41.0482612420535,
+              35.4787498661371,
+              34.55418528578532,
+              35.23617560871132
+            ]
+          },
+          {
+            "case": "Suppress a line of echo",
+            "iterations": 1000000,
+            "samples": [
+              6.866792000000032,
+              7.0297500000000355,
+              6.9214170000000195,
+              7.004458,
+              6.974290999999994,
+              6.8180830000000014,
+              6.687999999999988,
+              6.934625000000097,
+              6.986875000000055,
+              7.081000000000017,
+              6.967249999999922,
+              7.036749999999984
+            ]
+          },
+          {
+            "case": "Redraw and mute again",
+            "iterations": 1000000,
+            "samples": [
+              3.5194999999999936,
+              3.5376659999999447,
+              3.5169169999999212,
+              3.502999999999929,
+              3.5787500000000136,
+              3.5382920000000695,
+              3.4243329999999332,
+              3.3898340000000644,
+              3.414416000000074,
+              3.5201250000000073,
+              3.5397500000000264,
+              3.5292080000000396
+            ]
+          },
+          {
+            "case": "Optional masking of changing input",
+            "iterations": 278897,
+            "samples": [
+              110.43040620730922,
+              108.14341853802671,
+              114.27979504978546,
+              108.87651355159777,
+              109.6025880522194,
+              107.93904201192561,
+              105.76530045142103,
+              106.14074012986848,
+              106.44476276188038,
+              109.61723145103743,
+              107.37446799356074,
+              109.53655292097105
+            ]
+          }
+        ],
+        "checksum": 139196
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 42051,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inquirer output setup and end",
+            "iterations": 394321,
+            "samples": [
+              37.053355007722146,
+              34.44666147630993,
+              34.540810659335946,
+              36.14662926904717,
+              34.01522110158981,
+              40.19166364459423,
+              92.47732177591357,
+              268.05434658564974,
+              60.680891963653984,
+              36.424745321704926,
+              36.86601017952375,
+              51.175732461624044
+            ]
+          },
+          {
+            "case": "Suppress a line of echo",
+            "iterations": 1000000,
+            "samples": [
+              6.85879100000011,
+              6.801375000000007,
+              6.747082999999975,
+              6.97950000000003,
+              6.8937499999999545,
+              6.782375000000002,
+              6.926999999999907,
+              6.797624999999925,
+              7.085125000000062,
+              6.766374999999925,
+              6.8662089999999125,
+              6.741624999999999
+            ]
+          },
+          {
+            "case": "Redraw and mute again",
+            "iterations": 1000000,
+            "samples": [
+              3.5223330000000033,
+              3.5343749999999545,
+              3.5611659999999574,
+              3.433208000000036,
+              3.4803750000000946,
+              3.474375000000009,
+              3.412083000000052,
+              3.502749999999992,
+              3.5394169999999576,
+              3.3784580000000233,
+              3.458167000000003,
+              3.4939999999999145
+            ]
+          },
+          {
+            "case": "Optional masking of changing input",
+            "iterations": 92638,
+            "samples": [
+              109.3049504522987,
+              110.98712191541351,
+              208.6891016645436,
+              233.0442151169055,
+              109.27616097066077,
+              112.28024136963273,
+              109.57750599106282,
+              119.56307346877132,
+              111.0204019948632,
+              122.06564260886557,
+              154.9125844685761,
+              114.99509920335073
+            ]
+          }
+        ],
+        "checksum": 9082804
+      },
+      "vpm": {
+        "pid": 42074,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inquirer output setup and end",
+            "iterations": 394321,
+            "samples": [
+              32.49795217601905,
+              33.24322062482095,
+              33.1669299885119,
+              33.516051643204314,
+              32.54941025205358,
+              32.34568536801242,
+              32.1958505887335,
+              32.921041486504585,
+              33.57512027003379,
+              34.306019714902305,
+              33.83410977350939,
+              33.779796155923755
+            ]
+          },
+          {
+            "case": "Suppress a line of echo",
+            "iterations": 1000000,
+            "samples": [
+              6.923291000000063,
+              6.954417000000036,
+              6.89083299999993,
+              6.9121659999999565,
+              6.972792000000027,
+              6.997749999999996,
+              6.923874999999953,
+              6.9230420000000095,
+              6.865666000000033,
+              6.891500000000065,
+              6.738000000000056,
+              6.833167000000003
+            ]
+          },
+          {
+            "case": "Redraw and mute again",
+            "iterations": 1000000,
+            "samples": [
+              3.5404999999999514,
+              3.435292000000004,
+              3.3827079999999796,
+              3.4280840000000126,
+              3.5170839999999544,
+              3.5364999999999327,
+              3.561290999999983,
+              3.5127089999999725,
+              3.5259999999999536,
+              3.4967920000000277,
+              3.475708999999938,
+              3.458332999999925
+            ]
+          },
+          {
+            "case": "Optional masking of changing input",
+            "iterations": 92638,
+            "samples": [
+              104.61059176579822,
+              106.92246162482031,
+              107.39877803924954,
+              110.30300740516985,
+              105.01270536928673,
+              110.56208035579365,
+              106.12995746885647,
+              108.5767503616221,
+              107.5157278870459,
+              108.1544074785718,
+              104.93849176363855,
+              109.93283533755127
+            ]
+          }
+        ],
+        "checksum": 142796
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 42079,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inquirer output setup and end",
+            "iterations": 348101,
+            "samples": [
+              35.605804062614034,
+              34.68449674088836,
+              36.81786033363883,
+              37.2089077595295,
+              35.76763640437697,
+              36.589354813689084,
+              36.67925113688265,
+              37.75125610095924,
+              32.16595183581777,
+              35.43595680563969,
+              35.954363819695914,
+              33.39117095325792
+            ]
+          },
+          {
+            "case": "Suppress a line of echo",
+            "iterations": 1000000,
+            "samples": [
+              6.966875000000073,
+              6.928333000000066,
+              6.923332999999957,
+              6.922084000000041,
+              6.94399999999996,
+              6.807957999999985,
+              6.860457999999994,
+              6.970790999999963,
+              6.94658400000003,
+              6.952541999999994,
+              6.870666000000028,
+              6.906083999999964
+            ]
+          },
+          {
+            "case": "Redraw and mute again",
+            "iterations": 1000000,
+            "samples": [
+              3.580541999999923,
+              3.5340830000000096,
+              3.4989160000000084,
+              3.4098749999999427,
+              3.445082999999954,
+              3.4354999999999336,
+              3.516666999999984,
+              3.4522920000000568,
+              3.406749999999988,
+              3.4072080000000824,
+              3.5478749999999764,
+              3.4859159999999747
+            ]
+          },
+          {
+            "case": "Optional masking of changing input",
+            "iterations": 92384,
+            "samples": [
+              113.75752294769755,
+              107.55198952199574,
+              111.96744024939191,
+              109.28163967786605,
+              112.93171977831668,
+              112.2240755975072,
+              113.89869457914688,
+              112.30164314166927,
+              115.49167604780159,
+              115.93457741600426,
+              116.27509092483619,
+              110.415948649115
+            ]
+          }
+        ],
+        "checksum": 14947164
+      },
+      "upstream": {
+        "pid": 42100,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Inquirer output setup and end",
+            "iterations": 348101,
+            "samples": [
+              41.17674468042319,
+              40.96966972229325,
+              41.315954277637815,
+              44.69236801962648,
+              43.84611075521187,
+              43.590555614606,
+              44.9303276922502,
+              41.62968218993911,
+              46.40355816271711,
+              43.64442216483139,
+              43.28688512816674,
+              43.74700158861931
+            ]
+          },
+          {
+            "case": "Suppress a line of echo",
+            "iterations": 1000000,
+            "samples": [
+              6.869166999999948,
+              6.899874999999952,
+              6.865332999999965,
+              6.948207999999909,
+              6.790124999999989,
+              8.03287499999999,
+              7.54079200000001,
+              8.873000000000047,
+              7.00608299999999,
+              7.009667000000035,
+              6.940334000000007,
+              6.992750000000001
+            ]
+          },
+          {
+            "case": "Redraw and mute again",
+            "iterations": 1000000,
+            "samples": [
+              3.5222499999999854,
+              3.4888750000000073,
+              3.522625000000062,
+              3.374249999999961,
+              3.370457999999985,
+              3.3954160000000684,
+              3.5389999999999873,
+              3.521458000000052,
+              3.527208000000087,
+              6.0595839999999725,
+              3.5066249999999854,
+              3.400916000000052
+            ]
+          },
+          {
+            "case": "Optional masking of changing input",
+            "iterations": 92384,
+            "samples": [
+              111.65444232767408,
+              104.77825164530685,
+              107.39278446484374,
+              117.32325943886153,
+              108.6826939729819,
+              111.93451246969173,
+              122.90097852441798,
+              112.88796761343936,
+              110.72082828195492,
+              113.5685508313134,
+              106.46729953238642,
+              119.97658685486587
+            ]
+          }
+        ],
+        "checksum": 142476
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Inquirer output setup and end",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 36.50011423871328,
+          "vpmNs": 34.71243831109484,
+          "changePct": -4.8977269384060325
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 34.7211049368201,
+          "vpmNs": 34.38499028477369,
+          "changePct": -0.9680413473534655
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 35.32731884810799,
+          "vpmNs": 33.81066059157903,
+          "changePct": -4.293159815070968
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 35.685021710135615,
+          "vpmNs": 34.26769546423668,
+          "changePct": -3.9717679238411963
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 36.959682593622944,
+          "vpmNs": 33.20507530666643,
+          "changePct": -10.158656740207872
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 43.61748888971869,
+          "vpmNs": 35.86100011203644,
+          "changePct": -17.78297874344291
+        }
+      ]
+    },
+    {
+      "case": "Suppress a line of echo",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 6.912208000000021,
+          "vpmNs": 7.0862920000000145,
+          "changePct": 2.5185006006762656
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 6.8826874999999745,
+          "vpmNs": 7.19316699999996,
+          "changePct": 4.51102131253216
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 6.983833999999945,
+          "vpmNs": 7.123563000000047,
+          "changePct": 2.0007491587014092
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 6.970770499999958,
+          "vpmNs": 7.177271000000076,
+          "changePct": 2.9623769710983794
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 6.830083000000059,
+          "vpmNs": 6.917603999999983,
+          "changePct": 1.281404633002614
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 6.970478999999955,
+          "vpmNs": 6.9258330000000115,
+          "changePct": -0.6405011764606616
+        }
+      ]
+    },
+    {
+      "case": "Redraw and mute again",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 3.520020499999987,
+          "vpmNs": 3.7890625,
+          "changePct": 7.6431941234437195
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 3.516728999999998,
+          "vpmNs": 3.739124499999946,
+          "changePct": 6.323930561608471
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 3.5367914999999925,
+          "vpmNs": 3.744020999999975,
+          "changePct": 5.85925124508988
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 3.5198125000000005,
+          "vpmNs": 3.7967085000000793,
+          "changePct": 7.866782676636297
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 3.4871875000000045,
+          "vpmNs": 3.5047505,
+          "changePct": 0.5036436956715296
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 3.514041500000019,
+          "vpmNs": 3.4691040000000157,
+          "changePct": -1.2787982156728384
+        }
+      ]
+    },
+    {
+      "case": "Optional masking of changing input",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 110.56346558510266,
+          "vpmNs": 36.41239546876905,
+          "changePct": -67.06652122735626
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 109.38335365278405,
+          "vpmNs": 36.50780847466224,
+          "changePct": -66.62398138701333
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 110.23379302216011,
+          "vpmNs": 36.82109639535361,
+          "changePct": -66.59726986991046
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 108.50996604481224,
+          "vpmNs": 36.462758652835575,
+          "changePct": -66.3968573745777
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 113.63767028649173,
+          "vpmNs": 107.45725296314771,
+          "changePct": -5.438704707481756
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 111.7944773986829,
+          "vpmNs": 112.61668145999298,
+          "changePct": 0.7354603558616946
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Inquirer output setup and end",
+      "upstream_ns": 36,
+      "vpm_ns": 34,
+      "change_pct": -4.1,
+      "upstream_first_pct": -4.6,
+      "vpm_first_pct": -2.5,
+      "process_range_pct": "-4.9, -1.0, -4.3, -4.0",
+      "control_max_abs_pct": 17.8,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Suppress a line of echo",
+      "upstream_ns": 7,
+      "vpm_ns": 7,
+      "change_pct": 2.7,
+      "upstream_first_pct": 2.3,
+      "vpm_first_pct": 3.7,
+      "process_range_pct": "2.5, 4.5, 2.0, 3.0",
+      "control_max_abs_pct": 1.3,
+      "evidence": "higher time in every pair, beyond control spread"
+    },
+    {
+      "case": "Redraw and mute again",
+      "upstream_ns": 4,
+      "vpm_ns": 4,
+      "change_pct": 7,
+      "upstream_first_pct": 6.8,
+      "vpm_first_pct": 7.1,
+      "process_range_pct": "7.6, 6.3, 5.9, 7.9",
+      "control_max_abs_pct": 1.3,
+      "evidence": "higher time in every pair, beyond control spread"
+    },
+    {
+      "case": "Optional masking of changing input",
+      "upstream_ns": 110,
+      "vpm_ns": 36,
+      "change_pct": -66.6,
+      "upstream_first_pct": -66.8,
+      "vpm_first_pct": -66.5,
+      "process_range_pct": "-67.1, -66.6, -66.6, -66.4",
+      "control_max_abs_pct": 5.4,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

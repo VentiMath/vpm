@@ -568,6 +568,12 @@ jobs:
           node --test packages/vcli-width/test/*.test.cjs
           node scripts/terminal-layout-conformance/width.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vcli-width scripts/terminal-layout-conformance/width.cjs
+      - name: Inquirer muted prompt output for MSW setup on node
+        run: |
+          npm --prefix scripts/terminal-layout-conformance/mute ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vmute-stream/test/*.test.cjs
+          node scripts/terminal-layout-conformance/mute.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vmute-stream scripts/terminal-layout-conformance/mute.cjs vcli-width
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2506,6 +2512,11 @@ jobs:
           npm --prefix scripts/terminal-layout-conformance/prompts ci --ignore-scripts --no-audit --no-fund
           bun test packages/vcli-width/test/*.test.cjs
           bun scripts/terminal-layout-conformance/width.cjs
+      - name: Inquirer muted prompt output for MSW setup on bun
+        run: |
+          npm --prefix scripts/terminal-layout-conformance/mute ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vmute-stream/test/*.test.cjs
+          bun scripts/terminal-layout-conformance/mute.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

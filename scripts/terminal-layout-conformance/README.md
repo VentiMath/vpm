@@ -76,3 +76,16 @@ node scripts/testing-library-conformance/leaf-archives.cjs vcli-width scripts/te
 The width matrix checks the output and legacy tty size conventions, live
 columns, CLI_WIDTH and default widths. The prompt checks count actual calls
 through the original Inquirer rendering path.
+
+After installing the prompts fixture, add the current mute-stream control.
+
+```sh
+npm --prefix scripts/terminal-layout-conformance/mute ci --ignore-scripts
+node scripts/terminal-layout-conformance/mute.cjs
+bun scripts/terminal-layout-conformance/mute.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vmute-stream scripts/terminal-layout-conformance/mute.cjs vcli-width
+```
+
+The stream matrix compares 1,536 event traces with mute-stream 2.0.0 and
+4.0.0. It runs the 80 confirmations with vmute-stream alone and then again
+with both VPM packages. The sibling archives share no runtime dependency.

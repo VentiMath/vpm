@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "mute-stream",
+    "version": "4.0.0",
+    "repository": "https://github.com/npm/mute-stream",
+    "checked": "2026-12-24",
+    "npmIntegrity": "sha512-gSrprq0fJ3EiOErzjdIZrjysVVmJ4uu1QWfCDss5LypA5OXvrMje5Ym5z6V6RLyJ2eF87lasX7t6a0AnFvZblg=="
+  },
+  "caller": {
+    "revision": "16b9e90a2d75d6c38b2ae34b42b5518d6ce8f448",
+    "scope": "Inquirer muted prompt output for MSW setup"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Inquirer muted prompt output for MSW setup. See README for limits."
+  },
+  "changes": [
+    "Drops muted writes synchronously without buffering them for later.",
+    "Preserves destination geometry and prevents masked input from leaking after a cursor command."
+  ],
+  "references": [
+    "https://github.com/npm/mute-stream"
+  ]
+}
