@@ -58,3 +58,21 @@ URLs alongside the locally installed leaves. After publication both package
 managers resolve all dependencies from the four public pins. The check removes
 the initial installation, reinstalls from the lockfile, verifies package bytes
 and checks for duplicate dependency instances before exercising callers.
+
+## Inquirer
+
+The pinned controls use the confirmation prompt from the MSW 2.7.5 CLI graph.
+The harness connects Inquirer 10.3.2 and confirm 5.1.21 to in-memory streams.
+It compares answers, terminal bytes and stream completion for five output
+sizes, including an unspecified width, with cancellation and clearing on exit.
+
+```sh
+npm --prefix scripts/terminal-layout-conformance/prompts ci --ignore-scripts
+node scripts/terminal-layout-conformance/width.cjs
+bun scripts/terminal-layout-conformance/width.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vcli-width scripts/terminal-layout-conformance/width.cjs
+```
+
+The width matrix checks the output and legacy tty size conventions, live
+columns, CLI_WIDTH and default widths. The prompt checks count actual calls
+through the original Inquirer rendering path.

@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "cli-width",
+    "version": "4.1.0",
+    "repository": "https://github.com/knownasilya/cli-width",
+    "checked": "2026-12-24",
+    "npmIntegrity": "sha512-ouuZd4/dm2Sw5Gmqy6bGyNNNe1qt9RpmxveLSO7KcgsTnU7RXfsw+/bukWGo1abgBiMAic068rclZsO4IWmmxQ=="
+  },
+  "caller": {
+    "revision": "16b9e90a2d75d6c38b2ae34b42b5518d6ce8f448",
+    "scope": "Inquirer terminal width for MSW setup prompts"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Inquirer terminal width for MSW setup prompts. See README for limits."
+  },
+  "changes": [
+    "Reads terminal size at each redraw without modifying options.",
+    "Rejects invalid geometry and partial environment widths."
+  ],
+  "references": [
+    "https://github.com/knownasilya/cli-width"
+  ]
+}

@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 24, 2026 the workspace has **404 package folders**. GitHub has
+As of December 24, 2026 the workspace has **405 package folders**. GitHub has
 **36 release families** with 78 published revisions and archives for **122 distinct
-package folders**. The other 282 folders have no published archive. Each family
+package folders**. The other 283 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -170,6 +170,7 @@ entries blurred those boundaries.
 | `vsync-message-port` | Unpublished. [Sass worker messages](../scripts/sass-helpers-conformance) | Worker transport for sync-child-process. Both ends of each channel must use VPM together. |
 | `vsync-child-process` | Unpublished. [Sass child process](../scripts/sass-helpers-conformance) | Synchronous compiler transport for Sass Embedded 2.3.0 using vsync-message-port. |
 | `vfast-string-truncated-width` | [Published with vwrap-ansi](INSTALLATION.md#terminal-layout). [Astryx CLI truncated width](../scripts/cli-width-conformance) | Astryx CLI prompt layout through fast-string-width and fast-wrap-ansi. |
+| `vcli-width` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance) | Inquirer terminal width for MSW setup prompts. |
 | `vfast-string-width` | [Published with vwrap-ansi](INSTALLATION.md#terminal-layout). [Astryx CLI column counts](../scripts/cli-width-conformance) | Terminal column measurement for Astryx CLI labels and menus through vfast-string-truncated-width. |
 | `vfast-wrap-ansi` | [Published with vwrap-ansi](INSTALLATION.md#terminal-layout). [Astryx CLI ANSI wrapping](../scripts/cli-width-conformance) | Word and grapheme wrapping for styled Astryx CLI prompts through vfast-string-width. |
 | `vclack-core` | Unpublished. [Astryx CLI input and redraws](../scripts/cli-width-conformance) | Interactive input and terminal redraws for Astryx setup through vfast-wrap-ansi. |

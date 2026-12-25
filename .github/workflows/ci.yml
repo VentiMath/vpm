@@ -562,6 +562,12 @@ jobs:
           node --test packages/vwrap-ansi/test/*.test.cjs
           node scripts/terminal-layout-conformance/wrap.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vwrap-ansi scripts/terminal-layout-conformance/wrap.cjs vslice-ansi
+      - name: Inquirer terminal width for MSW setup prompts on node
+        run: |
+          npm --prefix scripts/terminal-layout-conformance/prompts ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vcli-width/test/*.test.cjs
+          node scripts/terminal-layout-conformance/width.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vcli-width scripts/terminal-layout-conformance/width.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2495,6 +2501,11 @@ jobs:
           npm --prefix scripts/terminal-layout-conformance/wrap ci --ignore-scripts --no-audit --no-fund
           bun test packages/vwrap-ansi/test/*.test.cjs
           bun scripts/terminal-layout-conformance/wrap.cjs
+      - name: Inquirer terminal width for MSW setup prompts on bun
+        run: |
+          npm --prefix scripts/terminal-layout-conformance/prompts ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vcli-width/test/*.test.cjs
+          bun scripts/terminal-layout-conformance/width.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs
