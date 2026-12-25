@@ -1,0 +1,70 @@
+{
+  "checkedOn": "2026-12-24",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.4.4"
+  ],
+  "appCommit": "16b9e90a2d75d6c38b2ae34b42b5518d6ce8f448",
+  "publicAssets": "All twelve public files matched staged bytes, including nine archives, both manifests and SHA256SUMS.",
+  "verification": [
+    "Fresh npm and Bun installs used the four consumer URLs without overrides. After removing node_modules both managers restored the same source hashes and dependency links with unchanged locks.",
+    "Both runtimes passed the installed slicing and wrapping tests, including 6,160 slice comparisons, 1,760 current and 630 older wrapping comparisons. TypeScript checked NodeNext and bundler consumers.",
+    "The unchanged Ionic formatter matched 70 combined layouts with all four installed helpers substituted at its import boundary. Separate checks covered 24 Ionic padding and table cases, 420 Ionic wraps, 160 CLIUI tables and 70 Inquirer line breaks per runtime.",
+    "The application revision identifies the caller baseline. These checks do not change its dependencies or run a mobile sync."
+  ],
+  "releases": [
+    {
+      "tag": "vwrap-ansi-11.0.0",
+      "sourceCommit": "190f667eb683a478a23835ba453ee1a10bb0600e",
+      "package": "vwrap-ansi",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vwrap-ansi-11.0.0/vwrap-ansi-11.0.0.tgz",
+      "archiveSha256": "043095a1ac3a75ef62caff05e0dbaa0230d2aa433da2dfd7ea73c0e3532d900a",
+      "archives": 9,
+      "assets": 12,
+      "checksumsSha256": "8a767e4d6a52d7e0f456c026245a3dbaee81eeeeac8360fa9ad7e4627b86dc14",
+      "helpers": [
+        {
+          "package": "vslice-ansi",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vwrap-ansi-11.0.0/vslice-ansi-10.0.1.tgz",
+          "archiveSha256": "7dbe95ee0b2cb4094f4a04fa60df825af56c91745500bfd3df4b50fe115d5962"
+        },
+        {
+          "package": "vstring-width",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vwrap-ansi-11.0.0/vstring-width-9.0.0.tgz",
+          "archiveSha256": "e727d45361d10acc147217723718ae7b40f99cf9bd358ff82b682ec011a72cde"
+        },
+        {
+          "package": "vstrip-ansi",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vwrap-ansi-11.0.0/vstrip-ansi-7.2.0.tgz",
+          "archiveSha256": "aa8646627bd4821eabaedee0b5e00e617c59e95e76a229838e9d173e09ad9662"
+        },
+        {
+          "package": "vfast-wrap-ansi",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vwrap-ansi-11.0.0/vfast-wrap-ansi-0.2.2.tgz",
+          "archiveSha256": "d6cf0eba26683f7287c834c4e5df951bcdbf559e38d32e61bbbc9658faa4d8ba"
+        },
+        {
+          "package": "vfast-string-width",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vwrap-ansi-11.0.0/vfast-string-width-3.0.2.tgz",
+          "archiveSha256": "21ffe345119fccf2ce4b5e7deff579e512766f2becff30c1c427c98dbbf90f48"
+        },
+        {
+          "package": "vfast-string-truncated-width",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vwrap-ansi-11.0.0/vfast-string-truncated-width-3.0.3.tgz",
+          "archiveSha256": "513a9066edc51e3aa9539aee02d39809254d7098b5d557678dbf511facb2ce54"
+        },
+        {
+          "package": "vget-east-asian-width",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vwrap-ansi-11.0.0/vget-east-asian-width-1.7.0.tgz",
+          "archiveSha256": "3268c7624c64d57aa515acb47e9c024b22d1df008e29923eb9d382c608f5e5b6"
+        },
+        {
+          "package": "vansi-styles",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vwrap-ansi-11.0.0/vansi-styles-7.0.0.tgz",
+          "archiveSha256": "4643974cc56d6b1a5b7f8e09361d0ba40b380793ac468ff2116c6100b8eb521f"
+        }
+      ]
+    }
+  ]
+}

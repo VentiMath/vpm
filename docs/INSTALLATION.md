@@ -1,5 +1,43 @@
 # Installing VPM packages
 
+## Terminal layout
+
+[vwrap-ansi 11.0.0 and the terminal layout helpers](https://github.com/VentiMath/vpm/releases/tag/vwrap-ansi-11.0.0)
+ship together. For CLI tooling, use the four entries from the
+[consumer manifest](https://github.com/VentiMath/vpm/releases/download/vwrap-ansi-11.0.0/consumer-package.json)
+under devDependencies.
+
+```json
+{
+  "devDependencies": {
+    "vwrap-ansi": "https://github.com/VentiMath/vpm/releases/download/vwrap-ansi-11.0.0/vwrap-ansi-11.0.0.tgz",
+    "vslice-ansi": "https://github.com/VentiMath/vpm/releases/download/vwrap-ansi-11.0.0/vslice-ansi-10.0.1.tgz",
+    "vstring-width": "https://github.com/VentiMath/vpm/releases/download/vwrap-ansi-11.0.0/vstring-width-9.0.0.tgz",
+    "vstrip-ansi": "https://github.com/VentiMath/vpm/releases/download/vwrap-ansi-11.0.0/vstrip-ansi-7.2.0.tgz"
+  }
+}
+```
+
+Five supporting archives resolve from pinned URLs. The [release checks](../scripts/release-verification/2026-12-24-terminal.json)
+cover fresh and locked npm and Bun installations. No overrides are needed
+for these four imports.
+
+```js
+import wrap from 'vwrap-ansi';
+import slice from 'vslice-ansi';
+import width from 'vstring-width';
+import strip from 'vstrip-ansi';
+
+const label = slice('東京 sync', 0, 4);
+console.log(width(label), strip(wrap(label, 4))); // 4 東京
+```
+
+Existing third-party tools still resolve their original import names.
+For Ionic 2.3.5, direct the four formatter imports to their VPM equivalents
+at that caller and verify resolution in a clean installation. Older wrappers
+can leave tabs intact and break joined emoji. Check each CLI before redirecting
+other versions. See the [caller checks](../scripts/terminal-layout-conformance).
+
 ## React component and hook tests
 
 Install [vtesting-library-react 16.3.3](https://github.com/VentiMath/vpm/releases/tag/vtesting-library-react-16.3.3)

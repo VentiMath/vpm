@@ -41,3 +41,20 @@ packages plus vstring-width and vstrip-ansi at the Ionic formatter's import
 boundary. The comparison uses the original formatter with its own dependencies.
 This covers terminal output. It does not run a mobile build or change the
 application lockfile.
+
+## Release verification
+
+From a checkout with both fixtures installed, use an empty output directory
+to reproduce the release checks. The public check needs network access.
+
+```sh
+node scripts/pack-app-release.cjs --family vwrap-ansi --ref 190f667eb683a478a23835ba453ee1a10bb0600e --tag vwrap-ansi-11.0.0 --out "$out"
+node scripts/check-app-release.cjs "$out"
+node scripts/check-app-release.cjs "$out" --published
+```
+
+Before publication the Bun check extracts archives with unresolved GitHub
+URLs alongside the locally installed leaves. After publication both package
+managers resolve all dependencies from the four public pins. The check removes
+the initial installation, reinstalls from the lockfile, verifies package bytes
+and checks for duplicate dependency instances before exercising callers.

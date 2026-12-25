@@ -44,6 +44,11 @@ async function main(){
   const lock=path.join(dir,manager==='npm'?'package-lock.json':'bun.lock');
   const frozen=fs.readFileSync(lock);
   const reactTests=family==='vtesting-library-react' ? require('./testing-library-conformance/release-react.cjs') : null;
+  const terminal=family==='vwrap-ansi'?require('./terminal-layout-conformance/release.cjs'):null;
+  if(terminal && !stagedBun){
+   terminal.verifyInstall(dir,manifest);
+   fs.rmSync(path.join(dir,'node_modules'),{recursive:true,force:true});
+  }
   if(reactTests && !stagedBun) {
    reactTests.verifyInstall(dir,manifest);
    // Recreate the installation using only the lock and package manager cache.
@@ -59,6 +64,11 @@ async function main(){
    assert.equal(metadata.name,item.name);assert.equal(metadata.version,item.version);
    assert.equal(sha(fs.readFileSync(pkg+'/package.json')),item.packageJsonSHA256);
    for(const [file,hash] of Object.entries(item.sourceFiles))assert.equal(sha(fs.readFileSync(pkg+'/'+file)),hash,item.name+'/'+file);
+  }
+  if(terminal){
+   terminal.verifyInstall(dir,manifest);
+   terminal.check(dir,manager,stagedBun,run);
+   continue;
   }
   if(reactTests){
    reactTests.verifyInstall(dir,manifest);

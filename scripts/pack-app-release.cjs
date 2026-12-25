@@ -4,6 +4,11 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {execFileSync}=require('node:child_process');
 const materialPeers={'vmui-material':'https://github.com/VentiMath/vpm/releases/download/vmui-material-9.5.0-r4/vmui-material-9.5.0.tgz'};
 const configs={
+ 'vwrap-ansi':{
+  names:['vwrap-ansi','vslice-ansi','vstring-width','vstrip-ansi','vfast-wrap-ansi','vfast-string-width','vfast-string-truncated-width','vget-east-asian-width','vansi-styles'],
+  direct:['vwrap-ansi','vslice-ansi','vstring-width','vstrip-ansi'],
+  fixture:'terminal-layout',contract:'terminal-layout',
+ },
  'vtesting-library-react':{names:['vtesting-library-react','vtesting-library-dom','vdom-accessibility-api','varia-query'],direct:['vtesting-library-react'],fixture:'testing-library',contract:'testing-library-react',react:true},
  'vcss-escape':{names:['vcss-escape'],direct:['vcss-escape'],fixture:'testing-library',contract:'escape',leaf:true},
  'vtesting-library-jest-dom':{names:['vtesting-library-jest-dom','vredent','vstrip-indent','vmin-indent','vindent-string'],direct:['vtesting-library-jest-dom'],fixture:'testing-library',contract:'jest'},

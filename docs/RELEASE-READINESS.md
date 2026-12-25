@@ -1,8 +1,8 @@
 # Release readiness
 
 As of December 24, 2026 the workspace has **404 package folders**. GitHub has
-**35 release families** with 77 published revisions and archives for **113 distinct
-package folders**. The other 291 folders have no published archive. Each family
+**36 release families** with 78 published revisions and archives for **122 distinct
+package folders**. The other 282 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -98,28 +98,13 @@ vglob, vjackspeak and vforeground-child. Current/app CLI comparisons and exact
 15-package archive installs pass, including actual child processes. Publication
 and app adoption remain pending; native Windows acceptance is not claimed.
 
-`vstrip-ansi` adds an independent dependency-free terminal control scanner. Current
-recognizer comparisons, pinned upstream tests, unchanged Ionic formatting callers
-and exact archives pass on Node/Bun. It corrects C1-only stripping and avoids
-runtime-native differences. The CLI layout helper now uses it together with vstring-width, with full
-layout/caller checks and a packed 15-package glob command closure. Publication
-and app adoption remain pending.
-
-`vget-east-asian-width` adds the independently generated Unicode 18.0.0 lookup,
-matching get-east-asian-width 1.7.0 across all code points. Current string-width
-caller checks and fresh archives pass. It is not published or adopted; the app
-currently has older width callers. `vstring-width` now implements the current whole-string API over the two owned
-helpers; its original/current tests and Ionic callers pass. Its three-package
-closure is built but not published.
-
-**Capacitor terminal output** is a candidate for a single release. Ionic's
-formatter matched 70 combined layouts with `vslice-ansi`, `vwrap-ansi`,
-`vstring-width` and `vstrip-ansi` from [local archives](../scripts/terminal-layout-conformance).
-Those four helpers need five more VPM archives for their internal dependencies.
-Before adoption, verify the public URLs, check which callers the lockfile
-actually redirects, and run Capacitor help and sync in a disposable app checkout.
-The application also resolves multiple wrapping versions for other CLI tools.
-Keep command parsing and theme loading separate from this change.
+**Capacitor terminal output** is [published with vwrap-ansi](INSTALLATION.md#terminal-layout).
+Ionic's formatter matched 70 combined layouts with `vslice-ansi`, `vwrap-ansi`,
+`vstring-width` and `vstrip-ansi` from the public archives. The release
+also contains `vget-east-asian-width`, `vansi-styles` and the three fast
+width and wrapping helpers. See the [verification record](../scripts/release-verification/2026-12-24-terminal.json).
+Application adoption still requires scoped resolution and Capacitor checks.
+Command parsing, interactive prompts and theme loading are separate.
 
 There is a publication backlog: development has outpaced packaging and adoption.
 The whole project does not need to be finished before more packages can ship.
@@ -184,15 +169,15 @@ entries blurred those boundaries.
 | `vsupports-color` | Unpublished. [Sass diagnostic color](../scripts/sass-helpers-conformance) | Compiler diagnostic settings for Sass Embedded 2.3.0. |
 | `vsync-message-port` | Unpublished. [Sass worker messages](../scripts/sass-helpers-conformance) | Worker transport for sync-child-process. Both ends of each channel must use VPM together. |
 | `vsync-child-process` | Unpublished. [Sass child process](../scripts/sass-helpers-conformance) | Synchronous compiler transport for Sass Embedded 2.3.0 using vsync-message-port. |
-| `vfast-string-truncated-width` | Unpublished. [Astryx CLI truncated width](../scripts/cli-width-conformance) | Astryx CLI prompt layout through fast-string-width and fast-wrap-ansi. |
-| `vfast-string-width` | Unpublished. [Astryx CLI column counts](../scripts/cli-width-conformance) | Terminal column measurement for Astryx CLI labels and menus through vfast-string-truncated-width. |
-| `vfast-wrap-ansi` | Unpublished. [Astryx CLI ANSI wrapping](../scripts/cli-width-conformance) | Word and grapheme wrapping for styled Astryx CLI prompts through vfast-string-width. |
+| `vfast-string-truncated-width` | [Published with vwrap-ansi](INSTALLATION.md#terminal-layout). [Astryx CLI truncated width](../scripts/cli-width-conformance) | Astryx CLI prompt layout through fast-string-width and fast-wrap-ansi. |
+| `vfast-string-width` | [Published with vwrap-ansi](INSTALLATION.md#terminal-layout). [Astryx CLI column counts](../scripts/cli-width-conformance) | Terminal column measurement for Astryx CLI labels and menus through vfast-string-truncated-width. |
+| `vfast-wrap-ansi` | [Published with vwrap-ansi](INSTALLATION.md#terminal-layout). [Astryx CLI ANSI wrapping](../scripts/cli-width-conformance) | Word and grapheme wrapping for styled Astryx CLI prompts through vfast-string-width. |
 | `vclack-core` | Unpublished. [Astryx CLI input and redraws](../scripts/cli-width-conformance) | Interactive input and terminal redraws for Astryx setup through vfast-wrap-ansi. |
 | `vclack-prompts` | Unpublished. [Astryx CLI questions and progress](../scripts/cli-width-conformance) | Astryx setup questions, command logs and progress indicators through vclack-core. |
 | `vcommander` | Unpublished. [Astryx and Capacitor CLI commands](../scripts/astryx-conformance) | Command routing and options for Astryx and Capacitor. |
 | `vjiti` | Unpublished. [Astryx theme and plugin imports](../scripts/astryx-conformance) | Project-relative JavaScript and TypeScript imports for theme tooling. |
-| `vslice-ansi` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance) | Visible-column slicing for styled Capacitor CLI output. |
-| `vwrap-ansi` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance) | Terminal word wrapping for Ionic, CLIUI and command prompts. |
+| `vslice-ansi` | [Published with vwrap-ansi](INSTALLATION.md#terminal-layout). [CLI checks](../scripts/terminal-layout-conformance) | Visible-column slicing for styled Capacitor CLI output. |
+| `vwrap-ansi` | [Published with vwrap-ansi](INSTALLATION.md#terminal-layout). [CLI checks](../scripts/terminal-layout-conformance) | Terminal word wrapping for Ionic, CLIUI and command prompts. |
 | `vrequires-port` | Unpublished. [Default port decisions for URL parsing](../scripts/testing-library-conformance#requires-port) | Verify the packed dependency in its consuming build before switching the site. |
 | `vquerystringify` | Unpublished. [Flat query parsing and formatting for url-parse](../scripts/testing-library-conformance#querystringify) | Verify the packed dependency in its consuming build before switching the site. |
 | `vuniversalify` | Unpublished. [Callback and promise adapters for file and cookie utilities](../scripts/testing-library-conformance#universalify) | Verify the packed dependency in its consuming build before switching the site. |
@@ -214,7 +199,7 @@ entries blurred those boundaries.
 | `vkleur` | Unpublished. [Capacitor terminal colors](../scripts/env-paths-conformance#capacitor-terminal-colors) | Check both the CLI and nested prompts resolution when adopting. |
 | `vuntildify` | Unpublished. [Capacitor home paths](../scripts/env-paths-conformance#capacitor-home-paths) | Account for newly expanded current-user names when replacing the Ionic 4.0.0 dependency. |
 | `varia-query` | [Published with the React adapter](INSTALLATION.md#react-component-and-hook-tests). The [Testing Library and Jest DOM comparisons](../scripts/testing-library-conformance#role-queries) cover 139 role property sets and all 112 current HTML descriptors. | Used through the test tooling. The [combined app comparison](../scripts/testing-library-conformance#ventimath-comparison) covers both installed versions. Other consumers may require additional role metadata. |
-| `vansi-styles` | Unpublished. [Testing Library's diagnostic formatter](../scripts/testing-library-conformance) uses this helper in frontend tests. The current and pinned palettes pass the packed comparison. | Publish and use with pretty-format 27.5.1. The site also installs older and newer copies for other tools. A blanket override is unverified. |
+| `vansi-styles` | [Published with vwrap-ansi](INSTALLATION.md#terminal-layout). [Testing Library's diagnostic formatter](../scripts/testing-library-conformance) uses this helper in frontend tests. The current and pinned palettes pass the packed comparison. | Verify the published archive with pretty-format 27.5.1. The site also installs older and newer copies for other tools. A blanket override is unverified. |
 | `vdom-accessibility-api` | [Published with the React adapter](INSTALLATION.md#react-component-and-hook-tests). [Verified](../scripts/dom-accessibility-api-conformance) role queries, names and descriptions in jsdom and Chrome for the frontend test path. | Check both Testing Library DOM and Jest DOM in a frozen site install before adopting. No direct production import is needed. |
 | `vdequal` | Unpublished. Verified through [Testing Library DOM and aria-query](../scripts/dequal-conformance) on the frontend test path. | Scope any adoption to `aria-query` 5.3.0. Both 5.3.2 and `varia-query` already omit the dependency. No direct site import is needed. |
 | `vtailwindcss-typography` | Unpublished. [Verified](../scripts/tailwindcss-typography-conformance) regular and compact prose, dark inversion and excluded widgets with the site stylesheet. | Publish the standalone plugin, switch the CSS directive and check the production build. No parser override is needed. |
