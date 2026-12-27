@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    vxmldom: ["vsaxes"],
     vmsw: ["vmswjs-interceptors", "vstatuses"],
     vyargs: ["vcliui", "vescalade", "vy18n", "vyargs-parser"],
     vcliui: ["vstring-width", "vstrip-ansi", "vwrap-ansi"],

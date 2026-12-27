@@ -2717,6 +2717,13 @@
       "name": "vxmlchars",
       "version": "2.2.0",
     },
+    "packages/vxmldom": {
+      "name": "vxmldom",
+      "version": "0.9.12",
+      "dependencies": {
+        "vsaxes": "6.0.0",
+      },
+    },
     "packages/vy18n": {
       "name": "vy18n",
       "version": "5.0.8",
@@ -3632,6 +3639,8 @@
     "vxml-naming": ["vxml-naming@workspace:packages/vxml-naming"],
 
     "vxmlchars": ["vxmlchars@workspace:packages/vxmlchars"],
+
+    "vxmldom": ["vxmldom@workspace:packages/vxmldom"],
 
     "vy18n": ["vy18n@workspace:packages/vy18n"],
 

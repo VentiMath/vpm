@@ -652,6 +652,12 @@ jobs:
           node scripts/msw-conformance/handlers.cjs
           node scripts/msw-conformance/handlers.cjs --chrome
           node scripts/testing-library-conformance/leaf-archives.cjs vmsw scripts/msw-conformance/handlers.cjs
+      - name: Property list document reading on node
+        run: |
+          npm --prefix scripts/plist-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vxmldom/test/*.test.cjs
+          node scripts/plist-conformance/parser.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vxmldom scripts/plist-conformance/parser.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2657,6 +2663,11 @@ jobs:
         run: |
           bun test packages/vmsw/test/*.test.cjs
           bun scripts/msw-conformance/handlers.cjs
+      - name: Property list document reading on bun
+        run: |
+          npm --prefix scripts/plist-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vxmldom/test/*.test.cjs
+          bun scripts/plist-conformance/parser.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

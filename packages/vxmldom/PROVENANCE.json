@@ -1,0 +1,30 @@
+{
+  "upstream": {
+    "name": "@xmldom/xmldom",
+    "version": "0.9.12",
+    "repository": "https://github.com/xmldom/xmldom",
+    "checked": "2026-12-27",
+    "npmIntegrity": "sha512-5AXjrcMClTryPe9LgZrygpB1lj7s0S9E0+W+AHaVKAVyHanafK86iPSvG5xHVSp/jC+VH1UXu0TAEmY279xH7A=="
+  },
+  "caller": {
+    "revision": "3a31373b361e5f1a22a2eb36c22157ae02380dec",
+    "scope": "Capacitor 8.2.0 through plist 3.1.0, also checked with plist 6.0.2"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "XML document reader for Apple property lists using VPM SAX events. See README for limits."
+  },
+  "changes": [
+    "Build an XML node tree from vsaxes events without HTML parsing or resource loading.",
+    "Support implicit XML mode for the older reader and caller-defined newline normalization for the newer reader."
+  ],
+  "references": [
+    "https://github.com/xmldom/xmldom"
+  ],
+  "additionalBaseline": {
+    "name": "@xmldom/xmldom",
+    "version": "0.8.11",
+    "npmIntegrity": "sha512-cQzWCtO6C8TQiYl1ruKNn2U6Ao4o4WBBcbL61yJl84x+j5sOWWFU9X7DpND8XZG3daDppSsigMdfAIl2upQBRw=="
+  }
+}
