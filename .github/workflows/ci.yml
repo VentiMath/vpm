@@ -718,6 +718,11 @@ jobs:
           node --test packages/vpend/test/*.test.cjs
           node scripts/native-run-conformance/queue/compare.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vpend scripts/native-run-conformance/queue/compare.cjs
+      - name: Mobile archive range reads on node
+        run: |
+          node --test packages/vfd-slicer/test/*.test.cjs
+          node scripts/native-run-conformance/ranges/compare.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vfd-slicer scripts/native-run-conformance/ranges/compare.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2777,6 +2782,10 @@ jobs:
         run: |
           bun test packages/vpend/test/*.test.cjs
           bun scripts/native-run-conformance/queue/compare.cjs
+      - name: Mobile archive range reads on bun
+        run: |
+          bun test packages/vfd-slicer/test/*.test.cjs
+          bun scripts/native-run-conformance/ranges/compare.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

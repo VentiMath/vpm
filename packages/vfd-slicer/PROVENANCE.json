@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "fd-slicer",
+    "version": "1.1.0",
+    "npmIntegrity": "sha512-cE1qsB/VwyQozZ+q1dGxR8LBYNZeofhEdUNGSMbQD3Gw2lAzX9Zb3uIU6Ebc/Fmyjo9AWWfnn0AUCHqtevs/8g==",
+    "repository": "https://github.com/andrewrk/node-fd-slicer",
+    "checked": "2026-12-27"
+  },
+  "caller": {
+    "revision": "9ff9f8ff11f7857de43d5351ed34a1cd88f9527c",
+    "scope": "Capacitor 8.2.0 uses native-run 2.0.3 and yauzl 2.10.0 for APK and IPA metadata. yauzl reads byte ranges, holds references and streams entry payloads."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Read bounded byte ranges from files and buffers for mobile archives. See README for limits."
+  },
+  "changes": [
+    "Return the actual number of bytes copied on short buffer reads.",
+    "Defer file closure until queued and in-flight operations settle, including cancelled streams."
+  ],
+  "references": [
+    "https://github.com/andrewrk/node-fd-slicer"
+  ]
+}

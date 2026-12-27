@@ -123,3 +123,18 @@ For fresh and frozen installs run
 Benchmarks measure scheduling only. They drive completions directly to
 exclude disk latency. The cancellation case models queued fd-slicer
 reads that complete immediately after stream destruction.
+
+## Range reads
+
+With the base fixture installed, run
+`scripts/native-run-conformance/ranges/compare.cjs` under Node and Bun.
+Compare positional reads and streams on 256 file and memory ranges with
+fd-slicer 1.1.0. Test the upstream empty-range and short-read differences
+separately. Run the APK and IPA checks with the installed reader, with
+vfd-slicer, and with both vfd-slicer and vbuffer-crc32.
+
+For fresh and frozen installs run
+`node scripts/testing-library-conformance/leaf-archives.cjs vfd-slicer scripts/native-run-conformance/ranges/compare.cjs`.
+The benchmark covers a central directory header in memory and on disk,
+and a 128 KiB file stream with identical high water marks. File creation
+and opening are outside the timed region.
