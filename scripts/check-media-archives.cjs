@@ -13,20 +13,24 @@ function run(command, args, cwd = directory) {
 }
 try {
   const dependencies = {};
-  // Browser packages' archives, installed only where a Node package depends on them.
-  const browserArchives = {};
-  const runtimePackages = fs.readdirSync(path.join(root, 'packages')).filter(name => require(path.join(root, 'packages', name, 'package.json')).vpm?.kind !== 'types');
-  for (const name of runtimePackages) {
+  // Stage browser and declaration archives for transitive dependencies.
+  // Only install those reachable from the Node consumers below.
+  const optionalArchives = {};
+  for (const name of fs.readdirSync(path.join(root, 'packages'))) {
     run('bun', ['pm', 'pack', '--ignore-scripts', '--destination', directory, '--quiet'], path.join(root, 'packages', name));
     const version = require(path.join(root, 'packages', name, 'package.json')).version;
     const archive = name + '-' + version + '.tgz';
     assert.ok(fs.existsSync(path.join(directory, archive)), name);
     const packed = path.join(directory, archive);
     const metadata = JSON.parse(run('tar', ['-xOf', packed, 'package/package.json']));
+    if (metadata.vpm?.kind === 'types') {
+      optionalArchives[name] = 'file:' + packed;
+      continue;
+    }
     // Browser packages are packed and checked here, but not installed into the
     // Node consumers below: their React peers would be fetched for nothing.
     if (metadata.vpm?.platform === 'browser') {
-      browserArchives[name] = 'file:' + packed;
+      optionalArchives[name] = 'file:' + packed;
       assert.equal(metadata.engines?.node, '>=24', name + ': packed runtime baseline');
       for (const [dependency, version] of Object.entries(metadata.dependencies || {})) assert.equal(version, require(path.join(root, 'packages', dependency, 'package.json')).version);
       const entries = run('tar', ['-tzf', packed]).trim().split('\n').filter(f => !f.endsWith('/')).map(f => f.replace(/^package\//, ''));
@@ -421,18 +425,18 @@ try {
       assert.deepEqual(entries.sort(), files.sort());
     }
   }
-  // Node packages may depend on browser packages without React peers
-  // (vemotion-babel-plugin on vemotion-serialize): their archives are
-  // installed too, with what they depend on.
-  const addBrowserDependencies = name => {
+  // For example vinquirer-core needs vinquirer-type/portable and
+  // vemotion-babel-plugin needs vemotion-serialize.
+  const includeDependencies = name => {
     for (const dependency of Object.keys(require(path.join(root, 'packages', name, 'package.json')).dependencies || {})) {
-      if (browserArchives[dependency] && !dependencies[dependency]) {
-        dependencies[dependency] = browserArchives[dependency];
-        addBrowserDependencies(dependency);
+      if (!dependencies[dependency]) {
+        assert.ok(optionalArchives[dependency], name + ': missing local archive for ' + dependency);
+        dependencies[dependency] = optionalArchives[dependency];
+        includeDependencies(dependency);
       }
     }
   };
-  for (const name of Object.keys(dependencies)) addBrowserDependencies(name);
+  for (const name of Object.keys(dependencies)) includeDependencies(name);
   fs.writeFileSync(path.join(directory, 'consumer.cjs'), `
 const archiveProtobuf=require('vprotobufjs'),archiveProtoType=archiveProtobuf.parse('message Item {optional int64 id=1;}').root.lookupType('Item');
 const archiveProtoBytes=archiveProtoType.encode(archiveProtoType.fromObject({id:'9007199254740993'})).finish();if(archiveProtoType.decode(archiveProtoBytes).id.toString()!=='9007199254740993'||!Object.isFrozen(archiveProtobuf.util.LongBits.zero))throw new Error('Protobuf CJS archive');
@@ -1220,6 +1224,8 @@ const request = { headers: { accept: 'text/html' } };
 const negotiator: Negotiator.Instance = new NamedNegotiator(request);
 const encoding: string | undefined = negotiator.encoding(['gzip'], { preferred: ['gzip'] });
 const accepts: Accepts.Instance = Accepts(request);
+import confirmWorker from 'vinquirer-confirm';
+const confirmedWorker: Promise<boolean> = confirmWorker({message: 'Save?'});
 const accepted: string | false = accepts.types(['html', 'json'] as const);
 const all: string[] = accepts.types();
 // @ts-expect-error values must be strings
@@ -1273,6 +1279,7 @@ globalThis.browserChecked = true;
     const tsc = compiler();
     const output = run(process.execPath, [tsc.path, '-p', 'tsconfig.json', '--listFiles', '--pretty', 'false']);
     assert.doesNotMatch(output, /\/packages\/|\/vnode-types\/|\/v?undici-types\/|lib\.dom/);
+    assert.match(output, /node_modules\/vinquirer-type\/portable\.d\.ts/);
     assert.match(output, /node_modules\/vfunctions-framework\/testing\.d\.ts/);
     assert.match(output, /node_modules\/vmedia-typer\/index\.d\.ts/);
     assert.match(output, /node_modules\/vtype-is\/legacy\.d\.ts/);
