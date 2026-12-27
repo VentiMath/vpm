@@ -658,6 +658,11 @@ jobs:
           node --test packages/vxmldom/test/*.test.cjs
           node scripts/plist-conformance/parser.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vxmldom scripts/plist-conformance/parser.cjs
+      - name: Property list and Capacitor XML output on node
+        run: |
+          node --test packages/vxmlbuilder/test/*.test.cjs
+          node scripts/plist-conformance/builder.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vxmlbuilder scripts/plist-conformance/builder.cjs vxmldom
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2668,6 +2673,10 @@ jobs:
           npm --prefix scripts/plist-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vxmldom/test/*.test.cjs
           bun scripts/plist-conformance/parser.cjs
+      - name: Property list and Capacitor XML output on bun
+        run: |
+          bun test packages/vxmlbuilder/test/*.test.cjs
+          bun scripts/plist-conformance/builder.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

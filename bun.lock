@@ -2713,6 +2713,13 @@
       "name": "vxml-naming",
       "version": "0.1.0",
     },
+    "packages/vxmlbuilder": {
+      "name": "vxmlbuilder",
+      "version": "15.1.1",
+      "dependencies": {
+        "vxmlchars": "2.2.0",
+      },
+    },
     "packages/vxmlchars": {
       "name": "vxmlchars",
       "version": "2.2.0",
@@ -3637,6 +3644,8 @@
     "vxml-name-validator": ["vxml-name-validator@workspace:packages/vxml-name-validator"],
 
     "vxml-naming": ["vxml-naming@workspace:packages/vxml-naming"],
+
+    "vxmlbuilder": ["vxmlbuilder@workspace:packages/vxmlbuilder"],
 
     "vxmlchars": ["vxmlchars@workspace:packages/vxmlchars"],
 
