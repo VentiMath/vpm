@@ -102,3 +102,24 @@ For fresh and frozen installs run
 The benchmark compares checksum operations with the installed 0.2.13.
 The first two cases mirror yauzl's original filename buffers. The last
 measures the extra UTF-8 conversion and four-byte output.
+
+## Archive file queue
+
+Run `scripts/native-run-conformance/queue/compare.cjs` with Node and Bun
+after installing the base fixture. It runs the five tests distributed
+with pend 1.2.0, compares 256 callback schedules at four concurrency
+settings and records how a thrown task affects the next operation.
+The fd-slicer fixture issues 128 overlapping positional read requests
+on a temporary file, with one injected failure. It checks submission
+order, returned bytes, completion order and peak concurrency.
+
+Run the stored and compressed APK and IPA checks with the original
+dependencies, vpend alone, and vpend plus vbuffer-crc32. The last
+configuration uses the sibling workspace checksum implementation. The
+published surface of vpend requires no other package.
+
+For fresh and frozen installs run
+`node scripts/testing-library-conformance/leaf-archives.cjs vpend scripts/native-run-conformance/queue/compare.cjs`.
+Benchmarks measure scheduling only. They drive completions directly to
+exclude disk latency. The cancellation case models queued fd-slicer
+reads that complete immediately after stream destruction.

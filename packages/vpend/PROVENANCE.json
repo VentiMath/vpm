@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "pend",
+    "version": "1.2.0",
+    "npmIntegrity": "sha512-F3asv42UuXchdzt+xXqfW1OGlVBe+mxa2mqI0pg5yAHZPvFmY3Y6drSf/GQ1A86WgWEN9Kzh/WrgKa6iGcHXLg==",
+    "repository": "https://github.com/andrewrk/node-pend",
+    "checked": "2026-12-27"
+  },
+  "caller": {
+    "revision": "9ff9f8ff11f7857de43d5351ed34a1cd88f9527c",
+    "scope": "Capacitor 8.2.0 uses native-run 2.0.3 and yauzl 2.10.0 for APK and IPA metadata. fd-slicer 1.1.0 serializes file operations with max set to one."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Bounded callback queues for archive file reads. See README for limits."
+  },
+  "changes": [
+    "Drain synchronous backlogs without one recursive call per queued task.",
+    "Release the active slot when a task throws synchronously."
+  ],
+  "references": [
+    "https://github.com/andrewrk/node-pend"
+  ]
+}
