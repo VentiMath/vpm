@@ -172,3 +172,19 @@ Run `node scripts/testing-library-conformance/leaf-archives.cjs vionic-utils-fs 
 for fresh and frozen npm and Bun installs. The benchmark measures a
 12-platform SDK walk, a four-path executable probe and a UTF-8 settings
 read. Fixture creation is outside timing.
+
+## Mobile terminal output
+
+Use the same two fixtures as [mobile filesystems](#mobile-filesystems).
+Run `scripts/native-run-conformance/terminal/compare.cjs` under Node and
+Bun. The fixture compares 446 layout, path and control sequence cases
+with @ionic/utils-terminal 2.3.5 and 37 observations from native-run,
+Capacitor and Ionic CLI output. It substitutes device enumeration and
+captures writes. It exercises the real list, web directory, interactivity,
+tagged logging and progress code without a connected phone. Two separate
+checks document a modern emoji width and a home-prefix path correction.
+
+Run `node scripts/testing-library-conformance/leaf-archives.cjs vionic-utils-terminal scripts/native-run-conformance/terminal/compare.cjs`
+for fresh and frozen installs. Benchmarks cover a 12-row device list, a
+wrapped build warning and a web asset path. They exclude CLI startup
+and device discovery.

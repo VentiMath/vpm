@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vionic-utils-terminal": ["vsignal-exit", "vslice-ansi", "vstring-width", "vstrip-ansi", "vuntildify", "vwrap-ansi"],
     "vionic-utils-fs": ["vfs-extra"],
     "vfs-extra": ["vjsonfile"],
     vyauzl: ["vbuffer-crc32", "vfd-slicer"],

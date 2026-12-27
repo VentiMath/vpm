@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@ionic/utils-terminal",
+    "version": "2.3.5",
+    "npmIntegrity": "sha512-3cKScz9Jx2/Pr9ijj1OzGlBDfcmx7OMVBt4+P1uRR0SSW4cm1/y3Mo4OY3lfkuaYifMNBW8Wz6lQHbs1bihr7A==",
+    "repository": "https://github.com/ionic-team/ionic-cli",
+    "checked": "2026-12-27"
+  },
+  "caller": {
+    "revision": "9ff9f8ff11f7857de43d5351ed34a1cd88f9527c",
+    "scope": "Capacitor 8.2.0, native-run 2.0.3 and Ionic CLI output 2.2.8 use device tables, path display, interactive checks, log wrapping and progress lines."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Terminal output for Capacitor and native-run mobile tools. See README for limits."
+  },
+  "changes": [
+    "Use VPM Unicode and ANSI layout primitives for device tables and wrapped messages.",
+    "Shorten only the home directory or its descendants."
+  ],
+  "references": [
+    "https://github.com/ionic-team/ionic-cli"
+  ]
+}

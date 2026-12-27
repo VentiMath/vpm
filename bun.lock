@@ -1131,6 +1131,18 @@
         "vfs-extra": "11.4.1",
       },
     },
+    "packages/vionic-utils-terminal": {
+      "name": "vionic-utils-terminal",
+      "version": "2.3.5",
+      "dependencies": {
+        "vsignal-exit": "4.1.0",
+        "vslice-ansi": "10.0.1",
+        "vstring-width": "9.0.0",
+        "vstrip-ansi": "7.2.0",
+        "vuntildify": "6.0.0",
+        "vwrap-ansi": "11.0.0",
+      },
+    },
     "packages/vipaddr": {
       "name": "vipaddr",
       "version": "2.5.0",
@@ -3238,6 +3250,8 @@
     "vinquirer-type": ["vinquirer-type@workspace:packages/vinquirer-type"],
 
     "vionic-utils-fs": ["vionic-utils-fs@workspace:packages/vionic-utils-fs"],
+
+    "vionic-utils-terminal": ["vionic-utils-terminal@workspace:packages/vionic-utils-terminal"],
 
     "vipaddr": ["vipaddr@workspace:packages/vipaddr"],
 

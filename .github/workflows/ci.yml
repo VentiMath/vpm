@@ -1241,6 +1241,11 @@ jobs:
           node --test packages/vionic-utils-fs/test/*.test.cjs
           node scripts/native-run-conformance/fs/compare.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vionic-utils-fs scripts/native-run-conformance/fs/compare.cjs
+      - name: Capacitor device tables and progress output on node
+        run: |
+          node --test packages/vionic-utils-terminal/test/*.test.cjs
+          node scripts/native-run-conformance/terminal/compare.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vionic-utils-terminal scripts/native-run-conformance/terminal/compare.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3079,6 +3084,10 @@ jobs:
         run: |
           bun test packages/vionic-utils-fs/test/*.test.cjs
           bun scripts/native-run-conformance/fs/compare.cjs
+      - name: Capacitor device tables and progress output on bun
+        run: |
+          bun test packages/vionic-utils-terminal/test/*.test.cjs
+          bun scripts/native-run-conformance/terminal/compare.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
