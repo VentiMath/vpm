@@ -1,0 +1,1322 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-27T19:19:22.742Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/env-paths-conformance/package-lock.json": "1db788dfaf60f38a421ac041b985ba87148708c9f191a11da96b7b0b32e04015",
+    "PROVENANCE.json": "3f77b0dceed77ce73402ac44b60df53852407a240d8fb5cc8e274c7e25191e1f",
+    "bench/compare.cjs": "6f26319625325abb6bede11064f879041c155df08bd15a898c8d411dc7e9b8e5",
+    "index.cjs": "670b3a31486efe075a48a2b51e4f934436d3b6c390c58b512a39d5b8e0b91106",
+    "package.json": "aae4d7e197478bce2997c31bd1bae387f3ecd36ca397c60162ae8fe739835628"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 96166,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create and override tool paths",
+            "iterations": 16537,
+            "samples": [
+              604.7046018020197,
+              695.7579972183592,
+              612.003870109452,
+              685.5611658704715,
+              751.0934873314396,
+              604.7322972727811,
+              687.3500634939842,
+              691.7342323275049,
+              595.4072685493136,
+              683.8025034770515,
+              599.7963959605736,
+              684.9942553062851
+            ]
+          },
+          {
+            "case": "Read PATH and PATHEXT",
+            "iterations": 262077,
+            "samples": [
+              40.33849593821691,
+              53.101599911476725,
+              38.212368883954014,
+              52.53497254623669,
+              38.440675831912145,
+              53.16026587605902,
+              38.42779793724714,
+              52.87933698874774,
+              38.24496235839105,
+              52.760894698886084,
+              38.47120121185745,
+              52.9551734795499
+            ]
+          },
+          {
+            "case": "Set, test and delete a variable",
+            "iterations": 37100,
+            "samples": [
+              270.84345013477247,
+              269.031913746631,
+              267.42700808625153,
+              351.6543126684639,
+              268.32320754716983,
+              267.89757412398825,
+              351.37466307277475,
+              272.88970350404185,
+              268.88477088948576,
+              273.1525067385447,
+              355.7580862533691,
+              270.46159029649334
+            ]
+          }
+        ],
+        "checksum": 120160
+      },
+      "vpm": {
+        "pid": 96167,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create and override tool paths",
+            "iterations": 16537,
+            "samples": [
+              722.8941162242243,
+              638.0339239281607,
+              739.7980891334595,
+              717.9808913345838,
+              630.8253008405381,
+              729.6567091975561,
+              637.8147185100091,
+              730.0749833706252,
+              712.7501965289981,
+              628.3611295881965,
+              719.5582028179241,
+              724.1715546955335
+            ]
+          },
+          {
+            "case": "Read PATH and PATHEXT",
+            "iterations": 262077,
+            "samples": [
+              40.11638945806018,
+              52.29156698222292,
+              38.101241238262006,
+              52.43449444247277,
+              38.32000137364197,
+              52.38552791736799,
+              38.66516329170469,
+              52.74435757430067,
+              38.988701793747516,
+              54.357433120800174,
+              39.88427065328099,
+              52.89952952758152
+            ]
+          },
+          {
+            "case": "Set, test and delete a variable",
+            "iterations": 37100,
+            "samples": [
+              239.5541509433972,
+              346.081536388142,
+              243.31760107816876,
+              240.8681401617241,
+              239.94272237196816,
+              346.76436657681944,
+              243.4557412398944,
+              238.60175202156333,
+              338.49956873315216,
+              248.20865229110427,
+              240.7479784366598,
+              240.0022371967659
+            ]
+          }
+        ],
+        "checksum": 34848
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 96168,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create and override tool paths",
+            "iterations": 15803,
+            "samples": [
+              787.2292602670361,
+              636.7963044991451,
+              713.3113332911471,
+              730.5679934189707,
+              631.4096057710572,
+              721.7484654812391,
+              640.2476744921825,
+              729.3446181104839,
+              720.8678731886368,
+              642.6759476048846,
+              722.5368600898563,
+              624.4436499398856
+            ]
+          },
+          {
+            "case": "Read PATH and PATHEXT",
+            "iterations": 248654,
+            "samples": [
+              38.86273697587848,
+              55.154451567238084,
+              38.30171644131997,
+              52.6710811006457,
+              38.14621120110653,
+              52.864956928100895,
+              38.414656510652954,
+              52.785195492531535,
+              38.3890184754718,
+              53.543948619366454,
+              38.207710312321495,
+              52.15614066132063
+            ]
+          },
+          {
+            "case": "Set, test and delete a variable",
+            "iterations": 35931,
+            "samples": [
+              242.04491942890505,
+              243.08048760123745,
+              352.97049901199586,
+              244.66455150148752,
+              241.93941165010742,
+              240.37043221730553,
+              347.61417717291573,
+              238.66577607080015,
+              244.12877459575319,
+              349.5472711586089,
+              243.45851771450805,
+              243.93743564053563
+            ]
+          }
+        ],
+        "checksum": 114912
+      },
+      "upstream": {
+        "pid": 96169,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create and override tool paths",
+            "iterations": 15803,
+            "samples": [
+              588.334999683603,
+              704.9716509523513,
+              719.6655698285131,
+              601.4416882870339,
+              702.4826931595272,
+              593.5555274314995,
+              676.2719103967589,
+              690.9684869961366,
+              591.0744795292043,
+              691.7673859393797,
+              615.473834082137,
+              688.608681895844
+            ]
+          },
+          {
+            "case": "Read PATH and PATHEXT",
+            "iterations": 248654,
+            "samples": [
+              39.487935042267736,
+              54.47127333563942,
+              39.580268163793626,
+              38.595799786048,
+              56.36815414189997,
+              38.14805713963996,
+              55.532655818928966,
+              38.922892855131835,
+              56.76864237052309,
+              38.08220257868362,
+              54.20618208434192,
+              38.17168434853242
+            ]
+          },
+          {
+            "case": "Set, test and delete a variable",
+            "iterations": 35931,
+            "samples": [
+              346.27714230052106,
+              261.9615930533531,
+              260.18154240071146,
+              347.744065013497,
+              265.32913083409903,
+              261.8757897080507,
+              263.0875845370317,
+              358.7083576855629,
+              261.63457738443196,
+              260.3160502073398,
+              344.2930060393515,
+              263.91322256547255
+            ]
+          }
+        ],
+        "checksum": 37024
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 96170,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create and override tool paths",
+            "iterations": 14835,
+            "samples": [
+              731.2155712841244,
+              663.7484327603645,
+              717.6525109538239,
+              631.2128075497143,
+              712.3918436130788,
+              731.2015503875969,
+              606.1734411863852,
+              717.6777890124704,
+              620.5173576002699,
+              704.5444556791358,
+              611.4819009100087,
+              683.9175598247385
+            ]
+          },
+          {
+            "case": "Read PATH and PATHEXT",
+            "iterations": 249735,
+            "samples": [
+              55.19233988027306,
+              39.09794382044982,
+              55.99435401525612,
+              39.26562155885208,
+              56.265141049512515,
+              39.29598974913405,
+              53.510889542915244,
+              38.54502572727084,
+              54.328588303602004,
+              40.48174264720586,
+              58.33783810839474,
+              42.43698320219461
+            ]
+          },
+          {
+            "case": "Set, test and delete a variable",
+            "iterations": 38035,
+            "samples": [
+              260.9854870514013,
+              351.7089522807941,
+              264.16894965163794,
+              261.0117786249514,
+              346.70587616668865,
+              263.6847640331286,
+              261.8487445773608,
+              261.80491652425485,
+              347.6940186670183,
+              261.5902195346381,
+              261.6811357959799,
+              345.637780991193
+            ]
+          }
+        ],
+        "checksum": 119584
+      },
+      "vpm": {
+        "pid": 96187,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create and override tool paths",
+            "iterations": 14835,
+            "samples": [
+              758.2912032355907,
+              644.9218739467482,
+              752.2328951803175,
+              640.3185035389296,
+              734.1562521065052,
+              739.0630266262217,
+              645.3516009437161,
+              738.7681159420264,
+              628.845096056626,
+              730.3280754971333,
+              647.8626221772834,
+              725.4184698348482
+            ]
+          },
+          {
+            "case": "Read PATH and PATHEXT",
+            "iterations": 249735,
+            "samples": [
+              38.4140548981922,
+              38.102720884137156,
+              52.84952049172145,
+              38.64346206979394,
+              53.63318317416471,
+              38.21417502552697,
+              54.43887320559828,
+              39.122469818007225,
+              55.80415240154553,
+              38.89689470839106,
+              54.23832462410156,
+              41.319298456363484
+            ]
+          },
+          {
+            "case": "Set, test and delete a variable",
+            "iterations": 38035,
+            "samples": [
+              238.92138819508222,
+              238.24109372945736,
+              338.4021296174578,
+              243.87845405547654,
+              239.53266728013446,
+              239.165689496517,
+              347.3741290916278,
+              237.9234126462455,
+              244.2969370316812,
+              344.3298014986199,
+              244.51710266859467,
+              248.54081766793513
+            ]
+          }
+        ],
+        "checksum": 37024
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 96188,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create and override tool paths",
+            "iterations": 15848,
+            "samples": [
+              811.06448763251,
+              675.613642099949,
+              737.238137304392,
+              726.2509464916709,
+              639.9361433619398,
+              720.4957723372055,
+              627.069093891974,
+              724.2370015143871,
+              725.7171882887437,
+              629.6246845027734,
+              724.213339222614,
+              640.3095027763759
+            ]
+          },
+          {
+            "case": "Read PATH and PATHEXT",
+            "iterations": 260964,
+            "samples": [
+              38.49173832405984,
+              53.31961496604887,
+              39.01655400744931,
+              55.138670467957475,
+              38.0237657301389,
+              52.10504897227238,
+              38.061924250088374,
+              52.54795680630275,
+              38.54059563771223,
+              52.71065357673856,
+              39.202882389908254,
+              54.93733235235482
+            ]
+          },
+          {
+            "case": "Set, test and delete a variable",
+            "iterations": 38945,
+            "samples": [
+              336.2124021055336,
+              247.29320837077768,
+              244.9865194505056,
+              241.86247271793388,
+              341.523302092694,
+              245.83815637437382,
+              245.82316086789024,
+              346.2906920015419,
+              247.27929130825663,
+              242.1502631916792,
+              337.451328797023,
+              247.138040826806
+            ]
+          }
+        ],
+        "checksum": 117152
+      },
+      "upstream": {
+        "pid": 96189,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create and override tool paths",
+            "iterations": 15848,
+            "samples": [
+              596.5289626451284,
+              692.2482332155465,
+              678.6424154467436,
+              594.8016784452288,
+              696.215610802625,
+              667.0295305401303,
+              712.8475517415419,
+              695.0298460373555,
+              591.967440686523,
+              674.6513755678939,
+              608.0367238768301,
+              684.4475643614339
+            ]
+          },
+          {
+            "case": "Read PATH and PATHEXT",
+            "iterations": 260964,
+            "samples": [
+              38.24857068407896,
+              52.737002038595065,
+              38.295830076179065,
+              52.42485553562958,
+              38.51137704817512,
+              52.63609156818527,
+              39.54041553624254,
+              53.10454698732358,
+              40.274873162582004,
+              52.66147821155408,
+              38.53117671402952,
+              38.106627734093365
+            ]
+          },
+          {
+            "case": "Set, test and delete a variable",
+            "iterations": 38945,
+            "samples": [
+              268.32070869174464,
+              268.00831942482733,
+              265.9241751187563,
+              358.34615483373926,
+              269.9458723841296,
+              271.3431249197583,
+              357.3169341378866,
+              273.45936577224455,
+              269.26971369880647,
+              353.002079856207,
+              272.0342791115679,
+              267.6702272435502
+            ]
+          }
+        ],
+        "checksum": 36832
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 96190,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create and override tool paths",
+            "iterations": 16142,
+            "samples": [
+              605.5037789617154,
+              687.579977697931,
+              596.0356833106181,
+              698.5167885020453,
+              687.6265022921579,
+              602.8089456077323,
+              679.5420022302086,
+              598.3459298723828,
+              696.1497955643673,
+              689.6733985875344,
+              595.2613059100505,
+              671.5504274563256
+            ]
+          },
+          {
+            "case": "Read PATH and PATHEXT",
+            "iterations": 259851,
+            "samples": [
+              53.98863194676948,
+              38.33847474129381,
+              53.35637730853431,
+              38.675848851842254,
+              53.47760062497355,
+              38.031891353121445,
+              53.82122831930607,
+              38.09731346040621,
+              53.557615710541924,
+              38.193522441706946,
+              54.63788093946159,
+              38.86442230355058
+            ]
+          },
+          {
+            "case": "Set, test and delete a variable",
+            "iterations": 38065,
+            "samples": [
+              266.214580323132,
+              262.5596479705762,
+              262.0616051490867,
+              354.98489425981694,
+              262.0583212925249,
+              264.5639038486786,
+              347.3740181268859,
+              262.35933272034737,
+              263.72105608827025,
+              263.50868251674643,
+              360.8870878760016,
+              267.9418888742939
+            ]
+          }
+        ],
+        "checksum": 113056
+      },
+      "vpm": {
+        "pid": 96191,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create and override tool paths",
+            "iterations": 16142,
+            "samples": [
+              682.6549993804983,
+              683.726180151157,
+              602.5198240614548,
+              686.5578614793701,
+              598.6092181885757,
+              680.6829389171105,
+              683.0550737207276,
+              586.4076322636578,
+              679.645211250153,
+              678.5069384215076,
+              599.2209763350255,
+              690.3109899640707
+            ]
+          },
+          {
+            "case": "Read PATH and PATHEXT",
+            "iterations": 259851,
+            "samples": [
+              39.028935813216016,
+              54.0120453644588,
+              39.17661659951311,
+              52.29262538916543,
+              38.34152649018084,
+              52.25991433552305,
+              38.13082497277318,
+              52.7010325147875,
+              38.21613155231243,
+              52.757318617207375,
+              38.88927500760047,
+              53.67242766046727
+            ]
+          },
+          {
+            "case": "Set, test and delete a variable",
+            "iterations": 38065,
+            "samples": [
+              259.13679232890917,
+              262.6800735583871,
+              349.09804282148906,
+              259.7399185603588,
+              262.293655589126,
+              343.11154603966753,
+              259.3666622881913,
+              261.5778011296462,
+              342.20633127544903,
+              262.9964008932079,
+              261.70038092735876,
+              263.8129778011277
+            ]
+          }
+        ],
+        "checksum": 35872
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 96192,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create and override tool paths",
+            "iterations": 16988,
+            "samples": [
+              599.7811984930546,
+              703.1311514009893,
+              682.8545443842715,
+              594.1669413703787,
+              689.5063574287717,
+              604.0023546032515,
+              679.8328231692947,
+              682.364021662349,
+              598.2531787143854,
+              679.0602189781008,
+              674.2161525782892,
+              591.8883918059811
+            ]
+          },
+          {
+            "case": "Read PATH and PATHEXT",
+            "iterations": 264348,
+            "samples": [
+              39.573936628989344,
+              55.368302389274575,
+              38.64508148349929,
+              53.76482893761255,
+              38.87710139664404,
+              53.896602206182514,
+              38.89238806421871,
+              55.435289845204196,
+              38.803648977862835,
+              54.1721215972884,
+              40.60855765884397,
+              54.839798296185016
+            ]
+          },
+          {
+            "case": "Set, test and delete a variable",
+            "iterations": 37847,
+            "samples": [
+              263.42576690358555,
+              346.5135942082601,
+              263.9090813010272,
+              263.31238935714947,
+              261.81620736121715,
+              350.569397838667,
+              262.1376859460449,
+              262.7861389277901,
+              361.47734298623425,
+              265.88744154094104,
+              260.43453906518397,
+              260.97400058128704
+            ]
+          }
+        ],
+        "checksum": 122400
+      },
+      "upstream": {
+        "pid": 96193,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create and override tool paths",
+            "iterations": 16988,
+            "samples": [
+              684.7946197315761,
+              593.4949376030137,
+              670.8632564162939,
+              679.8279373675546,
+              591.7902637155645,
+              671.8443018601341,
+              616.3983400047106,
+              700.1020720508617,
+              695.8858606074875,
+              598.7976807157987,
+              680.831057216857,
+              691.8486578761485
+            ]
+          },
+          {
+            "case": "Read PATH and PATHEXT",
+            "iterations": 264348,
+            "samples": [
+              55.84321424788518,
+              38.38358905684963,
+              53.707457593777825,
+              38.06693071254547,
+              54.165342654380154,
+              39.42152011742116,
+              55.441751025163974,
+              38.38958115817011,
+              53.27573501596394,
+              38.236374022122355,
+              52.92801912630305,
+              38.257807889600144
+            ]
+          },
+          {
+            "case": "Set, test and delete a variable",
+            "iterations": 37847,
+            "samples": [
+              269.5413903347683,
+              264.7105450894395,
+              261.5619203635679,
+              349.3837028033951,
+              266.0856078421023,
+              260.9497714481996,
+              346.06441725896286,
+              270.61479113271736,
+              263.28374772108566,
+              262.35017306523656,
+              358.87806166935525,
+              261.6037202420285
+            ]
+          }
+        ],
+        "checksum": 35808
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Create and override tool paths",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 684.3983793916683,
+          "vpmNs": 718.769547076254,
+          "changePct": 5.0220995139025115
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 682.4402961463015,
+          "vpmNs": 717.089603239892,
+          "changePct": 5.077265702106537
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 694.2310077519371,
+          "vpmNs": 727.8732726659907,
+          "changePct": 4.845975552574955
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 676.6468955073187,
+          "vpmNs": 722.3545557799098,
+          "changePct": 6.755024012682642
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 675.5462148432671,
+          "vpmNs": 680.1640750836318,
+          "changePct": 0.6835742897969066
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 675.8361196138444,
+          "vpmNs": 676.6381857781951,
+          "changePct": 0.11867761149093603
+        }
+      ]
+    },
+    {
+      "case": "Read PATH and PATHEXT",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 46.4367342422268,
+          "vpmNs": 46.20397822014155,
+          "changePct": -0.5012325390306938
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 39.53410160303068,
+          "vpmNs": 45.50943881859955,
+          "changePct": 15.114387258798367
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 47.97393637255493,
+          "vpmNs": 40.22088413718535,
+          "changePct": -16.16096743690386
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 39.90764434941227,
+          "vpmNs": 45.65396568109031,
+          "changePct": 14.399049168039069
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 46.11039980604245,
+          "vpmNs": 45.71826546751808,
+          "changePct": -0.85042493705072
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 46.174769621862104,
+          "vpmNs": 47.18669329822826,
+          "changePct": 2.1915077966887075
+        }
+      ]
+    },
+    {
+      "case": "Set, test and delete a variable",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 270.6525202156329,
+          "vpmNs": 242.09287061994644,
+          "changePct": -10.552146188379307
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 263.50040355125213,
+          "vpmNs": 243.69797667752184,
+          "changePct": -7.515141004282611
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 262.7667543052447,
+          "vpmNs": 244.0876955435789,
+          "changePct": -7.108608092775381
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 270.64449865194393,
+          "vpmNs": 247.2086660675313,
+          "changePct": -8.659268043926405
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 264.1424799684744,
+          "vpmNs": 262.4868645737565,
+          "changePct": -0.6267887675301065
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 265.39807646577094,
+          "vpmNs": 263.3690781303675,
+          "changePct": -0.7645113191561248
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Create and override tool paths",
+      "upstream_ns": 683,
+      "vpm_ns": 721,
+      "change_pct": 5,
+      "upstream_first_pct": 4.9,
+      "vpm_first_pct": 5.9,
+      "process_range_pct": "5.0, 5.1, 4.8, 6.8",
+      "control_max_abs_pct": 0.7,
+      "evidence": "higher time in every pair, beyond control spread"
+    },
+    {
+      "case": "Read PATH and PATHEXT",
+      "upstream_ns": 43,
+      "vpm_ns": 46,
+      "change_pct": 6.9,
+      "upstream_first_pct": -8.3,
+      "vpm_first_pct": 14.8,
+      "process_range_pct": "-0.5, 15.1, -16.2, 14.4",
+      "control_max_abs_pct": 2.2,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Set, test and delete a variable",
+      "upstream_ns": 267,
+      "vpm_ns": 244,
+      "change_pct": -8.1,
+      "upstream_first_pct": -8.8,
+      "vpm_first_pct": -8.1,
+      "process_range_pct": "-10.6, -7.5, -7.1, -8.7",
+      "control_max_abs_pct": 0.8,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

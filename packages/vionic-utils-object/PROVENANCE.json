@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@ionic/utils-object",
+    "version": "2.1.6",
+    "npmIntegrity": "sha512-vCl7sl6JjBHFw99CuAqHljYJpcE88YaH2ZW4ELiC/Zwxl5tiwn4kbdP/gxi2OT3MQb1vOtgAmSNRtusvgxI8ww==",
+    "repository": "https://github.com/ionic-team/ionic-cli",
+    "checked": "2026-12-27"
+  },
+  "caller": {
+    "revision": "9ff9f8ff11f7857de43d5351ed34a1cd88f9527c",
+    "scope": "Capacitor 8.2.0 uses @ionic/utils-subprocess 3.0.1 with @ionic/utils-process 2.1.12 for case-insensitive Windows environment variables."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Case-insensitive environment keys for Ionic mobile tools on Windows. See README for limits."
+  },
+  "changes": [
+    "Use lowercase string keys for Windows lookups and preserve symbols.",
+    "Store __proto__ as ordinary data and prevent mixed-case descriptor shadows."
+  ],
+  "references": [
+    "https://github.com/ionic-team/ionic-cli"
+  ]
+}

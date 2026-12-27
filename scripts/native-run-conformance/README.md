@@ -223,3 +223,16 @@ for fresh and frozen installs. The capture benchmarks write the same bytes
 to individual and combined sinks, await completion and decode the selected
 output. The partial-read benchmark drains a single buffer in 1 KiB pieces.
 They exclude subprocess startup and OS pipe latency.
+
+## Environment keys
+
+`object/compare.cjs` runs the pinned Ionic process environment builder with
+Windows mode enabled. It compares 6,400 mixed-case key operations across
+64 merges, then checks prototype-like names separately. All values are synthetic.
+
+```sh
+npm ci --prefix scripts/env-paths-conformance --ignore-scripts
+node scripts/native-run-conformance/object/compare.cjs
+bun scripts/native-run-conformance/object/compare.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vionic-utils-object scripts/native-run-conformance/object/compare.cjs
+```

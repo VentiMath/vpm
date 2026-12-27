@@ -315,6 +315,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vionic-utils-terminal](packages/vionic-utils-terminal) | @ionic/utils-terminal 2.3.5 | Aligns device lists with VPM display widths and preserves separate paths that share a home directory prefix. | [Caller checks](scripts/native-run-conformance#mobile-terminal-output), [measurements](packages/vionic-utils-terminal/bench/results) |
 | [vionic-utils-array](packages/vionic-utils-array) | @ionic/utils-array 2.1.6 | Keeps parallel executable checks in PATH order and skips holes without losing explicit undefined values. | [Caller checks](scripts/native-run-conformance#executable-lookup-order), [measurements](packages/vionic-utils-array/bench/results) |
 | [vionic-utils-stream](packages/vionic-utils-stream) | @ionic/utils-stream 3.1.7 | Captures split stdout and stderr as bytes. Partial reads leave the unread suffix in place and check bounds before advancing. | [Caller checks](scripts/native-run-conformance#process-output-capture), [measurements](packages/vionic-utils-stream/bench/results) |
+| [vionic-utils-object](packages/vionic-utils-object) | @ionic/utils-object 2.1.6 | Keeps one lowercase key per Windows variable. Prototype names such as `__proto__` survive as ordinary data. | [Caller checks](scripts/native-run-conformance#environment-keys), [measurements](packages/vionic-utils-object/bench/results) |
 | [vxmlbuilder](packages/vxmlbuilder) | xmlbuilder 15.1.1 and 11.0.1 | One iterative XML writer serves plist and the older xml2js builder. Validates XML characters and keeps formatting separate from text values. | [Caller checks](scripts/plist-conformance#xml-writer), [measurements](packages/vxmlbuilder/bench/results) |
 | [vplist](packages/vplist) | plist 6.0.2 and 3.1.0 | The installed 3.1.0 encoder includes neighboring bytes of a typed array view and its reader rounds large integers. VPM preserves only the selected bytes and exact 64-bit integers, while retaining Buffer output for native-run. | [Caller checks](scripts/plist-conformance#apple-property-lists), [measurements](packages/vplist/bench/results) |
 | [vsax](packages/vsax) | sax 2.0.1, 1.5.0 and 1.1.4 | One strict parser over vsaxes serves xml2js and elementtree. Rejects duplicate attributes that both installed SAX versions silently discard. | [Caller checks](scripts/sax-conformance), [measurements](packages/vsax/bench/results) |
@@ -663,9 +664,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 327 Node runtime packages' public declarations compile
+recorded by the tests. All 328 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **438 packages**, including eight declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **439 packages**, including eight declaration-only packages and
 browser packages `vtesting-library-react`, `vtesting-library-dom`, `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,
