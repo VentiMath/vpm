@@ -75,9 +75,11 @@ async function capture(confirm, columns, inputText, clear, config) {
     output.destroy();
   }
 }
-async function confirmations(overrides, { baseline, observe } = {}) {
+async function confirmations(
+  overrides,
+  { baseline, observe, alternate = patched(overrides) } = {},
+) {
   const reference = baseline ? patched(baseline) : original;
-  const alternate = patched(overrides);
   let count = 0;
   for (const config of [
     {

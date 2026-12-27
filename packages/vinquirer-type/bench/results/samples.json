@@ -1,5 +1,5 @@
 {
-  "recorded": "2026-12-27T02:03:55.068Z",
+  "recorded": "2026-12-27T02:36:36.538Z",
   "typescript": "7.1.0-beta",
   "node": "v24.22.1",
   "platform": "darwin/arm64",
@@ -7,9 +7,10 @@
   "control": "@inquirer/type 3.0.10",
   "candidate": "vinquirer-type 3.0.10",
   "sha256": {
-    "packages/vinquirer-type/index.d.ts": "62bf1fa984b04e745dcf217e9adf27ce248f3662cb6a7ffdddf3ed6001c96d23",
+    "packages/vinquirer-type/index.d.ts": "2415be57af790416aed06d4356b251fb88351500623822b68e593958b949d598",
+    "packages/vinquirer-type/portable.d.ts": "3cc87eefa743557e0d70d8dfa4d7115854dc0a9944c40693f4cd7e33d4cb9793",
     "packages/vinquirer-type/test/consumer.mts": "fb15033eb78c1ccbc4c102599eb1b8336635337f1b36bf5cf9458f19a332c5ed",
-    "packages/vinquirer-type/bench/compare.cjs": "c21dc85178a6214c4228117e8e7dfa887dada5a8573a596bc56a6c96e8f43536",
+    "packages/vinquirer-type/bench/compare.cjs": "18a72d2c5a9059f801fec1a9f1dcc8f1f4abab7246a37d06a36a820d74be2518",
     "scripts/terminal-layout-conformance/type-project.cjs": "2aa9190ea43080f993e48bcb2bb23cb1e425a9711880a6e551f9bd64eb403871",
     "scripts/terminal-layout-conformance/prompts/package-lock.json": "0fac13386fb19c971a8e7dddd3490500bb0f44a5789c78d37523ff894c894657",
     "scripts/platform-types.cjs": "c4e22dc45f27b1cad269b645515281647e3107d2629a2c23fa7080f9bc285efd"
@@ -19,78 +20,126 @@
       [
         {
           "side": "A",
-          "wallMs": 207.111,
+          "wallMs": 147.29612500000007,
+          "files": 157,
+          "instantiations": 1767,
+          "checkMs": 9
+        },
+        {
+          "side": "B",
+          "wallMs": 148.16224999999997,
+          "files": 156,
+          "instantiations": 1806,
+          "checkMs": 7
+        }
+      ],
+      [
+        {
+          "side": "A",
+          "wallMs": 193.93087500000001,
+          "files": 157,
+          "instantiations": 1767,
+          "checkMs": 7
+        },
+        {
+          "side": "A",
+          "wallMs": 128.75554199999988,
+          "files": 157,
+          "instantiations": 1767,
+          "checkMs": 3
+        }
+      ],
+      [
+        {
+          "side": "B",
+          "wallMs": 181.33291700000018,
+          "files": 156,
+          "instantiations": 1806,
+          "checkMs": 3
+        },
+        {
+          "side": "A",
+          "wallMs": 126.69954099999995,
+          "files": 157,
+          "instantiations": 1767,
+          "checkMs": 3
+        }
+      ],
+      [
+        {
+          "side": "B",
+          "wallMs": 154.00587500000006,
+          "files": 156,
+          "instantiations": 1806,
+          "checkMs": 3
+        },
+        {
+          "side": "A",
+          "wallMs": 165.87725,
+          "files": 157,
+          "instantiations": 1767,
+          "checkMs": 4
+        }
+      ],
+      [
+        {
+          "side": "A",
+          "wallMs": 188.58066599999984,
+          "files": 157,
+          "instantiations": 1767,
+          "checkMs": 5
+        },
+        {
+          "side": "A",
+          "wallMs": 132.12504100000024,
+          "files": 157,
+          "instantiations": 1767,
+          "checkMs": 5
+        }
+      ],
+      [
+        {
+          "side": "A",
+          "wallMs": 153.98258299999998,
           "files": 157,
           "instantiations": 1767,
           "checkMs": 8
         },
         {
           "side": "B",
-          "wallMs": 163.015125,
-          "files": 155,
-          "instantiations": 1797,
-          "checkMs": 4
-        }
-      ],
-      [
-        {
-          "side": "A",
-          "wallMs": 138.04945900000007,
-          "files": 157,
-          "instantiations": 1767,
-          "checkMs": 14
-        },
-        {
-          "side": "A",
-          "wallMs": 110.16262499999993,
-          "files": 157,
-          "instantiations": 1767,
-          "checkMs": 3
-        }
-      ],
-      [
-        {
-          "side": "B",
-          "wallMs": 117.98137500000007,
-          "files": 155,
-          "instantiations": 1797,
-          "checkMs": 3
-        },
-        {
-          "side": "A",
-          "wallMs": 104.78520900000012,
-          "files": 157,
-          "instantiations": 1767,
-          "checkMs": 9
-        }
-      ],
-      [
-        {
-          "side": "B",
-          "wallMs": 100.18704099999991,
-          "files": 155,
-          "instantiations": 1797,
-          "checkMs": 3
-        },
-        {
-          "side": "A",
-          "wallMs": 126.75633300000004,
-          "files": 157,
-          "instantiations": 1767,
+          "wallMs": 167.2615420000002,
+          "files": 156,
+          "instantiations": 1806,
           "checkMs": 5
         }
       ],
       [
         {
-          "side": "A",
-          "wallMs": 166.68766699999992,
-          "files": 157,
-          "instantiations": 1767,
-          "checkMs": 3
+          "side": "B",
+          "wallMs": 137.54079200000024,
+          "files": 156,
+          "instantiations": 1806,
+          "checkMs": 7
         },
         {
           "side": "A",
-          "wallMs": 248.6567910000001,
+          "wallMs": 133.42200000000003,
+          "files": 157,
+          "instantiations": 1767,
+          "checkMs": 2
+        }
+      ],
+      [
+        {
+          "side": "A",
+          "wallMs": 135.83158400000002,
+          "files": 157,
+          "instantiations": 1767,
+          "checkMs": 4
+        },
+        {
+          "side": "A",
+          "wallMs": 158.46679100000028,
           "files": 157,
           "instantiations": 1767,
           "checkMs": 3
@@ -99,94 +148,46 @@
       [
         {
           "side": "A",
-          "wallMs": 130.99862499999972,
+          "wallMs": 191.25266699999975,
+          "files": 157,
+          "instantiations": 1767,
+          "checkMs": 3
+        },
+        {
+          "side": "B",
+          "wallMs": 122.87137500000017,
+          "files": 156,
+          "instantiations": 1806,
+          "checkMs": 3
+        }
+      ],
+      [
+        {
+          "side": "A",
+          "wallMs": 152.78179199999977,
+          "files": 157,
+          "instantiations": 1767,
+          "checkMs": 7
+        },
+        {
+          "side": "B",
+          "wallMs": 130.83375000000024,
+          "files": 156,
+          "instantiations": 1806,
+          "checkMs": 7
+        }
+      ],
+      [
+        {
+          "side": "A",
+          "wallMs": 127.16429199999993,
           "files": 157,
           "instantiations": 1767,
           "checkMs": 5
         },
         {
-          "side": "B",
-          "wallMs": 184.924125,
-          "files": 155,
-          "instantiations": 1797,
-          "checkMs": 4
-        }
-      ],
-      [
-        {
-          "side": "B",
-          "wallMs": 128.53991700000006,
-          "files": 155,
-          "instantiations": 1797,
-          "checkMs": 4
-        },
-        {
           "side": "A",
-          "wallMs": 91.41633300000012,
-          "files": 157,
-          "instantiations": 1767,
-          "checkMs": 2
-        }
-      ],
-      [
-        {
-          "side": "A",
-          "wallMs": 91.74045800000022,
-          "files": 157,
-          "instantiations": 1767,
-          "checkMs": 2
-        },
-        {
-          "side": "A",
-          "wallMs": 93.13841600000023,
-          "files": 157,
-          "instantiations": 1767,
-          "checkMs": 3
-        }
-      ],
-      [
-        {
-          "side": "A",
-          "wallMs": 89.06399999999985,
-          "files": 157,
-          "instantiations": 1767,
-          "checkMs": 2
-        },
-        {
-          "side": "B",
-          "wallMs": 108.03920800000014,
-          "files": 155,
-          "instantiations": 1797,
-          "checkMs": 3
-        }
-      ],
-      [
-        {
-          "side": "A",
-          "wallMs": 94.24366699999973,
-          "files": 157,
-          "instantiations": 1767,
-          "checkMs": 3
-        },
-        {
-          "side": "B",
-          "wallMs": 91.91141700000026,
-          "files": 155,
-          "instantiations": 1797,
-          "checkMs": 3
-        }
-      ],
-      [
-        {
-          "side": "A",
-          "wallMs": 88.65312499999982,
-          "files": 157,
-          "instantiations": 1767,
-          "checkMs": 3
-        },
-        {
-          "side": "A",
-          "wallMs": 93.75250000000005,
+          "wallMs": 123.14308299999993,
           "files": 157,
           "instantiations": 1767,
           "checkMs": 3
@@ -195,14 +196,14 @@
       [
         {
           "side": "B",
-          "wallMs": 89.91400000000021,
-          "files": 155,
-          "instantiations": 1797,
-          "checkMs": 3
+          "wallMs": 126.20370899999989,
+          "files": 156,
+          "instantiations": 1806,
+          "checkMs": 7
         },
         {
           "side": "A",
-          "wallMs": 86.87679100000014,
+          "wallMs": 138.5694580000004,
           "files": 157,
           "instantiations": 1767,
           "checkMs": 3
@@ -213,193 +214,193 @@
       [
         {
           "side": "A",
-          "wallMs": 181.51291700000002,
+          "wallMs": 201.60574999999972,
           "files": 157,
           "instantiations": 30033,
-          "checkMs": 53
+          "checkMs": 59
         },
         {
           "side": "B",
-          "wallMs": 198.09341700000004,
-          "files": 155,
-          "instantiations": 29790,
-          "checkMs": 80
-        }
-      ],
-      [
-        {
-          "side": "A",
-          "wallMs": 176.3217080000004,
-          "files": 157,
-          "instantiations": 30033,
-          "checkMs": 62
-        },
-        {
-          "side": "A",
-          "wallMs": 131.00133300000016,
-          "files": 157,
-          "instantiations": 30033,
-          "checkMs": 32
-        }
-      ],
-      [
-        {
-          "side": "B",
-          "wallMs": 217.66520899999978,
-          "files": 155,
-          "instantiations": 29790,
-          "checkMs": 107
-        },
-        {
-          "side": "A",
-          "wallMs": 164.02229100000022,
-          "files": 157,
-          "instantiations": 30033,
-          "checkMs": 49
-        }
-      ],
-      [
-        {
-          "side": "B",
-          "wallMs": 184.59979099999964,
-          "files": 155,
-          "instantiations": 29790,
-          "checkMs": 48
-        },
-        {
-          "side": "A",
-          "wallMs": 182.04908299999988,
-          "files": 157,
-          "instantiations": 30033,
+          "wallMs": 247.9258749999999,
+          "files": 156,
+          "instantiations": 30353,
           "checkMs": 60
         }
       ],
       [
         {
           "side": "A",
-          "wallMs": 169.05275000000074,
+          "wallMs": 248.16849999999977,
           "files": 157,
           "instantiations": 30033,
+          "checkMs": 75
+        },
+        {
+          "side": "A",
+          "wallMs": 272.3449580000006,
+          "files": 157,
+          "instantiations": 30033,
+          "checkMs": 66
+        }
+      ],
+      [
+        {
+          "side": "B",
+          "wallMs": 200.31129099999998,
+          "files": 156,
+          "instantiations": 30353,
           "checkMs": 56
         },
         {
           "side": "A",
-          "wallMs": 208.1408339999998,
+          "wallMs": 213.56474999999955,
           "files": 157,
           "instantiations": 30033,
-          "checkMs": 99
+          "checkMs": 61
+        }
+      ],
+      [
+        {
+          "side": "B",
+          "wallMs": 180.98995800000012,
+          "files": 156,
+          "instantiations": 30353,
+          "checkMs": 55
+        },
+        {
+          "side": "A",
+          "wallMs": 250.1655840000003,
+          "files": 157,
+          "instantiations": 30033,
+          "checkMs": 73
         }
       ],
       [
         {
           "side": "A",
-          "wallMs": 160.62158400000044,
+          "wallMs": 212.93254199999956,
           "files": 157,
           "instantiations": 30033,
-          "checkMs": 47
+          "checkMs": 53
+        },
+        {
+          "side": "A",
+          "wallMs": 222.3524580000003,
+          "files": 157,
+          "instantiations": 30033,
+          "checkMs": 65
+        }
+      ],
+      [
+        {
+          "side": "A",
+          "wallMs": 185.85408300000017,
+          "files": 157,
+          "instantiations": 30033,
+          "checkMs": 49
         },
         {
           "side": "B",
-          "wallMs": 138.9785410000004,
-          "files": 155,
-          "instantiations": 29790,
-          "checkMs": 44
+          "wallMs": 190.6608750000005,
+          "files": 156,
+          "instantiations": 30353,
+          "checkMs": 47
         }
       ],
       [
         {
           "side": "B",
-          "wallMs": 141.40533400000004,
-          "files": 155,
-          "instantiations": 29790,
+          "wallMs": 158.83462500000041,
+          "files": 156,
+          "instantiations": 30353,
           "checkMs": 50
         },
         {
           "side": "A",
-          "wallMs": 139.914084,
+          "wallMs": 211.0930419999995,
           "files": 157,
           "instantiations": 30033,
-          "checkMs": 47
+          "checkMs": 54
         }
       ],
       [
         {
           "side": "A",
-          "wallMs": 185.34187500000007,
+          "wallMs": 171.29641599999923,
           "files": 157,
           "instantiations": 30033,
-          "checkMs": 44
+          "checkMs": 54
         },
         {
           "side": "A",
-          "wallMs": 171.32554100000016,
+          "wallMs": 181.30629100000078,
           "files": 157,
           "instantiations": 30033,
-          "checkMs": 58
-        }
-      ],
-      [
-        {
-          "side": "A",
-          "wallMs": 202.4962919999998,
-          "files": 157,
-          "instantiations": 30033,
-          "checkMs": 56
-        },
-        {
-          "side": "B",
-          "wallMs": 181.05995900000016,
-          "files": 155,
-          "instantiations": 29790,
-          "checkMs": 44
-        }
-      ],
-      [
-        {
-          "side": "A",
-          "wallMs": 146.42866699999922,
-          "files": 157,
-          "instantiations": 30033,
-          "checkMs": 42
-        },
-        {
-          "side": "B",
-          "wallMs": 145.5426669999997,
-          "files": 155,
-          "instantiations": 29790,
           "checkMs": 48
         }
       ],
       [
         {
           "side": "A",
-          "wallMs": 133.96329199999946,
+          "wallMs": 178.85725000000093,
           "files": 157,
           "instantiations": 30033,
-          "checkMs": 38
+          "checkMs": 50
+        },
+        {
+          "side": "B",
+          "wallMs": 181.91733299999942,
+          "files": 156,
+          "instantiations": 30353,
+          "checkMs": 58
+        }
+      ],
+      [
+        {
+          "side": "A",
+          "wallMs": 164.97450000000026,
+          "files": 157,
+          "instantiations": 30033,
+          "checkMs": 45
+        },
+        {
+          "side": "B",
+          "wallMs": 163.5421669999996,
+          "files": 156,
+          "instantiations": 30353,
+          "checkMs": 53
+        }
+      ],
+      [
+        {
+          "side": "A",
+          "wallMs": 186.9893749999992,
+          "files": 157,
+          "instantiations": 30033,
+          "checkMs": 68
         },
         {
           "side": "A",
-          "wallMs": 135.21312500000022,
+          "wallMs": 174.01800000000003,
           "files": 157,
           "instantiations": 30033,
-          "checkMs": 43
+          "checkMs": 50
         }
       ],
       [
         {
           "side": "B",
-          "wallMs": 127.37837500000023,
-          "files": 155,
-          "instantiations": 29790,
-          "checkMs": 37
+          "wallMs": 221.31137499999932,
+          "files": 156,
+          "instantiations": 30353,
+          "checkMs": 66
         },
         {
           "side": "A",
-          "wallMs": 165.57641599999988,
+          "wallMs": 195.71679100000074,
           "files": 157,
           "instantiations": 30033,
-          "checkMs": 51
+          "checkMs": 66
         }
       ]
     ],
@@ -407,193 +408,193 @@
       [
         {
           "side": "A",
-          "wallMs": 122.55620900000031,
+          "wallMs": 198.35995800000092,
           "files": 176,
           "instantiations": 31981,
-          "checkMs": 36
+          "checkMs": 53
         },
         {
           "side": "B",
-          "wallMs": 118.69174999999996,
-          "files": 171,
-          "instantiations": 31730,
-          "checkMs": 36
+          "wallMs": 174.63229200000023,
+          "files": 172,
+          "instantiations": 31977,
+          "checkMs": 54
         }
       ],
       [
         {
           "side": "A",
-          "wallMs": 117.88162499999999,
+          "wallMs": 198.98099999999977,
           "files": 176,
           "instantiations": 31981,
-          "checkMs": 34
+          "checkMs": 65
         },
         {
           "side": "A",
-          "wallMs": 123.8744170000009,
+          "wallMs": 197.20108299999993,
           "files": 176,
           "instantiations": 31981,
-          "checkMs": 33
-        }
-      ],
-      [
-        {
-          "side": "B",
-          "wallMs": 131.4828329999982,
-          "files": 171,
-          "instantiations": 31730,
-          "checkMs": 39
-        },
-        {
-          "side": "A",
-          "wallMs": 125.41120899999987,
-          "files": 176,
-          "instantiations": 31981,
-          "checkMs": 39
+          "checkMs": 62
         }
       ],
       [
         {
           "side": "B",
-          "wallMs": 131.0513749999991,
-          "files": 171,
-          "instantiations": 31730,
-          "checkMs": 42
+          "wallMs": 188.0404580000013,
+          "files": 172,
+          "instantiations": 31977,
+          "checkMs": 59
         },
         {
           "side": "A",
-          "wallMs": 120.12104099999851,
+          "wallMs": 173.17341699999997,
           "files": 176,
           "instantiations": 31981,
-          "checkMs": 35
-        }
-      ],
-      [
-        {
-          "side": "A",
-          "wallMs": 115.50487500000054,
-          "files": 176,
-          "instantiations": 31981,
-          "checkMs": 32
-        },
-        {
-          "side": "A",
-          "wallMs": 119.80933299999924,
-          "files": 176,
-          "instantiations": 31981,
-          "checkMs": 34
-        }
-      ],
-      [
-        {
-          "side": "A",
-          "wallMs": 123.42404200000055,
-          "files": 176,
-          "instantiations": 31981,
-          "checkMs": 34
-        },
-        {
-          "side": "B",
-          "wallMs": 120.29525000000103,
-          "files": 171,
-          "instantiations": 31730,
-          "checkMs": 39
+          "checkMs": 57
         }
       ],
       [
         {
           "side": "B",
-          "wallMs": 119.00695799999994,
-          "files": 171,
-          "instantiations": 31730,
-          "checkMs": 34
+          "wallMs": 185.14400000000023,
+          "files": 172,
+          "instantiations": 31977,
+          "checkMs": 61
         },
         {
           "side": "A",
-          "wallMs": 123.61070800000016,
+          "wallMs": 186.8132910000004,
           "files": 176,
           "instantiations": 31981,
-          "checkMs": 35
+          "checkMs": 66
         }
       ],
       [
         {
           "side": "A",
-          "wallMs": 120.50479099999939,
+          "wallMs": 202.11008399999992,
           "files": 176,
           "instantiations": 31981,
-          "checkMs": 36
+          "checkMs": 70
         },
         {
           "side": "A",
-          "wallMs": 117.75916599999982,
+          "wallMs": 187.01583299999947,
           "files": 176,
           "instantiations": 31981,
-          "checkMs": 33
+          "checkMs": 64
         }
       ],
       [
         {
           "side": "A",
-          "wallMs": 115.12845899999957,
+          "wallMs": 192.9317090000004,
           "files": 176,
           "instantiations": 31981,
-          "checkMs": 36
+          "checkMs": 62
         },
         {
           "side": "B",
-          "wallMs": 113.8039579999986,
-          "files": 171,
-          "instantiations": 31730,
-          "checkMs": 34
-        }
-      ],
-      [
-        {
-          "side": "A",
-          "wallMs": 124.54054199999882,
-          "files": 176,
-          "instantiations": 31981,
-          "checkMs": 39
-        },
-        {
-          "side": "B",
-          "wallMs": 135.9049159999995,
-          "files": 171,
-          "instantiations": 31730,
-          "checkMs": 45
-        }
-      ],
-      [
-        {
-          "side": "A",
-          "wallMs": 138.85554200000115,
-          "files": 176,
-          "instantiations": 31981,
-          "checkMs": 37
-        },
-        {
-          "side": "A",
-          "wallMs": 136.7475830000003,
-          "files": 176,
-          "instantiations": 31981,
-          "checkMs": 37
+          "wallMs": 168.6224999999995,
+          "files": 172,
+          "instantiations": 31977,
+          "checkMs": 51
         }
       ],
       [
         {
           "side": "B",
-          "wallMs": 152.1541670000006,
-          "files": 171,
-          "instantiations": 31730,
-          "checkMs": 39
+          "wallMs": 198.1725830000014,
+          "files": 172,
+          "instantiations": 31977,
+          "checkMs": 68
         },
         {
           "side": "A",
-          "wallMs": 127.4507080000003,
+          "wallMs": 186.1335829999989,
           "files": 176,
           "instantiations": 31981,
-          "checkMs": 37
+          "checkMs": 58
+        }
+      ],
+      [
+        {
+          "side": "A",
+          "wallMs": 194.60733299999993,
+          "files": 176,
+          "instantiations": 31981,
+          "checkMs": 59
+        },
+        {
+          "side": "A",
+          "wallMs": 200.75575000000026,
+          "files": 176,
+          "instantiations": 31981,
+          "checkMs": 68
+        }
+      ],
+      [
+        {
+          "side": "A",
+          "wallMs": 190.03187500000058,
+          "files": 176,
+          "instantiations": 31981,
+          "checkMs": 65
+        },
+        {
+          "side": "B",
+          "wallMs": 172.072959000001,
+          "files": 172,
+          "instantiations": 31977,
+          "checkMs": 51
+        }
+      ],
+      [
+        {
+          "side": "A",
+          "wallMs": 190.51137500000004,
+          "files": 176,
+          "instantiations": 31981,
+          "checkMs": 55
+        },
+        {
+          "side": "B",
+          "wallMs": 184.54758299999958,
+          "files": 172,
+          "instantiations": 31977,
+          "checkMs": 60
+        }
+      ],
+      [
+        {
+          "side": "A",
+          "wallMs": 191.14308300000084,
+          "files": 176,
+          "instantiations": 31981,
+          "checkMs": 76
+        },
+        {
+          "side": "A",
+          "wallMs": 196.4216660000002,
+          "files": 176,
+          "instantiations": 31981,
+          "checkMs": 62
+        }
+      ],
+      [
+        {
+          "side": "B",
+          "wallMs": 210.76508400000057,
+          "files": 172,
+          "instantiations": 31977,
+          "checkMs": 76
+        },
+        {
+          "side": "A",
+          "wallMs": 201.3145829999994,
+          "files": 176,
+          "instantiations": 31981,
+          "checkMs": 72
         }
       ]
     ]

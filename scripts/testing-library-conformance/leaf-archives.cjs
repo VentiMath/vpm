@@ -26,6 +26,10 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vinquirer-core": [
+      "vcli-width", "vinquirer-ansi", "vinquirer-figures", "vinquirer-type",
+      "vmute-stream", "vsignal-exit", "vstring-width", "vwrap-ansi", "vyoctocolors-cjs",
+    ],
     "vwrap-ansi": ["vfast-wrap-ansi", "vstring-width", "vstrip-ansi"],
     "vslice-ansi": ["vansi-styles", "vstring-width", "vstrip-ansi"],
     "vstring-width": ["vstrip-ansi", "vget-east-asian-width"],

@@ -1054,6 +1054,21 @@
       "name": "vinquirer-ansi",
       "version": "1.0.2",
     },
+    "packages/vinquirer-core": {
+      "name": "vinquirer-core",
+      "version": "10.3.2",
+      "dependencies": {
+        "vcli-width": "4.1.0",
+        "vinquirer-ansi": "1.0.2",
+        "vinquirer-figures": "1.0.15",
+        "vinquirer-type": "3.0.10",
+        "vmute-stream": "4.0.0",
+        "vsignal-exit": "4.1.0",
+        "vstring-width": "9.0.0",
+        "vwrap-ansi": "11.0.0",
+        "vyoctocolors-cjs": "2.1.3",
+      },
+    },
     "packages/vinquirer-figures": {
       "name": "vinquirer-figures",
       "version": "1.0.15",
@@ -3054,6 +3069,8 @@
     "vindent-string": ["vindent-string@workspace:packages/vindent-string"],
 
     "vinquirer-ansi": ["vinquirer-ansi@workspace:packages/vinquirer-ansi"],
+
+    "vinquirer-core": ["vinquirer-core@workspace:packages/vinquirer-core"],
 
     "vinquirer-figures": ["vinquirer-figures@workspace:packages/vinquirer-figures"],
 

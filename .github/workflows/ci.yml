@@ -592,6 +592,11 @@ jobs:
       - name: Inquirer confirmation types for MSW setup with npm
         run: |
           node scripts/terminal-layout-conformance/prompt-types.cjs npm
+      - name: Inquirer prompt engine for MSW setup on node
+        run: |
+          node --test packages/vinquirer-core/test/*.test.cjs
+          node scripts/terminal-layout-conformance/core.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vinquirer-core scripts/terminal-layout-conformance/core.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2550,6 +2555,10 @@ jobs:
       - name: Inquirer confirmation types for MSW setup with Bun
         run: |
           node scripts/terminal-layout-conformance/prompt-types.cjs bun
+      - name: Inquirer prompt engine for MSW setup on bun
+        run: |
+          bun test packages/vinquirer-core/test/*.test.cjs
+          bun scripts/terminal-layout-conformance/core.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

@@ -46,6 +46,7 @@ const report = {
 };
 for (const file of [
   "packages/vinquirer-type/index.d.ts",
+  "packages/vinquirer-type/portable.d.ts",
   "packages/vinquirer-type/test/consumer.mts",
   "packages/vinquirer-type/bench/compare.cjs",
   "scripts/terminal-layout-conformance/type-project.cjs",

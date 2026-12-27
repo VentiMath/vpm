@@ -13,6 +13,10 @@ const io: Context = { signal: controller.signal, clearPromptOnDone: true };
 const answer: Promise<boolean> = ask({ message: "Save the worker directory?" }, io);
 ```
 
+The `vinquirer-type/portable` entry shares these contracts with the core and
+confirm packages using only the stream and abort methods they need. Consumers
+of that entry can compile without installing global Node or DOM types.
+
 The supported exports are `Prompt`, `Context`, `InquirerReadline`, `Prettify`
 and `PartialDeep`. The prompt result retains the legacy `cancel()` method.
 Use the context signal for new cancellation logic. Your type environment

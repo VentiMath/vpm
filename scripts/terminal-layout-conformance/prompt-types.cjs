@@ -82,6 +82,7 @@ try {
     "README.md",
     "index.d.ts",
     "package.json",
+    "portable.d.ts",
   ]);
   const manifest = {
     private: true,

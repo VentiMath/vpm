@@ -1,0 +1,55 @@
+{
+  "name": "vinquirer-core",
+  "version": "10.3.2",
+  "description": "Terminal prompt sessions for MSW worker setup",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "index.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md",
+    "theme.cjs",
+    "screen.cjs",
+    "hooks.cjs"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vinquirer-core"
+  },
+  "dependencies": {
+    "vcli-width": "4.1.0",
+    "vinquirer-ansi": "1.0.2",
+    "vinquirer-figures": "1.0.15",
+    "vinquirer-type": "3.0.10",
+    "vmute-stream": "4.0.0",
+    "vsignal-exit": "4.1.0",
+    "vstring-width": "9.0.0",
+    "vwrap-ansi": "11.0.0",
+    "vyoctocolors-cjs": "2.1.3"
+  }
+}

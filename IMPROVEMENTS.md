@@ -295,6 +295,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vinquirer-figures](packages/vinquirer-figures) | @inquirer/figures 1.0.15 | Provides immutable prompt symbols and switches to legacy terminal fallbacks. | [Caller checks](scripts/terminal-layout-conformance), [measurements](packages/vinquirer-figures/bench/results) |
 | [vyoctocolors-cjs](packages/vyoctocolors-cjs) | yoctocolors-cjs 2.1.3 | Formats nested prompt colors and restores the outer intensity after shared bold and dim resets. | [Caller checks](scripts/terminal-layout-conformance), [measurements](packages/vyoctocolors-cjs/bench/results) |
 | [vinquirer-type](packages/vinquirer-type) | @inquirer/type 3.0.10 | Checks nested theme callbacks, prompt replies, stream context and cancellation at compile time. | [Caller checks](scripts/terminal-layout-conformance), [measurements](packages/vinquirer-type/bench/results) |
+| [vinquirer-core](packages/vinquirer-core) | @inquirer/core 10.3.2 | Isolates prompt hooks and stream cleanup, rejects closed input and handles literal Backspace on dumb terminals. | [Caller checks](scripts/terminal-layout-conformance), [measurements](packages/vinquirer-core/bench/results) |
 | [vminipass](packages/vminipass) | minipass 7.1.3 | Independent zero-dependency synchronous byte/string/object stream with a head-cursor queue, backpressure, collectors, abort and iterator cleanup. Unchanged glob/path-scurry callers, 30 upstream regression files and 50,000 generated operations. [Scope](packages/vminipass/README.md), [measurements](packages/vminipass/bench/README.md). |
 | [vpath-scurry](packages/vpath-scurry) | path-scurry 3.0.0; app 2.0.2 | Independent cached filesystem paths and iterative traversal using vlru-cache/vminipass. Coalesced directory reads, symlink cycles, Windows 3 root semantics, and corrected resolution after chdir. Unchanged glob callers and selected upstream tests. [Scope](packages/vpath-scurry/README.md), [measurements](packages/vpath-scurry/bench/README.md). |
 | [vresvg](packages/vresvg) | @resvg/resvg-js 2.6.2 app-used handwriting API | Independent shared rasterizer: rounded pen strokes, fractional viewBox sizing and tall-page PNGs; no native addon or platform binaries. Explicit SVG subset, upstream pixel controls and unchanged application caller checks. [Scope](packages/vresvg/README.md), [measurements](packages/vresvg/bench/README.md). |
@@ -635,9 +636,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 301 Node runtime packages' public declarations compile
+recorded by the tests. All 302 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **410 packages**, including eight declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **411 packages**, including eight declaration-only packages and
 browser packages `vtesting-library-react`, `vtesting-library-dom`, `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

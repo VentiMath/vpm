@@ -167,3 +167,25 @@ inputs. The reference accepts all three [invalid formatters](../../packages/vinq
 The VPM version rejects them in each configuration. The real theme
 builder demonstrates the runtime error for a string passed as a formatter.
 The benchmark uses the valid caller fixture alone.
+
+### Prompt engine
+
+With the prompts fixture installed, substitute vinquirer-core underneath
+the unchanged confirmation view. Compare all 80 combinations of answers,
+terminal widths, themes and cleanup against the original pair. The package
+tests also cover simultaneous terminals, interrupted input, stale callbacks,
+errors and Backspace editing. The archive gate repeats the comparison after
+installing the complete local dependency graph with npm and Bun.
+
+```sh
+node --test packages/vinquirer-core/test/*.test.cjs
+bun test packages/vinquirer-core/test/*.test.cjs
+node scripts/terminal-layout-conformance/core.cjs
+bun scripts/terminal-layout-conformance/core.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vinquirer-core scripts/terminal-layout-conformance/core.cjs
+```
+
+The prompt benchmarks use a fresh pair of streams for every question, include
+input, rendering and shutdown, and exclude human typing time and disk I/O.
+They use the setup command's message and colored prefix. Both sides of the
+core comparison use the same upstream view.

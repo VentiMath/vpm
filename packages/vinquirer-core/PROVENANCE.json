@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@inquirer/core",
+    "version": "10.3.2",
+    "repository": "https://github.com/SBoudrias/Inquirer.js",
+    "checked": "2026-12-26",
+    "npmIntegrity": "sha512-43RTuEbfP8MbKzedNqBrlhhNKVwoK//vUFNW3Q3vZ88BLcrs4kYpGg+B2mm5p2K/HfygoCxuKwJJiv8PbGmE0A=="
+  },
+  "caller": {
+    "revision": "6068916f3d542d445c3d928a028e7fc00e28fea9",
+    "scope": "MSW 2.7.5 CLI worker-directory confirmation"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Terminal prompt sessions for MSW worker setup. See README for limits."
+  },
+  "changes": [
+    "Isolate render state, key handlers and cleanup per prompt.",
+    "Reject a closed input and avoid attaching streams when already aborted."
+  ],
+  "references": [
+    "https://github.com/SBoudrias/Inquirer.js"
+  ]
+}

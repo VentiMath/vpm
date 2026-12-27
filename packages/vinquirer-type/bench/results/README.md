@@ -4,9 +4,9 @@ TypeScript 7.1.0-beta compiled the [same prompt consumer](../../test/consumer.mt
 
 | Compiler settings | Upstream ms | VPM ms | Paired change | Largest A/A spread | Evidence |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Bundler, app checking flags | 99.5 | 113.0 | 8.0% | 49.2% | Inconclusive |
-| Bundler, strict | 164.8 | 163.3 | 0.2% | 25.7% | Inconclusive |
-| NodeNext, strict ESM and CommonJS | 123.5 | 125.7 | 1.8% | 5.1% | Inconclusive |
+| Bundler, app checking flags | 150.0 | 142.9 | -3.3% | 33.6% | Inconclusive |
+| Bundler, strict | 198.7 | 186.3 | 0.4% | 9.7% | Inconclusive |
+| NodeNext, strict ESM and CommonJS | 190.3 | 184.8 | -2.0% | 7.5% | Inconclusive |
 
 The application settings disable strict mode and skip library checks. Strict modes check the declarations too. NodeNext runs both module formats. Only the VPM configuration redirects the type import.
 
