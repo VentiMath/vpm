@@ -25,7 +25,11 @@ creation change; assertion contents are unchanged. Node and Bun pass both suites
 `node scripts/google-http-conformance/uuid.cjs` (or `bun`) runs 45 UUID 9.0.1
 upstream tests, including 1,000 deterministic parse round trips. The runner
 changes imports and test registration, skips the four private/browser hash
-helper tests, and preserves all remaining assertions. It also supports
+helper tests, and preserves all remaining assertions. Both clock regression
+tests start at sequence 42 because their subtraction expects a difference of
+one. Separate checks force the 14-bit counter through its maximum for both
+millisecond and nanosecond regressions and require the serialized field to
+go from `bfff` to `8000`, preserving the variant bits. The runner also supports
 `--upstream`. The native algorithms are checked through public v3/v5 vectors.
 
 
