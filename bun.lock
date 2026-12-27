@@ -1139,6 +1139,13 @@
       "name": "vionic-utils-object",
       "version": "2.1.6",
     },
+    "packages/vionic-utils-process": {
+      "name": "vionic-utils-process",
+      "version": "2.1.12",
+      "dependencies": {
+        "vionic-utils-object": "2.1.6",
+      },
+    },
     "packages/vionic-utils-stream": {
       "name": "vionic-utils-stream",
       "version": "3.1.7",
@@ -3266,6 +3273,8 @@
     "vionic-utils-fs": ["vionic-utils-fs@workspace:packages/vionic-utils-fs"],
 
     "vionic-utils-object": ["vionic-utils-object@workspace:packages/vionic-utils-object"],
+
+    "vionic-utils-process": ["vionic-utils-process@workspace:packages/vionic-utils-process"],
 
     "vionic-utils-stream": ["vionic-utils-stream@workspace:packages/vionic-utils-stream"],
 

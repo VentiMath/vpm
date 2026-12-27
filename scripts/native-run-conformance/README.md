@@ -236,3 +236,19 @@ node scripts/native-run-conformance/object/compare.cjs
 bun scripts/native-run-conformance/object/compare.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vionic-utils-object scripts/native-run-conformance/object/compare.cjs
 ```
+
+## Process environments
+
+`process/compare.cjs` compares 1,024 generated environments and search
+paths against Ionic 2.1.12. It runs the original 3.0.1 subprocess lookup
+with both POSIX and Windows path semantics, simulated file checks, a
+fixture home directory and a fixed PATHEXT. Capacitor 8.2.0 then launches
+a real child using the current runtime and a synthetic environment.
+The Windows CI job also exercises the package with native Node.
+
+```sh
+npm ci --prefix scripts/env-paths-conformance --ignore-scripts
+node scripts/native-run-conformance/process/compare.cjs
+bun scripts/native-run-conformance/process/compare.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vionic-utils-process scripts/native-run-conformance/process/compare.cjs
+```

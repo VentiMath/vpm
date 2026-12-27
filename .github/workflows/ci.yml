@@ -1261,6 +1261,11 @@ jobs:
           node --test packages/vionic-utils-object/test/*.test.cjs
           node scripts/native-run-conformance/object/compare.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vionic-utils-object scripts/native-run-conformance/object/compare.cjs
+      - name: Ionic process environments on node
+        run: |
+          node --test packages/vionic-utils-process/test/*.test.cjs
+          node scripts/native-run-conformance/process/compare.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vionic-utils-process scripts/native-run-conformance/process/compare.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3115,6 +3120,10 @@ jobs:
         run: |
           bun test packages/vionic-utils-object/test/*.test.cjs
           bun scripts/native-run-conformance/object/compare.cjs
+      - name: Ionic process environments on bun
+        run: |
+          bun test packages/vionic-utils-process/test/*.test.cjs
+          bun scripts/native-run-conformance/process/compare.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -3933,6 +3942,8 @@ jobs:
           node scripts/cross-spawn-conformance/callers.cjs
       - name: Windows Ionic environment keys
         run: node --test packages/vionic-utils-object/test/object.test.cjs
+      - name: Windows Ionic process environments
+        run: node --test packages/vionic-utils-process/test/process.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund
