@@ -690,6 +690,11 @@ jobs:
           node --test packages/vini/test/*.test.cjs
           node scripts/native-run-conformance/ini.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vini scripts/native-run-conformance/ini.cjs
+      - name: ADB and emulator output streams on node
+        run: |
+          node --test packages/vsplit2/test/*.test.cjs
+          node scripts/native-run-conformance/lines.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vsplit2 scripts/native-run-conformance/lines.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2726,6 +2731,10 @@ jobs:
           npm --prefix scripts/native-run-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vini/test/*.test.cjs
           bun scripts/native-run-conformance/ini.cjs
+      - name: ADB and emulator output streams on bun
+        run: |
+          bun test packages/vsplit2/test/*.test.cjs
+          bun scripts/native-run-conformance/lines.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

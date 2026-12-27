@@ -1,0 +1,1323 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-27T14:40:15.909Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/native-run-conformance/output.cjs": "523712114ff8983ded1d60132292e5e618fb5691853934429d4f29488f205681",
+    "../../scripts/native-run-conformance/package-lock.json": "d5daea14f232fbe2844ac9527a8053394a226d0fa29e3e1bafcd8d56441c0efb",
+    "PROVENANCE.json": "3ebbaecf936227506bc60f82fb7f0f3031654584584e5f8ea57bef955d3ef2ea",
+    "bench/compare.cjs": "159d6be50e6bff24c83790709b4be11dc59f01cdba1354bf709a7a7e585f72d7",
+    "index.cjs": "330e1b98f20dff5b673fda780d95e3499467b842ac47d589ee19fb63e9da2ec4",
+    "package.json": "de7921ed1af42e87172174668f59cc68c61b4d4edc69ed6d9b3ab3d5d97abf1e"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 27471,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "ADB failure, no final LF",
+            "iterations": 5551,
+            "samples": [
+              879.6838407494157,
+              905.2122140154929,
+              878.4002882363546,
+              897.3008466942852,
+              916.9819852278883,
+              874.444604575756,
+              919.7593226445674,
+              879.1358313817303,
+              957.5377409475768,
+              890.222482435595,
+              892.7295982705834,
+              848.7659881102505
+            ]
+          },
+          {
+            "case": "Emulator, 17-byte writes",
+            "iterations": 3506,
+            "samples": [
+              2954.4235596120902,
+              2968.67256132346,
+              2994.2005134056003,
+              2988.6026811180886,
+              2965.1668568168984,
+              3097.000285225318,
+              2923.6309184255383,
+              3026.9181403308735,
+              3121.6602966343294,
+              2917.6055333713825,
+              3028.118368511121,
+              2939.639189960069
+            ]
+          },
+          {
+            "case": "Emulator, 128-line burst",
+            "iterations": 1008,
+            "samples": [
+              9330.646825396856,
+              9648.147817460407,
+              9024.181547619015,
+              9497.35515873009,
+              9315.80654761899,
+              8837.259920634928,
+              9298.859126984113,
+              8703.704365079455,
+              9465.318452381016,
+              8935.226190476194,
+              9049.97519841262,
+              9010.210317460256
+            ]
+          }
+        ],
+        "checksum": 40416
+      },
+      "vpm": {
+        "pid": 27472,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "ADB failure, no final LF",
+            "iterations": 5551,
+            "samples": [
+              794.136191677177,
+              793.1603314718095,
+              775.4833363357961,
+              797.1161952801291,
+              788.6566384435254,
+              805.7106827598624,
+              816.354530715183,
+              784.8284993694831,
+              796.8384074941446,
+              778.4782921996056,
+              793.9410916951877,
+              847.4148802017668
+            ]
+          },
+          {
+            "case": "Emulator, 17-byte writes",
+            "iterations": 3506,
+            "samples": [
+              2410.558185966912,
+              2183.1383342840722,
+              2247.8725042783913,
+              2331.0992584141377,
+              2264.594124358255,
+              2257.1662863662364,
+              2369.758984597836,
+              2245.6976611523,
+              2311.834284084417,
+              2265.116942384473,
+              2303.2418710781585,
+              2437.203080433521
+            ]
+          },
+          {
+            "case": "Emulator, 128-line burst",
+            "iterations": 1008,
+            "samples": [
+              7579.90277777776,
+              8409.970238095151,
+              7185.887896825411,
+              7434.316468253956,
+              8130.332341269855,
+              8034.76388888883,
+              7822.5446428571595,
+              8217.303571428594,
+              7568.865079365071,
+              7615.245039682616,
+              8850.446428571415,
+              8083.788690476194
+            ]
+          }
+        ],
+        "checksum": 7392
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 27474,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "ADB failure, no final LF",
+            "iterations": 14349,
+            "samples": [
+              879.0769391595238,
+              810.0797268102318,
+              814.3453202313739,
+              832.9384626106342,
+              831.7217227681364,
+              823.5417102237054,
+              840.7118962993942,
+              818.5326503589082,
+              820.1442609241078,
+              834.9769321903972,
+              870.0722698445886,
+              898.9767231165915
+            ]
+          },
+          {
+            "case": "Emulator, 17-byte writes",
+            "iterations": 5254,
+            "samples": [
+              2273.077655119896,
+              2267.2647506661515,
+              2286.710125618571,
+              2218.523981728202,
+              2284.4499429006573,
+              2246.5104682147,
+              2311.3818043395304,
+              2202.385420631896,
+              2313.689569851537,
+              2244.7342976779496,
+              2330.414921964223,
+              2245.915873620092
+            ]
+          },
+          {
+            "case": "Emulator, 128-line burst",
+            "iterations": 1160,
+            "samples": [
+              7281.573275862005,
+              8123.275862068967,
+              7659.555172413798,
+              8366.487068965575,
+              7465.661206896553,
+              8020.618103448237,
+              8291.918103448234,
+              7721.300000000042,
+              8285.560344827622,
+              7425.359482758643,
+              7764.58275862073,
+              8426.760344827573
+            ]
+          }
+        ],
+        "checksum": 49952
+      },
+      "upstream": {
+        "pid": 27547,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "ADB failure, no final LF",
+            "iterations": 14349,
+            "samples": [
+              874.3960554742486,
+              894.3103352149975,
+              898.0183984946677,
+              867.5024043487346,
+              887.4950867656283,
+              884.0715032406438,
+              893.4361976444336,
+              899.749111436334,
+              880.8076521011922,
+              904.8133667851404,
+              890.2130462053137,
+              897.9894069273109
+            ]
+          },
+          {
+            "case": "Emulator, 17-byte writes",
+            "iterations": 5254,
+            "samples": [
+              3080.9383326988864,
+              2914.573087171683,
+              2958.8250856490254,
+              2999.6431290445407,
+              2988.929006471266,
+              3019.3108108107954,
+              2979.8486867149004,
+              3014.4097830224628,
+              2942.0521507422895,
+              3049.2084126379864,
+              2983.8854206318947,
+              3083.7219261514983
+            ]
+          },
+          {
+            "case": "Emulator, 128-line burst",
+            "iterations": 1160,
+            "samples": [
+              9764.512068965583,
+              8806.86120689655,
+              8854.166379310378,
+              9297.378448275826,
+              8531.537931034547,
+              9163.469827586236,
+              9531.142241379366,
+              8536.566379310358,
+              8614.475862068974,
+              9957.183620689577,
+              9299.28189655188,
+              9938.326724138027
+            ]
+          }
+        ],
+        "checksum": 5408
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 27548,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "ADB failure, no final LF",
+            "iterations": 4946,
+            "samples": [
+              879.094217549532,
+              872.3463404771546,
+              907.0291144359072,
+              900.9975737970074,
+              896.3303679741178,
+              885.3701981399113,
+              896.6589162959979,
+              888.066114031538,
+              900.0622725434687,
+              923.1027092600068,
+              928.7472705216321,
+              905.8162151233308
+            ]
+          },
+          {
+            "case": "Emulator, 17-byte writes",
+            "iterations": 3249,
+            "samples": [
+              2999.9873807325343,
+              2876.3207140658683,
+              2982.7894736842254,
+              2860.5724838411766,
+              2919.7830101569743,
+              3009.5669436749713,
+              2918.0132348414995,
+              2973.9405971068163,
+              2879.552785472448,
+              2846.7091412742434,
+              3076.562019082808,
+              2932.491843644184
+            ]
+          },
+          {
+            "case": "Emulator, 128-line burst",
+            "iterations": 1104,
+            "samples": [
+              8440.595108695712,
+              9831.483695652205,
+              9044.157608695721,
+              8795.101449275355,
+              9179.725543478247,
+              8976.562499999995,
+              9399.758152173934,
+              8836.843297101503,
+              9052.423007246378,
+              9718.636775362322,
+              9099.259963768083,
+              9166.251811594226
+            ]
+          }
+        ],
+        "checksum": 39264
+      },
+      "vpm": {
+        "pid": 27550,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "ADB failure, no final LF",
+            "iterations": 4946,
+            "samples": [
+              833.771330367978,
+              821.5897695107145,
+              829.7531338455324,
+              751.5501415285057,
+              809.6947027901338,
+              778.3057015770331,
+              830.3174282248292,
+              797.0329559239741,
+              826.5938131823707,
+              753.9342903356254,
+              811.0426607359472,
+              826.3075212292761
+            ]
+          },
+          {
+            "case": "Emulator, 17-byte writes",
+            "iterations": 3249,
+            "samples": [
+              2236.457371498927,
+              2350.543551862107,
+              2246.9350569405838,
+              2251.24376731301,
+              2203.1779008925773,
+              2267.813173284076,
+              2242.549092028302,
+              2408.1000307787167,
+              2242.638658048617,
+              2237.547553093258,
+              2242.164358264093,
+              2220.3884272083737
+            ]
+          },
+          {
+            "case": "Emulator, 128-line burst",
+            "iterations": 1104,
+            "samples": [
+              8151.381340579651,
+              6985.846920289914,
+              7429.91394927527,
+              8541.213768116011,
+              7772.040760869562,
+              8043.0625000000155,
+              7281.099637681126,
+              8268.267210144893,
+              7437.915760869557,
+              7822.463768115912,
+              8310.160326086909,
+              8029.022644927575
+            ]
+          }
+        ],
+        "checksum": 7712
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 27551,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "ADB failure, no final LF",
+            "iterations": 11828,
+            "samples": [
+              812.570510652689,
+              811.2071356104152,
+              790.2188873858644,
+              811.6404294893484,
+              788.2249746364562,
+              822.2931180250245,
+              779.421711193777,
+              772.6651166723005,
+              825.6362022319919,
+              790.0180081163346,
+              811.1438112952346,
+              769.4312647954026
+            ]
+          },
+          {
+            "case": "Emulator, 17-byte writes",
+            "iterations": 4338,
+            "samples": [
+              2271.3135085292633,
+              2275.117104656526,
+              2163.8139695712266,
+              2230.665053019812,
+              2342.2660212079318,
+              2242.440756108808,
+              2245.149377593364,
+              2210.331258644548,
+              2274.3967266021073,
+              2304.796911018897,
+              2334.514753342549,
+              2307.7070078376983
+            ]
+          },
+          {
+            "case": "Emulator, 128-line burst",
+            "iterations": 1258,
+            "samples": [
+              7806.571542130331,
+              7600.9872813990605,
+              7983.339427662971,
+              7850.457074721742,
+              7895.403020667806,
+              7403.41812400634,
+              7727.9737678855745,
+              8079.8553259141245,
+              7265.401430842576,
+              8121.952305246389,
+              7218.965023847375,
+              7307.366454689916
+            ]
+          }
+        ],
+        "checksum": 39712
+      },
+      "upstream": {
+        "pid": 27552,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "ADB failure, no final LF",
+            "iterations": 11828,
+            "samples": [
+              867.1971592830564,
+              879.9283057152519,
+              903.5339871491362,
+              884.6628339533322,
+              886.5861515049027,
+              931.9305884342239,
+              952.8308251606358,
+              993.9444538383489,
+              906.1337504227278,
+              944.5947751099079,
+              967.1119377747734,
+              951.8938112952329
+            ]
+          },
+          {
+            "case": "Emulator, 17-byte writes",
+            "iterations": 4338,
+            "samples": [
+              3166.8971876440887,
+              3174.7540341170934,
+              3166.282618718322,
+              3146.0253573075215,
+              3155.8418626095117,
+              3266.3093591516904,
+              3155.9762563393165,
+              3220.483633010606,
+              3102.725910557852,
+              3164.726602120809,
+              3293.309128630684,
+              3194.963116643606
+            ]
+          },
+          {
+            "case": "Emulator, 128-line burst",
+            "iterations": 1258,
+            "samples": [
+              9565.546899841105,
+              9099.065977742479,
+              8607.511923688415,
+              9353.802066772621,
+              9393.647853736038,
+              9233.174085850529,
+              9212.275039745678,
+              9144.806836248054,
+              10034.810015898238,
+              10359.930047694732,
+              9200.880763115956,
+              9291.567567567505
+            ]
+          }
+        ],
+        "checksum": 5536
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 27560,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "ADB failure, no final LF",
+            "iterations": 13556,
+            "samples": [
+              890.8048096783712,
+              924.9686485689008,
+              899.9305842431389,
+              912.8461197993502,
+              938.437444673944,
+              899.1344791974041,
+              904.153806432576,
+              898.1570522277945,
+              906.0502360578348,
+              876.272499262321,
+              907.0092210091462,
+              902.4325022130397
+            ]
+          },
+          {
+            "case": "Emulator, 17-byte writes",
+            "iterations": 3328,
+            "samples": [
+              2893.6424278846166,
+              2899.8022836538385,
+              3010.629507211563,
+              2893.229266826942,
+              3026.9053485576856,
+              2835.5492788461397,
+              3070.92608173078,
+              2921.9501201923026,
+              2978.665865384619,
+              3013.183593749998,
+              2988.093449519242,
+              2999.762319711535
+            ]
+          },
+          {
+            "case": "Emulator, 128-line burst",
+            "iterations": 1186,
+            "samples": [
+              9068.261382799314,
+              8569.421585160171,
+              9554.806070826302,
+              9200.147554806088,
+              8701.83389544689,
+              10177.662731871811,
+              9176.397976391205,
+              8606.695615514327,
+              9467.257166947711,
+              9139.685497470458,
+              9918.493254637428,
+              8789.94519392921
+            ]
+          }
+        ],
+        "checksum": 36576
+      },
+      "vpm": {
+        "pid": 27561,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "ADB failure, no final LF",
+            "iterations": 13556,
+            "samples": [
+              876.6413396282084,
+              887.3869135438179,
+              902.6291678961345,
+              899.2481557981695,
+              916.7311891413402,
+              883.1144880495716,
+              913.7589997049265,
+              893.7924166420758,
+              905.844275597522,
+              899.1406019474792,
+              951.0641044555923,
+              899.5985541457646
+            ]
+          },
+          {
+            "case": "Emulator, 17-byte writes",
+            "iterations": 3328,
+            "samples": [
+              3094.676382211537,
+              2890.424579326918,
+              3050.0300480769124,
+              2929.036358173047,
+              3090.444711538486,
+              2951.409855769215,
+              3039.1376201922985,
+              3033.8416466346202,
+              3006.410156250019,
+              2959.3097956731,
+              3009.715444711548,
+              3136.993990384593
+            ]
+          },
+          {
+            "case": "Emulator, 128-line burst",
+            "iterations": 1186,
+            "samples": [
+              9223.861720067414,
+              9893.057335581774,
+              9013.174536256305,
+              9768.971332209117,
+              10644.32209106235,
+              9680.930016863407,
+              9515.914839797668,
+              9428.928330522707,
+              9534.253794266468,
+              9477.831365935954,
+              9428.189713322077,
+              9125.034569983094
+            ]
+          }
+        ],
+        "checksum": 5728
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 27579,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "ADB failure, no final LF",
+            "iterations": 13173,
+            "samples": [
+              890.8720868443023,
+              963.8370151066563,
+              966.3579290973972,
+              872.5612996280266,
+              894.2533971001313,
+              875.4017308130287,
+              874.620435739769,
+              890.7645942458092,
+              912.2416306080652,
+              878.169361572915,
+              916.5401199423051,
+              904.4572990207255
+            ]
+          },
+          {
+            "case": "Emulator, 17-byte writes",
+            "iterations": 3150,
+            "samples": [
+              2905.436507936494,
+              3007.182539682538,
+              2920.1984126984103,
+              2889.9339682539717,
+              2962.235238095211,
+              3064.5104761904963,
+              2985.846666666648,
+              2997.341269841284,
+              3085.3044444444777,
+              2867.5266666666885,
+              2926.7063492063735,
+              2951.8517460317325
+            ]
+          },
+          {
+            "case": "Emulator, 128-line burst",
+            "iterations": 1123,
+            "samples": [
+              9258.608192341957,
+              9364.870881567233,
+              9198.241317898455,
+              8983.303650935011,
+              9374.14692787174,
+              8847.691896705279,
+              9943.046304541362,
+              9258.830810329435,
+              9170.006233303637,
+              9631.529830810294,
+              8729.519145146971,
+              9266.770258236927
+            ]
+          }
+        ],
+        "checksum": 37664
+      },
+      "upstream": {
+        "pid": 27580,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "ADB failure, no final LF",
+            "iterations": 13173,
+            "samples": [
+              883.027784103849,
+              871.6914142564352,
+              870.8090032642532,
+              937.6565702573453,
+              884.4606391862151,
+              880.4594245805827,
+              894.8606999164967,
+              858.666059363852,
+              894.9144462157432,
+              956.4797692249314,
+              876.4645107416713,
+              879.3934563121535
+            ]
+          },
+          {
+            "case": "Emulator, 17-byte writes",
+            "iterations": 3150,
+            "samples": [
+              3134.6428571428364,
+              2897.301587301576,
+              2982.0901587301687,
+              3080.5555555555597,
+              2907.486666666674,
+              2880.383492063499,
+              3108.690476190474,
+              2964.3517460317526,
+              2955.304126984131,
+              3019.8149206349294,
+              2912.4076190476167,
+              2886.7063492063453
+            ]
+          },
+          {
+            "case": "Emulator, 128-line burst",
+            "iterations": 1123,
+            "samples": [
+              8876.150489759622,
+              8685.700801424779,
+              9423.048085485318,
+              9034.951024042752,
+              8799.049866429245,
+              9268.254674977798,
+              10166.258236865513,
+              9438.557435440815,
+              8681.174532502238,
+              9739.90828138911,
+              9465.754229741766,
+              9800.089047194999
+            ]
+          }
+        ],
+        "checksum": 5920
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "ADB failure, no final LF",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 891.4760403530893,
+          "vpmNs": 794.0386416861822,
+          "changePct": -10.929895393297917
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 891.8246219248737,
+          "vpmNs": 832.3300926893853,
+          "changePct": -6.671101893002018
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 898.3605944197333,
+          "vpmNs": 816.3162151233308,
+          "changePct": -9.132677880800898
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 919.0321694284758,
+          "vpmNs": 800.6813493405496,
+          "changePct": -12.877766853528726
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 903.2931543228078,
+          "vpmNs": 899.423354971967,
+          "changePct": -0.4284101271355256
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 881.7436043422158,
+          "vpmNs": 892.5627419722168,
+          "changePct": 1.2270162864489453
+        }
+      ]
+    },
+    {
+      "case": "Emulator, 17-byte writes",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 2978.6376212207742,
+          "vpmNs": 2284.179406731316,
+          "changePct": -23.314625771927222
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 2994.2860677579033,
+          "vpmNs": 2270.1712028930237,
+          "changePct": -24.1832225939284
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 2926.137426900579,
+          "vpmNs": 2242.5938750384594,
+          "changePct": -23.359926488009908
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 3166.589903181205,
+          "vpmNs": 2272.8551175656853,
+          "changePct": -28.223887934388348
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 2983.37965745193,
+          "vpmNs": 3021.7785456730844,
+          "changePct": 1.2870935861361454
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 2959.8279365079416,
+          "vpmNs": 2957.0434920634716,
+          "changePct": -0.09407453758123463
+        }
+      ]
+    },
+    {
+      "case": "Emulator, 128-line burst",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 9174.417162698366,
+          "vpmNs": 7928.654265872994,
+          "changePct": -13.578659818200045
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 9230.42413793103,
+          "vpmNs": 7892.600431034483,
+          "changePct": -14.49363200331134
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 9075.84148550723,
+          "vpmNs": 7925.743206521744,
+          "changePct": -12.672084244992842
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 9262.370826709017,
+          "vpmNs": 7767.272655007953,
+          "changePct": -16.141635869185798
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 9158.04173693083,
+          "vpmNs": 9496.873102866812,
+          "changePct": 3.6998233429053506
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 9345.651380231557,
+          "vpmNs": 9258.719501335696,
+          "changePct": -0.9301853381749714
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "ADB failure, no final LF",
+      "upstream_ns": 895,
+      "vpm_ns": 808,
+      "change_pct": -10,
+      "upstream_first_pct": -10,
+      "vpm_first_pct": -9.8,
+      "process_range_pct": "-10.9, -6.7, -9.1, -12.9",
+      "control_max_abs_pct": 1.2,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Emulator, 17-byte writes",
+      "upstream_ns": 2986,
+      "vpm_ns": 2272,
+      "change_pct": -23.8,
+      "upstream_first_pct": -23.3,
+      "vpm_first_pct": -26.2,
+      "process_range_pct": "-23.3, -24.2, -23.4, -28.2",
+      "control_max_abs_pct": 1.3,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Emulator, 128-line burst",
+      "upstream_ns": 9202,
+      "vpm_ns": 7909,
+      "change_pct": -14,
+      "upstream_first_pct": -13.1,
+      "vpm_first_pct": -15.3,
+      "process_range_pct": "-13.6, -14.5, -12.7, -16.1",
+      "control_max_abs_pct": 3.7,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

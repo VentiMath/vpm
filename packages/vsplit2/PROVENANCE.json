@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "split2",
+    "version": "4.2.0",
+    "repository": "https://github.com/mcollina/split2",
+    "checked": "2026-12-27",
+    "npmIntegrity": "sha512-UcjcJOWknrNkF6PLX83qcHM6KHgVKNkV62Y8a5uYDVv9ydGQVwAHMKqHdJje1VTWpljG0WYpCDhrCdAOYH4TWg=="
+  },
+  "caller": {
+    "revision": "9ff9f8ff11f7857de43d5351ed34a1cd88f9527c",
+    "scope": "native-run 2.0.3 splits ADB and Android emulator process output for Capacitor 8.2.0"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "UTF-8 line splitting for Android emulator and ADB output. See README for limits."
+  },
+  "changes": [
+    "Frame UTF-8 lines across chunks, including CRLF and unterminated final lines.",
+    "Apply the optional line limit to complete lines as well as unfinished input."
+  ],
+  "references": [
+    "https://github.com/mcollina/split2"
+  ]
+}
