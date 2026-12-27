@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "yargs-parser",
+    "version": "21.1.1",
+    "repository": "https://github.com/yargs/yargs-parser",
+    "checked": "2026-12-26",
+    "npmIntegrity": "sha512-tVpsJW7DdjecAiFpbIB1e3qxIQsE6NoPc5/eTdrbbIC4h0LVsWhnoa3g+m2HclBIujHzsxZ4VJVA+GUuc2/LBw=="
+  },
+  "caller": {
+    "revision": "6068916f3d542d445c3d928a028e7fc00e28fea9",
+    "scope": "MSW 2.7.5 CLI via yargs 17.7.2"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Argument parsing for yargs and the MSW setup command. See README for limits."
+  },
+  "changes": [
+    "Keep command discovery and typed parsing independent.",
+    "Accept repeated directory options and normalize the final value."
+  ],
+  "references": [
+    "https://github.com/yargs/yargs-parser"
+  ]
+}

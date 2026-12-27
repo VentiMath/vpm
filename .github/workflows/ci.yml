@@ -604,6 +604,13 @@ jobs:
           TERM=dumb node scripts/terminal-layout-conformance/backspace.cjs
           TERM=xterm-256color node scripts/terminal-layout-conformance/backspace.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vinquirer-confirm scripts/terminal-layout-conformance/confirm.cjs
+      - name: MSW command arguments under yargs on node
+        run: |
+          npm --prefix scripts/terminal-layout-conformance/args ci --ignore-scripts --no-audit --no-fund
+          node scripts/terminal-layout-conformance/prepare-command.cjs
+          node --test packages/vyargs-parser/test/*.test.cjs
+          node scripts/terminal-layout-conformance/parser.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vyargs-parser scripts/terminal-layout-conformance/parser.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2572,6 +2579,12 @@ jobs:
           bun scripts/terminal-layout-conformance/confirm.cjs
           TERM=dumb bun scripts/terminal-layout-conformance/backspace.cjs
           TERM=xterm-256color bun scripts/terminal-layout-conformance/backspace.cjs
+      - name: MSW command arguments under yargs on bun
+        run: |
+          npm --prefix scripts/terminal-layout-conformance/args ci --ignore-scripts --no-audit --no-fund
+          node scripts/terminal-layout-conformance/prepare-command.cjs
+          bun test packages/vyargs-parser/test/*.test.cjs
+          bun scripts/terminal-layout-conformance/parser.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

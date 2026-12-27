@@ -225,3 +225,26 @@ After installing the [prompt controls](#inquirer), repeat with either runtime.
 TERM=dumb node scripts/terminal-layout-conformance/backspace.cjs
 TERM=xterm-256color node scripts/terminal-layout-conformance/backspace.cjs
 ```
+
+## MSW commands
+
+The fixture pins yargs 17.7.2, yargs-parser 21.1.1 and cliui 8.0.1.
+Preparation verifies the MSW 2.7.5 tarball against the application's
+SHA-512 digest and extracts its CLI registration into the ignored fixture
+directory. Run the original registration and yargs command builder with
+an initializer that records the arguments and performs no writes.
+
+```sh
+npm --prefix scripts/terminal-layout-conformance ci --ignore-scripts
+npm --prefix scripts/terminal-layout-conformance/args ci --ignore-scripts
+node scripts/terminal-layout-conformance/prepare-command.cjs
+node scripts/terminal-layout-conformance/parser.cjs
+bun scripts/terminal-layout-conformance/parser.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vyargs-parser scripts/terminal-layout-conformance/parser.cjs
+```
+
+The parser comparison covers 300 command invocations, with 597 passes
+through discovery and typed parsing. Observe the parsed values, metadata,
+help, errors and the initializer arguments. Repeating `--cwd` is checked
+separately. The control throws while redefining a normalized property.
+VPM returns the last normalized path.
