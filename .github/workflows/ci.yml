@@ -646,6 +646,12 @@ jobs:
           node scripts/msw-conformance/interceptors.cjs
           node scripts/msw-conformance/interceptors.cjs --chrome
           node scripts/testing-library-conformance/leaf-archives.cjs vmswjs-interceptors scripts/msw-conformance/interceptors.cjs
+      - name: Development mock API and service worker on node
+        run: |
+          node --test packages/vmsw/test/*.test.cjs
+          node scripts/msw-conformance/handlers.cjs
+          node scripts/msw-conformance/handlers.cjs --chrome
+          node scripts/testing-library-conformance/leaf-archives.cjs vmsw scripts/msw-conformance/handlers.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2647,6 +2653,10 @@ jobs:
           npm --prefix scripts/msw-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vmswjs-interceptors/test/*.test.cjs
           bun scripts/msw-conformance/interceptors.cjs
+      - name: Development mock API and service worker on bun
+        run: |
+          bun test packages/vmsw/test/*.test.cjs
+          bun scripts/msw-conformance/handlers.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

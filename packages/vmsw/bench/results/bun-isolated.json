@@ -1,0 +1,1328 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-27T08:53:15.373Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/msw-conformance/package-lock.json": "5aaaf1e627eca1576934d956404f393d02d5714f613e093a6fb43cce4c18d620",
+    "../vmswjs-interceptors/index.cjs": "ac65eee5a2d7f2bd51c2e92254e8327bc971d14a1f9f733639310e2c5c8c4095",
+    "../vstatuses/codes.json": "aef573d9e4a1857fc574aa954d2d01095d711f37e1f6c042cf8feab416cebe17",
+    "../vstatuses/index.js": "1845349827aec2f8eee949e1c693d14864477eec02fbe2039ed32412c8065754",
+    "PROVENANCE.json": "734833ad30f30c93bfcb6c8f3e0d277d8c5937e15e893214d498de2afd583cf8",
+    "bench/compare.cjs": "cb107b577be7a96f1d493afa834b68dd864bee2691412fabc4e1beffb6e7581d",
+    "browser.cjs": "5cec8406a921b771e1046990d9b0ee8b9694d605f3f86c2d89bfcac502651517",
+    "index.cjs": "bdfbd629fc0ff8bead15834caa02caafe41f76da1340b0955a59c3e809b88b55",
+    "mockServiceWorker.js": "3da1d3bd1cc591bbbe5a2f37b7b7f1e1a0678421b9396be09a85a9bd8c13d354",
+    "package.json": "37e0dd42bdd4c088c21ecb17a87fcaf5d46346d6e78230ae8f9ef0bd21630580",
+    "routes.cjs": "7d255bf6cc08d26fc3cc995ec0f3cd15e85a737a154065ff95538e1c0aee9075"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 41053,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read a named record with query",
+            "iterations": 914,
+            "samples": [
+              11440.828227571154,
+              11090.217724288843,
+              11117.341356673956,
+              10786.33260393877,
+              10098.605032822743,
+              10749.908096280107,
+              10918.536105032803,
+              11513.221006564532,
+              10925.009846827124,
+              10284.55470459518,
+              10453.911378555778,
+              11045.131291028469
+            ]
+          },
+          {
+            "case": "Update a named record with JSON",
+            "iterations": 941,
+            "samples": [
+              11808.093517534498,
+              11366.896918172117,
+              11375.044633368807,
+              10991.764080765155,
+              11129.162592986158,
+              10300.478214665178,
+              11086.875664186973,
+              11043.216790648228,
+              11087.274176408097,
+              10558.802337938365,
+              11160.777895855485,
+              10803.312433581334
+            ]
+          },
+          {
+            "case": "Create JSON response with custom header",
+            "iterations": 11522,
+            "samples": [
+              961.7253948967208,
+              963.3128797083834,
+              956.1202048255551,
+              993.6968408262481,
+              925.6386044089575,
+              1006.1874674535687,
+              953.6827807672289,
+              994.4996528380475,
+              932.7120291616051,
+              1011.4346467627101,
+              1011.2972574206032,
+              948.6381704565073
+            ]
+          }
+        ],
+        "checksum": 10656
+      },
+      "vpm": {
+        "pid": 41060,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read a named record with query",
+            "iterations": 914,
+            "samples": [
+              2147.7024070021816,
+              5505.3336980306185,
+              2049.781181619264,
+              2588.666301969361,
+              1934.673960612694,
+              1909.8282275711274,
+              2208.1509846827075,
+              3114.8796498906,
+              4836.980306345725,
+              1996.3074398249425,
+              3022.4737417943093,
+              2353.3457330415786
+            ]
+          },
+          {
+            "case": "Update a named record with JSON",
+            "iterations": 941,
+            "samples": [
+              3454.878852284789,
+              2578.8607863974094,
+              2344.0488841658057,
+              3056.2348565355564,
+              2776.080765143491,
+              2498.2284803400275,
+              2270.146652497355,
+              3244.332624867141,
+              3681.4112646121594,
+              3274.53028692877,
+              3280.9064824654633,
+              3603.8352816153065
+            ]
+          },
+          {
+            "case": "Create JSON response with custom header",
+            "iterations": 11522,
+            "samples": [
+              770.6995313313657,
+              688.2450095469583,
+              717.7573337962243,
+              720.2670543308419,
+              706.604756118725,
+              683.315917375453,
+              701.4732685297752,
+              700.0123242492568,
+              717.500520742932,
+              741.8814441937159,
+              818.5102412775573,
+              718.0068564485332
+            ]
+          }
+        ],
+        "checksum": 9376
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 41097,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read a named record with query",
+            "iterations": 5380,
+            "samples": [
+              2019.5013011152398,
+              2209.0613382899624,
+              1955.661338289962,
+              2032.6284386617049,
+              2310.7342007434986,
+              2118.076208178434,
+              2070.322118959106,
+              1924.4888475836415,
+              2026.5799256505506,
+              2050.0542750929367,
+              2022.041449814125,
+              2065.9927509293716
+            ]
+          },
+          {
+            "case": "Update a named record with JSON",
+            "iterations": 3616,
+            "samples": [
+              2411.239491150427,
+              3019.18556415929,
+              2314.527931415956,
+              2660.8014380530867,
+              2370.4139933628308,
+              2325.4745575221173,
+              2363.903484513268,
+              2323.734789823025,
+              2305.424778761058,
+              2369.2961836283102,
+              2277.090154867265,
+              2337.9424778760927
+            ]
+          },
+          {
+            "case": "Create JSON response with custom header",
+            "iterations": 14696,
+            "samples": [
+              766.4727136635838,
+              673.2274088187309,
+              694.4944882961325,
+              748.7127789874759,
+              747.9614180729509,
+              714.1399020141538,
+              718.0780484485555,
+              785.6049265106158,
+              806.0299401197605,
+              723.9611458900357,
+              696.6039738704426,
+              681.6452776265672
+            ]
+          }
+        ],
+        "checksum": 10144
+      },
+      "upstream": {
+        "pid": 41142,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read a named record with query",
+            "iterations": 5380,
+            "samples": [
+              11773.977695167276,
+              11030.134758364313,
+              10880.878252788107,
+              10667.100371747214,
+              11327.679739776944,
+              11402.214869888483,
+              11179.701115241636,
+              11473.822676579919,
+              11392.092565055777,
+              10701.424907063198,
+              10475.758921933115,
+              10929.2596654275
+            ]
+          },
+          {
+            "case": "Update a named record with JSON",
+            "iterations": 3616,
+            "samples": [
+              11200.509402654894,
+              11777.19386061946,
+              12307.072732300892,
+              12414.68473451326,
+              11558.040652654823,
+              15253.825497787606,
+              15042.657632743316,
+              15042.957134955735,
+              13870.298672566363,
+              12464.843750000018,
+              14814.88523230084,
+              28325.244192477843
+            ]
+          },
+          {
+            "case": "Create JSON response with custom header",
+            "iterations": 14696,
+            "samples": [
+              952.6799129014623,
+              966.0338867719316,
+              970.7602068590262,
+              941.6224142623909,
+              979.3736390854657,
+              1028.7436717473927,
+              1172.589480130651,
+              1018.4829205225756,
+              997.6240473598233,
+              1118.9439303211732,
+              1056.3362139357637,
+              1004.1961758301481
+            ]
+          }
+        ],
+        "checksum": 4192
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 41240,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read a named record with query",
+            "iterations": 106,
+            "samples": [
+              245300.70754716967,
+              14654.877358490796,
+              15001.179245283023,
+              14890.726415094356,
+              15086.867924528076,
+              56579.79245283014,
+              32607.31132075453,
+              13722.481132075602,
+              12953.226415094323,
+              13177.28301886797,
+              16542.8490566036,
+              14879.330188679076
+            ]
+          },
+          {
+            "case": "Update a named record with JSON",
+            "iterations": 807,
+            "samples": [
+              13254.698884758393,
+              13179.936802973987,
+              16476.81660470878,
+              11549.10161090468,
+              11313.35192069389,
+              11325.27881040892,
+              13304.265179677801,
+              11605.587360594842,
+              14052.147459727306,
+              11231.412639405238,
+              46277.88104089226,
+              15498.501858736072
+            ]
+          },
+          {
+            "case": "Create JSON response with custom header",
+            "iterations": 10945,
+            "samples": [
+              1033.0287802649636,
+              1021.619460941074,
+              1041.087985381456,
+              1010.6136135221524,
+              996.4444038373655,
+              952.3526724531741,
+              952.0823206943771,
+              925.9973503883053,
+              982.4463225216906,
+              945.7780721790771,
+              1206.3917770671592,
+              978.7345820009173
+            ]
+          }
+        ],
+        "checksum": 5536
+      },
+      "vpm": {
+        "pid": 41314,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read a named record with query",
+            "iterations": 106,
+            "samples": [
+              1984.6698113207462,
+              1823.4999999998859,
+              1870.679245283106,
+              1764.5471698112362,
+              1933.9622641507933,
+              1818.7924528301621,
+              1915.8773584907622,
+              1849.4433962264916,
+              1814.8584905660227,
+              1869.886792452773,
+              1935.1415094340523,
+              1889.5471698112299
+            ]
+          },
+          {
+            "case": "Update a named record with JSON",
+            "iterations": 807,
+            "samples": [
+              2248.348203221799,
+              2166.511771995056,
+              2406.236679058208,
+              2121.4894671623256,
+              2486.6270136307353,
+              2045.7459727385285,
+              2058.1375464684515,
+              2088.496902106604,
+              2609.7695167286365,
+              2295.5390334572744,
+              2144.8785625774185,
+              2267.8649318462953
+            ]
+          },
+          {
+            "case": "Create JSON response with custom header",
+            "iterations": 10945,
+            "samples": [
+              799.2386477843744,
+              688.765737779809,
+              687.8787574234881,
+              907.2064869803505,
+              1214.9307446322518,
+              1530.4972133394172,
+              907.933576975785,
+              992.2338967565111,
+              810.2672453174979,
+              721.2349931475652,
+              774.9619004111432,
+              828.1787117405254
+            ]
+          }
+        ],
+        "checksum": 50784
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 41337,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read a named record with query",
+            "iterations": 4540,
+            "samples": [
+              2146.283039647576,
+              2144.2546255506604,
+              2098.3572687224682,
+              2482.1953744493353,
+              2408.397577092516,
+              2945.521365638774,
+              2062.4174008810614,
+              2076.037004405286,
+              2259.049118942729,
+              2086.4354625550677,
+              2162.545814977981,
+              2987.582599118943
+            ]
+          },
+          {
+            "case": "Update a named record with JSON",
+            "iterations": 2949,
+            "samples": [
+              2268.169888097637,
+              2232.338758901323,
+              2468.195320447588,
+              2340.383519837234,
+              2053.6480162766934,
+              2545.905391658194,
+              2283.174974567677,
+              3532.906748050187,
+              4016.177687351642,
+              3149.4716853170844,
+              2500.748728382521,
+              2785.63377416077
+            ]
+          },
+          {
+            "case": "Create JSON response with custom header",
+            "iterations": 15963,
+            "samples": [
+              887.3775606089085,
+              707.0125916181139,
+              756.5829731253565,
+              699.7927707824348,
+              715.4226022677454,
+              739.0606402305356,
+              716.868696360337,
+              736.040656518198,
+              810.5018480235543,
+              4384.054814257971,
+              2418.1153291987785,
+              691.9855916807671
+            ]
+          }
+        ],
+        "checksum": 10080
+      },
+      "upstream": {
+        "pid": 41372,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read a named record with query",
+            "iterations": 4540,
+            "samples": [
+              10871.888766519818,
+              10574.109691629958,
+              10873.393832599131,
+              10913.720704845804,
+              11163.610572687214,
+              10828.230616740087,
+              10844.988986784148,
+              11121.062775330407,
+              10999.999999999987,
+              11460.352422907483,
+              11574.192290748897,
+              10999.027092511002
+            ]
+          },
+          {
+            "case": "Update a named record with JSON",
+            "iterations": 2949,
+            "samples": [
+              11015.669379450717,
+              10480.671414038667,
+              11491.112580535777,
+              11806.177348253645,
+              11902.46693794506,
+              10665.183112919607,
+              11773.652085452739,
+              11414.829772804414,
+              11388.71922685656,
+              11592.630383180718,
+              12178.40793489319,
+              12747.329603255288
+            ]
+          },
+          {
+            "case": "Create JSON response with custom header",
+            "iterations": 15963,
+            "samples": [
+              1023.7006201841665,
+              1082.0569441834311,
+              1085.8574202843984,
+              1916.2959969930464,
+              1941.2287164066918,
+              1278.077930213614,
+              1025.07360771784,
+              1042.2278393785675,
+              1136.9208168890518,
+              1165.8862369228839,
+              1025.8566685460223,
+              1065.3855791517892
+            ]
+          }
+        ],
+        "checksum": 4320
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 41434,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read a named record with query",
+            "iterations": 629,
+            "samples": [
+              13079.558028616826,
+              11328.696343402287,
+              11136.724960254365,
+              9845.653418124046,
+              12196.740858505524,
+              12162.62480127183,
+              11579.623211446775,
+              13281.068362480124,
+              10323.397456279845,
+              10342.674085850544,
+              12034.51192368838,
+              11891.295707472176
+            ]
+          },
+          {
+            "case": "Update a named record with JSON",
+            "iterations": 886,
+            "samples": [
+              12174.566591422086,
+              11859.339729119667,
+              12566.450338600438,
+              13272.479683972895,
+              10859.433408577834,
+              11806.104966139912,
+              11670.945823927652,
+              11402.463882618616,
+              12362.348758464994,
+              12463.741534988692,
+              13997.037246049695,
+              14472.58352144473
+            ]
+          },
+          {
+            "case": "Create JSON response with custom header",
+            "iterations": 11141,
+            "samples": [
+              1002.5094695269805,
+              960.9026119737916,
+              998.5003141549204,
+              969.8860066421272,
+              950.8983933219574,
+              922.8525267031628,
+              978.0053855129656,
+              935.3700744995998,
+              1043.63387487658,
+              930.0070011668641,
+              909.3700744995988,
+              967.5261646171627
+            ]
+          }
+        ],
+        "checksum": 9184
+      },
+      "vpm": {
+        "pid": 41437,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read a named record with query",
+            "iterations": 629,
+            "samples": [
+              11278.882352941164,
+              11415.540540540538,
+              11147.389507154212,
+              11552.72813990459,
+              9943.494435612083,
+              11106.45310015904,
+              11405.86963434028,
+              11002.120826709011,
+              10677.53100158989,
+              11073.661367249671,
+              10646.926868044491,
+              11067.170111287769
+            ]
+          },
+          {
+            "case": "Update a named record with JSON",
+            "iterations": 886,
+            "samples": [
+              13104.778781038453,
+              14711.531602708761,
+              19450.855530474088,
+              15863.007900677187,
+              13004.186230248291,
+              13735.233634311588,
+              12475.78103837471,
+              14341.04627539509,
+              13050.366817155786,
+              15070.16478555306,
+              13723.993227990939,
+              14073.693002257332
+            ]
+          },
+          {
+            "case": "Create JSON response with custom header",
+            "iterations": 11141,
+            "samples": [
+              1332.1140831164191,
+              1219.8448074679095,
+              986.5512072524823,
+              1034.3738443586744,
+              981.4461897495762,
+              970.1516021901059,
+              929.0159770218062,
+              944.7050534063442,
+              939.9439906651077,
+              935.07467911318,
+              995.758908536038,
+              996.5442958441758
+            ]
+          }
+        ],
+        "checksum": 6112
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 41438,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read a named record with query",
+            "iterations": 955,
+            "samples": [
+              10846.770680628273,
+              11136.60628272254,
+              12513.175916230372,
+              11265.750785340284,
+              12820.549738219845,
+              10585.64607329841,
+              11232.068062827238,
+              12700.000000000033,
+              12398.341361256551,
+              11347.861780104746,
+              11139.74764397907,
+              11720.026178010492
+            ]
+          },
+          {
+            "case": "Update a named record with JSON",
+            "iterations": 938,
+            "samples": [
+              12451.625799573669,
+              10738.406183368888,
+              10937.055437100222,
+              10233.03091684431,
+              11779.139658848557,
+              12850.924307036255,
+              11255.908315565031,
+              11181.236673774047,
+              13013.0149253732,
+              11180.437100213237,
+              18507.373134328358,
+              28123.17910447763
+            ]
+          },
+          {
+            "case": "Create JSON response with custom header",
+            "iterations": 9504,
+            "samples": [
+              926.2591540403952,
+              1045.9674873737379,
+              971.314709595955,
+              1129.8181818181831,
+              895.5002104377032,
+              987.8559553872095,
+              931.0729166666576,
+              949.0565025252471,
+              908.8321759259198,
+              930.9545454545482,
+              961.1566708754164,
+              949.9771675084203
+            ]
+          }
+        ],
+        "checksum": 10976
+      },
+      "upstream": {
+        "pid": 41452,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read a named record with query",
+            "iterations": 955,
+            "samples": [
+              10956.194764397907,
+              12885.252356020981,
+              10969.283769633495,
+              10048.342408376942,
+              10319.37172774871,
+              11120.069109947639,
+              10627.399999999976,
+              11108.334031413593,
+              10457.329842931968,
+              10975.04397905762,
+              10910.384293193727,
+              10793.629319371705
+            ]
+          },
+          {
+            "case": "Update a named record with JSON",
+            "iterations": 938,
+            "samples": [
+              11591.77292110869,
+              10785.53624733468,
+              11208.733475479708,
+              10778.34008528788,
+              12364.828358208952,
+              10729.166311300714,
+              10914.09061833694,
+              11793.35501066103,
+              12398.498933901867,
+              11155.517057569206,
+              11358.60874200422,
+              11053.837953091726
+            ]
+          },
+          {
+            "case": "Create JSON response with custom header",
+            "iterations": 9504,
+            "samples": [
+              945.5667087542101,
+              994.5724957912424,
+              1027.6462542087545,
+              933.7164351851768,
+              1037.9795875420878,
+              916.0968013468035,
+              1007.001473063978,
+              1014.1519360269384,
+              980.3811026936031,
+              1021.4689604377082,
+              894.9915824915915,
+              996.8477483165042
+            ]
+          }
+        ],
+        "checksum": 5856
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Read a named record with query",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 10921.772975929964,
+          "vpmNs": 2280.748358862143,
+          "changePct": -79.1174165230445
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 11104.917936802975,
+          "vpmNs": 2041.3413568773208,
+          "changePct": -81.61768174700255
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 14945.95283018869,
+          "vpmNs": 1870.2830188679395,
+          "changePct": -87.4863580788892
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 10956.373898678403,
+          "vpmNs": 2154.4144273127786,
+          "changePct": -80.33642839103317
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 11735.459459459475,
+          "vpmNs": 11090.057233704356,
+          "changePct": -5.499590603884597
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 10933.289528795816,
+          "vpmNs": 11306.806282722515,
+          "changePct": 3.4163254612707306
+        }
+      ]
+    },
+    {
+      "case": "Update a named record with JSON",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 11087.074920297535,
+          "vpmNs": 3150.2837407013485,
+          "changePct": -71.58597950002121
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 13167.57121128319,
+          "vpmNs": 2350.9229811946802,
+          "changePct": -82.14611530499874
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 13217.317843866189,
+          "vpmNs": 2207.4299876084274,
+          "changePct": -83.29895661370634
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 11541.871481858248,
+          "vpmNs": 2484.472024415055,
+          "changePct": -78.47427058670512
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 12268.45767494354,
+          "vpmNs": 13904.46331828446,
+          "changePct": 13.335055527657813
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 11182.125266524457,
+          "vpmNs": 11517.523987206794,
+          "changePct": 2.9994183814628483
+        }
+      ]
+    },
+    {
+      "case": "Create JSON response with custom header",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 962.519137302552,
+          "vpmNs": 717.6289272695782,
+          "changePct": -25.442632831101484
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1000.9101115949857,
+          "vpmNs": 721.0195971692956,
+          "changePct": -27.96360144465667
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 989.445363179528,
+          "vpmNs": 819.2229785290117,
+          "changePct": -17.20381852147107
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1083.9571822339149,
+          "vpmNs": 737.5506483743668,
+          "changePct": -31.95758462946321
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 964.2143882954772,
+          "vpmNs": 983.9986985010293,
+          "changePct": 2.051858014743635
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 995.7101220538733,
+          "vpmNs": 949.5168350168337,
+          "changePct": -4.639230436038522
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Read a named record with query",
+      "upstream_ns": 11031,
+      "vpm_ns": 2098,
+      "change_pct": -81,
+      "upstream_first_pct": -83.3,
+      "vpm_first_pct": -81,
+      "process_range_pct": "-79.1, -81.6, -87.5, -80.3",
+      "control_max_abs_pct": 5.5,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Update a named record with JSON",
+      "upstream_ns": 12355,
+      "vpm_ns": 2418,
+      "change_pct": -80.3,
+      "upstream_first_pct": -77.4,
+      "vpm_first_pct": -80.3,
+      "process_range_pct": "-71.6, -82.1, -83.3, -78.5",
+      "control_max_abs_pct": 13.3,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Create JSON response with custom header",
+      "upstream_ns": 995,
+      "vpm_ns": 729,
+      "change_pct": -26.7,
+      "upstream_first_pct": -21.3,
+      "vpm_first_pct": -30,
+      "process_range_pct": "-25.4, -28.0, -17.2, -32.0",
+      "control_max_abs_pct": 4.6,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}
