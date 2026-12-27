@@ -1,0 +1,35 @@
+{
+  "upstream": {
+    "name": "sax",
+    "version": "2.0.1",
+    "repository": "https://github.com/isaacs/sax-js",
+    "checked": "2026-12-27",
+    "npmIntegrity": "sha512-3EGFTcmUfMSr5kv7XkRjsSAGgSza416ZQltLa777RtdT3vQeOO9FIisJzqe/u9dE3/MgFUg9uG5j7T+rHnJrvA=="
+  },
+  "caller": {
+    "revision": "9ff9f8ff11f7857de43d5351ed34a1cd88f9527c",
+    "scope": "Capacitor 8.2.0 via xml2js 0.6.2 and native-run 2.0.3 via elementtree 0.1.7"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Strict SAX events for xml2js and elementtree in mobile tooling. See README for limits."
+  },
+  "changes": [
+    "Use the VPM XML engine for strict SAX callback consumers on both installed versions.",
+    "Stop on malformed XML without returning a partial end event."
+  ],
+  "references": [
+    "https://github.com/isaacs/sax-js"
+  ],
+  "additionalBaseline": {
+    "name": "sax",
+    "version": "1.5.0",
+    "npmIntegrity": "sha512-21IYA3Q5cQf089Z6tgaUTr7lDAyzoTPx5HRtbhsME8Udispad8dC/+sziTNugOEx54ilvatQ9YCzl4KQLPcRHA=="
+  },
+  "elementtreeBaseline": {
+    "name": "sax",
+    "version": "1.1.4",
+    "npmIntegrity": "sha512-5f3k2PbGGp+YtKJjOItpg3P99IMD84E4HOvcfleTb5joCHNXYLsR9yWFPOYGgaeMPDubQILTCMdsFb2OMeOjtg=="
+  }
+}

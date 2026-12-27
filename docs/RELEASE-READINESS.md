@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 27, 2026 the workspace has **423 package folders**. GitHub has
+As of December 27, 2026 the workspace has **424 package folders**. GitHub has
 **36 release families** with 78 published revisions and archives for **122 distinct
-package folders**. The other 301 folders have no published archive. Each family
+package folders**. The other 302 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -184,6 +184,7 @@ entries blurred those boundaries.
 | `vxmldom` | Unpublished. [Caller checks](../scripts/plist-conformance#xml-reader) | Property list document reading. |
 | `vxmlbuilder` | Unpublished. [Caller checks](../scripts/plist-conformance#xml-writer) | Property list and Capacitor XML output. |
 | `vplist` | Unpublished. [Caller checks](../scripts/plist-conformance#apple-property-lists) | Apple XML settings and native device messages. |
+| `vsax` | Unpublished. [Caller checks](../scripts/sax-conformance) | Strict XML callbacks for Capacitor and Android SDK metadata. |
 | `vmsw` | Unpublished. [Caller checks](../scripts/msw-conformance#worker-lifecycle) | Development mock API and service worker. |
 | `vcliui` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance#msw-commands) | MSW help layout under yargs. |
 | `vy18n` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance#command-locales) | MSW locale messages in yargs. |

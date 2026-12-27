@@ -668,6 +668,12 @@ jobs:
           node --test packages/vplist/test/*.test.cjs
           node scripts/plist-conformance/plist.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vplist scripts/plist-conformance/plist.cjs
+      - name: Strict XML callbacks for Capacitor and Android SDK metadata on node
+        run: |
+          npm --prefix scripts/sax-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vsax/test/*.test.cjs
+          node scripts/sax-conformance/callers.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vsax scripts/sax-conformance/callers.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2686,6 +2692,11 @@ jobs:
         run: |
           bun test packages/vplist/test/*.test.cjs
           bun scripts/plist-conformance/plist.cjs
+      - name: Strict XML callbacks for Capacitor and Android SDK metadata on bun
+        run: |
+          npm --prefix scripts/sax-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vsax/test/*.test.cjs
+          bun scripts/sax-conformance/callers.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs
