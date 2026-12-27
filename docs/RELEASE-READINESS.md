@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 26, 2026 the workspace has **413 package folders**. GitHub has
+As of December 26, 2026 the workspace has **414 package folders**. GitHub has
 **36 release families** with 78 published revisions and archives for **122 distinct
-package folders**. The other 291 folders have no published archive. Each family
+package folders**. The other 292 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -179,6 +179,7 @@ entries blurred those boundaries.
 | `vinquirer-core` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance) | Inquirer prompt engine for MSW setup. |
 | `vinquirer-confirm` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance) | Worker directory confirmation for MSW setup. |
 | `vyargs-parser` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance#msw-commands) | MSW command arguments under yargs. |
+| `vcliui` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance#msw-commands) | MSW help layout under yargs. |
 | `vfast-string-width` | [Published with vwrap-ansi](INSTALLATION.md#terminal-layout). [Astryx CLI column counts](../scripts/cli-width-conformance) | Terminal column measurement for Astryx CLI labels and menus through vfast-string-truncated-width. |
 | `vfast-wrap-ansi` | [Published with vwrap-ansi](INSTALLATION.md#terminal-layout). [Astryx CLI ANSI wrapping](../scripts/cli-width-conformance) | Word and grapheme wrapping for styled Astryx CLI prompts through vfast-string-width. |
 | `vclack-core` | Unpublished. [Astryx CLI input and redraws](../scripts/cli-width-conformance) | Interactive input and terminal redraws for Astryx setup through vfast-wrap-ansi. |

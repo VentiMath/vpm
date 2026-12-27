@@ -611,6 +611,11 @@ jobs:
           node --test packages/vyargs-parser/test/*.test.cjs
           node scripts/terminal-layout-conformance/parser.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vyargs-parser scripts/terminal-layout-conformance/parser.cjs
+      - name: MSW help layout under yargs on node
+        run: |
+          node --test packages/vcliui/test/*.test.cjs
+          node scripts/terminal-layout-conformance/cliui.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vcliui scripts/terminal-layout-conformance/cliui.cjs vyargs-parser
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2585,6 +2590,10 @@ jobs:
           node scripts/terminal-layout-conformance/prepare-command.cjs
           bun test packages/vyargs-parser/test/*.test.cjs
           bun scripts/terminal-layout-conformance/parser.cjs
+      - name: MSW help layout under yargs on bun
+        run: |
+          bun test packages/vcliui/test/*.test.cjs
+          bun scripts/terminal-layout-conformance/cliui.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

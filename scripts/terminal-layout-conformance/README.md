@@ -248,3 +248,19 @@ through discovery and typed parsing. Observe the parsed values, metadata,
 help, errors and the initializer arguments. Repeating `--cwd` is checked
 separately. The control throws while redefining a normalized property.
 VPM returns the last normalized path.
+
+After the same preparation, substitute both VPM packages in yargs. Check
+MSW help, worker setup help and the missing-command message at every width
+from 8 to 150 columns. Each runtime compares 429 screens and 54 additional
+layouts. Reusing a column at six and then 48 columns checks that the earlier
+render leaves the caller's object intact.
+
+```sh
+node scripts/terminal-layout-conformance/cliui.cjs
+bun scripts/terminal-layout-conformance/cliui.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vcliui scripts/terminal-layout-conformance/cliui.cjs vyargs-parser
+```
+
+The layout benchmark captures row and span calls from the MSW command and
+replays them with fresh column objects. The parser benchmark measures
+argument decoding. Neither includes process startup or worker installation.

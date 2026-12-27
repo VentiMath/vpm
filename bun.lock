@@ -191,6 +191,15 @@
       "name": "vcli-width",
       "version": "4.1.0",
     },
+    "packages/vcliui": {
+      "name": "vcliui",
+      "version": "8.0.1",
+      "dependencies": {
+        "vstring-width": "9.0.0",
+        "vstrip-ansi": "7.2.0",
+        "vwrap-ansi": "11.0.0",
+      },
+    },
     "packages/vclsx": {
       "name": "vclsx",
       "version": "2.1.1",
@@ -2823,6 +2832,8 @@
     "vclassnames": ["vclassnames@workspace:packages/vclassnames"],
 
     "vcli-width": ["vcli-width@workspace:packages/vcli-width"],
+
+    "vcliui": ["vcliui@workspace:packages/vcliui"],
 
     "vclsx": ["vclsx@workspace:packages/vclsx"],
 
