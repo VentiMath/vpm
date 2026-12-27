@@ -1,0 +1,30 @@
+{
+  "name": "vinquirer-type",
+  "version": "3.0.10",
+  "description": "Type contracts for the Inquirer confirmation and prompt APIs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "./index.d.ts",
+    "README.md",
+    "LICENSE",
+    "PROVENANCE.json"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vinquirer-type"
+  },
+  "dependencies": {},
+  "vpm": {
+    "kind": "types",
+    "upstream": "@inquirer/type@3.0.10",
+    "typescript": ">=7.0.2"
+  }
+}

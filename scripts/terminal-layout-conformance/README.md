@@ -141,3 +141,29 @@ node scripts/terminal-layout-conformance/colors.cjs
 bun scripts/terminal-layout-conformance/colors.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vyoctocolors-cjs scripts/terminal-layout-conformance/colors.cjs vinquirer-ansi vinquirer-figures vcli-width vmute-stream
 ```
+
+### Prompt types
+
+Install the workspace with the pinned Bun release, then install the
+[Inquirer](#inquirer) fixture and run the two archive checks.
+
+```sh
+npm --prefix scripts/terminal-layout-conformance/prompts ci --ignore-scripts --no-audit --no-fund
+node scripts/terminal-layout-conformance/prompt-types.cjs npm
+node scripts/terminal-layout-conformance/prompt-types.cjs bun
+node packages/vinquirer-type/bench/compare.cjs
+```
+
+The checks pack the declaration-only workspace and restore it from each
+manager's lockfile in a fresh directory. They compile direct consumers and
+the unchanged Inquirer core and confirm declarations with TypeScript 7.
+The reference resolves `@inquirer/type` 3.0.10. The candidate redirects
+only that type import to the packed declaration. The file list must show
+the expected implementation. Both use the same VPM Node declarations.
+
+The fixtures cover default and transformed replies, nested themes,
+readline, custom prompts, abort signals, legacy cancellation and invalid
+inputs. The reference accepts all three [invalid formatters](../../packages/vinquirer-type/test/formatters.mts).
+The VPM version rejects them in each configuration. The real theme
+builder demonstrates the runtime error for a string passed as a formatter.
+The benchmark uses the valid caller fixture alone.

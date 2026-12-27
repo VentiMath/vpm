@@ -589,6 +589,9 @@ jobs:
           node --test packages/vyoctocolors-cjs/test/*.test.cjs
           node scripts/terminal-layout-conformance/colors.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vyoctocolors-cjs scripts/terminal-layout-conformance/colors.cjs vinquirer-ansi vinquirer-figures vcli-width vmute-stream
+      - name: Inquirer confirmation types for MSW setup with npm
+        run: |
+          node scripts/terminal-layout-conformance/prompt-types.cjs npm
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2544,6 +2547,9 @@ jobs:
         run: |
           bun test packages/vyoctocolors-cjs/test/*.test.cjs
           bun scripts/terminal-layout-conformance/colors.cjs
+      - name: Inquirer confirmation types for MSW setup with Bun
+        run: |
+          node scripts/terminal-layout-conformance/prompt-types.cjs bun
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs
