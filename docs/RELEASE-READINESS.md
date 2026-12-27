@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 27, 2026 the workspace has **418 package folders**. GitHub has
+As of December 27, 2026 the workspace has **419 package folders**. GitHub has
 **36 release families** with 78 published revisions and archives for **122 distinct
-package folders**. The other 296 folders have no published archive. Each family
+package folders**. The other 297 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -180,6 +180,7 @@ entries blurred those boundaries.
 | `vinquirer-confirm` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance) | Worker directory confirmation for MSW setup. |
 | `vyargs-parser` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance#msw-commands) | MSW command arguments under yargs. |
 | `vmarked` | Unpublished. [Caller checks](../scripts/markdown-conformance) | Documentation Markdown and Prism rendering. |
+| `vmswjs-interceptors` | Unpublished. [Caller checks](../scripts/msw-conformance#request-matching) | Browser mock request matching and Fetch fallback. |
 | `vcliui` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance#msw-commands) | MSW help layout under yargs. |
 | `vy18n` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance#command-locales) | MSW locale messages in yargs. |
 | `vescalade` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance#project-discovery) | Project discovery for yargs and Browserslist. |

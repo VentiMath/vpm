@@ -1,0 +1,1323 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-27T08:46:42.055Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/msw-conformance/package-lock.json": "5aaaf1e627eca1576934d956404f393d02d5714f613e093a6fb43cce4c18d620",
+    "PROVENANCE.json": "fe22c444139417a63dfc6a9c7cd784a3188772e64e34d30bf003a808f93f968d",
+    "bench/compare.cjs": "9848584a0b5707b0417c3e19d390eae3f90bd238fef0f8fab595d50abd89ecb6",
+    "fetch.cjs": "e0698f14271d72acec0faf83c97884125cc6af6f7e3586601edabc25a20b7ac7",
+    "index.cjs": "ac65eee5a2d7f2bd51c2e92254e8327bc971d14a1f9f733639310e2c5c8c4095",
+    "package.json": "895a83d5ba6c745767adea21a5f148efae04c00367f9930261be56f04412f5fe"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 31682,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Clean a route URL",
+            "iterations": 135896,
+            "samples": [
+              79.15366162359449,
+              73.34223229528482,
+              79.41182963442658,
+              73.44801171484075,
+              81.71629039854005,
+              81.78925796197116,
+              80.77254665332329,
+              76.53186995938067,
+              95.39096073467958,
+              85.45137458056169,
+              76.61465385294647,
+              75.14324189085757
+            ]
+          },
+          {
+            "case": "Mock GET and read JSON",
+            "iterations": 1633,
+            "samples": [
+              8839.840171463587,
+              7899.009797917954,
+              8240.355174525417,
+              10337.10961420704,
+              9902.55664421312,
+              9509.823025107162,
+              7642.936925903233,
+              7764.646050214326,
+              8217.672382118775,
+              7575.372933251689,
+              7642.197183098567,
+              7118.902020820527
+            ]
+          },
+          {
+            "case": "Mock POST and read JSON",
+            "iterations": 1251,
+            "samples": [
+              8248.900879296592,
+              9283.106314948023,
+              7891.752997601889,
+              7659.239808153515,
+              8524.047162270197,
+              7624.00079936055,
+              7981.182254196655,
+              7859.612310152026,
+              8262.589928057647,
+              8140.221422861681,
+              7936.517985611511,
+              8263.356514788233
+            ]
+          }
+        ],
+        "checksum": 488288
+      },
+      "vpm": {
+        "pid": 31683,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Clean a route URL",
+            "iterations": 135896,
+            "samples": [
+              39.59675781479963,
+              59.948114734797315,
+              48.51258315182204,
+              41.53911814917276,
+              44.31636692765069,
+              47.43762141637705,
+              41.739028374639446,
+              45.186819332430815,
+              41.439475775592946,
+              40.97066874668877,
+              50.497255254017674,
+              44.47702654971432
+            ]
+          },
+          {
+            "case": "Mock GET and read JSON",
+            "iterations": 1633,
+            "samples": [
+              1792.942437232106,
+              2479.409063074103,
+              1662.074096754459,
+              1898.8058787507687,
+              2027.2755664421313,
+              1648.3208818126182,
+              2291.284139620335,
+              1704.2761788120226,
+              2120.126760563394,
+              1621.8616044090709,
+              1880.1543172075903,
+              1976.4745866503254
+            ]
+          },
+          {
+            "case": "Mock POST and read JSON",
+            "iterations": 1251,
+            "samples": [
+              2607.7474020783393,
+              3293.4324540367866,
+              2992.2725819344582,
+              3055.188649080746,
+              2554.489208633153,
+              2986.7769784173333,
+              2993.605115907278,
+              3019.917665867308,
+              2967.9920063948503,
+              2697.9080735411812,
+              3033.9728217426546,
+              2591.493205435706
+            ]
+          }
+        ],
+        "checksum": 143904
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 31704,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Clean a route URL",
+            "iterations": 267204,
+            "samples": [
+              39.59287660364365,
+              45.62478480861065,
+              39.959326956183375,
+              40.03932201613748,
+              40.28663493061489,
+              39.84190730677683,
+              40.13350473795286,
+              40.433215820122506,
+              39.18775542282312,
+              40.65230310923491,
+              39.95184203829289,
+              40.98117543150551
+            ]
+          },
+          {
+            "case": "Mock GET and read JSON",
+            "iterations": 5768,
+            "samples": [
+              1801.5849514563035,
+              1758.2279819694766,
+              2015.877773925097,
+              2438.3524618585384,
+              2041.7245145631223,
+              1763.3711858529753,
+              1895.6598474341201,
+              1766.3040915395277,
+              1820.742371705957,
+              1742.8268030513239,
+              1825.596567267681,
+              1829.1868932038826
+            ]
+          },
+          {
+            "case": "Mock POST and read JSON",
+            "iterations": 2584,
+            "samples": [
+              3469.523993808037,
+              3010.626547987606,
+              3193.224458204348,
+              2975.0224458204307,
+              3761.5131578947276,
+              2947.610294117647,
+              3512.593266253878,
+              2921.117260061889,
+              3236.8904798761832,
+              2874.0166408668815,
+              3086.477554179568,
+              2840.8796439628386
+            ]
+          }
+        ],
+        "checksum": 296416
+      },
+      "upstream": {
+        "pid": 31706,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Clean a route URL",
+            "iterations": 267204,
+            "samples": [
+              78.43991482163433,
+              74.60108755856956,
+              74.1862958638342,
+              74.90360174248892,
+              71.5665746021767,
+              73.44965644226878,
+              75.58254367449575,
+              75.24400832322873,
+              73.98700992500099,
+              80.01424005628644,
+              80.1569213035733,
+              78.36334785407391
+            ]
+          },
+          {
+            "case": "Mock GET and read JSON",
+            "iterations": 5768,
+            "samples": [
+              7247.876213592232,
+              7246.08460471568,
+              7646.548543689333,
+              7174.424930651866,
+              7411.205443828,
+              7026.590672676851,
+              6850.150138696274,
+              7423.558079056881,
+              8086.454056865437,
+              7538.134361997228,
+              7308.238037448004,
+              7175.905859916782
+            ]
+          },
+          {
+            "case": "Mock POST and read JSON",
+            "iterations": 2584,
+            "samples": [
+              7425.77747678024,
+              7425.518962848301,
+              7695.675309597482,
+              8737.567724458271,
+              8131.046826625346,
+              8537.506578947376,
+              8141.189241486113,
+              7712.380804953533,
+              7436.323142414865,
+              7331.51122291025,
+              7444.80456656344,
+              7513.028637770955
+            ]
+          }
+        ],
+        "checksum": 70304
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 31758,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Clean a route URL",
+            "iterations": 109707,
+            "samples": [
+              73.54248133665135,
+              70.14403821087099,
+              73.0005104505638,
+              69.78208318521159,
+              71.05137320316854,
+              74.71758411040325,
+              72.04303280556397,
+              73.88202211344772,
+              69.81589141987287,
+              71.39357561504747,
+              74.2975197571714,
+              72.79047827394761
+            ]
+          },
+          {
+            "case": "Mock GET and read JSON",
+            "iterations": 1304,
+            "samples": [
+              7161.7461656442,
+              6644.075920245413,
+              7055.246932515334,
+              7132.860429447838,
+              6750.351993865029,
+              6305.662576687104,
+              6934.592024539837,
+              7692.900306748511,
+              8526.105061349654,
+              6570.296012269963,
+              7246.7093558282095,
+              7623.689417177897
+            ]
+          },
+          {
+            "case": "Mock POST and read JSON",
+            "iterations": 1188,
+            "samples": [
+              7286.090067340098,
+              7356.516835016763,
+              7344.486531986595,
+              7577.160774410773,
+              7950.3367003366475,
+              7022.69191919188,
+              7651.900673400684,
+              7026.12962962962,
+              7612.969696969719,
+              7153.585016834943,
+              9046.191077441019,
+              9347.818181818138
+            ]
+          }
+        ],
+        "checksum": 560864
+      },
+      "vpm": {
+        "pid": 31759,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Clean a route URL",
+            "iterations": 109707,
+            "samples": [
+              41.97240832399032,
+              47.79928354617311,
+              45.05827340096802,
+              43.311201655318264,
+              46.14564248407121,
+              42.55691979545513,
+              42.22458913287226,
+              52.69187016325298,
+              55.08422434302281,
+              70.46154757672724,
+              52.95127020153677,
+              54.19777224789668
+            ]
+          },
+          {
+            "case": "Mock GET and read JSON",
+            "iterations": 1304,
+            "samples": [
+              2076.55904907975,
+              1600.4279141104587,
+              1520.8972392638022,
+              2535.1165644171756,
+              1605.6365030674847,
+              2057.036042944769,
+              1605.9877300613348,
+              1581.7354294478664,
+              2074.9938650306985,
+              1610.4930981595403,
+              2169.6065950920124,
+              1610.845092024554
+            ]
+          },
+          {
+            "case": "Mock POST and read JSON",
+            "iterations": 1188,
+            "samples": [
+              2947.0749158249173,
+              3256.418350168309,
+              2750.0345117845645,
+              2480.2533670033877,
+              3327.896464646442,
+              2684.09764309766,
+              3198.968855218881,
+              2641.0286195285685,
+              3276.5850168349707,
+              3105.8501683501713,
+              3459.6658249158518,
+              3030.0580808080485
+            ]
+          }
+        ],
+        "checksum": 150432
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 31795,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Clean a route URL",
+            "iterations": 248937,
+            "samples": [
+              56.23310315461333,
+              41.12804042789944,
+              67.59574912528065,
+              38.90258177771886,
+              162.44170211740317,
+              39.12971153344022,
+              38.636281468805336,
+              59.79407641290785,
+              168.03079895716576,
+              38.85939816098048,
+              38.80801166560194,
+              73.98575543209735
+            ]
+          },
+          {
+            "case": "Mock GET and read JSON",
+            "iterations": 1462,
+            "samples": [
+              4687.784541723632,
+              1743.0745554035325,
+              2983.184678522546,
+              1667.6641586867397,
+              1629.189466484293,
+              1798.7913816689208,
+              1668.5191518468132,
+              22042.692886456887,
+              10732.15937072505,
+              2002.3939808481596,
+              2500.940492476078,
+              1783.088235294158
+            ]
+          },
+          {
+            "case": "Mock POST and read JSON",
+            "iterations": 3511,
+            "samples": [
+              8871.036172030761,
+              10214.72970663629,
+              3744.730845912838,
+              3648.5927086300485,
+              3011.262033608659,
+              15755.185986898325,
+              4590.133295357474,
+              5066.790088293958,
+              8036.72970663628,
+              2902.971802905176,
+              3925.068641412684,
+              2993.3899174024023
+            ]
+          }
+        ],
+        "checksum": 266208
+      },
+      "upstream": {
+        "pid": 31796,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Clean a route URL",
+            "iterations": 248937,
+            "samples": [
+              77.10618750928958,
+              98.93433680007398,
+              295.9530563957948,
+              273.35664846929143,
+              148.22709360199562,
+              143.44074605221385,
+              434.65666011882536,
+              172.7836761911648,
+              101.4279355820953,
+              157.10986715514363,
+              155.40595411690498,
+              203.35499744915364
+            ]
+          },
+          {
+            "case": "Mock GET and read JSON",
+            "iterations": 1462,
+            "samples": [
+              11592.595759233885,
+              31848.495212038302,
+              22771.83036935705,
+              11734.268125855044,
+              9912.22024623796,
+              11283.344733242233,
+              20207.848837209352,
+              7317.458960328242,
+              8319.168946648537,
+              8149.93775649795,
+              7770.06361149125,
+              7148.283857729125
+            ]
+          },
+          {
+            "case": "Mock POST and read JSON",
+            "iterations": 3511,
+            "samples": [
+              10271.230988322372,
+              42204.915408715475,
+              33405.47564796353,
+              19289.755909997173,
+              13402.912275704904,
+              31580.29535744799,
+              8305.420962688639,
+              8296.42551979489,
+              8866.752207348334,
+              8643.097692964899,
+              8568.87895186553,
+              8515.368555967034
+            ]
+          }
+        ],
+        "checksum": 70240
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 31887,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Clean a route URL",
+            "iterations": 143981,
+            "samples": [
+              195.9080850945611,
+              155.08701148068138,
+              168.3471569165379,
+              138.2720011668203,
+              137.4139643425176,
+              133.82870656544975,
+              97.27672401219586,
+              135.28318319778302,
+              105.4027962022766,
+              117.71981719810282,
+              103.88204693674862,
+              86.68591689181225
+            ]
+          },
+          {
+            "case": "Mock GET and read JSON",
+            "iterations": 793,
+            "samples": [
+              8651.692307692241,
+              10998.686002522032,
+              8698.455233291297,
+              7616.43631778049,
+              9435.266078184119,
+              7037.568726355578,
+              7047.235813367036,
+              8061.370744010038,
+              7219.104665825942,
+              9190.889029003894,
+              8265.026481715018,
+              13133.511979823377
+            ]
+          },
+          {
+            "case": "Mock POST and read JSON",
+            "iterations": 1328,
+            "samples": [
+              7549.917921686672,
+              7776.261295180788,
+              8261.106927710895,
+              8864.238704819352,
+              8240.618975903599,
+              7565.512048192705,
+              8034.544427710878,
+              8148.029367469921,
+              8008.753765060329,
+              7750.344879517995,
+              7351.939006024094,
+              9707.987951807216
+            ]
+          }
+        ],
+        "checksum": 555936
+      },
+      "vpm": {
+        "pid": 31917,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Clean a route URL",
+            "iterations": 143981,
+            "samples": [
+              77.72466505997323,
+              76.81858717469667,
+              73.57625658941106,
+              76.11102853848787,
+              75.94752085344595,
+              76.43311964773154,
+              73.92583743688397,
+              75.15140886644775,
+              76.47536827775905,
+              75.16848750876852,
+              91.89291642647304,
+              82.87465012744723
+            ]
+          },
+          {
+            "case": "Mock GET and read JSON",
+            "iterations": 793,
+            "samples": [
+              7170.870113493093,
+              7252.259773013851,
+              7262.295081967231,
+              7217.003783102108,
+              7841.320302648164,
+              7421.500630517076,
+              7138.2408575031295,
+              7184.635561160121,
+              7230.190416141168,
+              7277.689785624214,
+              7483.5535939471165,
+              7588.9546027743245
+            ]
+          },
+          {
+            "case": "Mock POST and read JSON",
+            "iterations": 1328,
+            "samples": [
+              7665.286144578371,
+              7224.962349397572,
+              8886.922439759026,
+              9422.000000000022,
+              8244.164156626528,
+              8577.654367469871,
+              7727.4721385542725,
+              8351.248493975914,
+              8369.132530120454,
+              7917.012048192746,
+              9171.121987951825,
+              7530.277108433682
+            ]
+          }
+        ],
+        "checksum": 97184
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 31942,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Clean a route URL",
+            "iterations": 149481,
+            "samples": [
+              78.79819508833913,
+              75.73259477793162,
+              83.04093496832385,
+              77.50706109806623,
+              81.81474568674295,
+              77.21549895973418,
+              76.70874559308538,
+              78.60921454900625,
+              74.38515262809322,
+              75.70081147436797,
+              77.41981924124131,
+              75.64618245797112
+            ]
+          },
+          {
+            "case": "Mock GET and read JSON",
+            "iterations": 1438,
+            "samples": [
+              7478.992350486835,
+              7537.262169680171,
+              7572.46731571631,
+              8419.419332406116,
+              7260.48887343537,
+              7978.5292072322545,
+              7419.3901251738525,
+              7364.018776077909,
+              7817.976356050079,
+              7547.287899860963,
+              7268.052155771906,
+              7783.988178024997
+            ]
+          },
+          {
+            "case": "Mock POST and read JSON",
+            "iterations": 1288,
+            "samples": [
+              7845.043478260881,
+              8088.897515527946,
+              7663.884316770185,
+              7758.572204968904,
+              7889.557453416136,
+              7835.403726708063,
+              7480.622670807452,
+              7862.125000000046,
+              7788.334627329213,
+              7602.743012422348,
+              7179.607142857161,
+              8200.374999999935
+            ]
+          }
+        ],
+        "checksum": 607712
+      },
+      "upstream": {
+        "pid": 32006,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Clean a route URL",
+            "iterations": 149481,
+            "samples": [
+              79.402512693921,
+              76.95459623631103,
+              73.20913694717056,
+              77.11292405054802,
+              77.58427492457236,
+              77.5318736160448,
+              77.03961707507983,
+              77.82037181983011,
+              77.3768907085181,
+              75.85439621088977,
+              77.27793498839314,
+              76.49996989583963
+            ]
+          },
+          {
+            "case": "Mock GET and read JSON",
+            "iterations": 1438,
+            "samples": [
+              10074.698191933197,
+              9622.62447844232,
+              8879.404033379718,
+              7739.047287899918,
+              11633.576495132169,
+              8085.072322670405,
+              10382.098748261442,
+              7293.84005563286,
+              7510.575799721834,
+              7587.853268428382,
+              7820.757997218381,
+              7464.18636995823
+            ]
+          },
+          {
+            "case": "Mock POST and read JSON",
+            "iterations": 1288,
+            "samples": [
+              7547.942546583884,
+              7815.572981366468,
+              7547.197981366519,
+              8215.57996894413,
+              10540.27562111801,
+              9656.800465838493,
+              7889.0403726707755,
+              7715.774068322959,
+              8755.952639751515,
+              7900.362577639909,
+              8185.784937888163,
+              7397.1925465837985
+            ]
+          }
+        ],
+        "checksum": 96288
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Clean a route URL",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 79.28274562901053,
+          "vpmNs": 44.39669673868251,
+          "changePct": -44.00206957207444
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 75.07380503285881,
+          "vpmNs": 40.086413377045176,
+          "changePct": -46.60399408355567
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 72.4167555397558,
+          "vpmNs": 46.97246301512216,
+          "changePct": -35.135918938905064
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 156.2579106360243,
+          "vpmNs": 48.680571791256384,
+          "changePct": -68.84601131993288
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 134.55594488161637,
+          "vpmNs": 76.27207409310971,
+          "changePct": -43.31571588292541
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 77.19542951947058,
+          "vpmNs": 77.31765910048775,
+          "changePct": 0.15833784691403618
+        }
+      ]
+    },
+    {
+      "case": "Mock GET and read JSON",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 8058.341090018364,
+          "vpmNs": 1889.4800979791794,
+          "changePct": -76.552492915451
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 7278.057125520118,
+          "vpmNs": 1823.169469486819,
+          "changePct": -74.94977796898607
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 7094.053680981586,
+          "vpmNs": 1610.6690950920472,
+          "changePct": -77.29550455178988
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 10597.782489740097,
+          "vpmNs": 1900.5926812585403,
+          "changePct": -82.06612861607098
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 8458.35939470363,
+          "vpmNs": 7257.277427490541,
+          "changePct": -14.199940096718633
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 7952.915159944393,
+          "vpmNs": 7542.275034770567,
+          "changePct": -5.163391246043392
+        }
+      ]
+    },
+    {
+      "case": "Mock POST and read JSON",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 8060.7018385291685,
+          "vpmNs": 2989.524780175896,
+          "changePct": -62.91235130561047
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 7604.351973684219,
+          "vpmNs": 3048.552051083587,
+          "changePct": -59.91042942734015
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 7466.838804713769,
+          "vpmNs": 3067.9541245791097,
+          "changePct": -58.91227593339327
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 9568.991597835353,
+          "vpmNs": 4257.600968385079,
+          "changePct": -55.50627331151371
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 8021.649096385603,
+          "vpmNs": 8297.70632530122,
+          "changePct": 3.4414024547646083
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 7894.701475155342,
+          "vpmNs": 7811.869177018638,
+          "changePct": -1.0492138100139492
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Clean a route URL",
+      "upstream_ns": 77,
+      "vpm_ns": 46,
+      "change_pct": -45.3,
+      "upstream_first_pct": -39.6,
+      "vpm_first_pct": -57.7,
+      "process_range_pct": "-44.0, -46.6, -35.1, -68.8",
+      "control_max_abs_pct": 43.3,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Mock GET and read JSON",
+      "upstream_ns": 7668,
+      "vpm_ns": 1856,
+      "change_pct": -76.9,
+      "upstream_first_pct": -76.9,
+      "vpm_first_pct": -78.5,
+      "process_range_pct": "-76.6, -74.9, -77.3, -82.1",
+      "control_max_abs_pct": 14.2,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Mock POST and read JSON",
+      "upstream_ns": 7833,
+      "vpm_ns": 3058,
+      "change_pct": -59.4,
+      "upstream_first_pct": -60.9,
+      "vpm_first_pct": -57.7,
+      "process_range_pct": "-62.9, -59.9, -58.9, -55.5",
+      "control_max_abs_pct": 3.4,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

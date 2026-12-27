@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@mswjs/interceptors",
+    "version": "0.37.6",
+    "repository": "https://github.com/mswjs/interceptors",
+    "checked": "2026-12-27",
+    "npmIntegrity": "sha512-wK+5pLK5XFmgtH3aQ2YVvA3HohS3xqV/OxuVOdNx9Wpnz7VE/fnC+e1A7ln6LFYeck7gOJ/dsZV6OLplOtAJ2w=="
+  },
+  "caller": {
+    "revision": "3a31373b361e5f1a22a2eb36c22157ae02380dec",
+    "scope": "MSW 2.7.5 URL matching and browser Fetch fallback"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Clean URL matching and Fetch fallback for browser mock requests. See README for limits."
+  },
+  "changes": [
+    "Strip query and fragment from matching keys without decoding path separators.",
+    "Share a reversible Fetch adapter and keep resolver reads separate from bypass bodies."
+  ],
+  "references": [
+    "https://github.com/mswjs/interceptors"
+  ]
+}
