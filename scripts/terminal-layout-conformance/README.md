@@ -127,3 +127,17 @@ MSW overrides Inquirer's completion prefix with its own question mark.
 node scripts/terminal-layout-conformance/msw-init.cjs /path/to/msw /path/to/picocolors
 bun scripts/terminal-layout-conformance/msw-init.cjs /path/to/msw /path/to/picocolors
 ```
+
+### Prompt colors
+
+With the prompts fixture installed, compare all 41 styles and every ordered
+pair of nested styles, then exercise the unchanged Inquirer theme, separator
+and confirm prompt. These checks cover fixed color modes and twelve fresh
+process environments. Run the optional MSW probe above to include its actual
+initializer and the five VPM runtime helpers.
+
+```sh
+node scripts/terminal-layout-conformance/colors.cjs
+bun scripts/terminal-layout-conformance/colors.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vyoctocolors-cjs scripts/terminal-layout-conformance/colors.cjs vinquirer-ansi vinquirer-figures vcli-width vmute-stream
+```

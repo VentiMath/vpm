@@ -14,6 +14,7 @@ assert.equal(require(path.join(colorsRoot, "package.json")).version, "1.1.1");
 const worker = fs.readFileSync(path.join(root, "lib/mockServiceWorker.js"));
 const control = fixture("@inquirer/confirm").default;
 const alternate = patched({
+  "yoctocolors-cjs": candidate("vyoctocolors-cjs"),
   "@inquirer/figures": candidate("vinquirer-figures"),
   "@inquirer/ansi": candidate("vinquirer-ansi"),
   "mute-stream": candidate("vmute-stream"),

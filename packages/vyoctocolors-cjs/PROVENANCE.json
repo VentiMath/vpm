@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "yoctocolors-cjs",
+    "version": "2.1.3",
+    "repository": "https://github.com/sindresorhus/yoctocolors",
+    "checked": "2026-12-26",
+    "npmIntegrity": "sha512-U/PBtDf35ff0D8X8D0jfdzHYEPFxAI7jJlxZXwCSez5M3190m+QobIfh+sWDWSHMCWWJN2AWamkegn6vr6YBTw=="
+  },
+  "caller": {
+    "revision": "6068916f3d542d445c3d928a028e7fc00e28fea9",
+    "scope": "Terminal colors and nested emphasis for Inquirer prompts in MSW 2.7.5 via @inquirer/confirm 5.1.21 and @inquirer/core 10.3.2"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Terminal colors and nested emphasis for Inquirer prompts. See README for limits."
+  },
+  "changes": [
+    "Build style pairs from terminal SGR families.",
+    "Preserve nested foreground, background and shared intensity resets, including at the start of a string."
+  ],
+  "references": [
+    "https://github.com/sindresorhus/yoctocolors"
+  ]
+}

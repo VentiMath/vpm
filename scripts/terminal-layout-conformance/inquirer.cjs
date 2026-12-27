@@ -23,7 +23,7 @@ function patched(overrides) {
     "./screen-manager.js": screen,
   });
   const deps = { "./lib/create-prompt.js": prompt };
-  if (overrides["@inquirer/figures"]) {
+  if (overrides["@inquirer/figures"] || overrides["yoctocolors-cjs"]) {
     // Theme captures the done glyph at module initialization. Both the
     // prompt and usePrefix must resolve the same theme.
     const theme = load(lib("theme"), overrides);
