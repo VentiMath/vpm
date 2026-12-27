@@ -301,6 +301,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vmarked](packages/vmarked) | marked 4.3.0 | Renders trusted documentation with forward references, queued inline tokens, custom heading anchors and synchronous highlighting. Bounds nesting and rejects unsupported modes. | [Caller checks](scripts/markdown-conformance), [measurements](packages/vmarked/bench/results) |
 | [vmswjs-interceptors](packages/vmswjs-interceptors) | @mswjs/interceptors 0.37.6 | Matches the encoded URL before parameter decoding. Keeps the original body available for passthrough after a resolver reads it, with reversible Fetch setup and cancellation. | [Caller checks](scripts/msw-conformance#request-matching), [measurements](packages/vmswjs-interceptors/bench/results) |
 | [vxmldom](packages/vxmldom) | @xmldom/xmldom 0.9.12 and 0.8.11 | Builds an XML tree with vsaxes for both plist reader versions. Rejects trailing text and invalid character references that the installed 0.8.11 reader silently accepts. | [Caller checks](scripts/plist-conformance#xml-reader), [measurements](packages/vxmldom/bench/results) |
+| [vxml2js](packages/vxml2js) | xml2js 0.6.2 | Checks the entire document before delivering a result. The 0.6.2 callback can return success before trailing text or a second root is checked. Own-property grouping also preserves element names such as constructor. | [Caller checks](scripts/sax-conformance#capacitor-xml), [measurements](packages/vxml2js/bench/results) |
 | [vxmlbuilder](packages/vxmlbuilder) | xmlbuilder 15.1.1 and 11.0.1 | One iterative XML writer serves plist and the older xml2js builder. Validates XML characters and keeps formatting separate from text values. | [Caller checks](scripts/plist-conformance#xml-writer), [measurements](packages/vxmlbuilder/bench/results) |
 | [vplist](packages/vplist) | plist 6.0.2 and 3.1.0 | The installed 3.1.0 encoder includes neighboring bytes of a typed array view and its reader rounds large integers. VPM preserves only the selected bytes and exact 64-bit integers, while retaining Buffer output for native-run. | [Caller checks](scripts/plist-conformance#apple-property-lists), [measurements](packages/vplist/bench/results) |
 | [vsax](packages/vsax) | sax 2.0.1, 1.5.0 and 1.1.4 | One strict parser over vsaxes serves xml2js and elementtree. Rejects duplicate attributes that both installed SAX versions silently discard. | [Caller checks](scripts/sax-conformance), [measurements](packages/vsax/bench/results) |
@@ -649,9 +650,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 313 Node runtime packages' public declarations compile
+recorded by the tests. All 314 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **424 packages**, including eight declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **425 packages**, including eight declaration-only packages and
 browser packages `vtesting-library-react`, `vtesting-library-dom`, `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

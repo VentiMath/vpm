@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 27, 2026 the workspace has **424 package folders**. GitHub has
+As of December 27, 2026 the workspace has **425 package folders**. GitHub has
 **36 release families** with 78 published revisions and archives for **122 distinct
-package folders**. The other 302 folders have no published archive. Each family
+package folders**. The other 303 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -130,6 +130,7 @@ entries blurred those boundaries.
 | `vxmlchars` | Unpublished. [Checked against xmlchars, saxes and jsdom.](../scripts/testing-library-conformance#xml-characters) | Target saxes in the site test environment. The legacy XML 1.0 fourth edition is outside scope. |
 | `vw3c-xmlserializer` | Unpublished. [Checked with jsdom and VLX inline and display formula output.](../scripts/testing-library-conformance#xml-serialization) | Use together with vxmlchars in the frontend test environment. |
 | `vsaxes` | Unpublished. [XML event and SVG round trips](../scripts/testing-library-conformance#xml-events) | Pack with vxmlchars and check the jsdom parser in the site before adoption. |
+| `vxml2js` | Unpublished. [Caller checks](../scripts/sax-conformance#capacitor-xml) | Capacitor XML object conversion. |
 | `ventities` | Unpublished. [Character references and parse5](../scripts/testing-library-conformance#character-references) | Review normalized attribute output when moving from entities 6 and test both parse5 entry points. |
 | `vcsstools-css-tokenizer` | Unpublished. [CSS tokenization](../scripts/testing-library-conformance#css-tokenization) | Check the complete pinned style stack when adopting the tokenizer with the component parser. |
 | `vcsstools-css-parser-algorithms` | Unpublished. [CSS component values](../scripts/testing-library-conformance#css-component-values) | Pack together with the VPM tokenizer. Verify computed styles in the consuming site before adoption. |

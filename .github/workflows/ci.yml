@@ -674,6 +674,11 @@ jobs:
           node --test packages/vsax/test/*.test.cjs
           node scripts/sax-conformance/callers.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vsax scripts/sax-conformance/callers.cjs
+      - name: Capacitor XML object conversion on node
+        run: |
+          node --test packages/vxml2js/test/*.test.cjs
+          node scripts/sax-conformance/xml2js.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vxml2js scripts/sax-conformance/xml2js.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2697,6 +2702,10 @@ jobs:
           npm --prefix scripts/sax-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vsax/test/*.test.cjs
           bun scripts/sax-conformance/callers.cjs
+      - name: Capacitor XML object conversion on bun
+        run: |
+          bun test packages/vxml2js/test/*.test.cjs
+          bun scripts/sax-conformance/xml2js.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

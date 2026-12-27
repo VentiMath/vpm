@@ -19,3 +19,16 @@ against 2.0.1.
 Run `node scripts/testing-library-conformance/leaf-archives.cjs vsax scripts/sax-conformance/callers.cjs`
 to check packed installs. The benchmarks time the original caller paths
 against the two installed SAX versions. No Android installation is needed.
+
+## Capacitor XML
+
+Run `scripts/sax-conformance/xml2js.cjs` on Node and Bun. Compare 59
+synthetic XML inputs under eight read configurations, 827 writes and
+63 Promise reads with xml2js 0.6.2. Include the synchronous callback
+used by Capacitor, ordered child lists for Apple settings, Android
+attributes and headless plugin fragments. Separate checks record
+early success on malformed XML and inherited names in the control.
+
+Use `node scripts/testing-library-conformance/leaf-archives.cjs vxml2js scripts/sax-conformance/xml2js.cjs`
+for packed installs. The benchmark includes parser or builder creation
+and excludes filesystem and device access.

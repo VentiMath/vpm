@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    vxml2js: ["vsax", "vxmlbuilder"],
     vsax: ["vsaxes"],
     vplist: ["vxmldom", "vxmlbuilder"],
     vxmlbuilder: ["vxmlchars"],

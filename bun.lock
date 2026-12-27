@@ -2728,6 +2728,14 @@
       "name": "vxml-naming",
       "version": "0.1.0",
     },
+    "packages/vxml2js": {
+      "name": "vxml2js",
+      "version": "0.6.2",
+      "dependencies": {
+        "vsax": "2.0.1",
+        "vxmlbuilder": "15.1.1",
+      },
+    },
     "packages/vxmlbuilder": {
       "name": "vxmlbuilder",
       "version": "15.1.1",
@@ -3663,6 +3671,8 @@
     "vxml-name-validator": ["vxml-name-validator@workspace:packages/vxml-name-validator"],
 
     "vxml-naming": ["vxml-naming@workspace:packages/vxml-naming"],
+
+    "vxml2js": ["vxml2js@workspace:packages/vxml2js"],
 
     "vxmlbuilder": ["vxmlbuilder@workspace:packages/vxmlbuilder"],
 

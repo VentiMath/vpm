@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "xml2js",
+    "version": "0.6.2",
+    "repository": "https://github.com/Leonidas-from-XIV/node-xml2js",
+    "checked": "2026-12-27",
+    "npmIntegrity": "sha512-T4rieHaC1EXcES0Kxxj4JWgaUQHDk+qwHcYOCFHfiwKz7tOVPLq7Hjq9dM1WCMhylqMEfP7hMcOIChvotiZegA=="
+  },
+  "caller": {
+    "revision": "9ff9f8ff11f7857de43d5351ed34a1cd88f9527c",
+    "scope": "Capacitor 8.2.0 reads and writes plugin configuration, Android manifests and Apple plist elements"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Object and XML conversion for Capacitor mobile tooling. See README for limits."
+  },
+  "changes": [
+    "Build named and ordered children from vsax events and write headless plugin fragments through vxmlbuilder.",
+    "Validate the entire document before returning a result and store XML names as own properties."
+  ],
+  "references": [
+    "https://github.com/Leonidas-from-XIV/node-xml2js"
+  ]
+}
