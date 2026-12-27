@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@inquirer/confirm",
+    "version": "5.1.21",
+    "repository": "https://github.com/SBoudrias/Inquirer.js",
+    "checked": "2026-12-26",
+    "npmIntegrity": "sha512-KR8edRkIsUayMXV+o3Gv+q4jlhENF9nMYUZs9PA2HzrXeHI8M5uDag70U7RJn9yyiMZSbtF5/UexBtAVtZGSbQ=="
+  },
+  "caller": {
+    "revision": "6068916f3d542d445c3d928a028e7fc00e28fea9",
+    "scope": "MSW 2.7.5 CLI worker-directory confirmation"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Yes/no worker setup prompts for MSW. See README for limits."
+  },
+  "changes": [
+    "Resolve a boolean from edited input and the configured default.",
+    "Share cleanup, cancellation, theme and screen behavior with vinquirer-core."
+  ],
+  "references": [
+    "https://github.com/SBoudrias/Inquirer.js"
+  ]
+}

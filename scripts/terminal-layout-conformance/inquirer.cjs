@@ -37,7 +37,7 @@ function patched(overrides) {
   return load(entry, { "@inquirer/core": api }).default;
 }
 
-async function capture(confirm, columns, inputText, clear, config) {
+async function capture(confirm, columns, inputText, clear, config, expected) {
   const input = new PassThrough(),
     output = new PassThrough(),
     controller = new AbortController();
@@ -62,9 +62,11 @@ async function capture(confirm, columns, inputText, clear, config) {
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(
       answer,
-      inputText === null
-        ? "aborted"
-        : inputText === "y" || (inputText === "" && config.default !== false),
+      expected ??
+        (inputText === null
+          ? "aborted"
+          : inputText === "y" ||
+            (inputText === "" && config.default !== false)),
     );
     const text = Buffer.concat(data).toString();
     assert.ok(text.length);

@@ -597,6 +597,11 @@ jobs:
           node --test packages/vinquirer-core/test/*.test.cjs
           node scripts/terminal-layout-conformance/core.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vinquirer-core scripts/terminal-layout-conformance/core.cjs
+      - name: Worker directory confirmation for MSW setup on node
+        run: |
+          node --test packages/vinquirer-confirm/test/*.test.cjs
+          node scripts/terminal-layout-conformance/confirm.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vinquirer-confirm scripts/terminal-layout-conformance/confirm.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2559,6 +2564,10 @@ jobs:
         run: |
           bun test packages/vinquirer-core/test/*.test.cjs
           bun scripts/terminal-layout-conformance/core.cjs
+      - name: Worker directory confirmation for MSW setup on bun
+        run: |
+          bun test packages/vinquirer-confirm/test/*.test.cjs
+          bun scripts/terminal-layout-conformance/confirm.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

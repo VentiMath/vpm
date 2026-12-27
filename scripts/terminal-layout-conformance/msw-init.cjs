@@ -6,20 +6,14 @@ const fs = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
 const { candidate, load } = require("./callers.cjs");
-const { capture, fixture, patched } = require("./inquirer.cjs");
+const { capture, fixture } = require("./inquirer.cjs");
 const root = path.resolve(process.argv[2]),
   colorsRoot = path.resolve(process.argv[3]);
 assert.equal(require(path.join(root, "package.json")).version, "2.7.5");
 assert.equal(require(path.join(colorsRoot, "package.json")).version, "1.1.1");
 const worker = fs.readFileSync(path.join(root, "lib/mockServiceWorker.js"));
 const control = fixture("@inquirer/confirm").default;
-const alternate = patched({
-  "yoctocolors-cjs": candidate("vyoctocolors-cjs"),
-  "@inquirer/figures": candidate("vinquirer-figures"),
-  "@inquirer/ansi": candidate("vinquirer-ansi"),
-  "mute-stream": candidate("vmute-stream"),
-  "cli-width": candidate("vcli-width"),
-});
+const alternate = candidate("vinquirer-confirm").default;
 async function execute(confirm, colors, width, input) {
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "vpm-msw-init-"));
   const file = path.join(cwd, "package.json"),

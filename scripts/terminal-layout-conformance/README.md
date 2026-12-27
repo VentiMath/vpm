@@ -189,3 +189,23 @@ The prompt benchmarks use a fresh pair of streams for every question, include
 input, rendering and shutdown, and exclude human typing time and disk I/O.
 They use the setup command's message and colored prefix. Both sides of the
 core comparison use the same upstream view.
+
+### MSW confirmation
+
+Run the 80 setup cases with the entire VPM stack and 56 additional
+comparisons covering typed prefixes, Tab, both defaults and a custom
+answer formatter. The [MSW probe](#inquirer) also uses this stack for the
+candidate. It checks the worker and manifest in temporary projects.
+
+```sh
+node --test packages/vinquirer-confirm/test/*.test.cjs
+bun test packages/vinquirer-confirm/test/*.test.cjs
+node scripts/terminal-layout-conformance/confirm.cjs
+bun scripts/terminal-layout-conformance/confirm.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vinquirer-confirm scripts/terminal-layout-conformance/confirm.cjs
+```
+
+The confirmation benchmark compares both complete implementations. Backspace
+on dumb terminals, an interrupted prompt with Return buffered and premature
+end of input have separate regression tests. Those tests expect the edited
+reply or an explicit rejection.

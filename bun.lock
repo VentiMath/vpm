@@ -1054,6 +1054,14 @@
       "name": "vinquirer-ansi",
       "version": "1.0.2",
     },
+    "packages/vinquirer-confirm": {
+      "name": "vinquirer-confirm",
+      "version": "5.1.21",
+      "dependencies": {
+        "vinquirer-core": "10.3.2",
+        "vinquirer-type": "3.0.10",
+      },
+    },
     "packages/vinquirer-core": {
       "name": "vinquirer-core",
       "version": "10.3.2",
@@ -3069,6 +3077,8 @@
     "vindent-string": ["vindent-string@workspace:packages/vindent-string"],
 
     "vinquirer-ansi": ["vinquirer-ansi@workspace:packages/vinquirer-ansi"],
+
+    "vinquirer-confirm": ["vinquirer-confirm@workspace:packages/vinquirer-confirm"],
 
     "vinquirer-core": ["vinquirer-core@workspace:packages/vinquirer-core"],
 
