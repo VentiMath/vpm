@@ -38,3 +38,24 @@ For fresh and frozen installs run
 `node scripts/testing-library-conformance/leaf-archives.cjs vsplit2 scripts/native-run-conformance/lines.cjs`.
 Measurements include stream creation through the final readable end
 event. The process, SDK and terminal are outside the timed region.
+
+## Android stream transforms
+
+Install the base fixture above and run
+`npm ci --prefix scripts/native-run-conformance/transforms --ignore-scripts`.
+Run `scripts/native-run-conformance/transforms/compare.cjs` with Node and Bun.
+Compare callbacks, encoding, output and finalization with through2 4.0.2
+and 5.0.15. The latter needs its default export when called from CommonJS.
+
+For 48 native-run scenarios, compare each of three configurations against
+the installed split2 and through2 pair. These use the current through2
+default export, vthrough2 with split2 and vthrough2 with vsplit2. Include
+the emulator console's device name lookup with an in-memory duplex,
+synthetic settings and no file or network access. The other scenarios
+exercise the process handlers from the split2 checks.
+
+For fresh and frozen installs run
+`node scripts/testing-library-conformance/leaf-archives.cjs vthrough2 scripts/native-run-conformance/transforms/compare.cjs`.
+The benchmark uses the installed 4.0.2 control. It times creation, line
+writes, byte conversion and writable completion, excluding line splitting
+and external processes.

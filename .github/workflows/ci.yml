@@ -695,6 +695,12 @@ jobs:
           node --test packages/vsplit2/test/*.test.cjs
           node scripts/native-run-conformance/lines.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vsplit2 scripts/native-run-conformance/lines.cjs
+      - name: ADB and emulator transform callbacks on node
+        run: |
+          npm --prefix scripts/native-run-conformance/transforms ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vthrough2/test/*.test.cjs
+          node scripts/native-run-conformance/transforms/compare.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vthrough2 scripts/native-run-conformance/transforms/compare.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2735,6 +2741,11 @@ jobs:
         run: |
           bun test packages/vsplit2/test/*.test.cjs
           bun scripts/native-run-conformance/lines.cjs
+      - name: ADB and emulator transform callbacks on bun
+        run: |
+          npm --prefix scripts/native-run-conformance/transforms ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vthrough2/test/*.test.cjs
+          bun scripts/native-run-conformance/transforms/compare.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

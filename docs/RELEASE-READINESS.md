@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 27, 2026 the workspace has **428 package folders**. GitHub has
+As of December 27, 2026 the workspace has **429 package folders**. GitHub has
 **36 release families** with 78 published revisions and archives for **122 distinct
-package folders**. The other 306 folders have no published archive. Each family
+package folders**. The other 307 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -134,6 +134,7 @@ entries blurred those boundaries.
 | `velementtree` | Unpublished. [Caller checks](../scripts/sax-conformance#android-sdk-metadata) | Android SDK package metadata traversal. |
 | `vini` | Unpublished. [Caller checks](../scripts/native-run-conformance#emulator-settings) | Android emulator settings and discovery. |
 | `vsplit2` | Unpublished. [Caller checks](../scripts/native-run-conformance#emulator-and-adb-output) | ADB and emulator output streams. |
+| `vthrough2` | Unpublished. [Caller checks](../scripts/native-run-conformance#android-stream-transforms) | ADB and emulator transform callbacks. |
 | `ventities` | Unpublished. [Character references and parse5](../scripts/testing-library-conformance#character-references) | Review normalized attribute output when moving from entities 6 and test both parse5 entry points. |
 | `vcsstools-css-tokenizer` | Unpublished. [CSS tokenization](../scripts/testing-library-conformance#css-tokenization) | Check the complete pinned style stack when adopting the tokenizer with the component parser. |
 | `vcsstools-css-parser-algorithms` | Unpublished. [CSS component values](../scripts/testing-library-conformance#css-component-values) | Pack together with the VPM tokenizer. Verify computed styles in the consuming site before adoption. |

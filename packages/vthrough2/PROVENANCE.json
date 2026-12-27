@@ -1,0 +1,30 @@
+{
+  "upstream": {
+    "name": "through2",
+    "version": "5.0.15",
+    "npmIntegrity": "sha512-1fX75aY5hokkp7B5MYDzwnlU/E8EIWqtBrdE7gm+F9u5BjPDUAxg+G/YZdIrya5lCCm3vMwo1XE1weUKkcUNJw==",
+    "repository": "https://github.com/rvagg/through2",
+    "checked": "2026-12-27"
+  },
+  "additionalBaseline": {
+    "name": "through2",
+    "version": "4.0.2",
+    "npmIntegrity": "sha512-iOqSav00cVxEEICeD7TjLB1sueEL+81Wpzp2bY17uZjZN0pWZPuo4suZ/61VujxmqSGFfgOcNuTZ85QJwNZQpw=="
+  },
+  "caller": {
+    "revision": "9ff9f8ff11f7857de43d5351ed34a1cd88f9527c",
+    "scope": "Capacitor 8.2.0 uses native-run 2.0.3 for ADB, emulator startup and console output."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Node transforms for Android emulator and ADB diagnostics. See README for limits."
+  },
+  "changes": [
+    "Use the built-in Transform without readable-stream.",
+    "Keep callable CommonJS and named imports in one implementation."
+  ],
+  "references": [
+    "https://github.com/rvagg/through2"
+  ]
+}
