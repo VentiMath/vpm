@@ -601,6 +601,8 @@ jobs:
         run: |
           node --test packages/vinquirer-confirm/test/*.test.cjs
           node scripts/terminal-layout-conformance/confirm.cjs
+          TERM=dumb node scripts/terminal-layout-conformance/backspace.cjs
+          TERM=xterm-256color node scripts/terminal-layout-conformance/backspace.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vinquirer-confirm scripts/terminal-layout-conformance/confirm.cjs
       - name: SAX XML events for jsdom on node
         run: |
@@ -2568,6 +2570,8 @@ jobs:
         run: |
           bun test packages/vinquirer-confirm/test/*.test.cjs
           bun scripts/terminal-layout-conformance/confirm.cjs
+          TERM=dumb bun scripts/terminal-layout-conformance/backspace.cjs
+          TERM=xterm-256color bun scripts/terminal-layout-conformance/backspace.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

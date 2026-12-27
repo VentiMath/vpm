@@ -209,3 +209,19 @@ The confirmation benchmark compares both complete implementations. Backspace
 on dumb terminals, an interrupted prompt with Return buffered and premature
 end of input have separate regression tests. Those tests expect the edited
 reply or an explicit rejection.
+
+### Backspace on dumb terminals
+
+With Node 24.22.1 and Bun 1.4.4, @inquirer/confirm 5.1.21 on
+@inquirer/core 10.3.2 accepted an edited negative reply when `TERM=dumb`.
+The test sends Y, Backspace, N and Return using both common erase bytes
+(8 and 127). Readline retained the erase byte, leaving Y at the beginning
+of the answer. VPM removes the preceding character when that byte was
+inserted literally. With `TERM=xterm-256color`, both implementations declined.
+
+After installing the [prompt controls](#inquirer), repeat with either runtime.
+
+```sh
+TERM=dumb node scripts/terminal-layout-conformance/backspace.cjs
+TERM=xterm-256color node scripts/terminal-layout-conformance/backspace.cjs
+```
