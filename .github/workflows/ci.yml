@@ -684,6 +684,12 @@ jobs:
           node --test packages/velementtree/test/*.test.cjs
           node scripts/sax-conformance/elementtree.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs velementtree scripts/sax-conformance/elementtree.cjs
+      - name: Android emulator settings and discovery on node
+        run: |
+          npm --prefix scripts/native-run-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vini/test/*.test.cjs
+          node scripts/native-run-conformance/ini.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vini scripts/native-run-conformance/ini.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2715,6 +2721,11 @@ jobs:
         run: |
           bun test packages/velementtree/test/*.test.cjs
           bun scripts/sax-conformance/elementtree.cjs
+      - name: Android emulator settings and discovery on bun
+        run: |
+          npm --prefix scripts/native-run-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vini/test/*.test.cjs
+          bun scripts/native-run-conformance/ini.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs
