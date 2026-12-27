@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "@ionic/utils-array",
+    "version": "2.1.6",
+    "npmIntegrity": "sha512-0JZ1Zkp3wURnv8oq6Qt7fMPo5MpjbLoUoa9Bu2Q4PJuSDWM8H8gwF3dQO7VTeUj3/0o1IB1wGkFWZZYgUXZMUg==",
+    "repository": "https://github.com/ionic-team/ionic-cli",
+    "checked": "2026-12-27"
+  },
+  "caller": {
+    "revision": "9ff9f8ff11f7857de43d5351ed34a1cd88f9527c",
+    "scope": "Capacitor 8.2.0 uses @ionic/utils-subprocess 3.0.1 to find mobile tools. map handles executable suffixes and concurrentFilter probes PATH directories."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Ordered asynchronous array operations for Ionic executable discovery. See README for limits."
+  },
+  "changes": [
+    "Keep executable lookup in PATH order even when checks finish out of order.",
+    "Skip holes in concurrent filters and retain explicit undefined values.",
+    "Keep replace from appending an item at an out-of-range index equal to the array length."
+  ],
+  "references": [
+    "https://github.com/ionic-team/ionic-cli"
+  ]
+}

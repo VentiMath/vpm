@@ -188,3 +188,21 @@ Run `node scripts/testing-library-conformance/leaf-archives.cjs vionic-utils-ter
 for fresh and frozen installs. Benchmarks cover a 12-row device list, a
 wrapped build warning and a web asset path. They exclude CLI startup
 and device discovery.
+
+## Executable lookup order
+
+Install the Capacitor fixture with
+`npm ci --prefix scripts/env-paths-conformance --ignore-scripts`.
+Run `scripts/native-run-conformance/array/compare.cjs` on Node and Bun.
+It checks 1,848 array operations against @ionic/utils-array 2.1.6 and
+separately checks sparse inputs and 33 end-index replacements. Ionic
+subprocess 3.0.1 and Capacitor 8.2.0 look up test executables and check
+CocoaPods availability using temporary directories. No tool is launched.
+A simulated Windows case exercises extension order with late matches.
+Use the environment for PATHEXT here. The 3.0.1 caller forwards only PATH
+from its options to its inner lookup.
+
+Run `node scripts/testing-library-conformance/leaf-archives.cjs vionic-utils-array scripts/native-run-conformance/array/compare.cjs`
+for fresh and frozen installs. Timings use asynchronous predicates on 24
+in-memory candidates to isolate ordering and scheduling. Disk access,
+process startup and compilation are excluded.
