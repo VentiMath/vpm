@@ -59,3 +59,24 @@ For fresh and frozen installs run
 The benchmark uses the installed 4.0.2 control. It times creation, line
 writes, byte conversion and writable completion, excluding line splitting
 and external processes.
+
+## iOS binary property lists
+
+Install the base fixture and run
+`npm ci --prefix scripts/native-run-conformance/binary --ignore-scripts`.
+Run `scripts/native-run-conformance/binary/compare.cjs` with Node and Bun.
+Python 3's plistlib independently encodes synthetic data in memory.
+No device, local pairing data or Apple services are used.
+
+Compare 133 inputs with bplist-parser 0.3.2 and 0.9.0, including large
+object tables, UID values, UTF-16 text and binary data. Feed both
+native-run protocol readers back-to-back messages at three chunk sizes.
+For 33 synthetic pair records also check the client's unwrapped result.
+A separate wide-integer input checks truncation in the installed parser
+and a logging failure in the current parser when native-run calls
+JSON.stringify. Verify both protocols deliver exact integers in VPM.
+
+For fresh and frozen installs run
+`node scripts/testing-library-conformance/leaf-archives.cjs vbplist-parser scripts/native-run-conformance/binary/compare.cjs`.
+The benchmark compares buffer decoding to the installed 0.3.2 release.
+Encoding, protocol framing, JSON and device I/O are outside the timed region.

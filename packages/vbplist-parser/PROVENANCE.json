@@ -1,0 +1,30 @@
+{
+  "upstream": {
+    "name": "bplist-parser",
+    "version": "0.9.0",
+    "npmIntegrity": "sha512-v348/cGHd1Xc/p0vbHG2cnhvbdrKWOqQAfzLqAV1m0ViaYLkb+rDJV+Q5QQYF3LeNblfC10LQvjF722w3noXzw==",
+    "repository": "https://github.com/joeferner/node-bplist-parser",
+    "checked": "2026-12-27"
+  },
+  "additionalBaseline": {
+    "name": "bplist-parser",
+    "version": "0.3.2",
+    "npmIntegrity": "sha512-apC2+fspHGI3mMKj+dGevkGo/tCqVB8jMb6i+OX+E29p0Iposz07fABkRIfVUPNd5A5VbuOz1bZbnmkKLYF+wQ=="
+  },
+  "caller": {
+    "revision": "9ff9f8ff11f7857de43d5351ed34a1cd88f9527c",
+    "scope": "Capacitor 8.2.0 uses native-run 2.0.3 for iOS property list messages and binary pair records."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Binary property list decoding for iOS device messages. See README for limits."
+  },
+  "changes": [
+    "Use native BigInt for integers outside the safe Number range.",
+    "Bound offsets, lengths, references and decoded expansion per input."
+  ],
+  "references": [
+    "https://github.com/joeferner/node-bplist-parser"
+  ]
+}
