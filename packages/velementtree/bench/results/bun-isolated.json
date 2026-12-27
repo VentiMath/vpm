@@ -1,0 +1,1327 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-27T09:57:37.365Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/sax-conformance/metadata.cjs": "557b20b3229e018ad801be0ef61bdabec41ab9995a3aca837251d57cadecf56b",
+    "../../scripts/sax-conformance/package-lock.json": "e6ea89434c7d0e18b8bbb936f06c427ecbb6250d7b2506f1663f2d5559a79e4a",
+    "../../scripts/sax-conformance/samples.cjs": "502f619327a5d3615342397e36e9a00b4912291f26057a21212a3497e8f9b4f9",
+    "../vsax/index.cjs": "5318a4c92af4ed0ed6cadccba0e8daa41cdca34ce7fa8cc87a5d906d7554f8c4",
+    "../vsaxes/index.cjs": "b94a0ab01c82ba39921440c3deb655ddb7054eae319d8ee4d7e22c96671450e3",
+    "../vxmlchars/index.cjs": "7c4b37c592caa74b86dd5b8f462f0e4f04d98ea67f2114dffb40acc844fe02b0",
+    "PROVENANCE.json": "fce8c0b932efafdff325c722eb4f2caabbef4510c0a49cd1251053e1ce50b16b",
+    "bench/compare.cjs": "7a0f0fbde6084d14534523bbdb1456a9365b01c6c360a1d925549209c3c737ce",
+    "index.cjs": "96743592e7aacbd46539a1c451792b48ca1580c2ceec4a7005b24107e9befa8d",
+    "package.json": "fca7201f9dd802c81275fe29cb9d6cd22566ba8dd8f118571e6471ba402900bf"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 45550,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Platform XML and SDK fields",
+            "iterations": 416,
+            "samples": [
+              20866.387019230784,
+              21498.295673076893,
+              21780.649038461503,
+              20235.978365384708,
+              22475.562499999967,
+              20668.069711538454,
+              21360.57692307698,
+              22110.576923076875,
+              20434.295673076973,
+              21215.74519230776,
+              20625.699519230744,
+              21111.778846153775
+            ]
+          },
+          {
+            "case": "Build tools without API level",
+            "iterations": 743,
+            "samples": [
+              13640.029609690459,
+              13903.543741588152,
+              13885.374158815577,
+              13328.117092866729,
+              13883.355316285342,
+              14094.60430686412,
+              13218.931359354037,
+              13604.250336473675,
+              13733.681022880182,
+              12903.880215343195,
+              13693.13593539701,
+              13885.262449528878
+            ]
+          },
+          {
+            "case": "Repeat lookups on a parsed tree",
+            "iterations": 12932,
+            "samples": [
+              736.7640736158445,
+              769.2223167336846,
+              712.467135787193,
+              728.8959944324205,
+              716.9424682957052,
+              765.3946025363384,
+              786.7177544076752,
+              761.4508969996906,
+              728.1936282090873,
+              773.439916486234,
+              765.7684039591712,
+              729.6563563253959
+            ]
+          }
+        ],
+        "checksum": 11567
+      },
+      "vpm": {
+        "pid": 45551,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Platform XML and SDK fields",
+            "iterations": 416,
+            "samples": [
+              8507.012019230764,
+              7031.651442307731,
+              7680.487980769258,
+              8257.411057692287,
+              6829.826923076909,
+              8719.850961538506,
+              8664.96394230769,
+              7016.627403846138,
+              9216.14423076927,
+              8554.487980769265,
+              7620.093750000014,
+              8917.668269230735
+            ]
+          },
+          {
+            "case": "Build tools without API level",
+            "iterations": 743,
+            "samples": [
+              5531.796769851928,
+              5630.608344549186,
+              6316.676985195215,
+              5600.662180349937,
+              5923.283983849274,
+              6019.963660834429,
+              5926.20053835808,
+              5826.3795423957035,
+              5712.707940780651,
+              6999.775235531613,
+              5850.830417227474,
+              5579.687752355334
+            ]
+          },
+          {
+            "case": "Repeat lookups on a parsed tree",
+            "iterations": 12932,
+            "samples": [
+              692.4264614908786,
+              612.4858490566022,
+              647.8986235694446,
+              625.2126507887391,
+              657.8642128054389,
+              646.9996906897677,
+              675.369239096815,
+              615.8399319517525,
+              666.2059232910675,
+              635.6712032168277,
+              660.2194556139812,
+              639.4054283946771
+            ]
+          }
+        ],
+        "checksum": 9184
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 45552,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Platform XML and SDK fields",
+            "iterations": 912,
+            "samples": [
+              8088.541666666684,
+              9823.053728070188,
+              8061.403508771934,
+              7824.972587719284,
+              8439.921052631567,
+              8370.293859649137,
+              8733.415570175446,
+              8078.445175438549,
+              8639.026315789448,
+              7452.165570175452,
+              8552.540570175432,
+              7447.734649122787
+            ]
+          },
+          {
+            "case": "Build tools without API level",
+            "iterations": 904,
+            "samples": [
+              7958.011061946867,
+              6379.378318583995,
+              6284.4767699115855,
+              12177.129424778832,
+              9842.965707964515,
+              6836.97455752221,
+              6376.844026548708,
+              9493.501106194712,
+              6546.228982300847,
+              5990.090707964569,
+              7138.090707964534,
+              6242.763274336294
+            ]
+          },
+          {
+            "case": "Repeat lookups on a parsed tree",
+            "iterations": 17150,
+            "samples": [
+              600.0486297376104,
+              678.0053644314869,
+              613.8678717201158,
+              606.4067055393624,
+              589.147230320694,
+              621.7055393585989,
+              590.5418075801749,
+              589.8081049562645,
+              590.2380758017471,
+              604.6064139941707,
+              583.0369096209937,
+              575.7142857142878
+            ]
+          }
+        ],
+        "checksum": 11744
+      },
+      "upstream": {
+        "pid": 45555,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Platform XML and SDK fields",
+            "iterations": 912,
+            "samples": [
+              21112.436403508756,
+              20642.68092105262,
+              22054.916666666657,
+              21399.808114035124,
+              21318.484649122795,
+              20738.623903508735,
+              20932.519736842056,
+              20850.283991228094,
+              21086.02850877193,
+              20421.875000000007,
+              22100.14692982454,
+              21449.1951754386
+            ]
+          },
+          {
+            "case": "Build tools without API level",
+            "iterations": 904,
+            "samples": [
+              14470.870575221283,
+              13236.126106194579,
+              13126.521017699182,
+              12205.936946902682,
+              13451.373893805283,
+              13444.275442477912,
+              13505.807522123892,
+              13346.515486725655,
+              12816.970132743376,
+              14045.907079646007,
+              13775.073008849457,
+              13868.132743362821
+            ]
+          },
+          {
+            "case": "Repeat lookups on a parsed tree",
+            "iterations": 17150,
+            "samples": [
+              744.7594752186625,
+              732.7332361516098,
+              769.5894460641374,
+              752.9834985422759,
+              766.5087463556783,
+              771.3289795918241,
+              714.8250728863012,
+              730.133586005838,
+              766.0325947521886,
+              731.7128279883354,
+              770.1871137026238,
+              801.7031486880372
+            ]
+          }
+        ],
+        "checksum": 5152
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 45556,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Platform XML and SDK fields",
+            "iterations": 517,
+            "samples": [
+              22415.941972920707,
+              22572.212765957465,
+              22427.54545454542,
+              21600.903288201203,
+              21830.835589941966,
+              22609.20309477759,
+              22624.437137330802,
+              22125.162475822082,
+              22074.468085106426,
+              22770.228239845328,
+              23870.487427466178,
+              21798.27659574464
+            ]
+          },
+          {
+            "case": "Build tools without API level",
+            "iterations": 694,
+            "samples": [
+              14349.48414985586,
+              15028.097982708878,
+              14398.955331411978,
+              14828.649855907719,
+              15375.180115273826,
+              13298.691642651278,
+              14180.655619596499,
+              13987.69164265126,
+              14977.244956772403,
+              14300.492795389011,
+              13521.132564841424,
+              14541.487031700202
+            ]
+          },
+          {
+            "case": "Repeat lookups on a parsed tree",
+            "iterations": 17526,
+            "samples": [
+              758.0665867853429,
+              704.3392673741863,
+              722.405283578685,
+              813.6554262238969,
+              718.3517630948304,
+              746.4006048157016,
+              748.5806801323771,
+              739.1185667009026,
+              706.816501198218,
+              784.3085130662981,
+              730.8664840807945,
+              723.4679904142395
+            ]
+          }
+        ],
+        "checksum": 22496
+      },
+      "vpm": {
+        "pid": 45570,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Platform XML and SDK fields",
+            "iterations": 517,
+            "samples": [
+              9396.357833655735,
+              8869.520309477764,
+              8541.102514506776,
+              9592.199226305624,
+              8612.26692456484,
+              9040.295938104453,
+              10704.224371373322,
+              12193.261121856842,
+              11963.24951644101,
+              10194.95551257248,
+              8444.551257253403,
+              7921.421663442921
+            ]
+          },
+          {
+            "case": "Build tools without API level",
+            "iterations": 694,
+            "samples": [
+              5928.314121037421,
+              5864.2536023054845,
+              7099.243515850138,
+              5998.439481268001,
+              5443.263688760808,
+              6350.384726224806,
+              7095.100864553283,
+              5920.02881844371,
+              6235.710374639775,
+              6325.948126801196,
+              7515.791066282418,
+              5947.106628242091
+            ]
+          },
+          {
+            "case": "Repeat lookups on a parsed tree",
+            "iterations": 17526,
+            "samples": [
+              565.9710144927551,
+              597.0985963711047,
+              609.6799041424167,
+              591.3048042907737,
+              604.1642702270896,
+              575.5282437521422,
+              596.2023279698777,
+              605.3530183727038,
+              582.8364144699364,
+              596.566073262582,
+              604.1690060481563,
+              591.447506561682
+            ]
+          }
+        ],
+        "checksum": 8160
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 45572,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Platform XML and SDK fields",
+            "iterations": 1034,
+            "samples": [
+              8513.57930367503,
+              8700.394584139289,
+              7749.838491295955,
+              8496.654738878138,
+              8372.541586073527,
+              7824.992263056108,
+              8452.4100580271,
+              8584.663442940067,
+              7564.473887814307,
+              8890.916827852969,
+              8021.800773694425,
+              7844.052224371369
+            ]
+          },
+          {
+            "case": "Build tools without API level",
+            "iterations": 1725,
+            "samples": [
+              6101.8115942028935,
+              6775.386666666671,
+              6606.714782608675,
+              6182.077101449278,
+              7170.0243478260845,
+              6800.700289855028,
+              7505.531594202905,
+              6657.802318840619,
+              6929.492753623152,
+              6192.922318840551,
+              6514.130434782574,
+              6925.048695652154
+            ]
+          },
+          {
+            "case": "Repeat lookups on a parsed tree",
+            "iterations": 15134,
+            "samples": [
+              588.1018237082022,
+              605.0063433328918,
+              611.2010704374244,
+              598.2005418263533,
+              594.7948328267471,
+              576.623827144172,
+              569.2315316505928,
+              589.37386018237,
+              604.4585040306595,
+              595.6648605788329,
+              576.8689044535463,
+              602.079754195854
+            ]
+          }
+        ],
+        "checksum": 11744
+      },
+      "upstream": {
+        "pid": 45573,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Platform XML and SDK fields",
+            "iterations": 1034,
+            "samples": [
+              21582.406189555142,
+              22102.35299806577,
+              20494.64023210833,
+              21376.29013539654,
+              20012.773694390686,
+              20464.21663442937,
+              20806.37427466148,
+              20804.521276595777,
+              21711.919729206977,
+              20587.28239845264,
+              20424.202127659526,
+              20416.626692456484
+            ]
+          },
+          {
+            "case": "Build tools without API level",
+            "iterations": 1725,
+            "samples": [
+              14175.67652173912,
+              13591.521739130441,
+              14394.927536231922,
+              16915.21739130437,
+              15810.483478260894,
+              14706.03884057973,
+              15124.782608695636,
+              15742.028985507295,
+              14896.40115942034,
+              18826.98028985507,
+              17104.057971014496,
+              13739.662028985445
+            ]
+          },
+          {
+            "case": "Repeat lookups on a parsed tree",
+            "iterations": 15134,
+            "samples": [
+              691.4728426060589,
+              724.6404123166482,
+              775.5247786441225,
+              728.1287167966241,
+              770.5580150654129,
+              773.3772300779709,
+              716.8296550812628,
+              690.8093035549084,
+              772.5403065944186,
+              774.8336857407207,
+              703.63360644906,
+              682.4176027487796
+            ]
+          }
+        ],
+        "checksum": 4768
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 45576,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Platform XML and SDK fields",
+            "iterations": 512,
+            "samples": [
+              20401.287109375,
+              22132.73046875003,
+              21528.646484375025,
+              19949.218749999996,
+              21764.81054687507,
+              20201.82226562506,
+              21164.38671874998,
+              21127.603515625036,
+              21235.107421874956,
+              21200.35742187498,
+              20970.539062499905,
+              21875.406250000062
+            ]
+          },
+          {
+            "case": "Build tools without API level",
+            "iterations": 697,
+            "samples": [
+              13092.718794835026,
+              12968.974175035795,
+              13334.70875179346,
+              13153.934002869533,
+              13715.80631276907,
+              13697.632711621343,
+              13581.06169296988,
+              13216.40459110483,
+              13831.898134863763,
+              13436.632711621183,
+              12144.606886657088,
+              13082.496413199318
+            ]
+          },
+          {
+            "case": "Repeat lookups on a parsed tree",
+            "iterations": 13951,
+            "samples": [
+              664.6566554368825,
+              687.3461400616509,
+              684.5357322055728,
+              691.6021073758169,
+              695.6192387642429,
+              670.41495233317,
+              694.7590853702252,
+              661.6043294387437,
+              685.3540964805389,
+              681.5819654505027,
+              683.8040283850638,
+              682.6989463120891
+            ]
+          }
+        ],
+        "checksum": 9184
+      },
+      "vpm": {
+        "pid": 45578,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Platform XML and SDK fields",
+            "iterations": 512,
+            "samples": [
+              22638.753906249975,
+              24772.216796875025,
+              21166.339843750047,
+              19873.29101562496,
+              20553.54882812499,
+              20530.191406250007,
+              21073.242187500062,
+              20867.919921874978,
+              22219.72656249993,
+              21618.083984375036,
+              23976.23828124995,
+              22309.814453125076
+            ]
+          },
+          {
+            "case": "Build tools without API level",
+            "iterations": 697,
+            "samples": [
+              13417.144906743075,
+              13831.599713055954,
+              13008.190817790453,
+              13084.469153515036,
+              13539.454806312786,
+              13905.129124820796,
+              14347.621233859318,
+              14323.589670014264,
+              14842.001434720232,
+              13809.780487804836,
+              13101.625538020126,
+              16978.239598278375
+            ]
+          },
+          {
+            "case": "Repeat lookups on a parsed tree",
+            "iterations": 13951,
+            "samples": [
+              698.6476955057011,
+              699.0418607985107,
+              708.9694645545071,
+              735.5596014622619,
+              710.8779298974991,
+              713.7062576159399,
+              716.092609848752,
+              742.3959572790486,
+              710.035696365844,
+              686.3635581678751,
+              694.4932262920177,
+              695.1801304566033
+            ]
+          }
+        ],
+        "checksum": 5984
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 45592,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Platform XML and SDK fields",
+            "iterations": 595,
+            "samples": [
+              23128.64201680671,
+              26894.53781512601,
+              26302.801680672288,
+              21807.77310924376,
+              22130.741176470627,
+              21748.179831932728,
+              21535.924369747892,
+              24064.21512605037,
+              21829.480672268903,
+              21923.599999999962,
+              24958.1226890757,
+              30027.030252100845
+            ]
+          },
+          {
+            "case": "Build tools without API level",
+            "iterations": 729,
+            "samples": [
+              15787.551440329271,
+              14146.032921810689,
+              14449.75994513027,
+              14563.67078189293,
+              13665.351165980795,
+              13467.13443072703,
+              14205.818930041154,
+              14015.032921810664,
+              13472.565157750363,
+              13399.92043895751,
+              13411.123456790101,
+              13612.082304526655
+            ]
+          },
+          {
+            "case": "Repeat lookups on a parsed tree",
+            "iterations": 12771,
+            "samples": [
+              726.062328713495,
+              708.9793281653697,
+              732.8061232479902,
+              710.0919270221585,
+              741.5531281810345,
+              724.3755383290248,
+              751.1255970558294,
+              712.584527444992,
+              713.6513193954999,
+              731.0377417586654,
+              711.1620076736302,
+              724.7932033513547
+            ]
+          }
+        ],
+        "checksum": 8544
+      },
+      "upstream": {
+        "pid": 45594,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Platform XML and SDK fields",
+            "iterations": 595,
+            "samples": [
+              21427.31092436978,
+              21053.43193277311,
+              23034.59327731091,
+              20960.43361344535,
+              21844.3277310924,
+              19600.351260504136,
+              20871.008403361346,
+              21591.73613445378,
+              20265.33613445382,
+              19765.3361344538,
+              21636.344537815134,
+              21282.35294117649
+            ]
+          },
+          {
+            "case": "Build tools without API level",
+            "iterations": 729,
+            "samples": [
+              13632.943758573334,
+              13401.748971193512,
+              12792.695473251024,
+              13405.178326474637,
+              14661.17969821672,
+              13778.06310013721,
+              14296.296296296332,
+              14973.079561042578,
+              14406.835390946446,
+              14687.35665294926,
+              14623.799725651588,
+              13564.52949245546
+            ]
+          },
+          {
+            "case": "Repeat lookups on a parsed tree",
+            "iterations": 12771,
+            "samples": [
+              741.5335525800594,
+              736.1535510140102,
+              709.5078693915951,
+              766.0226293947217,
+              696.5586093493087,
+              802.8443348210844,
+              741.6640043849299,
+              780.6717563229204,
+              748.6819356354245,
+              805.9927178764358,
+              756.1075875029363,
+              884.7519379845058
+            ]
+          }
+        ],
+        "checksum": 5856
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Platform XML and SDK fields",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 21163.762019230766,
+          "vpmNs": 8382.211538461524,
+          "changePct": -60.39356551616436
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 21099.232456140344,
+          "vpmNs": 8229.417763157911,
+          "changePct": -60.99660127322324
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 22421.743713733063,
+          "vpmNs": 9218.326885880095,
+          "changePct": -58.88666375116056
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 20695.90183752421,
+          "vpmNs": 8412.475822050314,
+          "changePct": -59.351972733087365
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 21182.37207031248,
+          "vpmNs": 21392.211914062544,
+          "changePct": 0.9906343022090258
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 21167.8924369748,
+          "vpmNs": 22629.691596638666,
+          "changePct": 6.905737848093385
+        }
+      ]
+    },
+    {
+      "case": "Build tools without API level",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 13713.408479138596,
+          "vpmNs": 5838.604979811589,
+          "changePct": -57.42411531973603
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 13447.824668141599,
+          "vpmNs": 6691.601769911528,
+          "changePct": -50.24026610218838
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 14374.219740633918,
+          "vpmNs": 6117.074927953889,
+          "changePct": -57.44412539720838
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 15010.591884057987,
+          "vpmNs": 6716.594492753645,
+          "changePct": -55.25429946645202
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 13275.556671449145,
+          "vpmNs": 13820.690100430395,
+          "changePct": 4.10629431573013
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 14037.17969821677,
+          "vpmNs": 13840.19204389573,
+          "changePct": -1.4033278661102155
+        }
+      ]
+    },
+    {
+      "case": "Repeat lookups on a parsed tree",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 749.1074853077675,
+          "vpmNs": 647.4491571296062,
+          "changePct": -13.570593028635336
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 759.5080466472323,
+          "vpmNs": 595.2952186588927,
+          "changePct": -21.620946442008037
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 734.9925253908486,
+          "vpmNs": 596.3842006162299,
+          "changePct": -18.858467261406588
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 726.3845645566362,
+          "vpmNs": 595.2298467027899,
+          "changePct": -18.055823905605596
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 684.1698802953183,
+          "vpmNs": 709.5025804601755,
+          "changePct": 3.702691523620194
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 752.3947615691804,
+          "vpmNs": 724.5843708401898,
+          "changePct": -3.696249914205918
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Platform XML and SDK fields",
+      "upstream_ns": 21131,
+      "vpm_ns": 8397,
+      "change_pct": -59.9,
+      "upstream_first_pct": -59.6,
+      "vpm_first_pct": -60.2,
+      "process_range_pct": "-60.4, -61.0, -58.9, -59.4",
+      "control_max_abs_pct": 6.9,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Build tools without API level",
+      "upstream_ns": 14044,
+      "vpm_ns": 6404,
+      "change_pct": -56.3,
+      "upstream_first_pct": -57.4,
+      "vpm_first_pct": -52.7,
+      "process_range_pct": "-57.4, -50.2, -57.4, -55.3",
+      "control_max_abs_pct": 4.1,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Repeat lookups on a parsed tree",
+      "upstream_ns": 742,
+      "vpm_ns": 596,
+      "change_pct": -18.5,
+      "upstream_first_pct": -16.2,
+      "vpm_first_pct": -19.8,
+      "process_range_pct": "-13.6, -21.6, -18.9, -18.1",
+      "control_max_abs_pct": 3.7,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

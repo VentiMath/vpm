@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "elementtree",
+    "version": "0.1.7",
+    "repository": "https://github.com/racker/node-elementtree",
+    "checked": "2026-12-27",
+    "npmIntegrity": "sha512-wkgGT6kugeQk/P6VZ/f4T+4HB41BVgNBq5CDIZVbQ02nvTVqAiVTbskxxu3eA/X96lMlfYOwnLQpN2v5E1zDEg=="
+  },
+  "caller": {
+    "revision": "9ff9f8ff11f7857de43d5351ed34a1cd88f9527c",
+    "scope": "native-run 2.0.3 reads package.xml for SDK paths, names, API levels and revisions"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "XML element traversal for native-run Android SDK discovery. See README for limits."
+  },
+  "changes": [
+    "Construct an element tree with vsax events for the SDK metadata reader.",
+    "Use direct child path traversal and preserve text and tail values."
+  ],
+  "references": [
+    "https://github.com/racker/node-elementtree"
+  ]
+}

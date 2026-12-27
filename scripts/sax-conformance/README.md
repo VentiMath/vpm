@@ -32,3 +32,17 @@ early success on malformed XML and inherited names in the control.
 Use `node scripts/testing-library-conformance/leaf-archives.cjs vxml2js scripts/sax-conformance/xml2js.cjs`
 for packed installs. The benchmark includes parser or builder creation
 and excludes filesystem and device access.
+
+## Android SDK metadata
+
+Run `scripts/sax-conformance/elementtree.cjs` on Node and Bun. For each
+of 175 synthetic documents, compare the element tree and native-run's
+package path, name, API level and revision fields with elementtree 0.1.7.
+The tests cover ten relative queries per document, including incomplete
+versions, optional fields, repeated children, empty text, CDATA and
+character references. Separate checks verify the differences for
+duplicate and inherited attributes.
+
+Use `node scripts/testing-library-conformance/leaf-archives.cjs velementtree scripts/sax-conformance/elementtree.cjs`
+for packed installs. The benchmark times platform and build-tool reads
+with field lookups, then isolates repeated lookups on an existing tree.
