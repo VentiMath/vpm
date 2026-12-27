@@ -264,3 +264,23 @@ node scripts/testing-library-conformance/leaf-archives.cjs vcliui scripts/termin
 The layout benchmark captures row and span calls from the MSW command and
 replays them with fresh column objects. The parser benchmark measures
 argument decoding. Neither includes process startup or worker installation.
+
+### Command locales
+
+After [preparing the MSW command](#msw-commands), compare the 27 JSON
+catalogs supplied by yargs. Check every plain message and each plural entry
+at counts zero, one and two. The CLI runs successful setup, missing command,
+help and setup help in each catalog, two regional fallbacks and the C locale.
+
+```sh
+node scripts/terminal-layout-conformance/locales.cjs
+bun scripts/terminal-layout-conformance/locales.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vy18n scripts/terminal-layout-conformance/locales.cjs vcliui vyargs-parser
+```
+
+The comparison holds the parser and layout constant when changing the
+message provider. It then checks the VPM parser and layout together. With
+VPM's cell widths, six Hindi and Thai screens have different spacing before
+right-aligned type labels. The test checks the wording, line breaks and
+80-cell right edge. Separate assertions cover stale locale state, inherited
+message keys and fallback from a dash-separated region.

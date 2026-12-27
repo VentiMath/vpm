@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "y18n",
+    "version": "5.0.8",
+    "repository": "https://github.com/yargs/y18n",
+    "checked": "2026-12-26",
+    "npmIntegrity": "sha512-0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA=="
+  },
+  "caller": {
+    "revision": "3a31373b361e5f1a22a2eb36c22157ae02380dec",
+    "scope": "MSW 2.7.5 CLI via yargs 17.7.2"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Read-only locale messages for yargs command help and errors. See README for limits."
+  },
+  "changes": [
+    "Resolve localized labels, templates and one/other forms without writing files.",
+    "Keep the reported locale current and handle both dash and underscore region separators."
+  ],
+  "references": [
+    "https://github.com/yargs/y18n"
+  ]
+}

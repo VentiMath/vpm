@@ -616,6 +616,11 @@ jobs:
           node --test packages/vcliui/test/*.test.cjs
           node scripts/terminal-layout-conformance/cliui.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vcliui scripts/terminal-layout-conformance/cliui.cjs vyargs-parser
+      - name: MSW locale messages in yargs on node
+        run: |
+          node --test packages/vy18n/test/*.test.cjs
+          node scripts/terminal-layout-conformance/locales.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vy18n scripts/terminal-layout-conformance/locales.cjs vcliui vyargs-parser
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2594,6 +2599,10 @@ jobs:
         run: |
           bun test packages/vcliui/test/*.test.cjs
           bun scripts/terminal-layout-conformance/cliui.cjs
+      - name: MSW locale messages in yargs on bun
+        run: |
+          bun test packages/vy18n/test/*.test.cjs
+          bun scripts/terminal-layout-conformance/locales.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs
