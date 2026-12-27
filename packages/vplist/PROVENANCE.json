@@ -1,0 +1,30 @@
+{
+  "upstream": {
+    "name": "plist",
+    "version": "6.0.2",
+    "repository": "https://github.com/TooTallNate/plist.js",
+    "checked": "2026-12-27",
+    "npmIntegrity": "sha512-aKZHkFibXSf4PM8QD33bb9yTkGGnQR90J1qxpnBwENJDrBH0AuD7S0BUk97Dwxles9V8El94exx0mG4pRxCxmA=="
+  },
+  "caller": {
+    "revision": "9ff9f8ff11f7857de43d5351ed34a1cd88f9527c",
+    "scope": "Capacitor 8.2.0 iOS property lists and native-run 2.0.3 XML device messages"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Apple XML property lists for Capacitor and native-run. See README for limits."
+  },
+  "changes": [
+    "Compose vxmldom and vxmlbuilder for Apple XML with exact large integers and bounded byte views.",
+    "Preserve Node Buffer decoding for native-run and encode empty binary fields with an explicit closing tag."
+  ],
+  "references": [
+    "https://github.com/TooTallNate/plist.js"
+  ],
+  "additionalBaseline": {
+    "name": "plist",
+    "version": "3.1.0",
+    "npmIntegrity": "sha512-uysumyrvkUX0rX/dEVqt8gC3sTBzd4zoWfLeS29nb53imdaXVvLINYXTI2GNqzaMuvacNx4uJQ8+b3zXR0pkgQ=="
+  }
+}

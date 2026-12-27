@@ -663,6 +663,11 @@ jobs:
           node --test packages/vxmlbuilder/test/*.test.cjs
           node scripts/plist-conformance/builder.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vxmlbuilder scripts/plist-conformance/builder.cjs vxmldom
+      - name: Apple XML settings and native device messages on node
+        run: |
+          node --test packages/vplist/test/*.test.cjs
+          node scripts/plist-conformance/plist.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vplist scripts/plist-conformance/plist.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2677,6 +2682,10 @@ jobs:
         run: |
           bun test packages/vxmlbuilder/test/*.test.cjs
           bun scripts/plist-conformance/builder.cjs
+      - name: Apple XML settings and native device messages on bun
+        run: |
+          bun test packages/vplist/test/*.test.cjs
+          bun scripts/plist-conformance/plist.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

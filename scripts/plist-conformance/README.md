@@ -27,3 +27,18 @@ namespaced attributes, repeated children, CDATA and document headers.
 
 Run `node scripts/testing-library-conformance/leaf-archives.cjs vxmlbuilder scripts/plist-conformance/builder.cjs vxmldom`
 to repeat the checks against locally packed dependencies in fresh installs.
+
+## Apple property lists
+
+Run `scripts/plist-conformance/plist.cjs` on Node and Bun. Two upstream
+versions each read and write 129 cases in three formats, including
+synthetic device payloads. Compare XML byte for byte and normalize the
+6.0.2 Uint8Array result to Buffer before comparing values. Another 14
+checks cover current output, including empty data, dates and large
+integers. A debug setting is added once and retained on a second pass.
+The suite also demonstrates 3.1.0 encoding neighboring bytes of a
+subarray and rounding the largest unsigned 64-bit integer.
+
+Use `node scripts/testing-library-conformance/leaf-archives.cjs vplist scripts/plist-conformance/plist.cjs`
+for packed installs. The independent benchmark measures XML operations
+against 3.1.0. It excludes device communication and filesystem access.

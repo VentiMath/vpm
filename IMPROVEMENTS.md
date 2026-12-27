@@ -302,6 +302,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vmswjs-interceptors](packages/vmswjs-interceptors) | @mswjs/interceptors 0.37.6 | Matches the encoded URL before parameter decoding. Keeps the original body available for passthrough after a resolver reads it, with reversible Fetch setup and cancellation. | [Caller checks](scripts/msw-conformance#request-matching), [measurements](packages/vmswjs-interceptors/bench/results) |
 | [vxmldom](packages/vxmldom) | @xmldom/xmldom 0.9.12 and 0.8.11 | Builds an XML tree with vsaxes for both plist reader versions. Rejects trailing text and invalid character references that the installed 0.8.11 reader silently accepts. | [Caller checks](scripts/plist-conformance#xml-reader), [measurements](packages/vxmldom/bench/results) |
 | [vxmlbuilder](packages/vxmlbuilder) | xmlbuilder 15.1.1 and 11.0.1 | One iterative XML writer serves plist and the older xml2js builder. Validates XML characters and keeps formatting separate from text values. | [Caller checks](scripts/plist-conformance#xml-writer), [measurements](packages/vxmlbuilder/bench/results) |
+| [vplist](packages/vplist) | plist 6.0.2 and 3.1.0 | The installed 3.1.0 encoder includes neighboring bytes of a typed array view and its reader rounds large integers. VPM preserves only the selected bytes and exact 64-bit integers, while retaining Buffer output for native-run. | [Caller checks](scripts/plist-conformance#apple-property-lists), [measurements](packages/vplist/bench/results) |
 | [vmsw](packages/vmsw) | msw 2.7.5 | Uses browser APIs for literal and named routes, JSON responses and per-client worker activation. Reuses the existing worker protocol and includes an independent same-origin worker. | [Caller checks](scripts/msw-conformance#worker-lifecycle), [measurements](packages/vmsw/bench/results) |
 | [vcliui](packages/vcliui) | cliui 8.0.1 | Lays out MSW help and examples with VPM terminal widths, wrapping and ANSI handling. Prevents an earlier render from locking a shared column to a narrow width. | [Caller checks](scripts/terminal-layout-conformance#msw-commands), [measurements](packages/vcliui/bench/results) |
 | [vy18n](packages/vy18n) | y18n 5.0.8 | Resolves dash-separated locales such as `fr-CA`, keeps the locale property current and treats inherited names as ordinary keys. Reads catalogs without writing files. | [Caller checks](scripts/terminal-layout-conformance#command-locales), [measurements](packages/vy18n/bench/results) |
@@ -647,9 +648,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 311 Node runtime packages' public declarations compile
+recorded by the tests. All 312 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **422 packages**, including eight declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **423 packages**, including eight declaration-only packages and
 browser packages `vtesting-library-react`, `vtesting-library-dom`, `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

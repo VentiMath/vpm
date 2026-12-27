@@ -1,0 +1,1598 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-27T09:42:15.640Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/plist-conformance/package-lock.json": "ca899b5839e11f9c94094f26fc54535f691d345dd7cfe4349edfeceb97899d4a",
+    "../../scripts/plist-conformance/records.cjs": "f055f36b851e2ff7815787dbc2b5207e496a51612b79f6d3fe69f5b6170ea677",
+    "../vsaxes/index.cjs": "b94a0ab01c82ba39921440c3deb655ddb7054eae319d8ee4d7e22c96671450e3",
+    "../vxmlbuilder/index.cjs": "8e02804df39b8942d5c0c588e383dbe5386db66f5f136d2e52f4994ff31440cd",
+    "../vxmlchars/ed5.cjs": "2adaa52c05ae00f03cb06baa5dd798f91a8ba2f1e01cd88b1c9203c04110805a",
+    "../vxmlchars/index.cjs": "7c4b37c592caa74b86dd5b8f462f0e4f04d98ea67f2114dffb40acc844fe02b0",
+    "../vxmldom/index.cjs": "115753c9eee0795517142821c03707fa75867742c5372784b4a03a246868ab42",
+    "PROVENANCE.json": "8a263213f49da717cbbe9bde7f34057e2ea94e9f536ad50c8d6dd536a9cf0af2",
+    "bench/compare.cjs": "2dad57cdf3de5b886d868df3e39c1f8dfddace84730da3b29ec63c77073b3198",
+    "index.cjs": "22078a36800fdbe4b14393ed7063146cd22820eb912a4571e0a4fa7edaf1b0ea",
+    "package.json": "2f6f4252c9f6235e61d874cc39eeef7098c436b6059289afd1d0be9d625a5295"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 19419,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read application Info.plist",
+            "iterations": 290,
+            "samples": [
+              33596.551724138015,
+              35366.81034482755,
+              35652.01034482764,
+              37171.9827586207,
+              35424.13793103438,
+              38041.66551724138,
+              34466.524137931054,
+              33135.91724137934,
+              34788.36206896545,
+              35063.50344827599,
+              35176.00689655183,
+              32300.575862068945
+            ]
+          },
+          {
+            "case": "Write application Info.plist",
+            "iterations": 408,
+            "samples": [
+              28302.08333333352,
+              29338.9485294117,
+              29229.678921568866,
+              29615.299019607788,
+              28829.96323529429,
+              28824.242647058953,
+              31118.872549019645,
+              28621.220588235297,
+              30887.254901961005,
+              34392.769607843074,
+              30591.196078431465,
+              28529.411764705852
+            ]
+          },
+          {
+            "case": "Add debug key and serialize",
+            "iterations": 121,
+            "samples": [
+              152213.1570247931,
+              64636.36363636291,
+              77688.01652892584,
+              65228.99173553695,
+              75159.78512396697,
+              64780.65289256245,
+              77960.05785123988,
+              68522.72727272719,
+              68726.5867768596,
+              72160.47107438081,
+              66198.347107437,
+              61959.36363636343
+            ]
+          },
+          {
+            "case": "Read XML device payload",
+            "iterations": 717,
+            "samples": [
+              13886.331938633202,
+              12428.986052998695,
+              13185.089260809089,
+              11581.124128312442,
+              12813.110181311193,
+              10916.143654114328,
+              12091.758716875916,
+              12454.613668061604,
+              13231.927475592782,
+              11433.86889818704,
+              12470.421199442086,
+              11435.263598326477
+            ]
+          }
+        ],
+        "checksum": 12064696
+      },
+      "vpm": {
+        "pid": 19435,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read application Info.plist",
+            "iterations": 290,
+            "samples": [
+              45067.3862068965,
+              46128.879310344826,
+              45656.179310344865,
+              44955.45862068964,
+              42614.07931034471,
+              44079.31034482744,
+              46345.1137931035,
+              47570.399999999965,
+              44000.57586206905,
+              151992.09655172404,
+              46030.46206896556,
+              44710.77586206908
+            ]
+          },
+          {
+            "case": "Write application Info.plist",
+            "iterations": 408,
+            "samples": [
+              11420.852941176528,
+              10039.5220588236,
+              9945.66911764696,
+              9621.629901960985,
+              12077.308823529453,
+              10390.215686274698,
+              10520.321078431318,
+              10577.919117647034,
+              10932.598039215745,
+              10828.737745098117,
+              10092.321078431332,
+              10122.752450980424
+            ]
+          },
+          {
+            "case": "Add debug key and serialize",
+            "iterations": 121,
+            "samples": [
+              57308.54545454575,
+              58820.247933884406,
+              51837.47107438017,
+              50331.95041322275,
+              54841.595041321765,
+              56987.603305784876,
+              51566.801652892886,
+              51612.25619834729,
+              56813.71074380167,
+              49341.603305784956,
+              52682.157024793574,
+              52631.19834710756
+            ]
+          },
+          {
+            "case": "Read XML device payload",
+            "iterations": 717,
+            "samples": [
+              16171.08368200847,
+              16796.606694560724,
+              14971.58298465837,
+              16479.83403068346,
+              16213.680613667802,
+              16281.497907950028,
+              16428.754532775725,
+              16149.407252440691,
+              14859.542538354171,
+              17283.88005578807,
+              16153.765690376473,
+              16646.850767085067
+            ]
+          }
+        ],
+        "checksum": 8919168
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 19443,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read application Info.plist",
+            "iterations": 221,
+            "samples": [
+              60227.94117647055,
+              162051.09049773766,
+              112957.95475113121,
+              118948.71493212644,
+              176837.28959276032,
+              109092.76018099533,
+              56507.91855203617,
+              151538.08597285065,
+              49010.180995475166,
+              46221.71945701347,
+              46879.149321266785,
+              47454.94117647042
+            ]
+          },
+          {
+            "case": "Write application Info.plist",
+            "iterations": 883,
+            "samples": [
+              11312.853907134735,
+              11201.34881087194,
+              11382.502831257072,
+              10744.71460928662,
+              11083.144960362433,
+              11629.246885617262,
+              11425.25481313711,
+              11668.176670441673,
+              11079.558323895886,
+              12620.04530011327,
+              10694.03624009067,
+              11114.901472253749
+            ]
+          },
+          {
+            "case": "Add debug key and serialize",
+            "iterations": 181,
+            "samples": [
+              65102.90055248573,
+              83283.83977900507,
+              94509.90055248587,
+              117104.74033149182,
+              66611.87845303847,
+              66726.0607734805,
+              58144.80110497197,
+              57436.23204419924,
+              59709.7127071823,
+              62087.475138121044,
+              60732.044198894124,
+              59027.62430939209
+            ]
+          },
+          {
+            "case": "Read XML device payload",
+            "iterations": 624,
+            "samples": [
+              15958.466346153826,
+              17841.078525640853,
+              17860.110576922947,
+              17540.86538461545,
+              18339.408653846025,
+              18966.746794871935,
+              17232.17147435882,
+              17866.92147435914,
+              17030.11538461542,
+              16805.621794871644,
+              18097.756410256236,
+              18549.14583333348
+            ]
+          }
+        ],
+        "checksum": 10035968
+      },
+      "upstream": {
+        "pid": 19456,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read application Info.plist",
+            "iterations": 221,
+            "samples": [
+              34488.31221719455,
+              35111.04524886884,
+              36833.33484162905,
+              36981.9004524887,
+              34233.977375565606,
+              39105.7692307693,
+              34298.83257918548,
+              36896.307692307746,
+              37390.4615384617,
+              36893.09954751149,
+              36098.791855203766,
+              35361.80090497733
+            ]
+          },
+          {
+            "case": "Write application Info.plist",
+            "iterations": 883,
+            "samples": [
+              30559.691959229862,
+              32141.04416761041,
+              27613.013590033985,
+              27626.604756511962,
+              28206.352208380507,
+              28084.182332955912,
+              29628.35107587769,
+              29480.653454133673,
+              28769.582106455287,
+              27452.15175537933,
+              28169.639864099638,
+              28430.823329558338
+            ]
+          },
+          {
+            "case": "Add debug key and serialize",
+            "iterations": 181,
+            "samples": [
+              67716.38674033147,
+              63741.48618784446,
+              64224.215469613424,
+              63287.756906077026,
+              63976.05524861801,
+              68038.9005524853,
+              65020.950276243515,
+              63477.67403314986,
+              65232.96685082838,
+              62190.839779005975,
+              68788.90055248734,
+              61268.18232044103
+            ]
+          },
+          {
+            "case": "Read XML device payload",
+            "iterations": 624,
+            "samples": [
+              14234.6410256409,
+              12190.37179487186,
+              11764.022435897185,
+              11889.290064102508,
+              12423.943910256514,
+              12432.09134615415,
+              12127.136217948659,
+              13369.591346153844,
+              13945.580128204954,
+              12516.158653846278,
+              12774.705128205273,
+              13503.205128205018
+            ]
+          }
+        ],
+        "checksum": 5272768
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 19622,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read application Info.plist",
+            "iterations": 278,
+            "samples": [
+              36891.33812949645,
+              39590.07913669068,
+              36580.4856115109,
+              40195.59352517985,
+              37242.05755395666,
+              36430.45683453249,
+              37132.643884892124,
+              37598.47122302165,
+              37783.42446043157,
+              40065.34892086334,
+              39053.20863309367,
+              39514.83812949633
+            ]
+          },
+          {
+            "case": "Write application Info.plist",
+            "iterations": 347,
+            "samples": [
+              28515.129682996918,
+              28223.824207492547,
+              29560.757925071914,
+              27264.527377521532,
+              28875.959654178598,
+              27365.994236311184,
+              28096.902017291173,
+              30295.268011527158,
+              27091.138328530233,
+              25247.118155619683,
+              26157.060518732014,
+              27606.74639769438
+            ]
+          },
+          {
+            "case": "Add debug key and serialize",
+            "iterations": 135,
+            "samples": [
+              76447.22222222232,
+              66998.14814814832,
+              65003.392592592274,
+              68330.55555555515,
+              65963.57777777771,
+              63181.785185185145,
+              76251.85185185172,
+              64700.31111111136,
+              67416.05185185208,
+              63357.407407407765,
+              66666.97037037044,
+              65825.92592592559
+            ]
+          },
+          {
+            "case": "Read XML device payload",
+            "iterations": 934,
+            "samples": [
+              12165.149892933516,
+              11849.304068522546,
+              12299.384368308329,
+              13610.679871520413,
+              13156.629550321151,
+              12157.700214132723,
+              13216.229122055598,
+              12040.104925053638,
+              11802.372591006422,
+              12031.539614561094,
+              12660.688436830782,
+              13907.029978586797
+            ]
+          }
+        ],
+        "checksum": 10137088
+      },
+      "vpm": {
+        "pid": 19667,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read application Info.plist",
+            "iterations": 278,
+            "samples": [
+              47114.35611510791,
+              45306.9568345323,
+              80633.09352517984,
+              117229.31654676273,
+              47275.330935251775,
+              45608.51438848924,
+              49101.7661870505,
+              46296.76258992803,
+              49263.18705035981,
+              48908.42086330936,
+              47972.719424460585,
+              46904.075539568345
+            ]
+          },
+          {
+            "case": "Write application Info.plist",
+            "iterations": 347,
+            "samples": [
+              10409.700288184444,
+              11013.449567723152,
+              10715.538904899191,
+              11052.953890489911,
+              10800.314121037423,
+              10659.824207492637,
+              9998.55907780991,
+              10797.429394812387,
+              10213.01729106651,
+              10752.161383285287,
+              12124.999999999874,
+              11161.38328530273
+            ]
+          },
+          {
+            "case": "Add debug key and serialize",
+            "iterations": 135,
+            "samples": [
+              51610.800000000585,
+              56117.89629629634,
+              59465.43703703692,
+              55166.35555555627,
+              55870.37037037051,
+              56328.70370370374,
+              52159.881481481905,
+              56458.94814814778,
+              58183.6444444451,
+              55213.88888888918,
+              54826.23703703666,
+              55935.8
+            ]
+          },
+          {
+            "case": "Read XML device payload",
+            "iterations": 934,
+            "samples": [
+              16565.80085653101,
+              17497.18950749459,
+              16617.906852248376,
+              16218.013918629616,
+              17787.517130621163,
+              17087.92826552469,
+              17653.50642398301,
+              16353.051391863022,
+              16482.423982869266,
+              15775.428265524597,
+              16635.527837259146,
+              16036.223768736772
+            ]
+          }
+        ],
+        "checksum": 9222784
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 19668,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read application Info.plist",
+            "iterations": 242,
+            "samples": [
+              43108.81404958678,
+              44609.15702479334,
+              44536.326446281026,
+              43334.02479338837,
+              46676.13636363625,
+              48532.36776859492,
+              43552.169421487604,
+              47590.735537190034,
+              48297.86363636366,
+              47480.02892561977,
+              44463.4958677687,
+              44233.12396694207
+            ]
+          },
+          {
+            "case": "Write application Info.plist",
+            "iterations": 973,
+            "samples": [
+              10502.826310380256,
+              10565.989722507711,
+              11202.381294963987,
+              10680.49845837612,
+              10825.154162384368,
+              10475.933196300104,
+              11940.348406988736,
+              11411.698869475804,
+              10700.282631038048,
+              10953.879753340227,
+              10931.526207605388,
+              10892.129496402958
+            ]
+          },
+          {
+            "case": "Add debug key and serialize",
+            "iterations": 193,
+            "samples": [
+              55294.04145077707,
+              55803.75647668339,
+              55132.341968912406,
+              54792.31606217631,
+              53087.86528497396,
+              51020.29533678737,
+              53226.253886010134,
+              49622.409326425,
+              53378.02072538867,
+              54211.56994818677,
+              54759.0673575134,
+              55432.42487046611
+            ]
+          },
+          {
+            "case": "Read XML device payload",
+            "iterations": 574,
+            "samples": [
+              19288.980836237093,
+              18598.503484320674,
+              18549.940766550255,
+              19642.566202090497,
+              21886.106271777047,
+              16674.144599303363,
+              20278.601045296113,
+              16955.64808362403,
+              17920.3693379791,
+              18161.00348432067,
+              16730.40069686431,
+              16665.14111498256
+            ]
+          }
+        ],
+        "checksum": 10238208
+      },
+      "upstream": {
+        "pid": 19693,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read application Info.plist",
+            "iterations": 242,
+            "samples": [
+              35723.65702479342,
+              34938.36363636375,
+              35609.16115702475,
+              38308.884297520744,
+              40836.7768595041,
+              39021.69421487594,
+              40999.30991735534,
+              37202.648760330565,
+              43059.743801652876,
+              34124.31404958676,
+              37892.73553719018,
+              37522.38429752071
+            ]
+          },
+          {
+            "case": "Write application Info.plist",
+            "iterations": 973,
+            "samples": [
+              29902.706063720434,
+              28653.905447070847,
+              26390.030832476885,
+              27481.75745118187,
+              28265.844809866365,
+              27606.88591983554,
+              28307.85405960946,
+              27963.172661870507,
+              26619.261048304186,
+              27128.939362795532,
+              26880.010277492343,
+              27577.766700924978
+            ]
+          },
+          {
+            "case": "Add debug key and serialize",
+            "iterations": 193,
+            "samples": [
+              66558.50777202111,
+              68465.89119170886,
+              64938.47150259148,
+              68273.74611398957,
+              69259.06735751274,
+              62895.50777202061,
+              64277.20207253924,
+              59236.18134715038,
+              62077.2901554397,
+              60886.65803108809,
+              63060.01554404068,
+              60050.94818652849
+            ]
+          },
+          {
+            "case": "Read XML device payload",
+            "iterations": 574,
+            "samples": [
+              11799.142857143195,
+              12129.282229965016,
+              11361.569686411272,
+              12595.311846689821,
+              11477.569686411134,
+              12880.588850174232,
+              12838.196864111394,
+              11613.095818815393,
+              13681.331010452706,
+              12536.22299651565,
+              12697.80836236935,
+              12352.20557491281
+            ]
+          }
+        ],
+        "checksum": 5171264
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 19694,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read application Info.plist",
+            "iterations": 281,
+            "samples": [
+              33970.79003558721,
+              35691.2811387901,
+              38004.89323843414,
+              34065.69039145901,
+              35942.17081850524,
+              35831.55516014237,
+              36961.889679715205,
+              33204.62633451968,
+              35919.48398576506,
+              35507.26690391469,
+              35029.209964412825,
+              37650.05693950189
+            ]
+          },
+          {
+            "case": "Write application Info.plist",
+            "iterations": 353,
+            "samples": [
+              30205.147308781885,
+              28199.362606232375,
+              28834.27762039688,
+              27716.359773371332,
+              28044.1444759207,
+              28921.626062322983,
+              29661.94617563753,
+              30457.271954674066,
+              26918.790368272017,
+              27865.79320113322,
+              26115.201133144434,
+              27686.025495750873
+            ]
+          },
+          {
+            "case": "Add debug key and serialize",
+            "iterations": 176,
+            "samples": [
+              64860.085227272946,
+              64357.244318182304,
+              73849.90909090887,
+              64925.8977272728,
+              61721.82954545491,
+              60450.52272727247,
+              70855.58522727227,
+              62815.34090909056,
+              62895.35795454527,
+              63988.1647727275,
+              61438.44886363584,
+              68103.21590909106
+            ]
+          },
+          {
+            "case": "Read XML device payload",
+            "iterations": 720,
+            "samples": [
+              11963.598611111101,
+              13066.66666666653,
+              12535.184722221971,
+              12490.566666666798,
+              12394.61805555556,
+              13627.951388889098,
+              12466.783333333511,
+              13764.120833333336,
+              11542.824999999842,
+              12367.766666666726,
+              11345.891666666654,
+              12302.834722222162
+            ]
+          }
+        ],
+        "checksum": 9123776
+      },
+      "vpm": {
+        "pid": 19696,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read application Info.plist",
+            "iterations": 281,
+            "samples": [
+              34299.227758007095,
+              34600.6797153026,
+              35233.690391459066,
+              37756.67259786495,
+              38734.28113878993,
+              43654.20996441268,
+              38155.24911032034,
+              40480.42704626334,
+              43217.526690391365,
+              41866.39857651262,
+              40759.19217081846,
+              41864.918149466255
+            ]
+          },
+          {
+            "case": "Write application Info.plist",
+            "iterations": 353,
+            "samples": [
+              27762.27478753533,
+              37131.019830028396,
+              29551.69971671378,
+              29611.189801699824,
+              30317.634560906583,
+              31203.138810198096,
+              33798.75070821538,
+              30981.94050991515,
+              28385.031161473315,
+              34302.407932011294,
+              26103.637393767873,
+              26929.294617563686
+            ]
+          },
+          {
+            "case": "Add debug key and serialize",
+            "iterations": 176,
+            "samples": [
+              63320.78977272718,
+              64748.346590909154,
+              61572.443181818475,
+              63884.23295454518,
+              63175.8977272722,
+              64212.3579545455,
+              67887.78409090926,
+              59377.13068181887,
+              60501.89204545378,
+              63333.80681818116,
+              66318.420454545,
+              59942.00000000014
+            ]
+          },
+          {
+            "case": "Read XML device payload",
+            "iterations": 720,
+            "samples": [
+              11979.04999999998,
+              13413.25138888894,
+              12236.516666666514,
+              12422.743055555607,
+              12788.077777778048,
+              12327.719444444243,
+              12124.190277777796,
+              12130.729166666597,
+              13698.206944444437,
+              12334.43333333355,
+              12510.47500000008,
+              11588.483333333164
+            ]
+          }
+        ],
+        "checksum": 5880256
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 19698,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read application Info.plist",
+            "iterations": 307,
+            "samples": [
+              35491.3127035831,
+              36905.13029315966,
+              36534.745928338714,
+              39314.19543973941,
+              37568.94788273609,
+              40853.013029315975,
+              34946.1172638438,
+              36137.35179153104,
+              38097.175895765635,
+              39072.06840390889,
+              37259.2280130293,
+              38903.368078175874
+            ]
+          },
+          {
+            "case": "Write application Info.plist",
+            "iterations": 369,
+            "samples": [
+              26036.246612465944,
+              27235.997289972824,
+              28754.403794037873,
+              28922.539295392944,
+              35207.09214092129,
+              29761.631436314616,
+              32324.75338753377,
+              30400.4065040648,
+              26930.441734417254,
+              27459.913279132736,
+              29906.50406504084,
+              29519.647696477212
+            ]
+          },
+          {
+            "case": "Add debug key and serialize",
+            "iterations": 139,
+            "samples": [
+              66173.86330935262,
+              64234.410071942475,
+              66805.75539568305,
+              63081.83453237405,
+              63754.19424460384,
+              70958.63309352596,
+              70115.40287769778,
+              60455.33093525157,
+              66724.22302158207,
+              66804.85611510734,
+              64034.47482014406,
+              59869.6043165466
+            ]
+          },
+          {
+            "case": "Read XML device payload",
+            "iterations": 812,
+            "samples": [
+              12504.618226600918,
+              14122.742610837586,
+              13888.495073891656,
+              14596.623152709444,
+              13477.216748768578,
+              14220.751231527187,
+              13935.3965517242,
+              14374.434729064084,
+              13097.64901477839,
+              13782.379310344797,
+              13493.74014778322,
+              12598.316502463176
+            ]
+          }
+        ],
+        "checksum": 9934208
+      },
+      "upstream": {
+        "pid": 19733,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Read application Info.plist",
+            "iterations": 307,
+            "samples": [
+              35791.53094462541,
+              36701.95439739408,
+              36567.58957654721,
+              42934.44625407171,
+              36786.915309446296,
+              39519.95114006502,
+              37612.51465798038,
+              40924.674267101145,
+              34876.0846905537,
+              36107.89902280113,
+              37171.4169381108,
+              37015.74267100977
+            ]
+          },
+          {
+            "case": "Write application Info.plist",
+            "iterations": 369,
+            "samples": [
+              30628.95392953939,
+              28121.726287263005,
+              29710.593495934976,
+              29619.807588075884,
+              28830.170731707287,
+              29176.04065040638,
+              31778.11653116538,
+              29490.96476964765,
+              31328.818428184313,
+              30767.728997289694,
+              35601.73983739824,
+              28989.04607046069
+            ]
+          },
+          {
+            "case": "Add debug key and serialize",
+            "iterations": 139,
+            "samples": [
+              87209.23021582716,
+              67112.41007194236,
+              67366.61151079152,
+              68847.71942446055,
+              69270.38129496356,
+              72284.1726618706,
+              69919.36690647487,
+              66404.37410071987,
+              69658.87050359728,
+              68833.93525179832,
+              75320.14388489237,
+              76901.97841726567
+            ]
+          },
+          {
+            "case": "Read XML device payload",
+            "iterations": 812,
+            "samples": [
+              12688.681034482664,
+              14708.179802955514,
+              11914.922413792885,
+              12184.421182265954,
+              12313.833743842213,
+              14672.00369458104,
+              13196.582512315326,
+              12842.826354679755,
+              13465.259852216941,
+              12504.310344827736,
+              12671.490147783017,
+              15966.440886699345
+            ]
+          }
+        ],
+        "checksum": 5879936
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Read application Info.plist",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 35119.755172413905,
+          "vpmNs": 45361.782758620684,
+          "changePct": 29.163152009247927
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 36466.06334841641,
+          "vpmNs": 84660.35067873294,
+          "changePct": 132.16202382429483
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 37690.94784172661,
+          "vpmNs": 47624.02517985618,
+          "changePct": 26.35401311699819
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 37707.559917355444,
+          "vpmNs": 44572.74173553719,
+          "changePct": 18.206380453225623
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 35761.41814946623,
+          "vpmNs": 39607.354092526635,
+          "changePct": 10.754427933999056
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 36901.32899022804,
+          "vpmNs": 37414.0879478827,
+          "changePct": 1.389540625462149
+        }
+      ]
+    },
+    {
+      "case": "Write application Info.plist",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 29284.313725490283,
+          "vpmNs": 10455.268382353008,
+          "changePct": -64.2973761298961
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 28318.587768969424,
+          "vpmNs": 11257.101359003336,
+          "changePct": -60.24836601725423
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 27851.824207492777,
+          "vpmNs": 10774.795389048837,
+          "changePct": -61.31386113606817
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 27592.32631038026,
+          "vpmNs": 10858.641829393662,
+          "changePct": -60.64615318314559
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 28121.753541076538,
+          "vpmNs": 29964.412181303203,
+          "changePct": 6.55243151013023
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 29665.20054200543,
+          "vpmNs": 29221.093495935078,
+          "changePct": -1.4970640277368275
+        }
+      ]
+    },
+    {
+      "case": "Add debug key and serialize",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 68624.6570247934,
+          "vpmNs": 52656.67768595056,
+          "changePct": -23.268574345040104
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 64100.13535911572,
+          "vpmNs": 63595.187845303386,
+          "changePct": -0.7877479680556077
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 66315.27407407408,
+          "vpmNs": 55903.08518518526,
+          "changePct": -15.701041779995395
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 63668.608808289966,
+          "vpmNs": 54485.31865285008,
+          "changePct": -14.423575962043289
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 64172.7045454549,
+          "vpmNs": 63327.298295454166,
+          "changePct": -1.317392271354112
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 69464.62589928042,
+          "vpmNs": 65204.136690647545,
+          "changePct": -6.1333220376229125
+        }
+      ]
+    },
+    {
+      "case": "Read XML device payload",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 12441.799860530149,
+          "vpmNs": 16247.589260808916,
+          "changePct": 30.588736701609353
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 12474.125000000215,
+          "vpmNs": 17850.5945512819,
+          "changePct": 43.100975429391596
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 12232.267130620923,
+          "vpmNs": 16591.853854389694,
+          "changePct": 35.640054923714494
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 12444.21428571423,
+          "vpmNs": 18355.472125435463,
+          "changePct": 47.50205761489712
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 12430.700694444535,
+          "vpmNs": 12331.076388888898,
+          "changePct": -0.8014375698077947
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 12765.75369458121,
+          "vpmNs": 13835.437192118226,
+          "changePct": 8.379321136291962
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Read application Info.plist",
+      "upstream_ns": 37079,
+      "vpm_ns": 46493,
+      "change_pct": 27.8,
+      "upstream_first_pct": 27.8,
+      "vpm_first_pct": 75.2,
+      "process_range_pct": "29.2, 132.2, 26.4, 18.2",
+      "control_max_abs_pct": 10.8,
+      "evidence": "higher time in every pair, beyond control spread"
+    },
+    {
+      "case": "Write application Info.plist",
+      "upstream_ns": 28085,
+      "vpm_ns": 10817,
+      "change_pct": -61,
+      "upstream_first_pct": -62.8,
+      "vpm_first_pct": -60.4,
+      "process_range_pct": "-64.3, -60.2, -61.3, -60.6",
+      "control_max_abs_pct": 6.6,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Add debug key and serialize",
+      "upstream_ns": 65208,
+      "vpm_ns": 55194,
+      "change_pct": -15.1,
+      "upstream_first_pct": -19.5,
+      "vpm_first_pct": -7.6,
+      "process_range_pct": "-23.3, -0.8, -15.7, -14.4",
+      "control_max_abs_pct": 6.1,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Read XML device payload",
+      "upstream_ns": 12443,
+      "vpm_ns": 17221,
+      "change_pct": 39.4,
+      "upstream_first_pct": 33.1,
+      "vpm_first_pct": 45.3,
+      "process_range_pct": "30.6, 43.1, 35.6, 47.5",
+      "control_max_abs_pct": 8.4,
+      "evidence": "higher time in every pair, beyond control spread"
+    }
+  ]
+}
