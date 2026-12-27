@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "escalade",
+    "version": "3.2.0",
+    "repository": "https://github.com/lukeed/escalade",
+    "checked": "2026-12-26",
+    "npmIntegrity": "sha512-WUj2qlxaQtO4g6Pq5c29GTcWGDyd8itL8zTlipgECz3JesAiiOKotd8JU6otB3PACgG6xkJUyVhboMS+bje/jA=="
+  },
+  "caller": {
+    "revision": "3a31373b361e5f1a22a2eb36c22157ae02380dec",
+    "scope": "Manifest lookup in yargs 17.7.2 and update-browserslist-db 1.2.3"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Find project files by visiting parent directories. See README for limits."
+  },
+  "changes": [
+    "Visit directories sequentially and stop at the first matching ancestor.",
+    "Share result resolution between synchronous and asynchronous entry points."
+  ],
+  "references": [
+    "https://github.com/lukeed/escalade"
+  ]
+}

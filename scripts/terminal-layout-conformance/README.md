@@ -284,3 +284,27 @@ VPM's cell widths, six Hindi and Thai screens have different spacing before
 right-aligned type labels. The test checks the wording, line breaks and
 80-cell right edge. Separate assertions cover stale locale state, inherited
 message keys and fallback from a dash-separated region.
+
+### Project discovery
+
+After [preparing the MSW command](#msw-commands), install the discovery
+controls. The updater's optional browser-target report is outside this test.
+
+```sh
+npm --prefix scripts/terminal-layout-conformance/discovery ci --ignore-scripts --legacy-peer-deps
+node scripts/terminal-layout-conformance/discovery.cjs
+bun scripts/terminal-layout-conformance/discovery.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vescalade scripts/terminal-layout-conformance/discovery.cjs
+```
+
+The test uses temporary projects with different versions in the outer and
+inner manifests. Twelve yargs invocations check the chosen manifest and CLI
+result. Twenty-seven Browserslist probes exercise Bun, npm, pnpm, Yarn,
+mixed lockfiles and missing lockfiles. The original selector runs with
+process execution intercepted before any lookup can launch a package
+manager. File writes by the updater fail the check. A further 72 comparisons
+verify sync and async visits and resolved return values.
+
+The benchmark uses real directories created separately in each worker.
+Setup and cleanup are outside timing. Each measured call reads the directory
+again, so filesystem and operating-system caches affect these results.

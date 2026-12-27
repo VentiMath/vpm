@@ -621,6 +621,12 @@ jobs:
           node --test packages/vy18n/test/*.test.cjs
           node scripts/terminal-layout-conformance/locales.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vy18n scripts/terminal-layout-conformance/locales.cjs vcliui vyargs-parser
+      - name: Project discovery for yargs and Browserslist on node
+        run: |
+          npm --prefix scripts/terminal-layout-conformance/discovery ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund
+          node --test packages/vescalade/test/*.test.cjs
+          node scripts/terminal-layout-conformance/discovery.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vescalade scripts/terminal-layout-conformance/discovery.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2603,6 +2609,11 @@ jobs:
         run: |
           bun test packages/vy18n/test/*.test.cjs
           bun scripts/terminal-layout-conformance/locales.cjs
+      - name: Project discovery for yargs and Browserslist on bun
+        run: |
+          npm --prefix scripts/terminal-layout-conformance/discovery ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund
+          bun test packages/vescalade/test/*.test.cjs
+          bun scripts/terminal-layout-conformance/discovery.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs
