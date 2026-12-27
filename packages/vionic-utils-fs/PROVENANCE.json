@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@ionic/utils-fs",
+    "version": "3.1.7",
+    "npmIntegrity": "sha512-2EknRvMVfhnyhL1VhFkSLa5gOcycK91VnjfrTB0kbqkTFCOXyXgVLI5whzq7SLrgD9t1aqos3lMMQyVzaQ5gVA==",
+    "repository": "https://github.com/ionic-team/ionic-cli",
+    "checked": "2026-12-27"
+  },
+  "caller": {
+    "revision": "9ff9f8ff11f7857de43d5351ed34a1cd88f9527c",
+    "scope": "Capacitor 8.2.0, native-run 2.0.3 and Ionic subprocess 3.0.1 use SDK package discovery, emulator settings, IPA directories and executable lookup."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Filesystem and Android SDK discovery for Capacitor and native-run. See README for limits."
+  },
+  "changes": [
+    "Build relative paths from components, independent of trailing separators.",
+    "Bound concurrent directory reads and propagate errors through readdirp."
+  ],
+  "references": [
+    "https://github.com/ionic-team/ionic-cli"
+  ]
+}

@@ -1236,6 +1236,11 @@ jobs:
           node --test packages/vuntildify/test/*.test.cjs
           node scripts/env-paths-conformance/untildify-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vuntildify scripts/env-paths-conformance/untildify-contract.cjs
+      - name: Mobile SDK and executable discovery on node
+        run: |
+          node --test packages/vionic-utils-fs/test/*.test.cjs
+          node scripts/native-run-conformance/fs/compare.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vionic-utils-fs scripts/native-run-conformance/fs/compare.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3070,6 +3075,10 @@ jobs:
           npm --prefix scripts/env-paths-conformance/current ci --ignore-scripts --no-audit --no-fund
           bun test packages/vuntildify/test/*.test.cjs
           bun scripts/env-paths-conformance/untildify-contract.cjs
+      - name: Mobile SDK and executable discovery on bun
+        run: |
+          bun test packages/vionic-utils-fs/test/*.test.cjs
+          bun scripts/native-run-conformance/fs/compare.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs

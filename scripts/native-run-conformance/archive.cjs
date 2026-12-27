@@ -31,6 +31,7 @@ async function checkArchives(configurations) {
       const apk = mobile("android/utils/apk", { "../../utils/unzip": unzip });
       const writes = [];
       const ipa = mobile("ios/utils/app", {
+        ...(options.io ? { "@ionic/utils-fs": options.io } : {}),
         "../../utils/unzip": unzip,
         fs: {
           createWriteStream(file) {

@@ -157,3 +157,18 @@ The benchmark measures callback-style lazy enumeration, an early-stop
 manifest lookup on disk and a deflated item in memory against 2.10.0.
 File lookup includes opening and closing the archive. Fixture creation
 is excluded. The payload benchmarks include VPM checksum verification.
+
+## Mobile filesystems
+
+Use the base native-run fixture and install Capacitor 8.2.0 with
+`npm ci --prefix scripts/env-paths-conformance --ignore-scripts`.
+Run `scripts/native-run-conformance/fs/compare.cjs` under Node and Bun.
+Temporary SDK and AVD trees, executable search paths and IPA archives
+exercise the installed mobile tools with either @ionic/utils-fs 3.1.7
+or vionic-utils-fs. Check 81 filesystem cases and separately demonstrate
+the trailing separator difference in SDK pruning.
+
+Run `node scripts/testing-library-conformance/leaf-archives.cjs vionic-utils-fs scripts/native-run-conformance/fs/compare.cjs`
+for fresh and frozen npm and Bun installs. The benchmark measures a
+12-platform SDK walk, a four-path executable probe and a UTF-8 settings
+read. Fixture creation is outside timing.
