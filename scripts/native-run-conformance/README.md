@@ -206,3 +206,20 @@ Run `node scripts/testing-library-conformance/leaf-archives.cjs vionic-utils-arr
 for fresh and frozen installs. Timings use asynchronous predicates on 24
 in-memory candidates to isolate ordering and scheduling. Disk access,
 process startup and compilation are excluded.
+
+## Process output capture
+
+Use the same Capacitor fixture as [executable lookup](#executable-lookup-order).
+Run `scripts/native-run-conformance/stream/compare.cjs` under Node and Bun.
+Compare 3,072 write and consume operations against @ionic/utils-stream
+3.1.7, then test an oversized read separately. Eight cases go through
+Ionic subprocess 3.0.1 or Capacitor 8.2.0. Short local child programs
+exercise exit codes, UTF-8 output and a 128 KiB response. Paired streams
+with deterministic ordering exercise mixed output without an OS scheduling
+race. Neither test requires a connected device.
+
+Run `node scripts/testing-library-conformance/leaf-archives.cjs vionic-utils-stream scripts/native-run-conformance/stream/compare.cjs`
+for fresh and frozen installs. The capture benchmarks write the same bytes
+to individual and combined sinks, await completion and decode the selected
+output. The partial-read benchmark drains a single buffer in 1 KiB pieces.
+They exclude subprocess startup and OS pipe latency.

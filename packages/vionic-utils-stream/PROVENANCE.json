@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@ionic/utils-stream",
+    "version": "3.1.7",
+    "npmIntegrity": "sha512-eSELBE7NWNFIHTbTC2jiMvh1ABKGIpGdUIvARsNPMNQhxJB3wpwdiVnoBoTYp+5a6UUIww4Kpg7v6S7iTctH1w==",
+    "repository": "https://github.com/ionic-team/ionic-cli",
+    "checked": "2026-12-27"
+  },
+  "caller": {
+    "revision": "9ff9f8ff11f7857de43d5351ed34a1cd88f9527c",
+    "scope": "Capacitor 8.2.0 uses @ionic/utils-subprocess 3.0.1 to collect stdout and stderr. Ionic uses WritableStreamBuffer for each channel and their combined output."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Byte-accurate process output capture for Capacitor and Ionic. See README for limits."
+  },
+  "changes": [
+    "Snapshot incoming bytes on write and drain captured output without copying the unread suffix.",
+    "Validate consume bounds before advancing the read position."
+  ],
+  "references": [
+    "https://github.com/ionic-team/ionic-cli"
+  ]
+}
