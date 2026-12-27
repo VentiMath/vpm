@@ -2705,6 +2705,16 @@
       "name": "vy18n",
       "version": "5.0.8",
     },
+    "packages/vyargs": {
+      "name": "vyargs",
+      "version": "17.7.2",
+      "dependencies": {
+        "vcliui": "8.0.1",
+        "vescalade": "3.2.0",
+        "vy18n": "5.0.8",
+        "vyargs-parser": "21.1.1",
+      },
+    },
     "packages/vyargs-parser": {
       "name": "vyargs-parser",
       "version": "21.1.1",
@@ -3602,6 +3612,8 @@
     "vxmlchars": ["vxmlchars@workspace:packages/vxmlchars"],
 
     "vy18n": ["vy18n@workspace:packages/vy18n"],
+
+    "vyargs": ["vyargs@workspace:packages/vyargs"],
 
     "vyargs-parser": ["vyargs-parser@workspace:packages/vyargs-parser"],
 

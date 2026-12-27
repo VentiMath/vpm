@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "yargs",
+    "version": "17.7.2",
+    "repository": "https://github.com/yargs/yargs",
+    "checked": "2026-12-27",
+    "npmIntegrity": "sha512-7dSzzRQ++CKnNI/krKnYRV7JKKPUXMEh61soaHKg9mrWEhzFWhFnxPxGl+69cD1Ou63C13NUPCnmIcrvqCuM6w=="
+  },
+  "caller": {
+    "revision": "3a31373b361e5f1a22a2eb36c22157ae02380dec",
+    "scope": "MSW 2.7.5 init command registration and dispatch"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Command dispatch, typed arguments and localized help for MSW worker setup. See README for limits."
+  },
+  "changes": [
+    "Isolate command builders per invocation without command-directory loading.",
+    "Use four VPM helpers and defer message and manifest lookups until needed."
+  ],
+  "references": [
+    "https://github.com/yargs/yargs"
+  ],
+  "data": "Help message translations selected from yargs 17.7.2 (MIT, LICENSE.yargs) by scripts/terminal-layout-conformance/messages.cjs"
+}

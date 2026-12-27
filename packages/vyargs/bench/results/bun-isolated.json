@@ -1,0 +1,1332 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-27T08:31:39.187Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/terminal-layout-conformance/args/package-lock.json": "3dd3ea1fe6b3f2147fa4305cb8b35cde4993814de1d1cace90ff3abd94f31052",
+    "../../scripts/terminal-layout-conformance/callers.cjs": "ac90baa3b3ad7e6ee650280a1f0f9915af1a2675675958d7c4951fdabd158b49",
+    "../../scripts/terminal-layout-conformance/command.cjs": "a73ae5358d9d7cdd64e6f23468bbd0bf9a67bc4947dfd97edc0a19da2cff29be",
+    "../../scripts/terminal-layout-conformance/msw-cli.cjs": "e5f16abca220848544395a761b188580c29d9ace7630c6a9513e66223ee184aa",
+    "../../scripts/terminal-layout-conformance/prepare-command.cjs": "1aa54b457d5ee0885e58b67ec6a61c2195ac57c6242ce705494d2887add9a66f",
+    "../vcliui/index.cjs": "a051d68e9e517f50afacfcbc76b3589016812737e02013409f6f9b3cac2870f1",
+    "../vescalade/sync.cjs": "d38ef2a369473e9b96afa5b40f5102b73b763a4fd9f83328aa7eabd6b0c5a7de",
+    "../vy18n/index.cjs": "84af8244fbe72c4d64e2d3197b0b678bdf567e32a0a2add5919f55a803b82d4f",
+    "../vyargs-parser/index.cjs": "57f2c57b325e84f7836d775fe58d2c1b82e1b9aef1c24d53386db66409f2d5a7",
+    "PROVENANCE.json": "824e35bc477009f6d505adcaaa17388670998040f6552f9697b3edbf4efb04d6",
+    "bench/compare.cjs": "0829359714ac8b1791f761af5695ac00ee780343dff007ff0883142e887f4fae",
+    "index.cjs": "f605b1b6fe84e202e9354eaae5fc6bd6b961df234e5e8a281f2fc862656424b8",
+    "messages.json": "48c60f645986235b95748820893cd416dc90bb2768eb7bf7e37122bf5902b613",
+    "package.json": "a4dc8a69b6dc937a0314e2881517562f62477f4abecfcce4215e7768cf55d1db",
+    "yargs.cjs": "e45965ba0cbafef4ed7b057e869c0377e86e2b48bb5a431e71efa461dcea0f43"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 99359,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register and dispatch msw init",
+            "iterations": 38,
+            "samples": [
+              287437.49999999953,
+              315846.4736842102,
+              329270.8421052632,
+              260289.47368420954,
+              250461.63157894718,
+              299373.89473684266,
+              264496.7105263148,
+              255175.4473684208,
+              256757.65789473738,
+              270503.2894736848,
+              265891.44736841996,
+              284225.86842105305
+            ]
+          },
+          {
+            "case": "Worker directory and save flag",
+            "iterations": 35,
+            "samples": [
+              248809.54285714388,
+              271327.3714285703,
+              253965.45714285623,
+              269377.3714285726,
+              290395.2285714305,
+              271270.2571428573,
+              288302.3714285725,
+              272661.9142857154,
+              283990.4857142853,
+              261254.77142857105,
+              287698.82857143006,
+              245640.48571428427
+            ]
+          },
+          {
+            "case": "Worker help at 80 columns",
+            "iterations": 37,
+            "samples": [
+              279826.5675675664,
+              270995.51351351064,
+              318681.2972972969,
+              300661.0270270271,
+              266635.1351351351,
+              270510.13513513486,
+              247161.0540540533,
+              243498.8648648647,
+              301027.0270270249,
+              261795.02702702722,
+              292233.1081081088,
+              259215.108108105
+            ]
+          }
+        ],
+        "checksum": 4086
+      },
+      "vpm": {
+        "pid": 99394,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register and dispatch msw init",
+            "iterations": 38,
+            "samples": [
+              3212.736842105289,
+              3189.6842105262044,
+              3380.4736842103907,
+              3336.6315789472287,
+              3260.9473684205245,
+              4307.026315789573,
+              11155.684210526088,
+              3439.710526315683,
+              3346.499999999627,
+              3764.2368421048004,
+              4267.552631579232,
+              3320.184210525817
+            ]
+          },
+          {
+            "case": "Worker directory and save flag",
+            "iterations": 35,
+            "samples": [
+              5311.885714286291,
+              5497.599999999433,
+              5703.57142857217,
+              5429.771428571582,
+              5346.428571428012,
+              6851.199999999023,
+              5791.657142856366,
+              6355.942857143354,
+              19199.9999999991,
+              5161.914285713465,
+              6355.971428571853,
+              5023.800000000328
+            ]
+          },
+          {
+            "case": "Worker help at 80 columns",
+            "iterations": 37,
+            "samples": [
+              18462.837837836792,
+              18192.567567568305,
+              19689.189189189103,
+              20069.81081080994,
+              35400.891891891064,
+              20293.918918919127,
+              19698.189189189427,
+              21040.540540540762,
+              21034.918918917967,
+              23916.675675676484,
+              30362.6216216221,
+              18523.64864864924
+            ]
+          }
+        ],
+        "checksum": 62422
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 99422,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register and dispatch msw init",
+            "iterations": 2232,
+            "samples": [
+              4190.020161290323,
+              3960.685483870967,
+              3955.439516129033,
+              4190.150537634411,
+              4025.892025089608,
+              3988.873655913991,
+              4092.6675627239943,
+              4184.681003584238,
+              3954.375448028674,
+              3856.6308243727617,
+              4160.748655913976,
+              4030.4843189964117
+            ]
+          },
+          {
+            "case": "Worker directory and save flag",
+            "iterations": 1790,
+            "samples": [
+              5847.34636871511,
+              6018.970949720666,
+              5594.48324022342,
+              5713.570391061473,
+              6071.462011173139,
+              5860.940223463689,
+              5691.387150837999,
+              5632.146368715091,
+              6060.288826815608,
+              6025.62849162013,
+              5949.511173184366,
+              5596.043016759796
+            ]
+          },
+          {
+            "case": "Worker help at 80 columns",
+            "iterations": 401,
+            "samples": [
+              26044.680798004843,
+              27636.845386533558,
+              27784.08229426417,
+              23519.014962593395,
+              24699.084788029806,
+              23546.341645885346,
+              24537.199501246665,
+              23325.436408977406,
+              22043.536159601084,
+              24258.93516209456,
+              25342.685785536174,
+              21532.523690773094
+            ]
+          }
+        ],
+        "checksum": 15200
+      },
+      "upstream": {
+        "pid": 99423,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register and dispatch msw init",
+            "iterations": 2232,
+            "samples": [
+              262894.7876344085,
+              278523.7078853045,
+              261433.4865591398,
+              321794.5412186383,
+              278197.5618279571,
+              281315.39336917567,
+              294219.85170250904,
+              275240.7594086022,
+              265223.39829749096,
+              330420.08288530464,
+              334055.53673835186,
+              281086.69354838727
+            ]
+          },
+          {
+            "case": "Worker directory and save flag",
+            "iterations": 1790,
+            "samples": [
+              275461.9413407825,
+              265292.0156424575,
+              288262.0575418997,
+              305620.81005586527,
+              292016.80614525237,
+              294548.4167597775,
+              324091.7832402237,
+              317189.4782122895,
+              310047.7424581003,
+              265769.64581005526,
+              305267.55139664665,
+              313637.82569832384
+            ]
+          },
+          {
+            "case": "Worker help at 80 columns",
+            "iterations": 401,
+            "samples": [
+              291815.3566084797,
+              313108.5810473859,
+              375112.73815461237,
+              308969.55610972457,
+              324124.79301745136,
+              310090.8154613392,
+              298089.67082294263,
+              306071.9052369142,
+              285483.79052369826,
+              251014.23690772807,
+              249788.23690773034,
+              249787.82044888163
+            ]
+          }
+        ],
+        "checksum": 3360
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 155,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register and dispatch msw init",
+            "iterations": 6,
+            "samples": [
+              312999.9999999976,
+              757007.0000000062,
+              1477368.1666666695,
+              382597.1666666703,
+              269159.6666666669,
+              258583.33333333881,
+              259444.50000000073,
+              827618.000000001,
+              1090812.4999999984,
+              907694.5000000005,
+              1059166.6666666698,
+              1358152.6666666644
+            ]
+          },
+          {
+            "case": "Worker directory and save flag",
+            "iterations": 8,
+            "samples": [
+              440666.62499999156,
+              567968.7500000057,
+              338901.000000007,
+              376557.2500000047,
+              795749.9999999981,
+              817552.1249999917,
+              468843.7500000049,
+              762640.625000003,
+              650119.8750000015,
+              283500.0000000036,
+              253130.2499999981,
+              265822.8749999978
+            ]
+          },
+          {
+            "case": "Worker help at 80 columns",
+            "iterations": 32,
+            "samples": [
+              354499.999999998,
+              275249.99999999977,
+              265768.21875000076,
+              275612.0000000024,
+              259223.96874999977,
+              251442.718749999,
+              302662.7812499996,
+              251864.56249999977,
+              265226.5625000005,
+              246953.125000001,
+              259614.59375000116,
+              262808.5937499982
+            ]
+          }
+        ],
+        "checksum": 3040
+      },
+      "vpm": {
+        "pid": 161,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register and dispatch msw init",
+            "iterations": 6,
+            "samples": [
+              3375.0000000007203,
+              3882.000000004382,
+              3243.166666668647,
+              3312.4999999974607,
+              3236.1666666673723,
+              3145.833333334735,
+              3631.833333334574,
+              3395.833333333561,
+              3319.4999999987353,
+              3284.833333334329,
+              3437.499999999242,
+              5493.166666667548
+            ]
+          },
+          {
+            "case": "Worker directory and save flag",
+            "iterations": 8,
+            "samples": [
+              5286.499999996863,
+              4958.37500000107,
+              4921.875000000853,
+              5104.249999995147,
+              5578.124999999545,
+              5770.875000003172,
+              5151.124999997592,
+              5140.62499999568,
+              4833.249999997235,
+              4849.000000000104,
+              5145.874999996636,
+              8203.12500000142
+            ]
+          },
+          {
+            "case": "Worker help at 80 columns",
+            "iterations": 32,
+            "samples": [
+              19563.8124999995,
+              19777.343750000397,
+              19759.12500000021,
+              19708.312499998825,
+              23171.874999999174,
+              31057.281249999847,
+              19200.5312500001,
+              18716.156249999116,
+              20261.718749999603,
+              20977.84374999989,
+              21136.718750000226,
+              31101.562499999956
+            ]
+          }
+        ],
+        "checksum": 244704
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 162,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register and dispatch msw init",
+            "iterations": 2137,
+            "samples": [
+              4068.80767430978,
+              3870.905474964899,
+              3956.266729059431,
+              3889.038371548905,
+              3965.8788020589673,
+              3915.3799719232547,
+              4003.9190453907354,
+              3925.1286850725205,
+              4146.525503041654,
+              3942.072063640628,
+              3889.915769770704,
+              3913.332709405715
+            ]
+          },
+          {
+            "case": "Worker directory and save flag",
+            "iterations": 1646,
+            "samples": [
+              6068.702308627004,
+              5626.265492102095,
+              5816.524908870029,
+              5402.617253948949,
+              5831.434993924706,
+              5579.029769137309,
+              5825.89125151878,
+              5450.8153098420335,
+              5787.363304981745,
+              5539.23693803157,
+              6133.657351154316,
+              5692.259416767925
+            ]
+          },
+          {
+            "case": "Worker help at 80 columns",
+            "iterations": 447,
+            "samples": [
+              32695.749440715903,
+              24834.545861297556,
+              22947.241610738325,
+              23089.76510067126,
+              24520.693512304162,
+              24280.760626398333,
+              23861.111856823347,
+              22941.46308724823,
+              23551.268456375874,
+              23528.523489932864,
+              21567.485458612995,
+              21490.957494407357
+            ]
+          }
+        ],
+        "checksum": 14560
+      },
+      "upstream": {
+        "pid": 175,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register and dispatch msw init",
+            "iterations": 2137,
+            "samples": [
+              265417.3490875059,
+              242061.43706130076,
+              254641.1637810013,
+              310104.4885353299,
+              325225.45250350964,
+              305778.9733270938,
+              287350.7838090781,
+              285609.011698643,
+              282305.8806738417,
+              326530.6700982686,
+              256822.7847449697,
+              261754.83528310704
+            ]
+          },
+          {
+            "case": "Worker directory and save flag",
+            "iterations": 1646,
+            "samples": [
+              333726.8377885783,
+              327366.41859052243,
+              299508.9100850546,
+              398053.13365735125,
+              300996.76002430066,
+              301352.31895504304,
+              311758.1002430147,
+              289552.09599028056,
+              328533.0097205345,
+              312625.83535844303,
+              317627.8602673153,
+              365840.3705953827
+            ]
+          },
+          {
+            "case": "Worker help at 80 columns",
+            "iterations": 447,
+            "samples": [
+              258371.085011185,
+              259731.82326622115,
+              356204.41834451404,
+              252586.78299776214,
+              267706.0022371319,
+              275255.49888142804,
+              279614.84116331,
+              316759.0425055869,
+              343954.32438478817,
+              298181.8612975411,
+              284204.2304250499,
+              267127.7046979911
+            ]
+          }
+        ],
+        "checksum": 3360
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 1154,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register and dispatch msw init",
+            "iterations": 34,
+            "samples": [
+              262841.91176470567,
+              288318.6470588241,
+              273849.26470588264,
+              255200.97058823492,
+              272901.9411764702,
+              312729.1764705881,
+              284350.49999999965,
+              252903.20588235251,
+              282751.23529411753,
+              264572.3235294113,
+              270922.79411764635,
+              248042.911764705
+            ]
+          },
+          {
+            "case": "Worker directory and save flag",
+            "iterations": 33,
+            "samples": [
+              417862.36363636266,
+              398612.3939393951,
+              398025.24242424115,
+              530530.3030303045,
+              330832.0909090911,
+              270525.27272727195,
+              329972.212121213,
+              290205.8181818203,
+              291953.27272727253,
+              293193.18181818275,
+              301271.45454545453,
+              310291.66666666465
+            ]
+          },
+          {
+            "case": "Worker help at 80 columns",
+            "iterations": 34,
+            "samples": [
+              303183.823529413,
+              416931.3529411758,
+              412593.14705882175,
+              410415.4411764699,
+              427845.58823529334,
+              327715.6764705884,
+              323949.73529411637,
+              259031.85294117412,
+              275095.58823529084,
+              299450.9705882351,
+              321221.8235294131,
+              291243.88235294085
+            ]
+          }
+        ],
+        "checksum": 3856
+      },
+      "vpm": {
+        "pid": 1165,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register and dispatch msw init",
+            "iterations": 34,
+            "samples": [
+              285025.7352941178,
+              306797.79411764647,
+              276286.7647058827,
+              254237.76470588296,
+              256814.94117646967,
+              301049.02941176406,
+              278448.5294117641,
+              271496.3235294108,
+              309318.61764705944,
+              289480.3823529411,
+              287165.44117647194,
+              275453.4117647053
+            ]
+          },
+          {
+            "case": "Worker directory and save flag",
+            "iterations": 33,
+            "samples": [
+              311099.727272728,
+              243189.39393939133,
+              266074.48484848347,
+              263742.4242424231,
+              268862.39393939194,
+              269476.00000000256,
+              259547.99999999863,
+              293589.6363636354,
+              261008.8181818183,
+              268145.2121212122,
+              251755.06060605985,
+              240946.96969696844
+            ]
+          },
+          {
+            "case": "Worker help at 80 columns",
+            "iterations": 34,
+            "samples": [
+              323279.41176470846,
+              326172.7941176472,
+              271601.7058823535,
+              284550.23529411794,
+              295719.38235293975,
+              298762.23529411765,
+              271279.4117647042,
+              285569.85294117377,
+              394519.6176470597,
+              314948.5294117653,
+              277166.6764705889,
+              272229.1764705895
+            ]
+          }
+        ],
+        "checksum": 3194
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 1188,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register and dispatch msw init",
+            "iterations": 38,
+            "samples": [
+              266526.31578947406,
+              253703.94736842022,
+              237322.36842105322,
+              261424.342105263,
+              269535.10526315717,
+              247188.60526315804,
+              268520.8421052622,
+              260785.07894736822,
+              268659.0000000003,
+              233414.47368421083,
+              234149.1052631583,
+              232484.65789473616
+            ]
+          },
+          {
+            "case": "Worker directory and save flag",
+            "iterations": 33,
+            "samples": [
+              280529.0606060618,
+              399853.54545454454,
+              298188.1212121235,
+              275558.06060605857,
+              368465.9090909077,
+              699357.3030303003,
+              376210.8787878774,
+              429493.69696969877,
+              302700.7575757593,
+              401636.3636363642,
+              397102.2727272728,
+              374305.54545454524
+            ]
+          },
+          {
+            "case": "Worker help at 80 columns",
+            "iterations": 29,
+            "samples": [
+              274811.7586206874,
+              250807.44827586197,
+              247293.10344827714,
+              282183.93103448086,
+              292900.86206896347,
+              306780.1724137921,
+              281183.8965517225,
+              288366.3793103442,
+              285023.00000000023,
+              291566.1034482802,
+              264798.8275862033,
+              266715.5172413819
+            ]
+          }
+        ],
+        "checksum": 4154
+      },
+      "upstream": {
+        "pid": 1203,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Register and dispatch msw init",
+            "iterations": 38,
+            "samples": [
+              272691.894736842,
+              270342.10526315705,
+              278611.8421052642,
+              274814.7105263166,
+              289002.184210526,
+              303344.28947368433,
+              263963.8157894748,
+              280464.89473684225,
+              281491.236842105,
+              284593.1842105269,
+              253633.7631578946,
+              276221.4736842093
+            ]
+          },
+          {
+            "case": "Worker directory and save flag",
+            "iterations": 33,
+            "samples": [
+              287003.7878787888,
+              303651.51515151426,
+              322922.9696969676,
+              264604.818181817,
+              310781.5454545434,
+              258703.30303030528,
+              298501.2424242431,
+              282010.09090909077,
+              287237.36363636394,
+              276760.0909090926,
+              329729.78787878755,
+              297430.54545454844
+            ]
+          },
+          {
+            "case": "Worker help at 80 columns",
+            "iterations": 29,
+            "samples": [
+              301850.58620689483,
+              291887.93103448214,
+              290406.62068965455,
+              305777.3103448261,
+              290191.1034482784,
+              260392.2413793106,
+              254747.13793103327,
+              282135.03448275867,
+              286356.3103448251,
+              295481.34482758446,
+              286849.1379310344,
+              279656.6206896559
+            ]
+          }
+        ],
+        "checksum": 3215
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Register and dispatch msw init",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 268197.36842105235,
+          "vpmNs": 3363.4868421050087,
+          "changePct": -98.74589118382976
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 279805.2007168459,
+          "vpmNs": 4028.18817204301,
+          "changePct": -98.5603597925546
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 792312.5000000036,
+          "vpmNs": 3347.249999999728,
+          "changePct": -99.57753411690466
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 283957.44618624233,
+          "vpmNs": 3933.6003743565743,
+          "changePct": -98.61472187921545
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 271912.3676470583,
+          "vpmNs": 281737.132352941,
+          "changePct": 3.613209943666562
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 277416.65789473674,
+          "vpmNs": 257244.51315789422,
+          "changePct": -7.271425187631186
+        }
+      ]
+    },
+    {
+      "case": "Worker directory and save flag",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 271298.81428571383,
+          "vpmNs": 5600.585714285801,
+          "changePct": -97.93563944279254
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 299907.98407821206,
+          "vpmNs": 5854.1432960894,
+          "changePct": -98.04802019056528
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 454755.18749999825,
+          "vpmNs": 5143.249999996158,
+          "changePct": -98.86900685437566
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 315126.84781287913,
+          "vpmNs": 5739.811360874835,
+          "changePct": -98.17857113707966
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 320131.9393939388,
+          "vpmNs": 264908.4545454533,
+          "changePct": -17.250226563782554
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 292333.9545454562,
+          "vpmNs": 375258.21212121134,
+          "changePct": 28.366276406273872
+        }
+      ]
+    },
+    {
+      "case": "Worker help at 80 columns",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 270752.82432432275,
+          "vpmNs": 20181.864864864532,
+          "changePct": -92.54601871089272
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 302080.7880299284,
+          "vpmNs": 24398.067331670612,
+          "changePct": -91.92333034788912
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 264017.57812499936,
+          "vpmNs": 20019.53125,
+          "changePct": -92.41734910524717
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 277435.170022369,
+          "vpmNs": 23539.89597315437,
+          "changePct": -91.51517236576156
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 322585.7794117647,
+          "vpmNs": 290644.61764705676,
+          "changePct": -9.901602551405908
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 288520.12068965635,
+          "vpmNs": 281683.9137931017,
+          "changePct": -2.3694038669517914
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Register and dispatch msw init",
+      "upstream_ns": 281881,
+      "vpm_ns": 3649,
+      "change_pct": -98.7,
+      "upstream_first_pct": -99.2,
+      "vpm_first_pct": -98.6,
+      "process_range_pct": "-98.7, -98.6, -99.6, -98.6",
+      "control_max_abs_pct": 7.3,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Worker directory and save flag",
+      "upstream_ns": 307517,
+      "vpm_ns": 5670,
+      "change_pct": -98.1,
+      "upstream_first_pct": -98.4,
+      "vpm_first_pct": -98.1,
+      "process_range_pct": "-97.9, -98.0, -98.9, -98.2",
+      "control_max_abs_pct": 28.4,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Worker help at 80 columns",
+      "upstream_ns": 274094,
+      "vpm_ns": 21861,
+      "change_pct": -92.2,
+      "upstream_first_pct": -92.5,
+      "vpm_first_pct": -91.7,
+      "process_range_pct": "-92.5, -91.9, -92.4, -91.5",
+      "control_max_abs_pct": 9.9,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

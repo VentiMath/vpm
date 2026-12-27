@@ -627,6 +627,12 @@ jobs:
           node --test packages/vescalade/test/*.test.cjs
           node scripts/terminal-layout-conformance/discovery.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vescalade scripts/terminal-layout-conformance/discovery.cjs
+      - name: MSW worker setup command on node
+        run: |
+          node scripts/terminal-layout-conformance/messages.cjs
+          node --test packages/vyargs/test/*.test.cjs
+          node scripts/terminal-layout-conformance/yargs.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vyargs scripts/terminal-layout-conformance/yargs.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2614,6 +2620,10 @@ jobs:
           npm --prefix scripts/terminal-layout-conformance/discovery ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund
           bun test packages/vescalade/test/*.test.cjs
           bun scripts/terminal-layout-conformance/discovery.cjs
+      - name: MSW worker setup command on bun
+        run: |
+          bun test packages/vyargs/test/*.test.cjs
+          bun scripts/terminal-layout-conformance/yargs.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

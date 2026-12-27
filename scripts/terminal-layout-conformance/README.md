@@ -308,3 +308,16 @@ verify sync and async visits and resolved return values.
 The benchmark uses real directories created separately in each worker.
 Setup and cleanup are outside timing. Each measured call reads the directory
 again, so filesystem and operating-system caches affect these results.
+
+## MSW command
+
+Install the `args` fixture with `npm ci --prefix scripts/terminal-layout-conformance/args --ignore-scripts`
+and run `node scripts/terminal-layout-conformance/prepare-command.cjs` from the root.
+Run `messages.cjs` with Node to verify the selected locale data and license
+against the locked yargs package. Use `--write` only to regenerate the data.
+
+Run `yargs.cjs` with Node and Bun. The MSW 2.7.5 registration runs unchanged
+with each command factory. The initializer records arguments instead of
+installing a worker. Checks cover argument order, directory normalization,
+usage errors, examples, translations and widths from 8 through 150. A separate
+case captures the repeated `--cwd` failure with the upstream parser.
