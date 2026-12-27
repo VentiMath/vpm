@@ -633,6 +633,12 @@ jobs:
           node --test packages/vyargs/test/*.test.cjs
           node scripts/terminal-layout-conformance/yargs.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vyargs scripts/terminal-layout-conformance/yargs.cjs
+      - name: Documentation Markdown and Prism rendering on node
+        run: |
+          npm --prefix scripts/markdown-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vmarked/test/*.test.cjs
+          node scripts/markdown-conformance/render.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vmarked scripts/markdown-conformance/render.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2624,6 +2630,11 @@ jobs:
         run: |
           bun test packages/vyargs/test/*.test.cjs
           bun scripts/terminal-layout-conformance/yargs.cjs
+      - name: Documentation Markdown and Prism rendering on bun
+        run: |
+          npm --prefix scripts/markdown-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vmarked/test/*.test.cjs
+          bun scripts/markdown-conformance/render.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

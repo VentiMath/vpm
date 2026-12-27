@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "marked",
+    "version": "4.3.0",
+    "repository": "https://github.com/markedjs/marked",
+    "checked": "2026-12-27",
+    "npmIntegrity": "sha512-PRsaiG84bK+AMvxziE/lCFss8juXjNaWzVbN5tXAm4XjeaS9NAHhop+PjQxz2A9h8Q4M/xGmzP8vqNwy6JeK0A=="
+  },
+  "caller": {
+    "revision": "3a31373b361e5f1a22a2eb36c22157ae02380dec",
+    "scope": "Documentation MarkdownElement lexer, rendering and Prism hooks"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Synchronous GFM documentation rendering with lexer, heading and highlighting hooks. See README for limits."
+  },
+  "changes": [
+    "Resolve forward links through queued inline work and support caller-defined heading markup.",
+    "Process trusted documentation synchronously without a runtime dependency."
+  ],
+  "references": [
+    "https://github.com/markedjs/marked"
+  ]
+}
