@@ -23,11 +23,11 @@ module.exports = function checkInstalled(
       env: { ...process.env, ...env, VPM_LEAF_INSTALL: dir },
     });
   }
-  const tests = fs
-    .readdirSync(source + "/test")
-    .filter((f) => f.endsWith(".test.cjs"));
+  const files = fs.readdirSync(source + "/test");
+  const tests = files.filter((f) => f.endsWith(".test.cjs"));
+  const helpers = files.filter((f) => f.endsWith(".fixture.cjs"));
   assert(tests.length > 0);
-  for (const file of tests)
+  for (const file of [...tests, ...helpers])
     fs.copyFileSync(source + "/test/" + file, dir + "/" + file);
   for (const runtime of ["node", "bun"]) {
     run(

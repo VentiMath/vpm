@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    vyauzl: ["vbuffer-crc32", "vfd-slicer"],
     "vfd-slicer": ["vpend"],
     velementtree: ["vsax"],
     vxml2js: ["vsax", "vxmlbuilder"],

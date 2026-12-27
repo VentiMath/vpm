@@ -1,0 +1,30 @@
+{
+  "upstream": {
+    "name": "yauzl",
+    "version": "3.4.0",
+    "npmIntegrity": "sha512-jIH9yLR9wqr0wOS0TpBvo/g/2UgZH5qePVbjgRliiF0BYvOZyaBknKsF+x9Iht0O6sqgnB93rCICdOZFecJuDw==",
+    "repository": "https://github.com/thejoshwolfe/yauzl",
+    "checked": "2026-12-27"
+  },
+  "caller": {
+    "revision": "9ff9f8ff11f7857de43d5351ed34a1cd88f9527c",
+    "scope": "Capacitor 8.2.0 uses native-run 2.0.3 and yauzl 2.10.0 for APK and IPA metadata. native-run reads the Android manifest and extracts the iOS app with lazyEntries enabled."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Read APK and IPA archives with lazy ZIP entry streams. See README for limits."
+  },
+  "changes": [
+    "Validate full entry checksums and decoded byte counts while streaming.",
+    "Read central directory records in bounded windows and preserve lazy entry delivery."
+  ],
+  "references": [
+    "https://github.com/thejoshwolfe/yauzl"
+  ],
+  "additionalBaseline": {
+    "name": "yauzl",
+    "version": "2.10.0",
+    "npmIntegrity": "sha512-p4a9I6X6nu6IhoGmBqAcbJy1mlC4j27vEPZX9F4L4/vZT3Lyq1VkFHw/V/PUcB9Buo+DG3iHkT0x3Qya58zc3g=="
+  }
+}

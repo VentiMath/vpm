@@ -138,3 +138,22 @@ For fresh and frozen installs run
 The benchmark covers a central directory header in memory and on disk,
 and a 128 KiB file stream with identical high water marks. File creation
 and opening are outside the timed region.
+
+## ZIP entry streams
+
+Install the base fixture and run
+`npm ci --prefix scripts/native-run-conformance/zip --ignore-scripts`.
+Run `scripts/native-run-conformance/zip/compare.cjs` with Node and Bun.
+Python 3 creates ZIP fixtures with data descriptors, a maximum-length
+comment, 1,536 entries and single-volume ZIP64 records. Compare both
+memory and file readers with yauzl 2.10.0 and 3.4.0. Independently
+alter the central checksum for one fixture and require VPM to reject
+the full decoded stream. Then exercise the complete native-run APK
+manifest and IPA extraction paths with all three readers.
+
+For fresh and frozen installs run
+`node scripts/testing-library-conformance/leaf-archives.cjs vyauzl scripts/native-run-conformance/zip/compare.cjs`.
+The benchmark measures callback-style lazy enumeration, an early-stop
+manifest lookup on disk and a deflated item in memory against 2.10.0.
+File lookup includes opening and closing the archive. Fixture creation
+is excluded. The payload benchmarks include VPM checksum verification.

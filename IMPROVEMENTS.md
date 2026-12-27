@@ -310,6 +310,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vbuffer-crc32](packages/vbuffer-crc32) | buffer-crc32 1.0.0 and 0.2.13 | Uses the runtime CRC32 operation. Accepts typed arrays and DataView slices, and uses at most 64 KiB of scratch space for zero runs. | [Caller checks](scripts/native-run-conformance#zip-filename-checksums), [measurements](packages/vbuffer-crc32/bench/results) |
 | [vpend](packages/vpend) | pend 1.2.0 | Drains long synchronous backlogs without recursive dispatch. A throwing task releases its slot before the error propagates. | [Caller checks](scripts/native-run-conformance#archive-file-queue), [measurements](packages/vpend/bench/results) |
 | [vfd-slicer](packages/vfd-slicer) | fd-slicer 1.1.0 | Reports actual bytes copied at EOF. Defers descriptor closure through pending reads and uses native stream cancellation. | [Caller checks](scripts/native-run-conformance#range-reads), [measurements](packages/vfd-slicer/bench/results) |
+| [vyauzl](packages/vyauzl) | yauzl 3.4.0 and 2.10.0 | Checks full payload CRC32 and decoded sizes while streaming. Bounded central directory reads preserve lazy delivery for APK and IPA callers. | [Caller checks](scripts/native-run-conformance#zip-entry-streams), [measurements](packages/vyauzl/bench/results) |
 | [vxmlbuilder](packages/vxmlbuilder) | xmlbuilder 15.1.1 and 11.0.1 | One iterative XML writer serves plist and the older xml2js builder. Validates XML characters and keeps formatting separate from text values. | [Caller checks](scripts/plist-conformance#xml-writer), [measurements](packages/vxmlbuilder/bench/results) |
 | [vplist](packages/vplist) | plist 6.0.2 and 3.1.0 | The installed 3.1.0 encoder includes neighboring bytes of a typed array view and its reader rounds large integers. VPM preserves only the selected bytes and exact 64-bit integers, while retaining Buffer output for native-run. | [Caller checks](scripts/plist-conformance#apple-property-lists), [measurements](packages/vplist/bench/results) |
 | [vsax](packages/vsax) | sax 2.0.1, 1.5.0 and 1.1.4 | One strict parser over vsaxes serves xml2js and elementtree. Rejects duplicate attributes that both installed SAX versions silently discard. | [Caller checks](scripts/sax-conformance), [measurements](packages/vsax/bench/results) |
@@ -658,9 +659,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 322 Node runtime packages' public declarations compile
+recorded by the tests. All 323 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **433 packages**, including eight declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **434 packages**, including eight declaration-only packages and
 browser packages `vtesting-library-react`, `vtesting-library-dom`, `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

@@ -2810,6 +2810,14 @@
       "name": "vyargs-parser",
       "version": "21.1.1",
     },
+    "packages/vyauzl": {
+      "name": "vyauzl",
+      "version": "3.4.0",
+      "dependencies": {
+        "vbuffer-crc32": "1.0.0",
+        "vfd-slicer": "1.1.0",
+      },
+    },
     "packages/vyocto-queue": {
       "name": "vyocto-queue",
       "version": "0.1.0",
@@ -3739,6 +3747,8 @@
     "vyargs": ["vyargs@workspace:packages/vyargs"],
 
     "vyargs-parser": ["vyargs-parser@workspace:packages/vyargs-parser"],
+
+    "vyauzl": ["vyauzl@workspace:packages/vyauzl"],
 
     "vyocto-queue": ["vyocto-queue@workspace:packages/vyocto-queue"],
 

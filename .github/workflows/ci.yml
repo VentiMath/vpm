@@ -723,6 +723,12 @@ jobs:
           node --test packages/vfd-slicer/test/*.test.cjs
           node scripts/native-run-conformance/ranges/compare.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vfd-slicer scripts/native-run-conformance/ranges/compare.cjs
+      - name: APK and IPA entry streams on node
+        run: |
+          npm --prefix scripts/native-run-conformance/zip ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vyauzl/test/*.test.cjs
+          node scripts/native-run-conformance/zip/compare.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vyauzl scripts/native-run-conformance/zip/compare.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2786,6 +2792,11 @@ jobs:
         run: |
           bun test packages/vfd-slicer/test/*.test.cjs
           bun scripts/native-run-conformance/ranges/compare.cjs
+      - name: APK and IPA entry streams on bun
+        run: |
+          npm --prefix scripts/native-run-conformance/zip ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vyauzl/test/*.test.cjs
+          bun scripts/native-run-conformance/zip/compare.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs

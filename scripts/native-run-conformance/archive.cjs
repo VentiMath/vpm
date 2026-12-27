@@ -26,7 +26,7 @@ async function checkArchives(configurations) {
           pend: options.pend,
         });
       if (options.slicer) bindings["fd-slicer"] = options.slicer;
-      const yauzl = rebind(require.resolve("yauzl"), bindings);
+      const yauzl = options.zip ?? rebind(require.resolve("yauzl"), bindings);
       const unzip = mobile("utils/unzip", { yauzl });
       const apk = mobile("android/utils/apk", { "../../utils/unzip": unzip });
       const writes = [];
