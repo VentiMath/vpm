@@ -15,6 +15,9 @@ function candidate(name) {
 // Every other dependency resolves from the pinned native-run installation.
 function mobile(file, substitutions) {
   const filename = require.resolve("native-run/dist/" + file + ".js");
+  return rebind(filename, substitutions);
+}
+function rebind(filename, substitutions) {
   const local = createRequire(filename),
     mod = { exports: {} };
   const fn = compileFunction(
@@ -39,4 +42,4 @@ function discovery(ini, io) {
     avds: mobile("android/utils/avd", { "../../utils/ini": helpers, ...fs }),
   };
 }
-module.exports = { candidate, mobile, discovery };
+module.exports = { candidate, mobile, discovery, rebind };

@@ -80,3 +80,25 @@ For fresh and frozen installs run
 `node scripts/testing-library-conformance/leaf-archives.cjs vbplist-parser scripts/native-run-conformance/binary/compare.cjs`.
 The benchmark compares buffer decoding to the installed 0.3.2 release.
 Encoding, protocol framing, JSON and device I/O are outside the timed region.
+
+## ZIP filename checksums
+
+Install the base fixture above and run
+`npm ci --prefix scripts/native-run-conformance/checksum --ignore-scripts`.
+Run `scripts/native-run-conformance/checksum/compare.cjs` under both runtimes.
+Compare unsigned, signed and four-byte results with buffer-crc32 0.2.13
+and 1.0.0, including five seed cases and continuation at every byte cut.
+
+Python 3 generates stored and deflated ZIPs in a temporary directory.
+Its standard library writes the Unicode path fields and checksums. The
+fixture binds each implementation into yauzl 2.10.0. The native-run APK
+reader parses a binary Android manifest and returns the expected app
+and activity. The IPA extractor checks a Unicode app directory, files
+and their contents. Stale checksums and unknown versions must leave the
+original names intact. All archives contain synthetic data.
+
+For fresh and frozen installs run
+`node scripts/testing-library-conformance/leaf-archives.cjs vbuffer-crc32 scripts/native-run-conformance/checksum/compare.cjs`.
+The benchmark compares checksum operations with the installed 0.2.13.
+The first two cases mirror yauzl's original filename buffers. The last
+measures the extra UTF-8 conversion and four-byte output.

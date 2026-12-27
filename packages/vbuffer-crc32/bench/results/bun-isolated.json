@@ -1,0 +1,1322 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-27T17:28:53.465Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/native-run-conformance/package-lock.json": "d5daea14f232fbe2844ac9527a8053394a226d0fa29e3e1bafcd8d56441c0efb",
+    "PROVENANCE.json": "445c58397bda36301816e8f82d2604dd81525e59ae72f7289b368a1eb360b6eb",
+    "bench/compare.cjs": "f689ac482917a81ee58a7c126000a02ca38d2e57de0dd9fdcaa17305366c1442",
+    "index.cjs": "56f6c2fe1f8c58e0d35f6c12d32fedb24a51c57557cec2cdce5c435a4cd0c96f",
+    "package.json": "e7e935c799803a88b9a10d1060e7860831dd2bd173d739e7f5a0ba39cbf8c57d"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 75436,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "APK manifest name",
+            "iterations": 293950,
+            "samples": [
+              33.66870896410955,
+              32.78661336962063,
+              34.119605375063806,
+              33.316751148154395,
+              33.512359244769485,
+              33.16834155468605,
+              33.56948460622555,
+              33.941854056812446,
+              33.685150535805384,
+              33.812440891308036,
+              34.2667392413675,
+              33.88586494301758
+            ]
+          },
+          {
+            "case": "IPA bundle resource",
+            "iterations": 102717,
+            "samples": [
+              94.30481809242826,
+              96.14036624901478,
+              95.37004585414256,
+              92.55283935473204,
+              95.45766523555098,
+              95.8917024445804,
+              93.36453556860167,
+              93.94582201583046,
+              92.79460069900752,
+              95.6105999980528,
+              93.60386304117199,
+              94.36283185840735
+            ]
+          },
+          {
+            "case": "UTF-8 name to checksum bytes",
+            "iterations": 53863,
+            "samples": [
+              235.4375916677497,
+              212.88654549505299,
+              241.34377958895737,
+              232.88791935094787,
+              212.9136327349014,
+              229.38211759463724,
+              231.6502051501019,
+              212.05651374784222,
+              236.46566288546714,
+              237.77375935243228,
+              206.4829660434812,
+              234.98969608079713
+            ]
+          }
+        ],
+        "checksum": 87328
+      },
+      "vpm": {
+        "pid": 75463,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "APK manifest name",
+            "iterations": 293950,
+            "samples": [
+              11.797217213811882,
+              11.825283211430538,
+              11.760785847933361,
+              11.963061745194716,
+              12.296308896070832,
+              11.699693825480491,
+              11.723646878720889,
+              11.795938084708236,
+              11.933151896581009,
+              11.647671372682435,
+              11.684245620003406,
+              11.6805579180133
+            ]
+          },
+          {
+            "case": "IPA bundle resource",
+            "iterations": 102717,
+            "samples": [
+              13.632115423931495,
+              13.620754110809493,
+              13.59034044997425,
+              13.404139528997472,
+              12.718595753380772,
+              12.70278532277971,
+              12.818394228803365,
+              12.764849051276922,
+              12.726306258944506,
+              12.787153051588595,
+              12.805407089381044,
+              13.793568737404659
+            ]
+          },
+          {
+            "case": "UTF-8 name to checksum bytes",
+            "iterations": 53863,
+            "samples": [
+              54.287414366076824,
+              52.811447561404734,
+              57.527115088278826,
+              52.59872268533122,
+              60.45662142843972,
+              54.44290143512238,
+              54.58834450364814,
+              58.11889423166136,
+              54.0569036258671,
+              62.97070345134902,
+              53.60590758034309,
+              59.24445352096861
+            ]
+          }
+        ],
+        "checksum": 15712
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 75466,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "APK manifest name",
+            "iterations": 869798,
+            "samples": [
+              11.865878054444837,
+              11.735914545676124,
+              11.576490173580536,
+              11.685759222256213,
+              11.495628870151458,
+              11.815626156877839,
+              11.929781397519907,
+              11.905398724761405,
+              11.466886564466716,
+              11.75105254323419,
+              11.518000731204236,
+              11.797518504296404
+            ]
+          },
+          {
+            "case": "IPA bundle resource",
+            "iterations": 740389,
+            "samples": [
+              13.337695454686683,
+              13.185186435779,
+              13.383673987593031,
+              13.136563347105415,
+              12.862607359104443,
+              13.421829605788274,
+              13.26718117097913,
+              13.263410180324064,
+              13.253618030521887,
+              13.038698576018888,
+              13.24241986307194,
+              13.1915452552645
+            ]
+          },
+          {
+            "case": "UTF-8 name to checksum bytes",
+            "iterations": 179685,
+            "samples": [
+              56.491448924506784,
+              53.523989203328355,
+              53.271235773715176,
+              58.70342543896215,
+              54.46939922642458,
+              55.075081392436736,
+              55.50198959289893,
+              55.549060856499224,
+              57.74271642040231,
+              55.989648551631646,
+              53.745443414864766,
+              56.319854189275524
+            ]
+          }
+        ],
+        "checksum": 87008
+      },
+      "upstream": {
+        "pid": 75467,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "APK manifest name",
+            "iterations": 869798,
+            "samples": [
+              33.42251074387386,
+              33.53714540617478,
+              33.46658304571868,
+              33.69867716412315,
+              33.63448524829907,
+              33.42131276457293,
+              33.40579306919536,
+              33.34346940324078,
+              33.361625342895714,
+              33.57201902050821,
+              33.55448621404045,
+              33.73196995164385
+            ]
+          },
+          {
+            "case": "IPA bundle resource",
+            "iterations": 740389,
+            "samples": [
+              96.29363753378294,
+              94.79769013315979,
+              94.61569121097168,
+              95.63199210144943,
+              95.40564757174961,
+              94.84800152352362,
+              94.48360929187234,
+              95.05870022380124,
+              95.143003205072,
+              95.00535124103679,
+              94.63578200108346,
+              95.1905012094991
+            ]
+          },
+          {
+            "case": "UTF-8 name to checksum bytes",
+            "iterations": 179685,
+            "samples": [
+              232.19221415254464,
+              226.36558421682435,
+              227.93963324707036,
+              221.22765394996821,
+              214.55834933355834,
+              208.60301638979342,
+              218.0707460277726,
+              210.77441077441102,
+              217.03745443414684,
+              207.81784790049278,
+              214.68890001947906,
+              206.71777276901318
+            ]
+          }
+        ],
+        "checksum": 3872
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 75470,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "APK manifest name",
+            "iterations": 303525,
+            "samples": [
+              33.40952145622272,
+              33.64989374845564,
+              33.412816077753085,
+              33.78167531504816,
+              33.65620624330777,
+              34.129261181121805,
+              34.020261922411734,
+              33.916754797792564,
+              33.77783378634373,
+              33.44740960382161,
+              33.203057408780055,
+              33.52483320978511
+            ]
+          },
+          {
+            "case": "IPA bundle resource",
+            "iterations": 106366,
+            "samples": [
+              94.66018276516931,
+              96.07863415001071,
+              94.86741063873737,
+              95.45225918056516,
+              95.68964706767221,
+              91.59921403456048,
+              95.47811330688366,
+              94.20813041761551,
+              93.51515521877263,
+              93.41878983885867,
+              96.02927627249302,
+              94.03145742060447
+            ]
+          },
+          {
+            "case": "UTF-8 name to checksum bytes",
+            "iterations": 55416,
+            "samples": [
+              228.18094052259403,
+              233.6404107117094,
+              208.91603508012028,
+              231.22307636783543,
+              227.63882272267892,
+              222.63050382561082,
+              203.1528258986578,
+              226.14257615129242,
+              216.22291395986738,
+              205.99646311534488,
+              224.22599971127445,
+              222.04552836725927
+            ]
+          }
+        ],
+        "checksum": 85216
+      },
+      "vpm": {
+        "pid": 75471,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "APK manifest name",
+            "iterations": 303525,
+            "samples": [
+              11.602421546824809,
+              11.742719710073322,
+              11.858028169014098,
+              11.68917881558354,
+              11.556573593608453,
+              11.568651676138755,
+              11.881090519726577,
+              11.881228893830784,
+              11.772368009225014,
+              11.349147516679018,
+              11.65966559591472,
+              11.807373362984922
+            ]
+          },
+          {
+            "case": "IPA bundle resource",
+            "iterations": 106366,
+            "samples": [
+              14.365492732639783,
+              13.145253182407481,
+              13.216554162044446,
+              13.430823759472043,
+              13.594964556342978,
+              13.710913261756478,
+              13.50486057574804,
+              13.561664441644842,
+              14.243668089427016,
+              12.703392061372835,
+              12.764887276009345,
+              12.70260233533295
+            ]
+          },
+          {
+            "case": "UTF-8 name to checksum bytes",
+            "iterations": 55416,
+            "samples": [
+              52.81115562292364,
+              57.813483470478225,
+              57.57739641980601,
+              57.141276887542446,
+              57.4495633030173,
+              52.88034141764173,
+              58.53529666522277,
+              52.67882921899873,
+              63.075194889564045,
+              55.869857080987785,
+              54.53374476685535,
+              62.139093402628944
+            ]
+          }
+        ],
+        "checksum": 15328
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 75472,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "APK manifest name",
+            "iterations": 843263,
+            "samples": [
+              11.624981767254082,
+              11.420764340425228,
+              11.544935565772462,
+              11.778650314314756,
+              11.735762152495717,
+              11.606649408310322,
+              11.512719044947975,
+              11.49898193090411,
+              11.74865729908703,
+              11.8010336039883,
+              11.572605462352746,
+              11.78324555921462
+            ]
+          },
+          {
+            "case": "IPA bundle resource",
+            "iterations": 739176,
+            "samples": [
+              13.340530536705725,
+              13.62254591599286,
+              13.443234087686825,
+              13.344589110035932,
+              13.202200829031195,
+              13.327678387826428,
+              12.949497819193256,
+              13.310091236728402,
+              13.486357782179086,
+              13.103385391300552,
+              13.278692760587468,
+              13.405636817212702
+            ]
+          },
+          {
+            "case": "UTF-8 name to checksum bytes",
+            "iterations": 180255,
+            "samples": [
+              58.21197747635323,
+              56.95565171562487,
+              56.41406341016873,
+              55.44275054783498,
+              55.34035116917692,
+              55.74486699398047,
+              57.109605836176755,
+              56.9041080691243,
+              58.26491359462954,
+              56.88746498016738,
+              56.47924884191824,
+              58.07120468225568
+            ]
+          }
+        ],
+        "checksum": 77536
+      },
+      "upstream": {
+        "pid": 75474,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "APK manifest name",
+            "iterations": 843263,
+            "samples": [
+              32.81573127244996,
+              33.20543768670037,
+              32.770223524570625,
+              33.15083787620234,
+              32.86474682275878,
+              32.99375995389336,
+              32.89790255234724,
+              32.89681392400708,
+              33.66851978564226,
+              33.95381986402826,
+              33.777569987062186,
+              33.98425758037535
+            ]
+          },
+          {
+            "case": "IPA bundle resource",
+            "iterations": 739176,
+            "samples": [
+              96.91365791097115,
+              94.98386175958093,
+              96.03283521109968,
+              96.07759180492883,
+              95.6021191164215,
+              94.55207555440111,
+              96.1813668192689,
+              96.27522268039014,
+              95.78069634295491,
+              94.58228892712953,
+              97.10407264305094,
+              95.56784581750468
+            ]
+          },
+          {
+            "case": "UTF-8 name to checksum bytes",
+            "iterations": 180255,
+            "samples": [
+              225.55823694210926,
+              223.62301739202985,
+              219.02490360877567,
+              218.30693739424567,
+              217.83584366591563,
+              220.0870489029417,
+              217.70385287509177,
+              213.6563479515148,
+              202.8256248092974,
+              214.29063271476426,
+              200.55176832820146,
+              208.47410612743099
+            ]
+          }
+        ],
+        "checksum": 3936
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 75545,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "APK manifest name",
+            "iterations": 302385,
+            "samples": [
+              33.53230815020588,
+              33.657836863601055,
+              32.76245514823822,
+              33.22626783735973,
+              33.637994609520995,
+              33.01944210195616,
+              33.08599632918296,
+              33.614980901830485,
+              34.073419647138586,
+              33.06546290325241,
+              33.65094498735059,
+              33.55876448897932
+            ]
+          },
+          {
+            "case": "IPA bundle resource",
+            "iterations": 102449,
+            "samples": [
+              92.63715604837542,
+              95.71550722798692,
+              96.14295893566528,
+              97.22194457730171,
+              96.32353658893683,
+              99.16315434996953,
+              99.05822409198721,
+              98.52463176800164,
+              97.58472996320171,
+              97.90603129361973,
+              98.8260012298795,
+              96.85428847524172
+            ]
+          },
+          {
+            "case": "UTF-8 name to checksum bytes",
+            "iterations": 49658,
+            "samples": [
+              227.22002497080177,
+              211.67451367352763,
+              242.78313665471958,
+              216.71231221555578,
+              239.50151033066305,
+              213.445789198115,
+              226.49589190060064,
+              240.53189818357623,
+              213.14708606870852,
+              229.38650368520553,
+              209.36874219662522,
+              227.63200289983328
+            ]
+          }
+        ],
+        "checksum": 91104
+      },
+      "vpm": {
+        "pid": 75560,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "APK manifest name",
+            "iterations": 302385,
+            "samples": [
+              34.067910114589026,
+              33.96855994841012,
+              36.72952692759232,
+              34.62597351059087,
+              41.147183226681165,
+              36.82956495857929,
+              37.624769747176764,
+              35.052029697240194,
+              35.990955239181865,
+              36.052823387403514,
+              36.68598310101368,
+              37.112455974998674
+            ]
+          },
+          {
+            "case": "IPA bundle resource",
+            "iterations": 102449,
+            "samples": [
+              104.37591386934012,
+              99.09076711339293,
+              99.94078029068122,
+              102.24965592636322,
+              98.6852873136872,
+              96.53095686634323,
+              96.77254048355806,
+              98.46037540629993,
+              96.84493748108885,
+              98.53114232447383,
+              96.04656951263561,
+              96.95799861394492
+            ]
+          },
+          {
+            "case": "UTF-8 name to checksum bytes",
+            "iterations": 49658,
+            "samples": [
+              204.74882194208385,
+              243.1850658504176,
+              226.7350275887079,
+              239.33120544524405,
+              216.43793547867458,
+              234.22711345603975,
+              213.0690724555949,
+              236.98010391075,
+              226.14096419509363,
+              212.59917838012137,
+              240.6930001208278,
+              214.02225220508325
+            ]
+          }
+        ],
+        "checksum": 5664
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 75578,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "APK manifest name",
+            "iterations": 285938,
+            "samples": [
+              33.76912127803933,
+              33.791122551042484,
+              33.43076121396944,
+              34.012327847295644,
+              34.80052319034199,
+              34.04919248228641,
+              34.01640565437265,
+              34.29720778630329,
+              34.437829179752235,
+              33.46529667270533,
+              34.586606187355386,
+              34.64504193216717
+            ]
+          },
+          {
+            "case": "IPA bundle resource",
+            "iterations": 104516,
+            "samples": [
+              96.37639213134787,
+              96.6881530100654,
+              95.68550269815171,
+              99.52582379731275,
+              97.85423284473234,
+              97.23032837077633,
+              97.69397030119723,
+              94.80366642427957,
+              95.18757893528256,
+              93.39918290022577,
+              96.16111408779547,
+              97.03218645948883
+            ]
+          },
+          {
+            "case": "UTF-8 name to checksum bytes",
+            "iterations": 24055,
+            "samples": [
+              188.287258366246,
+              236.58108501351168,
+              238.06555809603077,
+              185.5348991893613,
+              233.57929744335803,
+              233.184369154021,
+              230.24493868218693,
+              183.32122219912858,
+              244.7013926418635,
+              246.04202868426543,
+              242.08239451257217,
+              193.48887965079854
+            ]
+          }
+        ],
+        "checksum": 94112
+      },
+      "upstream": {
+        "pid": 75579,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "APK manifest name",
+            "iterations": 285938,
+            "samples": [
+              33.13975756982277,
+              34.04234484398719,
+              34.39614881547753,
+              34.239793241891604,
+              42.13894270785966,
+              34.922049535213965,
+              34.590103448999436,
+              34.08693492994992,
+              33.10216200714844,
+              34.866534003874825,
+              33.89953766201071,
+              33.9454427183514
+            ]
+          },
+          {
+            "case": "IPA bundle resource",
+            "iterations": 104516,
+            "samples": [
+              96.48283516399351,
+              97.67324620153904,
+              98.83654177350766,
+              98.16161161927353,
+              96.81890810976253,
+              95.94942401163418,
+              99.19973018485247,
+              98.28040682766296,
+              102.1749397221485,
+              99.96196754563911,
+              101.27196792835493,
+              99.75944353017744
+            ]
+          },
+          {
+            "case": "UTF-8 name to checksum bytes",
+            "iterations": 24055,
+            "samples": [
+              246.71585948867215,
+              194.2094782789426,
+              240.70359592600244,
+              252.03350654749678,
+              247.84348368322915,
+              192.7007690708776,
+              243.80411556848682,
+              228.09532321762822,
+              235.2871752234483,
+              192.40972770733802,
+              254.8828933693578,
+              245.5414674703778
+            ]
+          }
+        ],
+        "checksum": 6688
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "APK manifest name",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 33.676929749957466,
+          "vpmNs": 11.778361966320798,
+          "changePct": -65.02542822706197
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 33.50186422594673,
+          "vpmNs": 11.743483544455156,
+          "changePct": -64.94677590102586
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 33.6530499958817,
+          "vpmNs": 11.715949262828431,
+          "changePct": -65.1860700166488
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 33.07229891504785,
+          "vpmNs": 11.615815587782201,
+          "changePct": -64.87750785749877
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 33.5455363195926,
+          "vpmNs": 36.3694032442086,
+          "changePct": 8.418010961913547
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 34.16336408592076,
+          "vpmNs": 34.032799068329524,
+          "changePct": -0.3821784566147124
+        }
+      ]
+    },
+    {
+      "case": "IPA bundle resource",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 94.3338249754178,
+          "vpmNs": 12.811900659092204,
+          "changePct": -86.41855064985351
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 95.03202573241902,
+          "vpmNs": 13.248018946796913,
+          "changePct": -86.05941644967217
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 94.76379670195334,
+          "vpmNs": 13.46784216761004,
+          "changePct": -85.78798799084795
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 95.90676577702729,
+          "vpmNs": 13.334104462266076,
+          "changePct": -86.09680521052456
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 97.40333727025171,
+          "vpmNs": 98.49575886538688,
+          "changePct": 1.121544318449974
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 98.55847430058532,
+          "vpmNs": 96.53227257070664,
+          "changePct": -2.055837150744777
+        }
+      ]
+    },
+    {
+      "case": "UTF-8 name to checksum bytes",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 232.26906225052488,
+          "vpmNs": 54.51562296938526,
+          "changePct": -76.5291070445771
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 215.86317722681295,
+          "vpmNs": 55.52552522469908,
+          "changePct": -74.27744465821652
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 223.42825176844264,
+          "vpmNs": 57.29542009527987,
+          "changePct": -74.35623308969006
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 217.7698482705037,
+          "vpmNs": 56.89578652464584,
+          "changePct": -73.8734324441589
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 226.85795843570122,
+          "vpmNs": 226.43799589190075,
+          "changePct": -0.1851213625901904
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 242.25385574724464,
+          "vpmNs": 233.38183329868951,
+          "changePct": -3.66228327767536
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "APK manifest name",
+      "upstream_ns": 34,
+      "vpm_ns": 12,
+      "change_pct": -65,
+      "upstream_first_pct": -65.1,
+      "vpm_first_pct": -64.9,
+      "process_range_pct": "-65.0, -64.9, -65.2, -64.9",
+      "control_max_abs_pct": 8.4,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "IPA bundle resource",
+      "upstream_ns": 95,
+      "vpm_ns": 13,
+      "change_pct": -86.1,
+      "upstream_first_pct": -86.1,
+      "vpm_first_pct": -86.1,
+      "process_range_pct": "-86.4, -86.1, -85.8, -86.1",
+      "control_max_abs_pct": 2.1,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "UTF-8 name to checksum bytes",
+      "upstream_ns": 221,
+      "vpm_ns": 56,
+      "change_pct": -74.3,
+      "upstream_first_pct": -75.4,
+      "vpm_first_pct": -74.1,
+      "process_range_pct": "-76.5, -74.3, -74.4, -73.9",
+      "control_max_abs_pct": 3.7,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

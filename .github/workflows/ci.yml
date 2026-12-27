@@ -707,6 +707,12 @@ jobs:
           node --test packages/vbplist-parser/test/*.test.cjs
           node scripts/native-run-conformance/binary/compare.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbplist-parser scripts/native-run-conformance/binary/compare.cjs
+      - name: Mobile archive checksums on node
+        run: |
+          npm --prefix scripts/native-run-conformance/checksum ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vbuffer-crc32/test/*.test.cjs
+          node scripts/native-run-conformance/checksum/compare.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbuffer-crc32 scripts/native-run-conformance/checksum/compare.cjs
       - name: SAX XML events for jsdom on node
         run: |
           node --test packages/vsaxes/test/*.test.cjs
@@ -2757,6 +2763,11 @@ jobs:
           npm --prefix scripts/native-run-conformance/binary ci --ignore-scripts --no-audit --no-fund
           bun test packages/vbplist-parser/test/*.test.cjs
           bun scripts/native-run-conformance/binary/compare.cjs
+      - name: Mobile archive checksums on bun
+        run: |
+          npm --prefix scripts/native-run-conformance/checksum ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vbuffer-crc32/test/*.test.cjs
+          bun scripts/native-run-conformance/checksum/compare.cjs
       - name: SAX XML events for jsdom on bun
         run: |
           bun test packages/vsaxes/test/*.test.cjs
