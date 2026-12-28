@@ -1,0 +1,47 @@
+{
+  "name": "vbabel-preset-typescript",
+  "version": "7.29.7",
+  "description": "Select Babel 7 transforms for TypeScript, TSX, MTS and CTS tooling",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "index.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vbabel-preset-typescript"
+  },
+  "dependencies": {
+    "vbabel-helper-plugin-utils": "7.29.17",
+    "vbabel-helper-validator-option": "7.29.7",
+    "vbabel-plugin-transform-modules-commonjs": "7.29.7",
+    "vbabel-plugin-transform-typescript": "7.29.7"
+  }
+}

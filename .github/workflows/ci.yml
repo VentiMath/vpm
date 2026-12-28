@@ -1393,6 +1393,11 @@ jobs:
           node --test packages/vbabel-plugin-transform-typescript/test/*.test.cjs
           node scripts/babel-members-conformance/typescript.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbabel-plugin-transform-typescript scripts/babel-members-conformance/typescript.cjs vbabel-plugin-transform-class-properties vbabel-plugin-transform-private-methods vbabel-plugin-transform-modules-commonjs
+      - name: Babel TypeScript preset on node
+        run: |
+          node --test packages/vbabel-preset-typescript/test/*.test.cjs
+          node scripts/babel-plugin-utils-conformance/preset.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbabel-preset-typescript scripts/babel-plugin-utils-conformance/preset.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3354,6 +3359,10 @@ jobs:
         run: |
           bun test packages/vbabel-plugin-transform-typescript/test/*.test.cjs
           bun scripts/babel-members-conformance/typescript.cjs
+      - name: Babel TypeScript preset on bun
+        run: |
+          bun test packages/vbabel-preset-typescript/test/*.test.cjs
+          bun scripts/babel-plugin-utils-conformance/preset.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -4222,6 +4231,8 @@ jobs:
         run: node --test packages/vbabel-plugin-transform-private-methods/test/babel-plugin-transform-private-methods.test.cjs
       - name: Windows Babel TypeScript transform
         run: node --test packages/vbabel-plugin-transform-typescript/test/babel-plugin-transform-typescript.test.cjs
+      - name: Windows Babel TypeScript preset
+        run: node --test packages/vbabel-preset-typescript/test/babel-preset-typescript.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

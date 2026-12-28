@@ -221,6 +221,16 @@
         "vbabel-plugin-syntax-typescript": "7.29.7",
       },
     },
+    "packages/vbabel-preset-typescript": {
+      "name": "vbabel-preset-typescript",
+      "version": "7.29.7",
+      "dependencies": {
+        "vbabel-helper-plugin-utils": "7.29.17",
+        "vbabel-helper-validator-option": "7.29.7",
+        "vbabel-plugin-transform-modules-commonjs": "7.29.7",
+        "vbabel-plugin-transform-typescript": "7.29.7",
+      },
+    },
     "packages/vbabel-runtime": {
       "name": "vbabel-runtime",
       "version": "8.1.8",
@@ -3166,6 +3176,8 @@
     "vbabel-plugin-transform-private-methods": ["vbabel-plugin-transform-private-methods@workspace:packages/vbabel-plugin-transform-private-methods"],
 
     "vbabel-plugin-transform-typescript": ["vbabel-plugin-transform-typescript@workspace:packages/vbabel-plugin-transform-typescript"],
+
+    "vbabel-preset-typescript": ["vbabel-preset-typescript@workspace:packages/vbabel-preset-typescript"],
 
     "vbabel-runtime": ["vbabel-runtime@workspace:packages/vbabel-runtime"],
 

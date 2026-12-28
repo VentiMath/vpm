@@ -22,3 +22,9 @@ The isolated benchmark invokes the installed factories with plugin or
 preset API objects obtained from Babel core 7.29.0. It excludes module
 loading, traversal and code generation. The preset host lacks assumption
 support and exercises the compatibility path.
+
+## Preset
+
+Run `node scripts/babel-plugin-utils-conformance/preset.cjs` and repeat with Bun after installing the pinned controls. The [VPM TypeScript preset](../../packages/vbabel-preset-typescript) selects its own VPM transforms. The suite compares 42 generated programs and source-map mapping strings with Babel 7.29.7, checks seven syntax errors and executes four CTS cases to compare export updates, module paths and top-level receivers.
+
+The jscodeshift worker selects this preset for TypeScript transform files. The Astryx runner also uses jscodeshift directly as a parser. A separate read-only coverage check compiled all 2,672 TypeScript and TSX files in the VentiMath source and tools snapshot through each preset. Emitted code and mapping strings matched throughout. Those files were never executed. The [benchmarks](../../packages/vbabel-preset-typescript/bench/results) use the same synthetic inputs as the TypeScript plugin measurements, with filename selection and preset processing included.
