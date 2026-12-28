@@ -31,3 +31,9 @@ The comparison substitutes the shared class helper in the original class propert
 - A branch-local binding surrounding a call to `super()` can capture a field initializer in the control. VPM keeps the outer value.
 
 A read-only source comparison covered 54 class-containing VentiMath files, including 259 class fields and 57 TypeScript parameter properties. Default and loose compilation matched the control's emitted JavaScript and mapping strings across all 108 runs. No application modules were executed. The [isolated benchmarks](../../packages/vbabel-helper-create-class-features-plugin/bench/results) include type removal, class transformation and source maps.
+
+## Properties
+
+After installing both fixture trees described under Features, run `node scripts/babel-members-conformance/properties.cjs` and repeat with Bun. The [VPM class properties plugin](../../packages/vbabel-plugin-transform-class-properties) runs the 58 class cases with VPM's shared helper throughout, then again with Babel's unchanged private methods and TypeScript plugins. Eight standalone transforms check private reads, static and instance fields, inherited setters and super calls. The control duplicates an existing classProperties parser flag. VPM adds only the missing flag.
+
+The separate read-only VentiMath comparison matched emitted code and source-map mappings in all 108 transforms with the new plugin and helper together. The [benchmarks](../../packages/vbabel-plugin-transform-class-properties/bench/results) measure that combination on synthetic compiler inputs. They include TypeScript processing and source maps.

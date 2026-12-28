@@ -1378,6 +1378,11 @@ jobs:
           node --test packages/vbabel-helper-create-class-features-plugin/test/*.test.cjs
           node scripts/babel-members-conformance/features.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbabel-helper-create-class-features-plugin scripts/babel-members-conformance/features.cjs
+      - name: Babel class properties on node
+        run: |
+          node --test packages/vbabel-plugin-transform-class-properties/test/*.test.cjs
+          node scripts/babel-members-conformance/properties.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbabel-plugin-transform-class-properties scripts/babel-members-conformance/properties.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3327,6 +3332,10 @@ jobs:
         run: |
           bun test packages/vbabel-helper-create-class-features-plugin/test/*.test.cjs
           bun scripts/babel-members-conformance/features.cjs
+      - name: Babel class properties on bun
+        run: |
+          bun test packages/vbabel-plugin-transform-class-properties/test/*.test.cjs
+          bun scripts/babel-members-conformance/properties.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -4189,6 +4198,8 @@ jobs:
         run: node --test packages/vbabel-helper-replace-supers/test/babel-helper-replace-supers.test.cjs
       - name: Windows Babel class feature helper
         run: node --test packages/vbabel-helper-create-class-features-plugin/test/babel-helper-create-class-features-plugin.test.cjs
+      - name: Windows Babel class properties
+        run: node --test packages/vbabel-plugin-transform-class-properties/test/babel-plugin-transform-class-properties.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

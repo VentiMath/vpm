@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vbabel-plugin-transform-class-properties": ["vbabel-helper-create-class-features-plugin", "vbabel-helper-plugin-utils"],
     "vbabel-helper-create-class-features-plugin": ["vbabel-helper-annotate-as-pure", "vbabel-helper-member-expression-to-functions", "vbabel-helper-optimise-call-expression", "vbabel-helper-replace-supers"],
     "vbabel-helper-replace-supers": ["vbabel-helper-member-expression-to-functions", "vbabel-helper-optimise-call-expression"],
     "vbabel-helper-member-expression-to-functions": ["vbabel-helper-skip-transparent-expression-wrappers"],
