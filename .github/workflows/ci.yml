@@ -1398,6 +1398,12 @@ jobs:
           node --test packages/vbabel-preset-typescript/test/*.test.cjs
           node scripts/babel-plugin-utils-conformance/preset.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbabel-preset-typescript scripts/babel-plugin-utils-conformance/preset.cjs
+      - name: CommonJS compile hooks on node
+        run: |
+          npm --prefix scripts/pirates-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vpirates/test/*.test.cjs
+          node scripts/pirates-conformance/register.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vpirates scripts/pirates-conformance/register.cjs vbabel-preset-typescript
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3363,6 +3369,11 @@ jobs:
         run: |
           bun test packages/vbabel-preset-typescript/test/*.test.cjs
           bun scripts/babel-plugin-utils-conformance/preset.cjs
+      - name: CommonJS compile hooks on bun
+        run: |
+          npm --prefix scripts/pirates-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vpirates/test/*.test.cjs
+          bun scripts/pirates-conformance/register.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -4233,6 +4244,8 @@ jobs:
         run: node --test packages/vbabel-plugin-transform-typescript/test/babel-plugin-transform-typescript.test.cjs
       - name: Windows Babel TypeScript preset
         run: node --test packages/vbabel-preset-typescript/test/babel-preset-typescript.test.cjs
+      - name: Windows CommonJS compile hooks
+        run: node --test packages/vpirates/test/pirates.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

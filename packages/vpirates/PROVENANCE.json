@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "pirates",
+    "version": "4.0.7",
+    "npmIntegrity": "sha512-TfySrs/5nm8fQJDcBDuUng3VOUKsd7S+zqvbOTiGXHfxX4wK31ard+hoNuvkicM/2YFzlpDgABOevKSsB4G/FA==",
+    "repository": "https://github.com/danez/pirates",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Astryx CLI installs jscodeshift 17.3.0. Babel Register 7.29.7 installs compile hooks for its worker."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Composable CommonJS source hooks for Babel Register and Node tooling. See README for limits."
+  },
+  "changes": [
+    "Share one loader per registered extension.",
+    "Remove individual transformations in any order and restore the original descriptor.",
+    "Give matching hooks raw JSX and TSX input on Bun when the file lacks a loader."
+  ],
+  "references": [
+    "https://github.com/danez/pirates"
+  ]
+}

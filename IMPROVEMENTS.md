@@ -342,6 +342,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vbabel-plugin-transform-private-methods](packages/vbabel-plugin-transform-private-methods) | @babel/plugin-transform-private-methods 7.29.7 | Keeps private method names, strict receivers and non-constructibility after extraction. Preserves right-hand side effects on failed loose method writes. | [Caller checks](scripts/babel-members-conformance#methods), [measurements](packages/vbabel-plugin-transform-private-methods/bench/results) |
 | [vbabel-plugin-transform-typescript](packages/vbabel-plugin-transform-typescript) | @babel/plugin-transform-typescript 7.29.7 | Erases type-only declarations and imports, preserves JSX and runtime module edges and lowers parameter properties through the VPM class helper. | [Caller checks](scripts/babel-members-conformance#typescript), [measurements](packages/vbabel-plugin-transform-typescript/bench/results) |
 | [vbabel-preset-typescript](packages/vbabel-preset-typescript) | @babel/preset-typescript 7.29.7 | Selects TS, TSX, MTS and CTS behavior using VPM transforms. Preserves module scope in type-only files. | [Caller checks](scripts/babel-plugin-utils-conformance#preset), [measurements](packages/vbabel-preset-typescript/bench/results) |
+| [vpirates](packages/vpirates) | pirates 4.0.7 | Restores handlers on out-of-order removal, validates extensions before installing hooks and passes typed TSX to Babel on Bun. | [Caller checks](scripts/pirates-conformance), [measurements](packages/vpirates/bench/results) |
 | [vxmlbuilder](packages/vxmlbuilder) | xmlbuilder 15.1.1 and 11.0.1 | One iterative XML writer serves plist and the older xml2js builder. Validates XML characters and keeps formatting separate from text values. | [Caller checks](scripts/plist-conformance#xml-writer), [measurements](packages/vxmlbuilder/bench/results) |
 | [vplist](packages/vplist) | plist 6.0.2 and 3.1.0 | The installed 3.1.0 encoder includes neighboring bytes of a typed array view and its reader rounds large integers. VPM preserves only the selected bytes and exact 64-bit integers, while retaining Buffer output for native-run. | [Caller checks](scripts/plist-conformance#apple-property-lists), [measurements](packages/vplist/bench/results) |
 | [vsax](packages/vsax) | sax 2.0.1, 1.5.0 and 1.1.4 | One strict parser over vsaxes serves xml2js and elementtree. Rejects duplicate attributes that both installed SAX versions silently discard. | [Caller checks](scripts/sax-conformance), [measurements](packages/vsax/bench/results) |
@@ -690,9 +691,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 354 Node runtime packages' public declarations compile
+recorded by the tests. All 355 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **465 packages**, including eight declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **466 packages**, including eight declaration-only packages and
 browser packages `vtesting-library-react`, `vtesting-library-dom`, `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,
