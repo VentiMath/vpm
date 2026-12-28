@@ -37,3 +37,11 @@ A read-only source comparison covered 54 class-containing VentiMath files, inclu
 After installing both fixture trees described under Features, run `node scripts/babel-members-conformance/properties.cjs` and repeat with Bun. The [VPM class properties plugin](../../packages/vbabel-plugin-transform-class-properties) runs the 58 class cases with VPM's shared helper throughout, then again with Babel's unchanged private methods and TypeScript plugins. Eight standalone transforms check private reads, static and instance fields, inherited setters and super calls. The control duplicates an existing classProperties parser flag. VPM adds only the missing flag.
 
 The separate read-only VentiMath comparison matched emitted code and source-map mappings in all 108 transforms with the new plugin and helper together. The [benchmarks](../../packages/vbabel-plugin-transform-class-properties/bench/results) measure that combination on synthetic compiler inputs. They include TypeScript processing and source maps.
+
+## Methods
+
+With both fixture trees installed, run `node scripts/babel-members-conformance/methods.cjs` and repeat with Bun. The [private methods plugin](../../packages/vbabel-plugin-transform-private-methods) runs the 58 shared cases, 24 standalone comparisons and both orders of class plugin registration.
+
+The pinned Babel transform emits a regular function for a detached ordinary private method. A script can then construct it with `new`, see a different name and receive a global object on a bare call. VPM extracts a strict class method instead. A separate probe checks a failed assignment on an unbranded receiver. Babel loose mode loses the right-hand side effect. VPM agrees with native execution.
+
+Across 55 class-containing VentiMath files, code and source-map mappings matched in all 110 default and loose transformations. These show compatibility while the plugin is installed. The source sample had no private method declarations, so the [benchmarks](../../packages/vbabel-plugin-transform-private-methods/bench/results) separate ordinary typed class compilation from private method workloads.

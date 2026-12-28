@@ -204,6 +204,14 @@
         "vbabel-helper-skip-transparent-expression-wrappers": "7.29.7",
       },
     },
+    "packages/vbabel-plugin-transform-private-methods": {
+      "name": "vbabel-plugin-transform-private-methods",
+      "version": "7.29.7",
+      "dependencies": {
+        "vbabel-helper-create-class-features-plugin": "7.29.7",
+        "vbabel-helper-plugin-utils": "7.29.17",
+      },
+    },
     "packages/vbabel-runtime": {
       "name": "vbabel-runtime",
       "version": "8.1.8",
@@ -3145,6 +3153,8 @@
     "vbabel-plugin-transform-nullish-coalescing-operator": ["vbabel-plugin-transform-nullish-coalescing-operator@workspace:packages/vbabel-plugin-transform-nullish-coalescing-operator"],
 
     "vbabel-plugin-transform-optional-chaining": ["vbabel-plugin-transform-optional-chaining@workspace:packages/vbabel-plugin-transform-optional-chaining"],
+
+    "vbabel-plugin-transform-private-methods": ["vbabel-plugin-transform-private-methods@workspace:packages/vbabel-plugin-transform-private-methods"],
 
     "vbabel-runtime": ["vbabel-runtime@workspace:packages/vbabel-runtime"],
 

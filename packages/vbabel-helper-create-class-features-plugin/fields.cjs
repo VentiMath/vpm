@@ -172,13 +172,22 @@ function transform(path, file, t, config, fieldsEnabled, methodsEnabled) {
     let value = n.value ?? path.scope.buildUndefinedNode();
     if (item.isClassPrivateMethod()) {
       const fn = uid(n.key.id.name);
-      const method = t.functionExpression(
-        clone(fn),
+      // A detached private method is still strict, has a #name and cannot
+      // be constructed. Extract a real method so all three hold in scripts
+      // too, including methods with defaults or destructured parameters.
+      const key = t.stringLiteral("#" + n.key.id.name);
+      const member = t.classMethod(
+        "method",
+        clone(key),
         n.params,
         n.body,
+        false,
+        true,
         n.generator,
         n.async,
       );
+      const owner = t.classExpression(null, null, t.classBody([member]));
+      const method = t.memberExpression(owner, key, true);
       prelude.push(decl(fn, method));
       (n.static ? staticMethods : instanceMethods).push(
         emit(initPrivate(n, target, clone(fn))),

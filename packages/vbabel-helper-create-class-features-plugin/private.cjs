@@ -71,9 +71,11 @@ function preparePrivate(t, path, file, options, items, prelude) {
     },
     set(p, value) {
       const { token, method } = record(p);
+      // Assignment always fails for a method. Evaluate the receiver and
+      // RHS first, even if the receiver would fail a private brand check.
       if (method)
         return t.sequenceExpression([
-          this.get(p),
+          this.receiver(p),
           value,
           runtime(
             "readOnlyError",
@@ -146,8 +148,14 @@ function preparePrivate(t, path, file, options, items, prelude) {
               )
             : t.callExpression(dot(clone(token), "has"), [rhs]);
           parent.replaceWith(test);
-        } else if (p.key === "property")
-          this.handle(parent, options.noDocumentAll);
+        } else if (p.key === "property") {
+          // Loose fields have an assignable property. A method never does.
+          const state =
+            this.simpleSet && record(parent).method
+              ? { ...this, simpleSet: undefined }
+              : this;
+          state.handle(parent, options.noDocumentAll);
+        }
       },
     },
     handlers,

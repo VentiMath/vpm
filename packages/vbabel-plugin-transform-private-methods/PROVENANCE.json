@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "@babel/plugin-transform-private-methods",
+    "version": "7.29.7",
+    "npmIntegrity": "sha512-/6Rz4DK1ETDEM/bWHsPHcaEe7ZaT1EqSXjtSP/L0DijOYuaUhiRiOKcwpZ8P7zR4xXEHc2ITdiCgBm9Tpyv9ug==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Astryx CLI via jscodeshift 17.3.0. Babel 7.29.7 class properties, private methods and TypeScript parameter properties."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Transform private methods in Babel 7 using shared VPM class feature state. See README for limits."
+  },
+  "changes": [
+    "Share lowering with the VPM field plugin.",
+    "Preserve method names, strict receivers and non-constructible methods.",
+    "Keep existing parser settings."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}
