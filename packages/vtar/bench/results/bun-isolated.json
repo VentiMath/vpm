@@ -1,0 +1,1322 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-28T04:42:42.302Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/env-paths-conformance/package-lock.json": "1db788dfaf60f38a421ac041b985ba87148708c9f191a11da96b7b0b32e04015",
+    "PROVENANCE.json": "f95d457c96712dc0a1942fc90a11dc2cbabcfd876e4f7449440609787374dfe7",
+    "bench/compare.cjs": "991be7aa295a7d9a894dcc85f9c7f0bd348fe1f5569c2d0b3465238bfba3c958",
+    "index.cjs": "4639d4fbfd3e1b60c75c76e0163c4a2d3cd014e1e63da41caae252350865f7ec",
+    "package.json": "71d1f913891c8b3255395420b14ce4b2cc8f44a00b1ca795fb38614640032760"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 38931,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "capacitor-cordova-android-plugins",
+            "iterations": 2,
+            "samples": [
+              5166291.5,
+              4802729.499999998,
+              3909646.0000000093,
+              5852103.999999997,
+              1871416.5000000093,
+              4711937.499999977,
+              1481146.0000000237,
+              1287208.5000000198,
+              762041.5000000093,
+              793937.49999997,
+              1220312.4999999772,
+              703020.9999999783
+            ]
+          },
+          {
+            "case": "ios-spm-template",
+            "iterations": 1,
+            "samples": [
+              17229958.99999978,
+              19346708.000000034,
+              29888374.999999996,
+              7885874.999999942,
+              9203082.999999879,
+              39433542.000000216,
+              17186582.999999702,
+              32695833.00000022,
+              19393958.999999996,
+              11555624.999999963,
+              17045874.999999795,
+              10196334.000000207
+            ]
+          },
+          {
+            "case": "android-template",
+            "iterations": 1,
+            "samples": [
+              33449915.999999575,
+              33538874.99999928,
+              35330291.99999964,
+              151829250.0000007,
+              40353041.99999973,
+              17132334.00000081,
+              144834624.9999995,
+              39240957.99999941,
+              46381208.0000007,
+              32331333.000000086,
+              14082792.000000155,
+              153980083.0000004
+            ]
+          }
+        ],
+        "checksum": 196416
+      },
+      "vpm": {
+        "pid": 39285,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "capacitor-cordova-android-plugins",
+            "iterations": 2,
+            "samples": [
+              1558000.0000000212,
+              2065312.5000000047,
+              1902687.5000000133,
+              2345207.999999985,
+              1105521.0000000102,
+              1143999.999999977,
+              1115145.4999999828,
+              984833.5000000077,
+              8591875.000000017,
+              2992270.5000000177,
+              3632312.5000000116,
+              11145749.999999993
+            ]
+          },
+          {
+            "case": "ios-spm-template",
+            "iterations": 1,
+            "samples": [
+              8592040.999999994,
+              10194167.000000106,
+              10990042.000000017,
+              10090290.99999998,
+              5070875.000000001,
+              13033249.999999953,
+              7939415.999999938,
+              15576084.000000037,
+              7608208.999999988,
+              7286458.000000039,
+              4945249.999999987,
+              7442916.999999966
+            ]
+          },
+          {
+            "case": "android-template",
+            "iterations": 1,
+            "samples": [
+              17583041.99999975,
+              13133417.00000001,
+              13117791.000000125,
+              13002500.000000054,
+              139596791.99999982,
+              103108333.00000013,
+              52401042.00000042,
+              68413583.00000001,
+              20288583.9999999,
+              14079708.00000021,
+              12369791.000000078,
+              14347999.999999957
+            ]
+          }
+        ],
+        "checksum": 221760
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 39294,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "capacitor-cordova-android-plugins",
+            "iterations": 4,
+            "samples": [
+              2584249.999999997,
+              4364333.250000001,
+              3237520.7500000014,
+              1684895.7499999956,
+              1828270.7500000014,
+              4670926.999999992,
+              1022489.500000006,
+              819624.9999999879,
+              1195885.5000000028,
+              2246687.499999993,
+              1533968.7499999998,
+              2125895.7499999837
+            ]
+          },
+          {
+            "case": "ios-spm-template",
+            "iterations": 2,
+            "samples": [
+              20522978.999999963,
+              7324791.500000061,
+              6636375.000000044,
+              5742250.000000013,
+              8944145.999999933,
+              5182167.000000049,
+              5450041.499999997,
+              5096916.5000000205,
+              5348437.499999932,
+              5183416.500000021,
+              15660375.000000045,
+              14464729.499999976
+            ]
+          },
+          {
+            "case": "android-template",
+            "iterations": 1,
+            "samples": [
+              42457042,
+              64083583.000000544,
+              77764124.99999969,
+              21545790.999999553,
+              59199999.99999982,
+              23408833.000000414,
+              19077999.99999952,
+              20659542.000000328,
+              35336999.99999954,
+              27621415.999999955,
+              23605709.000000387,
+              65377916.9999998
+            ]
+          }
+        ],
+        "checksum": 211200
+      },
+      "upstream": {
+        "pid": 39346,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "capacitor-cordova-android-plugins",
+            "iterations": 4,
+            "samples": [
+              1942156.2500000107,
+              2537729.249999984,
+              2947374.999999994,
+              19053635.249999985,
+              4868218.749999982,
+              5688937.49999998,
+              4741562.499999986,
+              1746583.500000014,
+              1402458.249999995,
+              2119666.7499999935,
+              1242770.7500000054,
+              2178260.4999999935
+            ]
+          },
+          {
+            "case": "ios-spm-template",
+            "iterations": 2,
+            "samples": [
+              5099478.999999974,
+              6834499.999999935,
+              108607562.50000009,
+              25780645.499999993,
+              21384645.500000034,
+              79737687.5,
+              17132958.500000086,
+              73926812.50000009,
+              31508895.99999982,
+              309722020.5000001,
+              45386666.500000045,
+              8464291.499999944
+            ]
+          },
+          {
+            "case": "android-template",
+            "iterations": 1,
+            "samples": [
+              20645540.999999866,
+              26386625.000000093,
+              24545250.000000123,
+              28116541.999999754,
+              17447541.999999885,
+              16091915.9999994,
+              17795959.00000095,
+              164498874.9999993,
+              146815083.99999985,
+              40997207.99999886,
+              22858250.000001136,
+              41559750.00000035
+            ]
+          }
+        ],
+        "checksum": 143616
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 39519,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "capacitor-cordova-android-plugins",
+            "iterations": 5,
+            "samples": [
+              1049716.599999988,
+              2527433.200000019,
+              2120691.6000000094,
+              14279716.800000006,
+              4628141.600000003,
+              10055216.600000016,
+              4695716.599999992,
+              2410308.2000000086,
+              1823450.0000000026,
+              4070183.399999996,
+              21021533.399999976,
+              6293941.799999993
+            ]
+          },
+          {
+            "case": "ios-spm-template",
+            "iterations": 1,
+            "samples": [
+              9125416.000000315,
+              6015875.000000051,
+              6742333.000000144,
+              14796083.00000018,
+              10180333.000000246,
+              15862167.000000227,
+              14199583.000000075,
+              80946875.00000009,
+              71391042.0000002,
+              4277208.999999857,
+              6706416.999999874,
+              4669917.000000169
+            ]
+          },
+          {
+            "case": "android-template",
+            "iterations": 1,
+            "samples": [
+              41651041.00000098,
+              37683624.999999665,
+              40740874.99999951,
+              42081334.000000425,
+              24285916.000000726,
+              106963792.00000046,
+              66400874.99999936,
+              41135041.99999989,
+              48095375.00000078,
+              101273583.00000015,
+              291893916.9999994,
+              27212208.999999348
+            ]
+          }
+        ],
+        "checksum": 147840
+      },
+      "vpm": {
+        "pid": 39630,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "capacitor-cordova-android-plugins",
+            "iterations": 5,
+            "samples": [
+              2683766.7999999896,
+              28988991.800000004,
+              1793266.7999999921,
+              1934708.3999999997,
+              1555216.5999999943,
+              1736574.9999999932,
+              1239358.3999999918,
+              1491208.2000000053,
+              1678350.0000000005,
+              1632899.999999995,
+              1369683.2000000086,
+              1473133.4000000062
+            ]
+          },
+          {
+            "case": "ios-spm-template",
+            "iterations": 1,
+            "samples": [
+              11885416.99999996,
+              6184915.99999993,
+              8391040.999999858,
+              17624332.999999978,
+              10060666.999999966,
+              11171583.000000056,
+              13990708.999999924,
+              36737499.999999955,
+              5361833.00000016,
+              5197374.999999966,
+              6356917.000000067,
+              15750958.999999966
+            ]
+          },
+          {
+            "case": "android-template",
+            "iterations": 1,
+            "samples": [
+              15207000.000000335,
+              18114833.00000009,
+              19486292.00000005,
+              12972832.99999981,
+              18589167.00000009,
+              16781916.999999795,
+              18467333.000000052,
+              42919832.999999925,
+              62605665.999999925,
+              12976458.000000093,
+              21778958.00000033,
+              33550333.000000138
+            ]
+          }
+        ],
+        "checksum": 171072
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 39701,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "capacitor-cordova-android-plugins",
+            "iterations": 6,
+            "samples": [
+              17011138.83333333,
+              4229958.333333333,
+              1673930.500000002,
+              1480833.3333333319,
+              2229041.66666667,
+              8254805.4999999935,
+              2642611.1666666544,
+              2036847.3333333174,
+              1234507.0000000077,
+              1917423.666666669,
+              2051812.5000000016,
+              1955076.333333333
+            ]
+          },
+          {
+            "case": "ios-spm-template",
+            "iterations": 2,
+            "samples": [
+              10763458.499999955,
+              10178458.49999992,
+              14929499.99999996,
+              18640270.50000004,
+              15966832.999999952,
+              8163103.999999976,
+              7239395.500000001,
+              8140416.500000015,
+              6240125.000000034,
+              6120687.499999917,
+              6464104.499999962,
+              5711041.499999965
+            ]
+          },
+          {
+            "case": "android-template",
+            "iterations": 1,
+            "samples": [
+              115444458.99999982,
+              53091457.99999987,
+              19488707.999999862,
+              13718915.999999808,
+              14668500.000000676,
+              14389707.9999997,
+              12848082.99999986,
+              34015833.00000039,
+              30786124.999999627,
+              12939416.000000164,
+              15056459.00000036,
+              22373583.000000507
+            ]
+          }
+        ],
+        "checksum": 154176
+      },
+      "upstream": {
+        "pid": 39711,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "capacitor-cordova-android-plugins",
+            "iterations": 6,
+            "samples": [
+              2474097.1666666665,
+              8467354.166666666,
+              2609055.6666666674,
+              10593569.333333334,
+              4559145.833333332,
+              6150805.666666657,
+              905770.8333333303,
+              1012631.8333333302,
+              679645.8333333249,
+              866673.5000000093,
+              890145.8333333303,
+              1091201.499999992
+            ]
+          },
+          {
+            "case": "ios-spm-template",
+            "iterations": 2,
+            "samples": [
+              8628874.999999994,
+              8361500.000000092,
+              13186625.000000048,
+              9717750.000000024,
+              8150479.000000019,
+              6728562.4999999525,
+              9683853.999999996,
+              21059646.000000045,
+              31564729.5,
+              13269562.499999892,
+              13253270.499999985,
+              22068083
+            ]
+          },
+          {
+            "case": "android-template",
+            "iterations": 1,
+            "samples": [
+              50474709.000000075,
+              58751625.00000078,
+              44362874.99999981,
+              243085583.00000003,
+              57584082.99999974,
+              100791416.99999945,
+              122250750.00000015,
+              67247209.0000001,
+              71157791.99999997,
+              41186375.00000022,
+              57518207.9999995,
+              38852915.99999982
+            ]
+          }
+        ],
+        "checksum": 122496
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 39772,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "capacitor-cordova-android-plugins",
+            "iterations": 2,
+            "samples": [
+              1336333.5000000233,
+              2346333.4999999576,
+              2502124.999999978,
+              819000.0000000169,
+              1045874.9999999668,
+              17196853.999999974,
+              14350292.000000024,
+              9341749.99999999,
+              6503729.000000021,
+              2425541.5000000084,
+              2175708.000000043,
+              2626770.5000000205
+            ]
+          },
+          {
+            "case": "ios-spm-template",
+            "iterations": 1,
+            "samples": [
+              14386707.999999998,
+              151103250.00000012,
+              28393334.000000324,
+              24190458.000000034,
+              22923624.999999903,
+              19747374.99999992,
+              18967792.000000373,
+              13692749.999999706,
+              23251416.999999948,
+              21077624.9999999,
+              19258291.99999998,
+              23275249.999999687
+            ]
+          },
+          {
+            "case": "android-template",
+            "iterations": 1,
+            "samples": [
+              30232875.000000603,
+              31411583.999999493,
+              20270375.00000006,
+              17408124.999999925,
+              84050874.99999991,
+              90975957.99999999,
+              80145375.00000006,
+              103710750.0000002,
+              180898790.9999996,
+              144550875.0000008,
+              24850166.9999996,
+              41239207.99999996
+            ]
+          }
+        ],
+        "checksum": 200640
+      },
+      "vpm": {
+        "pid": 39916,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "capacitor-cordova-android-plugins",
+            "iterations": 2,
+            "samples": [
+              3007021.000000009,
+              2839666.5000000214,
+              1096562.5000000047,
+              882583.000000011,
+              7527417.000000014,
+              2973332.9999999683,
+              1659791.5000000398,
+              1266332.9999999746,
+              2480187.4999999995,
+              1448604.4999999877,
+              718708.499999991,
+              1027582.9999999928
+            ]
+          },
+          {
+            "case": "ios-spm-template",
+            "iterations": 1,
+            "samples": [
+              8052333.000000089,
+              8417374.999999993,
+              10401166.999999987,
+              26668750.000000045,
+              8917541.999999912,
+              8466333.99999996,
+              13569000.000000188,
+              12438499.999999976,
+              13481209.000000035,
+              7275666.9999998845,
+              9323709.000000007,
+              9423583.000000007
+            ]
+          },
+          {
+            "case": "android-template",
+            "iterations": 1,
+            "samples": [
+              26051874.999999654,
+              29963208.000000123,
+              62503625.00000028,
+              38114082.99999994,
+              29232499.999999616,
+              33280625.000000328,
+              21567042.00000013,
+              18260000.00000022,
+              47332083.999999665,
+              34896416.999999925,
+              32576749.99999972,
+              62119291.99999986
+            ]
+          }
+        ],
+        "checksum": 183744
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 39951,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "capacitor-cordova-android-plugins",
+            "iterations": 5,
+            "samples": [
+              5680558.1999999955,
+              7107941.799999992,
+              6496408.199999996,
+              2101741.7999999905,
+              5355133.4,
+              3139258.3999999943,
+              4327575.000000002,
+              4186541.60000001,
+              2726500.0000000102,
+              1718266.5999999926,
+              1869949.9999999944,
+              2664866.7999999817
+            ]
+          },
+          {
+            "case": "ios-spm-template",
+            "iterations": 1,
+            "samples": [
+              18443792.00000003,
+              17345209.000000067,
+              35593666.00000021,
+              27507083.99999985,
+              31723250.000000007,
+              22693875.000000387,
+              23144208.000000164,
+              25260667.00000001,
+              34385959.000000186,
+              14783292.000000075,
+              16223417.000000155,
+              15036167.000000205
+            ]
+          },
+          {
+            "case": "android-template",
+            "iterations": 1,
+            "samples": [
+              148575415.99999967,
+              122235291.99999939,
+              174434207.99999967,
+              18695874.999999434,
+              15136457.999999948,
+              12944375.000000037,
+              12146583.000000646,
+              24059833.000000253,
+              23522165.999999743,
+              23611417.000000075,
+              26835708.99999995,
+              17873375.000000123
+            ]
+          }
+        ],
+        "checksum": 236544
+      },
+      "upstream": {
+        "pid": 40074,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "capacitor-cordova-android-plugins",
+            "iterations": 5,
+            "samples": [
+              1168475.0000000007,
+              999033.3999999961,
+              1298183.4000000048,
+              1459416.5999999973,
+              1016016.7999999998,
+              1566058.399999997,
+              1197808.3999999966,
+              1049866.600000007,
+              2578300.0000000014,
+              5952499.999999998,
+              4045083.3999999985,
+              5843291.799999997
+            ]
+          },
+          {
+            "case": "ios-spm-template",
+            "iterations": 1,
+            "samples": [
+              13253165.999999965,
+              11039667.00000001,
+              7699959.000000035,
+              9515166.000000136,
+              8558167.00000014,
+              7544292.000000041,
+              7576999.999999998,
+              10005124.999999907,
+              135934541.99999997,
+              12086874.999999963,
+              22488957.99999991,
+              13290042.000000086
+            ]
+          },
+          {
+            "case": "android-template",
+            "iterations": 1,
+            "samples": [
+              117631832.99999946,
+              31252916.9999998,
+              92538416.00000033,
+              48062374.99999952,
+              36465083.00000005,
+              35095999.999999546,
+              62564790.999999784,
+              68976208.00000004,
+              35229540.9999997,
+              163122416.99999958,
+              69602207.99999933,
+              114225749.99999961
+            ]
+          }
+        ],
+        "checksum": 164736
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "capacitor-cordova-android-plugins",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 1676281.2500000165,
+          "vpmNs": 1984000.0000000088,
+          "changePct": 18.35722674819571
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 2357994.874999989,
+          "vpmNs": 1977083.2499999925,
+          "changePct": -16.15404804473962
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 4349162.5,
+          "vpmNs": 1655624.9999999977,
+          "changePct": -61.93232605128004
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1782649.3333333293,
+          "vpmNs": 2044329.9166666595,
+          "changePct": 14.679307839193513
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 2463833.2499999935,
+          "vpmNs": 1554198.0000000137,
+          "changePct": -36.91951352633065
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1378800.000000001,
+          "vpmNs": 3662900.000000002,
+          "changePct": 165.65854366115457
+        }
+      ]
+    },
+    {
+      "case": "ios-spm-template",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 17208270.99999974,
+          "vpmNs": 8265728.4999999665,
+          "changePct": -51.96653690542128
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 28644770.749999907,
+          "vpmNs": 6189312.500000028,
+          "changePct": -78.39287123636677
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 9652874.50000028,
+          "vpmNs": 10616125.000000011,
+          "changePct": 9.97889799561471
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 11452187.500000037,
+          "vpmNs": 8151760.249999995,
+          "changePct": -28.81918629082899
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 22000624.999999903,
+          "vpmNs": 9373646.000000007,
+          "changePct": -57.39372858725582
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 10522395.999999959,
+          "vpmNs": 22919041.500000276,
+          "changePct": 117.81200308371176
+        }
+      ]
+    },
+    {
+      "case": "android-template",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 37285624.99999952,
+          "vpmNs": 15965520.999999855,
+          "changePct": -57.180492482022075
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 25465937.500000108,
+          "vpmNs": 31479207.999999747,
+          "changePct": 23.612994809241215
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 41866187.5000007,
+          "vpmNs": 18528250.00000007,
+          "changePct": -55.74411928480528
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 58167854.00000026,
+          "vpmNs": 17272583.50000011,
+          "changePct": -70.30562017983328
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 60692291.500000015,
+          "vpmNs": 32928687.500000022,
+          "changePct": -45.7448603666579
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 65770499.49999991,
+          "vpmNs": 23566791.49999991,
+          "changePct": -64.1681427400442
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "capacitor-cordova-android-plugins",
+      "upstream_ns": 2070322,
+      "vpm_ns": 1980542,
+      "change_pct": -0.7,
+      "upstream_first_pct": -21.8,
+      "vpm_first_pct": -0.7,
+      "process_range_pct": "18.4, -16.2, -61.9, 14.7",
+      "control_max_abs_pct": 165.7,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "ios-spm-template",
+      "upstream_ns": 14330229,
+      "vpm_ns": 8208744,
+      "change_pct": -40.4,
+      "upstream_first_pct": -21,
+      "vpm_first_pct": -53.6,
+      "process_range_pct": "-52.0, -78.4, 10.0, -28.8",
+      "control_max_abs_pct": 117.8,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "android-template",
+      "upstream_ns": 39575906,
+      "vpm_ns": 17900417,
+      "change_pct": -56.5,
+      "upstream_first_pct": -56.5,
+      "vpm_first_pct": -23.3,
+      "process_range_pct": "-57.2, 23.6, -55.7, -70.3",
+      "control_max_abs_pct": 64.2,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}

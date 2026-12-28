@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "tar",
+    "version": "7.5.23",
+    "npmIntegrity": "sha512-lkukzdoGngZHJZXxW4S/E4Fp9ghTDlyZXrQGRNoJ/LXvDKcXUTq2sg5yQe74po7Voea6n/IN09+wE/QvJMiifA==",
+    "repository": "https://github.com/isaacs/node-tar",
+    "checked": "2026-12-27"
+  },
+  "caller": {
+    "revision": "e5e078afd47cc9d19ad1bcc2ccbf08fb51dff929",
+    "scope": "Capacitor 8.2.0 extractTemplate and extractSPMPackageDirectory. The application lock resolves tar 7.5.11."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Bounded extraction of Capacitor mobile project and plugin templates. See README for limits."
+  },
+  "changes": [
+    "Validate the complete template before creating files.",
+    "Reject link entries and unsafe paths, preserve executable permissions and replace files by rename."
+  ],
+  "references": [
+    "https://github.com/isaacs/node-tar"
+  ]
+}

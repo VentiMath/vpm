@@ -1286,6 +1286,11 @@ jobs:
           node --test packages/vopen/test/*.test.cjs
           node scripts/native-run-conformance/open/compare.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vopen scripts/native-run-conformance/open/compare.cjs
+      - name: Capacitor template extraction on node
+        run: |
+          node --test packages/vtar/test/*.test.cjs
+          node scripts/native-run-conformance/tar/compare.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vtar scripts/native-run-conformance/tar/compare.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3160,6 +3165,10 @@ jobs:
         run: |
           bun test packages/vopen/test/*.test.cjs
           bun scripts/native-run-conformance/open/compare.cjs
+      - name: Capacitor template extraction on bun
+        run: |
+          bun test packages/vtar/test/*.test.cjs
+          bun scripts/native-run-conformance/tar/compare.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -3988,6 +3997,8 @@ jobs:
         run: node --test packages/vprompts/test/prompts.test.cjs
       - name: Windows Capacitor desktop launchers
         run: node --test packages/vopen/test/open.test.cjs
+      - name: Windows Capacitor template extraction
+        run: node --test packages/vtar/test/tar.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

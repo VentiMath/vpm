@@ -321,6 +321,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vionic-cli-framework-output](packages/vionic-cli-framework-output) | @ionic/cli-framework-output 2.2.8 | Routes build progress and logs to the selected stream, with display-width-aware wrapping and cleanup on success or failure. | [Caller checks](scripts/native-run-conformance#mobile-cli-output), [measurements](packages/vionic-cli-framework-output/bench/results) |
 | [vprompts](packages/vprompts) | prompts 2.4.2 | Preserves device object identity, edits text by grapheme and restores terminal state on cancellation, EOF and input errors. | [Caller checks](scripts/native-run-conformance#capacitor-prompts), [measurements](packages/vprompts/bench/results) |
 | [vopen](packages/vopen) | open 8.4.2 | Launches Capacitor projects with separate arguments. Missing programs reject even in detached mode, so the caller can report a launch failure. | [Caller checks](scripts/native-run-conformance#desktop-launchers), [measurements](packages/vopen/bench/results) |
+| [vtar](packages/vtar) | tar 7.5.23 | Checks the entire archive and destination paths before writing, bounds decompression and preserves the executable Gradle wrapper. | [Caller checks](scripts/native-run-conformance#capacitor-templates), [measurements](packages/vtar/bench/results) |
 | [vxmlbuilder](packages/vxmlbuilder) | xmlbuilder 15.1.1 and 11.0.1 | One iterative XML writer serves plist and the older xml2js builder. Validates XML characters and keeps formatting separate from text values. | [Caller checks](scripts/plist-conformance#xml-writer), [measurements](packages/vxmlbuilder/bench/results) |
 | [vplist](packages/vplist) | plist 6.0.2 and 3.1.0 | The installed 3.1.0 encoder includes neighboring bytes of a typed array view and its reader rounds large integers. VPM preserves only the selected bytes and exact 64-bit integers, while retaining Buffer output for native-run. | [Caller checks](scripts/plist-conformance#apple-property-lists), [measurements](packages/vplist/bench/results) |
 | [vsax](packages/vsax) | sax 2.0.1, 1.5.0 and 1.1.4 | One strict parser over vsaxes serves xml2js and elementtree. Rejects duplicate attributes that both installed SAX versions silently discard. | [Caller checks](scripts/sax-conformance), [measurements](packages/vsax/bench/results) |
@@ -669,9 +670,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 333 Node runtime packages' public declarations compile
+recorded by the tests. All 334 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **444 packages**, including eight declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **445 packages**, including eight declaration-only packages and
 browser packages `vtesting-library-react`, `vtesting-library-dom`, `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

@@ -316,3 +316,13 @@ node scripts/native-run-conformance/open/compare.cjs
 bun scripts/native-run-conformance/open/compare.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vopen scripts/native-run-conformance/open/compare.cjs
 ```
+
+## Capacitor templates
+
+Run `node scripts/native-run-conformance/tar/compare.cjs` and repeat with Bun.
+The pinned Capacitor 8.2.0 template and Swift package helpers extract the
+five bundled project and plugin archives with tar 7.5.23 and [vtar](../../packages/vtar).
+Compare all 93 paths, file bytes and modes after both the first extraction
+and an overwrite. The Swift check also compares the two moved outputs.
+The optional VTAR_REFERENCE variable selects an absolute reference module
+path for a second comparison, such as tar 7.5.11.
