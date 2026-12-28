@@ -1,0 +1,17 @@
+#!/usr/bin/env node
+"use strict";
+const args = process.argv.slice(2);
+if (args.length !== 2 || args[0] !== "sync") {
+  console.error("Usage: vcap sync <android|ios>");
+  process.exitCode = 1;
+} else {
+  require("../index.cjs")
+    .sync(args[1])
+    .then(({ platform, assets }) => {
+      console.log("Synced " + assets + " web assets to " + platform);
+    })
+    .catch((error) => {
+      console.error(error.message);
+      process.exitCode = 1;
+    });
+}

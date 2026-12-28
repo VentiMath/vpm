@@ -1296,6 +1296,11 @@ jobs:
           node --test packages/vnative-run/test/*.test.cjs
           node scripts/native-run-conformance/native-run/compare.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vnative-run scripts/native-run-conformance/native-run/compare.cjs
+      - name: Capacitor mobile sync on node
+        run: |
+          node --test packages/vcapacitor-cli/test/*.test.cjs
+          node scripts/native-run-conformance/capacitor-cli/compare.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vcapacitor-cli scripts/native-run-conformance/capacitor-cli/compare.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3178,6 +3183,10 @@ jobs:
         run: |
           bun test packages/vnative-run/test/*.test.cjs
           bun scripts/native-run-conformance/native-run/compare.cjs
+      - name: Capacitor mobile sync on bun
+        run: |
+          bun test packages/vcapacitor-cli/test/*.test.cjs
+          bun scripts/native-run-conformance/capacitor-cli/compare.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -4010,6 +4019,8 @@ jobs:
         run: node --test packages/vtar/test/tar.test.cjs
       - name: Windows Capacitor device commands
         run: node --test packages/vnative-run/test/native-run.test.cjs
+      - name: Windows Capacitor mobile sync
+        run: node --test packages/vcapacitor-cli/test/capacitor-cli.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

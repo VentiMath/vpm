@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "@capacitor/cli",
+    "version": "8.2.0",
+    "npmIntegrity": "sha512-1cMEk0d/I6tl1U+v/lnJR5Oylpx8ZBIHrvQxD5zK0MkjYOUyQAAGJgh97rkhGJqjAUvrGpa8H4BmyhNQN9a17A==",
+    "repository": "https://github.com/ionic-team/capacitor",
+    "checked": "2026-12-27"
+  },
+  "caller": {
+    "revision": "e5e078afd47cc9d19ad1bcc2ccbf08fb51dff929",
+    "scope": "Capacitor 8.2.0 sync android and sync ios, with App 8.1.1, JSON configuration and an existing local Swift package."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Sync built web assets and native App plugin registrations for Android and iOS SwiftPM. See README for limits."
+  },
+  "changes": [
+    "Stage web assets before replacing the previous build.",
+    "Keep local Swift package dependencies and merge configured plugin classes with AppPlugin.",
+    "Reject unsupported native plugins before writing generated files."
+  ],
+  "references": [
+    "https://github.com/ionic-team/capacitor"
+  ]
+}

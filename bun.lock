@@ -168,6 +168,13 @@
         "vcapacitor-core": "9.2.0",
       },
     },
+    "packages/vcapacitor-cli": {
+      "name": "vcapacitor-cli",
+      "version": "8.2.0",
+      "bin": {
+        "vcap": "bin/vcap",
+      },
+    },
     "packages/vcapacitor-core": {
       "name": "vcapacitor-core",
       "version": "9.2.0",
@@ -3031,6 +3038,8 @@
     "vcamelize": ["vcamelize@workspace:packages/vcamelize"],
 
     "vcapacitor-app": ["vcapacitor-app@workspace:packages/vcapacitor-app"],
+
+    "vcapacitor-cli": ["vcapacitor-cli@workspace:packages/vcapacitor-cli"],
 
     "vcapacitor-core": ["vcapacitor-core@workspace:packages/vcapacitor-core"],
 

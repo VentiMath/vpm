@@ -341,3 +341,18 @@ The benchmark uses upstream target enumeration, ADB parsing, INI loading,
 simulator parsing and JSON formatting with synthetic input. The two platforms
 use different physical iOS device transports, so the timed iOS case has
 simulators only. The timing includes each implementation's own JSON spacing.
+
+## Mobile sync
+
+Run the capacitor-cli/compare.cjs script here under Node and Bun. It runs
+Capacitor CLI 8.2.0 and [vcapacitor-cli](../../packages/vcapacitor-cli)
+on separate temporary projects. Compare two builds on each platform,
+including binary assets, the native configuration and plugin registrations.
+Check the Gradle and SwiftPM references and the intentional retention of
+local Swift products and classes. No signing, native compilation or device
+access is involved.
+
+The benchmark measures repeated sync of 18 assets on disk. The upstream
+worker loads the CLI configuration once. VPM reads its JSON configuration
+on each call. Both exclude command startup, the web build and any subsequent
+application repair steps. Their native metadata work differs as described above.
