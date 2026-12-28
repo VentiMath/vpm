@@ -45,3 +45,12 @@ With both fixture trees installed, run `node scripts/babel-members-conformance/m
 The pinned Babel transform emits a regular function for a detached ordinary private method. A script can then construct it with `new`, see a different name and receive a global object on a bare call. VPM extracts a strict class method instead. A separate probe checks a failed assignment on an unbranded receiver. Babel loose mode loses the right-hand side effect. VPM agrees with native execution.
 
 Across 55 class-containing VentiMath files, code and source-map mappings matched in all 110 default and loose transformations. These show compatibility while the plugin is installed. The source sample had no private method declarations, so the [benchmarks](../../packages/vbabel-plugin-transform-private-methods/bench/results) separate ordinary typed class compilation from private method workloads.
+
+## TypeScript
+
+Install both fixture trees described under Features. Run `node scripts/babel-members-conformance/typescript.cjs` and repeat with Bun. The [TypeScript transform](../../packages/vbabel-plugin-transform-typescript) has 62 code and mapping comparisons plus four preset checks for TS, TSX, MTS and CTS. The 58 class cases run with both VPM and control class plugins. Additional checks compile a CommonJS consumer, reject unsupported runtime features and exercise two differences from Babel 7.29.7.
+
+- When a constructor receives 1 and an inner binding named like the parameter has value 8 at the call to `super()`, the control assigns 8 to the parameter property. VPM assigns 1 in both the block and arrow examples.
+- The control emits an empty script for a lone type star export or default-exported interface. VPM keeps `export {};` to preserve module scope.
+
+A separate read-only comparison transformed all 2,672 TypeScript and TSX files under VentiMath's source and tools directories with the TSX and declaration flags selected by filename. Emitted JavaScript and source-map mapping strings matched the pinned transform for every file. With both VPM class plugins enabled, all 110 default and loose class-file transforms also matched. Application code was never executed. The public [compiler benchmarks](../../packages/vbabel-plugin-transform-typescript/bench/results) use synthetic sources and validate digests of code and mappings outside timing.

@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "@babel/plugin-transform-typescript",
+    "version": "7.29.7",
+    "npmIntegrity": "sha512-jK52h8LaLc7JarhQV2ofeFMts4H7vnOXnqZNA6fYglBTZewRBE51KWt3BUltW1P+KoPsYkHoJeXePuz4zo2LMw==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Astryx CLI via jscodeshift 17.3.0. Babel 7.29.7 TypeScript preset and transform with class plugins."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Remove TypeScript syntax, preserve runtime imports and lower constructor parameter properties for Babel 7. See README for limits."
+  },
+  "changes": [
+    "Use the VPM syntax and initialization helpers.",
+    "Erase type-only bindings while keeping runtime module edges and JSX references.",
+    "Keep constructor parameter properties bound to the original parameters across nested super calls."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}

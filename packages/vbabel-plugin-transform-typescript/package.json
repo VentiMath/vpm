@@ -1,0 +1,48 @@
+{
+  "name": "vbabel-plugin-transform-typescript",
+  "version": "7.29.7",
+  "description": "Remove TypeScript syntax, preserve runtime imports and lower constructor parameter properties for Babel 7",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "index.cjs",
+    "modules.cjs",
+    "classes.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vbabel-plugin-transform-typescript"
+  },
+  "dependencies": {
+    "vbabel-helper-create-class-features-plugin": "7.29.7",
+    "vbabel-helper-plugin-utils": "7.29.17",
+    "vbabel-plugin-syntax-typescript": "7.29.7"
+  }
+}

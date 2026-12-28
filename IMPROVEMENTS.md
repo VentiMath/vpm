@@ -340,6 +340,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vbabel-helper-create-class-features-plugin](packages/vbabel-helper-create-class-features-plugin) | @babel/helper-create-class-features-plugin 7.29.7 | Converts computed field keys once per class. Preserves `new.target` and outer bindings across `super()` branches. Loose `__proto__` fields become own properties. | [Caller checks](scripts/babel-members-conformance#features), [measurements](packages/vbabel-helper-create-class-features-plugin/bench/results) |
 | [vbabel-plugin-transform-class-properties](packages/vbabel-plugin-transform-class-properties) | @babel/plugin-transform-class-properties 7.29.7 | Uses the VPM class feature helper for public and private fields. Leaves existing parser plugins and option tuples intact. | [Caller checks](scripts/babel-members-conformance#properties), [measurements](packages/vbabel-plugin-transform-class-properties/bench/results) |
 | [vbabel-plugin-transform-private-methods](packages/vbabel-plugin-transform-private-methods) | @babel/plugin-transform-private-methods 7.29.7 | Keeps private method names, strict receivers and non-constructibility after extraction. Preserves right-hand side effects on failed loose method writes. | [Caller checks](scripts/babel-members-conformance#methods), [measurements](packages/vbabel-plugin-transform-private-methods/bench/results) |
+| [vbabel-plugin-transform-typescript](packages/vbabel-plugin-transform-typescript) | @babel/plugin-transform-typescript 7.29.7 | Erases type-only declarations and imports, preserves JSX and runtime module edges and lowers parameter properties through the VPM class helper. | [Caller checks](scripts/babel-members-conformance#typescript), [measurements](packages/vbabel-plugin-transform-typescript/bench/results) |
 | [vxmlbuilder](packages/vxmlbuilder) | xmlbuilder 15.1.1 and 11.0.1 | One iterative XML writer serves plist and the older xml2js builder. Validates XML characters and keeps formatting separate from text values. | [Caller checks](scripts/plist-conformance#xml-writer), [measurements](packages/vxmlbuilder/bench/results) |
 | [vplist](packages/vplist) | plist 6.0.2 and 3.1.0 | The installed 3.1.0 encoder includes neighboring bytes of a typed array view and its reader rounds large integers. VPM preserves only the selected bytes and exact 64-bit integers, while retaining Buffer output for native-run. | [Caller checks](scripts/plist-conformance#apple-property-lists), [measurements](packages/vplist/bench/results) |
 | [vsax](packages/vsax) | sax 2.0.1, 1.5.0 and 1.1.4 | One strict parser over vsaxes serves xml2js and elementtree. Rejects duplicate attributes that both installed SAX versions silently discard. | [Caller checks](scripts/sax-conformance), [measurements](packages/vsax/bench/results) |
@@ -688,9 +689,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 352 Node runtime packages' public declarations compile
+recorded by the tests. All 353 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **463 packages**, including eight declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **464 packages**, including eight declaration-only packages and
 browser packages `vtesting-library-react`, `vtesting-library-dom`, `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

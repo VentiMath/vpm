@@ -1388,6 +1388,11 @@ jobs:
           node --test packages/vbabel-plugin-transform-private-methods/test/*.test.cjs
           node scripts/babel-members-conformance/methods.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbabel-plugin-transform-private-methods scripts/babel-members-conformance/methods.cjs
+      - name: Babel TypeScript transform on node
+        run: |
+          node --test packages/vbabel-plugin-transform-typescript/test/*.test.cjs
+          node scripts/babel-members-conformance/typescript.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbabel-plugin-transform-typescript scripts/babel-members-conformance/typescript.cjs vbabel-plugin-transform-class-properties vbabel-plugin-transform-private-methods vbabel-plugin-transform-modules-commonjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3345,6 +3350,10 @@ jobs:
         run: |
           bun test packages/vbabel-plugin-transform-private-methods/test/*.test.cjs
           bun scripts/babel-members-conformance/methods.cjs
+      - name: Babel TypeScript transform on bun
+        run: |
+          bun test packages/vbabel-plugin-transform-typescript/test/*.test.cjs
+          bun scripts/babel-members-conformance/typescript.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -4211,6 +4220,8 @@ jobs:
         run: node --test packages/vbabel-plugin-transform-class-properties/test/babel-plugin-transform-class-properties.test.cjs
       - name: Windows Babel private methods
         run: node --test packages/vbabel-plugin-transform-private-methods/test/babel-plugin-transform-private-methods.test.cjs
+      - name: Windows Babel TypeScript transform
+        run: node --test packages/vbabel-plugin-transform-typescript/test/babel-plugin-transform-typescript.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

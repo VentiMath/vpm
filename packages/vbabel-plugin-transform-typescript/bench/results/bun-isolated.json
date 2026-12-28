@@ -1,0 +1,1328 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-28T22:00:11.543Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/babel-plugin-utils-conformance/package-lock.json": "e411f0cb9dd611cc39dfc099b59e23a58c01dc7a55eb29ec0fe6f251ea4b13f1",
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../vbabel-helper-create-class-features-plugin/index.cjs": "9182c507a81520d10734353d7b3fe6199aaba481f9abf8d401741a01bb45f45b",
+    "../vbabel-helper-create-class-features-plugin/initialize.cjs": "b06d68d46511d0a57de272fe240209775c87c77f2300c5cd5772e823da4f7e43",
+    "../vbabel-helper-plugin-utils/index.cjs": "6994c4acb3f8881c0cb5113c1606f0a2a9883e2c8fa6064edbe5a495fbe5c916",
+    "../vbabel-plugin-syntax-typescript/index.cjs": "150f5399a36ff5e8a52032d8c8fd04d1d0db151ca590a813de7ca418cfed93e3",
+    "PROVENANCE.json": "d5d1d3a8b6a13e7781fdfe554cbedb6185d4c0246f5eb00855b2ef53aa69894e",
+    "bench/compare.cjs": "fb7d7ff62bb885ef712608952322257914fc7e40d793f314750a4a44d5b30769",
+    "classes.cjs": "f50a9f165a040a82ba892d293753fecee742eb9a671905d8b010d9d880135c82",
+    "index.cjs": "f16dba7db7d8ed1f48a6f6cb903c3dd0ff0eb4bb16c65b59d4e9a32a73efe667",
+    "modules.cjs": "b81b5d2a6b4cbf726f17ad202aed421e881ce8ff452fe8de47aa731ba320e334",
+    "package.json": "b1fd3066584181407e5846a5bde8c3f716242a666f768e1853fcb8c4e7c5aa19"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 5601,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Type imports and assertions",
+            "iterations": 69,
+            "samples": [
+              393215.5797101455,
+              216711.95652173914,
+              489916.07246376836,
+              222631.04347826066,
+              305911.82608695555,
+              207621.37681159415,
+              429445.6521739132,
+              118212.56521739252,
+              492707.13043478306,
+              291535.02898550674,
+              139908.8260869572,
+              421174.5217391311
+            ]
+          },
+          {
+            "case": "Generic TSX component",
+            "iterations": 57,
+            "samples": [
+              552682.0175438579,
+              386459.07017543755,
+              925484.6491228085,
+              892538.0175438565,
+              252350.1578947369,
+              346605.263157898,
+              567902.7894736839,
+              980405.7017543871,
+              333342.10526315565,
+              363022.6666666658,
+              334061.40350876865,
+              230738.2982456131
+            ]
+          },
+          {
+            "case": "Derived parameter properties",
+            "iterations": 21,
+            "samples": [
+              599886.904761899,
+              730761.904761905,
+              377789.6666666666,
+              307837.28571429406,
+              888380.9523809607,
+              238841.23809523857,
+              225884.90476190211,
+              225337.2857142906,
+              529269.8095238068,
+              190972.23809523624,
+              195910.71428571705,
+              456875.00000000605
+            ]
+          }
+        ],
+        "checksum": 7056
+      },
+      "vpm": {
+        "pid": 5659,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Type imports and assertions",
+            "iterations": 69,
+            "samples": [
+              1316253.623188406,
+              840196.8550724633,
+              232121.9710144918,
+              463123.1884057975,
+              338645.5362318838,
+              118745.78260869674,
+              1158914.8550724646,
+              432626.8115942036,
+              294832.13043478166,
+              1088451.6811594202,
+              113132.85507246318,
+              562434.1739130416
+            ]
+          },
+          {
+            "case": "Generic TSX component",
+            "iterations": 57,
+            "samples": [
+              449147.6666666681,
+              138663.7368421026,
+              292851.6140350878,
+              246739.7543859669,
+              265936.40350877156,
+              1965036.5438596485,
+              130695.17543859595,
+              248578.21052631538,
+              137297.5087719281,
+              447573.1052631577,
+              134112.5614035104,
+              956315.789473684
+            ]
+          },
+          {
+            "case": "Derived parameter properties",
+            "iterations": 21,
+            "samples": [
+              286611.0952380885,
+              1019761.904761903,
+              204061.47619047217,
+              315585.33333333925,
+              224668.66666666517,
+              808632.9047618966,
+              1677442.4285714368,
+              1976567.4761904825,
+              212138.90476190587,
+              286394.8571428604,
+              187226.19047619967,
+              206513.8571428655
+            ]
+          }
+        ],
+        "checksum": 3444
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 5663,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Type imports and assertions",
+            "iterations": 38,
+            "samples": [
+              128906.78947368433,
+              806975.8684210536,
+              513907.8947368423,
+              228196.26315789553,
+              588035.078947368,
+              372536.184210527,
+              125231.36842105187,
+              1282379.3947368448,
+              298028.52631579107,
+              625016.4473684184,
+              251154.60526315976,
+              229106.36842105328
+            ]
+          },
+          {
+            "case": "Generic TSX component",
+            "iterations": 54,
+            "samples": [
+              1061621.1296296273,
+              497823.29629629286,
+              253932.87037036737,
+              477840.277777777,
+              139746.12962963167,
+              1076794.7592592556,
+              132737.64814814765,
+              393004.6296296302,
+              136685.18518518677,
+              1223073.2962962992,
+              999630.40740741,
+              292809.40740740654
+            ]
+          },
+          {
+            "case": "Derived parameter properties",
+            "iterations": 42,
+            "samples": [
+              623788.6904761927,
+              190686.5238095233,
+              584585.333333334,
+              202924.595238095,
+              830785.714285715,
+              192695.42857142867,
+              288911.6904761923,
+              197323.40476190572,
+              1395561.523809528,
+              192474.21428571257,
+              2563592.261904757,
+              192033.7380952441
+            ]
+          }
+        ],
+        "checksum": 4864
+      },
+      "upstream": {
+        "pid": 5675,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Type imports and assertions",
+            "iterations": 38,
+            "samples": [
+              152199.5526315795,
+              748520.842105264,
+              125921.0526315811,
+              221778.5000000007,
+              353801.5263157909,
+              347212.7105263152,
+              1016476.9736842106,
+              484515.34210526187,
+              221582.23684210487,
+              1271728.0789473702,
+              180328.94736842308,
+              120972.57894737068
+            ]
+          },
+          {
+            "case": "Generic TSX component",
+            "iterations": 54,
+            "samples": [
+              384935.962962964,
+              228130.38888888832,
+              810011.5740740724,
+              542510.0370370382,
+              137547.07407407227,
+              1035769.2777777764,
+              171613.42592592738,
+              505853.3888888919,
+              970047.8333333345,
+              245435.18518518578,
+              326405.0925925917,
+              817979.1666666671
+            ]
+          },
+          {
+            "case": "Derived parameter properties",
+            "iterations": 42,
+            "samples": [
+              1619283.7142857136,
+              924163.6904761912,
+              434468.2619047641,
+              1136873.0000000044,
+              702584.3333333342,
+              269964.2857142819,
+              317135.90476190456,
+              227745.04761905302,
+              840013.904761907,
+              711747.0238095263,
+              423749.0000000002,
+              482874.9999999976
+            ]
+          }
+        ],
+        "checksum": 2814
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 5689,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Type imports and assertions",
+            "iterations": 6,
+            "samples": [
+              152812.50000000076,
+              169368.00000000102,
+              151569.50000000317,
+              159340.33333332802,
+              179347.1666666638,
+              147882.00000000038,
+              3850055.666666672,
+              2923909.666666674,
+              163534.83333333922,
+              149284.66666666887,
+              403882.00000001007,
+              169423.6666666787
+            ]
+          },
+          {
+            "case": "Generic TSX component",
+            "iterations": 12,
+            "samples": [
+              167763.91666666276,
+              719593.7500000014,
+              316079.91666666634,
+              817868.0833333373,
+              160586.7500000026,
+              2245107.583333341,
+              2544031.2499999986,
+              1980704.9166666672,
+              176274.3333333295,
+              894034.7500000029,
+              150736.08333333748,
+              163145.83333333608
+            ]
+          },
+          {
+            "case": "Derived parameter properties",
+            "iterations": 32,
+            "samples": [
+              877496.093749997,
+              212464.84374999852,
+              643049.4687500001,
+              208653.6562500001,
+              208472.65625000233,
+              248872.40625000116,
+              200927.09374999627,
+              1992421.8750000051,
+              875381.5312499995,
+              416822.9374999939,
+              363817.68749999563,
+              2023665.3750000002
+            ]
+          }
+        ],
+        "checksum": 3680
+      },
+      "vpm": {
+        "pid": 5690,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Type imports and assertions",
+            "iterations": 6,
+            "samples": [
+              374173.66666665924,
+              130826.33333333622,
+              134541.66666665894,
+              134624.99999999977,
+              146798.6666666642,
+              138715.1666666663,
+              134590.3333333259,
+              137617.99999999386,
+              127375.00000000068,
+              173256.83333333093,
+              368034.66666666884,
+              320548.6666666578
+            ]
+          },
+          {
+            "case": "Generic TSX component",
+            "iterations": 12,
+            "samples": [
+              214493.08333332813,
+              212986.08333333393,
+              1357704.9166666672,
+              229812.49999999895,
+              357242.99999999214,
+              205885.4166666701,
+              194475.66666666677,
+              178597.2499999957,
+              187642.33333333398,
+              219437.50000000742,
+              1395805.583333337,
+              4347972.166666665
+            ]
+          },
+          {
+            "case": "Derived parameter properties",
+            "iterations": 32,
+            "samples": [
+              411039.0625000022,
+              2075901.0312499981,
+              291819.00000000384,
+              1184347.6562500044,
+              529066.4062499957,
+              224828.12499999482,
+              1253411.4374999988,
+              556955.7187500038,
+              370755.2187499985,
+              215803.4062500036,
+              197328.12499999852,
+              381096.3437500021
+            ]
+          }
+        ],
+        "checksum": 3584
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 5703,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Type imports and assertions",
+            "iterations": 16,
+            "samples": [
+              160416.62500000343,
+              145177.12500000003,
+              2289315.062499998,
+              465437.5000000002,
+              1463393.2500000028,
+              638541.6875000019,
+              132809.87499999953,
+              140773.4375000018,
+              2168937.4999999986,
+              137692.68749999953,
+              134229.18750000434,
+              144731.74999999828
+            ]
+          },
+          {
+            "case": "Generic TSX component",
+            "iterations": 13,
+            "samples": [
+              1876807.6923076932,
+              166285.30769231438,
+              169173.07692307743,
+              170217.92307691788,
+              172253.1538461523,
+              164826.9230769214,
+              521849.38461538457,
+              599746.7692307754,
+              3492086.5384615357,
+              267105.7692307648,
+              799429.4615384662,
+              289596.15384614887
+            ]
+          },
+          {
+            "case": "Derived parameter properties",
+            "iterations": 7,
+            "samples": [
+              321851.14285714785,
+              2369285.714285687,
+              4113952.4285714356,
+              2875380.8571428373,
+              409035.71428569715,
+              1288184.4285714447,
+              1408535.7142857253,
+              291178.57142858027,
+              234791.71428571784,
+              756255.9999999914,
+              563089.2857142759,
+              234755.99999999627
+            ]
+          }
+        ],
+        "checksum": 4928
+      },
+      "upstream": {
+        "pid": 5710,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Type imports and assertions",
+            "iterations": 16,
+            "samples": [
+              176460.93750000346,
+              182111.93750000375,
+              169843.74999999828,
+              176015.62499999802,
+              167645.81250000533,
+              11209054.6875,
+              3392757.812499994,
+              338880.1875000027,
+              602518.2500000028,
+              243249.9999999962,
+              161091.12499999866,
+              6397921.874999994
+            ]
+          },
+          {
+            "case": "Generic TSX component",
+            "iterations": 13,
+            "samples": [
+              175737.2307692304,
+              180516.07692307068,
+              4106714.7692307783,
+              4424551.307692302,
+              710689.1538461556,
+              174439.07692306594,
+              152560.8461538293,
+              157025.6153846073,
+              163567.30769229427,
+              176442.3076922937,
+              5151576.923076916,
+              161596.15384615862
+            ]
+          },
+          {
+            "case": "Derived parameter properties",
+            "iterations": 7,
+            "samples": [
+              307940.42857145803,
+              293892.8571428343,
+              306279.85714285646,
+              298113.1428571514,
+              292262.0000000019,
+              8364654.714285734,
+              267928.571428586,
+              286119.00000000134,
+              283672.57142852916,
+              280303.5714285735,
+              1007232.1428571871,
+              670565.4285714704
+            ]
+          }
+        ],
+        "checksum": 2432
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 5812,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Type imports and assertions",
+            "iterations": 14,
+            "samples": [
+              479202.357142855,
+              156904.78571428912,
+              232482.1428571389,
+              306038.64285714214,
+              1152330.3571428626,
+              159675.57142857098,
+              153092.21428571263,
+              155243.9999999982,
+              146857.1428571376,
+              149654.78571429002,
+              141687.4999999972,
+              156925.64285714232
+            ]
+          },
+          {
+            "case": "Generic TSX component",
+            "iterations": 17,
+            "samples": [
+              160475.52941176275,
+              150477.94117647165,
+              143416.70588235313,
+              143867.64705882207,
+              161796.58823529386,
+              1091382.3529411824,
+              156497.52941176837,
+              157232.8235294114,
+              314225.5294117617,
+              318318.5882352959,
+              316125.0000000029,
+              353321.0588235266
+            ]
+          },
+          {
+            "case": "Derived parameter properties",
+            "iterations": 28,
+            "samples": [
+              251852.67857142436,
+              1045174.1071428598,
+              338007.4285714321,
+              231538.71428571295,
+              493735.1071428598,
+              310775.32142856915,
+              566107.1428571469,
+              277851.17857143044,
+              200769.35714285224,
+              319064.0000000014,
+              202162.21428571705,
+              311452.3928571446
+            ]
+          }
+        ],
+        "checksum": 3968
+      },
+      "vpm": {
+        "pid": 5817,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Type imports and assertions",
+            "iterations": 14,
+            "samples": [
+              131538.64285714334,
+              126964.28571428393,
+              141461.35714285687,
+              1704416.642857142,
+              2582824.4285714277,
+              601232.1428571405,
+              129104.14285714264,
+              182889.8571428559,
+              463270.8571428574,
+              1191157.7142857166,
+              2085464.2857142868,
+              416252.9285714283
+            ]
+          },
+          {
+            "case": "Generic TSX component",
+            "iterations": 17,
+            "samples": [
+              154186.2941176479,
+              1386257.352941176,
+              620671.588235295,
+              897524.4705882366,
+              917200.9999999973,
+              153223.0588235346,
+              151774.4705882331,
+              839436.294117651,
+              144230.41176470474,
+              147943.64705882318,
+              143759.82352941507,
+              158174.05882352672
+            ]
+          },
+          {
+            "case": "Derived parameter properties",
+            "iterations": 28,
+            "samples": [
+              1467308.0357142843,
+              473526.7857142844,
+              501181.57142856845,
+              752901.7857142842,
+              793558.0357142839,
+              213974.7142857118,
+              224477.6785714261,
+              1257706.821428566,
+              244023.82142857602,
+              602866.0714285772,
+              1175671.1071428591,
+              405382.4642857161
+            ]
+          }
+        ],
+        "checksum": 3488
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 5846,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Type imports and assertions",
+            "iterations": 39,
+            "samples": [
+              1423025.6410256422,
+              1218866.461538462,
+              128900.64102563988,
+              940154.9230769246,
+              127902.76923076887,
+              1103999.9999999981,
+              380798.0769230775,
+              119052.3589743599,
+              720895.3076923075,
+              459962.615384615,
+              120349.3589743589,
+              362043.7948717964
+            ]
+          },
+          {
+            "case": "Generic TSX component",
+            "iterations": 53,
+            "samples": [
+              212938.67924528316,
+              175630.49056603925,
+              253592.77358490613,
+              399234.28301886935,
+              649214.622641509,
+              384427.6792452839,
+              140435.5471698113,
+              294412.7358490526,
+              477410.3773584917,
+              661597.4905660396,
+              310426.88679245516,
+              400426.09433962236
+            ]
+          },
+          {
+            "case": "Derived parameter properties",
+            "iterations": 28,
+            "samples": [
+              622257.4285714343,
+              4602839.285714285,
+              2401005.9285714244,
+              209089.28571429083,
+              3493294.6428571413,
+              230233.60714285803,
+              516178.5714285705,
+              211279.75000000073,
+              202063.96428570934,
+              1376095.2142857183,
+              390915.17857143085,
+              441407.7500000043
+            ]
+          }
+        ],
+        "checksum": 4224
+      },
+      "upstream": {
+        "pid": 5862,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Type imports and assertions",
+            "iterations": 39,
+            "samples": [
+              1216367.5128205144,
+              2860962.5897435895,
+              425803.4102564119,
+              402488.2307692311,
+              383105.76923076774,
+              129775.64102564033,
+              984858.9743589768,
+              122971.15384615444,
+              132909.1794871788,
+              1077625.0000000002,
+              133284.1794871794,
+              1045032.0512820518
+            ]
+          },
+          {
+            "case": "Generic TSX component",
+            "iterations": 53,
+            "samples": [
+              383691.8113207537,
+              240942.60377358657,
+              154507.8679245273,
+              267893.8679245272,
+              184045.58490566025,
+              819776.7358490569,
+              609840.3962264156,
+              264551.09433962055,
+              146956.75471698193,
+              725612.4150943413,
+              301829.39622641844,
+              914383.6415094329
+            ]
+          },
+          {
+            "case": "Derived parameter properties",
+            "iterations": 28,
+            "samples": [
+              253270.82142856787,
+              226894.35714285568,
+              1523912.2142857176,
+              209410.71428571182,
+              545453.857142856,
+              484267.85714285966,
+              419193.46428571607,
+              975049.1071428574,
+              221964.2857142909,
+              675038.6785714275,
+              381156.25000000367,
+              204312.4999999983
+            ]
+          }
+        ],
+        "checksum": 2743
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Type imports and assertions",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 298723.4275362311,
+          "vpmNs": 447875.0000000006,
+          "changePct": 49.92965355744634
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 284495.605263158,
+          "vpmNs": 335282.355263159,
+          "changePct": 17.851505984784332
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 166451.41666667012,
+          "vpmNs": 138166.58333333008,
+          "changePct": -16.99284626094969
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 212680.96874999997,
+          "vpmNs": 152796.87500000175,
+          "changePct": -28.156771196763806
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 156915.21428571572,
+          "vpmNs": 439761.89285714284,
+          "changePct": 180.2544640804631
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 414145.8205128215,
+          "vpmNs": 420380.34615384624,
+          "changePct": 1.505393832854507
+        }
+      ]
+    },
+    {
+      "case": "Generic TSX component",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 374740.86842105165,
+          "vpmNs": 257257.30701754347,
+          "changePct": -31.350613531563344
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 445394.67592592794,
+          "vpmNs": 435422.4537037036,
+          "changePct": -2.2389630503537483
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 517836.83333333384,
+          "vpmNs": 216965.2916666678,
+          "changePct": -58.101610835588005
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 176089.76923076203,
+          "vpmNs": 278350.96153845685,
+          "changePct": 58.073329730862234
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 161136.0588235283,
+          "vpmNs": 156180.17647058732,
+          "changePct": -3.075588660368389
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 284861.63207547285,
+          "vpmNs": 347427.2830188695,
+          "changePct": 21.963523303419173
+        }
+      ]
+    },
+    {
+      "case": "Derived parameter properties",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 342813.47619048035,
+          "vpmNs": 286502.97619047447,
+          "changePct": -16.425987865400483
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 592729.6666666659,
+          "vpmNs": 245918.14285714366,
+          "changePct": -58.510910337909415
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 390320.31249999476,
+          "vpmNs": 396067.70312500215,
+          "changePct": 1.4724805348190761
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 296002.99999999284,
+          "vpmNs": 659672.6428571336,
+          "changePct": 122.86012062619282
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 311113.85714285687,
+          "vpmNs": 552023.8214285728,
+          "changePct": 77.43466218384967
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 400174.85714285984,
+          "vpmNs": 478793.1607142874,
+          "changePct": 19.64598778962301
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Type imports and assertions",
+      "upstream_ns": 248588,
+      "vpm_ns": 244040,
+      "change_pct": 0.4,
+      "upstream_first_pct": 16.5,
+      "vpm_first_pct": -5.2,
+      "process_range_pct": "49.9, 17.9, -17.0, -28.2",
+      "control_max_abs_pct": 180.3,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Generic TSX component",
+      "upstream_ns": 410068,
+      "vpm_ns": 267804,
+      "change_pct": -16.8,
+      "upstream_first_pct": -44.7,
+      "vpm_first_pct": 27.9,
+      "process_range_pct": "-31.4, -2.2, -58.1, 58.1",
+      "control_max_abs_pct": 22,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Derived parameter properties",
+      "upstream_ns": 366567,
+      "vpm_ns": 341285,
+      "change_pct": -7.5,
+      "upstream_first_pct": -7.5,
+      "vpm_first_pct": 32.2,
+      "process_range_pct": "-16.4, -58.5, 1.5, 122.9",
+      "control_max_abs_pct": 77.4,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}
