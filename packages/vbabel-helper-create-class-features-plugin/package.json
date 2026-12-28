@@ -1,0 +1,50 @@
+{
+  "name": "vbabel-helper-create-class-features-plugin",
+  "version": "7.29.7",
+  "description": "Coordinate Babel class fields, private methods and TypeScript constructor initialization",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "index.cjs",
+    "fields.cjs",
+    "private.cjs",
+    "initialize.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vbabel-helper-create-class-features-plugin"
+  },
+  "dependencies": {
+    "vbabel-helper-annotate-as-pure": "7.29.7",
+    "vbabel-helper-member-expression-to-functions": "7.29.7",
+    "vbabel-helper-optimise-call-expression": "7.29.7",
+    "vbabel-helper-replace-supers": "7.29.7"
+  }
+}

@@ -18,3 +18,16 @@ Run `node scripts/babel-members-conformance/supers.cjs` and repeat with Bun. The
 Additional checks cover the receiver of a super tagged template and the implicit parents of a class with no extends clause. They reproduce the upstream differences described in the [package notes](../../packages/vbabel-helper-replace-supers). A separate VentiMath source pass matched code and mapping strings in 108 class-file transformations. Ten super passes ran without a property requiring a home-object lookup, so the public test fixtures provide the operation coverage.
 
 The [benchmarks](../../packages/vbabel-helper-replace-supers/bench/results) replace only the super helper in the compiler fixture. They measure complete class transformations including source maps.
+
+## Features
+
+Install the TypeScript control with `npm --prefix scripts/babel-plugin-utils-conformance ci --ignore-scripts` as well as the class fixtures above. Run `node scripts/babel-members-conformance/features.cjs` and repeat with Bun.
+
+The comparison substitutes the shared class helper in the original class properties, private methods and TypeScript plugins. It checks 58 combinations of JavaScript, TypeScript and TSX and reruns the member and super suites. The default and loose modes exercise different field definitions. Side-effect counters and native execution cover four differences from Babel 7.29.7.
+
+- Two instances trigger two conversions of an object-valued computed field key in the control. Native classes and VPM convert it once at definition time.
+- An instance field reading `new.target` sees the constructor in the control. Native classes and VPM return undefined.
+- Loose assignment to `__proto__` loses a numeric field in the control. VPM preserves the own field for literal and computed keys. Other computed assignments still invoke inherited setters in loose mode.
+- A branch-local binding surrounding a call to `super()` can capture a field initializer in the control. VPM keeps the outer value.
+
+A read-only source comparison covered 54 class-containing VentiMath files, including 259 class fields and 57 TypeScript parameter properties. Default and loose compilation matched the control's emitted JavaScript and mapping strings across all 108 runs. No application modules were executed. The [isolated benchmarks](../../packages/vbabel-helper-create-class-features-plugin/bench/results) include type removal, class transformation and source maps.

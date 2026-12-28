@@ -95,6 +95,16 @@
       "name": "vbabel-helper-annotate-as-pure",
       "version": "7.29.7",
     },
+    "packages/vbabel-helper-create-class-features-plugin": {
+      "name": "vbabel-helper-create-class-features-plugin",
+      "version": "7.29.7",
+      "dependencies": {
+        "vbabel-helper-annotate-as-pure": "7.29.7",
+        "vbabel-helper-member-expression-to-functions": "7.29.7",
+        "vbabel-helper-optimise-call-expression": "7.29.7",
+        "vbabel-helper-replace-supers": "7.29.7",
+      },
+    },
     "packages/vbabel-helper-member-expression-to-functions": {
       "name": "vbabel-helper-member-expression-to-functions",
       "version": "7.29.7",
@@ -3093,6 +3103,8 @@
     "vbabel-code-frame": ["vbabel-code-frame@workspace:packages/vbabel-code-frame"],
 
     "vbabel-helper-annotate-as-pure": ["vbabel-helper-annotate-as-pure@workspace:packages/vbabel-helper-annotate-as-pure"],
+
+    "vbabel-helper-create-class-features-plugin": ["vbabel-helper-create-class-features-plugin@workspace:packages/vbabel-helper-create-class-features-plugin"],
 
     "vbabel-helper-member-expression-to-functions": ["vbabel-helper-member-expression-to-functions@workspace:packages/vbabel-helper-member-expression-to-functions"],
 

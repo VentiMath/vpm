@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "@babel/helper-create-class-features-plugin",
+    "version": "7.29.7",
+    "npmIntegrity": "sha512-IY3ZD9Tmooqr3TUhc3DUWxiuo8xx1DWLhd5M7hQ+ZWJamqM2BbalrBJb2MisSLoYorOj75U03qULCxQTY9r3hg==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "0a241cc345f0244f8f64feb6bfbee69cf63f9a91",
+    "scope": "Astryx CLI via jscodeshift 17.3.0. Babel 7.29.7 class properties, private methods and TypeScript parameter properties."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Coordinate Babel class fields, private methods and TypeScript constructor initialization. See README for limits."
+  },
+  "changes": [
+    "Share class feature state within each Babel file.",
+    "Place instance fields after super and before TypeScript parameter assignments.",
+    "Reuse VPM member, call and super visitors for private operations."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}
