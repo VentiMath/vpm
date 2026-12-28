@@ -125,6 +125,14 @@
       "name": "vbabel-helper-plugin-utils",
       "version": "7.29.17",
     },
+    "packages/vbabel-helper-replace-supers": {
+      "name": "vbabel-helper-replace-supers",
+      "version": "7.29.7",
+      "dependencies": {
+        "vbabel-helper-member-expression-to-functions": "7.29.7",
+        "vbabel-helper-optimise-call-expression": "7.29.7",
+      },
+    },
     "packages/vbabel-helper-skip-transparent-expression-wrappers": {
       "name": "vbabel-helper-skip-transparent-expression-wrappers",
       "version": "7.29.7",
@@ -3095,6 +3103,8 @@
     "vbabel-helper-optimise-call-expression": ["vbabel-helper-optimise-call-expression@workspace:packages/vbabel-helper-optimise-call-expression"],
 
     "vbabel-helper-plugin-utils": ["vbabel-helper-plugin-utils@workspace:packages/vbabel-helper-plugin-utils"],
+
+    "vbabel-helper-replace-supers": ["vbabel-helper-replace-supers@workspace:packages/vbabel-helper-replace-supers"],
 
     "vbabel-helper-skip-transparent-expression-wrappers": ["vbabel-helper-skip-transparent-expression-wrappers@workspace:packages/vbabel-helper-skip-transparent-expression-wrappers"],
 

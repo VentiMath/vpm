@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@babel/helper-replace-supers",
+    "version": "7.29.7",
+    "npmIntegrity": "sha512-atfGXWSeCiF4DnKZIfmJfQRkSw9b9gNNXR1kqKjbhG4pGYCOnkp8OcTB8E3NXjBu8NpheSnOeNKz8KT7UNFTmQ==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "48b0d71d9a3991ec9bea6ffef7972bdbf331bc53",
+    "scope": "Astryx CLI tooling via jscodeshift 17.3.0 and the Babel 7.29.7 class properties and private methods plugins."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Rewrite super property calls and updates inside Babel class transforms. See README for limits."
+  },
+  "changes": [
+    "Use VPM member and call helpers on Babel host paths.",
+    "Respect lexical super scope across arrow functions and nested computed keys."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}

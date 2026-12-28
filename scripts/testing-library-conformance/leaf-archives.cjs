@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vbabel-helper-replace-supers": ["vbabel-helper-member-expression-to-functions", "vbabel-helper-optimise-call-expression"],
     "vbabel-helper-member-expression-to-functions": ["vbabel-helper-skip-transparent-expression-wrappers"],
     "vbabel-plugin-transform-modules-commonjs": ["vbabel-helper-plugin-utils", "vbabel-helper-module-transforms"],
     "vbabel-helper-module-transforms": ["vbabel-helper-validator-identifier", "vbabel-helper-module-imports"],
