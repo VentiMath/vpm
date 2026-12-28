@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@babel/plugin-transform-optional-chaining",
+    "version": "7.29.7",
+    "npmIntegrity": "sha512-6GM1dhvK3gNODkXcEcMCOLEDCLSoZ/sBbro2Ax8HURyasQ4NshagQixkRFdh5niI6E4gmA/jYI/4aT7rRos3ZQ==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "29595063f435a6d86e88d1a4d98018ca5672c61d",
+    "scope": "Babel 7 tooling via jscodeshift 17.3.0. Pinned @babel/plugin-transform-optional-chaining 7.29.7 for optional chaining in code transformations."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Lower optional accesses and calls with short-circuiting and receiver preservation. See README for limits."
+  },
+  "changes": [
+    "Preserve receiver binding when methods shadow call or bind.",
+    "Keep grouped calls and template tags distinct from a short-circuited chain."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}

@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vbabel-plugin-transform-optional-chaining": ["vbabel-helper-plugin-utils", "vbabel-helper-skip-transparent-expression-wrappers"],
     "vbabel-plugin-syntax-typescript": ["vbabel-helper-plugin-utils"],
     "vbabel-plugin-syntax-jsx": ["vbabel-helper-plugin-utils"],
     "vnative-run": ["vbplist-parser", "vini", "vplist"],

@@ -129,6 +129,14 @@
         "vbabel-helper-plugin-utils": "7.29.17",
       },
     },
+    "packages/vbabel-plugin-transform-optional-chaining": {
+      "name": "vbabel-plugin-transform-optional-chaining",
+      "version": "7.29.7",
+      "dependencies": {
+        "vbabel-helper-plugin-utils": "7.29.17",
+        "vbabel-helper-skip-transparent-expression-wrappers": "7.29.7",
+      },
+    },
     "packages/vbabel-runtime": {
       "name": "vbabel-runtime",
       "version": "8.1.8",
@@ -3050,6 +3058,8 @@
     "vbabel-plugin-syntax-jsx": ["vbabel-plugin-syntax-jsx@workspace:packages/vbabel-plugin-syntax-jsx"],
 
     "vbabel-plugin-syntax-typescript": ["vbabel-plugin-syntax-typescript@workspace:packages/vbabel-plugin-syntax-typescript"],
+
+    "vbabel-plugin-transform-optional-chaining": ["vbabel-plugin-transform-optional-chaining@workspace:packages/vbabel-plugin-transform-optional-chaining"],
 
     "vbabel-runtime": ["vbabel-runtime@workspace:packages/vbabel-runtime"],
 

@@ -1329,6 +1329,12 @@ jobs:
           node --test packages/vbabel-helper-annotate-as-pure/test/*.test.cjs
           node scripts/babel-expression-conformance/pure.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbabel-helper-annotate-as-pure scripts/babel-expression-conformance/pure.cjs
+      - name: Babel optional chaining on node
+        run: |
+          npm --prefix scripts/babel-short-circuit-conformance ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund
+          node --test packages/vbabel-plugin-transform-optional-chaining/test/*.test.cjs
+          node scripts/babel-short-circuit-conformance/optional.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbabel-plugin-transform-optional-chaining scripts/babel-short-circuit-conformance/optional.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3238,6 +3244,11 @@ jobs:
         run: |
           bun test packages/vbabel-helper-annotate-as-pure/test/*.test.cjs
           bun scripts/babel-expression-conformance/pure.cjs
+      - name: Babel optional chaining on bun
+        run: |
+          npm --prefix scripts/babel-short-circuit-conformance ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund
+          bun test packages/vbabel-plugin-transform-optional-chaining/test/*.test.cjs
+          bun scripts/babel-short-circuit-conformance/optional.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -4082,6 +4093,8 @@ jobs:
         run: node --test packages/vbabel-helper-skip-transparent-expression-wrappers/test/babel-helper-skip-transparent-expression-wrappers.test.cjs
       - name: Windows Babel purity annotations
         run: node --test packages/vbabel-helper-annotate-as-pure/test/babel-helper-annotate-as-pure.test.cjs
+      - name: Windows Babel optional chaining
+        run: node --test packages/vbabel-plugin-transform-optional-chaining/test/babel-plugin-transform-optional-chaining.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund
