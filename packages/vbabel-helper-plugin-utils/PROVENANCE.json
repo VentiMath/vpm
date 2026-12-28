@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@babel/helper-plugin-utils",
+    "version": "7.29.17",
+    "npmIntegrity": "sha512-pdztM6tDPJu52CYy07frAD1XpDAvndtxPhPyehcarNv5Pyq5hutWmTVXd0XIPaI749vUIJ+vxG6KYWoVExn+lg==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-27"
+  },
+  "caller": {
+    "revision": "e5e078afd47cc9d19ad1bcc2ccbf08fb51dff929",
+    "scope": "Vite React transforms and Babel 7 plugin factories. The app resolves helper-plugin-utils 7.28.6 and 7.29.7."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Declare Babel plugins and presets for the React and TypeScript build transforms. See README for limits."
+  },
+  "changes": [
+    "Forward complete plugin APIs without wrapping.",
+    "Supply missing Babel 7 compatibility methods on a separate object."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}
