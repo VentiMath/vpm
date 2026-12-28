@@ -298,3 +298,21 @@ node scripts/native-run-conformance/prompts/compare.cjs
 bun scripts/native-run-conformance/prompts/compare.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vprompts scripts/native-run-conformance/prompts/compare.cjs
 ```
+
+## Desktop launchers
+
+`open/compare.cjs` exercises the Capacitor 8.2.0 iOS and Android open
+functions against open 8.4.2 and VPM with recorded process creation.
+It checks project versus workspace selection, the configured Studio path
+on three platforms, a default browser URL and a simulated missing program.
+The upstream control reports launch success in the last case. VPM routes
+the error to the existing Capacitor error handler. The unit suite also
+executes a local runtime fixture with a path containing spaces and
+punctuation. No IDE or browser is launched.
+
+```sh
+npm ci --prefix scripts/env-paths-conformance --ignore-scripts
+node scripts/native-run-conformance/open/compare.cjs
+bun scripts/native-run-conformance/open/compare.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vopen scripts/native-run-conformance/open/compare.cjs
+```

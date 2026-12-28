@@ -1281,6 +1281,11 @@ jobs:
           node --test packages/vprompts/test/*.test.cjs
           node scripts/native-run-conformance/prompts/compare.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vprompts scripts/native-run-conformance/prompts/compare.cjs
+      - name: Capacitor desktop launchers on node
+        run: |
+          node --test packages/vopen/test/*.test.cjs
+          node scripts/native-run-conformance/open/compare.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vopen scripts/native-run-conformance/open/compare.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3151,6 +3156,10 @@ jobs:
         run: |
           bun test packages/vprompts/test/*.test.cjs
           bun scripts/native-run-conformance/prompts/compare.cjs
+      - name: Capacitor desktop launchers on bun
+        run: |
+          bun test packages/vopen/test/*.test.cjs
+          bun scripts/native-run-conformance/open/compare.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -3977,6 +3986,8 @@ jobs:
         run: node --test packages/vionic-cli-framework-output/test/logger.test.cjs
       - name: Windows Capacitor terminal prompts
         run: node --test packages/vprompts/test/prompts.test.cjs
+      - name: Windows Capacitor desktop launchers
+        run: node --test packages/vopen/test/open.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

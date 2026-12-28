@@ -26,6 +26,9 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vopen": ["vis-wsl"],
+    "vis-wsl": ["vis-inside-container"],
+    "vis-inside-container": ["vis-docker"],
     "vprompts": ["vkleur", "vsisteransi", "vstring-width"],
     "vionic-cli-framework-output": ["vionic-utils-terminal"],
     "vionic-utils-subprocess": ["vcross-spawn", "vionic-utils-array", "vionic-utils-fs", "vionic-utils-process", "vionic-utils-stream"],
