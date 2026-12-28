@@ -1,0 +1,17 @@
+#!/usr/bin/env node
+"use strict";
+const { run } = require("../index.cjs");
+const args = process.argv.slice(2);
+run(args)
+  .then((text) => {
+    if (text) process.stdout.write(text + "\n");
+  })
+  .catch((err) => {
+    const message = err.message || String(err);
+    console.error(
+      args.includes("--json")
+        ? JSON.stringify({ code: "ERR_NATIVE_RUN", error: message })
+        : message,
+    );
+    process.exitCode = 1;
+  });

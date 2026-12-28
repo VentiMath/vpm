@@ -326,3 +326,18 @@ Compare all 93 paths, file bytes and modes after both the first extraction
 and an overwrite. The Swift check also compares the two moved outputs.
 The optional VTAR_REFERENCE variable selects an absolute reference module
 path for a second comparison, such as tar 7.5.11.
+
+## Native device commands
+
+Run `node scripts/native-run-conformance/native-run/compare.cjs` and repeat
+with Bun. Compare [vnative-run](../../packages/vnative-run) with native-run
+2.0.3 across 16 inventories, including empty results, connected phones,
+Android profiles and iOS simulators. Run Capacitor 8.2.0's target discovery
+and Android and iOS run functions with a redirected executable lookup,
+recording build and device boundaries. A separate process invokes the
+packaged CLI with a temporary Android SDK stub.
+
+The benchmark uses upstream target enumeration, ADB parsing, INI loading,
+simulator parsing and JSON formatting with synthetic input. The two platforms
+use different physical iOS device transports, so the timed iOS case has
+simulators only. The timing includes each implementation's own JSON spacing.

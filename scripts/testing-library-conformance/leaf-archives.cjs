@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vnative-run": ["vbplist-parser", "vini", "vplist"],
     "vopen": ["vis-wsl"],
     "vis-wsl": ["vis-inside-container"],
     "vis-inside-container": ["vis-docker"],

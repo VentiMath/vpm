@@ -1566,6 +1566,18 @@
       "name": "vnanoid",
       "version": "6.0.2",
     },
+    "packages/vnative-run": {
+      "name": "vnative-run",
+      "version": "2.0.3",
+      "bin": {
+        "vnative-run": "bin/vnative-run",
+      },
+      "dependencies": {
+        "vbplist-parser": "0.9.0",
+        "vini": "7.0.0",
+        "vplist": "6.0.2",
+      },
+    },
     "packages/vnegotiator": {
       "name": "vnegotiator",
       "version": "1.1.0",
@@ -3451,6 +3463,8 @@
     "vmute-stream": ["vmute-stream@workspace:packages/vmute-stream"],
 
     "vnanoid": ["vnanoid@workspace:packages/vnanoid"],
+
+    "vnative-run": ["vnative-run@workspace:packages/vnative-run"],
 
     "vnegotiator": ["vnegotiator@workspace:packages/vnegotiator"],
 

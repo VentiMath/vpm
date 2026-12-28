@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "native-run",
+    "version": "2.0.3",
+    "npmIntegrity": "sha512-U1PllBuzW5d1gfan+88L+Hky2eZx+9gv3Pf6rNBxKbORxi7boHzqiA6QFGSnqMem4j0A9tZ08NMIs5+0m/VS1Q==",
+    "repository": "https://github.com/ionic-team/native-run",
+    "checked": "2026-12-27"
+  },
+  "caller": {
+    "revision": "e5e078afd47cc9d19ad1bcc2ccbf08fb51dff929",
+    "scope": "Capacitor 8.2.0 optional run command for Android and iOS. The application lock resolves native-run 2.0.3."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Android and iOS device discovery and targeted app launches for Capacitor. See README for limits."
+  },
+  "changes": [
+    "Keep device and simulator discovery distinct.",
+    "Validate target selection and port pairs before deployment.",
+    "Use separate tool arguments and bounded startup waits."
+  ],
+  "references": [
+    "https://github.com/ionic-team/native-run"
+  ]
+}

@@ -1,0 +1,1326 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-28T04:46:45.239Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/native-run-conformance/fixture.cjs": "a7d167c1337f672b8caba2447fa3a9f6d411c79657061e041901a8d833d97743",
+    "../../scripts/native-run-conformance/native-run/scene.cjs": "deecec871e4f86f2fdf64c0e264fdf45e7b0b07b86ab223a110f97227c3c022c",
+    "../../scripts/native-run-conformance/package-lock.json": "d5daea14f232fbe2844ac9527a8053394a226d0fa29e3e1bafcd8d56441c0efb",
+    "../../scripts/native-run-conformance/settings.cjs": "777430439e7be3786d4d228901735ecdf797736b210dece700102a5569987355",
+    "../vini/index.cjs": "f8e4b9b7bd39453783347d7353b1d152e8aa039c33b2a7d70894e41fbb90ef1d",
+    "PROVENANCE.json": "494e165031b329f2cde3f7c1cd944aa830198d6415301d5634ee127daff23c03",
+    "bench/compare.cjs": "9cd9f40efa448501122adc3d017ecef2f6b2c97e26fc0f4fa487dbda8938440f",
+    "index.cjs": "d8e95e35a71d56d553a36ca5f695997b01464700bb390ea67754cf48db40f1d1",
+    "package.json": "b40bb788d33d7c0567cc9ce694b65591cef556ade9e4783222998fd05c15160b"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 43013,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Android phone and one AVD",
+            "iterations": 89,
+            "samples": [
+              129509.35955056205,
+              85642.32584269652,
+              31728.460674157068,
+              42184.460674157184,
+              31902.629213483237,
+              72379.674157303,
+              67709.26966292175,
+              33265.921348314616,
+              110136.23595505605,
+              70388.57303370805,
+              53148.40449438208,
+              34860.02247190979
+            ]
+          },
+          {
+            "case": "Four Android AVDs",
+            "iterations": 125,
+            "samples": [
+              113744.33599999975,
+              188444.3280000005,
+              98415.6640000001,
+              110757.32799999969,
+              220810.9999999997,
+              81268.66399999926,
+              137221.99999999977,
+              89091.33600000042,
+              164739.32799999966,
+              108801.32800000046,
+              94836.00000000023,
+              163698.67199999953
+            ]
+          },
+          {
+            "case": "Twelve iOS simulators",
+            "iterations": 614,
+            "samples": [
+              10839.032573289916,
+              14888.09771986974,
+              7987.30944625395,
+              8572.34039087967,
+              5777.5504885995315,
+              6882.804560260597,
+              5935.26058631931,
+              12096.701954397367,
+              9438.314332247717,
+              21997.353420195333,
+              10407.504885993534,
+              6930.239413680829
+            ]
+          }
+        ],
+        "checksum": 5015328
+      },
+      "vpm": {
+        "pid": 43014,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Android phone and one AVD",
+            "iterations": 89,
+            "samples": [
+              6903.550561797816,
+              6790.730337078703,
+              24072.101123595447,
+              19385.76404494389,
+              24926.9662921349,
+              17531.359550561872,
+              12741.573033708028,
+              8477.056179775276,
+              41500.93258426955,
+              18566.94382022467,
+              11287.921348314656,
+              19064.60674157313
+            ]
+          },
+          {
+            "case": "Four Android AVDs",
+            "iterations": 125,
+            "samples": [
+              31713.000000000193,
+              21412.67199999993,
+              27454.00000000018,
+              20911.999999999807,
+              22963.672000000315,
+              29846.000000000004,
+              24187.33599999996,
+              24252.663999999644,
+              30984.999999999673,
+              22413.67199999968,
+              47652.000000000044,
+              38354.66399999995
+            ]
+          },
+          {
+            "case": "Twelve iOS simulators",
+            "iterations": 614,
+            "samples": [
+              2318.8794788272553,
+              2326.1400651466583,
+              3861.1563517914174,
+              5012.146579804526,
+              2295.1954397394834,
+              2666.0553745927295,
+              2265.403908794715,
+              2337.879478827426,
+              6643.254071661146,
+              2318.403908794772,
+              2653.570032573231,
+              2251.763843648134
+            ]
+          }
+        ],
+        "checksum": 6928512
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 43015,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Android phone and one AVD",
+            "iterations": 426,
+            "samples": [
+              16990.21830985914,
+              9179.187793427178,
+              9459.507042253537,
+              12407.767605633797,
+              8499.610328638502,
+              8366.978873239448,
+              7821.009389671361,
+              14500.78403755869,
+              7013.009389671406,
+              8361.403755868489,
+              10799.589201877954,
+              7996.772300469463
+            ]
+          },
+          {
+            "case": "Four Android AVDs",
+            "iterations": 195,
+            "samples": [
+              44712.179487179324,
+              61463.03589743598,
+              55980.76923076918,
+              34654.27179487185,
+              90757.69230769222,
+              68222.4358974357,
+              27155.553846153405,
+              20903.415384615677,
+              65138.892307692375,
+              34630.76923076945,
+              50251.92307692309,
+              20600.00000000027
+            ]
+          },
+          {
+            "case": "Twelve iOS simulators",
+            "iterations": 1453,
+            "samples": [
+              6377.695113558163,
+              7417.527185134172,
+              4280.454232622188,
+              2427.0763936682374,
+              2381.624225739866,
+              3702.6841018582213,
+              3224.1052993805797,
+              5721.0082587748875,
+              2430.201651755045,
+              2469.4019270474714,
+              3330.12181693048,
+              5934.072952512044
+            ]
+          }
+        ],
+        "checksum": 26801280
+      },
+      "upstream": {
+        "pid": 43036,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Android phone and one AVD",
+            "iterations": 426,
+            "samples": [
+              38963.32159624407,
+              53253.12910798123,
+              38787.068075117306,
+              34799.00234741779,
+              40347.711267605526,
+              85807.02112676055,
+              48502.64084507043,
+              47871.47887323949,
+              35104.6549295775,
+              51061.32629108003,
+              68876.17370892032,
+              65749.51173708911
+            ]
+          },
+          {
+            "case": "Four Android AVDs",
+            "iterations": 195,
+            "samples": [
+              150345.51282051325,
+              116000.8564102566,
+              102600.64102564089,
+              117449.35897435926,
+              106209.61538461533,
+              150067.09230769257,
+              106831.19487179493,
+              91134.61538461542,
+              106056.6256410253,
+              91441.02564102631,
+              82488.67692307799,
+              95238.67692307645
+            ]
+          },
+          {
+            "case": "Twelve iOS simulators",
+            "iterations": 1453,
+            "samples": [
+              16338.924982794211,
+              7287.22161046106,
+              10546.599449414924,
+              6068.880247763172,
+              6083.304886441888,
+              6044.735030970338,
+              6642.664831383423,
+              11142.98004129386,
+              6024.7192016517565,
+              6485.002064693776,
+              7882.857536132155,
+              9247.362009635319
+            ]
+          }
+        ],
+        "checksum": 3166976
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 43070,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Android phone and one AVD",
+            "iterations": 209,
+            "samples": [
+              42814.19617224886,
+              31364.033492823084,
+              66128.39234449757,
+              33875.397129186764,
+              60841.10526315801,
+              37966.110047846814,
+              48017.540669856426,
+              85370.61722488047,
+              36508.177033493,
+              50427.83253588524,
+              34098.88038277512,
+              45721.29186602893
+            ]
+          },
+          {
+            "case": "Four Android AVDs",
+            "iterations": 41,
+            "samples": [
+              85347.56097561157,
+              77592.48780488045,
+              151608.75609756092,
+              178811.97560975523,
+              182115.85365853773,
+              128131.09756097574,
+              186891.26829268367,
+              132896.3414634151,
+              140046.75609756238,
+              77088.4146341459,
+              97394.29268292896,
+              74831.29268292687
+            ]
+          },
+          {
+            "case": "Twelve iOS simulators",
+            "iterations": 1417,
+            "samples": [
+              10389.731827805244,
+              6489.884262526428,
+              10342.889908256908,
+              7263.496824276635,
+              8321.277346506698,
+              10302.046577275905,
+              7738.473535638675,
+              12278.934368383947,
+              8777.905434015478,
+              10867.884262526499,
+              9472.505998588584,
+              6552.311220889206
+            ]
+          }
+        ],
+        "checksum": 4767360
+      },
+      "vpm": {
+        "pid": 43091,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Android phone and one AVD",
+            "iterations": 209,
+            "samples": [
+              7902.909090909156,
+              7449.162679425794,
+              25757.17703349284,
+              7021.72727272719,
+              6945.172248803925,
+              7208.133971291811,
+              23835.129186602826,
+              7540.272727272746,
+              7376.196172248854,
+              7425.636363636291,
+              10941.985645933059,
+              6610.444976076449
+            ]
+          },
+          {
+            "case": "Four Android AVDs",
+            "iterations": 41,
+            "samples": [
+              25208.34146341491,
+              25501.00000000035,
+              20432.926829267595,
+              37379.07317073256,
+              414581.317073171,
+              21428.853658536387,
+              22459.341463415025,
+              22667.6829268291,
+              23684.951219512717,
+              24920.73170731701,
+              22464.4146341464,
+              22531.512195121748
+            ]
+          },
+          {
+            "case": "Twelve iOS simulators",
+            "iterations": 1417,
+            "samples": [
+              6583.480592801709,
+              5967.243472124238,
+              6234.856739590679,
+              2466.0959774170847,
+              2706.4812985180324,
+              3468.860268172223,
+              3126.7642907550908,
+              2875.2060691601896,
+              3499.558927311245,
+              2719.8009880028467,
+              3251.587861679576,
+              2645.289343683846
+            ]
+          }
+        ],
+        "checksum": 4134244
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 43099,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Android phone and one AVD",
+            "iterations": 1415,
+            "samples": [
+              8007.773851590118,
+              14296.20141342757,
+              8413.692579505296,
+              9765.930742049452,
+              12096.407773851599,
+              9074.381625441674,
+              10165.665724381615,
+              7904.0636042402975,
+              7742.226148409878,
+              20899.293286219076,
+              22233.627561837446,
+              16021.908127208475
+            ]
+          },
+          {
+            "case": "Four Android AVDs",
+            "iterations": 293,
+            "samples": [
+              21789.959044368585,
+              24402.44709897636,
+              30024.45733788417,
+              48783.41979522185,
+              24687.4300341298,
+              24624.713310580348,
+              24684.4436860071,
+              25043.658703071404,
+              21820.109215016975,
+              24559.160409556283,
+              24116.040955631503,
+              28253.41296928313
+            ]
+          },
+          {
+            "case": "Twelve iOS simulators",
+            "iterations": 4314,
+            "samples": [
+              3644.8868799258353,
+              2905.356513676413,
+              4328.088780713957,
+              2668.974965229486,
+              3480.5959666202903,
+              2982.1029207232455,
+              4361.478210477469,
+              2924.3451553082773,
+              2940.0883171071173,
+              3124.8743625405773,
+              3776.3773759851906,
+              3617.2540565600334
+            ]
+          }
+        ],
+        "checksum": 10244032
+      },
+      "upstream": {
+        "pid": 43143,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Android phone and one AVD",
+            "iterations": 1415,
+            "samples": [
+              45460.51236749115,
+              46091.372438162536,
+              48198.08621908126,
+              38332.420494699625,
+              48502.79787985863,
+              45528.327915194364,
+              56840.04734982333,
+              57114.72367491163,
+              41048.380212014185,
+              36719.611307420586,
+              50115.165371024734,
+              47919.02190812716
+            ]
+          },
+          {
+            "case": "Four Android AVDs",
+            "iterations": 293,
+            "samples": [
+              124886.8020477814,
+              113352.52901023907,
+              112455.2047781575,
+              117974.82935153638,
+              104844.70989761066,
+              95212.17406143373,
+              91269.62457337871,
+              104104.94880546033,
+              116201.07849829354,
+              109215.01706484641,
+              125184.44368600675,
+              120143.7713310581
+            ]
+          },
+          {
+            "case": "Twelve iOS simulators",
+            "iterations": 4314,
+            "samples": [
+              8739.018312471093,
+              8605.856977283322,
+              8474.520862308786,
+              8541.029207232266,
+              7526.435095039473,
+              9161.151599443592,
+              9492.282800185467,
+              8198.375289754318,
+              9524.358831710704,
+              7423.234353268368,
+              10317.116828929053,
+              7771.818497913703
+            ]
+          }
+        ],
+        "checksum": 2566976
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 43149,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Android phone and one AVD",
+            "iterations": 303,
+            "samples": [
+              58584.15841584151,
+              36511.68976897689,
+              69699.6699669968,
+              59626.78877887785,
+              45586.2211221123,
+              53249.036303630346,
+              59705.85808580852,
+              46721.396039604,
+              98091.99669967001,
+              44758.11221122115,
+              90295.93069306931,
+              63898.23762376228
+            ]
+          },
+          {
+            "case": "Four Android AVDs",
+            "iterations": 121,
+            "samples": [
+              101171.1487603307,
+              89685.95041322293,
+              152505.5041322315,
+              84698.00000000023,
+              100221.76859504159,
+              117594.6942148763,
+              124609.15702479363,
+              129493.80165289293,
+              108215.22314049634,
+              92475.90082644601,
+              98789.60330578488,
+              141811.29752066138
+            ]
+          },
+          {
+            "case": "Twelve iOS simulators",
+            "iterations": 1693,
+            "samples": [
+              6189.751919669281,
+              6489.8352037802215,
+              5890.037802717037,
+              6109.888363851188,
+              10689.89958653289,
+              7580.699940933305,
+              7884.746012994629,
+              9898.036030714655,
+              10909.948021264041,
+              11175.699350265762,
+              13551.314235085696,
+              9614.367985823888
+            ]
+          }
+        ],
+        "checksum": 5427704
+      },
+      "vpm": {
+        "pid": 43181,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Android phone and one AVD",
+            "iterations": 303,
+            "samples": [
+              33526.40264026404,
+              34013.75247524739,
+              59027.64026402644,
+              42502.06270627048,
+              57087.59735973605,
+              36534.65346534651,
+              56697.88118811885,
+              80722.08580858073,
+              53971.80858085805,
+              50428.35643564352,
+              43257.151815181365,
+              49639.4389438944
+            ]
+          },
+          {
+            "case": "Four Android AVDs",
+            "iterations": 121,
+            "samples": [
+              124011.36363636424,
+              107971.41322314019,
+              81399.44628099175,
+              129294.42148760252,
+              81246.90082644622,
+              118657.71900826425,
+              170778.925619835,
+              84258.95041322318,
+              91553.71900826425,
+              82265.84297520647,
+              113636.71074380171,
+              133781.67768595056
+            ]
+          },
+          {
+            "case": "Twelve iOS simulators",
+            "iterations": 1693,
+            "samples": [
+              6239.564678086167,
+              7981.566450088595,
+              7715.9875959834735,
+              5888.560543414062,
+              6298.188422917951,
+              11992.740106320023,
+              6124.1630242174215,
+              6902.392203189663,
+              6778.967513289978,
+              11326.417601890184,
+              7853.760189013666,
+              11213.870643827542
+            ]
+          }
+        ],
+        "checksum": 3169152
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 43197,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Android phone and one AVD",
+            "iterations": 309,
+            "samples": [
+              93266.31715210361,
+              56822.81553398073,
+              39282.09385113254,
+              45644.417475728005,
+              62021.30420711972,
+              47880.391585760415,
+              38196.064724919175,
+              63923.94822006471,
+              54640.50485436893,
+              70953.21035598715,
+              77328.20711974103,
+              66313.37864077672
+            ]
+          },
+          {
+            "case": "Four Android AVDs",
+            "iterations": 117,
+            "samples": [
+              78528.49572649533,
+              134626.0683760686,
+              133118.94871794895,
+              124513.888888888,
+              143903.13675213608,
+              131467.9487179488,
+              112863.60683760725,
+              82646.00854700845,
+              113064.82051282014,
+              113653.48717948626,
+              84409.54700854763,
+              114882.8376068374
+            ]
+          },
+          {
+            "case": "Twelve iOS simulators",
+            "iterations": 1198,
+            "samples": [
+              6404.771285475782,
+              6299.353088480948,
+              7223.080133555985,
+              6626.0091819700265,
+              6709.515859766287,
+              12332.98580968277,
+              9229.65358931556,
+              6320.221202003372,
+              9500.66026711187,
+              6227.392320534137,
+              6078.255425709411,
+              6002.156093489009
+            ]
+          }
+        ],
+        "checksum": 4856704
+      },
+      "upstream": {
+        "pid": 43206,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Android phone and one AVD",
+            "iterations": 309,
+            "samples": [
+              36521.57605177994,
+              54096.00970873785,
+              41251.077669903054,
+              40897.65372168273,
+              59992.98705501611,
+              66840.34304207117,
+              62250.54045307438,
+              54776.29449838176,
+              53590.210355987016,
+              35037.352750809114,
+              37408.44336569582,
+              44386.32686084141
+            ]
+          },
+          {
+            "case": "Four Android AVDs",
+            "iterations": 117,
+            "samples": [
+              198351.14529914537,
+              98029.20512820434,
+              126735.40170940154,
+              175953.70085470102,
+              158102.56410256354,
+              102277.77777777775,
+              83113.60683760676,
+              136358.97435897394,
+              120543.80341880409,
+              89664.8888888884,
+              169567.6666666669,
+              190665.598290598
+            ]
+          },
+          {
+            "case": "Twelve iOS simulators",
+            "iterations": 1198,
+            "samples": [
+              11190.074290484046,
+              7335.106844741248,
+              6974.714524207053,
+              7565.699499165197,
+              6164.232053422321,
+              6148.789649415723,
+              8241.965776293822,
+              11036.3447412353,
+              10621.76544240391,
+              6230.696994991668,
+              11213.028380634325,
+              9604.236227045125
+            ]
+          }
+        ],
+        "checksum": 3599744
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Android phone and one AVD",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 60428.837078651915,
+          "vpmNs": 18049.15168539327,
+          "changePct": -70.13155877565347
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 48187.059859154964,
+          "vpmNs": 8839.39906103284,
+          "changePct": -81.65607304768261
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 44267.744019138896,
+          "vpmNs": 7437.399521531042,
+          "changePct": -83.19905455693535
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 47005.19717314484,
+          "vpmNs": 9965.798233215533,
+          "changePct": -78.79851839253804
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 59105.47359735968,
+          "vpmNs": 50033.89768976896,
+          "changePct": -15.348114743802622
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 48988.26860841421,
+          "vpmNs": 59422.05987055022,
+          "changePct": 21.29855077250864
+        }
+      ]
+    },
+    {
+      "case": "Four Android AVDs",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 112250.83199999972,
+          "vpmNs": 25853.33199999991,
+          "changePct": -76.96824910838971
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 106133.12051282031,
+          "vpmNs": 47482.05128205121,
+          "changePct": -55.26179664498263
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 130513.71951219541,
+          "vpmNs": 23176.31707317091,
+          "changePct": -82.24223693892559
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 112903.86689419829,
+          "vpmNs": 24654.578498293726,
+          "changePct": -78.16321160957452
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 104693.18595041352,
+          "vpmNs": 110804.06198347095,
+          "changePct": 5.836937693301025
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 131547.18803418774,
+          "vpmNs": 114268.16239316182,
+          "changePct": -13.135229949982119
+        }
+      ]
+    },
+    {
+      "case": "Twelve iOS simulators",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 9005.327361563694,
+          "vpmNs": 2332.009771987042,
+          "changePct": -74.10410884183437
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 6964.943220922241,
+          "vpmNs": 3516.4029593943505,
+          "changePct": -49.51282662532981
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 9125.20571630203,
+          "vpmNs": 3189.1760762173335,
+          "changePct": -65.0509130931709
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 8573.443092257794,
+          "vpmNs": 3302.735164580434,
+          "changePct": -61.47714367448298
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 8749.556999409258,
+          "vpmNs": 7309.189899586569,
+          "changePct": -16.462171741037157
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 7903.83263772951,
+          "vpmNs": 6515.390233722905,
+          "changePct": -17.566697925494733
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Android phone and one AVD",
+      "upstream_ns": 47596,
+      "vpm_ns": 9403,
+      "change_pct": -80.2,
+      "upstream_first_pct": -76.7,
+      "vpm_first_pct": -80.2,
+      "process_range_pct": "-70.1, -81.7, -83.2, -78.8",
+      "control_max_abs_pct": 21.3,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Four Android AVDs",
+      "upstream_ns": 112577,
+      "vpm_ns": 25254,
+      "change_pct": -77.6,
+      "upstream_first_pct": -79.6,
+      "vpm_first_pct": -66.7,
+      "process_range_pct": "-77.0, -55.3, -82.2, -78.2",
+      "control_max_abs_pct": 13.1,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Twelve iOS simulators",
+      "upstream_ns": 8789,
+      "vpm_ns": 3246,
+      "change_pct": -63.3,
+      "upstream_first_pct": -69.6,
+      "vpm_first_pct": -55.5,
+      "process_range_pct": "-74.1, -49.5, -65.1, -61.5",
+      "control_max_abs_pct": 17.6,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}
