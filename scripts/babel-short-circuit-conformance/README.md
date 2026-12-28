@@ -17,3 +17,9 @@ Both sides use the same Babel 7.29.0 host. The fixture binds that host to the pi
 Run `node scripts/babel-short-circuit-conformance/optional.cjs` and repeat with Bun. The matrix covers computed keys, spreads, deletion, defaults, indirect eval, generators, private fields, typed wrappers, and method receivers.
 
 The control differs from native execution on four additional probes. A method's own `call` or `bind` intercepts the generated dispatch, a grouped tag loses its receiver, and a grouped non-callable member throws before the argument runs. Each probe requires VPM to match native behavior and checks that the difference still exists in the control.
+
+## Nullish
+
+Run `node scripts/babel-short-circuit-conformance/nullish.cjs` and repeat with Bun. Check falsy values, computed reads, fallback order, default parameters, classes, generators and typed expressions. In an isolated context where the global `Map` is a getter, the 7.29.7 control reads it three times. The test requires the native single read from VPM.
+
+The combined matrix runs both plugins in both orders and compares results with native JavaScript and the control pair. Packed checks install the optional transform as a test sibling. The nullish package has no runtime dependency on it.

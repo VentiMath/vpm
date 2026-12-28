@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@babel/plugin-transform-nullish-coalescing-operator",
+    "version": "7.29.7",
+    "npmIntegrity": "sha512-idmp1dFaekP9GbcMvG24Kvw2BfhFZjHnNJCkV4WuIY4PskJzwI3f1N5OdgYke38T7rftO6ERulFRn2cFeZwRkg==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "29595063f435a6d86e88d1a4d98018ca5672c61d",
+    "scope": "Babel 7 tooling via jscodeshift 17.3.0. Pinned @babel/plugin-transform-nullish-coalescing-operator 7.29.7 for nullish defaults in code transformations."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Lower nullish defaults with a single evaluation of the left operand. See README for limits."
+  },
+  "changes": [
+    "Reuse only stable reads and preserve falsy values.",
+    "Preserve a single read of unbound globals and computed keys."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}
