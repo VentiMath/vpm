@@ -252,3 +252,18 @@ node scripts/native-run-conformance/process/compare.cjs
 bun scripts/native-run-conformance/process/compare.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vionic-utils-process scripts/native-run-conformance/process/compare.cjs
 ```
+
+## Mobile commands
+
+`subprocess/compare.cjs` compares 512 PATH expansions, Windows executable
+selection, build output and failure behavior against Ionic 3.0.1. The
+Capacitor 8.2.0 command wrapper runs local runtime fixtures. The IPC caller
+uses a recording child and virtual log file. No devices or telemetry are
+required. Explicit PATHEXT and caller option mutation are checked separately.
+
+```sh
+npm ci --prefix scripts/env-paths-conformance --ignore-scripts
+node scripts/native-run-conformance/subprocess/compare.cjs
+bun scripts/native-run-conformance/subprocess/compare.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vionic-utils-subprocess scripts/native-run-conformance/subprocess/compare.cjs
+```

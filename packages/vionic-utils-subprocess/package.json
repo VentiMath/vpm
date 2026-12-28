@@ -1,0 +1,48 @@
+{
+  "name": "vionic-utils-subprocess",
+  "version": "3.0.1",
+  "description": "Mobile tool discovery, subprocess execution, output capture and IPC for Capacitor",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "index.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vionic-utils-subprocess"
+  },
+  "dependencies": {
+    "vcross-spawn": "8.0.0",
+    "vionic-utils-array": "2.1.6",
+    "vionic-utils-fs": "3.1.7",
+    "vionic-utils-process": "2.1.12",
+    "vionic-utils-stream": "3.1.7"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "@ionic/utils-subprocess",
+    "version": "3.0.1",
+    "npmIntegrity": "sha512-cT4te3AQQPeIM9WCwIg8ohroJ8TjsYaMb2G4ZEgv9YzeDqHZ4JpeIKqG2SoaA3GmVQ3sOfhPM6Ox9sxphV/d1A==",
+    "repository": "https://github.com/ionic-team/ionic-cli",
+    "checked": "2026-12-27"
+  },
+  "caller": {
+    "revision": "9ff9f8ff11f7857de43d5351ed34a1cd88f9527c",
+    "scope": "Capacitor 8.2.0 util/subprocess.js and ipc.js for executable checks, build commands and IPC."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Mobile tool discovery, subprocess execution, output capture and IPC for Capacitor. See README for limits."
+  },
+  "changes": [
+    "Honor an explicit Windows PATHEXT for both lookup APIs.",
+    "Keep caller options unchanged when capturing output.",
+    "Retain each output chunk once and decode the requested channels after close."
+  ],
+  "references": [
+    "https://github.com/ionic-team/ionic-cli"
+  ]
+}

@@ -1150,6 +1150,17 @@
       "name": "vionic-utils-stream",
       "version": "3.1.7",
     },
+    "packages/vionic-utils-subprocess": {
+      "name": "vionic-utils-subprocess",
+      "version": "3.0.1",
+      "dependencies": {
+        "vcross-spawn": "8.0.0",
+        "vionic-utils-array": "2.1.6",
+        "vionic-utils-fs": "3.1.7",
+        "vionic-utils-process": "2.1.12",
+        "vionic-utils-stream": "3.1.7",
+      },
+    },
     "packages/vionic-utils-terminal": {
       "name": "vionic-utils-terminal",
       "version": "2.3.5",
@@ -3277,6 +3288,8 @@
     "vionic-utils-process": ["vionic-utils-process@workspace:packages/vionic-utils-process"],
 
     "vionic-utils-stream": ["vionic-utils-stream@workspace:packages/vionic-utils-stream"],
+
+    "vionic-utils-subprocess": ["vionic-utils-subprocess@workspace:packages/vionic-utils-subprocess"],
 
     "vionic-utils-terminal": ["vionic-utils-terminal@workspace:packages/vionic-utils-terminal"],
 

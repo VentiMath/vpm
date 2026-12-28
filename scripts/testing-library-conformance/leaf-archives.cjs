@@ -26,6 +26,9 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vionic-utils-subprocess": ["vcross-spawn", "vionic-utils-array", "vionic-utils-fs", "vionic-utils-process", "vionic-utils-stream"],
+    "vcross-spawn": ["vpath-key", "vshebang-command"],
+    "vshebang-command": ["vshebang-regex"],
     "vionic-utils-process": ["vionic-utils-object"],
     "vionic-utils-terminal": ["vsignal-exit", "vslice-ansi", "vstring-width", "vstrip-ansi", "vuntildify", "vwrap-ansi"],
     "vionic-utils-fs": ["vfs-extra"],
