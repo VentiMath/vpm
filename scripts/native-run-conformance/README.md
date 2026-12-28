@@ -283,3 +283,18 @@ node scripts/native-run-conformance/logger/compare.cjs
 bun scripts/native-run-conformance/logger/compare.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vionic-cli-framework-output scripts/native-run-conformance/logger/compare.cjs
 ```
+
+## Capacitor prompts
+
+Compare text, confirmation and selection with `prompts` 2.4.2 using actual
+key sequences over local streams. The Capacitor 8.2.0 platform, target
+and log callers keep their question objects. An isolated cancellation hook
+prevents a failed test from exiting the process. A separate regression
+checks that deleting an emoji cannot leave an unpaired surrogate.
+
+```sh
+npm ci --prefix scripts/env-paths-conformance --ignore-scripts
+node scripts/native-run-conformance/prompts/compare.cjs
+bun scripts/native-run-conformance/prompts/compare.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vprompts scripts/native-run-conformance/prompts/compare.cjs
+```

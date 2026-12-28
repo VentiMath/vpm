@@ -1766,6 +1766,15 @@
       "name": "vpromisify",
       "version": "0.1.0",
     },
+    "packages/vprompts": {
+      "name": "vprompts",
+      "version": "2.4.2",
+      "dependencies": {
+        "vkleur": "4.1.5",
+        "vsisteransi": "2.0.0",
+        "vstring-width": "9.0.0",
+      },
+    },
     "packages/vprop-types": {
       "name": "vprop-types",
       "version": "15.8.1",
@@ -3507,6 +3516,8 @@
     "vprojectify": ["vprojectify@workspace:packages/vprojectify"],
 
     "vpromisify": ["vpromisify@workspace:packages/vpromisify"],
+
+    "vprompts": ["vprompts@workspace:packages/vprompts"],
 
     "vprop-types": ["vprop-types@workspace:packages/vprop-types"],
 

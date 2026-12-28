@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "prompts",
+    "version": "2.4.2",
+    "npmIntegrity": "sha512-NxNv/kLguCA7p3jE8oL2aEBsrJWgAakBpgmgK6lpPWV+WuOmY6r2/zbAVnP+T8bQlA0nzHXSJSJW0Hq7ylaD2Q==",
+    "repository": "https://github.com/terkelg/prompts",
+    "checked": "2026-12-27"
+  },
+  "caller": {
+    "revision": "9ff9f8ff11f7857de43d5351ed34a1cd88f9527c",
+    "scope": "Capacitor 8.2.0 platform and device selectors, initialization, migration and Cordova preference questions."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Terminal questions for Capacitor device selection, project setup and migration. See README for limits."
+  },
+  "changes": [
+    "Keep original device values when selecting a target.",
+    "Restore raw mode and release input listeners on submission, cancellation, EOF and errors.",
+    "Use grapheme boundaries for editing and display width for cursor placement."
+  ],
+  "references": [
+    "https://github.com/terkelg/prompts"
+  ]
+}
