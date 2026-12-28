@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 27, 2026 the workspace has **451 package folders**. GitHub has
+As of December 27, 2026 the workspace has **452 package folders**. GitHub has
 **36 release families** with 78 published revisions and archives for **122 distinct
-package folders**. The other 329 folders have no published archive. Each family
+package folders**. The other 330 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -157,6 +157,7 @@ entries blurred those boundaries.
 | `vbabel-plugin-syntax-jsx` | Unpublished. [Caller checks](../scripts/babel-syntax-conformance#jsx) | Babel JSX syntax. |
 | `vbabel-plugin-syntax-typescript` | Unpublished. [Caller checks](../scripts/babel-syntax-conformance#typescript) | Babel TypeScript syntax. |
 | `vbabel-helper-skip-transparent-expression-wrappers` | Unpublished. [Caller checks](../scripts/babel-expression-conformance#wrappers) | Babel expression wrappers. |
+| `vbabel-helper-annotate-as-pure` | Unpublished. [Caller checks](../scripts/babel-expression-conformance#pure) | Babel purity annotations. |
 | `ventities` | Unpublished. [Character references and parse5](../scripts/testing-library-conformance#character-references) | Review normalized attribute output when moving from entities 6 and test both parse5 entry points. |
 | `vcsstools-css-tokenizer` | Unpublished. [CSS tokenization](../scripts/testing-library-conformance#css-tokenization) | Check the complete pinned style stack when adopting the tokenizer with the component parser. |
 | `vcsstools-css-parser-algorithms` | Unpublished. [CSS component values](../scripts/testing-library-conformance#css-component-values) | Pack together with the VPM tokenizer. Verify computed styles in the consuming site before adoption. |

@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@babel/helper-annotate-as-pure",
+    "version": "7.29.7",
+    "npmIntegrity": "sha512-OoK6239jHPuSQOoS0kfTVKn0b/rVTk0seKq4Gd2UMLtmOVLjDC0ki3e+c90Trqv2gMfvJFqkiljrr568+qddiw==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "29595063f435a6d86e88d1a4d98018ca5672c61d",
+    "scope": "Babel 7 tooling via jscodeshift 17.3.0. Pinned @babel/helper-annotate-as-pure 7.29.7 for pure call annotations in the TypeScript transform."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Mark Babel calls as pure while preserving existing leading comments. See README for limits."
+  },
+  "changes": [
+    "Write a Babel-compatible leading comment without loading Babel types.",
+    "Preserve comment identity and avoid writing metadata on a removed path."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}
