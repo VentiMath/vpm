@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@babel/helper-skip-transparent-expression-wrappers",
+    "version": "7.29.7",
+    "npmIntegrity": "sha512-brcMGQaVzIeUb+6/bs1Av0f8YuNNjKY2JyvfRCsFuFsdKccEQ5Ges2y74D74NZ1Rz8lKJ9ksJkfqwQFJ/iNEyQ==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-27"
+  },
+  "caller": {
+    "revision": "29595063f435a6d86e88d1a4d98018ca5672c61d",
+    "scope": "Babel 7 tooling via jscodeshift 17.3.0. Pinned @babel/helper-skip-transparent-expression-wrappers 7.29.7 for optional chains and TypeScript enum initializers."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Unwrap transparent TS, Flow and parenthesized expressions on Babel nodes and paths. See README for limits."
+  },
+  "changes": [
+    "Use structural nodes and paths without loading Babel types or traversal.",
+    "Guard cyclic expression links while preserving the original leaf node or path."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}
