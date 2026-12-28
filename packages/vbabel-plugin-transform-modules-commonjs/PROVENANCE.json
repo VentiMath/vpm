@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@babel/plugin-transform-modules-commonjs",
+    "version": "7.29.7",
+    "npmIntegrity": "sha512-j0vCldybPC5b5dwCQOJ21uKtHzt7hxLygJTg9eF1ScfaikEDNfzn94XoW5Fi+seBR0nCyL23xaBFFkq7dTM8XQ==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "412e3dab544c4b9bbe600bf7cc307d8e05525d87",
+    "scope": "Astryx CLI tooling via jscodeshift 17.3.0. CommonJS module conversion and the TypeScript preset. Compared Babel 7.29.7 and 7.29.17 controls."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Lower ES modules to CommonJS through Babel 7 with live exports and deferred loads. See README for limits."
+  },
+  "changes": [
+    "Build CommonJS headers using VPM module helpers and the host Babel API.",
+    "Keep explicit side-effect imports eager even when the same source also has deferred named imports."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}

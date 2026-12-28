@@ -1351,6 +1351,11 @@ jobs:
           node --test packages/vbabel-helper-module-transforms/test/*.test.cjs
           node scripts/babel-modules-conformance/transforms.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbabel-helper-module-transforms scripts/babel-modules-conformance/transforms.cjs
+      - name: Babel CommonJS plugin on node
+        run: |
+          node --test packages/vbabel-plugin-transform-modules-commonjs/test/*.test.cjs
+          node scripts/babel-modules-conformance/plugin.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbabel-plugin-transform-modules-commonjs scripts/babel-modules-conformance/plugin.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3278,6 +3283,10 @@ jobs:
         run: |
           bun test packages/vbabel-helper-module-transforms/test/*.test.cjs
           bun scripts/babel-modules-conformance/transforms.cjs
+      - name: Babel CommonJS plugin on bun
+        run: |
+          bun test packages/vbabel-plugin-transform-modules-commonjs/test/*.test.cjs
+          bun scripts/babel-modules-conformance/plugin.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -4130,6 +4139,8 @@ jobs:
         run: node --test packages/vbabel-helper-module-imports/test/babel-helper-module-imports.test.cjs
       - name: Windows Babel module transforms
         run: node --test packages/vbabel-helper-module-transforms/test/babel-helper-module-transforms.test.cjs
+      - name: Windows Babel CommonJS plugin
+        run: node --test packages/vbabel-plugin-transform-modules-commonjs/test/babel-plugin-transform-modules-commonjs.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

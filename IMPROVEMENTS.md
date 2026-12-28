@@ -333,6 +333,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vbabel-plugin-transform-nullish-coalescing-operator](packages/vbabel-plugin-transform-nullish-coalescing-operator) | @babel/plugin-transform-nullish-coalescing-operator 7.29.7 | Evaluates globals and computed properties once and preserves falsy values. Keeps defaults lazy, including with optional chains. | [Caller checks](scripts/babel-short-circuit-conformance#nullish), [measurements](packages/vbabel-plugin-transform-nullish-coalescing-operator/bench/results) |
 | [vbabel-helper-module-imports](packages/vbabel-helper-module-imports) | @babel/helper-module-imports 7.29.7 | Keeps runtime bindings apart from attributed imports and quotes names that are not identifiers. | [Caller checks](scripts/babel-modules-conformance#imports), [measurements](packages/vbabel-helper-module-imports/bench/results) |
 | [vbabel-helper-module-transforms](packages/vbabel-helper-module-transforms) | @babel/helper-module-transforms 7.29.7 | Uses live getters for export bindings, including aliases, re-exports and updates. Avoids copying imported values into snapshots. | [Caller checks](scripts/babel-modules-conformance#transforms), [measurements](packages/vbabel-helper-module-transforms/bench/results) |
+| [vbabel-plugin-transform-modules-commonjs](packages/vbabel-plugin-transform-modules-commonjs) | @babel/plugin-transform-modules-commonjs 7.29.7 | Keeps explicit initialization imports eager under lazy loading, even when a named import shares the same module. Uses VPM module helpers for live bindings. | [Caller checks](scripts/babel-modules-conformance#commonjs-plugin), [measurements](packages/vbabel-plugin-transform-modules-commonjs/bench/results) |
 | [vxmlbuilder](packages/vxmlbuilder) | xmlbuilder 15.1.1 and 11.0.1 | One iterative XML writer serves plist and the older xml2js builder. Validates XML characters and keeps formatting separate from text values. | [Caller checks](scripts/plist-conformance#xml-writer), [measurements](packages/vxmlbuilder/bench/results) |
 | [vplist](packages/vplist) | plist 6.0.2 and 3.1.0 | The installed 3.1.0 encoder includes neighboring bytes of a typed array view and its reader rounds large integers. VPM preserves only the selected bytes and exact 64-bit integers, while retaining Buffer output for native-run. | [Caller checks](scripts/plist-conformance#apple-property-lists), [measurements](packages/vplist/bench/results) |
 | [vsax](packages/vsax) | sax 2.0.1, 1.5.0 and 1.1.4 | One strict parser over vsaxes serves xml2js and elementtree. Rejects duplicate attributes that both installed SAX versions silently discard. | [Caller checks](scripts/sax-conformance), [measurements](packages/vsax/bench/results) |
@@ -681,9 +682,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 345 Node runtime packages' public declarations compile
+recorded by the tests. All 346 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **456 packages**, including eight declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **457 packages**, including eight declaration-only packages and
 browser packages `vtesting-library-react`, `vtesting-library-dom`, `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

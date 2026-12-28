@@ -144,6 +144,14 @@
         "vbabel-helper-plugin-utils": "7.29.17",
       },
     },
+    "packages/vbabel-plugin-transform-modules-commonjs": {
+      "name": "vbabel-plugin-transform-modules-commonjs",
+      "version": "7.29.7",
+      "dependencies": {
+        "vbabel-helper-module-transforms": "7.29.7",
+        "vbabel-helper-plugin-utils": "7.29.17",
+      },
+    },
     "packages/vbabel-plugin-transform-nullish-coalescing-operator": {
       "name": "vbabel-plugin-transform-nullish-coalescing-operator",
       "version": "7.29.7",
@@ -3084,6 +3092,8 @@
     "vbabel-plugin-syntax-jsx": ["vbabel-plugin-syntax-jsx@workspace:packages/vbabel-plugin-syntax-jsx"],
 
     "vbabel-plugin-syntax-typescript": ["vbabel-plugin-syntax-typescript@workspace:packages/vbabel-plugin-syntax-typescript"],
+
+    "vbabel-plugin-transform-modules-commonjs": ["vbabel-plugin-transform-modules-commonjs@workspace:packages/vbabel-plugin-transform-modules-commonjs"],
 
     "vbabel-plugin-transform-nullish-coalescing-operator": ["vbabel-plugin-transform-nullish-coalescing-operator@workspace:packages/vbabel-plugin-transform-nullish-coalescing-operator"],
 
