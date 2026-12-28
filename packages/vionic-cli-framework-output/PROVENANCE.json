@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "@ionic/cli-framework-output",
+    "version": "2.2.8",
+    "npmIntegrity": "sha512-TshtaFQsovB4NWRBydbNFawql6yul7d5bMiW1WYYf17hd99V6xdDdk3vtF51bw6sLkxON3bDQpWsnUc9/hVo3g==",
+    "repository": "https://github.com/ionic-team/ionic-cli",
+    "checked": "2026-12-27"
+  },
+  "caller": {
+    "revision": "9ff9f8ff11f7857de43d5351ed34a1cd88f9527c",
+    "scope": "Capacitor 8.2.0 log.js and common.js for tagged messages, logPrompt, direct output and runTask."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Capacitor build logs, prompts and task progress in terminals and CI. See README for limits."
+  },
+  "changes": [
+    "Keep terminal progress on the selected output stream.",
+    "Use the VPM terminal helpers for wrapping and display width.",
+    "Stop redraws on both task completion and failure."
+  ],
+  "references": [
+    "https://github.com/ionic-team/ionic-cli"
+  ]
+}

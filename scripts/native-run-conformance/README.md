@@ -267,3 +267,19 @@ node scripts/native-run-conformance/subprocess/compare.cjs
 bun scripts/native-run-conformance/subprocess/compare.cjs
 node scripts/testing-library-conformance/leaf-archives.cjs vionic-utils-subprocess scripts/native-run-conformance/subprocess/compare.cjs
 ```
+
+## Mobile CLI output
+
+The logger comparison runs the pinned Capacitor 8.2.0 log module and
+runTask with Ionic output 2.2.8 and VPM. It compares 45 log calls per
+configuration, raw prompt text, direct writes, success and failure in
+interactive and plain modes, with and without --json. The test verifies
+stream selection before redirecting writes to memory. Only elapsed time
+is normalized. Prompt input is simulated.
+
+```sh
+npm ci --prefix scripts/env-paths-conformance --ignore-scripts
+node scripts/native-run-conformance/logger/compare.cjs
+bun scripts/native-run-conformance/logger/compare.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vionic-cli-framework-output scripts/native-run-conformance/logger/compare.cjs
+```
