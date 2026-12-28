@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@babel/plugin-syntax-jsx",
+    "version": "7.29.7",
+    "npmIntegrity": "sha512-TSu8+mHCoEaaCDEZ0I3+6mvTBYR4PCxQwf2z9/r5Tbztv6NaLR3B9thGTTxX2WGuGHJqRiAbKPeGTJ5XWXVg6A==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-27"
+  },
+  "caller": {
+    "revision": "e5e078afd47cc9d19ad1bcc2ccbf08fb51dff929",
+    "scope": "Babel 7.29.0 and the TypeScript preset in the jscodeshift tooling graph. The app locks @babel/plugin-syntax-jsx 7.29.7 and uses direct parser flags in its source analysis tools."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Enable JSX syntax in Babel without overriding TypeScript parsing. See README for limits."
+  },
+  "changes": [
+    "Preserve the TypeScript parser choice and existing JSX entries, including tuples.",
+    "Repeated setup leaves the plugin list unchanged."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}

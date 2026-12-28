@@ -1,0 +1,1323 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-28T05:39:23.026Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/babel-syntax-conformance/package-lock.json": "26c0c80bcb20014fea562a03703dbf042571557a7c2cfbe15580289e8d2a8c5e",
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../vbabel-helper-plugin-utils/index.cjs": "6994c4acb3f8881c0cb5113c1606f0a2a9883e2c8fa6064edbe5a495fbe5c916",
+    "PROVENANCE.json": "fe837bc5aceeab694ab7e653d40dd5f56d7bc881f4cd08d8b25491f77663e3ab",
+    "bench/compare.cjs": "062986920be73a9b43f828fa971edcd9c680949f23af1f06c1af7c20468acc2d",
+    "index.cjs": "60f81a8f06718ee090fd1dfdee3ef7783c96b76cba3e888a817c31746ebb39d3",
+    "package.json": "92bf9700717dd3b588cc86514d7c183dc42bac816a378fc6d5276c97387765e6"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 6754,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable JSX",
+            "iterations": 275310,
+            "samples": [
+              65.63237804656552,
+              46.24393229450425,
+              47.5062983545821,
+              38.31392975191598,
+              141.17888561984665,
+              67.98472630852498,
+              63.08903417965195,
+              32.681341033744,
+              32.40331989393748,
+              54.565155642730026,
+              44.216367004467855,
+              56.46710253895623
+            ]
+          },
+          {
+            "case": "TypeScript already selected",
+            "iterations": 423310,
+            "samples": [
+              29.294330396163797,
+              33.70609009945416,
+              44.292008220925474,
+              333.07711842385004,
+              85.10784058963864,
+              67.92352649358622,
+              83.02219413668477,
+              67.81899553518686,
+              45.83530273322161,
+              76.18746545085153,
+              44.761916798563725,
+              49.856093642956814
+            ]
+          },
+          {
+            "case": "Configure and parse a JSX component",
+            "iterations": 274,
+            "samples": [
+              7982.817518248432,
+              19463.200729926833,
+              22263.686131386716,
+              14288.624087591588,
+              25730.38321167876,
+              44151.00364963524,
+              37485.55474452501,
+              52182.3321167883,
+              75759.12408759138,
+              9943.583941606408,
+              27448.448905110075,
+              11630.167883211894
+            ]
+          }
+        ],
+        "checksum": 147482
+      },
+      "vpm": {
+        "pid": 6770,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable JSX",
+            "iterations": 275310,
+            "samples": [
+              32.35761505212309,
+              32.28890341796507,
+              49.071653772111546,
+              32.47369873960265,
+              38.444996549344395,
+              300.5779848171152,
+              58.5989430096982,
+              44.9071047183174,
+              70.28380007990988,
+              73.11001053358021,
+              58.93522937779232,
+              53.131622534597476
+            ]
+          },
+          {
+            "case": "TypeScript already selected",
+            "iterations": 423310,
+            "samples": [
+              22.792497224256653,
+              38.33144504027785,
+              63.981382438401965,
+              30.23710047010465,
+              77.18732607309067,
+              47.1257281897428,
+              58.32418086036239,
+              28.05882922680768,
+              27.13623821785447,
+              27.50830833195531,
+              24.5868866787933,
+              32.192523209940795
+            ]
+          },
+          {
+            "case": "Configure and parse a JSX component",
+            "iterations": 274,
+            "samples": [
+              47964.11313868603,
+              7100.6678832114685,
+              37405.4160583943,
+              18042.427007298844,
+              17175.63868613113,
+              26200.27372262713,
+              10778.131386861793,
+              7086.525547444653,
+              23579.682481751337,
+              36594.73722627792,
+              12670.16423357629,
+              33598.693430657026
+            ]
+          }
+        ],
+        "checksum": 43328
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 6799,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable JSX",
+            "iterations": 138339,
+            "samples": [
+              62.38539385133626,
+              51.045800533472274,
+              53.17342904025627,
+              32.504991361799526,
+              153.55274362255022,
+              32.522462935253614,
+              113.10621010705579,
+              32.49445203449496,
+              32.50198425606649,
+              168.15816942438502,
+              66.20662286123208,
+              171.6640499063895
+            ]
+          },
+          {
+            "case": "TypeScript already selected",
+            "iterations": 30961,
+            "samples": [
+              29.177836633183126,
+              22.438196440683082,
+              22.152869739346155,
+              22.30900164723631,
+              76.95300539388082,
+              22.061335228190398,
+              22.298213881981113,
+              22.160944413942083,
+              22.12460837828059,
+              22.058654436225737,
+              171.8061755111276,
+              22.1030974451741
+            ]
+          },
+          {
+            "case": "Configure and parse a JSX component",
+            "iterations": 1131,
+            "samples": [
+              37210.32272325376,
+              64522.43589743579,
+              32254.05216622458,
+              24780.025641025535,
+              16530.356321839074,
+              9558.465959328092,
+              29819.002652519965,
+              13171.786914235186,
+              9074.19717064546,
+              14069.812555260934,
+              7476.09018567631,
+              17260.720601237765
+            ]
+          }
+        ],
+        "checksum": 72454
+      },
+      "upstream": {
+        "pid": 6821,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable JSX",
+            "iterations": 138339,
+            "samples": [
+              48.48957994491791,
+              55.78446425086214,
+              40.92061530009623,
+              57.22988455894577,
+              51.499092808246466,
+              96.5370069177888,
+              87.43858203398885,
+              47.00439500068677,
+              35.332892387540866,
+              32.38000130115161,
+              36.142794150601006,
+              36.84608100391049
+            ]
+          },
+          {
+            "case": "TypeScript already selected",
+            "iterations": 30961,
+            "samples": [
+              28.382481186007176,
+              22.769225800199493,
+              22.99531668873868,
+              26.72042246697466,
+              30.738961919834434,
+              32.69568166402909,
+              49.492361357838924,
+              71.65466231710698,
+              55.40706049546243,
+              23.499983850652058,
+              29.09844643260853,
+              22.929395045380268
+            ]
+          },
+          {
+            "case": "Configure and parse a JSX component",
+            "iterations": 1131,
+            "samples": [
+              26978.963748894752,
+              7509.836427939834,
+              31537.208664898335,
+              11330.864721485397,
+              8688.95490716184,
+              11968.501326259966,
+              7724.100795755953,
+              16861.405835543756,
+              8206.970822281115,
+              11317.45534924832,
+              31050.8399646331,
+              13326.259946949504
+            ]
+          }
+        ],
+        "checksum": 41280
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 6851,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable JSX",
+            "iterations": 174339,
+            "samples": [
+              34.75269446308631,
+              74.19619821153029,
+              132.06334784528968,
+              137.85020563385132,
+              99.70660609502202,
+              56.83395568404073,
+              39.90142767825891,
+              56.659009171786096,
+              34.64203649212181,
+              41.81269824881404,
+              39.94492339637139,
+              56.878650215958416
+            ]
+          },
+          {
+            "case": "TypeScript already selected",
+            "iterations": 439428,
+            "samples": [
+              45.771812447090376,
+              35.12757948970008,
+              28.75603739406686,
+              31.964849759232425,
+              33.241793877495134,
+              33.47836960776301,
+              61.45963161200462,
+              24.158490128075517,
+              32.81642954022059,
+              52.63613606779738,
+              26.492963579926638,
+              29.25043010459062
+            ]
+          },
+          {
+            "case": "Configure and parse a JSX component",
+            "iterations": 1392,
+            "samples": [
+              20267.54022988511,
+              22157.836206896627,
+              18574.443247126543,
+              10253.352729885188,
+              12232.489224137891,
+              15301.00574712642,
+              21185.13505747131,
+              22127.96336206908,
+              19496.437500000095,
+              20453.63362068981,
+              7303.040948275877,
+              9074.892241379228
+            ]
+          }
+        ],
+        "checksum": 167848
+      },
+      "vpm": {
+        "pid": 6874,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable JSX",
+            "iterations": 174339,
+            "samples": [
+              61.22028347070931,
+              62.40141333838092,
+              41.35262333729111,
+              34.09951301774127,
+              34.46852396767203,
+              32.63349566075305,
+              35.51772695725014,
+              47.58736140507863,
+              43.55236063072548,
+              33.909509633530305,
+              34.53639747847599,
+              34.00176093702479
+            ]
+          },
+          {
+            "case": "TypeScript already selected",
+            "iterations": 439428,
+            "samples": [
+              24.30565189291523,
+              25.611042081979438,
+              24.079410051248555,
+              58.342891213122364,
+              26.92325705234984,
+              24.359508269841708,
+              24.13715557497472,
+              37.11501087777758,
+              28.96890958245712,
+              31.34273419081169,
+              26.71199832509522,
+              28.46010495462284
+            ]
+          },
+          {
+            "case": "Configure and parse a JSX component",
+            "iterations": 1392,
+            "samples": [
+              36487.21910919541,
+              13070.16307471273,
+              13118.444683908167,
+              10298.491379310444,
+              10661.4885057471,
+              7918.612068965656,
+              10752.095545976987,
+              10517.570402298908,
+              14891.912356321702,
+              11789.660919540385,
+              13864.164511494144,
+              19070.881465517294
+            ]
+          }
+        ],
+        "checksum": 31552
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 6883,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable JSX",
+            "iterations": 257713,
+            "samples": [
+              40.06734235370352,
+              41.613958162762444,
+              40.37728015272797,
+              42.32146224676286,
+              38.534792579341996,
+              35.22442406863445,
+              37.250255128767265,
+              38.615630565784436,
+              45.40710014628675,
+              38.936239149751685,
+              33.43997780476745,
+              40.261193653405144
+            ]
+          },
+          {
+            "case": "TypeScript already selected",
+            "iterations": 448410,
+            "samples": [
+              33.08950960058877,
+              22.880751990365923,
+              22.326386565865903,
+              22.44922726968625,
+              22.579503133293386,
+              23.260520505787113,
+              24.470999754688716,
+              22.83336232465818,
+              23.802156508552503,
+              22.55515711068001,
+              22.624662697085274,
+              22.44449053321744
+            ]
+          },
+          {
+            "case": "Configure and parse a JSX component",
+            "iterations": 827,
+            "samples": [
+              19553.70858524792,
+              28951.38089480041,
+              21121.876662635936,
+              20814.540507859845,
+              15915.659008464296,
+              10584.34099153551,
+              12481.610640870691,
+              44189.99395405063,
+              23904.02055622752,
+              17961.003627569517,
+              10926.49214026614,
+              8470.021765417094
+            ]
+          }
+        ],
+        "checksum": 269120
+      },
+      "upstream": {
+        "pid": 6893,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable JSX",
+            "iterations": 257713,
+            "samples": [
+              36.401768634100776,
+              34.64108523823013,
+              36.685673598149876,
+              34.053870002677314,
+              36.69634438309289,
+              34.88958647798122,
+              33.00199058642755,
+              34.795330464508844,
+              34.84754746559174,
+              34.08701540085272,
+              33.73714170414378,
+              34.609883863057
+            ]
+          },
+          {
+            "case": "TypeScript already selected",
+            "iterations": 448410,
+            "samples": [
+              27.1079124015969,
+              29.404263954862696,
+              28.099284137285125,
+              27.990473004616252,
+              27.178343480297098,
+              29.241562409402125,
+              26.787520349680012,
+              27.57734885484261,
+              29.018643652014884,
+              26.860277424678458,
+              27.212818625811423,
+              27.465843759059833
+            ]
+          },
+          {
+            "case": "Configure and parse a JSX component",
+            "iterations": 827,
+            "samples": [
+              12203.54776299885,
+              12582.980652962484,
+              12525.64449818619,
+              16599.20314389356,
+              7569.83071342192,
+              7630.541717049625,
+              8691.656590084629,
+              9506.852478839177,
+              9869.810157194805,
+              11276.802902055631,
+              7753.678355501789,
+              9159.512696493382
+            ]
+          }
+        ],
+        "checksum": 42688
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 6896,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable JSX",
+            "iterations": 319618,
+            "samples": [
+              37.718986415032944,
+              36.90355987460028,
+              33.9231801713295,
+              34.18103798909962,
+              35.3372338228761,
+              34.18860014141889,
+              34.49365179683244,
+              34.02238296967005,
+              35.4941930679749,
+              33.93191247051174,
+              35.72819741065898,
+              35.12643843588278
+            ]
+          },
+          {
+            "case": "TypeScript already selected",
+            "iterations": 433305,
+            "samples": [
+              26.699052630364125,
+              26.863101048914668,
+              26.210080659119928,
+              25.969294146155633,
+              25.592924152733183,
+              25.99439194101158,
+              25.5462849494006,
+              25.85178800152303,
+              26.278162033671308,
+              25.659754676267124,
+              28.878425127796714,
+              28.169051822619114
+            ]
+          },
+          {
+            "case": "Configure and parse a JSX component",
+            "iterations": 856,
+            "samples": [
+              21459.647196261692,
+              17252.871495327112,
+              17225.17523364494,
+              9609.959112149429,
+              13409.900700934466,
+              10165.838785046719,
+              9703.31892523357,
+              7347.790887850619,
+              7725.175233644866,
+              7964.369158878367,
+              7899.143691588772,
+              7979.799065420513
+            ]
+          }
+        ],
+        "checksum": 182820
+      },
+      "vpm": {
+        "pid": 6904,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable JSX",
+            "iterations": 319618,
+            "samples": [
+              34.750858837737546,
+              34.581516059796385,
+              35.637204412767616,
+              33.84691412874119,
+              35.32745965496311,
+              33.091324643793435,
+              34.800005005976026,
+              34.25338998429368,
+              33.97780162569066,
+              36.07535558072444,
+              34.97612775250447,
+              36.99272882002901
+            ]
+          },
+          {
+            "case": "TypeScript already selected",
+            "iterations": 433305,
+            "samples": [
+              27.774219083555515,
+              27.827781816503332,
+              27.070617694233814,
+              27.073885600212424,
+              26.442305073793285,
+              26.884450906405498,
+              26.48356007892824,
+              26.13218864310364,
+              25.67975444548295,
+              26.55856498309485,
+              27.047825434740012,
+              26.84377516991488
+            ]
+          },
+          {
+            "case": "Configure and parse a JSX component",
+            "iterations": 856,
+            "samples": [
+              11257.73948598142,
+              32932.778037383214,
+              12485.591121495236,
+              12552.47196261681,
+              8224.44509345793,
+              7555.198598130883,
+              7619.403037383148,
+              9326.712616822397,
+              9295.657710280388,
+              7184.141355140205,
+              7777.453271027936,
+              7903.134345794397
+            ]
+          }
+        ],
+        "checksum": 41088
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 6943,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable JSX",
+            "iterations": 213541,
+            "samples": [
+              39.18568331140156,
+              36.340211013341644,
+              36.766747369357574,
+              34.88928121531692,
+              32.95190619131692,
+              35.49532876590449,
+              34.56049657911133,
+              32.79775780763418,
+              33.76108101020397,
+              33.3651757742074,
+              35.09825279454552,
+              34.5620606815554
+            ]
+          },
+          {
+            "case": "TypeScript already selected",
+            "iterations": 423654,
+            "samples": [
+              26.38719804368655,
+              26.891833902193763,
+              25.569509552606625,
+              25.353826471601913,
+              25.939995845666605,
+              26.59766696407908,
+              25.06320015862019,
+              25.906950011093755,
+              25.934880822557886,
+              24.050876422741233,
+              26.138860957290703,
+              26.727489885613988
+            ]
+          },
+          {
+            "case": "Configure and parse a JSX component",
+            "iterations": 1481,
+            "samples": [
+              7829.7319378798675,
+              7794.7049291020185,
+              8252.3916272789,
+              8936.810263335576,
+              8290.37272113431,
+              10606.093855503044,
+              8157.101282916913,
+              7967.7582714382215,
+              7096.134368669879,
+              8052.245104659036,
+              7359.864280891267,
+              7344.783929777155
+            ]
+          }
+        ],
+        "checksum": 217088
+      },
+      "upstream": {
+        "pid": 6947,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable JSX",
+            "iterations": 213541,
+            "samples": [
+              38.14197273591494,
+              39.429004266159716,
+              55.699884331346155,
+              35.888695847635745,
+              35.70645449819948,
+              37.16460539193857,
+              37.03991739291279,
+              35.210844755808,
+              35.84050369718223,
+              35.11269498597481,
+              33.750544391943286,
+              36.11230630183428
+            ]
+          },
+          {
+            "case": "TypeScript already selected",
+            "iterations": 423654,
+            "samples": [
+              26.419948826164667,
+              25.77761805624376,
+              25.66766276253751,
+              26.045822770468266,
+              26.45781227133475,
+              26.25914307430137,
+              26.172987862737106,
+              25.90508292144056,
+              26.05605045626868,
+              26.382772262270485,
+              26.208002284883634,
+              25.707100605682815
+            ]
+          },
+          {
+            "case": "Configure and parse a JSX component",
+            "iterations": 1481,
+            "samples": [
+              7597.118838622582,
+              7866.278865631308,
+              8170.970965563837,
+              8619.907494935842,
+              8557.000000000065,
+              10230.024307900068,
+              10070.05401755574,
+              8074.949358541489,
+              7910.336259284241,
+              6915.5131667792375,
+              7756.52734638761,
+              8166.019581363961
+            ]
+          }
+        ],
+        "checksum": 37312
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Enable JSX",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 51.03572699865606,
+          "vpmNs": 51.101638153354514,
+          "changePct": 0.1291470869028588
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 47.74698747280234,
+          "vpmNs": 57.77941144579627,
+          "changePct": 21.01163760061011
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 56.74648242791341,
+          "vpmNs": 35.02706221786306,
+          "changePct": -38.274478488849276
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 34.718207851369485,
+          "vpmNs": 39.501790751727604,
+          "changePct": 13.778311717116543
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 34.810045116357614,
+          "vpmNs": 34.775431921856786,
+          "changePct": -0.09943450054468173
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 36.00050107473501,
+          "vpmNs": 34.72567094843616,
+          "changePct": -3.5411455069816244
+        }
+      ]
+    },
+    {
+      "case": "TypeScript already selected",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 58.83754458907184,
+          "vpmNs": 31.214811840022723,
+          "changePct": -46.94746006477574
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 28.740463809307855,
+          "vpmNs": 22.229579147961598,
+          "changePct": -22.654069553455326
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 33.02911170885786,
+          "vpmNs": 26.81762768872253,
+          "changePct": -18.806088625355045
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 27.521596306951224,
+          "vpmNs": 22.729012510871726,
+          "changePct": -17.413901950407652
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 26.102236300065755,
+          "vpmNs": 26.86411303816019,
+          "changePct": 2.9188178719097513
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 26.11451915950289,
+          "vpmNs": 25.937438334112244,
+          "changePct": -0.6780933790473731
+        }
+      ]
+    },
+    {
+      "case": "Configure and parse a JSX component",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 23997.03467153274,
+          "vpmNs": 20811.054744525092,
+          "changePct": -13.276556752185387
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 11649.683023872682,
+          "vpmNs": 16895.538461538417,
+          "changePct": 45.030027228344835
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 19035.440373563317,
+          "vpmNs": 12429.911997126557,
+          "changePct": -34.70121125020364
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 9688.33131801699,
+          "vpmNs": 18757.35610640872,
+          "changePct": 93.60770694873366
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 9656.6390186915,
+          "vpmNs": 8760.05140186916,
+          "changePct": -9.284675704320055
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 8120.484469952726,
+          "vpmNs": 8010.001688048629,
+          "changePct": -1.3605442176867988
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Enable JSX",
+      "upstream_ns": 49,
+      "vpm_ns": 45,
+      "change_pct": 7,
+      "upstream_first_pct": -19.1,
+      "vpm_first_pct": 17.4,
+      "process_range_pct": "0.1, 21.0, -38.3, 13.8",
+      "control_max_abs_pct": 3.5,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "TypeScript already selected",
+      "upstream_ns": 31,
+      "vpm_ns": 25,
+      "change_pct": -20.7,
+      "upstream_first_pct": -32.9,
+      "vpm_first_pct": -20,
+      "process_range_pct": "-46.9, -22.7, -18.8, -17.4",
+      "control_max_abs_pct": 2.9,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Configure and parse a JSX component",
+      "upstream_ns": 15343,
+      "vpm_ns": 17826,
+      "change_pct": 15.9,
+      "upstream_first_pct": -24,
+      "vpm_first_pct": 69.3,
+      "process_range_pct": "-13.3, 45.0, -34.7, 93.6",
+      "control_max_abs_pct": 9.3,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}
