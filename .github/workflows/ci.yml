@@ -1340,6 +1340,12 @@ jobs:
           node --test packages/vbabel-plugin-transform-nullish-coalescing-operator/test/*.test.cjs
           node scripts/babel-short-circuit-conformance/nullish.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbabel-plugin-transform-nullish-coalescing-operator scripts/babel-short-circuit-conformance/nullish.cjs vbabel-plugin-transform-optional-chaining
+      - name: Babel module imports on node
+        run: |
+          npm --prefix scripts/babel-modules-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vbabel-helper-module-imports/test/*.test.cjs
+          node scripts/babel-modules-conformance/imports.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbabel-helper-module-imports scripts/babel-modules-conformance/imports.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3258,6 +3264,11 @@ jobs:
         run: |
           bun test packages/vbabel-plugin-transform-nullish-coalescing-operator/test/*.test.cjs
           bun scripts/babel-short-circuit-conformance/nullish.cjs
+      - name: Babel module imports on bun
+        run: |
+          npm --prefix scripts/babel-modules-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vbabel-helper-module-imports/test/*.test.cjs
+          bun scripts/babel-modules-conformance/imports.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -4106,6 +4117,8 @@ jobs:
         run: node --test packages/vbabel-plugin-transform-optional-chaining/test/babel-plugin-transform-optional-chaining.test.cjs
       - name: Windows Babel nullish defaults
         run: node --test packages/vbabel-plugin-transform-nullish-coalescing-operator/test/babel-plugin-transform-nullish-coalescing-operator.test.cjs
+      - name: Windows Babel module imports
+        run: node --test packages/vbabel-helper-module-imports/test/babel-helper-module-imports.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

@@ -95,6 +95,13 @@
       "name": "vbabel-helper-annotate-as-pure",
       "version": "7.29.7",
     },
+    "packages/vbabel-helper-module-imports": {
+      "name": "vbabel-helper-module-imports",
+      "version": "7.29.7",
+      "dependencies": {
+        "vbabel-helper-validator-identifier": "7.29.7",
+      },
+    },
     "packages/vbabel-helper-plugin-utils": {
       "name": "vbabel-helper-plugin-utils",
       "version": "7.29.17",
@@ -3051,6 +3058,8 @@
     "vbabel-code-frame": ["vbabel-code-frame@workspace:packages/vbabel-code-frame"],
 
     "vbabel-helper-annotate-as-pure": ["vbabel-helper-annotate-as-pure@workspace:packages/vbabel-helper-annotate-as-pure"],
+
+    "vbabel-helper-module-imports": ["vbabel-helper-module-imports@workspace:packages/vbabel-helper-module-imports"],
 
     "vbabel-helper-plugin-utils": ["vbabel-helper-plugin-utils@workspace:packages/vbabel-helper-plugin-utils"],
 

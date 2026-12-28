@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@babel/helper-module-imports",
+    "version": "7.29.7",
+    "npmIntegrity": "sha512-ejHwrQQYcm9xnTivShn2IDOlIzInN34AXskvq9QicvCtEzq1Vzclu/tKF8Jq1Cg8JG2GL6/EmjgsCT7lXepE3g==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "412e3dab544c4b9bbe600bf7cc307d8e05525d87",
+    "scope": "Babel 7 tooling via jscodeshift 17.3.0, including the TypeScript preset and CommonJS module transform. Checked @babel/helper-module-imports 7.28.6 and 7.29.7."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Inject ES imports and CommonJS dependencies through Babel program paths. See README for limits."
+  },
+  "changes": [
+    "Keep injected runtime imports separate from attributed sources.",
+    "Quote non-identifier import names and use collision-free local aliases."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}

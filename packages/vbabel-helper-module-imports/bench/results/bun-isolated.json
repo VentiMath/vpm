@@ -1,0 +1,1324 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-28T10:06:48.989Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/babel-modules-conformance/host.cjs": "e8d13818fbb651f555ea09ea5d632b21096b3945671810d1f547a58944267fb5",
+    "../../scripts/babel-modules-conformance/package-lock.json": "f5752cfc7b897d7cac23848104b47c86de6c4a90098527cebc3ea20858d8f306",
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../vbabel-helper-validator-identifier/index.cjs": "0cc1060db0c35038ec76b9191158e5993821e5957467a26711aec01f6f383877",
+    "PROVENANCE.json": "a35346f7deed130190a6ae2b193ed24241fc12db454a8376e69ca4c5c7ac5464",
+    "bench/compare.cjs": "97631a63bd80045ed698e91f3ea94e576255de67cd4a55d779399e8733460ee3",
+    "index.cjs": "0387b9a62db54723dcbb3a9932c379d7087f03c68bcde7d51478e7b41aa0a99a",
+    "package.json": "2df8a810cc698635106a80ca418b168327d50055b7d35d0e678940e44e9659e9"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 90996,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Merge named import",
+            "iterations": 99,
+            "samples": [
+              61106.90909090891,
+              71337.5353535352,
+              84066.91919191879,
+              61376.26262626279,
+              86272.30303030292,
+              63715.484848485015,
+              79343.85858585885,
+              66048.40404040406,
+              81894.77777777812,
+              53387.62626262614,
+              58909.090909090846,
+              70781.98989898966
+            ]
+          },
+          {
+            "case": "Default with collision",
+            "iterations": 180,
+            "samples": [
+              68949.30555555511,
+              64043.52222222277,
+              55719.67777777774,
+              68752.3166666665,
+              86145.13888888888,
+              86972.45555555544,
+              72755.78333333341,
+              61616.19999999996,
+              61707.86666666699,
+              66416.89444444473,
+              50759.722222222255,
+              65286.11111111091
+            ]
+          },
+          {
+            "case": "Namespace and side effect",
+            "iterations": 61,
+            "samples": [
+              100730.88524590366,
+              110878.42622950881,
+              171016.39344262323,
+              99347.67213114549,
+              68622.26229508243,
+              597741.1311475415,
+              130721.31147540874,
+              61209.01639344426,
+              90111.34426229367,
+              59842.90163934527,
+              155671.45901639483,
+              88730.88524590412
+            ]
+          }
+        ],
+        "checksum": 386400
+      },
+      "vpm": {
+        "pid": 91000,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Merge named import",
+            "iterations": 99,
+            "samples": [
+              178023.15151515178,
+              86426.76767676746,
+              84835.0202020201,
+              102092.17171717167,
+              84958.74747474791,
+              112572.80808080787,
+              83224.74747474775,
+              124193.60606060599,
+              147356.89898989818,
+              88695.29292929206,
+              78164.14141414136,
+              100063.96969696989
+            ]
+          },
+          {
+            "case": "Default with collision",
+            "iterations": 180,
+            "samples": [
+              82081.94444444466,
+              95391.2055555558,
+              56375.92777777753,
+              62868.74999999997,
+              64303.472222222044,
+              66951.16111111095,
+              49988.19444444457,
+              61949.766666666364,
+              66316.43333333335,
+              64772.916666666126,
+              68761.34444444485,
+              66578.23888888856
+            ]
+          },
+          {
+            "case": "Namespace and side effect",
+            "iterations": 61,
+            "samples": [
+              69704.91803278611,
+              60142.06557377099,
+              51051.22950819768,
+              77479.508196724,
+              51546.44262295017,
+              50838.1147540969,
+              52872.278688523766,
+              69363.39344262154,
+              73155.73770491953,
+              49535.5245901636,
+              50601.081967211845,
+              57822.40983606497
+            ]
+          }
+        ],
+        "checksum": 318081
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 91001,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Merge named import",
+            "iterations": 135,
+            "samples": [
+              119769.74814814792,
+              128278.40000000008,
+              69220.98518518514,
+              75890.74074074073,
+              52843.8296296296,
+              91265.43703703697,
+              75537.96296296266,
+              61588.57777777779,
+              78390.74074074056,
+              84946.29629629648,
+              89044.75555555531,
+              51433.94814814849
+            ]
+          },
+          {
+            "case": "Default with collision",
+            "iterations": 121,
+            "samples": [
+              90399.79338842935,
+              48995.18181818155,
+              152426.65289256195,
+              113081.26446281052,
+              119668.72727272731,
+              80714.18181818222,
+              66856.40495867732,
+              52081.95867768597,
+              65117.768595041896,
+              42775.48760330586,
+              68647.388429752,
+              51068.52892561917
+            ]
+          },
+          {
+            "case": "Namespace and side effect",
+            "iterations": 155,
+            "samples": [
+              129926.61290322612,
+              74373.38709677415,
+              45586.83225806465,
+              59943.81290322582,
+              55880.38064516079,
+              55628.22580645256,
+              59626.34838709663,
+              55497.3096774193,
+              57208.87096774071,
+              51615.86451612962,
+              55567.741935484235,
+              57690.05806451758
+            ]
+          }
+        ],
+        "checksum": 418528
+      },
+      "upstream": {
+        "pid": 91003,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Merge named import",
+            "iterations": 135,
+            "samples": [
+              67533.33333333347,
+              77930.8666666667,
+              58304.94074074042,
+              71174.38518518518,
+              73028.70370370378,
+              74848.45925925912,
+              81700.92592592558,
+              81737.34814814806,
+              91284.56296296303,
+              109826.85185185212,
+              64366.9777777779,
+              91507.40740740739
+            ]
+          },
+          {
+            "case": "Default with collision",
+            "iterations": 121,
+            "samples": [
+              79002.41322314073,
+              102713.15702479385,
+              134099.173553719,
+              77942.48760330526,
+              157067.83471074412,
+              146250.34710743776,
+              130565.76859504118,
+              125029.95867768642,
+              79116.7355371901,
+              57619.140495868414,
+              104027.54545454499,
+              88485.19008264408
+            ]
+          },
+          {
+            "case": "Namespace and side effect",
+            "iterations": 155,
+            "samples": [
+              62048.922580644954,
+              73556.45161290251,
+              86680.10967741882,
+              70411.01935483898,
+              71692.47741935431,
+              53983.59999999963,
+              65174.729032258016,
+              68415.0516129032,
+              49725.26451612882,
+              70065.05806451557,
+              55674.4645161284,
+              65627.14838709649
+            ]
+          }
+        ],
+        "checksum": 280704
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 91005,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Merge named import",
+            "iterations": 149,
+            "samples": [
+              114980.70469798677,
+              82334.17449664419,
+              66324.66442953037,
+              58380.87248322122,
+              68001.11409395962,
+              66019.29530201317,
+              54924.771812080435,
+              76213.64429530175,
+              89732.66442953008,
+              52663.30872483224,
+              67070.19463087231,
+              62779.91946308743
+            ]
+          },
+          {
+            "case": "Default with collision",
+            "iterations": 176,
+            "samples": [
+              68125.47159090923,
+              94209.28409090899,
+              58647.9602272728,
+              68072.68181818219,
+              70797.34659090904,
+              67174.00568181828,
+              63548.05681818218,
+              108098.7215909094,
+              64143.22727272744,
+              78557.05681818198,
+              78832.15340909093,
+              70298.52840909065
+            ]
+          },
+          {
+            "case": "Namespace and side effect",
+            "iterations": 144,
+            "samples": [
+              74164.06249999991,
+              68738.7152777777,
+              59434.319444444365,
+              69226.56249999983,
+              48421.00694444361,
+              80724.24305555614,
+              68595.19444444434,
+              108457.17361111124,
+              101139.75694444517,
+              55278.35416666625,
+              68486.11111111166,
+              51008.6805555561
+            ]
+          }
+        ],
+        "checksum": 372000
+      },
+      "vpm": {
+        "pid": 91007,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Merge named import",
+            "iterations": 149,
+            "samples": [
+              67180.65100671124,
+              70333.89261744983,
+              56320.46979865773,
+              77418.34899328844,
+              77639.81879194628,
+              60087.80536912747,
+              67546.1409395972,
+              78108.22147651008,
+              56931.208053691334,
+              82152.68456375833,
+              74378.91275167768,
+              75557.88590604032
+            ]
+          },
+          {
+            "case": "Default with collision",
+            "iterations": 176,
+            "samples": [
+              55117.18750000034,
+              65106.53409090915,
+              59973.01136363636,
+              63853.93181818183,
+              48399.619318181736,
+              58200.9943181819,
+              63502.60227272741,
+              49312.73863636353,
+              60071.494318181874,
+              60347.53409090918,
+              51452.181818181554,
+              64134.23295454573
+            ]
+          },
+          {
+            "case": "Namespace and side effect",
+            "iterations": 144,
+            "samples": [
+              83322.3402777779,
+              106791.37500000025,
+              72795.43055555533,
+              66813.94444444304,
+              101456.59722222117,
+              53900.74999999999,
+              113436.63194444453,
+              100451.3888888899,
+              82272.8611111106,
+              83454.56944444467,
+              46950.520833332936,
+              68623.55555555489
+            ]
+          }
+        ],
+        "checksum": 273152
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 91009,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Merge named import",
+            "iterations": 60,
+            "samples": [
+              70029.86666666687,
+              94225.00000000015,
+              85456.24999999953,
+              59740.283333333835,
+              62734.03333333268,
+              63231.25000000023,
+              85396.53333333395,
+              57214.583333333736,
+              52242.366666666836,
+              52793.06666666628,
+              84031.25000000007,
+              59168.75000000061
+            ]
+          },
+          {
+            "case": "Default with collision",
+            "iterations": 150,
+            "samples": [
+              73627.77333333346,
+              91329.44666666693,
+              102327.77999999978,
+              69896.11333333339,
+              52174.166666666984,
+              69143.88666666659,
+              101573.33333333327,
+              112289.44000000032,
+              77242.2266666672,
+              124571.38666666727,
+              148604.44666666657,
+              61183.613333333444
+            ]
+          },
+          {
+            "case": "Namespace and side effect",
+            "iterations": 139,
+            "samples": [
+              69471.2230215831,
+              60356.71223021595,
+              65017.683453237514,
+              54200.23741007246,
+              60886.39568345328,
+              68238.6043165471,
+              64806.3597122306,
+              70964.62589928012,
+              59219.72661870497,
+              106297.95683453201,
+              79899.58273381296,
+              112539.56834532396
+            ]
+          }
+        ],
+        "checksum": 447632
+      },
+      "upstream": {
+        "pid": 91062,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Merge named import",
+            "iterations": 60,
+            "samples": [
+              73864.58333333318,
+              113572.21666666723,
+              210874.31666666703,
+              132561.8000000001,
+              65540.28333333312,
+              72295.14999999935,
+              144653.466666666,
+              66235.41666666692,
+              108475.70000000058,
+              125364.58333333276,
+              71854.16666666717,
+              70372.21666666653
+            ]
+          },
+          {
+            "case": "Default with collision",
+            "iterations": 150,
+            "samples": [
+              113819.99999999985,
+              90005.27999999955,
+              72968.33333333324,
+              109734.99999999983,
+              95707.77333333353,
+              165285.00000000047,
+              80778.89333333359,
+              51868.613333333546,
+              89277.21999999978,
+              65172.50000000028,
+              73498.6133333329,
+              64044.720000000176
+            ]
+          },
+          {
+            "case": "Namespace and side effect",
+            "iterations": 139,
+            "samples": [
+              69600.71942446019,
+              58101.323741007465,
+              66257.19424460421,
+              58522.77697841754,
+              77132.19424460408,
+              69709.83453237318,
+              55417.266187050176,
+              72643.28057554005,
+              99472.71942446083,
+              90030.57553956797,
+              67607.01438848929,
+              78512.58992805636
+            ]
+          }
+        ],
+        "checksum": 272608
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 91094,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Merge named import",
+            "iterations": 36,
+            "samples": [
+              62355.30555555454,
+              119430.5555555562,
+              70214.11111111162,
+              67690.97222222184,
+              64282.38888888889,
+              156667.80555555545,
+              64634.24999999903,
+              111439.83333333394,
+              61804.388888889305,
+              68249.99999999983,
+              65637.722222222,
+              81244.19444444521
+            ]
+          },
+          {
+            "case": "Default with collision",
+            "iterations": 111,
+            "samples": [
+              160761.63963964008,
+              130887.38738738745,
+              182040.54054054056,
+              111289.79279279368,
+              101850.98198198133,
+              171647.14414414484,
+              203389.26126126084,
+              115444.44144144174,
+              124403.15315315344,
+              86614.1171171177,
+              113359.98198198267,
+              102627.25225225203
+            ]
+          },
+          {
+            "case": "Namespace and side effect",
+            "iterations": 149,
+            "samples": [
+              64484.89932885905,
+              82975.39597315443,
+              89583.0536912747,
+              76735.45637583891,
+              74632.26845637616,
+              78422.54362416064,
+              69084.7315436243,
+              62061.24161073891,
+              67276.84563758348,
+              79604.30201342358,
+              53300.053691275585,
+              78574.3825503348
+            ]
+          }
+        ],
+        "checksum": 326848
+      },
+      "vpm": {
+        "pid": 91111,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Merge named import",
+            "iterations": 36,
+            "samples": [
+              72917.83333333355,
+              147700.22222222204,
+              68667.83333333458,
+              110792.80555555549,
+              67665.50000000077,
+              89798.61111111139,
+              104155.08333333259,
+              166423.61111111054,
+              70857.63888888784,
+              67022.00000000068,
+              142597.22222222295,
+              60403.91666666602
+            ]
+          },
+          {
+            "case": "Default with collision",
+            "iterations": 111,
+            "samples": [
+              88466.59459459466,
+              64217.720720720376,
+              73986.10810810783,
+              55397.522522522755,
+              56061.56756756788,
+              104243.24324324347,
+              64965.83783783834,
+              107868.61261261198,
+              194376.5045045043,
+              74897.52252252254,
+              55700.8288288294,
+              114834.09009008996
+            ]
+          },
+          {
+            "case": "Namespace and side effect",
+            "iterations": 149,
+            "samples": [
+              60074.93959731506,
+              95717.83892617484,
+              83305.08724832225,
+              59817.67114093945,
+              122319.35570469742,
+              116569.91275167793,
+              120769.02013422838,
+              92539.42953020117,
+              66187.35570469842,
+              89180.36912751668,
+              76448.82550335604,
+              67369.40939597251
+            ]
+          }
+        ],
+        "checksum": 269876
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 91113,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Merge named import",
+            "iterations": 80,
+            "samples": [
+              75292.18749999984,
+              76976.5624999998,
+              77403.63750000014,
+              101258.32499999987,
+              70671.34999999993,
+              73622.38750000004,
+              114607.30000000012,
+              105328.12499999977,
+              53227.0749999995,
+              79826.56249999991,
+              53557.28749999998,
+              104931.77500000002
+            ]
+          },
+          {
+            "case": "Default with collision",
+            "iterations": 177,
+            "samples": [
+              57021.42372881374,
+              60430.553672316135,
+              101012.94915254282,
+              62720.10734463264,
+              56126.41242937878,
+              103533.42372881366,
+              55919.25423728795,
+              84688.5593220338,
+              93084.27683615808,
+              68172.07909604526,
+              82950.79661016929,
+              70486.5819209041
+            ]
+          },
+          {
+            "case": "Namespace and side effect",
+            "iterations": 156,
+            "samples": [
+              60826.39102564112,
+              47984.23717948726,
+              61847.75641025616,
+              64909.18589743554,
+              49625.262820513446,
+              60227.833333334645,
+              51998.929487179055,
+              58612.442307693214,
+              63640.75641025634,
+              50101.49358974431,
+              58451.923076923325,
+              77223.28846153768
+            ]
+          }
+        ],
+        "checksum": 377984
+      },
+      "upstream": {
+        "pid": 91130,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Merge named import",
+            "iterations": 80,
+            "samples": [
+              189427.0749999997,
+              311287.50000000023,
+              70259.88749999997,
+              150879.16250000006,
+              64653.124999999534,
+              112219.80000000044,
+              102841.13749999975,
+              59968.23750000005,
+              60256.24999999977,
+              88790.62499999933,
+              57868.750000000095,
+              61461.462500000154
+            ]
+          },
+          {
+            "case": "Default with collision",
+            "iterations": 177,
+            "samples": [
+              63187.378531073475,
+              65977.63841807912,
+              93638.88700564957,
+              88170.90395480188,
+              76464.9265536726,
+              73327.68361581943,
+              96881.1186440679,
+              60105.225988700826,
+              71680.3220338982,
+              143888.4180790961,
+              111234.46327683603,
+              93171.1412429381
+            ]
+          },
+          {
+            "case": "Namespace and side effect",
+            "iterations": 156,
+            "samples": [
+              69966.60897435994,
+              58959.40384615328,
+              81154.64743589667,
+              109341.08333333224,
+              53289.532051282185,
+              74996.25641025596,
+              85602.83333333439,
+              53107.64102564054,
+              123748.66666666607,
+              80084.4038461544,
+              75862.44230769195,
+              91416.66666666645
+            ]
+          }
+        ],
+        "checksum": 245312
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Merge named import",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 68415.19696969686,
+          "vpmNs": 94379.63131313097,
+          "changePct": 37.951267398871245
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 76389.6629629629,
+          "vpmNs": 77140.74074074064,
+          "changePct": 0.9832191276218927
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 66697.42953020133,
+          "vpmNs": 72356.40268456376,
+          "changePct": 8.484544598229204
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 91170.14166666688,
+          "vpmNs": 62982.64166666646,
+          "changePct": -30.917468685151974
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 67970.48611111083,
+          "vpmNs": 81358.22222222247,
+          "changePct": 19.696396005211447
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 79525.25624999966,
+          "vpmNs": 77190.09999999998,
+          "changePct": -2.9363706074190588
+        }
+      ]
+    },
+    {
+      "case": "Default with collision",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 65851.50277777782,
+          "vpmNs": 65544.67499999974,
+          "changePct": -0.46593891534031373
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 103370.35123966943,
+          "vpmNs": 67751.89669421467,
+          "changePct": -34.45712829481595
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 69211.99999999994,
+          "vpmNs": 60022.25284090912,
+          "changePct": -13.27767895609263
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 85028.05666666669,
+          "vpmNs": 84285.83666666706,
+          "changePct": -0.8729118706185757
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 119923.7972972976,
+          "vpmNs": 74441.81531531518,
+          "changePct": -37.925735347780986
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 82317.91525423725,
+          "vpmNs": 69329.33050847467,
+          "changePct": -15.778563761785747
+        }
+      ]
+    },
+    {
+      "case": "Namespace and side effect",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 100039.27868852457,
+          "vpmNs": 55347.34426229437,
+          "changePct": -44.674386912944406
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 67021.09999999985,
+          "vpmNs": 56544.62580645075,
+          "changePct": -15.631605857780794
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 68666.95486111101,
+          "vpmNs": 82797.60069444425,
+          "changePct": 20.57852406869438
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 69655.27697841669,
+          "vpmNs": 66628.14388489231,
+          "changePct": -4.345877620244565
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 75683.86241610753,
+          "vpmNs": 86242.72818791946,
+          "changePct": 13.951277636650762
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 77973.42307692318,
+          "vpmNs": 59420.13782051393,
+          "changePct": -23.794370599974634
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Merge named import",
+      "upstream_ns": 72402,
+      "vpm_ns": 74749,
+      "change_pct": 4.7,
+      "upstream_first_pct": 23.2,
+      "vpm_first_pct": -15,
+      "process_range_pct": "38.0, 1.0, 8.5, -30.9",
+      "control_max_abs_pct": 19.7,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Default with collision",
+      "upstream_ns": 77120,
+      "vpm_ns": 66648,
+      "change_pct": -7.1,
+      "upstream_first_pct": -6.9,
+      "vpm_first_pct": -17.7,
+      "process_range_pct": "-0.5, -34.5, -13.3, -0.9",
+      "control_max_abs_pct": 37.9,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Namespace and side effect",
+      "upstream_ns": 69161,
+      "vpm_ns": 61586,
+      "change_pct": -10,
+      "upstream_first_pct": -12,
+      "vpm_first_pct": -10,
+      "process_range_pct": "-44.7, -15.6, 20.6, -4.3",
+      "control_max_abs_pct": 23.8,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}
