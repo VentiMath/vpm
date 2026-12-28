@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@babel/plugin-syntax-typescript",
+    "version": "7.29.7",
+    "npmIntegrity": "sha512-ngr+82Sh0xMz25TPCZi+nC2iTzjfCdWS2ONXTp/PtSCHCgaCNBpdMqgvJ2ccdLlClVZ7sisIgB914j/JFe+RZA==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-27"
+  },
+  "caller": {
+    "revision": "e5e078afd47cc9d19ad1bcc2ccbf08fb51dff929",
+    "scope": "Babel 7.29.0 and the TypeScript preset in the jscodeshift tooling graph. The app locks @babel/plugin-syntax-typescript 7.29.7 and uses direct parser flags in its source analysis tools."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Configure Babel for TypeScript, TSX, declarations and module-specific grammar. See README for limits."
+  },
+  "changes": [
+    "Replace conflicting parser modes in place without duplicating syntax flags.",
+    "Apply explicit ambient and ambiguous JSX settings even when a TypeScript entry already exists."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}

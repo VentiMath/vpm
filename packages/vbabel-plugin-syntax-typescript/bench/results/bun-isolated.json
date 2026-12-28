@@ -1,0 +1,1323 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-28T05:41:57.845Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/babel-syntax-conformance/package-lock.json": "26c0c80bcb20014fea562a03703dbf042571557a7c2cfbe15580289e8d2a8c5e",
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../vbabel-helper-plugin-utils/index.cjs": "6994c4acb3f8881c0cb5113c1606f0a2a9883e2c8fa6064edbe5a495fbe5c916",
+    "PROVENANCE.json": "c0dda79d1325a8ecd6571074c87f257b37311814c3988da9f5d79206dfaeb2f0",
+    "bench/compare.cjs": "be2bdb6bf471836679aaaf892a9f1f9f52f348e251dcecd20d314a500468291a",
+    "index.cjs": "150f5399a36ff5e8a52032d8c8fd04d1d0db151ca590a813de7ca418cfed93e3",
+    "package.json": "b12f31e9ccf54dd795d8f0c12495eeb0f67d59aea1d0ee677a7f77df8e308a57"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 9527,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable TypeScript",
+            "iterations": 233868,
+            "samples": [
+              152.25754271640403,
+              61.20795919065443,
+              119.43061898164768,
+              97.59119674346219,
+              77.3121290642584,
+              91.58656592607802,
+              270.2790676792035,
+              180.1181649477483,
+              64.41080010946347,
+              219.98770246463815,
+              126.42869054338354,
+              88.56420288367822
+            ]
+          },
+          {
+            "case": "Switch Flow and JSX to TSX",
+            "iterations": 99203,
+            "samples": [
+              170.91258328881236,
+              211.6657258349044,
+              138.45515760612125,
+              182.31219821981188,
+              168.4819713113507,
+              176.96457768414297,
+              222.99980847353413,
+              164.67160267330735,
+              238.73816316038818,
+              281.288952955052,
+              276.31011158936855,
+              184.3249095289477
+            ]
+          },
+          {
+            "case": "Configure and parse a TSX component",
+            "iterations": 745,
+            "samples": [
+              30986.130201342392,
+              34508.89261744978,
+              82596.92483221479,
+              52864.15033557028,
+              45137.863087248305,
+              43974.44026845648,
+              34070.077852348986,
+              26847.426845637492,
+              25011.130201342257,
+              30060.2348993288,
+              23033.502013422913,
+              34114.71006711386
+            ]
+          }
+        ],
+        "checksum": 144960
+      },
+      "vpm": {
+        "pid": 9568,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable TypeScript",
+            "iterations": 233868,
+            "samples": [
+              64.73541484940225,
+              164.79738142884025,
+              61.466831717037074,
+              45.98035644038515,
+              60.27331657174134,
+              65.7454204936117,
+              52.26523936579604,
+              110.91726957086902,
+              62.354973745873956,
+              100.82717601381991,
+              46.77371423195989,
+              150.9665708861408
+            ]
+          },
+          {
+            "case": "Switch Flow and JSX to TSX",
+            "iterations": 99203,
+            "samples": [
+              100.85632490952827,
+              141.06974587462096,
+              127.29915425944803,
+              76.66602824511362,
+              97.80281846315084,
+              56.899317560960974,
+              92.08012862514266,
+              77.13896757154535,
+              97.91412558087887,
+              94.00505025049584,
+              90.56555749322096,
+              82.17913772768983
+            ]
+          },
+          {
+            "case": "Configure and parse a TSX component",
+            "iterations": 745,
+            "samples": [
+              23572.034899328803,
+              28325.838926174518,
+              42775.44697986576,
+              40649.608053691256,
+              20669.519463087192,
+              39635.123489932805,
+              33794.18389261739,
+              19540.268456375692,
+              28509.116778523767,
+              23692.785234899147,
+              14518.624161073665,
+              18688.59060402685
+            ]
+          }
+        ],
+        "checksum": 33856
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 9613,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable TypeScript",
+            "iterations": 267808,
+            "samples": [
+              46.94734660652401,
+              48.617386336479896,
+              42.05127180666742,
+              42.25306189508913,
+              44.382232793643226,
+              48.45246594575236,
+              41.71738708328362,
+              51.613783008722685,
+              64.55106643565531,
+              44.93424393595411,
+              43.82617397538544,
+              44.401679561477046
+            ]
+          },
+          {
+            "case": "Switch Flow and JSX to TSX",
+            "iterations": 132032,
+            "samples": [
+              62.974627363063405,
+              69.57467129180759,
+              69.3010709524961,
+              56.349029023267306,
+              67.42304895782873,
+              68.94130210857939,
+              64.67655568347115,
+              68.39188227096427,
+              57.25758149539525,
+              83.18784840038809,
+              54.232436076103156,
+              64.34456798351914
+            ]
+          },
+          {
+            "case": "Configure and parse a TSX component",
+            "iterations": 46,
+            "samples": [
+              10779.891304346856,
+              43473.73913043384,
+              469523.5434782603,
+              11020.826086955229,
+              163289.86956521813,
+              22333.326086956495,
+              11350.54347826247,
+              12653.065217388916,
+              10865.021739129548,
+              163413.04347826203,
+              19078.804347827827,
+              10740.934782607224
+            ]
+          }
+        ],
+        "checksum": 102156
+      },
+      "upstream": {
+        "pid": 9652,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable TypeScript",
+            "iterations": 267808,
+            "samples": [
+              82.9425073186761,
+              55.37362588122833,
+              57.85441435655395,
+              90.4008954176126,
+              94.04172018759718,
+              80.41083910861518,
+              52.34549378659347,
+              71.68070782052811,
+              74.55590198948491,
+              61.71305562193803,
+              62.53049572828301,
+              62.59304053650382
+            ]
+          },
+          {
+            "case": "Switch Flow and JSX to TSX",
+            "iterations": 132032,
+            "samples": [
+              183.76226975278755,
+              143.04266389966074,
+              136.86928168928696,
+              150.36285142995644,
+              171.3596628090159,
+              165.85878423412456,
+              150.1627711463894,
+              145.1980656204557,
+              158.80272206737757,
+              217.50346128211308,
+              265.1159718856033,
+              128.2132361851676
+            ]
+          },
+          {
+            "case": "Configure and parse a TSX component",
+            "iterations": 46,
+            "samples": [
+              89502.71739130408,
+              27337.847826085792,
+              18448.36956521921,
+              32447.47826086634,
+              15173.913043480277,
+              12779.000000003416,
+              15111.41304347743,
+              42087.86956521833,
+              11002.71739130676,
+              49676.630434779996,
+              14971.00000000026,
+              11908.521739132004
+            ]
+          }
+        ],
+        "checksum": 62216
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 9661,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable TypeScript",
+            "iterations": 57915,
+            "samples": [
+              98.4028317361648,
+              103.39074505741178,
+              80.31452991452963,
+              50.46188379521736,
+              157.40093240093222,
+              50.65684192350833,
+              46.14521281187873,
+              108.0952084952085,
+              108.77218337218297,
+              80.6339808339808,
+              127.96914443581035,
+              49.534507467840584
+            ]
+          },
+          {
+            "case": "Switch Flow and JSX to TSX",
+            "iterations": 36517,
+            "samples": [
+              240.01150149245552,
+              151.37585234274383,
+              164.19519675767512,
+              163.67604129583393,
+              173.43177150368356,
+              166.91768217542466,
+              130.13801790946692,
+              285.0647095873161,
+              183.5903004080287,
+              160.3305583700736,
+              176.34937152559093,
+              105.40411315277964
+            ]
+          },
+          {
+            "case": "Configure and parse a TSX component",
+            "iterations": 876,
+            "samples": [
+              20080.859589041196,
+              44801.084474885894,
+              47086.7579908675,
+              46902.53995433793,
+              35768.978310502265,
+              31851.64611872139,
+              21343.940639269345,
+              34167.76141552515,
+              12532.676940639229,
+              18845.51027397267,
+              14858.019406392694,
+              17900.066210045712
+            ]
+          }
+        ],
+        "checksum": 115024
+      },
+      "vpm": {
+        "pid": 9663,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable TypeScript",
+            "iterations": 57915,
+            "samples": [
+              52.30653543986892,
+              64.79684019684038,
+              44.1163774497109,
+              41.31342484675799,
+              111.86652853319504,
+              43.91781058447715,
+              39.90689804023126,
+              54.82748856082176,
+              64.04644737978066,
+              46.433704567037545,
+              41.97387550720874,
+              75.99426746093408
+            ]
+          },
+          {
+            "case": "Switch Flow and JSX to TSX",
+            "iterations": 36517,
+            "samples": [
+              67.97403948845626,
+              83.95292603445044,
+              60.30637785141125,
+              52.18005312593999,
+              123.94000054768992,
+              62.797245118712915,
+              69.62967932743638,
+              57.82808007229413,
+              67.29969603198509,
+              211.32850453213422,
+              56.06177944519024,
+              55.577977380398025
+            ]
+          },
+          {
+            "case": "Configure and parse a TSX component",
+            "iterations": 876,
+            "samples": [
+              53129.803652968,
+              23361.44406392689,
+              27879.947488584436,
+              51881.03995433796,
+              27610.82534246579,
+              39192.58904109605,
+              19911.386986301462,
+              9960.568493150819,
+              17452.864155251056,
+              47724.8390410959,
+              15463.42351598152,
+              16556.126712328853
+            ]
+          }
+        ],
+        "checksum": 38464
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 9709,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable TypeScript",
+            "iterations": 196837,
+            "samples": [
+              41.84680725676572,
+              39.651254591362395,
+              68.83402510706827,
+              96.5959956715455,
+              73.50010922743175,
+              63.15610378130138,
+              91.99659108805771,
+              67.78514710140877,
+              73.06807155158833,
+              49.66461082012037,
+              56.177192296163824,
+              53.26276563857404
+            ]
+          },
+          {
+            "case": "Switch Flow and JSX to TSX",
+            "iterations": 140903,
+            "samples": [
+              78.59544509343242,
+              58.33475511522063,
+              93.10719431097942,
+              84.12524928496867,
+              82.84156476441187,
+              105.13112566801308,
+              76.07331994350753,
+              101.0095029914194,
+              121.45678232543005,
+              91.5511664052571,
+              90.79650539733004,
+              80.07281605075852
+            ]
+          },
+          {
+            "case": "Configure and parse a TSX component",
+            "iterations": 900,
+            "samples": [
+              35277.96333333349,
+              38495.88000000015,
+              35855.602222222085,
+              34226.8977777778,
+              42081.15777777797,
+              26061.713333333246,
+              18956.20333333328,
+              23822.268888889084,
+              20772.406666666633,
+              15994.861111111175,
+              15433.982222222212,
+              17494.397777777773
+            ]
+          }
+        ],
+        "checksum": 123868
+      },
+      "upstream": {
+        "pid": 9723,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable TypeScript",
+            "iterations": 196837,
+            "samples": [
+              94.53803908817932,
+              59.58165893607393,
+              91.29571676056833,
+              74.8091466543384,
+              121.08813383662604,
+              67.25022734546877,
+              101.31669858817202,
+              46.41213288152128,
+              71.11806215294867,
+              71.61784623825798,
+              73.20143062533974,
+              69.5929068213802
+            ]
+          },
+          {
+            "case": "Switch Flow and JSX to TSX",
+            "iterations": 140903,
+            "samples": [
+              141.8410750658251,
+              198.1753404824595,
+              178.9052894544476,
+              167.95744590250027,
+              294.7003754355836,
+              191.05016216830003,
+              183.5376109806036,
+              136.4194942620106,
+              153.29546567496774,
+              143.49085541116952,
+              158.2164112900359,
+              198.03901975117674
+            ]
+          },
+          {
+            "case": "Configure and parse a TSX component",
+            "iterations": 900,
+            "samples": [
+              37262.453333333324,
+              32387.54555555564,
+              18744.861111111073,
+              32076.991111110954,
+              48751.29666666655,
+              29435.092222222214,
+              51701.897777777755,
+              16649.444444444474,
+              13717.963333333248,
+              17383.84222222218,
+              15694.814444444395,
+              18806.481111111123
+            ]
+          }
+        ],
+        "checksum": 31936
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 9753,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable TypeScript",
+            "iterations": 236457,
+            "samples": [
+              67.56249550658251,
+              69.76532731109684,
+              50.30389880612557,
+              60.96087237848742,
+              87.55520876945906,
+              65.87825693466473,
+              69.24426851393696,
+              91.5423649965955,
+              58.69354681823746,
+              56.77529952591801,
+              62.394536850251846,
+              76.11866428145515
+            ]
+          },
+          {
+            "case": "Switch Flow and JSX to TSX",
+            "iterations": 33863,
+            "samples": [
+              134.1114490742082,
+              110.94460030121502,
+              244.67708118004774,
+              234.54803177509362,
+              192.060656173407,
+              121.03794702182287,
+              132.11570150311582,
+              118.73085668723941,
+              120.86569412042786,
+              138.17809999114075,
+              137.15190621031712,
+              109.76461034167345
+            ]
+          },
+          {
+            "case": "Configure and parse a TSX component",
+            "iterations": 537,
+            "samples": [
+              18952.435754189948,
+              26012.415270018588,
+              42615.845437616255,
+              16758.147113594132,
+              21569.986964618227,
+              40275.294227188104,
+              32435.83240223445,
+              38567.661080074446,
+              22322.547486033538,
+              20348.385474860406,
+              35359.8696461827,
+              10728.584729981412
+            ]
+          }
+        ],
+        "checksum": 130474
+      },
+      "vpm": {
+        "pid": 9770,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable TypeScript",
+            "iterations": 236457,
+            "samples": [
+              54.54656449164122,
+              55.52454357451894,
+              58.4202413123739,
+              56.519612445391815,
+              60.393289266124505,
+              54.243832916767,
+              93.74924827769952,
+              72.82754581171197,
+              80.41208338091049,
+              69.27510287282678,
+              72.75724127431202,
+              85.57440464862533
+            ]
+          },
+          {
+            "case": "Switch Flow and JSX to TSX",
+            "iterations": 33863,
+            "samples": [
+              127.90753920207814,
+              128.2410005020228,
+              138.2113220919588,
+              134.39695242595005,
+              122.35082538464002,
+              199.1086731831182,
+              122.5144848359583,
+              123.81138705962321,
+              126.13324277234767,
+              123.46192008977347,
+              127.12252310781382,
+              137.72037326876014
+            ]
+          },
+          {
+            "case": "Configure and parse a TSX component",
+            "iterations": 537,
+            "samples": [
+              30025.061452513808,
+              37060.521415269905,
+              44146.5716945995,
+              22006.0521415269,
+              35951.58286778406,
+              41250.93109869687,
+              15487.042830540087,
+              24246.35381750452,
+              41662.165735568116,
+              32436.994413407876,
+              26707.86778398533,
+              22671.7113594039
+            ]
+          }
+        ],
+        "checksum": 36160
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 9773,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable TypeScript",
+            "iterations": 206549,
+            "samples": [
+              46.51720899157098,
+              60.339798304518496,
+              94.05476182407082,
+              55.8122237338356,
+              52.34048579271751,
+              55.22922889967987,
+              61.52837825407038,
+              50.986487467865004,
+              53.94845775094516,
+              49.27301511989902,
+              57.55615374560038,
+              51.901727919283175
+            ]
+          },
+          {
+            "case": "Switch Flow and JSX to TSX",
+            "iterations": 51306,
+            "samples": [
+              114.89153315401745,
+              151.49138502319454,
+              132.63312283163836,
+              134.41328499590693,
+              132.41141386972274,
+              145.36555178731524,
+              122.87141854753798,
+              153.16678361205362,
+              139.48581062643825,
+              141.4316454215887,
+              123.79887342611026,
+              123.84029158383017
+            ]
+          },
+          {
+            "case": "Configure and parse a TSX component",
+            "iterations": 408,
+            "samples": [
+              19010.926470588398,
+              26902.267156862803,
+              25200.161764705816,
+              22549.735294117625,
+              42648.078431372705,
+              33398.79411764708,
+              22624.79411764701,
+              17966.198529411966,
+              48856.311274509695,
+              50976.61519607866,
+              25156.86274509834,
+              16129.083333333494
+            ]
+          }
+        ],
+        "checksum": 119952
+      },
+      "upstream": {
+        "pid": 9776,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable TypeScript",
+            "iterations": 206549,
+            "samples": [
+              59.3775568993314,
+              51.26669216505519,
+              57.38569540399615,
+              53.24261555369427,
+              56.58524127446741,
+              54.33254578816645,
+              59.866946826176786,
+              54.499377871594724,
+              57.47224145360182,
+              61.77166193009886,
+              50.860207505240716,
+              55.559455625541666
+            ]
+          },
+          {
+            "case": "Switch Flow and JSX to TSX",
+            "iterations": 51306,
+            "samples": [
+              203.23402720929195,
+              271.57967879000535,
+              151.55309320547272,
+              355.9143569952829,
+              283.97263477955914,
+              172.76082719369984,
+              176.3016606244889,
+              178.77944100105262,
+              279.661891396716,
+              192.992379058979,
+              262.582173624917,
+              243.8433126729818
+            ]
+          },
+          {
+            "case": "Configure and parse a TSX component",
+            "iterations": 408,
+            "samples": [
+              13728.553921568473,
+              50767.769607843176,
+              24287.68382352958,
+              26346.507352941146,
+              34153.08333333349,
+              40432.08823529421,
+              72314.85049019607,
+              32426.061274510044,
+              53759.906862745316,
+              42404.51470588248,
+              37887.04901960745,
+              28526.44852941141
+            ]
+          }
+        ],
+        "checksum": 41216
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Enable TypeScript",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 108.51090786255494,
+          "vpmNs": 63.545194297638105,
+          "changePct": -41.438887988913095
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 67.13687417851597,
+          "vpmNs": 44.66796174871558,
+          "changePct": -33.46731986665908
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 89.5184062850728,
+          "vpmNs": 49.37012000345323,
+          "changePct": -44.84919688333895
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 72.40963843179887,
+          "vpmNs": 65.47062544135508,
+          "changePct": -9.58299632579922
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 66.72037622062362,
+          "vpmNs": 64.83419606947564,
+          "changePct": -2.8269926789845523
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 56.07234845000454,
+          "vpmNs": 54.58884332531251,
+          "changePct": -2.645698219711201
+        }
+      ]
+    },
+    {
+      "case": "Switch Flow and JSX to TSX",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 183.3185538743798,
+          "vpmNs": 93.04258943781926,
+          "changePct": -49.24540507690385
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 154.582786748667,
+          "vpmNs": 66.04980232064995,
+          "changePct": -57.272213996220046
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 165.55643946654988,
+          "vpmNs": 65.048470575349,
+          "changePct": -60.70918728081741
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 173.43136767847392,
+          "vpmNs": 87.46087734114936,
+          "changePct": -49.5703236894874
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 133.113575288662,
+          "vpmNs": 127.51503115494597,
+          "changePct": -4.205840104268366
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 223.53866994113687,
+          "vpmNs": 133.52320391377265,
+          "changePct": -40.268409063661096
+        }
+      ]
+    },
+    {
+      "case": "Configure and parse a TSX component",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 34092.393959731424,
+          "vpmNs": 26009.31208053683,
+          "changePct": -23.70934082464847
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 16811.141304349745,
+          "vpmNs": 15865.934782608372,
+          "changePct": -5.622500606171266
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 26597.793378995368,
+          "vpmNs": 25486.134703196338,
+          "changePct": -4.179514668599992
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 24120.786666666667,
+          "vpmNs": 24941.991111111165,
+          "changePct": 3.4045508373876876
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 24167.481378026063,
+          "vpmNs": 31231.027932960842,
+          "changePct": 29.227483180589964
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 36020.06617647047,
+          "vpmNs": 25178.512254902078,
+          "changePct": -30.098650758866352
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Enable TypeScript",
+      "upstream_ns": 81,
+      "vpm_ns": 56,
+      "change_pct": -37.5,
+      "upstream_first_pct": -43.1,
+      "vpm_first_pct": -21.5,
+      "process_range_pct": "-41.4, -33.5, -44.8, -9.6",
+      "control_max_abs_pct": 2.8,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Switch Flow and JSX to TSX",
+      "upstream_ns": 169,
+      "vpm_ns": 77,
+      "change_pct": -53.4,
+      "upstream_first_pct": -55,
+      "vpm_first_pct": -53.4,
+      "process_range_pct": "-49.2, -57.3, -60.7, -49.6",
+      "control_max_abs_pct": 40.3,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Configure and parse a TSX component",
+      "upstream_ns": 25359,
+      "vpm_ns": 25214,
+      "change_pct": -4.9,
+      "upstream_first_pct": -13.9,
+      "vpm_first_pct": -1.1,
+      "process_range_pct": "-23.7, -5.6, -4.2, 3.4",
+      "control_max_abs_pct": 30.1,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}
