@@ -1356,6 +1356,12 @@ jobs:
           node --test packages/vbabel-plugin-transform-modules-commonjs/test/*.test.cjs
           node scripts/babel-modules-conformance/plugin.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbabel-plugin-transform-modules-commonjs scripts/babel-modules-conformance/plugin.cjs
+      - name: Babel call optimisation on node
+        run: |
+          npm --prefix scripts/babel-calls-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vbabel-helper-optimise-call-expression/test/*.test.cjs
+          node scripts/babel-calls-conformance/calls.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbabel-helper-optimise-call-expression scripts/babel-calls-conformance/calls.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3287,6 +3293,11 @@ jobs:
         run: |
           bun test packages/vbabel-plugin-transform-modules-commonjs/test/*.test.cjs
           bun scripts/babel-modules-conformance/plugin.cjs
+      - name: Babel call optimisation on bun
+        run: |
+          npm --prefix scripts/babel-calls-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vbabel-helper-optimise-call-expression/test/*.test.cjs
+          bun scripts/babel-calls-conformance/calls.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -4141,6 +4152,8 @@ jobs:
         run: node --test packages/vbabel-helper-module-transforms/test/babel-helper-module-transforms.test.cjs
       - name: Windows Babel CommonJS plugin
         run: node --test packages/vbabel-plugin-transform-modules-commonjs/test/babel-plugin-transform-modules-commonjs.test.cjs
+      - name: Windows Babel call optimisation
+        run: node --test packages/vbabel-helper-optimise-call-expression/test/babel-helper-optimise-call-expression.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

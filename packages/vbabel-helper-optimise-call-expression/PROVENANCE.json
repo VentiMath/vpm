@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@babel/helper-optimise-call-expression",
+    "version": "7.29.7",
+    "npmIntegrity": "sha512-+kmGVjcT9RGYzoDwdwEqEvGgKe3BYq+O1iGzjFubaNgZHwYHP6lsF2Yghf4kEuv9BV7tYDZ913aBW9am6YKong==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "412e3dab544c4b9bbe600bf7cc307d8e05525d87",
+    "scope": "Astryx CLI tooling via jscodeshift 17.3.0. Class feature and super property calls. Compared Babel 7.29.7 and 7.29.17 controls."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Build receiver-preserving Babel call expressions for class and super transforms. See README for limits."
+  },
+  "changes": [
+    "Construct call trees without a runtime dependency on @babel/types.",
+    "Keep argument forwarding and optional receiver evaluation in the emitted tree."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}
