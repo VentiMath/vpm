@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vbabel-helper-module-transforms": ["vbabel-helper-validator-identifier", "vbabel-helper-module-imports"],
     "vbabel-helper-module-imports": ["vbabel-helper-validator-identifier"],
     "vbabel-plugin-transform-nullish-coalescing-operator": ["vbabel-helper-plugin-utils"],
     "vbabel-plugin-transform-optional-chaining": ["vbabel-helper-plugin-utils", "vbabel-helper-skip-transparent-expression-wrappers"],

@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@babel/helper-module-transforms",
+    "version": "7.29.7",
+    "npmIntegrity": "sha512-UPUVSyXbOh627KiCIGQSgwWzGeBKLkaJ9PJEdrngIwMSzxLR4jS4+f1f1jb7VzBbg8nFLaYotvVPFCTqdrmTAg==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "412e3dab544c4b9bbe600bf7cc307d8e05525d87",
+    "scope": "Babel 7 tooling via jscodeshift 17.3.0, including the TypeScript preset and CommonJS module transform. Checked @babel/helper-module-transforms 7.28.6 and 7.29.7."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Prepare ES modules for Babel's CommonJS transform with live imports and exports. See README for limits."
+  },
+  "changes": [
+    "Prepare module bindings with VPM helpers and the host scope API.",
+    "Use live getters for local exports, aliases and re-exports."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}

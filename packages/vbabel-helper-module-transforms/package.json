@@ -1,0 +1,47 @@
+{
+  "name": "vbabel-helper-module-transforms",
+  "version": "7.29.7",
+  "description": "Prepare ES modules for Babel's CommonJS transform with live imports and exports",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "index.cjs",
+    "ast.cjs",
+    "runtime.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vbabel-helper-module-transforms"
+  },
+  "dependencies": {
+    "vbabel-helper-validator-identifier": "7.29.7",
+    "vbabel-helper-module-imports": "7.29.7"
+  }
+}

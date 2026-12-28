@@ -1346,6 +1346,11 @@ jobs:
           node --test packages/vbabel-helper-module-imports/test/*.test.cjs
           node scripts/babel-modules-conformance/imports.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbabel-helper-module-imports scripts/babel-modules-conformance/imports.cjs
+      - name: Babel module transforms on node
+        run: |
+          node --test packages/vbabel-helper-module-transforms/test/*.test.cjs
+          node scripts/babel-modules-conformance/transforms.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbabel-helper-module-transforms scripts/babel-modules-conformance/transforms.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3269,6 +3274,10 @@ jobs:
           npm --prefix scripts/babel-modules-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vbabel-helper-module-imports/test/*.test.cjs
           bun scripts/babel-modules-conformance/imports.cjs
+      - name: Babel module transforms on bun
+        run: |
+          bun test packages/vbabel-helper-module-transforms/test/*.test.cjs
+          bun scripts/babel-modules-conformance/transforms.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -4119,6 +4128,8 @@ jobs:
         run: node --test packages/vbabel-plugin-transform-nullish-coalescing-operator/test/babel-plugin-transform-nullish-coalescing-operator.test.cjs
       - name: Windows Babel module imports
         run: node --test packages/vbabel-helper-module-imports/test/babel-helper-module-imports.test.cjs
+      - name: Windows Babel module transforms
+        run: node --test packages/vbabel-helper-module-transforms/test/babel-helper-module-transforms.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund
