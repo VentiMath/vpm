@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@babel/helper-member-expression-to-functions",
+    "version": "7.29.7",
+    "npmIntegrity": "sha512-j+7JYmk1JYDtACIGj0QJqqWZjoUpMoEikQGADMaHgCMCSDqd2+P32rfcibUNrGOMWrlzK1WJBdxrB3JJQZwWtg==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "48b0d71d9a3991ec9bea6ffef7972bdbf331bc53",
+    "scope": "Astryx CLI tooling via jscodeshift 17.3.0 and the Babel 7.29.7 class properties and private methods plugins."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Rewrite property operations through Babel visitors with one-time receiver evaluation. See README for limits."
+  },
+  "changes": [
+    "Dispatch property operations through host paths without bundling Babel types or traversal.",
+    "Preserve short-circuiting, update values and receiver order across private field visitors."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}

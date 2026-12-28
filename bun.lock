@@ -95,6 +95,13 @@
       "name": "vbabel-helper-annotate-as-pure",
       "version": "7.29.7",
     },
+    "packages/vbabel-helper-member-expression-to-functions": {
+      "name": "vbabel-helper-member-expression-to-functions",
+      "version": "7.29.7",
+      "dependencies": {
+        "vbabel-helper-skip-transparent-expression-wrappers": "7.29.7",
+      },
+    },
     "packages/vbabel-helper-module-imports": {
       "name": "vbabel-helper-module-imports",
       "version": "7.29.7",
@@ -3078,6 +3085,8 @@
     "vbabel-code-frame": ["vbabel-code-frame@workspace:packages/vbabel-code-frame"],
 
     "vbabel-helper-annotate-as-pure": ["vbabel-helper-annotate-as-pure@workspace:packages/vbabel-helper-annotate-as-pure"],
+
+    "vbabel-helper-member-expression-to-functions": ["vbabel-helper-member-expression-to-functions@workspace:packages/vbabel-helper-member-expression-to-functions"],
 
     "vbabel-helper-module-imports": ["vbabel-helper-module-imports@workspace:packages/vbabel-helper-module-imports"],
 
