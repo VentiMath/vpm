@@ -43,6 +43,15 @@ function fixture(pkg, action) {
       file = path.resolve(dir, require(path.join(dir, "package.json")).types);
     fs.mkdirSync(cwd);
     fs.symlinkSync(modules, path.join(cwd, "node_modules"), "junction");
+    // Three uses a triple-slash type reference. The temporary type root
+    // intentionally has the name it requests even for a packed VPM install.
+    let typeRoots;
+    if (pkg === "vwebxr-types") {
+      const root = path.join(cwd, "ambient");
+      fs.mkdirSync(root);
+      fs.symlinkSync(dir, path.join(root, "webxr"), "junction");
+      typeRoots = [root, path.join(modules, "@types")];
+    }
     const files = [];
     for (let i = 0; i < repeat; i++) {
       const name = "consumer-" + i + ".mts";
@@ -98,6 +107,7 @@ function fixture(pkg, action) {
           module: mode === "Bundler" ? "ESNext" : "NodeNext",
           moduleResolution: mode,
           types: ["node"],
+          typeRoots,
           paths,
         },
         files,
@@ -123,7 +133,13 @@ function fixture(pkg, action) {
       const wall = performance.now() - before;
       const listed = out.replaceAll("\\", "/").split(/\r?\n/);
       assert(
-        listed.includes(file.replaceAll("\\", "/")),
+        listed.includes(file.replaceAll("\\", "/")) ||
+          (typeRoots &&
+            listed.includes(
+              path
+                .join(typeRoots[0], "webxr", "index.d.ts")
+                .replaceAll("\\", "/"),
+            )),
         file + " was not loaded",
       );
       const unwanted = listed.filter(

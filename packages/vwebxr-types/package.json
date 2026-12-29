@@ -1,0 +1,27 @@
+{
+  "name": "vwebxr-types",
+  "version": "0.5.24",
+  "description": "Browser XR types for Three.js cameras, controllers and render loops",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.d.ts",
+    "PROVENANCE.json"
+  ],
+  "license": "MIT",
+  "vpm": {
+    "kind": "types",
+    "upstream": "@types/webxr@0.5.24",
+    "typescript": ">=7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vwebxr-types"
+  }
+}

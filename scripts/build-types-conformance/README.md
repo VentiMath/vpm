@@ -47,3 +47,9 @@ the originals in the file list.
 Run `node scripts/build-types-conformance/check.cjs vestree-types` and `node scripts/build-types-conformance/measure.cjs vestree-types`.
 
 The [consumer](../../packages/vestree-types/test/consumer.mts) loads Rollup plugin utilities 5.3.0, including the filter type used in the SVG plugin. It checks node locations, scope methods and binding patterns. The packed checks parse five binding forms with Rolldown and check the names and scopes returned by the unchanged plugin utilities. They also compile the resulting pattern objects against the installed types.
+
+## vwebxr-types
+
+Run `node scripts/build-types-conformance/check.cjs vwebxr-types` and `node scripts/build-types-conformance/measure.cjs vwebxr-types`.
+
+The [consumer](../../packages/vwebxr-types/test/consumer.mts) loads the actual Three.js 0.184.1 declarations. An isolated type root switches Three's WebXR reference between the registry package and the candidate. The file list check rejects duplicate declarations. The tests check browser renderer types and require errors for invalid session modes, spaces, frame callbacks and hand joints. They require no display, GPU or headset.

@@ -82,6 +82,7 @@ jobs:
       - run: node scripts/build-types-conformance/check.cjs voxc-project-types
       - run: node scripts/build-types-conformance/check.cjs vcsstype
       - run: node scripts/build-types-conformance/check.cjs vestree-types
+      - run: node scripts/build-types-conformance/check.cjs vwebxr-types
       - run: npm --prefix scripts/react-types-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/react-types-conformance/check.cjs vreact-types
       - run: node scripts/react-types-conformance/check.cjs vreact-dom-types

@@ -1,0 +1,23 @@
+{
+  "upstream": {
+    "name": "@types/webxr",
+    "version": "0.5.24",
+    "integrity": "sha512-h8fgEd/DpoS9CBrjEQXR+dIDraopAEfu4wYVNY2tEPwk60stPWhvZMf4Foo5FakuQ7HFZoa8WceaWFervK2Ovg==",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/webxr"
+  },
+  "checked": "2026-12-29",
+  "caller": {
+    "revision": "4e4716a7f1d3f93515160ecba033e748a4195a18",
+    "version": "0.5.24",
+    "scope": "Three.js 0.184.1 renderer, controller and session types in the immersive frontend."
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Browser XR types for Three.js cameras, controllers and render loops. See README for limits."
+  },
+  "source": "Original declarations derived from consumer signatures and compiler tests. The npm types are isolated comparison controls.",
+  "changes": [
+    "Keep browser XR declarations opt-in.",
+    "Type the Three.js renderer and session boundary without adding a runtime dependency."
+  ]
+}
