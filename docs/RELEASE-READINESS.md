@@ -1,8 +1,8 @@
 # Release readiness
 
 As of December 29, 2026 the workspace has **517 package folders**. GitHub has
-**38 release families** with 81 published revisions and archives for **147 distinct
-package folders**. The other 370 folders have no published archive. Each family
+**39 release families** with 82 published revisions and archives for **164 distinct
+package folders**. The other 353 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -220,24 +220,25 @@ entries blurred those boundaries.
 | `vreact-dom-types` | Unpublished. [Caller checks](../scripts/react-types-conformance#vreact-dom-types) | React DOM frontend declarations. |
 | `vestree-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vestree-types) | BaseNode through @rollup/pluginutils 5.3.0 and vite-plugin-svgr 5.2.0. |
 | `vwebxr-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vwebxr-types) | Three.js 0.184.1 renderer, controller and session types in the immersive frontend. |
-| `vjsdom` | Unpublished. [Test windows](../scripts/testing-library-conformance#test-windows) | Frontend preload, React forms, article checks, print previews and trusted room scripts. Verify the runner bundle and package resolution together before adoption. |
-| `vparse5` | Unpublished. [Caller checks](../scripts/testing-library-conformance/parse5-contract.cjs) | HTML documents, fragments and serialization for the jsdom tree adapter. See the [scope](../packages/vparse5). |
+| `vjsdom` | [Published](INSTALLATION.md#test-windows). [Test windows](../scripts/testing-library-conformance#test-windows) | Isolated test windows, controlled forms, article checks, print previews and trusted scripts. Consumer CI timing is pending. |
+| `vparse5` | [Published with vjsdom](INSTALLATION.md#test-windows). [Caller checks](../scripts/testing-library-conformance/parse5-contract.cjs) | HTML documents, fragments and serialization for the [window tree adapter](../packages/vparse5). |
 | `vws` | Unpublished. [Caller checks](../scripts/testing-library-conformance/ws-contract.cjs) | WebSocket client connections for jsdom test windows. See the [scope](../packages/vws). |
-| `ventities` | Unpublished. [Character references and parse5](../scripts/testing-library-conformance#character-references) | Review normalized attribute output when moving from entities 6 and test both parse5 entry points. |
-| `vcsstools-css-tokenizer` | Unpublished. [CSS tokenization](../scripts/testing-library-conformance#css-tokenization) | Check the complete pinned style stack when adopting the tokenizer with the component parser. |
-| `vcsstools-css-parser-algorithms` | Unpublished. [CSS component values](../scripts/testing-library-conformance#css-component-values) | Pack together with the VPM tokenizer. Verify computed styles in the consuming site before adoption. |
-| `vcsstools-css-calc` | Unpublished. [CSS calculations](../scripts/testing-library-conformance#css-calculations) | Test alongside the tokenizer and component parser in the application’s jsdom stack. |
-| `vcsstools-color-helpers` | Unpublished. [CSS color conversions](../scripts/testing-library-conformance#css-color-conversions) | The jsdom color parser uses these conversions. Check the consuming color stack together before switching the application. |
-| `vcsstools-css-color-parser` | Unpublished. [CSS color parsing](../scripts/testing-library-conformance#css-color-parsing) | Verify with the CSS color engine and jsdom when adopting the complete style stack. |
-| `vasamuzakjp-css-color` | Unpublished. [CSS style resolution](../scripts/testing-library-conformance#css-style-resolution) | Tested at the cssstyle boundary. Verify the app-wide dependency mapping and full site suite before adoption. |
-| `vcsstools-css-syntax-patches-for-csstree` | Unpublished. [CSS syntax patches](../scripts/testing-library-conformance#css-syntax-patches) | Scope covers the cssstyle fork against CSS Tree 3.2.1. Check other draft rules before broader replacement. |
-| `vmdn-data` | Unpublished. [CSS grammar data](../scripts/testing-library-conformance#css-grammar-data) | Scoped to the declaration grammar data used by CSS Tree. Verify other subpaths and uncovered CSS features before expanding use. |
-| `vcss-tree` | Unpublished. [CSS parsing and matching](../scripts/testing-library-conformance#css-parsing-and-matching) | Verified for selectors and style declarations under jsdom. Verify other parser contexts before expanding use. |
-| `vcssstyle` | Unpublished. [CSS declarations](../scripts/testing-library-conformance#css-declarations) | Tested with vcss-tree in jsdom 27.4.0. Verify the combined dependency set before switching the test runtime. |
-| `vacemir-cssom` | Unpublished. [Stylesheet rules](../scripts/testing-library-conformance#stylesheet-rules) | Tested in jsdom and with dynamically inserted theme styles. Check declaration differences before adoption. |
-| `vasamuzakjp-nwsapi` | Unpublished. [DOM selector matching](../scripts/testing-library-conformance#dom-selector-matching) | Verified under DOM Selector in jsdom with the VPM CSS packages. Check the parent selector engine before adoption. |
-| `vbidi-js` | Unpublished. [Paragraph direction](../scripts/testing-library-conformance#paragraph-direction) | Base direction for jsdom selectors. Visual text layout is outside this API.  |
-| `vasamuzakjp-dom-selector` | Unpublished. [DOM selector queries](../scripts/testing-library-conformance#dom-selector-queries) | DOM queries and style matching for jsdom 27.4. Standalone diagnostics, native browser state and shadow composition remain outside scope. |
+| `ventities` | [Published with vjsdom](INSTALLATION.md#test-windows). [Character references and parse5](../scripts/testing-library-conformance#character-references) | Character references in documents, attributes and serialized markup. |
+| `vcsstools-css-tokenizer` | [Published with vjsdom](INSTALLATION.md#test-windows). [CSS tokenization](../scripts/testing-library-conformance#css-tokenization) | CSS tokenization for declarations and component values. |
+| `vcsstools-css-parser-algorithms` | [Published with vjsdom](INSTALLATION.md#test-windows). [CSS component values](../scripts/testing-library-conformance#css-component-values) | CSS component values used by the style and color parsers. |
+| `vcsstools-css-calc` | [Published with vjsdom](INSTALLATION.md#test-windows). [CSS calculations](../scripts/testing-library-conformance#css-calculations) | Calculation expressions in style declarations. |
+| `vcss-color-keywords` | [Published with vjsdom](INSTALLATION.md#test-windows). [Color names](../packages/vcss-color-keywords) | Named CSS colors for the conversion helpers. |
+| `vcsstools-color-helpers` | [Published with vjsdom](INSTALLATION.md#test-windows). [CSS color conversions](../scripts/testing-library-conformance#css-color-conversions) | Color conversions for the style parser. |
+| `vcsstools-css-color-parser` | [Published with vjsdom](INSTALLATION.md#test-windows). [CSS color parsing](../scripts/testing-library-conformance#css-color-parsing) | Color function parsing in computed styles. |
+| `vasamuzakjp-css-color` | [Published with vjsdom](INSTALLATION.md#test-windows). [CSS style resolution](../scripts/testing-library-conformance#css-style-resolution) | Color resolution through vcssstyle. |
+| `vcsstools-css-syntax-patches-for-csstree` | [Published with vjsdom](INSTALLATION.md#test-windows). [CSS syntax patches](../scripts/testing-library-conformance#css-syntax-patches) | Syntax patches for the declaration grammar in CSS Tree 3.2.1. |
+| `vmdn-data` | [Published with vjsdom](INSTALLATION.md#test-windows). [CSS grammar data](../scripts/testing-library-conformance#css-grammar-data) | Declaration grammar data used by CSS Tree. Other subpaths are outside scope. |
+| `vcss-tree` | [Published with vjsdom](INSTALLATION.md#test-windows). [CSS parsing and matching](../scripts/testing-library-conformance#css-parsing-and-matching) | Selector and declaration parsing for the test window. |
+| `vcssstyle` | [Published with vjsdom](INSTALLATION.md#test-windows). [CSS declarations](../scripts/testing-library-conformance#css-declarations) | Inline styles and declaration lookup with vcss-tree. |
+| `vacemir-cssom` | [Published with vjsdom](INSTALLATION.md#test-windows). [Stylesheet rules](../scripts/testing-library-conformance#stylesheet-rules) | Stylesheet rules, including dynamically inserted styles. |
+| `vasamuzakjp-nwsapi` | [Published with vjsdom](INSTALLATION.md#test-windows). [DOM selector matching](../scripts/testing-library-conformance#dom-selector-matching) | Selector matching for the DOM query engine. |
+| `vbidi-js` | [Published with vjsdom](INSTALLATION.md#test-windows). [Paragraph direction](../scripts/testing-library-conformance#paragraph-direction) | Paragraph direction for selectors. Visual text layout is outside scope. |
+| `vasamuzakjp-dom-selector` | [Published with vjsdom](INSTALLATION.md#test-windows). [DOM selector queries](../scripts/testing-library-conformance#dom-selector-queries) | Document and element queries and matching style rules. |
 | `vexodus-bytes` | Unpublished. [Byte decoding](../scripts/testing-library-conformance#byte-decoding) | The encoding.js and encoding-lite.js calls in jsdom. Other byte APIs are outside scope. |
 | `vhtml-encoding-sniffer` | Unpublished. [HTML encoding detection](../scripts/testing-library-conformance#html-encoding-detection) | HTML document and frame encoding selection in jsdom. The app test harness normally supplies strings. |
 | `vwhatwg-url` | Unpublished. [URL records](../scripts/testing-library-conformance#url-records) | jsdom records, window installers and component updates. The new upstream validation diagnostics are outside scope. |

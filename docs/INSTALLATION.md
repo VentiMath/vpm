@@ -1,5 +1,31 @@
 # Installing VPM packages
 
+## Test windows
+
+[Install vjsdom 31.3.0](https://github.com/VentiMath/vpm/releases/tag/vjsdom-31.3.0)
+for isolated React tests, HTML checks and print previews. The
+[consumer manifest](https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0/consumer-package.json)
+lists the single direct dependency. For test-only use, put it in `devDependencies`.
+
+```json
+{
+  "devDependencies": {
+    "vjsdom": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0/vjsdom-31.3.0.tgz"
+  }
+}
+```
+
+Regenerate the lockfile. The 17 internal dependencies are pinned by URL and
+need no overrides. Import `JSDOM` and `VirtualConsole` from `vjsdom`. Set up
+the window before loading React DOM. If your runner bundles the DOM, use
+`vjsdom` for its installation check, entry resolution and module mock. Keep
+the bundle where it can resolve its external packages.
+
+The [supported API](../packages/vjsdom) covers a subset of jsdom. Layout
+and resource loading are outside scope. Only use `runScripts: "outside-only"`
+with trusted inputs. The [release checks](../scripts/release-verification/2026-12-29-vjsdom.json)
+cover fresh and locked npm and Bun installations and both module entries.
+
 ## Vite and Babel
 
 Install only the tools your build imports. On Node 24 or later, use

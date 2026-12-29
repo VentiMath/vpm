@@ -4,6 +4,13 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {execFileSync}=require('node:child_process');
 const materialPeers={'vmui-material':'https://github.com/VentiMath/vpm/releases/download/vmui-material-9.5.0-r4/vmui-material-9.5.0.tgz'};
 const configs={
+ 'vjsdom':{
+  names:['vjsdom','vacemir-cssom','vcssstyle','vcss-tree','vcsstools-css-tokenizer','vmdn-data',
+    'vcsstools-css-syntax-patches-for-csstree','vasamuzakjp-css-color','vcsstools-css-parser-algorithms',
+    'vcsstools-css-calc','vcsstools-color-helpers','vcss-color-keywords','vcsstools-css-color-parser',
+    'vasamuzakjp-dom-selector','vasamuzakjp-nwsapi','vbidi-js','vparse5','ventities'],
+  direct:['vjsdom'],fixture:'testing-library',contract:'window',
+ },
  'vbabel-core':{names:["vbabel-core","vbabel-code-frame","vjs-tokens","vpicocolors","vbabel-helper-validator-identifier","vbabel-generator","vgen-mapping","vtrace-mapping","vresolve-uri","vsourcemap-codec","vbabel-helper-compilation-targets","vbrowserslist","vbaseline-browser-mapping","vcaniuse-lite","velectron-to-chromium","vnode-releases","vsemver","vbabel-helpers","vbabel-parser","vbabel-template","vbabel-types","vbabel-helper-string-parser","vbabel-traverse","vbabel-helper-globals"],direct:['vbabel-core'],fixture:'babel-language',contract:'release'},
  'vvitejs-plugin-react':{names:['vvitejs-plugin-react'],direct:['vvitejs-plugin-react'],fixture:'vite-react',contract:'react',leaf:true},
  'vwrap-ansi':{

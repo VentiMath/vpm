@@ -46,8 +46,9 @@ async function main(){
   const reactTests=family==='vtesting-library-react' ? require('./testing-library-conformance/release-react.cjs') : null;
   const buildTools=family==='vbabel-core'||family==='vvitejs-plugin-react';
   const terminal=family==='vwrap-ansi'||buildTools?require('./terminal-layout-conformance/release.cjs'):null;
-  if(terminal && !stagedBun){
-   terminal.verifyInstall(dir,manifest);
+  const verifyGraph=terminal||family==='vjsdom' ? require('./terminal-layout-conformance/release.cjs').verifyInstall : null;
+  if(verifyGraph && !stagedBun){
+   verifyGraph(dir,manifest);
    fs.rmSync(path.join(dir,'node_modules'),{recursive:true,force:true});
   }
   if(reactTests && !stagedBun) {
@@ -66,8 +67,8 @@ async function main(){
    assert.equal(sha(fs.readFileSync(pkg+'/package.json')),item.packageJsonSHA256);
    for(const [file,hash] of Object.entries(item.sourceFiles))assert.equal(sha(fs.readFileSync(pkg+'/'+file)),hash,item.name+'/'+file);
   }
+  if(verifyGraph)verifyGraph(dir,manifest);
   if(terminal){
-   terminal.verifyInstall(dir,manifest);
    if(buildTools){
     const installed=require('./testing-library-conformance/installed.cjs');
     installed(family,dir,path.join(fixture,config.contract+'.cjs'),manager,stagedBun);
@@ -83,7 +84,8 @@ async function main(){
   }
   if(config.contract){
    const control=path.join(fixture,config.contract+'-contract.cjs');
-   require('./testing-library-conformance/installed.cjs')(family,dir,control,manager,stagedBun);
+   const options=family==='vjsdom'?{env:{VPM_JSDOM_RELEASE:manifest.tag}}:{};
+   require('./testing-library-conformance/installed.cjs')(family,dir,control,manager,stagedBun,options);
    if(family==='vcss-escape'&&manager==='npm')process.stdout.write(run('node',[fixture+'/escape-browser.cjs'],dir,{VPM_LEAF_INSTALL:dir}));
    continue;
   }

@@ -34,7 +34,16 @@ async function check() {
           createRequire(file).resolve(child),
           consumer.resolve(child),
         );
-        assert.equal(consumer(child + "/package.json").version, version);
+        // Source archives declare exact versions. Release archives pin
+        // the same files by URL, including the resolved child version.
+        const resolved = consumer(child + "/package.json").version;
+        const tag = process.env.VPM_JSDOM_RELEASE;
+        if (tag) {
+          const base = "https://github.com/VentiMath/vpm/releases/download/";
+          assert.equal(version, base + tag + "/" + child + "-" + resolved + ".tgz");
+        } else {
+          assert.equal(resolved, version);
+        }
         verify(child);
       }
     }
