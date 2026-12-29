@@ -120,3 +120,29 @@ test("module entry points expose the same classes", async () => {
   assert.equal(mod.NodePath, NodePath);
   assert.equal(mod.default, ast);
 });
+test("generic alias and parameter references participate in ordered identifier queries", () => {
+  const alias = {
+    type: "TSTypeAliasDeclaration",
+    id: b.identifier("Box"),
+    typeParameters: {
+      type: "TSTypeParameterDeclaration",
+      params: [{ type: "TSTypeParameter", name: "T" }],
+    },
+    typeAnnotation: {
+      type: "TSTypeReference",
+      typeName: b.identifier("Value"),
+      typeParameters: {
+        type: "TSTypeParameterInstantiation",
+        params: [b.identifier("T")],
+      },
+    },
+  };
+  const names = [];
+  visit(alias, {
+    visitIdentifier(p) {
+      names.push(p.node.name);
+      this.traverse(p);
+    },
+  });
+  assert.deepEqual(names, ["T", "Box", "T", "Value"]);
+});

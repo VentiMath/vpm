@@ -18,7 +18,7 @@ family(
   node,
 );
 family(
-  "File Program InterpreterDirective Directive Property ObjectProperty SpreadElement SpreadProperty RestProperty VariableDeclarator CatchClause SwitchCase ClassBody Decorator MethodDefinition ClassProperty ClassPrivateProperty ClassAccessorProperty StaticBlock PrivateName TemplateElement ImportAttribute MetaProperty JSXOpeningElement JSXClosingElement JSXOpeningFragment JSXClosingFragment JSXAttribute JSXSpreadAttribute JSXSpreadChild JSXMemberExpression JSXNamespacedName JSXEmptyExpression TSQualifiedName TSTypeAnnotation TSInterfaceBody TSTypeParameterInstantiation TSTypeParameterDeclaration TSTypeParameter TSExpressionWithTypeArguments TSEnumMember",
+  "File Program InterpreterDirective Directive Property ObjectProperty SpreadElement SpreadProperty RestProperty VariableDeclarator CatchClause SwitchCase ClassBody Decorator MethodDefinition ClassProperty ClassPrivateProperty ClassAccessorProperty StaticBlock PrivateName TemplateElement ImportAttribute MetaProperty JSXOpeningElement JSXClosingElement JSXOpeningFragment JSXClosingFragment JSXAttribute JSXSpreadAttribute JSXSpreadChild JSXMemberExpression JSXNamespacedName JSXEmptyExpression TSQualifiedName TSTypeAnnotation TSInterfaceBody TSTypeParameterInstantiation TSTypeParameterDeclaration TSExpressionWithTypeArguments TSEnumMember",
   node,
 );
 family(
@@ -49,7 +49,10 @@ family(
   "Identifier TSAsExpression TSSatisfiesExpression TSTypeAssertion",
   "Expression Pattern " + node,
 );
-family("JSXIdentifier", "Identifier Expression Pattern " + node);
+family(
+  "JSXIdentifier TSTypeParameter",
+  "Identifier Expression Pattern " + node,
+);
 family("MemberExpression CallExpression", "Expression ChainElement " + node);
 for (const base of ["MemberExpression", "CallExpression"])
   family("Optional" + base, base + " Expression ChainElement " + node);
@@ -313,6 +316,30 @@ const metadata = new Set([
   "extra",
   "errors",
 ]);
+// Identifier queries see type parameters as identifiers. Match Recast's
+// child order even when a parser inserts the fields in source order.
+const signature = [
+  "id",
+  "params",
+  "body",
+  "returnType",
+  "typeParameters",
+  "predicate",
+];
+const method = [...signature, "key", "decorators"];
+const childOrder = new Map([
+  ["ClassMethod", method],
+  ["ClassPrivateMethod", method],
+  ["ObjectMethod", method],
+  ["FunctionDeclaration", signature],
+  ["FunctionExpression", signature],
+  ["ArrowFunctionExpression", signature],
+  ["TSTypeAliasDeclaration", ["typeParameters", "id", "typeAnnotation"]],
+  ["TSInterfaceDeclaration", ["typeParameters", "id", "extends", "body"]],
+  ["TSTypeReference", ["typeParameters", "typeName"]],
+  ["TSPropertySignature", ["typeAnnotation", "key", "initializer"]],
+  ["ImportSpecifier", ["local", "imported"]],
+]);
 function getFieldNames(value) {
   if (!value.type) return Object.keys(value);
   const shape = schemas.get(value.type);
@@ -325,6 +352,17 @@ function getFieldNames(value) {
       (!shape || (key !== "type" && !Object.hasOwn(shape.rules, key)))
     )
       result.push(key);
+  }
+  const priority = childOrder.get(value.type);
+  if (priority) {
+    let slot = 1;
+    for (const key of priority) {
+      const index = result.indexOf(key);
+      if (index >= 0) {
+        if (index !== slot) result.splice(slot, 0, result.splice(index, 1)[0]);
+        slot++;
+      }
+    }
   }
   return result;
 }

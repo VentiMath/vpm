@@ -23,27 +23,27 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-29T05:12:51.880Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T05:34:26.971Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Build a JSX opening tag | 2608 | 850 | -67.5% | -67.9% | -67.5% | 1.7% | lower time in every pair, beyond control spread |
-| Visit 24 typed JSX rows | 215893 | 73624 | -66.2% | -65.6% | -66.2% | 0.6% | lower time in every pair, beyond control spread |
-| Parse, change a prop and print TSX | 233264 | 166081 | -27.2% | -28.5% | -26.4% | 7.3% | lower time in every pair, beyond control spread |
+| Build a JSX opening tag | 2837 | 895 | -67.1% | -68.3% | -56.7% | 3.6% | lower time in every pair, beyond control spread |
+| Visit 24 typed JSX rows | 242150 | 85119 | -64.1% | -64.1% | -63.4% | 8.4% | lower time in every pair, beyond control spread |
+| Parse, change a prop and print TSX | 329054 | 256002 | -14.8% | -9% | -22.9% | 7% | unestablished at this precision |
 
 ## Bun 1.4.4
 
-Recorded 2026-12-29T05:13:06.742Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T05:34:43.589Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Build a JSX opening tag | 1433 | 344 | -76% | -76% | -75.9% | 4.4% | lower time in every pair, beyond control spread |
-| Visit 24 typed JSX rows | 173413 | 56425 | -67.6% | -67.6% | -67.5% | 4.8% | lower time in every pair, beyond control spread |
-| Parse, change a prop and print TSX | 187648 | 125349 | -32.5% | -29.5% | -34.4% | 11.5% | lower time in every pair, beyond control spread |
+| Build a JSX opening tag | 1788 | 366 | -76.8% | -76.8% | -74.4% | 34.2% | lower time in every pair, beyond control spread |
+| Visit 24 typed JSX rows | 218394 | 78111 | -63.3% | -68.3% | -56.8% | 12.7% | lower time in every pair, beyond control spread |
+| Parse, change a prop and print TSX | 235579 | 223950 | -8.6% | 6% | -19.2% | 19.9% | unestablished at this precision |
 
 ## Reproduce
 
