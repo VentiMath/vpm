@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "@babel/helpers",
+    "version": "8.1.8",
+    "npmIntegrity": "sha512-X3tVP0Napyf0bR+M0WiaIUldHl6dQrNeu7V0ASxELae48GeW3SKk3WXcHEbUcC7dZxVm951NlkvTxQpTumUsbQ==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Babel Core helper insertion for imports, TypeScript and class members."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Build-time JavaScript helpers for module interop, class transforms and application builds. See README for limits."
+  },
+  "changes": [
+    "Build fresh helper trees from independent templates.",
+    "Use native reflection on current runtimes."
+  ],
+  "references": [
+    "https://github.com/babel/babel",
+    "https://babeljs.io/docs/babel-helpers"
+  ]
+}

@@ -187,6 +187,13 @@
       "name": "vbabel-helper-validator-option",
       "version": "7.29.7",
     },
+    "packages/vbabel-helpers": {
+      "name": "vbabel-helpers",
+      "version": "8.1.8",
+      "dependencies": {
+        "vbabel-parser": "8.1.9",
+      },
+    },
     "packages/vbabel-parser": {
       "name": "vbabel-parser",
       "version": "8.1.9",
@@ -3396,6 +3403,8 @@
     "vbabel-helper-validator-identifier": ["vbabel-helper-validator-identifier@workspace:packages/vbabel-helper-validator-identifier"],
 
     "vbabel-helper-validator-option": ["vbabel-helper-validator-option@workspace:packages/vbabel-helper-validator-option"],
+
+    "vbabel-helpers": ["vbabel-helpers@workspace:packages/vbabel-helpers"],
 
     "vbabel-parser": ["vbabel-parser@workspace:packages/vbabel-parser"],
 

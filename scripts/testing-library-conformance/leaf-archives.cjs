@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vbabel-helpers": ["vbabel-parser"],
     "vbabel-traverse": ["vbabel-helper-globals", "vbabel-types"],
     "vbabel-generator": ["vgen-mapping", "vtrace-mapping"],
     "vgen-mapping": ["vtrace-mapping", "vsourcemap-codec"],
