@@ -1,0 +1,1595 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-29T11:39:59.056Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/sass-helpers-conformance/fixture.cjs": "4707f4a81f6465e068b743cc0a031e6c1fd3f94b24aa9fcec6523b523995c9c2",
+    "../../scripts/sass-helpers-conformance/package-lock.json": "a9660417ce2ec37f10032b62015fb9a97d09ad2dd5872cb360b14d3f11a4f13f",
+    "../../scripts/sass-helpers-conformance/protocol-host.cjs": "279dc357d0dd4c5d4b815c1c765fc7968d1154208d91b05f665c7232df431540",
+    "PROVENANCE.json": "c8f7590746842536e26373cac1ddc96dbc1d35cc338fdec41402156140fb4707",
+    "bench/compare.cjs": "a4392d789fe01f7f58161dd8096c2a019f76fbb89fc8e214a3b4051479151b73",
+    "index.cjs": "182e3ff754282cfac84afb19d2949f5f2546938b0118e2f052763e72ad7f79c7",
+    "operators.cjs": "3335a0b13b75de7afd9c62e0a0fccaf8f4e83d7a81d034d074bc5dc8deb3bc1d",
+    "package.json": "8addd080854e45bb038e23cf4429970bd4ceeaa18afbd4b121cf623a62f0a893"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 84374,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Open and cancel route",
+            "iterations": 32444,
+            "samples": [
+              373.2341573172242,
+              386.49158550117124,
+              376.6014671433855,
+              407.1939341634821,
+              393.93773887313495,
+              358.9467081740847,
+              378.68453334977227,
+              409.89988903957567,
+              439.52271606460255,
+              419.3096720503022,
+              395.66893724571594,
+              393.6166933793622
+            ]
+          },
+          {
+            "case": "Route to one of eight jobs",
+            "iterations": 101395,
+            "samples": [
+              120.65848414616063,
+              118.37122146062433,
+              115.49304206321818,
+              115.10223383796053,
+              137.85483505103713,
+              117.12650525173808,
+              114.38104443019877,
+              114.01490211548838,
+              117.17047191676102,
+              121.85552542038579,
+              118.7583214162438,
+              116.11683021845306
+            ]
+          },
+          {
+            "case": "Decode four Sass packets",
+            "iterations": 18224,
+            "samples": [
+              677.9133011413513,
+              650.4403533801561,
+              682.0973441615484,
+              674.5363257243233,
+              658.0654082528577,
+              679.0130597014975,
+              671.6212137840174,
+              712.2270083406465,
+              700.5482330992104,
+              660.9461698858636,
+              690.7008889376616,
+              655.8750548726964
+            ]
+          },
+          {
+            "case": "Complete on exit signal",
+            "iterations": 35472,
+            "samples": [
+              389.25304465494287,
+              368.73920275146656,
+              395.90496729815084,
+              355.2003552097416,
+              352.6102841677974,
+              357.94547812359076,
+              334.65832205682983,
+              355.815854758682,
+              349.00062020748925,
+              354.7434032476273,
+              356.7191587731173,
+              367.8029995489359
+            ]
+          }
+        ],
+        "checksum": 193600
+      },
+      "vpm": {
+        "pid": 84413,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Open and cancel route",
+            "iterations": 32444,
+            "samples": [
+              479.8550425348296,
+              448.9030020959193,
+              482.62134755270597,
+              490.86117618049565,
+              468.04238071754514,
+              476.64310812477004,
+              483.34437800517804,
+              440.4974725681186,
+              460.2520342744417,
+              492.3894402663045,
+              464.29358278880665,
+              477.5677783257309
+            ]
+          },
+          {
+            "case": "Route to one of eight jobs",
+            "iterations": 101395,
+            "samples": [
+              82.28339661719006,
+              80.65815868632637,
+              81.31975935697001,
+              81.62261452734336,
+              81.69328862370014,
+              81.1825040682489,
+              82.93841905419502,
+              83.40647960944926,
+              82.42640169633708,
+              84.02206223186523,
+              85.24623502144988,
+              79.95053010503474
+            ]
+          },
+          {
+            "case": "Decode four Sass packets",
+            "iterations": 18224,
+            "samples": [
+              448.3876755926262,
+              447.59888059701126,
+              444.09388718173807,
+              444.66088674275977,
+              469.4976404740974,
+              420.8987050043865,
+              439.20105355575174,
+              574.0553116769105,
+              464.2962028094863,
+              432.14991220368677,
+              464.15441176470637,
+              451.0352831431057
+            ]
+          },
+          {
+            "case": "Complete on exit signal",
+            "iterations": 35472,
+            "samples": [
+              728.837787550748,
+              487.00617388362645,
+              2540.3170105999075,
+              2455.346244925572,
+              811.9808017591315,
+              726.8784675236795,
+              468.61490753270476,
+              685.4126917004988,
+              848.22417681552,
+              862.3315572846215,
+              934.6456359945857,
+              488.7082205683361
+            ]
+          }
+        ],
+        "checksum": 7744
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 84485,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Open and cancel route",
+            "iterations": 30978,
+            "samples": [
+              529.7993737491124,
+              556.5979404738854,
+              479.28772031764476,
+              528.81883917619,
+              526.5309251727035,
+              522.9585189489306,
+              1117.1019433146112,
+              888.3037962424947,
+              598.6910065207562,
+              681.5562657369763,
+              566.5606559493843,
+              417.7225127509859
+            ]
+          },
+          {
+            "case": "Route to one of eight jobs",
+            "iterations": 4822,
+            "samples": [
+              101.92015761094223,
+              102.37805889671493,
+              101.53981750312036,
+              101.48797179595793,
+              101.71277478224535,
+              102.68892575693208,
+              99.7077975943496,
+              100.8226876814412,
+              100.06221484860205,
+              97.22791372874696,
+              97.64288676896889,
+              297.62899211944807
+            ]
+          },
+          {
+            "case": "Decode four Sass packets",
+            "iterations": 26797,
+            "samples": [
+              471.42557002649545,
+              465.7346717916171,
+              501.1319550695951,
+              437.4805761839008,
+              465.68026271597586,
+              460.0033212673079,
+              442.0861663619065,
+              484.42765981266274,
+              453.56756353323306,
+              444.35477851998365,
+              463.4800537373604,
+              432.1332611859542
+            ]
+          },
+          {
+            "case": "Complete on exit signal",
+            "iterations": 21006,
+            "samples": [
+              574.7802056555341,
+              504.35189945729365,
+              468.39793392363424,
+              955.7428353803717,
+              396.085261353892,
+              919.1719032657345,
+              618.9462058459424,
+              461.81252975340317,
+              618.2320765495625,
+              524.792535466066,
+              474.3228125297578,
+              919.2036560982596
+            ]
+          }
+        ],
+        "checksum": 63040
+      },
+      "upstream": {
+        "pid": 84515,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Open and cancel route",
+            "iterations": 30978,
+            "samples": [
+              362.5597198011497,
+              339.4815030021305,
+              380.0681128542839,
+              378.8858221963972,
+              346.13006004261115,
+              363.53621925237206,
+              362.860998127703,
+              355.9878623539297,
+              379.69959325973304,
+              382.6976886822889,
+              389.386532377816,
+              397.2254503195816
+            ]
+          },
+          {
+            "case": "Route to one of eight jobs",
+            "iterations": 4822,
+            "samples": [
+              95.35275819162082,
+              94.9294898382246,
+              158.803401078396,
+              101.53131480714148,
+              99.83761924511923,
+              101.20282040648205,
+              183.89672335130783,
+              101.05578598092647,
+              100.05371215264674,
+              99.42285358772547,
+              100.58067192034424,
+              167.13334715885986
+            ]
+          },
+          {
+            "case": "Decode four Sass packets",
+            "iterations": 26797,
+            "samples": [
+              728.7507556816051,
+              767.2096130163808,
+              669.7267231406476,
+              656.6733216404805,
+              648.9376795909996,
+              669.2167033623164,
+              666.885920065679,
+              650.772474530732,
+              696.833264917715,
+              714.8825614807621,
+              776.050826585066,
+              678.9363734746413
+            ]
+          },
+          {
+            "case": "Complete on exit signal",
+            "iterations": 21006,
+            "samples": [
+              340.1448633723644,
+              377.35051889936483,
+              355.82095591735737,
+              358.7824431114895,
+              381.0716938017687,
+              368.26382938207297,
+              365.6038750833113,
+              353.6688089117398,
+              345.8476149671558,
+              398.71741407216894,
+              363.1502427877747,
+              373.3774635818335
+            ]
+          }
+        ],
+        "checksum": 23168
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 84524,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Open and cancel route",
+            "iterations": 27040,
+            "samples": [
+              376.2697485207096,
+              366.85159023668655,
+              368.58668639053195,
+              361.9237056213028,
+              346.9720784023659,
+              321.82259615384464,
+              360.72792159763236,
+              378.27137573964455,
+              371.66545857988075,
+              367.2552884615368,
+              350.33897928994054,
+              364.20273668638924
+            ]
+          },
+          {
+            "case": "Route to one of eight jobs",
+            "iterations": 99634,
+            "samples": [
+              114.2397876226989,
+              116.18106268944385,
+              123.70317361543187,
+              113.50709597125486,
+              110.41997711624525,
+              115.75742216512413,
+              115.84900736696328,
+              113.01279683642105,
+              122.25788385490831,
+              121.94423590340695,
+              142.2560772427083,
+              140.68323062408436
+            ]
+          },
+          {
+            "case": "Decode four Sass packets",
+            "iterations": 18057,
+            "samples": [
+              668.3396466744213,
+              672.8900149526467,
+              674.0991305310935,
+              684.0122390208805,
+              692.7299662180837,
+              676.030514481919,
+              676.8588912886964,
+              676.7620313451831,
+              696.3550423658401,
+              679.2956194273673,
+              685.9897546657764,
+              660.5632718613193
+            ]
+          },
+          {
+            "case": "Complete on exit signal",
+            "iterations": 27700,
+            "samples": [
+              368.965090252707,
+              343.28068592057724,
+              367.6323826714788,
+              353.124259927804,
+              360.8814440433278,
+              361.57942238266423,
+              361.3071480144393,
+              384.0072202166045,
+              361.06801444043657,
+              371.1101083032545,
+              372.88808664259756,
+              346.7554151624564
+            ]
+          }
+        ],
+        "checksum": 112960
+      },
+      "vpm": {
+        "pid": 84530,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Open and cancel route",
+            "iterations": 27040,
+            "samples": [
+              489.54175295858016,
+              516.8253698224847,
+              485.9744822485206,
+              442.5650147929006,
+              501.2897559171612,
+              566.0394970414194,
+              508.46582840236505,
+              542.0488165680488,
+              523.2726331360948,
+              514.9947485207118,
+              484.56915680473213,
+              507.1452662721897
+            ]
+          },
+          {
+            "case": "Route to one of eight jobs",
+            "iterations": 99634,
+            "samples": [
+              83.44164642591888,
+              84.50177650199765,
+              84.8677058032394,
+              84.90156974526846,
+              83.8974747576122,
+              84.58249192042958,
+              84.18687395868889,
+              84.3529016199286,
+              85.20309332155747,
+              84.87145954192266,
+              83.83642130196577,
+              81.15535861252162
+            ]
+          },
+          {
+            "case": "Decode four Sass packets",
+            "iterations": 18057,
+            "samples": [
+              449.8624910007244,
+              445.0790275239515,
+              431.3931439331013,
+              437.9118901257131,
+              428.5756770227608,
+              430.97092540288713,
+              425.6244115855373,
+              443.70144542282986,
+              432.0485130420291,
+              428.4049399124955,
+              429.01644791493715,
+              422.84615384615716
+            ]
+          },
+          {
+            "case": "Complete on exit signal",
+            "iterations": 27700,
+            "samples": [
+              452.63689530685576,
+              441.8065703971101,
+              464.79090252707783,
+              420.9536823104712,
+              438.38898916967895,
+              418.8718411552352,
+              473.46418772563595,
+              437.86101083032787,
+              437.12844765343516,
+              440.81830324909134,
+              441.13718411552077,
+              440.76714801444444
+            ]
+          }
+        ],
+        "checksum": 8064
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 84533,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Open and cancel route",
+            "iterations": 29160,
+            "samples": [
+              485.9825102880654,
+              500.7644718792869,
+              441.26659807956105,
+              462.3385116598075,
+              491.906721536351,
+              489.0274691358025,
+              491.90816186556935,
+              496.0876886145401,
+              488.1901577503439,
+              439.70051440329183,
+              465.1477366255131,
+              500.2771947873794
+            ]
+          },
+          {
+            "case": "Route to one of eight jobs",
+            "iterations": 123876,
+            "samples": [
+              84.52337014433787,
+              82.81197326358625,
+              83.41238012205787,
+              82.05483709515967,
+              80.89642061416241,
+              83.4493767961506,
+              83.15876360231205,
+              83.31449191126579,
+              85.11199102328194,
+              85.64848719687497,
+              100.88044496109016,
+              82.150360037457
+            ]
+          },
+          {
+            "case": "Decode four Sass packets",
+            "iterations": 27182,
+            "samples": [
+              436.48830108159984,
+              414.6800456184245,
+              419.412037377679,
+              431.5984107129728,
+              433.48384960635326,
+              417.4576190125836,
+              445.47402692958616,
+              432.51048487969837,
+              427.1285409462165,
+              457.91332499447753,
+              425.35810462805955,
+              432.139504083583
+            ]
+          },
+          {
+            "case": "Complete on exit signal",
+            "iterations": 16770,
+            "samples": [
+              437.3484197972579,
+              479.57418008348293,
+              494.0493738819327,
+              451.6696481812727,
+              440.61818723912,
+              429.8921884317236,
+              476.14293381037544,
+              460.5719737626716,
+              421.09916517590807,
+              408.58676207512593,
+              452.9691115086433,
+              435.4725700655849
+            ]
+          }
+        ],
+        "checksum": 95616
+      },
+      "upstream": {
+        "pid": 84555,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Open and cancel route",
+            "iterations": 29160,
+            "samples": [
+              385.1080246913579,
+              403.5922496570639,
+              348.326783264747,
+              376.7161179698224,
+              353.11213991769654,
+              383.5533950617283,
+              373.9726337448553,
+              361.296879286694,
+              369.8816872427986,
+              370.03031550068516,
+              365.5692729766812,
+              413.02866941015174
+            ]
+          },
+          {
+            "case": "Route to one of eight jobs",
+            "iterations": 123876,
+            "samples": [
+              115.6771691045891,
+              115.71383480254431,
+              118.59103458296963,
+              117.41849914430581,
+              115.05187445510018,
+              110.47909199522084,
+              118.42386741580327,
+              115.73670444638178,
+              119.27855274629482,
+              121.34681455649223,
+              120.13188995447112,
+              124.34645936258852
+            ]
+          },
+          {
+            "case": "Decode four Sass packets",
+            "iterations": 27182,
+            "samples": [
+              865.6525274078394,
+              842.4784784048236,
+              751.2937605768466,
+              1138.751416378489,
+              869.8265396218143,
+              840.1209256125352,
+              704.2681553969538,
+              687.5613273489818,
+              697.5372673092495,
+              739.3694724449954,
+              734.7800750496579,
+              696.9731807813981
+            ]
+          },
+          {
+            "case": "Complete on exit signal",
+            "iterations": 16770,
+            "samples": [
+              390.22063208110296,
+              361.46392367321687,
+              355.4785330948175,
+              365.352355396538,
+              347.96511627906295,
+              357.41651759094316,
+              380.05617173524405,
+              343.9500298151415,
+              2987.8081097197387,
+              486.41669648181767,
+              377.8747167561244,
+              391.87286821705095
+            ]
+          }
+        ],
+        "checksum": 7616
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 84614,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Open and cancel route",
+            "iterations": 23976,
+            "samples": [
+              306.30630630630606,
+              547.4884467801128,
+              436.58762929596253,
+              357.70841675008313,
+              367.4368952285615,
+              530.925008341676,
+              385.536578244912,
+              433.9878211544867,
+              425.2047464130817,
+              390.2982565899241,
+              366.75738238238347,
+              417.4191691691687
+            ]
+          },
+          {
+            "case": "Route to one of eight jobs",
+            "iterations": 78905,
+            "samples": [
+              141.30336480577904,
+              148.88473480768008,
+              148.3630061466323,
+              174.2871174196816,
+              144.49654647994495,
+              698.7500792091766,
+              172.00694506051497,
+              149.6514796274006,
+              145.99043153158823,
+              145.5510804131545,
+              548.7828274507315,
+              254.81538559026725
+            ]
+          },
+          {
+            "case": "Decode four Sass packets",
+            "iterations": 15471,
+            "samples": [
+              857.5291189968268,
+              709.9977377027988,
+              779.4152284920286,
+              857.1224872341793,
+              768.3838148794572,
+              749.2647534096097,
+              717.0916553551856,
+              935.6914872988182,
+              907.6147631051774,
+              736.7251632085763,
+              730.2183439984458,
+              713.7547669833895
+            ]
+          },
+          {
+            "case": "Complete on exit signal",
+            "iterations": 28482,
+            "samples": [
+              385.4949441752708,
+              378.4290780141841,
+              672.3515202584115,
+              467.6272031458488,
+              315.30587739625076,
+              311.9484937855518,
+              491.05722912716976,
+              369.6106312758969,
+              373.4654167544437,
+              367.88585773471283,
+              360.4235306509412,
+              335.22340425531405
+            ]
+          }
+        ],
+        "checksum": 81664
+      },
+      "vpm": {
+        "pid": 84635,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Open and cancel route",
+            "iterations": 23976,
+            "samples": [
+              375.0538455121786,
+              391.7111695028367,
+              360.551509843177,
+              341.4421504838174,
+              354.4829829829822,
+              370.81873540206743,
+              368.0051718385044,
+              368.6307974641294,
+              369.2772355689023,
+              361.39960794127467,
+              402.5084250917573,
+              370.64844010677297
+            ]
+          },
+          {
+            "case": "Route to one of eight jobs",
+            "iterations": 78905,
+            "samples": [
+              117.63354667004643,
+              118.25296242316668,
+              111.97009061529735,
+              118.2112413661996,
+              115.93001710918229,
+              115.25515493314722,
+              117.28925923579048,
+              119.86936189088179,
+              118.21917495722693,
+              112.99242126608071,
+              118.82010012039781,
+              113.56536341169745
+            ]
+          },
+          {
+            "case": "Decode four Sass packets",
+            "iterations": 15471,
+            "samples": [
+              687.1592657229644,
+              708.618835240125,
+              702.23049576627,
+              711.802210587551,
+              681.7944541400045,
+              737.5654450261802,
+              726.2674681662469,
+              750.5224613793514,
+              662.0316721608183,
+              730.716566479215,
+              697.5658974856207,
+              697.6951716114014
+            ]
+          },
+          {
+            "case": "Complete on exit signal",
+            "iterations": 28482,
+            "samples": [
+              359.0367249490952,
+              353.79218453760046,
+              372.8831542728696,
+              341.2082016712316,
+              334.1715820518223,
+              384.5381644547383,
+              359.96566252369735,
+              350.2475247524694,
+              380.6834140860894,
+              334.0925847903939,
+              349.91106663858017,
+              370.79120146056795
+            ]
+          }
+        ],
+        "checksum": 7936
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 84639,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Open and cancel route",
+            "iterations": 34463,
+            "samples": [
+              411.21637698401196,
+              398.9810231262519,
+              406.2871775527389,
+              414.0636334619725,
+              405.231697762817,
+              415.1384673417868,
+              358.3045585120276,
+              382.26747526332565,
+              392.5187882656764,
+              397.4443606186353,
+              392.5042799524133,
+              389.9193627948816
+            ]
+          },
+          {
+            "case": "Route to one of eight jobs",
+            "iterations": 104964,
+            "samples": [
+              116.49589383026598,
+              116.17316413246517,
+              116.61577302694246,
+              113.83506726115714,
+              111.71449258793491,
+              114.5229983613432,
+              118.09604245264973,
+              110.7959205060785,
+              112.00110514081113,
+              114.24790404329158,
+              117.53989939407877,
+              113.03161083800131
+            ]
+          },
+          {
+            "case": "Decode four Sass packets",
+            "iterations": 17665,
+            "samples": [
+              681.491197282763,
+              695.6269459382931,
+              815.9566940277363,
+              703.2927823379576,
+              695.843928672519,
+              743.6762524766525,
+              732.0336824228766,
+              699.641437871495,
+              670.070308519675,
+              692.3106142088784,
+              721.8369657514747,
+              681.2718369657458
+            ]
+          },
+          {
+            "case": "Complete on exit signal",
+            "iterations": 26663,
+            "samples": [
+              361.3778269512043,
+              374.0076885571814,
+              366.59104376851286,
+              349.40899373663785,
+              382.4103814274403,
+              390.10989010988794,
+              382.158796834563,
+              378.1722986910705,
+              359.1931140531836,
+              361.9966620410359,
+              363.14679518433866,
+              389.17694933053684
+            ]
+          }
+        ],
+        "checksum": 108096
+      },
+      "upstream": {
+        "pid": 84672,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Open and cancel route",
+            "iterations": 34463,
+            "samples": [
+              370.7514725937963,
+              358.3081855903434,
+              337.6556016597505,
+              340.4351333313989,
+              340.03133795664934,
+              333.9656443141919,
+              360.46751588660345,
+              371.1057365870631,
+              376.2513420189782,
+              363.31233496793607,
+              380.6884774976059,
+              385.0651423265539
+            ]
+          },
+          {
+            "case": "Route to one of eight jobs",
+            "iterations": 104964,
+            "samples": [
+              116.32718836934633,
+              113.93827407492013,
+              112.05667657482495,
+              118.29492016310327,
+              116.92143020464096,
+              118.72960253039082,
+              112.27937197515256,
+              109.8265500552569,
+              115.04935978049647,
+              113.59728097252406,
+              113.8894382836021,
+              115.77461796425406
+            ]
+          },
+          {
+            "case": "Decode four Sass packets",
+            "iterations": 17665,
+            "samples": [
+              680.7128219643325,
+              675.337333710729,
+              675.3065949617909,
+              679.7268610246264,
+              673.8748938579109,
+              671.025530710443,
+              698.1672799320688,
+              675.5236343051242,
+              670.6151712425685,
+              661.2699122558729,
+              697.2591565241953,
+              680.1372771016147
+            ]
+          },
+          {
+            "case": "Complete on exit signal",
+            "iterations": 26663,
+            "samples": [
+              350.4888422157978,
+              359.21344184825523,
+              338.6543899786218,
+              337.8433409593784,
+              372.1464576379304,
+              382.1838127742555,
+              353.7032967032967,
+              366.8551175786644,
+              362.784270337175,
+              383.49180512320555,
+              379.5240595581879,
+              361.3746765180192
+            ]
+          }
+        ],
+        "checksum": 7424
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Open and cancel route",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 393.77721612624856,
+          "vpmNs": 477.1054432252505,
+          "changePct": 21.161261669412124
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 371.21102072438464,
+          "vpmNs": 543.198657111499,
+          "changePct": 46.33150062503426
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 365.5271634615379,
+          "vpmNs": 507.8055473372774,
+          "changePct": 38.92416162135939
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 372.0014746227702,
+          "vpmNs": 488.6088134430732,
+          "changePct": 31.345934566132883
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 403.8587128795464,
+          "vpmNs": 368.9540165165158,
+          "changePct": -8.642798892255454
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 361.88992542726976,
+          "vpmNs": 398.2126918724436,
+          "changePct": 10.036965356879968
+        }
+      ]
+    },
+    {
+      "case": "Route to one of eight jobs",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 117.14848858424955,
+          "vpmNs": 81.98834262044511,
+          "changePct": -30.01331591104426
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 100.81822895063536,
+          "vpmNs": 101.51389464953914,
+          "changePct": 0.6900197574829514
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 116.01503502820356,
+          "vpmNs": 84.42733906096313,
+          "changePct": -27.227243399582967
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 117.92118328005455,
+          "vpmNs": 83.36343601666184,
+          "changePct": -29.305800961410366
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 149.26810721754032,
+          "vpmNs": 117.46140295291846,
+          "changePct": -21.308439463406216
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 114.49381692770831,
+          "vpmNs": 114.3854512023174,
+          "changePct": -0.09464766596027907
+        }
+      ]
+    },
+    {
+      "case": "Decode four Sass packets",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 676.2248134328373,
+          "vpmNs": 447.9932780948187,
+          "changePct": -33.750837118710166
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 674.3315483076444,
+          "vpmNs": 461.7416875023341,
+          "changePct": -31.52601436768643
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 676.8104613169398,
+          "vpmNs": 431.18203466799423,
+          "changePct": -36.2920552633009
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 745.331616510921,
+          "vpmNs": 431.86895739827787,
+          "changePct": -42.056804269224244
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 758.8242841445335,
+          "vpmNs": 705.4246655031975,
+          "changePct": -7.037152046542172
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 675.4304840079267,
+          "vpmNs": 697.7426832720071,
+          "changePct": 3.303404242533192
+        }
+      ]
+    },
+    {
+      "case": "Complete on exit signal",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 356.2675067658996,
+          "vpmNs": 770.4092946549397,
+          "changePct": 116.24461395553797
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 364.377058935543,
+          "vpmNs": 549.7863705608002,
+          "changePct": 50.88391463691335
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 361.44328519855173,
+          "vpmNs": 440.7927256317679,
+          "changePct": 21.953496906057367
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 371.61353607633123,
+          "vpmNs": 446.1439177101963,
+          "changePct": 20.05588451400118
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 371.5380240151703,
+          "vpmNs": 356.41445474334785,
+          "changePct": -4.070530684419249
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 362.0794734275971,
+          "vpmNs": 370.29936616284715,
+          "changePct": 2.27019020366912
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Open and cancel route",
+      "upstream_ns": 372,
+      "vpm_ns": 498,
+      "change_pct": 35.1,
+      "upstream_first_pct": 30,
+      "vpm_first_pct": 38.8,
+      "process_range_pct": "21.2, 46.3, 38.9, 31.3",
+      "control_max_abs_pct": 10,
+      "evidence": "higher time in every pair, beyond control spread"
+    },
+    {
+      "case": "Route to one of eight jobs",
+      "upstream_ns": 117,
+      "vpm_ns": 84,
+      "change_pct": -28.3,
+      "upstream_first_pct": -28.6,
+      "vpm_first_pct": -14.3,
+      "process_range_pct": "-30.0, 0.7, -27.2, -29.3",
+      "control_max_abs_pct": 21.3,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Decode four Sass packets",
+      "upstream_ns": 677,
+      "vpm_ns": 440,
+      "change_pct": -35,
+      "upstream_first_pct": -35,
+      "vpm_first_pct": -36.8,
+      "process_range_pct": "-33.8, -31.5, -36.3, -42.1",
+      "control_max_abs_pct": 7,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Complete on exit signal",
+      "upstream_ns": 363,
+      "vpm_ns": 498,
+      "change_pct": 36.4,
+      "upstream_first_pct": 69.1,
+      "vpm_first_pct": 35.5,
+      "process_range_pct": "116.2, 50.9, 22.0, 20.1",
+      "control_max_abs_pct": 4.1,
+      "evidence": "higher time in every pair, beyond control spread"
+    }
+  ]
+}

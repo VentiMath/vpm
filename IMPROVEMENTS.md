@@ -382,6 +382,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vimmutable](packages/vimmutable) | immutable 5.2.1 | Preserves Sass value equality and iteration order with private snapshots, including colliding map keys. | [Caller checks](scripts/sass-helpers-conformance#values), [measurements](packages/vimmutable/bench/results) |
 | [vcolorjs-io](packages/vcolorjs-io) | colorjs.io 0.7.1 | Keeps explicitly supplied hues and suppresses spurious hue from rounding when converting neutral Lab gray to HSL or HWB. | [Caller checks](scripts/sass-helpers-conformance#color-values), [measurements](packages/vcolorjs-io/bench/results) |
 | [vbufbuild-protobuf](packages/vbufbuild-protobuf) | @bufbuild/protobuf 2.17.0 | Links generated Sass descriptors and preserves unknown fields, nullable channels and nested values across binary round trips. | [Caller checks](scripts/sass-helpers-conformance#protocol), [measurements](packages/vbufbuild-protobuf/bench/results) |
+| [vrxjs](packages/vrxjs) | rxjs 7.8.2 | Routes compiler packets, handles callbacks and detaches subscriptions on exit without tslib. | [Caller checks](scripts/sass-helpers-conformance#streams), [measurements](packages/vrxjs/bench/results) |
 | [vxmlbuilder](packages/vxmlbuilder) | xmlbuilder 15.1.1 and 11.0.1 | One iterative XML writer serves plist and the older xml2js builder. Validates XML characters and keeps formatting separate from text values. | [Caller checks](scripts/plist-conformance#xml-writer), [measurements](packages/vxmlbuilder/bench/results) |
 | [vplist](packages/vplist) | plist 6.0.2 and 3.1.0 | The installed 3.1.0 encoder includes neighboring bytes of a typed array view and its reader rounds large integers. VPM preserves only the selected bytes and exact 64-bit integers, while retaining Buffer output for native-run. | [Caller checks](scripts/plist-conformance#apple-property-lists), [measurements](packages/vplist/bench/results) |
 | [vsax](packages/vsax) | sax 2.0.1, 1.5.0 and 1.1.4 | One strict parser over vsaxes serves xml2js and elementtree. Rejects duplicate attributes that both installed SAX versions silently discard. | [Caller checks](scripts/sax-conformance), [measurements](packages/vsax/bench/results) |
@@ -730,9 +731,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 394 Node runtime packages' public declarations compile
+recorded by the tests. All 395 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **505 packages**, including eight declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **506 packages**, including eight declaration-only packages and
 browser packages `vtesting-library-react`, `vtesting-library-dom`, `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

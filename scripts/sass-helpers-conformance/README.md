@@ -126,3 +126,18 @@ callback, four concurrent asynchronous requests, an invalid stylesheet and
 a successful retry on the same connection. A separate application check
 compared all 16 editor stylesheets and their maps in both modes on Node and
 Bun. No application sources are required for the public checks.
+
+## Streams
+
+Use the two controls described [above](#protocol). Run `node streams.cjs` and
+`bun streams.cjs`. The original Sass packet transformer reads 240 packets
+split and combined across simulated pipe reads. Eight routes share 4,096
+events with independent cancellation. The checks compare upstream with
+[vrxjs](../../packages/vrxjs) in isolation and run the compiler with vrxjs
+and vbufbuild-protobuf together. The asynchronous compiler stays open across
+multiple requests, a failed parse and a recovery. The separate 16-stylesheet
+application comparison also passed with the pair installed together.
+
+The [stream benchmarks](../../packages/vrxjs/bench/results) measure setup,
+eight-way routing, the real packet decoder and teardown. They exclude
+compiler startup and stylesheet compilation.

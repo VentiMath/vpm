@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "rxjs",
+    "version": "7.8.2",
+    "npmIntegrity": "sha512-dhKf903U/PQZY6boNNtAGdWbG85WAbjT/1xYoZIC7FAY0yWapOBQVsVrDl58W86//e1VpMNBtRV4MaXfdMySFA==",
+    "repository": "https://github.com/ReactiveX/rxjs",
+    "checked": "2026-12-29"
+  },
+  "caller": {
+    "revision": "48e98812ea7b0919cd46f95acecb57d0dddedfbd",
+    "scope": "Editor stylesheet builds through Sass Embedded 1.109.0 and 2.3.0."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Observable streams, subscriptions and packet routing for Sass Embedded. See README for limits."
+  },
+  "changes": [
+    "Run synchronous packet filters and decoders without a scheduler or tslib.",
+    "Tie active inner streams and exit notifications to a single teardown tree."
+  ],
+  "references": [
+    "https://github.com/ReactiveX/rxjs",
+    "https://rxjs.dev/guide/observable"
+  ]
+}

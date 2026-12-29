@@ -528,6 +528,11 @@ jobs:
           node --test packages/vbufbuild-protobuf/test/protocol.test.cjs
           node scripts/sass-helpers-conformance/protocol.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbufbuild-protobuf scripts/sass-helpers-conformance/protocol.cjs
+      - name: Sass reactive streams on node
+        run: |
+          node --test packages/vrxjs/test/streams.test.cjs
+          node scripts/sass-helpers-conformance/streams.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vrxjs scripts/sass-helpers-conformance/streams.cjs vbufbuild-protobuf
       - name: Astryx CLI truncated width on node
         run: |
           npm --prefix scripts/cli-width-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3016,6 +3021,10 @@ jobs:
           npm --prefix scripts/sass-helpers-conformance/application ci --ignore-scripts --no-audit --no-fund
           bun test packages/vbufbuild-protobuf/test/protocol.test.cjs
           bun scripts/sass-helpers-conformance/protocol.cjs
+      - name: Sass reactive streams on bun
+        run: |
+          bun test packages/vrxjs/test/streams.test.cjs
+          bun scripts/sass-helpers-conformance/streams.cjs
       - name: Astryx CLI truncated width on bun
         run: |
           npm --prefix scripts/cli-width-conformance ci --ignore-scripts --no-audit --no-fund
@@ -4710,6 +4719,8 @@ jobs:
         run: node --test packages/vcolorjs-io/test/color-values.test.cjs
       - name: Windows Sass protobuf messages
         run: node --test packages/vbufbuild-protobuf/test/protocol.test.cjs
+      - name: Windows Sass reactive streams
+        run: node --test packages/vrxjs/test/streams.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund
