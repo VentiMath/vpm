@@ -31,3 +31,11 @@ After installing the locked controls here, run `node scripts/pirates-conformance
 Separate checks cover intentional changes. The control changes a copy's prototype when the source has an enumerable `__proto__` key, wraps primitive symbols and consults the source constructor on five built-in inputs. VPM preserves the key as data, keeps the primitive and copies those built-ins even with a throwing constructor getter.
 
 The worker check binds just this package into the unchanged clone-deep 4.0.1 and compares Babel Register's synchronous and asynchronous results. The [benchmarks](../../packages/vshallow-clone/bench/results) time individual operations on a worker record, plugin list, ignore pattern and numeric subview.
+
+## clone-deep
+
+Run `node scripts/pirates-conformance/deep.cjs` and repeat with Bun. Install the controls in this directory and in [the Babel fixture](../babel-plugin-utils-conformance). The fixture swaps the entire copy operation between clone-deep 4.0.1 and [vclone-deep](../../packages/vclone-deep). Both run the same 256 combinations used for the classifiers. Additional cases exercise duplicate inputs, the custom handler, an own `__proto__` field, a cycle and a sparse array.
+
+The worker runs six JavaScript checks followed by ten TypeScript and TSX calls through the same Babel Register code with both synchronous and asynchronous entry points. The latter compare generated code, full source maps and ignored paths while holding the preset and CommonJS plugin fixed.
+
+The [benchmarks](../../packages/vclone-deep/bench/results) compare copying a representative jscodeshift worker configuration, nested plugin settings, ignore expressions and callbacks. They exclude parsing, generation, disk I/O and cache access.

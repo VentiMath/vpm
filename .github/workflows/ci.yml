@@ -1419,6 +1419,11 @@ jobs:
           node --test packages/vshallow-clone/test/shallow.test.cjs
           node scripts/pirates-conformance/shallow.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vshallow-clone scripts/pirates-conformance/shallow.cjs
+      - name: Deep copies for Babel on node
+        run: |
+          node --test packages/vclone-deep/test/deep.test.cjs
+          node scripts/pirates-conformance/deep.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vclone-deep scripts/pirates-conformance/deep.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3401,6 +3406,10 @@ jobs:
         run: |
           bun test packages/vshallow-clone/test/shallow.test.cjs
           bun scripts/pirates-conformance/shallow.cjs
+      - name: Deep copies for Babel on bun
+        run: |
+          bun test packages/vclone-deep/test/deep.test.cjs
+          bun scripts/pirates-conformance/deep.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -4279,6 +4288,8 @@ jobs:
         run: node --test packages/vis-plain-object/test/plain.test.cjs
       - name: Windows Shallow copies for Babel
         run: node --test packages/vshallow-clone/test/shallow.test.cjs
+      - name: Windows Deep copies for Babel
+        run: node --test packages/vclone-deep/test/deep.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

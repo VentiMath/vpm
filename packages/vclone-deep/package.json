@@ -1,0 +1,46 @@
+{
+  "name": "vclone-deep",
+  "version": "4.0.1",
+  "description": "Copy nested Babel Register options while retaining callbacks and plugin instances",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "index.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vclone-deep"
+  },
+  "dependencies": {
+    "vis-plain-object": "2.0.4",
+    "vkind-of": "6.0.3",
+    "vshallow-clone": "3.0.1"
+  }
+}
