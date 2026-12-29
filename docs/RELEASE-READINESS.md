@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 28, 2026 the workspace has **480 package folders**. GitHub has
+As of December 28, 2026 the workspace has **481 package folders**. GitHub has
 **36 release families** with 78 published revisions and archives for **122 distinct
-package folders**. The other 358 folders have no published archive. Each family
+package folders**. The other 359 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -186,6 +186,7 @@ entries blurred those boundaries.
 | `vneo-async` | Unpublished. [Caller checks](../scripts/pirates-conformance#neo-async) | Worker batch iteration. |
 | `vtmp` | Unpublished. [Caller checks](../scripts/pirates-conformance#tmp) | Temporary transforms. |
 | `vwrite-file-atomic` | Unpublished. [Caller checks](../scripts/pirates-conformance#write-file-atomic) | Atomic worker writes. |
+| `vbabel-plugin-syntax-flow` | Unpublished. [Caller checks](../scripts/pirates-conformance#babel-plugin-syntax-flow) | Flow syntax. |
 | `ventities` | Unpublished. [Character references and parse5](../scripts/testing-library-conformance#character-references) | Review normalized attribute output when moving from entities 6 and test both parse5 entry points. |
 | `vcsstools-css-tokenizer` | Unpublished. [CSS tokenization](../scripts/testing-library-conformance#css-tokenization) | Check the complete pinned style stack when adopting the tokenizer with the component parser. |
 | `vcsstools-css-parser-algorithms` | Unpublished. [CSS component values](../scripts/testing-library-conformance#css-component-values) | Pack together with the VPM tokenizer. Verify computed styles in the consuming site before adoption. |

@@ -1476,6 +1476,12 @@ jobs:
           node --test packages/vwrite-file-atomic/test/atomic.test.cjs
           node scripts/pirates-conformance/atomic.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vwrite-file-atomic scripts/pirates-conformance/atomic.cjs vgraceful-fs vneo-async vtmp
+      - name: Flow syntax on node
+        run: |
+          npm --prefix scripts/pirates-conformance/flow-control ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vbabel-plugin-syntax-flow/test/flow.test.cjs
+          node scripts/pirates-conformance/flow.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbabel-plugin-syntax-flow scripts/pirates-conformance/flow.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3504,6 +3510,11 @@ jobs:
         run: |
           bun test packages/vwrite-file-atomic/test/atomic.test.cjs
           bun scripts/pirates-conformance/atomic.cjs
+      - name: Flow syntax on bun
+        run: |
+          npm --prefix scripts/pirates-conformance/flow-control ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vbabel-plugin-syntax-flow/test/flow.test.cjs
+          bun scripts/pirates-conformance/flow.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -4404,6 +4415,8 @@ jobs:
         run: node --test packages/vtmp/test/temp.test.cjs
       - name: Windows Atomic worker writes
         run: node --test packages/vwrite-file-atomic/test/atomic.test.cjs
+      - name: Windows Flow syntax
+        run: node --test packages/vbabel-plugin-syntax-flow/test/flow.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

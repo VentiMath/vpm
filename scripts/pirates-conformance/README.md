@@ -111,3 +111,9 @@ Run `node atomic.cjs` and `bun atomic.cjs` with worker-control installed. The js
 Check byte views and text, a 20-write queue, simulated UUID collisions and a child exiting between creation and rename. On POSIX, the 5.0.1 reference fails to replace a file with a 255-byte basename and observes changes to a submitted buffer. The VPM writer replaces the long name and stores the original bytes.
 
 The [benchmarks](../../packages/vwrite-file-atomic/bench/results) overwrite an existing file with the pinned worker source via the callback. jscodeshift uses the default flush. The separate no-flush comparison helps distinguish file synchronization time from other work.
+
+## Babel plugin syntax Flow
+
+`flow.cjs` checks the JavaScript syntax path of jscodeshift's Babel worker. The app installs the worker transitively. Calling its parser directly need not start a worker. After installing both `flow-control` and `worker-control` with `npm ci --ignore-scripts`, run `node flow.cjs` and `bun flow.cjs` from this directory.
+
+For each plugin version (7.29.7 and 7.29.17), compare 162 ASTs or parser diagnostics and nine inherited transforms. Two additional runs show why explicit `all` must override a preconfigured value in either direction. For `invoke<T>(value)`, Babel parses a call with `all: true` and comparisons with `all: false` in the absence of a pragma.

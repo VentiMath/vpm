@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@babel/plugin-syntax-flow",
+    "version": "7.29.7",
+    "npmIntegrity": "sha512-ajMX6QPcyomotqwpzhkYGxcK2i/us0rs1Qo9QvUpa+Fca0FTmqrzKrctoIYLMxcOhGZldGT/BAVkRGTWBiR8gQ==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Babel Core 7.29.0, preset-flow 7.29.7 and jscodeshift 17.3.0 configure Flow for JavaScript transform modules."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Enable Flow syntax for Babel JavaScript modules. See README for limits."
+  },
+  "changes": [
+    "Apply the requested options to a single effective parser entry.",
+    "Preserve JSX and caller-owned tuples while deferring to TypeScript."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}

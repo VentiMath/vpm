@@ -1,0 +1,1323 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-29T04:48:23.506Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/pirates-conformance/flow-control/package-lock.json": "40a8ae337251cd9171f52c90a49f414a85b3d4adddcc7463c0a53a8478bec619",
+    "../vbabel-helper-plugin-utils/index.cjs": "6994c4acb3f8881c0cb5113c1606f0a2a9883e2c8fa6064edbe5a495fbe5c916",
+    "PROVENANCE.json": "fb1a89918e487cccb6630d5e1709bfc51109c4e00ea1a461d76251b41b7d2e20",
+    "bench/compare.cjs": "e00cb50eb62de0aead36f5a43f0a63903f7442d7088e6f1b66e81c45767ed434",
+    "index.cjs": "f7c3968da936bc848ffc7e2f9c3542e79562d545592dc4bfe6a75ec842ebf193",
+    "package.json": "90f763c8d35b62cb0a0d59b768295b08493dcc9c3926d021adf2f4ddff6672d4"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 82102,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable Flow with JSX",
+            "iterations": 25698,
+            "samples": [
+              19.42271772122314,
+              15.952914623705695,
+              56.61755778659837,
+              15.087127402909664,
+              21.994240796948564,
+              14.61853062495108,
+              20.61607907230192,
+              23.383804187096647,
+              59.79387500972867,
+              14.832516149116953,
+              127.94443147326623,
+              86.33776947622354
+            ]
+          },
+          {
+            "case": "Defer to TypeScript",
+            "iterations": 178732,
+            "samples": [
+              42.40100821341451,
+              34.332827921133244,
+              42.22593044334531,
+              42.27231833135665,
+              26.491249468477818,
+              33.1392363986304,
+              88.11656558422676,
+              24.406888525837708,
+              78.95830069601375,
+              27.382942058501268,
+              57.90489671687234,
+              72.49984334086777
+            ]
+          },
+          {
+            "case": "Configure and parse a transform",
+            "iterations": 1255,
+            "samples": [
+              33536.71952191242,
+              58139.442231075634,
+              17878.98406374512,
+              13006.938645418246,
+              22688.678087649398,
+              11231.008764940249,
+              11574.701195219035,
+              7350.764143426436,
+              49716.69960159362,
+              24664.30916334662,
+              19442.297211155375,
+              93513.04780876504
+            ]
+          }
+        ],
+        "checksum": 189824
+      },
+      "vpm": {
+        "pid": 82145,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable Flow with JSX",
+            "iterations": 25698,
+            "samples": [
+              105.04058681609447,
+              13.541909876254367,
+              14.80823410382097,
+              39.57020001556537,
+              28.327418476146043,
+              117.09568838041916,
+              123.78395205852641,
+              13.169001478714012,
+              20.54794147404474,
+              18.145030741692445,
+              138.37329753288282,
+              13.305198848159202
+            ]
+          },
+          {
+            "case": "Defer to TypeScript",
+            "iterations": 178732,
+            "samples": [
+              23.805194369223198,
+              13.731922655148587,
+              13.65452185394885,
+              44.956275317234706,
+              54.41713291408344,
+              14.197233847324295,
+              13.62538325537679,
+              13.444475527605647,
+              67.12144439719783,
+              13.566636080836252,
+              19.291688114047776,
+              133.7668464516706
+            ]
+          },
+          {
+            "case": "Configure and parse a transform",
+            "iterations": 1255,
+            "samples": [
+              26182.270916334648,
+              24660.591235059732,
+              21461.188047808708,
+              14569.68764940245,
+              13489.408764940163,
+              14663.811155378517,
+              10913.147410358586,
+              11369.356175298733,
+              37115.737051792814,
+              85485.95617529885,
+              40330.84382470124,
+              22521.447808764835
+            ]
+          }
+        ],
+        "checksum": 32512
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 82179,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable Flow with JSX",
+            "iterations": 751901,
+            "samples": [
+              53.01889344474871,
+              37.77220405345917,
+              31.511905157726936,
+              18.774855998329475,
+              32.778528024301075,
+              29.121243355175768,
+              40.85250850843395,
+              85.55137843944888,
+              72.34623707110374,
+              19.883380923818425,
+              116.20983480537994,
+              126.67226137483524
+            ]
+          },
+          {
+            "case": "Defer to TypeScript",
+            "iterations": 518812,
+            "samples": [
+              27.37142741494062,
+              18.456510258050912,
+              45.482353916254716,
+              78.7742804715389,
+              17.631949530851166,
+              26.074394963879374,
+              30.55369767854254,
+              15.732978419928635,
+              16.578741432349606,
+              36.84941173295921,
+              104.4459900696205,
+              34.40849671942823
+            ]
+          },
+          {
+            "case": "Configure and parse a transform",
+            "iterations": 400,
+            "samples": [
+              267674.06249999965,
+              40015.41750000001,
+              58943.125000000124,
+              9650.104999999485,
+              117495.10250000015,
+              22081.249999999953,
+              293608.6474999996,
+              275863.64499999944,
+              15106.042500000283,
+              28103.542500000458,
+              46147.08250000035,
+              62302.60250000015
+            ]
+          }
+        ],
+        "checksum": 58688
+      },
+      "upstream": {
+        "pid": 82214,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable Flow with JSX",
+            "iterations": 751901,
+            "samples": [
+              55.777123584088855,
+              29.212734123242274,
+              34.13198679081417,
+              26.795748376448536,
+              29.865633906591373,
+              34.55979178109886,
+              27.39844341209811,
+              28.396745050212722,
+              25.17773882465904,
+              50.51928378869027,
+              31.507085374271323,
+              73.01953049670102
+            ]
+          },
+          {
+            "case": "Defer to TypeScript",
+            "iterations": 518812,
+            "samples": [
+              31.207998272977584,
+              37.57558807429291,
+              33.97473458593857,
+              51.8203935144137,
+              37.43897982313449,
+              27.386365388618483,
+              36.50326707940438,
+              60.12671063892133,
+              53.05815594088071,
+              58.96203056213032,
+              53.822563857428214,
+              39.52009591142804
+            ]
+          },
+          {
+            "case": "Configure and parse a transform",
+            "iterations": 400,
+            "samples": [
+              14773.542500000189,
+              12754.585000000132,
+              21833.542499999796,
+              17478.12500000009,
+              22440.312499999778,
+              17384.37500000032,
+              8009.792500000116,
+              72249.79250000046,
+              18503.749999999854,
+              15504.792500000236,
+              18548.125000000367,
+              16566.457499999957
+            ]
+          }
+        ],
+        "checksum": 40064
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 82227,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable Flow with JSX",
+            "iterations": 415937,
+            "samples": [
+              57.98474288173448,
+              48.22555338909508,
+              18.456121960777832,
+              92.5723126338845,
+              37.561577835104934,
+              53.583434510514785,
+              45.735392619555306,
+              109.89344540158727,
+              43.75782870963639,
+              73.8823836302132,
+              39.852388703096956,
+              55.52773857579397
+            ]
+          },
+          {
+            "case": "Defer to TypeScript",
+            "iterations": 78607,
+            "samples": [
+              44.20354421362064,
+              92.92641876677644,
+              31.160825371786824,
+              24.938936735914094,
+              64.44400625898432,
+              38.63099978373384,
+              69.59303878789441,
+              25.468469729159825,
+              43.03528947803647,
+              24.71153968476084,
+              23.6985891841683,
+              25.26862747592374
+            ]
+          },
+          {
+            "case": "Configure and parse a transform",
+            "iterations": 1436,
+            "samples": [
+              16255.106545960882,
+              18358.286908077964,
+              24336.873259052954,
+              10452.559192200533,
+              10039.084261838416,
+              12568.158077994414,
+              15779.915041782859,
+              12509.894846796644,
+              30831.185933147575,
+              24502.379526462337,
+              15567.490947075132,
+              10266.016713091894
+            ]
+          }
+        ],
+        "checksum": 166208
+      },
+      "vpm": {
+        "pid": 82230,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable Flow with JSX",
+            "iterations": 415937,
+            "samples": [
+              21.686277008296948,
+              20.330602951889375,
+              21.170172405917278,
+              21.586802809079305,
+              19.356397723693654,
+              18.068440653272006,
+              14.792805160396874,
+              18.618906228587573,
+              21.06508918417935,
+              22.734512678602734,
+              88.27919372404948,
+              13.810586699428129
+            ]
+          },
+          {
+            "case": "Defer to TypeScript",
+            "iterations": 78607,
+            "samples": [
+              13.104214637373142,
+              14.505171295176927,
+              12.780884654038235,
+              14.071049652066767,
+              12.819049194092464,
+              13.675105270522707,
+              12.882656760847823,
+              14.31275840573945,
+              12.875227397051386,
+              14.256045899220402,
+              12.94732021321301,
+              13.035849224623417
+            ]
+          },
+          {
+            "case": "Configure and parse a transform",
+            "iterations": 1436,
+            "samples": [
+              15840.1810584958,
+              14003.366295264625,
+              16109.824512534788,
+              9264.159470752056,
+              8209.639275766012,
+              8547.49860724237,
+              14813.892757660149,
+              8295.554317548751,
+              7124.477715877478,
+              9678.215181058502,
+              12184.86002785511,
+              10439.530640668538
+            ]
+          }
+        ],
+        "checksum": 35968
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 82232,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable Flow with JSX",
+            "iterations": 669994,
+            "samples": [
+              20.68158968587777,
+              17.150340152299822,
+              16.105430794902666,
+              17.72366618208522,
+              17.781627895175202,
+              22.293669794057845,
+              26.039536174950793,
+              17.47092809786358,
+              17.674038871989893,
+              17.34928521747957,
+              23.136028083833637,
+              15.866995823843176
+            ]
+          },
+          {
+            "case": "Defer to TypeScript",
+            "iterations": 426842,
+            "samples": [
+              17.90260330520419,
+              16.76186036050815,
+              16.33625556997661,
+              13.922891842883217,
+              26.891976422188925,
+              19.292267396366718,
+              21.876068896687773,
+              14.024022940572852,
+              19.748525215419466,
+              18.969841299590698,
+              18.61617882026592,
+              17.349023760548473
+            ]
+          },
+          {
+            "case": "Configure and parse a transform",
+            "iterations": 198,
+            "samples": [
+              17359.84848484823,
+              21475.37878787868,
+              47501.262626262745,
+              11190.44444444419,
+              10387.626262626089,
+              8272.939393939601,
+              29248.737373737327,
+              17457.28282828232,
+              6382.994949494833,
+              42845.11616161625,
+              19948.444444444456,
+              10616.161616161491
+            ]
+          }
+        ],
+        "checksum": 142648
+      },
+      "upstream": {
+        "pid": 82243,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable Flow with JSX",
+            "iterations": 669994,
+            "samples": [
+              62.404166305966875,
+              32.881016844926954,
+              24.47944757714244,
+              21.71947211467566,
+              33.637304214664596,
+              23.75145747573862,
+              22.70642274408427,
+              17.400715528795832,
+              23.479190858425564,
+              19.24911566372237,
+              21.313250566423037,
+              28.154356606178553
+            ]
+          },
+          {
+            "case": "Defer to TypeScript",
+            "iterations": 426842,
+            "samples": [
+              44.969314172457274,
+              26.958453010715786,
+              35.46931182966986,
+              29.33218380571713,
+              35.706713491174746,
+              32.33544262279704,
+              32.829185038023454,
+              31.805679853435283,
+              29.554162898683828,
+              39.051824796997685,
+              30.870029191129404,
+              31.378022781263347
+            ]
+          },
+          {
+            "case": "Configure and parse a transform",
+            "iterations": 198,
+            "samples": [
+              29682.449494949386,
+              6944.863636364301,
+              11591.333333333778,
+              6269.782828282605,
+              6440.0252525246915,
+              12785.984848485234,
+              7700.126262626335,
+              18068.813131312618,
+              22811.44949494884,
+              26898.777777777275,
+              22761.363636363694,
+              9663.090909090686
+            ]
+          }
+        ],
+        "checksum": 70016
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 82264,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable Flow with JSX",
+            "iterations": 721132,
+            "samples": [
+              28.024168945491255,
+              28.619991901621294,
+              39.484565932450664,
+              43.03338362463455,
+              25.966524852592823,
+              31.038180249940396,
+              27.93420622022043,
+              28.643392610506805,
+              35.98491676974537,
+              39.592496242019514,
+              27.684367078426718,
+              23.112851738655337
+            ]
+          },
+          {
+            "case": "Defer to TypeScript",
+            "iterations": 366076,
+            "samples": [
+              38.14417224838555,
+              43.18866574153973,
+              36.67715173898332,
+              28.929785071952328,
+              37.76504059266387,
+              42.2907401741715,
+              28.475532403107604,
+              32.927815535571824,
+              29.71502638796294,
+              26.385799670013974,
+              36.19956238595272,
+              31.51132824877916
+            ]
+          },
+          {
+            "case": "Configure and parse a transform",
+            "iterations": 1624,
+            "samples": [
+              11675.466748768406,
+              9303.854064039419,
+              9293.257389162653,
+              14544.28325123159,
+              8019.601600985202,
+              9981.296182265985,
+              9489.019088669951,
+              9976.806650246206,
+              9990.42980295561,
+              10177.314039408806,
+              8554.572044334947,
+              9907.224753694518
+            ]
+          }
+        ],
+        "checksum": 174208
+      },
+      "vpm": {
+        "pid": 82266,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable Flow with JSX",
+            "iterations": 721132,
+            "samples": [
+              28.487561223188,
+              22.853305636138757,
+              19.447144212155322,
+              20.024303456232666,
+              21.597756028022626,
+              20.964781759788796,
+              23.860807730068846,
+              30.42178824403856,
+              27.86735576843076,
+              21.642130705612836,
+              21.25911067599274,
+              25.476206852559603
+            ]
+          },
+          {
+            "case": "Defer to TypeScript",
+            "iterations": 366076,
+            "samples": [
+              48.27344595111422,
+              37.82593232006473,
+              38.99691047760584,
+              27.24582327167051,
+              41.36458822758132,
+              53.13389023044403,
+              44.90073919076921,
+              36.04909363083092,
+              29.97647209868983,
+              26.576675335176464,
+              32.114574569215264,
+              31.179544684710294
+            ]
+          },
+          {
+            "case": "Configure and parse a transform",
+            "iterations": 1624,
+            "samples": [
+              16115.943349753676,
+              26853.37130541864,
+              11709.385467980417,
+              10563.680418719177,
+              18668.950123152605,
+              14000.897783251268,
+              12852.062807881784,
+              13057.701970443324,
+              11004.490147783277,
+              10207.743226601031,
+              10031.173029556707,
+              15840.363300492663
+            ]
+          }
+        ],
+        "checksum": 30976
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 82294,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable Flow with JSX",
+            "iterations": 702753,
+            "samples": [
+              23.823566743934183,
+              22.175643504901444,
+              23.236707634118922,
+              29.599186342854498,
+              24.215478269036183,
+              21.30727296788495,
+              21.521194502193573,
+              22.555044233180134,
+              27.103821684147952,
+              20.433270295537657,
+              25.54352809593126,
+              43.79816379296851
+            ]
+          },
+          {
+            "case": "Defer to TypeScript",
+            "iterations": 198864,
+            "samples": [
+              48.780196516212385,
+              40.479925979563696,
+              34.37462285783242,
+              31.349942674390537,
+              35.863494649610054,
+              34.573044895003385,
+              28.478633639069788,
+              29.204632311529195,
+              33.53946415640798,
+              30.329355740606815,
+              27.882331643736574,
+              28.344959369217225
+            ]
+          },
+          {
+            "case": "Configure and parse a transform",
+            "iterations": 292,
+            "samples": [
+              9398.256849314985,
+              11921.376712328774,
+              6865.010273972689,
+              57105.73630137001,
+              23879.280821917877,
+              11389.26712328791,
+              38950.482876712485,
+              10431.791095891029,
+              9793.092465753183,
+              11176.369863013773,
+              9236.72945205528,
+              32563.64041095828
+            ]
+          }
+        ],
+        "checksum": 189634
+      },
+      "upstream": {
+        "pid": 82298,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Enable Flow with JSX",
+            "iterations": 702753,
+            "samples": [
+              20.062169780847604,
+              28.806529463410335,
+              33.02001841329745,
+              35.59062287887778,
+              24.40615692853677,
+              32.29708731232734,
+              28.17526214758244,
+              27.087100304089724,
+              21.459768937307988,
+              24.077687323995743,
+              22.581961229621175,
+              18.92497506236194
+            ]
+          },
+          {
+            "case": "Defer to TypeScript",
+            "iterations": 198864,
+            "samples": [
+              31.415525183039872,
+              53.71845582910953,
+              34.718450800547345,
+              34.167612036366634,
+              27.05723006677943,
+              30.465338120524436,
+              39.57122455547496,
+              38.84878610507702,
+              85.21862680022576,
+              67.05880903532083,
+              28.92177568589571,
+              59.01940019309701
+            ]
+          },
+          {
+            "case": "Configure and parse a transform",
+            "iterations": 292,
+            "samples": [
+              6460.904109588941,
+              28924.513698630202,
+              17769.547945205548,
+              21582.763698630322,
+              15701.198630136547,
+              8225.458904108838,
+              42271.547945205544,
+              29776.681506849734,
+              7028.54109589032,
+              26260.273972602372,
+              20802.22602739767,
+              6528.681506849402
+            ]
+          }
+        ],
+        "checksum": 55040
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Enable Flow with JSX",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 21.30515993462524,
+          "vpmNs": 24.437679975095392,
+          "changePct": 14.70310502283143
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 30.68635964043135,
+          "vpmNs": 39.31235628094656,
+          "changePct": 28.11019860808084
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 50.90449394980493,
+          "vpmNs": 20.697846068034362,
+          "changePct": -59.33984514521693
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 23.615324167082093,
+          "vpmNs": 17.69885252703756,
+          "changePct": -25.053527100388617
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 28.63169225606405,
+          "vpmNs": 22.247718170875796,
+          "changePct": -22.296880072941406
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 25.746628616313245,
+          "vpmNs": 23.530137189026554,
+          "changePct": -8.60886083501553
+        }
+      ]
+    },
+    {
+      "case": "Defer to TypeScript",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 42.24912438735098,
+          "vpmNs": 16.744460980686036,
+          "changePct": -60.36731832080482
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 38.54784199286047,
+          "vpmNs": 28.96256254674158,
+          "changePct": -24.865930102894474
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 34.895912577760335,
+          "vpmNs": 13.07003193099828,
+          "changePct": -62.54566519252458
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 32.07056123811616,
+          "vpmNs": 18.259391062735055,
+          "changePct": -43.064946923867375
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 34.56368896076227,
+          "vpmNs": 36.937512975447824,
+          "changePct": 6.867970653770161
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 36.78361845281218,
+          "vpmNs": 32.44470341539926,
+          "changePct": -11.795780893549368
+        }
+      ]
+    },
+    {
+      "case": "Configure and parse a transform",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 21065.487649402385,
+          "vpmNs": 21991.31792828677,
+          "changePct": 4.395009953214402
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 17431.250000000204,
+          "vpmNs": 52545.10375000024,
+          "changePct": 201.4419720329846
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 15673.702994428995,
+          "vpmNs": 10058.87291086352,
+          "changePct": -35.82325175844655
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 12188.659090909507,
+          "vpmNs": 17408.565656565275,
+          "changePct": 42.82592963444893
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 9942.015701970362,
+          "vpmNs": 12954.882389162554,
+          "changePct": 30.304384719439593
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 19285.886986301608,
+          "vpmNs": 11282.81849315084,
+          "changePct": -41.49702058730922
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Enable Flow with JSX",
+      "upstream_ns": 27,
+      "vpm_ns": 23,
+      "change_pct": -5.2,
+      "upstream_first_pct": -22.3,
+      "vpm_first_pct": 1.5,
+      "process_range_pct": "14.7, 28.1, -59.3, -25.1",
+      "control_max_abs_pct": 22.3,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Defer to TypeScript",
+      "upstream_ns": 37,
+      "vpm_ns": 18,
+      "change_pct": -51.7,
+      "upstream_first_pct": -61.5,
+      "vpm_first_pct": -34,
+      "process_range_pct": "-60.4, -24.9, -62.5, -43.1",
+      "control_max_abs_pct": 11.8,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Configure and parse a transform",
+      "upstream_ns": 16552,
+      "vpm_ns": 19700,
+      "change_pct": 23.6,
+      "upstream_first_pct": -15.7,
+      "vpm_first_pct": 122.1,
+      "process_range_pct": "4.4, 201.4, -35.8, 42.8",
+      "control_max_abs_pct": 41.5,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}
