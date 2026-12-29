@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "json5",
+    "version": "2.2.3",
+    "npmIntegrity": "sha512-XmOWe7eyHYH14cLdVPoyg+GOH3rYX++KpzrylJwSW98t3Nk+U8XOl8FWKOgwtzdb8lXGf6zYwDUzeHMWfxasyg==",
+    "repository": "https://github.com/json5/json5",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "The Astryx CLI installs jscodeshift 17.3.0. Babel Core 7.29.0 reads configuration via JSON5. The worker disables external config files."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Parse JSON5 configuration files for Babel Core. See README for limits."
+  },
+  "changes": [
+    "Parse configuration data without evaluation or runtime dependencies.",
+    "Use an explicit stack for nested containers and preserve own prototype-named keys."
+  ],
+  "references": [
+    "https://github.com/json5/json5"
+  ]
+}

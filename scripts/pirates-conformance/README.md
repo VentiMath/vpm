@@ -69,3 +69,9 @@ Run `node scripts/pirates-conformance/support.cjs` and repeat with Bun after ins
 The original input throws on line 6, column 11. On Bun 1.4.4, the CommonJS loader rewrites the module before Babel receives it. Both implementations point to line 4 of the intermediate module in that case. The direct-input path checks the original coordinates and source excerpt on both runtimes.
 
 A separate regression queries a filename before a map exists, supplies a map, then replaces it. The control keeps the miss and also retains the first successful mapping on a second filename. [VPM](../../packages/vsource-map-support) observes both changes. The [measurements](../../packages/vsource-map-support/bench/results) use a single Babel-style provider per worker and time cached hits, misses and a formatted error stack separately.
+
+## json5
+
+With the locked controls installed in this directory, run `node scripts/pirates-conformance/json.cjs` and repeat with Bun. The checks compare [vjson5](../../packages/vjson5) with JSON5 2.2.3 on 576 combinations of keys, values and separators. Babel Core 7.29.0's real configuration reader also loads 13 temporary files with each parser. The checks cover valid options, schema removal, invalid syntax, missing content and rejected top-level values.
+
+The [benchmarks](../../packages/vjson5/bench/results) time parsing a commented configuration, strict JSON options and 64 overrides. These measure a parser available to the build tools. The jscodeshift worker disables external configuration.
