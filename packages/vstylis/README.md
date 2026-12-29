@@ -38,7 +38,7 @@ cursor; stylis keeps one cursor in module state.
 | `mask-composite: subtract` is looked up as "substract", and only the first layer's keyword is converted for `-webkit-mask-composite`. | Every layer's keyword is converted (`subtract` to `source-out`). |
 | A declaration's property ends at its last colon: `--x: a:b` has property `--x:a` and value `b`, and `transform :a:b` keeps the space before its colon. | The property ends at the first colon. Output differs only by that space. |
 | A comment at the end of the input loses its last character (`/* ope*` plus a NUL for an unterminated `/* open`). | The comment keeps its text. |
-| `namespace` switches on a variable that one of its case labels assigns. JavaScriptCore (Safari, Bun) compares that label with the assigned value, so `a:not([href])` is scoped `a.scope:not.scope([href])` there; stylis fails its own namespace test under Bun. | The same scoping on every engine (V8's result, which follows the specification). |
+| Older Bun runs scoped `a:not([href])` as `a.scope:not.scope([href])` with the original. | Both libraries produce `a.scope:not([href])` on Node 24 and Bun 1.5.0. |
 
 Otherwise the element trees and output are identical: the
 [conformance fixture](../../scripts/stylis-conformance/README.md) runs stylis's

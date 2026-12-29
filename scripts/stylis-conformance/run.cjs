@@ -47,11 +47,8 @@ try {
   for (const failure of report.failures) console.log('FAIL', failure.fullTitle, '\n ', (failure.err.message || '').split('\n')[0].slice(0, 300));
   console.log(`${upstream ? 'Upstream' : 'VPM'} stylis suite: ${report.stats.passes} passed, ${report.stats.failures} failed, ${report.stats.pending} pending of ${report.stats.tests}.`);
   if (process.env.OUTPUT) fs.writeFileSync(process.env.OUTPUT, JSON.stringify(report.tests.map(test => [test.fullTitle, Object.keys(test.err).length ? 'failed' : 'passed'])));
-  // The original's namespace plugin switches on a variable that one case label
-  // assigns; JavaScriptCore compares the label with the assigned value, and
-  // the original fails its own namespace test under Bun (see regressions.cjs).
-  const expected = upstream && typeof Bun !== 'undefined' ? ['Middleware namespace'] : [];
-  assert.deepEqual(report.failures.map(failure => failure.fullTitle), expected);
+  assert.deepEqual(report.failures.map(failure => failure.fullTitle), []);
+  assert.equal(report.stats.passes, 113);
 } finally {
   fs.rmSync(temporary, {recursive: true, force: true});
 }

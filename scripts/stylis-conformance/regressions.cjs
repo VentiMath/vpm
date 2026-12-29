@@ -2,7 +2,6 @@
 // Defects in stylis 4.4.0, reproduced with the pinned original and checked
 // in vstylis.
 const assert = require('node:assert/strict'), path = require('node:path'), {pathToFileURL} = require('node:url');
-const bun = typeof Bun !== 'undefined';
 
 (async () => {
   const upstream = await import(pathToFileURL(path.join(__dirname, 'node_modules/stylis/index.js')).href);
@@ -58,13 +57,11 @@ const bun = typeof Bun !== 'undefined';
   assert.equal(vpm.compile('/* open').at(-1).value, '/* open*/');
   found.push('a comment at the end of the input truncated');
 
-  // 6. namespace switches on a variable that one case label assigns;
-  // JavaScriptCore (Bun, Safari) compares the label with the assigned value,
-  // so the result depends on the engine.
+  // Older Bun versions emitted a second .scope on the upstream path.
+  // Keep this as a parity check now that both engines agree.
   const scoped = library => library.serialize(library.compile('.scope{a:not([href]){color:red;}}'), library.middleware([library.namespace, library.stringify]));
-  assert.equal(scoped(upstream), bun ? 'a.scope:not.scope([href]){color:red;}' : 'a.scope:not([href]){color:red;}');
-  assert.equal(scoped(vpm), 'a.scope:not([href]){color:red;}');
-  found.push(bun ? 'namespace scoping a:not(...) as a.scope:not.scope(...) on JavaScriptCore' : 'namespace output that differs on JavaScriptCore (reproduced under Bun)');
+  for (const lib of [upstream, vpm]) assert.equal(scoped(lib), 'a.scope:not([href]){color:red;}');
+  console.log('Namespace selector matches on both implementations.');
 
   console.log(`Reproduced in stylis 4.4.0 and fixed (${found.length}):\n- ${found.join('\n- ')}`);
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -20,8 +20,7 @@ node scripts/stylis-conformance/regressions.cjs
 Repeat each with Bun.
 
 `run.cjs` runs the 113 tests with the library under test as their `../index.js`.
-All pass for the original and for vstylis, except that under Bun the original
-fails its own `Middleware namespace` test (pinned by name; see below). Ten
+All 113 must pass for the original and vstylis on Node 24 and Bun 1.5.0. Ten
 `prefix()` calls pass a length other than the length of the property's name
 (`prefix('mask-mode:none;', 10)`); stylis selects properties by a hash of that
 length and the name's first four characters, which happens to match for those
@@ -45,6 +44,6 @@ properties, functions). There are no differences.
 declarations for properties that share a hash with a prefixed one (including
 `-ms-grid-row-span:-97`), a column's IE span written as a row span,
 `mask-composite: subtract` left unconverted, a property split at the last colon,
-a comment at the end of the input truncated, and (under Bun) `namespace` scoping
-`a:not([href])` as `a.scope:not.scope([href])` because JavaScriptCore compares a
-case label that assigns the switched variable with the assigned value.
+and a comment at the end of the input truncated. A separate comparison
+requires both libraries to scope `a:not([href])` as `a.scope:not([href])`.
+Earlier Bun runs produced a second `.scope` in the upstream result.

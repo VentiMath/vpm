@@ -628,7 +628,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vemotion-memoize](packages/vemotion-memoize) | @emotion/memoize 0.9.0 | Caches `undefined` results too. |
 | [vemotion-unitless](packages/vemotion-unitless) | @emotion/unitless 0.10.0 | Adds `gridArea` and `lineClamp`, which were serialized with `px`. |
 | [vemotion-weak-memoize](packages/vemotion-weak-memoize) | @emotion/weak-memoize 0.4.0 | The same behavior, written for VPM. |
-| [vstylis](packages/vstylis) | stylis 4.4.0 | Vendor prefixes chosen by property name (stylis's hash gave more than 50 unprefixed properties, `flex-wrap` and `grid-gap` among them, invented declarations), IE grid spans on the right axis, `mask-composite: subtract` converted, the same `namespace` result on JavaScriptCore, and bundled declarations; otherwise identical trees and output, and all 113 upstream tests pass. |
+| [vstylis](packages/vstylis) | stylis 4.4.0 | Vendor prefixes chosen by property name (stylis's hash gave more than 50 unprefixed properties, `flex-wrap` and `grid-gap` among them, invented declarations), IE grid spans on the right axis, `mask-composite: subtract` converted, bundled declarations; otherwise identical trees and output, and all 113 upstream tests pass. |
 | [vtanstack-query-core](packages/vtanstack-query-core) | @tanstack/query-core 5.105.3, scoped APIs | Independent cache, request and mutation lifecycle; bounded long timers and DOM-independent declarations. The former upstream build is removed. |
 | [vtanstack-react-query](packages/vtanstack-react-query) | @tanstack/react-query 5.105.3, scoped APIs | Independently written provider, query and mutation hooks on the VPM core; mounted application comparisons. |
 | [vfullcalendar-react](packages/vfullcalendar-react) | @fullcalendar/react 7.1.3 | Independent app-used month/week/day renderer, event model, styles and declarations; two VPM dependencies; preserved allDay/timezone/feed fixes; 84% smaller gzipped app-shaped JS entry with narrower supported scope. Release r5 retains the hour-label, exact-instant and drag fixes; repeated-hour events stay visible and timed default hours/minutes use elapsed time. Rendered-node, trusted-click and midnight-boundary comparisons cover the DST corrections. |
@@ -1406,12 +1406,11 @@ beside `grid-row-end: 3` gains `-ms-grid-row-span: -97`. vstylis selects
 properties by name. IE grid spans now pair lines of the same axis,
 `mask-composite: subtract` is converted for `-webkit-`, a declaration's property
 ends at its first colon, and a comment at the end of the input keeps its text.
-stylis's `namespace` assigns its switched variable in a case label, which
-JavaScriptCore (Safari, Bun) evaluates differently from V8, scoping
-`a:not([href])` as `a.scope:not.scope([href])`; stylis fails its own namespace
-test under Bun. vstylis gives one result everywhere. The selected-library
+The original and vstylis now both scope `a:not([href])` as
+`a.scope:not([href])` on Node 24 and Bun 1.5.0. Earlier Bun versions added
+a second `.scope` with the original. The selected-library
 recording establishes 12.4% lower Node component-style time; Bootstrap and
-both Bun cases remain inconclusive. Six regression cases and eight focused tests cover the changes.
+both Bun cases remain inconclusive. Five regression cases, a namespace comparison and eight focused tests cover the changes.
 
 See the [package contract](packages/vstylis/README.md) and the
 [conformance record](scripts/stylis-conformance/README.md).
