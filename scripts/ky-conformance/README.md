@@ -50,7 +50,7 @@ node scripts/ky-conformance/archives.cjs
 AB/BA harness and identical-source controls. React is unrelated to this package;
 VPM's current React integration baseline remains 19.3.
 
-Performance recordings use Bun 1.4.4 or newer, matching the CI baseline. The
+Use the Bun version pinned in the workspace for new performance recordings. The
 initial Bun 1.4.0 recording exercised a substantially more expensive stream
 reader path. Its numbers remain in repository history, not relabeled as current
 runtime evidence. The benchmark driver rejects older Bun versions. The

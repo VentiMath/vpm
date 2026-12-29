@@ -25,7 +25,7 @@ jobs:
           node-version: 24
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.4
+          bun-version-file: .bun-version
       - name: Install verified current ICU timezone resources
         run: node scripts/time-zone-conformance/install-data.cjs
       - run: node scripts/check-bun.cjs
@@ -2654,7 +2654,7 @@ jobs:
           node-version: 24
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.4
+          bun-version-file: .bun-version
       - name: Install verified current ICU timezone resources
         run: node scripts/time-zone-conformance/install-data.cjs
       - run: node scripts/check-bun.cjs

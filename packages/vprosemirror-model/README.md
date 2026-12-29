@@ -31,7 +31,7 @@ The public exports match the model's core and DOM API: `Schema`, `NodeType`,
 `MarkType`, `Node`, `Mark`, `Fragment`, `Slice`, `ResolvedPos`, `NodeRange`,
 `ContentMatch`, `ReplaceError`, `DOMParser` and `DOMSerializer`. CommonJS and ESM
 share class identity. Types include browser DOM APIs; core operations do not
-require a DOM at runtime. The development baseline is Node 24 and Bun 1.4.4.
+require a DOM at runtime. The development baseline is Node 24 and Bun 1.5.0.
 
 Deliberate differences:
 

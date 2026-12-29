@@ -87,7 +87,7 @@ Benchmarks measure client overhead with a deterministic Fetch fixture, not serve
 latency. A smaller dependency-free implementation does not by itself establish an
 application speedup; upstream Ky also has no runtime dependencies.
 
-Current measurements use Node 24 and Bun 1.4.4, matching CI. GET/POST JSON use
+These measurements were recorded on Node 24 and Bun 1.4.4. GET/POST JSON use
 about 45%/21% less time than Ky on Node and 27%/24% less on Bun in this fixture.
 These are client-overhead measurements, not network or application latency.
 Zero-delay retries avoid a timer turn, so their large improvement must not be
