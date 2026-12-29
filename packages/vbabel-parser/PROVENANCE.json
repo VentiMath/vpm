@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "@babel/parser",
+    "version": "8.1.9",
+    "npmIntegrity": "sha512-TzWdWYNtpmAFzJ/CVivK0FpOSUuh0DpYrPYFPp7jFv3TzNEmPJwLDtPXLx/4owCcQPQTdvIFJDRIl6Xpf5fmXw==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Firestore collection and write analysis, CLI capability generation."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "JavaScript and TypeScript syntax trees for application source analysis. See README for limits."
+  },
+  "changes": [
+    "Parse generic arrows in TypeScript modules when callers enable JSX too.",
+    "Preserve offsets for the original write payload."
+  ],
+  "references": [
+    "https://github.com/babel/babel",
+    "https://babeljs.io/docs/babel-parser"
+  ]
+}
