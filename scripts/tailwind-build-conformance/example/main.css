@@ -1,0 +1,11 @@
+@layer base, app, theme, utilities;
+@import "tailwindcss/preflight.css" layer(base);
+@import "./colors.css";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@plugin "@tailwindcss/typography";
+@plugin "@tailwindcss/aspect-ratio";
+@plugin "./icons.mjs";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme inline { --color-hint: var(--hint); }
+@layer app { .inline-row { @apply inline-flex; } }

@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "@tailwindcss/node",
+    "version": "4.3.5",
+    "repository": "https://github.com/tailwindlabs/tailwindcss",
+    "checked": "2026-12-29",
+    "npmIntegrity": "sha512-yT53FzV4ke0cr/BguDxhWMpm5MJu1O2muzk+tKw6lKHjODAsYArBbWwFbJiaksfzFv1tpkO9QHGzmfs1hJT66g=="
+  },
+  "caller": {
+    "revision": "40237b099581198a7d900bc1276b47f73ca73070",
+    "scope": "Stylesheet and plugin loading, source maps and CSS optimization for Tailwind builds"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Stylesheet and plugin loading, source maps and CSS optimization for Tailwind builds. See README for peer engines and limits."
+  },
+  "changes": [
+    "Resolve imports from their declaring stylesheet and version local plugin loads by file metadata.",
+    "Compose optimized maps using VPM editors and source map tools."
+  ],
+  "references": [
+    "https://github.com/tailwindlabs/tailwindcss",
+    "https://www.npmjs.com/package/@tailwindcss/node"
+  ]
+}

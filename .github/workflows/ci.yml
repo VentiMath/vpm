@@ -461,6 +461,12 @@ jobs:
           node --test packages/vmagic-string/test/*.test.cjs
           node scripts/build-edits-conformance/tailwind/contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vmagic-string scripts/build-edits-conformance/tailwind/contract.cjs
+      - name: Tailwind node integration on node
+        run: |
+          npm --prefix scripts/tailwind-build-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vtailwindcss-node/test/*.test.cjs
+          node scripts/tailwind-build-conformance/node.cjs
+          node scripts/tailwind-build-conformance/archives.cjs
       - name: Vite path filters on node
         run: |
           npm --prefix scripts/vite-files-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3007,6 +3013,11 @@ jobs:
           npm --prefix scripts/build-edits-conformance/tailwind ci --ignore-scripts --no-audit --no-fund
           bun test packages/vmagic-string/test/*.test.cjs
           bun scripts/build-edits-conformance/tailwind/contract.cjs
+      - name: Tailwind node integration on bun
+        run: |
+          npm --prefix scripts/tailwind-build-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vtailwindcss-node/test/*.test.cjs
+          bun scripts/tailwind-build-conformance/node.cjs
       - name: Vite path filters on bun
         run: |
           npm --prefix scripts/vite-files-conformance ci --ignore-scripts --no-audit --no-fund
