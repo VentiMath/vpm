@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vmagic-string": ["vsourcemap-codec"],
     "vestree-walker": ["vestree-types"],
     "vjsdom": ["vacemir-cssom", "vasamuzakjp-dom-selector", "vcssstyle", "vparse5"],
     "vws": [],

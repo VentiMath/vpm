@@ -455,6 +455,12 @@ jobs:
           node --test packages/vestree-walker/test/*.test.cjs
           node scripts/build-edits-conformance/walker.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vestree-walker scripts/build-edits-conformance/walker.cjs
+      - name: Tailwind literal edits and composed source maps on node
+        run: |
+          npm --prefix scripts/build-edits-conformance/tailwind ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vmagic-string/test/*.test.cjs
+          node scripts/build-edits-conformance/tailwind/contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vmagic-string scripts/build-edits-conformance/tailwind/contract.cjs
       - name: Vite path filters on node
         run: |
           npm --prefix scripts/vite-files-conformance ci --ignore-scripts --no-audit --no-fund
@@ -2996,6 +3002,11 @@ jobs:
           npm --prefix scripts/build-edits-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vestree-walker/test/*.test.cjs
           bun scripts/build-edits-conformance/walker.cjs
+      - name: Tailwind literal edits and composed source maps on bun
+        run: |
+          npm --prefix scripts/build-edits-conformance/tailwind ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vmagic-string/test/*.test.cjs
+          bun scripts/build-edits-conformance/tailwind/contract.cjs
       - name: Vite path filters on bun
         run: |
           npm --prefix scripts/vite-files-conformance ci --ignore-scripts --no-audit --no-fund
