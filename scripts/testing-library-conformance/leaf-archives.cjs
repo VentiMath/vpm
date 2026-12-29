@@ -29,6 +29,7 @@ try {
     "vvitejs-plugin-react": [],
     "vimmutable": [],
     "vcolorjs-io": [],
+    "vbufbuild-protobuf": [],
     "vbabel-core": ["vbabel-code-frame", "vbabel-generator", "vbabel-helper-compilation-targets", "vbabel-helpers", "vbabel-parser", "vbabel-template", "vbabel-traverse", "vbabel-types", "vsemver"],
     "vbabel-helpers": ["vbabel-parser"],
     "vbabel-traverse": ["vbabel-helper-globals", "vbabel-types"],

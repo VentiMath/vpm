@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "@bufbuild/protobuf",
+    "version": "2.17.0",
+    "npmIntegrity": "sha512-hcPkSz6D7MiTU/5VBBhK+kxaYDoOdQ6yJRFJ3kS8Nydp+VZXfg1vrpABKPNod8bXMufsVCmiUJVIKFzCzta4uw==",
+    "repository": "https://github.com/bufbuild/protobuf-es",
+    "checked": "2026-12-29"
+  },
+  "caller": {
+    "revision": "48e98812ea7b0919cd46f95acecb57d0dddedfbd",
+    "scope": "Editor stylesheet builds through Sass Embedded 1.109.0 and 2.3.0."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Proto3 generated descriptors and binary messages for the Sass Embedded protocol. See README for limits."
+  },
+  "changes": [
+    "Link generated descriptors at runtime without embedding Sass schemas.",
+    "Bound recursion and validate field lengths before advancing the input."
+  ],
+  "references": [
+    "https://github.com/bufbuild/protobuf-es",
+    "https://protobuf.dev/programming-guides/encoding/",
+    "https://github.com/protocolbuffers/protobuf/blob/main/src/google/protobuf/descriptor.proto"
+  ]
+}

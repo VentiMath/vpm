@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 29, 2026 the workspace has **504 package folders**. GitHub has
+As of December 29, 2026 the workspace has **505 package folders**. GitHub has
 **38 release families** with 80 published revisions and archives for **147 distinct
-package folders**. The other 357 folders have no published archive. Each family
+package folders**. The other 358 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -210,6 +210,7 @@ entries blurred those boundaries.
 | `vvitejs-plugin-react` | [Published with vvitejs-plugin-react](INSTALLATION.md#vite-and-babel). [Caller checks](../scripts/vite-react-conformance#react) | React JSX and Fast Refresh with Vite 8. |
 | `vimmutable` | Unpublished. [Caller checks](../scripts/sass-helpers-conformance#values) | Sass immutable values. |
 | `vcolorjs-io` | Unpublished. [Caller checks](../scripts/sass-helpers-conformance#color-values) | Sass color values. |
+| `vbufbuild-protobuf` | Unpublished. [Caller checks](../scripts/sass-helpers-conformance#protocol) | Sass protobuf messages. |
 | `ventities` | Unpublished. [Character references and parse5](../scripts/testing-library-conformance#character-references) | Review normalized attribute output when moving from entities 6 and test both parse5 entry points. |
 | `vcsstools-css-tokenizer` | Unpublished. [CSS tokenization](../scripts/testing-library-conformance#css-tokenization) | Check the complete pinned style stack when adopting the tokenizer with the component parser. |
 | `vcsstools-css-parser-algorithms` | Unpublished. [CSS component values](../scripts/testing-library-conformance#css-component-values) | Pack together with the VPM tokenizer. Verify computed styles in the consuming site before adoption. |

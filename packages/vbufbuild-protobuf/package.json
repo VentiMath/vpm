@@ -1,0 +1,56 @@
+{
+  "name": "vbufbuild-protobuf",
+  "version": "2.17.0",
+  "description": "Proto3 generated descriptors and binary messages for the Sass Embedded protocol",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json",
+    "./codegenv2": {
+      "import": {
+        "types": "./codegenv2.d.mts",
+        "default": "./codegenv2.mjs"
+      },
+      "require": {
+        "types": "./codegenv2.d.cts",
+        "default": "./codegenv2.cjs"
+      }
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "index.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md",
+    "codegenv2.cjs",
+    "codegenv2.mjs",
+    "codegenv2.d.cts",
+    "codegenv2.d.mts",
+    "wire.cjs"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vbufbuild-protobuf"
+  }
+}

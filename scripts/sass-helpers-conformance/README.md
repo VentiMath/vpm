@@ -110,3 +110,19 @@ no JavaScript colors on that path. With both replacements loaded, all 16 CSS
 outputs and source maps matched on Node and Bun in both compilation modes.
 The [benchmarks](../../packages/vcolorjs-io/bench/results) measure operations
 inside the JavaScript color API, independently of Sass compilation and startup.
+
+## Protocol
+
+Install both controls with `npm ci --ignore-scripts` in this directory and in
+`application`. Run `node protocol.cjs` and `bun protocol.cjs`. The application
+lock pins Sass Embedded 1.109.0 and @bufbuild/protobuf 2.11.0. The current
+control pins Sass Embedded 2.3.0 and @bufbuild/protobuf 2.17.0.
+
+Each host loads its original generated schema through
+[vbufbuild-protobuf](../../packages/vbufbuild-protobuf). For each version,
+the checks compare 39 messages, seven enums and 659 initializers, including
+cross-decoding and exact wire bytes. Each compiler also runs a synchronous
+callback, four concurrent asynchronous requests, an invalid stylesheet and
+a successful retry on the same connection. A separate application check
+compared all 16 editor stylesheets and their maps in both modes on Node and
+Bun. No application sources are required for the public checks.

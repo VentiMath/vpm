@@ -522,6 +522,12 @@ jobs:
           node --test packages/vcolorjs-io/test/color-values.test.cjs
           node scripts/sass-helpers-conformance/color-values.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vcolorjs-io scripts/sass-helpers-conformance/color-values.cjs vimmutable
+      - name: Sass protobuf messages on node
+        run: |
+          npm --prefix scripts/sass-helpers-conformance/application ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vbufbuild-protobuf/test/protocol.test.cjs
+          node scripts/sass-helpers-conformance/protocol.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbufbuild-protobuf scripts/sass-helpers-conformance/protocol.cjs
       - name: Astryx CLI truncated width on node
         run: |
           npm --prefix scripts/cli-width-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3005,6 +3011,11 @@ jobs:
         run: |
           bun test packages/vcolorjs-io/test/color-values.test.cjs
           bun scripts/sass-helpers-conformance/color-values.cjs
+      - name: Sass protobuf messages on bun
+        run: |
+          npm --prefix scripts/sass-helpers-conformance/application ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vbufbuild-protobuf/test/protocol.test.cjs
+          bun scripts/sass-helpers-conformance/protocol.cjs
       - name: Astryx CLI truncated width on bun
         run: |
           npm --prefix scripts/cli-width-conformance ci --ignore-scripts --no-audit --no-fund
@@ -4697,6 +4708,8 @@ jobs:
         run: node --test packages/vimmutable/test/values.test.cjs
       - name: Windows Sass color values
         run: node --test packages/vcolorjs-io/test/color-values.test.cjs
+      - name: Windows Sass protobuf messages
+        run: node --test packages/vbufbuild-protobuf/test/protocol.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund
