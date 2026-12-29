@@ -1576,6 +1576,11 @@ jobs:
           node --test packages/vbabel-generator/test/generator.test.cjs
           node scripts/babel-language-conformance/generator.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbabel-generator scripts/babel-language-conformance/generator.cjs vbabel-parser
+      - name: Babel traversal and Fast Refresh on node
+        run: |
+          node --test packages/vbabel-traverse/test/traverse.test.cjs
+          node scripts/babel-language-conformance/traverse.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbabel-traverse scripts/babel-language-conformance/traverse.cjs vreact-refresh
       - name: Worker ignore rules on node
         run: |
           node scripts/pirates-conformance/ignore.cjs
@@ -3689,6 +3694,10 @@ jobs:
         run: |
           bun test packages/vbabel-generator/test/generator.test.cjs
           bun scripts/babel-language-conformance/generator.cjs
+      - name: Babel traversal and Fast Refresh on bun
+        run: |
+          bun test packages/vbabel-traverse/test/traverse.test.cjs
+          bun scripts/babel-language-conformance/traverse.cjs
       - name: Worker ignore rules on bun
         run: |
           bun scripts/pirates-conformance/ignore.cjs
@@ -4628,6 +4637,8 @@ jobs:
         run: node --test packages/vbabel-parser/test/parser.test.cjs
       - name: Windows Babel module generation and mappings
         run: node --test packages/vbabel-generator/test/generator.test.cjs
+      - name: Windows Babel traversal and Fast Refresh
+        run: node --test packages/vbabel-traverse/test/traverse.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

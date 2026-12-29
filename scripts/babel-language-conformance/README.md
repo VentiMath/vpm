@@ -13,3 +13,9 @@ In a local application audit, both source readers produced matching results for 
 Run `node generator.cjs` and `bun generator.cjs`. The [generator](../../packages/vbabel-generator) suite reparses 16 example modules with two input parsers and two output layouts. It checks grouping on 288 programmatically constructed binary expressions, traces a renamed identifier through two maps and runs an unchanged Babel Core 8.1.9 with the generator, then with the parser and generator together.
 
 The separate local audit regenerated the same 151 application modules from each parser and compared reparsed program trees. All matched after excluding positions, raw spellings and comments. The [public benchmarks](../../packages/vbabel-generator/bench/results) use synthetic inputs with the same prebuilt Babel trees on each side. The typed write case requests and reads the encoded map. Installation, parsing and verification are outside timing.
+
+## Traverse
+
+Run `node traverse.cjs` and `bun traverse.cjs`. Eleven modules compare visitor order, bindings and references against Babel 8.1.8. An isolated copy of Core 8.1.9 loads [vbabel-traverse](../../packages/vbabel-traverse) and runs [Fast Refresh](../../packages/vreact-refresh). Generated code and maps must match the same plugin with the reference traversal. Cases include indirect hooks, nested wrappers and name collisions.
+
+A separate local Node check compared generated code across 1,044 application TSX modules with each of two plugins, VPM Fast Refresh and react-refresh 0.19.0. For each plugin the outputs matched when changing traversal alone. The [measurements](../../packages/vbabel-traverse/bench/results) count calls, references and bindings. Fresh-tree cases include the same parser on both sides. Repeated traversal uses a pre-parsed module with warm scope and path caches.

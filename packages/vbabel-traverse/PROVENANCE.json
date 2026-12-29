@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "@babel/traverse",
+    "version": "8.1.8",
+    "npmIntegrity": "sha512-vQWYv4POkUnxVKHzKnpuBdwGkDRo6e1mIwoXEVJFknD1j9cHQ6IMkELzKdwvLAVQwbthDemHYe+HeIGxlHUaFA==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "React Fast Refresh on TSX modules, Babel Core plugin visitors."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Scope-aware syntax tree visitors for Babel plugins and React Fast Refresh. See README for limits."
+  },
+  "changes": [
+    "Share paths between binding analysis and edits.",
+    "Use VPM syntax metadata for dispatch."
+  ],
+  "references": [
+    "https://github.com/babel/babel",
+    "https://babeljs.io/docs/babel-traverse"
+  ]
+}

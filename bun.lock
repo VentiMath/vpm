@@ -320,6 +320,14 @@
         "@babel/parser",
       ],
     },
+    "packages/vbabel-traverse": {
+      "name": "vbabel-traverse",
+      "version": "8.1.8",
+      "dependencies": {
+        "vbabel-helper-globals": "7.28.0",
+        "vbabel-types": "7.29.0",
+      },
+    },
     "packages/vbabel-types": {
       "name": "vbabel-types",
       "version": "7.29.0",
@@ -3420,6 +3428,8 @@
     "vbabel-runtime": ["vbabel-runtime@workspace:packages/vbabel-runtime"],
 
     "vbabel-template": ["vbabel-template@workspace:packages/vbabel-template"],
+
+    "vbabel-traverse": ["vbabel-traverse@workspace:packages/vbabel-traverse"],
 
     "vbabel-types": ["vbabel-types@workspace:packages/vbabel-types"],
 
