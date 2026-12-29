@@ -78,3 +78,24 @@ test("common labels exposed to Babel Core", () => {
   assert.equal(tokTypes._function.keyword, "function");
   assert.equal(tokTypes.arrow.label, "=>");
 });
+test("TSX text, literal backslashes, hyphens and generic base types", () => {
+  const result = parse(
+    String.raw`class View extends Base<Props, State> { render() { return (<div data-1p-ignore="true" label="\\textit &amp; \n">=That's it</div>); } }`,
+    opts,
+  ).program.body[0];
+  assert.equal(result.superTypeArguments.type, "TSTypeParameterInstantiation");
+  const el = result.body.body[0].body.body[0].argument;
+  assert.equal(el.children[0].value, "=That's it");
+  assert.equal(el.openingElement.attributes[0].name.name, "data-1p-ignore");
+  assert.equal(
+    el.openingElement.attributes[1].value.value,
+    String.raw`\\textit & \n`,
+  );
+});
+test("destructuring defaults and a postcondition pagination loop", () => {
+  const tree = parse(
+    "const {item: {id} = {}} = data; do { next(); } while (more);",
+    opts,
+  );
+  assert.equal(tree.program.body[1].type, "DoWhileStatement");
+});

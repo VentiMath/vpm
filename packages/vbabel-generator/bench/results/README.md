@@ -23,27 +23,27 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-29T07:34:18.597Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T08:27:57.587Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| CLI handlers | 26466 | 13326 | -49.6% | -50.1% | -48.1% | 0.8% | lower time in every pair, beyond control spread |
-| Typed document writes with map | 80141 | 65407 | -17.6% | -15.1% | -21.4% | 1.8% | lower time in every pair, beyond control spread |
-| JSX with nested callbacks | 5491 | 4328 | -21.4% | -19.9% | -22.4% | 3.3% | lower time in every pair, beyond control spread |
+| CLI handlers | 27409 | 13819 | -50.6% | -53.5% | -46.8% | 0.9% | lower time in every pair, beyond control spread |
+| Typed document writes with map | 79895 | 72248 | -8.6% | -20.7% | 5.5% | 10.7% | unestablished at this precision |
+| JSX with nested callbacks | 5385 | 4793 | -12.6% | -13.9% | -7% | 3.5% | unestablished at this precision |
 
 ## Bun 1.4.4
 
-Recorded 2026-12-29T07:34:32.210Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T08:28:11.188Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| CLI handlers | 21139 | 7227 | -65.7% | -65.8% | -65.6% | 3.3% | lower time in every pair, beyond control spread |
-| Typed document writes with map | 59138 | 43914 | -27.4% | -27.4% | -26.6% | 6.6% | lower time in every pair, beyond control spread |
-| JSX with nested callbacks | 4162 | 2035 | -50.6% | -51.3% | -50.6% | 9.3% | lower time in every pair, beyond control spread |
+| CLI handlers | 22400 | 7522 | -67.4% | -66.4% | -67.6% | 1.1% | lower time in every pair, beyond control spread |
+| Typed document writes with map | 62504 | 46014 | -26.3% | -24.1% | -27.6% | 3.8% | lower time in every pair, beyond control spread |
+| JSX with nested callbacks | 4310 | 2014 | -53.2% | -50.7% | -54% | 2.7% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

@@ -85,3 +85,34 @@ test("reject nodes outside the printer grammar", () => {
   );
   assert.equal(generate(id("x")).map, null);
 });
+test("postcondition loops evaluate the body before their test", () => {
+  const { code } = generate({
+    type: "DoWhileStatement",
+    body: {
+      type: "ExpressionStatement",
+      expression: {
+        type: "UpdateExpression",
+        operator: "++",
+        prefix: false,
+        argument: id("count"),
+      },
+    },
+    test: { type: "BooleanLiteral", value: false },
+  });
+  assert.equal(Function("let count=0; " + code + "return count")(), 1);
+});
+test("typed React binding used as a refresh argument drops only its annotation", () => {
+  const arg = {
+    ...id("Row"),
+    typeAnnotation: {
+      type: "TSTypeAnnotation",
+      typeAnnotation: { type: "TSStringKeyword" },
+    },
+  };
+  assert.equal(
+    generate({ type: "CallExpression", callee: id("sign"), arguments: [arg] })
+      .code,
+    "sign(Row)",
+  );
+  assert.ok(arg.typeAnnotation);
+});

@@ -24,7 +24,12 @@ module.exports = class JSX extends Typed {
     const start = this.i;
     if (this.kind !== "id") this.error("Expected JSX name");
     this.advance();
-    while (this.eat("-")) this.id();
+    // A hyphen may precede a digit inside a JSX name.
+    if (this.t === "-" && this.i === this.last) {
+      let end = this.i;
+      while (end < this.s.length && /[\w$-]/.test(this.s[end])) end++;
+      this.advance(end);
+    }
     let name = this.node(start, "JSXIdentifier", {
       name: this.s.slice(start, this.last),
     });
@@ -58,7 +63,7 @@ module.exports = class JSX extends Typed {
       name = fragment ? null : this.jsxName(),
       attributes = [];
     const typeArguments = this.ts && this.t === "<" ? this.generic() : null;
-    while (this.t !== "/" && this.t !== ">") {
+    while (this.t !== "/" && this.t[0] !== ">") {
       const from = this.i;
       if (this.eat("{")) {
         this.want("...");
@@ -68,22 +73,44 @@ module.exports = class JSX extends Typed {
       } else {
         const key = this.jsxName();
         let value = null;
-        if (this.eat("=")) {
-          if (this.t === "{") {
-            value = this.jsxExpression();
-            this.advance(value.end);
-          } else if (this.t === "<") value = this.element();
-          else if (this.kind === "str") {
-            value = this.literal();
-            value.value = value.extra.rawValue = unescapeText(value.value);
-          } else this.error("Invalid JSX attribute");
+        if (this.t === "=") {
+          // A backslash in a quoted JSX attribute is a literal character.
+          let pos = this.next;
+          while (/\s/.test(this.s[pos])) pos++;
+          const quote = this.s[pos];
+          if (quote === '"' || quote === "'") {
+            const end = this.s.indexOf(quote, pos + 1);
+            if (end < 0) this.error("Unterminated JSX attribute", pos);
+            const rawValue = unescapeText(
+              this.s.slice(pos + 1, end).replaceAll("\r\n", "\n"),
+            );
+            this.advance(end + 1);
+            value = this.node(
+              pos,
+              "StringLiteral",
+              {
+                value: rawValue,
+                extra: { raw: this.s.slice(pos, end + 1), rawValue },
+              },
+              end + 1,
+            );
+          } else {
+            this.advance();
+            if (this.t === "{") {
+              value = this.jsxExpression();
+              this.advance(value.end);
+            } else if (this.t === "<") value = this.element();
+            else this.error("Invalid JSX attribute");
+          }
         }
         attributes.push(this.node(from, "JSXAttribute", { name: key, value }));
       }
     }
     const selfClosing = this.eat("/");
-    if (this.t !== ">") this.error();
-    let end = this.next;
+    // In text mode the equals sign after ">" is content, even when
+    // the JavaScript scanner read the two characters as one operator.
+    if (this.t[0] !== ">" || (selfClosing && this.t !== ">")) this.error();
+    let end = this.i + 1;
     const opening = this.node(
       start,
       fragment ? "JSXOpeningFragment" : "JSXOpeningElement",

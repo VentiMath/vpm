@@ -23,27 +23,27 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-29T08:00:39.833Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T08:25:09.337Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Public field | 34652 | 13043 | -62.3% | -63.7% | -61.1% | 2.1% | lower time in every pair, beyond control spread |
-| Private fields | 19802 | 10932 | -44.9% | -45.5% | -44.1% | 1.3% | lower time in every pair, beyond control spread |
-| Module imports | 24463 | 12272 | -49.8% | -50.6% | -48.8% | 4.6% | lower time in every pair, beyond control spread |
+| Public field | 41366 | 14870 | -63.3% | -63.3% | -64% | 4.9% | lower time in every pair, beyond control spread |
+| Private fields | 23234 | 12836 | -45.2% | -45.2% | -37.3% | 5.9% | lower time in every pair, beyond control spread |
+| Module imports | 31697 | 16007 | -51.3% | -51.3% | -49.8% | 15.3% | lower time in every pair, beyond control spread |
 
 ## Bun 1.4.4
 
-Recorded 2026-12-29T08:00:52.370Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T08:25:23.313Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Public field | 17929 | 8816 | -51.3% | -50.9% | -51.5% | 1.2% | lower time in every pair, beyond control spread |
-| Private fields | 11456 | 8237 | -29.1% | -26.9% | -30.1% | 2.2% | lower time in every pair, beyond control spread |
-| Module imports | 12877 | 7917 | -38.7% | -38.7% | -38.8% | 2.6% | lower time in every pair, beyond control spread |
+| Public field | 23678 | 10552 | -55.3% | -55.2% | -55.3% | 42.1% | unestablished at this precision |
+| Private fields | 14107 | 9925 | -25.1% | -22.9% | -29.9% | 26.3% | unestablished at this precision |
+| Module imports | 16703 | 9269 | -42.6% | -43.8% | -39.5% | 23.8% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

@@ -377,6 +377,12 @@ class Printer {
           this.emit(n.alternate);
         }
         return;
+      case "DoWhileStatement":
+        this.put("do ");
+        this.emit(n.body);
+        this.put(" while (");
+        this.emit(n.test);
+        return this.put(");");
       case "WhileStatement":
         this.put("while (");
         this.emit(n.test);
@@ -611,7 +617,18 @@ class Printer {
         if (n.optional) this.put("?.");
         this.emit(n.typeArguments);
         this.put("(");
-        this.list(n.arguments);
+        // A plugin can clone a typed binding as a call argument. Only the
+        // declaration may carry that annotation in printed TypeScript.
+        for (let i = 0; i < n.arguments.length; i++) {
+          if (i) this.put(", ");
+          const arg = n.arguments[i];
+          this.emit(
+            arg.type === "Identifier" && (arg.typeAnnotation || arg.optional)
+              ? { ...arg, typeAnnotation: null, optional: false }
+              : arg,
+            2,
+          );
+        }
         return this.put(")");
       case "TaggedTemplateExpression":
         this.emit(n.tag, 17);

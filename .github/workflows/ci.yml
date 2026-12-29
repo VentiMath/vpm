@@ -1586,6 +1586,11 @@ jobs:
           node --test packages/vbabel-helpers/test/helpers.test.cjs
           node scripts/babel-language-conformance/helpers.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbabel-helpers scripts/babel-language-conformance/helpers.cjs vbabel-traverse vbabel-helper-create-class-features-plugin
+      - name: Babel Core application transforms on node
+        run: |
+          node --test packages/vbabel-core/test/core.test.cjs
+          node scripts/babel-language-conformance/core.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbabel-core scripts/babel-language-conformance/core.cjs vreact-refresh vbabel-register vbabel-helper-create-class-features-plugin
       - name: Worker ignore rules on node
         run: |
           node scripts/pirates-conformance/ignore.cjs
@@ -3707,6 +3712,10 @@ jobs:
         run: |
           bun test packages/vbabel-helpers/test/helpers.test.cjs
           bun scripts/babel-language-conformance/helpers.cjs
+      - name: Babel Core application transforms on bun
+        run: |
+          bun test packages/vbabel-core/test/core.test.cjs
+          bun scripts/babel-language-conformance/core.cjs
       - name: Worker ignore rules on bun
         run: |
           bun scripts/pirates-conformance/ignore.cjs
@@ -4650,6 +4659,8 @@ jobs:
         run: node --test packages/vbabel-traverse/test/traverse.test.cjs
       - name: Windows Babel helper injection and execution
         run: node --test packages/vbabel-helpers/test/helpers.test.cjs
+      - name: Windows Babel Core application transforms
+        run: node --test packages/vbabel-core/test/core.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

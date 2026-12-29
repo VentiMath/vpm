@@ -22,6 +22,7 @@ const prefix = new Set("! ~ + - typeof void delete await ++ --".split(" "));
 const access = new Set(["private", "public", "protected"]);
 function pattern(n) {
   if (!n) return n;
+  if (n.type === "ObjectPattern" || n.type === "ArrayPattern") return n;
   if (n.type === "AssignmentPattern") {
     pattern(n.left);
     return n;
@@ -365,7 +366,13 @@ class Parser extends JSX {
     let depth = 0;
     try {
       do {
-        if (!this.t || this.t === "`" || this.t === "/" || this.t === "/=")
+        if (
+          !this.t ||
+          this.t === "`" ||
+          this.t === "/" ||
+          this.t === "/=" ||
+          (this.jsx && this.t === "<")
+        )
           return true;
         if (this.t === "(") depth++;
         if (this.t === ")") depth--;
@@ -567,6 +574,8 @@ class Parser extends JSX {
     const typeParameters =
       this.ts && this.t === "<" ? this.generic(true) : null;
     const superClass = this.eat("extends") ? this.unary() : null;
+    const superTypeArguments =
+      superClass && this.ts && this.t === "<" ? this.generic() : null;
     const pos = this.i;
     this.want("{");
     const body = [];
@@ -579,6 +588,7 @@ class Parser extends JSX {
         id,
         typeParameters,
         superClass,
+        superTypeArguments,
         body: this.node(pos, "ClassBody", { body }),
       },
     );
@@ -793,6 +803,13 @@ class Parser extends JSX {
     )
       return this.typeDeclaration();
     if (this.t === "for") return this.loop();
+    if (this.eat("do")) {
+      const body = this.statement();
+      this.want("while");
+      const test = this.condition();
+      this.eat(";");
+      return this.node(start, "DoWhileStatement", { body, test });
+    }
     if (this.eat("while"))
       return this.node(start, "WhileStatement", {
         test: this.condition(),

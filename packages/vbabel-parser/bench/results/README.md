@@ -23,27 +23,27 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-29T07:35:58.576Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T08:24:13.607Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| CLI handlers | 46010 | 61989 | 30.6% | 24.3% | 39.3% | 13.3% | higher time in every pair, beyond control spread |
-| Typed document writes | 59401 | 74382 | 25.2% | 23.8% | 25.5% | 3% | higher time in every pair, beyond control spread |
-| JSX with nested callbacks | 9917 | 11197 | 12.8% | 12.8% | 14.2% | 2.2% | higher time in every pair, beyond control spread |
+| CLI handlers | 49812 | 63941 | 27.8% | 17.1% | 43.2% | 17.7% | unestablished at this precision |
+| Typed document writes | 61246 | 80216 | 29.3% | 45.9% | 26.1% | 36.9% | unestablished at this precision |
+| JSX with nested callbacks | 11350 | 11889 | 5.3% | -0.6% | 13.3% | 13% | unestablished at this precision |
 
 ## Bun 1.4.4
 
-Recorded 2026-12-29T07:36:11.680Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T08:24:27.164Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| CLI handlers | 51477 | 57584 | 12.3% | 13.9% | 8% | 1.2% | higher time in every pair, beyond control spread |
-| Typed document writes | 93475 | 85023 | -9% | -5.7% | -13.1% | 9.1% | unestablished at this precision |
-| JSX with nested callbacks | 15269 | 13285 | -14.9% | -11.3% | -19.7% | 3.4% | lower time in every pair, beyond control spread |
+| CLI handlers | 61376 | 68124 | 2.6% | 1.3% | 45.8% | 26.4% | unestablished at this precision |
+| Typed document writes | 117390 | 101254 | -13.3% | -26.5% | 7% | 62.1% | unestablished at this precision |
+| JSX with nested callbacks | 19080 | 17695 | -4.9% | -4.9% | -5.2% | 26.7% | unestablished at this precision |
 
 ## Reproduce
 

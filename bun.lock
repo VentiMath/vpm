@@ -99,6 +99,21 @@
       "name": "vbabel-compat-data",
       "version": "7.29.0",
     },
+    "packages/vbabel-core": {
+      "name": "vbabel-core",
+      "version": "8.1.9",
+      "dependencies": {
+        "vbabel-code-frame": "7.29.7",
+        "vbabel-generator": "8.1.9",
+        "vbabel-helper-compilation-targets": "8.1.5",
+        "vbabel-helpers": "8.1.8",
+        "vbabel-parser": "8.1.9",
+        "vbabel-template": "7.28.6",
+        "vbabel-traverse": "8.1.8",
+        "vbabel-types": "7.29.0",
+        "vsemver": "7.8.6",
+      },
+    },
     "packages/vbabel-generator": {
       "name": "vbabel-generator",
       "version": "8.1.9",
@@ -3373,6 +3388,8 @@
     "vbabel-code-frame": ["vbabel-code-frame@workspace:packages/vbabel-code-frame"],
 
     "vbabel-compat-data": ["vbabel-compat-data@workspace:packages/vbabel-compat-data"],
+
+    "vbabel-core": ["vbabel-core@workspace:packages/vbabel-core"],
 
     "vbabel-generator": ["vbabel-generator@workspace:packages/vbabel-generator"],
 

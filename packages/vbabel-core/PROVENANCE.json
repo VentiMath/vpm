@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@babel/core",
+    "version": "8.1.9",
+    "npmIntegrity": "sha512-O6KiOenOU86KVgv+93zq8QKLvg1pljxWHMApSi2wdWC7ZV4Mgt/v7htasbYWsBh4OMLCNVQqgJX5ALYl93l68g==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-29"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Programmatic source transformation, React instrumentation and migration tooling."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Programmatic Babel transforms, plugin visitors and helper injection for application tooling. See README for limits."
+  },
+  "changes": [
+    "Run parser, plugin visitors, helpers and generator from the VPM workspace.",
+    "Use explicit build options and per-file state."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}
