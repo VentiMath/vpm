@@ -1,0 +1,148 @@
+"use strict";
+const fs = require("node:fs"),
+  os = require("node:os"),
+  path = require("node:path");
+const assert = require("node:assert/strict");
+const { execFileSync } = require("node:child_process");
+const { pkg, source, pinned } = require("./host.cjs");
+const work = fs.realpathSync(
+  fs.mkdtempSync(path.join(os.tmpdir(), "vpm-mark-pack-")),
+);
+const names = process.argv.slice(2);
+assert.ok(names.length && names.every((n) => /^(sub|super)script$/.test(n)));
+function run(cmd, args, cwd = work) {
+  return execFileSync(cmd, args, {
+    cwd,
+    encoding: "utf8",
+    timeout: 90000,
+    env: {
+      ...process.env,
+      npm_config_cache: work + "/npm-cache",
+      BUN_INSTALL_CACHE_DIR: work + "/bun-cache",
+      VPM_INSTALL: cwd,
+    },
+  });
+}
+try {
+  const packages = {};
+  for (const name of names) {
+    const [archive] = JSON.parse(
+      run("npm", [
+        "pack",
+        source(name),
+        "--json",
+        "--ignore-scripts",
+        "--offline",
+      ]),
+    );
+    const meta = require(source(name) + "/package.json");
+    assert.equal(archive.name, pkg(name));
+    assert.deepEqual(
+      archive.files.map((f) => f.path).sort(),
+      [...meta.files, "package.json"].sort(),
+    );
+    assert.deepEqual(Object.keys(meta.peerDependencies), ["@tiptap/core"]);
+    assert.deepEqual(meta.dependencies || {}, {});
+    packages[pkg(name)] = "file:../" + archive.filename;
+    console.log(archive.name, archive.size, "bytes");
+  }
+  for (const manager of ["npm", "bun"]) {
+    if (manager === "bun")
+      fs.symlinkSync(
+        pinned("app") + "/node_modules/@tiptap",
+        work + "/editor",
+        "dir",
+      );
+    const dir = work + "/" + manager;
+    fs.mkdirSync(dir);
+    const npm = manager === "npm",
+      lock = dir + (npm ? "/package-lock.json" : "/bun.lock");
+    // The application supplies its installed editor host. Omit automatic
+    // peer installation so both hosts can use the same offline archives.
+    fs.writeFileSync(
+      dir + "/package.json",
+      JSON.stringify({
+        private: true,
+        dependencies: {
+          ...packages,
+          ...(!npm ? { "@tiptap/core": "link:../editor/core" } : {}),
+        },
+      }),
+    );
+    const flags = [
+      "--offline",
+      "--ignore-scripts",
+      ...(npm
+        ? ["--legacy-peer-deps", "--no-audit", "--no-fund"]
+        : ["--omit=peer"]),
+    ];
+    for (const name of names)
+      fs.copyFileSync(
+        source(name) + "/test/consumer.mts",
+        dir + "/" + name + ".mts",
+      );
+    fs.writeFileSync(
+      dir + "/tsconfig.json",
+      JSON.stringify({
+        compilerOptions: {
+          module: "preserve",
+          moduleResolution: "bundler",
+          strict: true,
+          noEmit: true,
+          target: "es2022",
+          types: [],
+        },
+      }),
+    );
+    let frozen;
+    for (const phase of ["fresh", "locked"]) {
+      if (frozen)
+        fs.rmSync(dir + "/node_modules", { recursive: true, force: true });
+      run(
+        manager,
+        [
+          frozen && npm ? "ci" : "install",
+          ...(!npm && frozen ? ["--frozen-lockfile"] : []),
+          ...flags,
+        ],
+        dir,
+      );
+      const text = fs.readFileSync(lock, "utf8");
+      if (frozen) assert.equal(text, frozen);
+      frozen = text;
+      if (!npm)
+        fs.rmSync(dir + "/node_modules/@tiptap", {
+          recursive: true,
+          force: true,
+        });
+      for (const tier of ["app", "current"]) {
+        const peer = dir + "/node_modules/@tiptap";
+        fs.symlinkSync(pinned(tier) + "/node_modules/@tiptap", peer, "dir");
+        try {
+          for (const name of names)
+            for (const runtime of ["node", "bun"])
+              run(runtime, [__dirname + "/contract.cjs", name, tier], dir);
+          try {
+            run(
+              path.resolve(__dirname, "../../node_modules/.bin/tsc"),
+              ["-p", "."],
+              dir,
+            );
+          } catch (e) {
+            console.error(e.stdout);
+            throw e;
+          }
+        } finally {
+          fs.unlinkSync(peer);
+        }
+      }
+      console.log(
+        manager,
+        phase,
+        "both Tiptap hosts, Node, Bun and strict consumer types passed",
+      );
+    }
+  }
+} finally {
+  fs.rmSync(work, { recursive: true, force: true });
+}

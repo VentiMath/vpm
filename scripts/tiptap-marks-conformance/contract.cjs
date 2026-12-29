@@ -1,0 +1,120 @@
+"use strict";
+const assert = require("node:assert/strict");
+const { stage, pkg, original, tag, title } = require("./host.cjs");
+
+function describe(load, mark, name) {
+  const core = load("@tiptap/core");
+  const kit = load("@tiptap/starter-kit").default;
+  const { EditorState, TextSelection } = load("@tiptap/pm/state");
+  const { toggleMark } = load("@tiptap/pm/commands");
+  const settings = {
+    HTMLAttributes: {
+      class: "math value",
+      "data-kind": name,
+      style: "color:blue",
+    },
+  };
+  const configured = mark.configure(settings);
+  const schema = core.getSchema([kit, configured]);
+  const type = schema.marks[name],
+    instance = type.create(),
+    spec = type.spec;
+  assert.ok(type);
+  const results = [];
+  const sample = [
+    "sub",
+    "super",
+    "sup",
+    "SUB",
+    "Super",
+    "text-top",
+    "baseline",
+    "inherit",
+    "-0.2em",
+    "superior",
+    "subscript",
+    "1px",
+  ];
+  const rule = spec.parseDOM.find((r) => r.style === "vertical-align");
+  for (const value of sample) results.push(rule.getAttrs(value));
+  const attrs = Object.freeze({
+    "data-kind": "index",
+    class: "value tight",
+    style: "color: red; padding: 0",
+  });
+  results.push(
+    spec.toDOM(instance),
+    configured.config.renderHTML.call(configured, { HTMLAttributes: attrs }),
+  );
+  assert.equal(spec.toDOM(instance)[0], tag(name));
+  const doc = schema.node("doc", null, [
+    schema.node("paragraph", null, schema.text("m12 + π = 34")),
+  ]);
+  for (let start = 1; start <= 10; start++)
+    for (let end = start; end <= 11; end++) {
+      const initial = EditorState.create({
+        doc,
+        selection: TextSelection.create(doc, start, end),
+      });
+      let state = initial;
+      for (let i = 0; i < 2; i++) {
+        const ok = toggleMark(type)(state, (tr) => {
+          state = state.apply(tr);
+        });
+        assert.ok(ok);
+        results.push([
+          state.doc.toJSON(),
+          state.storedMarks?.map((m) => m.type.name),
+        ]);
+      }
+      assert.ok(state.doc.eq(initial.doc));
+    }
+  const bound = { ...mark, name: "renamed" };
+  const commands = mark.config.addCommands.call(bound);
+  for (const op of ["set", "toggle", "unset"]) {
+    const run = commands[op + title(name)]();
+    const record = [];
+    const result = run({
+      commands: {
+        [op + "Mark"](...args) {
+          record.push(args);
+          return false;
+        },
+      },
+    });
+    results.push([result, record]);
+  }
+  return results;
+}
+async function main(name, tier, installed) {
+  const ctx = stage(tier, [name], installed);
+  try {
+    const control = require("node:module").createRequire(
+      require("node:path").join(__dirname, tier, "package.json"),
+    )(original(name)).default;
+    const target = ctx.load(pkg(name));
+    const esm = await ctx.esm(name);
+    assert.equal(target.default, target[title(name)]);
+    assert.equal(esm.default, esm[title(name)]);
+    const expected = describe(ctx.load, control, name);
+    for (const ext of [target.default, esm.default])
+      assert.deepEqual(describe(ctx.load, ext, name), expected);
+    console.log(
+      tier,
+      name,
+      expected.length,
+      "schema, selection and command comparisons per module format",
+    );
+  } finally {
+    ctx.close();
+  }
+}
+if (require.main === module)
+  (async () => {
+    const name = process.argv[2];
+    for (const tier of process.argv[3] ? [process.argv[3]] : ["app", "current"])
+      await main(name, tier, process.env.VPM_INSTALL);
+  })().catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  });
