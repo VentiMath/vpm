@@ -6,11 +6,12 @@
     "Bun 1.4.4"
   ],
   "appCommit": "48e98812ea7b0919cd46f95acecb57d0dddedfbd",
-  "publicAssets": "All 31 public files matched staged bytes, including 25 archives, four manifests and both SHA256SUMS.",
+  "publicAssets": "All 58 public files matched staged bytes across the Vite release and both Babel revisions.",
   "verification": [
     "Both package managers installed from public URLs and restored the packages with unchanged locks. Installed tests and strict NodeNext and bundler type checks passed on both packages and the parser.",
     "Vite 8.4.6 exercised 12 configurations, 36 JSX transforms, two production builds and Chrome hot edits on React 19.3.1.",
-    "Babel Core ran a TSX transform, source map check and Babel 7 version refusal. The parser also installed alone with both package managers and passed the 111-module checks on both runtimes."
+    "Babel Core ran a TSX transform, source map check and Babel 7 version refusal. The parser also installed alone with both package managers and passed the 111-module checks on both runtimes.",
+    "The revision 2 parser installed independently from its public URL with fresh and frozen npm and Bun locks. Both readers produced identical results to the reference across 3,002 sources and 18 CLI files, including files outside the usual prefilter."
   ],
   "releases": [
     {
@@ -147,6 +148,134 @@
         {
           "package": "vbabel-helper-globals",
           "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9/vbabel-helper-globals-7.28.0.tgz",
+          "archiveSha256": "515757b64d1a05d2b30f6ae0593fefa4909b2e7fc7f99d6f67f3b3179f0e7d75"
+        }
+      ]
+    },
+    {
+      "tag": "vbabel-core-8.1.9-r2",
+      "previousTag": "vbabel-core-8.1.9",
+      "sourceCommit": "2714293b9ac9f751aae7bb933f18c13fee677dad",
+      "package": "vbabel-core",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vbabel-core-8.1.9.tgz",
+      "archiveSha256": "393cbd67c8549a65d8a70a6f660363adf5313b34c3a4b95d6593872291c87208",
+      "archives": 24,
+      "assets": 27,
+      "checksumsSha256": "1ee028f70955108fdfeaaffe114b90005963f8c5f6b3ed87f14f80b2d4f56838",
+      "helpers": [
+        {
+          "package": "vbabel-code-frame",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vbabel-code-frame-7.29.7.tgz",
+          "archiveSha256": "522b95a05f81f0cb049d76145471e899f276931918b77fa868785a6293a0b93c"
+        },
+        {
+          "package": "vjs-tokens",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vjs-tokens-4.0.0.tgz",
+          "archiveSha256": "23465b29c7fcddfe9a1d6e473ddcefe26c73b4329f12efdb411e9c277a5ea085"
+        },
+        {
+          "package": "vpicocolors",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vpicocolors-1.1.1.tgz",
+          "archiveSha256": "336325ad709b63465a3b65d9072c3d1ae7dc0922fcc82bbed0f488581bacd713"
+        },
+        {
+          "package": "vbabel-helper-validator-identifier",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vbabel-helper-validator-identifier-7.29.7.tgz",
+          "archiveSha256": "86eee2f4c06f0a55d5396e7ead4ad8379f8ff0eab3829effd97b8832eeadd00b"
+        },
+        {
+          "package": "vbabel-generator",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vbabel-generator-8.1.9.tgz",
+          "archiveSha256": "d6ff721f9fa22026c76a2527fe732a72fc61842cbc57c4ffef5ce03ab8784039"
+        },
+        {
+          "package": "vgen-mapping",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vgen-mapping-0.3.13.tgz",
+          "archiveSha256": "fbf1477a99f21c3fa2c5717bd389161a33158f7e1e7d4d9a6b366a1a4d747985"
+        },
+        {
+          "package": "vtrace-mapping",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vtrace-mapping-0.3.31.tgz",
+          "archiveSha256": "a3be46ce7279a825266e7d7b2f59cc6ca2f9b37d8925fbefa67d4dba2a76d3fc"
+        },
+        {
+          "package": "vresolve-uri",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vresolve-uri-3.1.3.tgz",
+          "archiveSha256": "e844f7c7f3c40e115ea60aa40da23bcf801aae181cc552662b3447045a74f261"
+        },
+        {
+          "package": "vsourcemap-codec",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vsourcemap-codec-1.6.0.tgz",
+          "archiveSha256": "53ad3503dc2de4896078866148ce02fd3e2ca943c52de8f8d631cdcb24fc92d8"
+        },
+        {
+          "package": "vbabel-helper-compilation-targets",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vbabel-helper-compilation-targets-8.1.5.tgz",
+          "archiveSha256": "91b170de1d26e7ecc36a9e2a15f4d679c69e4d4c58f8571c7313752377687177"
+        },
+        {
+          "package": "vbrowserslist",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vbrowserslist-4.30.0.tgz",
+          "archiveSha256": "9b304999a9b2b62f4b2ddd7fea299a6063438af97ce38710665f89b8dbabd273"
+        },
+        {
+          "package": "vbaseline-browser-mapping",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vbaseline-browser-mapping-2.11.46.tgz",
+          "archiveSha256": "4cad9fad3f6a154903e0ccbe121c7b3e9c149a663f6d6d477e368ea14e8e30b0"
+        },
+        {
+          "package": "vcaniuse-lite",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vcaniuse-lite-1.0.30001835.tgz",
+          "archiveSha256": "7fab6ec7abc95a3b96c0ca1fb88afff921b099874315159b909777fc65dc053a"
+        },
+        {
+          "package": "velectron-to-chromium",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/velectron-to-chromium-1.5.515.tgz",
+          "archiveSha256": "1057f1b35060b485fbcf90b315fed6ab832661cdefafe99b7ee637a63de0a000"
+        },
+        {
+          "package": "vnode-releases",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vnode-releases-2.0.71.tgz",
+          "archiveSha256": "0f7af5c0573f1c1df2cc7b3d3c1449941913ee42be75804bdf1b0899c62ee75f"
+        },
+        {
+          "package": "vsemver",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vsemver-7.8.6.tgz",
+          "archiveSha256": "68aa48c3d084deed7badbda2da871854bac38d3fd1f8b19ad9474dd6a8bf84d8"
+        },
+        {
+          "package": "vbabel-helpers",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vbabel-helpers-8.1.8.tgz",
+          "archiveSha256": "823e35fc90442bc3a96c1670845dc8916a2142de56109a90cad73bb39ff844ca"
+        },
+        {
+          "package": "vbabel-parser",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vbabel-parser-8.1.9.tgz",
+          "archiveSha256": "ad43c735893f155baed3a055dfa5488a0f6b7944d56062f127a804478b0783e7"
+        },
+        {
+          "package": "vbabel-template",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vbabel-template-7.28.6.tgz",
+          "archiveSha256": "1818a7e85a39ffc390608834e0e5289007a66bb431539dee1dcbbbf3282fc289"
+        },
+        {
+          "package": "vbabel-types",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vbabel-types-7.29.0.tgz",
+          "archiveSha256": "a56de7e84c55513436488843ba82133128688c8b0f3c53e8164fcdfc39fbc7d7"
+        },
+        {
+          "package": "vbabel-helper-string-parser",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vbabel-helper-string-parser-7.29.15.tgz",
+          "archiveSha256": "7775ba69a9950fd1a1567047850711c7ebee83a05d5e9d5f27f4da07c469bf66"
+        },
+        {
+          "package": "vbabel-traverse",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vbabel-traverse-8.1.8.tgz",
+          "archiveSha256": "11bb20853ae1e39e81b2c9791adcadecbe8a24269680a074cef9a597fe7ca04a"
+        },
+        {
+          "package": "vbabel-helper-globals",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vbabel-helper-globals-7.28.0.tgz",
           "archiveSha256": "515757b64d1a05d2b30f6ae0593fefa4909b2e7fc7f99d6f67f3b3179f0e7d75"
         }
       ]

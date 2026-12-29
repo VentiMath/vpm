@@ -6,18 +6,18 @@ Install only the tools your build imports. On Node 24 or later, use
 [vvitejs-plugin-react 6.4.0](https://github.com/VentiMath/vpm/releases/tag/vvitejs-plugin-react-6.4.0)
 with Vite 8 and your application's React installation. Vite supplies the JSX
 transform. For standalone source analysis, use the parser archive from
-[vbabel-core 8.1.9](https://github.com/VentiMath/vpm/releases/tag/vbabel-core-8.1.9).
+[vbabel-core 8.1.9 revision 2](https://github.com/VentiMath/vpm/releases/tag/vbabel-core-8.1.9-r2).
 
 ```json
 {
   "devDependencies": {
     "vvitejs-plugin-react": "https://github.com/VentiMath/vpm/releases/download/vvitejs-plugin-react-6.4.0/vvitejs-plugin-react-6.4.0.tgz",
-    "vbabel-parser": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9/vbabel-parser-8.1.9.tgz"
+    "vbabel-parser": "https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/vbabel-parser-8.1.9.tgz"
   }
 }
 ```
 
-For programmatic transforms, use the [Core manifest](https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9/consumer-package.json).
+For programmatic transforms, use the [Core manifest](https://github.com/VentiMath/vpm/releases/download/vbabel-core-8.1.9-r2/consumer-package.json).
 Leave existing Babel 7 dependencies in place for plugins that require them.
 Check the [parser grammar](../packages/vbabel-parser) against your sources
 and pass [Core options](../packages/vbabel-core) explicitly.

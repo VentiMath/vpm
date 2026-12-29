@@ -1,7 +1,7 @@
 # Release readiness
 
 As of December 29, 2026 the workspace has **506 package folders**. GitHub has
-**38 release families** with 80 published revisions and archives for **147 distinct
+**38 release families** with 81 published revisions and archives for **147 distinct
 package folders**. The other 359 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
