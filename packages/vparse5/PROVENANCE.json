@@ -1,0 +1,23 @@
+{
+  "upstream": {
+    "name": "parse5",
+    "version": "8.1.1",
+    "npmIntegrity": "sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w==",
+    "repository": "https://github.com/inikulin/parse5",
+    "checked": "2026-12-29"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "targetScope": "HTML documents, fragments and serialization for the jsdom tree adapter. See README for limits."
+  },
+  "caller": {
+    "revision": "4e4716a7f1d3f93515160ecba033e748a4195a18",
+    "version": "8.0.0",
+    "scope": "jsdom 27.4.0 in the frontend test setup, problem statement and print preview."
+  },
+  "changes": [
+    "Use ventities for text and attribute processing.",
+    "Build directly through the caller’s tree adapter and serialize iteratively."
+  ],
+  "source": "Original implementation based on the consumer interface and behavioral comparisons. Reference packages are test fixtures."
+}

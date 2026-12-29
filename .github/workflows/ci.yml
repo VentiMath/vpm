@@ -302,6 +302,11 @@ jobs:
           node --test packages/ventities/test/*.test.cjs
           node scripts/testing-library-conformance/entities-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs ventities scripts/testing-library-conformance/entities-contract.cjs
+      - name: HTML documents, fragments and serialization for the jsdom tree adapter on node
+        run: |
+          node --test packages/vparse5/test/*.test.cjs
+          node scripts/testing-library-conformance/parse5-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vparse5 scripts/testing-library-conformance/parse5-contract.cjs
       - name: CSS tokenization for jsdom on node
         run: |
           npm --prefix scripts/testing-library-conformance/css-app ci --ignore-scripts --no-audit --no-fund
@@ -2850,6 +2855,10 @@ jobs:
         run: |
           bun test packages/ventities/test/*.test.cjs
           bun scripts/testing-library-conformance/entities-contract.cjs
+      - name: HTML documents, fragments and serialization for the jsdom tree adapter on bun
+        run: |
+          bun test packages/vparse5/test/*.test.cjs
+          bun scripts/testing-library-conformance/parse5-contract.cjs
       - name: CSS tokenization for jsdom on bun
         run: |
           npm --prefix scripts/testing-library-conformance/css-app ci --ignore-scripts --no-audit --no-fund

@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 29, 2026 the workspace has **514 package folders**. GitHub has
+As of December 29, 2026 the workspace has **515 package folders**. GitHub has
 **38 release families** with 81 published revisions and archives for **147 distinct
-package folders**. The other 367 folders have no published archive. Each family
+package folders**. The other 368 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -220,6 +220,7 @@ entries blurred those boundaries.
 | `vreact-dom-types` | Unpublished. [Caller checks](../scripts/react-types-conformance#vreact-dom-types) | React DOM frontend declarations. |
 | `vestree-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vestree-types) | BaseNode through @rollup/pluginutils 5.3.0 and vite-plugin-svgr 5.2.0. |
 | `vwebxr-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vwebxr-types) | Three.js 0.184.1 renderer, controller and session types in the immersive frontend. |
+| `vparse5` | Unpublished. [Caller checks](../scripts/testing-library-conformance/parse5-contract.cjs) | HTML documents, fragments and serialization for the jsdom tree adapter. See the [scope](../packages/vparse5). |
 | `ventities` | Unpublished. [Character references and parse5](../scripts/testing-library-conformance#character-references) | Review normalized attribute output when moving from entities 6 and test both parse5 entry points. |
 | `vcsstools-css-tokenizer` | Unpublished. [CSS tokenization](../scripts/testing-library-conformance#css-tokenization) | Check the complete pinned style stack when adopting the tokenizer with the component parser. |
 | `vcsstools-css-parser-algorithms` | Unpublished. [CSS component values](../scripts/testing-library-conformance#css-component-values) | Pack together with the VPM tokenizer. Verify computed styles in the consuming site before adoption. |
