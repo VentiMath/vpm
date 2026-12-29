@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "@babel/compat-data",
+    "version": "7.29.0",
+    "npmIntegrity": "sha512-T1NCJqT/j9+cn8fvkt7jtwbLBfLC/1y1c7NtCeXFRgzGTsafi68MRv8yzkYSapBnFA6L3U2VSc02ciDzoAJhJg==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Babel Helper Compilation Targets 7.28.6 and the development and production browser queries."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Browser and runtime support thresholds for Babel compilation targets. See README for limits.",
+    "data": "Project the MIT-licensed compatibility facts from Babel Compat Data 7.29.0 into two generated tables. See BABEL-LICENSE.txt."
+  },
+  "changes": [
+    "Combine identical support thresholds during generation while preserving distinct mutable rows.",
+    "Ship only the two tables that compilation targets use."
+  ],
+  "references": [
+    "https://github.com/babel/babel/tree/v7.29.0/packages/babel-compat-data"
+  ]
+}

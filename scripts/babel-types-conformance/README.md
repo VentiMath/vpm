@@ -23,3 +23,9 @@ The contract compares 253 syntax kinds against 308 type names, rebuilds nodes fr
 For an optional read-only application check, pass a local checkout and full commit ID to `node scripts/babel-types-conformance/checkout.cjs`. It reads committed source blobs, checks tree operations and compares generated React Refresh code with both VPM packages substituted. It never loads the checkout's configuration or runs its source.
 
 Run `node scripts/babel-types-conformance/schema.cjs` after reviewing changes to the [MIT-licensed grammar](../../packages/vbabel-types/BABEL-LICENSE.txt). This projects data from the public metadata, including field constraints and alias relationships. Runtime validation and traversal are written separately. Run `node scripts/babel-types-conformance/exports.cjs` to update the ESM entry and declarations. The contract checks the grammar and the generator supports `--check`.
+
+## Compat
+
+Install the target selection controls with `npm --prefix targets-control ci --ignore-scripts` here. Regenerate the two data entry points with `node compat-data.cjs`. Their source is the MIT-licensed Babel compatibility dataset. The generator only reads data from the public subpaths, and the runtime has no dependencies.
+
+Run `node compat.cjs` and `bun compat.cjs`. Each run substitutes the package under Babel's target selector and compares all plugin and module facts, development and production browser selections, support boundaries, plugin inclusion reasons and module intersections. The benchmarks measure warmed target selection with the same caller and browser data on both sides.

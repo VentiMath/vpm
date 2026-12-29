@@ -1,0 +1,1324 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-29T06:05:54.944Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/babel-types-conformance/compat.cjs": "20c1e6cd9667bee0d5af6c3f32020fc20cc9e52d53d0ec1c01db7d3ee884c716",
+    "../../scripts/babel-types-conformance/targets-control/package-lock.json": "31ad48457471616891846d1258b168dd6a82606911d756399428ed8c3b4ca3ba",
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "PROVENANCE.json": "0c63dabef35d2662343fa3d683a94564828c071466303818c958b49b70581a27",
+    "bench/compare.cjs": "8044b4a5728e3357bbefe02d187d8bc53af470c383f8193f9d7747fb5716d9ad",
+    "native-modules.cjs": "e4d10412c91c0f7ecd43e5859a667bceec6ef1579b9530366c41f4caf5899029",
+    "package.json": "6835163b26b0de79068bf0261172b2150b02e95cebeb4f4270783cbf843b912e",
+    "plugins.cjs": "4412d4abbe8c5018ab1188013b89d752f4c7ad538b48e66cd294bc551da506b9"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 15311,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Choose transforms for production browsers",
+            "iterations": 40,
+            "samples": [
+              251638.55000000127,
+              272947.9250000011,
+              259576.04999999973,
+              251674.99999999875,
+              262189.5999999993,
+              257494.77499999927,
+              260186.4500000005,
+              257101.05,
+              274384.37500000105,
+              267666.6499999996,
+              255356.24999999983,
+              253342.70000000033
+            ]
+          },
+          {
+            "case": "Choose transforms for development browsers",
+            "iterations": 100,
+            "samples": [
+              108154.99999999929,
+              184845.8400000004,
+              143732.91999999993,
+              127122.90999999936,
+              120861.24999999924,
+              127562.91999999917,
+              121759.5899999992,
+              122927.90999999967,
+              197874.17000000004,
+              124920.00000000076,
+              114985.00000000035,
+              105877.92000000035
+            ]
+          },
+          {
+            "case": "Intersect native module support with browser targets",
+            "iterations": 1651,
+            "samples": [
+              6729.608116293168,
+              5903.543307086627,
+              6045.729860690481,
+              5233.97456087228,
+              5085.0496668685355,
+              6861.018776499088,
+              7474.661417322868,
+              6490.611750454344,
+              7224.157480315051,
+              8999.343428225415,
+              5011.962447001842,
+              5112.81041792844
+            ]
+          }
+        ],
+        "checksum": 7424
+      },
+      "vpm": {
+        "pid": 15342,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Choose transforms for production browsers",
+            "iterations": 40,
+            "samples": [
+              252839.6000000001,
+              271114.575,
+              254852.07499999943,
+              247267.72500000038,
+              246021.875000001,
+              244360.40000000075,
+              250270.82499999978,
+              253814.59999999977,
+              243185.42500000005,
+              255942.69999999995,
+              250334.3749999999,
+              243329.1749999995
+            ]
+          },
+          {
+            "case": "Choose transforms for development browsers",
+            "iterations": 100,
+            "samples": [
+              142345.42000000033,
+              110932.09000000003,
+              96821.65999999939,
+              98714.99999999968,
+              102523.75000000029,
+              98018.7500000011,
+              105059.99999999972,
+              98360.82999999916,
+              95326.24999999939,
+              104855.82999999907,
+              98258.33999999987,
+              96810.0000000004
+            ]
+          },
+          {
+            "case": "Intersect native module support with browser targets",
+            "iterations": 1651,
+            "samples": [
+              4778.417322834603,
+              4792.802543912845,
+              4849.258025439195,
+              4662.40157480316,
+              4925.979406420417,
+              4645.5935796487265,
+              4744.018776499065,
+              4601.579648697773,
+              4636.811023622077,
+              4952.200484554853,
+              4662.4264082374475,
+              4916.237431859489
+            ]
+          }
+        ],
+        "checksum": 5352
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 15350,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Choose transforms for production browsers",
+            "iterations": 40,
+            "samples": [
+              239301.05000000028,
+              253856.25000000116,
+              263953.12500000047,
+              246647.9249999992,
+              265886.4500000007,
+              260416.67499999903,
+              252605.2000000007,
+              252285.4250000009,
+              258815.6249999997,
+              262859.37500000076,
+              264428.1249999992,
+              261833.3249999992
+            ]
+          },
+          {
+            "case": "Choose transforms for development browsers",
+            "iterations": 103,
+            "samples": [
+              107725.32038834899,
+              102591.41747572809,
+              105333.33980582522,
+              96031.96116504875,
+              97590.21359223279,
+              100128.23300970905,
+              101766.99029126184,
+              102192.15533980606,
+              100441.74757281567,
+              100905.74757281528,
+              106514.97087378651,
+              103844.66019417501
+            ]
+          },
+          {
+            "case": "Intersect native module support with browser targets",
+            "iterations": 1936,
+            "samples": [
+              4735.235537190085,
+              5290.353822314043,
+              5148.265495867765,
+              4899.944214876058,
+              5200.047520661132,
+              4902.892561983451,
+              5006.06921487607,
+              4896.866735537234,
+              4832.773760330543,
+              5079.265495867684,
+              4913.997933884309,
+              4954.0072314049585
+            ]
+          }
+        ],
+        "checksum": 7712
+      },
+      "upstream": {
+        "pid": 15351,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Choose transforms for production browsers",
+            "iterations": 40,
+            "samples": [
+              257625.00000000017,
+              254665.62499999983,
+              290642.7249999993,
+              271667.7250000004,
+              252071.87500000006,
+              261606.24999999983,
+              259793.75000000006,
+              241784.3750000003,
+              263410.4249999993,
+              273883.3499999998,
+              263986.4500000001,
+              265092.7249999995
+            ]
+          },
+          {
+            "case": "Choose transforms for development browsers",
+            "iterations": 103,
+            "samples": [
+              100832.11650485458,
+              99531.96116504876,
+              101173.54368932062,
+              102701.45631067877,
+              98503.64077669948,
+              101858.81553398135,
+              95032.76699029101,
+              120870.95145631055,
+              112263.34951456323,
+              118360.43689320443,
+              101729.77669902898,
+              102396.4368932038
+            ]
+          },
+          {
+            "case": "Intersect native module support with browser targets",
+            "iterations": 1936,
+            "samples": [
+              4657.196797520677,
+              4758.522727272716,
+              4862.280475206598,
+              4658.229855371893,
+              4797.563533057865,
+              4957.084710743842,
+              5037.900309917358,
+              5231.512913223125,
+              4853.886880165328,
+              4801.911157024812,
+              4704.050619834758,
+              4777.376033057863
+            ]
+          }
+        ],
+        "checksum": 5304
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 15352,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Choose transforms for production browsers",
+            "iterations": 35,
+            "samples": [
+              310585.7142857141,
+              241880.97142857063,
+              282635.7142857156,
+              246183.34285714323,
+              264270.2285714287,
+              249772.5999999992,
+              250534.54285714292,
+              289930.97142857127,
+              256271.4285714297,
+              266742.8571428575,
+              249704.74285714285,
+              261023.79999999973
+            ]
+          },
+          {
+            "case": "Choose transforms for development browsers",
+            "iterations": 97,
+            "samples": [
+              102750.8556701026,
+              108083.76288659743,
+              97392.18556701043,
+              106588.05154639126,
+              97117.70103092828,
+              106802.40206185548,
+              108976.80412371109,
+              98508.58762886617,
+              100359.96907216491,
+              98489.69072164933,
+              110340.63917525754,
+              101530.07216494887
+            ]
+          },
+          {
+            "case": "Intersect native module support with browser targets",
+            "iterations": 1820,
+            "samples": [
+              5348.741208791183,
+              5325.183516483501,
+              4617.857142857197,
+              5055.380219780208,
+              4591.529670329669,
+              4858.150000000036,
+              4898.259890109853,
+              4845.810439560397,
+              4752.9532967033265,
+              4868.36098901098,
+              4948.512087912104,
+              4599.450549450538
+            ]
+          }
+        ],
+        "checksum": 13473
+      },
+      "vpm": {
+        "pid": 15353,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Choose transforms for production browsers",
+            "iterations": 35,
+            "samples": [
+              253134.5142857146,
+              278955.9428571433,
+              255598.80000000054,
+              326882.142857143,
+              268776.171428572,
+              252610.71428571345,
+              262295.2285714275,
+              249428.5714285703,
+              297197.62857142766,
+              286861.91428571416,
+              267285.71428571484,
+              253489.28571428685
+            ]
+          },
+          {
+            "case": "Choose transforms for development browsers",
+            "iterations": 97,
+            "samples": [
+              99258.1546391758,
+              100512.88659793763,
+              100399.91752577425,
+              99518.89690721624,
+              100829.89690721726,
+              102726.38144329931,
+              100983.6804123704,
+              98410.22680412377,
+              95823.8865979387,
+              97477.2371134019,
+              100875.4329896902,
+              95460.05154639205
+            ]
+          },
+          {
+            "case": "Intersect native module support with browser targets",
+            "iterations": 1820,
+            "samples": [
+              5849.107142857112,
+              5151.693956043953,
+              4871.268681318702,
+              4788.644505494498,
+              4779.85329670331,
+              4822.710439560438,
+              4898.603296703329,
+              5161.286813186826,
+              4764.079670329655,
+              4805.036813186771,
+              4719.55109890107,
+              5363.346703296718
+            ]
+          }
+        ],
+        "checksum": 5283
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 15365,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Choose transforms for production browsers",
+            "iterations": 40,
+            "samples": [
+              264579.17499999935,
+              254629.15000000093,
+              249884.3750000006,
+              276522.9000000005,
+              246949.99999999962,
+              258277.07499999943,
+              299672.9000000002,
+              246834.37500000023,
+              243886.45000000083,
+              261185.40000000078,
+              265520.85000000003,
+              310859.3749999997
+            ]
+          },
+          {
+            "case": "Choose transforms for development browsers",
+            "iterations": 85,
+            "samples": [
+              101028.9176470598,
+              106465.682352941,
+              94769.61176470494,
+              121153.4235294119,
+              104231.87058823608,
+              101699.99999999993,
+              104692.16470588194,
+              98805.40000000002,
+              105420.10588235238,
+              98030.38823529411,
+              105550.9764705876,
+              101095.10588235265
+            ]
+          },
+          {
+            "case": "Intersect native module support with browser targets",
+            "iterations": 1987,
+            "samples": [
+              4917.505284348309,
+              5300.264217413167,
+              4998.217413185717,
+              5324.694011071948,
+              5405.720684448927,
+              4807.393558127815,
+              4788.919476597883,
+              5569.241570206365,
+              4678.975842979334,
+              7158.929038751877,
+              5594.7196779064,
+              5217.09864116762
+            ]
+          }
+        ],
+        "checksum": 7654
+      },
+      "upstream": {
+        "pid": 15366,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Choose transforms for production browsers",
+            "iterations": 40,
+            "samples": [
+              264085.4250000004,
+              267182.27500000043,
+              264887.50000000035,
+              255460.42499999973,
+              262697.9250000005,
+              258343.75000000023,
+              257938.5500000001,
+              260606.2499999993,
+              260881.2499999999,
+              257161.47500000088,
+              259207.2999999999,
+              255437.50000000076
+            ]
+          },
+          {
+            "case": "Choose transforms for development browsers",
+            "iterations": 85,
+            "samples": [
+              99562.75294117698,
+              106200.98823529482,
+              95361.76470588303,
+              102531.85882352895,
+              100463.23529411705,
+              114575.00000000009,
+              100625.48235294157,
+              102057.35294117563,
+              94477.44705882328,
+              104655.40000000013,
+              95802.44705882305,
+              95963.72941176496
+            ]
+          },
+          {
+            "case": "Intersect native module support with browser targets",
+            "iterations": 1987,
+            "samples": [
+              5124.874182184207,
+              4647.730749874195,
+              4901.400603925541,
+              4860.929038751907,
+              4912.996980372462,
+              4994.1071967790385,
+              4793.868142929071,
+              4803.703069954681,
+              4600.905888273805,
+              4727.8137896326325,
+              4948.645193759417,
+              4703.510317060942
+            ]
+          }
+        ],
+        "checksum": 5456
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 15367,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Choose transforms for production browsers",
+            "iterations": 36,
+            "samples": [
+              261031.25000000047,
+              269457.19444444514,
+              692130.8055555563,
+              330184.0277777788,
+              268609.94444444467,
+              276456.0277777785,
+              264552.0833333342,
+              263773.16666666674,
+              279225.69444444415,
+              256093.7499999988,
+              256147.00000000015,
+              265790.499999999
+            ]
+          },
+          {
+            "case": "Choose transforms for development browsers",
+            "iterations": 97,
+            "samples": [
+              106053.26804123663,
+              98731.52577319578,
+              101335.90721649441,
+              104443.73195876385,
+              107075.17525773105,
+              100438.14432989756,
+              103966.49484536068,
+              99789.09278350601,
+              99897.76288659869,
+              104387.88659793828,
+              98329.89690721661,
+              105479.81443298959
+            ]
+          },
+          {
+            "case": "Intersect native module support with browser targets",
+            "iterations": 1909,
+            "samples": [
+              4768.050288108967,
+              4901.148245154499,
+              4805.046097433254,
+              4933.538501833437,
+              5177.448926139381,
+              4835.624934520711,
+              4816.767417496059,
+              4985.573074908346,
+              4838.506024096398,
+              4825.301204819218,
+              4658.198009428982,
+              5364.588789942371
+            ]
+          }
+        ],
+        "checksum": 8192
+      },
+      "vpm": {
+        "pid": 15383,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Choose transforms for production browsers",
+            "iterations": 36,
+            "samples": [
+              273826.38888888835,
+              258491.88888888914,
+              261354.16666666663,
+              259262.75000000015,
+              256086.8055555545,
+              256542.8333333336,
+              251380.77777777804,
+              262394.6944444447,
+              252944.4444444443,
+              249241.91666666692,
+              266869.1944444438,
+              258188.6666666659
+            ]
+          },
+          {
+            "case": "Choose transforms for development browsers",
+            "iterations": 97,
+            "samples": [
+              98412.80412371192,
+              97194.1546391749,
+              109695.87628865952,
+              109688.1443298974,
+              97014.17525773242,
+              105708.3402061863,
+              99180.83505154643,
+              101683.42268041239,
+              100850.08247422702,
+              103689.0103092779,
+              101799.82474226835,
+              101183.41237113415
+            ]
+          },
+          {
+            "case": "Intersect native module support with browser targets",
+            "iterations": 1909,
+            "samples": [
+              4880.434782608673,
+              4563.995285489791,
+              4746.617077003656,
+              4961.1052907281055,
+              4838.898899947649,
+              5187.336301728684,
+              5244.259821896295,
+              4816.22158198009,
+              5539.83342063904,
+              4861.947616553191,
+              4960.319539025662,
+              5141.413305395519
+            ]
+          }
+        ],
+        "checksum": 5216
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 15384,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Choose transforms for production browsers",
+            "iterations": 41,
+            "samples": [
+              256238.82926829232,
+              256767.26829268353,
+              253064.02439024422,
+              255391.2682926832,
+              260099.6097560976,
+              257484.75609756075,
+              242763.21951219454,
+              286120.9512195132,
+              250540.6341463421,
+              248464.43902438934,
+              265022.34146341524,
+              262343.4878048778
+            ]
+          },
+          {
+            "case": "Choose transforms for development browsers",
+            "iterations": 98,
+            "samples": [
+              102679.41836734713,
+              101486.82653061188,
+              99386.47959183657,
+              105928.98979591818,
+              107041.23469387775,
+              103844.38775510174,
+              106263.18367346881,
+              103434.52040816299,
+              96795.91836734685,
+              101794.2244897967,
+              95322.70408163172,
+              101789.12244897934
+            ]
+          },
+          {
+            "case": "Intersect native module support with browser targets",
+            "iterations": 2133,
+            "samples": [
+              4750.781528363811,
+              4918.698546647962,
+              4820.421003281725,
+              4813.076418190299,
+              4830.266760431311,
+              4586.888888888868,
+              4927.625410220348,
+              4850.66057196436,
+              4619.686357243373,
+              5039.908579465554,
+              4799.558368495106,
+              4779.379278012211
+            ]
+          }
+        ],
+        "checksum": 8112
+      },
+      "upstream": {
+        "pid": 15385,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Choose transforms for production browsers",
+            "iterations": 41,
+            "samples": [
+              272002.0243902433,
+              248264.21951219643,
+              247305.87804878067,
+              264948.1707317081,
+              250918.70731707313,
+              249543.70731707307,
+              240826.21951219506,
+              268422.75609756116,
+              255088.41463414594,
+              250942.0731707323,
+              263559.9512195116,
+              251813.02439024445
+            ]
+          },
+          {
+            "case": "Choose transforms for development browsers",
+            "iterations": 98,
+            "samples": [
+              99393.70408163281,
+              102446.85714285748,
+              102317.17346938723,
+              103450.68367346891,
+              100362.24489795827,
+              101892.42857142852,
+              106191.32653061213,
+              102735.96938775519,
+              98002.96938775499,
+              101549.32653061187,
+              94593.54081632668,
+              107426.86734693864
+            ]
+          },
+          {
+            "case": "Intersect native module support with browser targets",
+            "iterations": 2133,
+            "samples": [
+              5136.661978434133,
+              4679.930145335224,
+              4693.995311767465,
+              5166.5494608532745,
+              4732.633849038897,
+              4651.136896390072,
+              5130.840600093754,
+              4885.84153774029,
+              5369.472105016404,
+              4938.525550867361,
+              5141.4088138771785,
+              5014.96296296301
+            ]
+          }
+        ],
+        "checksum": 5230
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Choose transforms for production browsers",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 258535.4124999995,
+          "vpmNs": 250302.59999999986,
+          "changePct": -3.184404186795753
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 262508.33749999956,
+          "vpmNs": 259616.14999999938,
+          "changePct": -1.1017507205843269
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 258647.6142857147,
+          "vpmNs": 264790.47142857115,
+          "changePct": 2.374990838334501
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 259906.77499999962,
+          "vpmNs": 259731.2375000001,
+          "changePct": -0.06753863957548178
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 267200.22222222184,
+          "vpmNs": 258340.27777777752,
+          "changePct": -3.3158447140346325
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 251377.54878048837,
+          "vpmNs": 256503.0487804879,
+          "changePct": 2.038964905523555
+        }
+      ]
+    },
+    {
+      "case": "Choose transforms for development browsers",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 123923.95500000022,
+          "vpmNs": 98537.91499999943,
+          "changePct": -20.485175767671993
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 101794.29611650517,
+          "vpmNs": 101979.57281553396,
+          "changePct": 0.18201088479137262
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 102140.46391752573,
+          "vpmNs": 99959.40721649525,
+          "changePct": -2.135350298380856
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 100544.35882352931,
+          "vpmNs": 102965.93529411801,
+          "changePct": 2.4084657746328064
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 102651.20103092754,
+          "vpmNs": 101433.41752577327,
+          "changePct": -1.1863314729141483
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 102104.80102040787,
+          "vpmNs": 102236.82142857192,
+          "changePct": 0.12929892311102087
+        }
+      ]
+    },
+    {
+      "case": "Intersect native module support with browser targets",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 6268.170805572412,
+          "vpmNs": 4761.218049666833,
+          "changePct": -24.041347988888496
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 4799.737345041339,
+          "vpmNs": 4934.002582644634,
+          "changePct": 2.7973455202086273
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 4863.255494505508,
+          "vpmNs": 4846.98956043957,
+          "changePct": -0.33446595771732257
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 4832.316054353294,
+          "vpmNs": 5258.681429290394,
+          "changePct": 8.823209619184569
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 4837.065479308554,
+          "vpmNs": 4920.377160817168,
+          "changePct": 1.7223600107336923
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 4976.744256915185,
+          "vpmNs": 4816.748710736012,
+          "changePct": -3.2148637325870144
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Choose transforms for production browsers",
+      "upstream_ns": 259277,
+      "vpm_ns": 259674,
+      "change_pct": -0.6,
+      "upstream_first_pct": -0.4,
+      "vpm_first_pct": -0.6,
+      "process_range_pct": "-3.2, -1.1, 2.4, -0.1",
+      "control_max_abs_pct": 3.3,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Choose transforms for development browsers",
+      "upstream_ns": 101967,
+      "vpm_ns": 100969,
+      "change_pct": -1,
+      "upstream_first_pct": -11.3,
+      "vpm_first_pct": 1.3,
+      "process_range_pct": "-20.5, 0.2, -2.1, 2.4",
+      "control_max_abs_pct": 1.2,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Intersect native module support with browser targets",
+      "upstream_ns": 4848,
+      "vpm_ns": 4890,
+      "change_pct": 1.2,
+      "upstream_first_pct": -12.2,
+      "vpm_first_pct": 5.8,
+      "process_range_pct": "-24.0, 2.8, -0.3, 8.8",
+      "control_max_abs_pct": 3.2,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}

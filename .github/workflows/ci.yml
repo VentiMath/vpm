@@ -1520,6 +1520,12 @@ jobs:
           node scripts/babel-types-conformance/exports.cjs --check
           node scripts/babel-types-conformance/types.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbabel-types scripts/babel-types-conformance/types.cjs
+      - name: Babel compatibility data on node
+        run: |
+          npm --prefix scripts/babel-types-conformance/targets-control ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vbabel-compat-data/test/compat.test.cjs
+          node scripts/babel-types-conformance/compat.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbabel-compat-data scripts/babel-types-conformance/compat.cjs
       - name: Worker ignore rules on node
         run: |
           node scripts/pirates-conformance/ignore.cjs
@@ -3587,6 +3593,11 @@ jobs:
         run: |
           bun test packages/vbabel-types/test/types.test.cjs
           bun scripts/babel-types-conformance/types.cjs
+      - name: Babel compatibility data on bun
+        run: |
+          npm --prefix scripts/babel-types-conformance/targets-control ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vbabel-compat-data/test/compat.test.cjs
+          bun scripts/babel-types-conformance/compat.cjs
       - name: Worker ignore rules on bun
         run: |
           bun scripts/pirates-conformance/ignore.cjs
@@ -4506,6 +4517,8 @@ jobs:
         run: node --test packages/vbabel-helper-globals/test/globals.test.cjs
       - name: Windows Babel syntax operations
         run: node --test packages/vbabel-types/test/types.test.cjs
+      - name: Windows Babel compatibility data
+        run: node --test packages/vbabel-compat-data/test/compat.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund
