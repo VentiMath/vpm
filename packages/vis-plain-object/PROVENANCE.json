@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "is-plain-object",
+    "version": "2.0.4",
+    "npmIntegrity": "sha512-h5PpgXkWitc38BBMYawTYMWJHFZJVnBquFE57xFpjB8pJFiF6gZ+bU+WyI/yqXiFR5mdLsgYNaPe8uao6Uv9Og==",
+    "repository": "https://github.com/jonschlinkert/is-plain-object",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Astryx CLI installs jscodeshift 17.3.0. Its worker uses Babel Register 7.29.7, which copies transform options with clone-deep 4.0.1."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Recognize configuration records that clone-deep can copy with Object. See README for limits."
+  },
+  "changes": [
+    "Use visobject and inspect constructor descriptors without running getters.",
+    "Exclude classes that define their own isPrototypeOf method."
+  ],
+  "references": [
+    "https://github.com/jonschlinkert/is-plain-object"
+  ]
+}

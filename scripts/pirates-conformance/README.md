@@ -15,3 +15,11 @@ The [benchmarks](../../packages/vpirates/bench/results) measure registering and 
 Run `node scripts/pirates-conformance/kind.cjs` and repeat with Bun after installing this directory's locked dependencies. The fixture uses the two cloning libraries under Babel Register 7.29.7. It binds [vkind-of](../../packages/vkind-of) into both libraries, compares 76 labels with kind-of 6.0.3 and exercises 36 clone operations. Two more cases demonstrate nested records shared by the control when their methods resemble a generator or an arguments object.
 
 The worker check runs Babel Register's own option copying in both synchronous and asynchronous transforms. It checks callback identity, independent configuration objects, matching code and mappings, and ignored files. The [benchmark](../../packages/vkind-of/bench/results) times mixed classification, binary and collection values, and a complete copy of a representative worker configuration. It excludes compilation.
+
+## is-plain-object
+
+Run `node scripts/pirates-conformance/plain.cjs` and repeat with Bun. The comparison targets the callable is-plain-object 2.0.4 dependency of clone-deep 4.0.1. It checks 40 records and other inputs against the control, then installs both [vis-plain-object](../../packages/vis-plain-object) and [vkind-of](../../packages/vkind-of) in the unchanged callers. The same worker checks run with both VPM packages.
+
+The suite compares 256 combinations of inherited options, frozen records, cross-realm objects, class instances, callbacks, regular expressions and dictionaries. It checks equality and reference sharing separately. In the control an instance with an `isPrototypeOf` method causes its constructor to run again during copying. Another input has a constructor getter which throws when the control reads it. The VPM pair preserves each input by reference.
+
+The [benchmark](../../packages/vis-plain-object/bench/results) isolates the plain-record check in two batches. It also times copies with only the predicate replaced and with both VPM classifiers. The caller, input shape and cloning algorithms are the same in each comparison. These measurements cover a transitive development tool and give no estimate of site rendering performance.
