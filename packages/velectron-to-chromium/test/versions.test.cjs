@@ -4,12 +4,13 @@ const assert = require("node:assert/strict");
 const versions = require("velectron-to-chromium/versions");
 test("line keys stay ordered, including a two-digit minor", () => {
   const keys = Object.keys(versions);
-  assert.equal(keys.length, 238);
+  assert.equal(keys.length, 297);
   assert.equal(keys[0], "0.20");
-  assert.equal(keys.at(-1), "41.0");
+  assert.equal(keys.at(-1), "46.0");
   assert.equal(keys[keys.indexOf("37.9") + 1], "37.10");
   assert.notEqual(keys.indexOf("37.10"), keys.indexOf("37.1"));
   assert.equal(versions["41.0"], "146");
+  assert.equal(versions["46.0"], "160");
   assert.equal(versions["41.0.0"], undefined);
   assert.equal(versions["41.99"], undefined);
 });

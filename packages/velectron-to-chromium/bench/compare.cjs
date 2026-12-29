@@ -25,7 +25,7 @@ require("../../../scripts/bench-process.cjs")
         "measure.cjs",
         "graph.cjs",
         "electron-data.cjs",
-        "package-lock.json",
+        "current/package-lock.json",
       ].map((s) => controls + s),
     ],
   })

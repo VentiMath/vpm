@@ -2,6 +2,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const { source } = require("./graph.cjs");
 
 // Input is an ordered build history. Keep each line in first appearance
 // order, but let later builds change its browser in either direction.
@@ -17,7 +18,7 @@ function project(history) {
   return Object.fromEntries(lines);
 }
 function generate() {
-  const map = project(require("electron-to-chromium/full-versions.json"));
+  const map = project(source("electron-to-chromium/full-versions.json"));
   const rows = [];
   let family;
   for (const [key, value] of Object.entries(map)) {

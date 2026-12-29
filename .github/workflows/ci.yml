@@ -1534,6 +1534,7 @@ jobs:
           node scripts/testing-library-conformance/leaf-archives.cjs vbabel-template scripts/babel-types-conformance/template.cjs
       - name: Node release tables on node
         run: |
+          npm --prefix scripts/browserslist-conformance/current ci --ignore-scripts --no-audit --no-fund
           npm --prefix scripts/browserslist-conformance ci --ignore-scripts --no-audit --no-fund
           node --test packages/vnode-releases/test/releases.test.cjs
           node scripts/browserslist-conformance/node.cjs
@@ -3622,6 +3623,7 @@ jobs:
           bun scripts/babel-types-conformance/template.cjs
       - name: Node release tables on bun
         run: |
+          npm --prefix scripts/browserslist-conformance/current ci --ignore-scripts --no-audit --no-fund
           npm --prefix scripts/browserslist-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vnode-releases/test/releases.test.cjs
           bun scripts/browserslist-conformance/node.cjs

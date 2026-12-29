@@ -1,6 +1,6 @@
 "use strict";
 const assert = require("node:assert/strict");
-const { graph, application } = require("./graph.cjs");
+const { current: graph, application } = require("./graph.cjs");
 function searches(upstream, queries) {
   return [
     ["Resolve the production browser query", application[0]],

@@ -22,12 +22,20 @@ function folder(name) {
 }
 // Clone only the consuming module. All other dependencies resolve from the
 // pinned graph in this directory. No import hooks or edits to the caller.
+const modern = path.join(__dirname, "current");
+const source = createRequire(path.join(modern, "package.json"));
+function current(...names) {
+  return caller(modern, names);
+}
 function graph(...names) {
-  const dir = fs.mkdtempSync(path.join(__dirname, "graph-"));
+  return caller(__dirname, names);
+}
+function caller(base, names) {
+  const dir = fs.mkdtempSync(path.join(base, "graph-"));
   try {
     const modules = path.join(dir, "node_modules");
     fs.cpSync(
-      path.join(__dirname, "node_modules/browserslist"),
+      path.join(base, "node_modules/browserslist"),
       path.join(modules, "browserslist"),
       { recursive: true },
     );
@@ -69,4 +77,12 @@ function unknown(expected, actual, query) {
   assert.deepEqual(outcome(actual, query), refusal);
   assert.deepEqual(actual(query, { ignoreUnknownVersions: true }), []);
 }
-module.exports = { application, folder, graph, check, unknown };
+module.exports = {
+  application,
+  folder,
+  graph,
+  current,
+  source,
+  check,
+  unknown,
+};

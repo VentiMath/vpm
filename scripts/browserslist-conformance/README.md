@@ -1,6 +1,6 @@
 # Browserslist conformance
 
-The fixture pins the application's Browserslist 4.28.1 graph. Run `npm ci --ignore-scripts` in this directory. The checks load an unchanged copy of the caller with the candidate package under the expected dependency name and compare it with a separate upstream graph. Both use the same browser data. Result caching is disabled so date probes and queries actually run.
+The `current` fixture targets Browserslist 4.30.0 and current data. Keep the application’s Browserslist 4.28.1 graph here as a migration control. Run both `npm ci --ignore-scripts` and `npm --prefix current ci --ignore-scripts` in this directory. The checks load an unchanged copy of the caller with the candidate package under the expected dependency name and compare it with a separate upstream graph. Both use the same browser data. Result caching is disabled so date probes and queries actually run.
 
 Production uses `>0.2%`, `not dead` and `not op_mini all`. Development uses the last Chrome and Firefox versions and the last three Safari versions. Each check includes both sets. The benchmark measures these queries in initialized processes. Loading the module and reading files from disk are outside the timed regions.
 
@@ -12,6 +12,6 @@ The [benchmark](../../packages/vnode-releases/bench/results) also decodes the tw
 
 ## Electron to Chromium
 
-Run `node electron-data.cjs` to build the [forward lookup](../../packages/velectron-to-chromium) from the ISC-licensed full build history. The last build for each minor line determines the Chromium major. Taking the maximum would give the wrong result for Electron 1.4. Excluding every prerelease would lose 2.1.
+Run `node electron-data.cjs` to build the [forward lookup](../../packages/velectron-to-chromium) from the current fixture’s ISC-licensed full build history. The last build for each minor line determines the Chromium major. Taking the maximum would give the wrong result for Electron 1.4. Excluding every prerelease would lose 2.1.
 
 Run `node electron.cjs` and `bun electron.cjs` to compare the ordered table against the separate upstream short map, then exercise Browserslist with the Electron map alone and with both VPM tables together. Checks include application queries, every minor line, every stable patch, ranges, mixed targets and unknown versions. The [benchmark](../../packages/velectron-to-chromium/bench/results) measures the two browser queries and two Electron selectors.
