@@ -1,0 +1,38 @@
+{
+  "name": "vreact-dom-types",
+  "version": "19.3.0",
+  "description": "Root mounting, portals and server markup for the React 19.3 frontend",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts"
+    },
+    "./package.json": "./package.json",
+    "./client": {
+      "types": "./client.d.ts"
+    },
+    "./server": {
+      "types": "./server.d.ts"
+    }
+  },
+  "files": [
+    "index.d.ts",
+    "client.d.ts",
+    "server.d.ts",
+    "PROVENANCE.json"
+  ],
+  "license": "MIT",
+  "vpm": {
+    "kind": "types",
+    "upstream": "@types/react-dom@19.3.0",
+    "typescript": ">=7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vreact-dom-types"
+  },
+  "dependencies": {
+    "vreact-types": "workspace:*"
+  }
+}
