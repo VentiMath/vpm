@@ -107,7 +107,8 @@ async function main() {
         }
         assert.equal(await bounded(new Http2Client(null).send(config('/no-headers'))), vpm ? 'app/network-error' : 'pending');
         assert.equal(await bounded(new Http2Client(null).send(config('/invalid-gzip'))), vpm ? 'app/network-error' : 'pending');
-        assert.equal(await bounded(new Http2Client(null).send(config('/truncated'))), !vpm && process.versions.bun ? 'ok' : 'app/network-error');
+        // Bun 1.5 and Node 24 both reject short and oversized HTTP/2 bodies.
+        assert.equal(await bounded(new Http2Client(null).send(config('/truncated'))), 'app/network-error');
         assert.equal((await new Http2Client(null).send({...config('/head'), method: 'HEAD'})).text, '');
         await assert.rejects(new Http2Client(null).send(config('/not-modified')), error => error.response?.status === 304);
         const reset = await bounded(new Http2Client(null).send(config('/reset')));
@@ -117,7 +118,7 @@ async function main() {
         assert.equal((await new Http2Client(null).send(config('/echo'))).status, 200);
         // Excess wire data can make Node terminate the whole invalid peer
         // session. Check it last; session reuse is not promised after that.
-        assert.equal(await bounded(new Http2Client(null).send(config('/excess'))), !vpm && process.versions.bun ? 'pending' : 'app/network-error');
+        assert.equal(await bounded(new Http2Client(null).send(config('/excess'))), 'app/network-error');
     } finally {
         session.destroy(); server.stdin.end('close\n'); await once(server, 'exit');
     }
