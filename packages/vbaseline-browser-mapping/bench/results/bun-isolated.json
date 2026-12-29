@@ -1,0 +1,1866 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-29T06:51:12.788Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/browserslist-conformance/baseline-data.cjs": "52cf92f5e5ec0aaf16540cad33a21ea29b37a090205eb077a579b716003e9e94",
+    "../../scripts/browserslist-conformance/current/package-lock.json": "257ac13b99873f32edb8ffdbdd3df9384546167d4e343c088ac9f3712cc13b79",
+    "../../scripts/browserslist-conformance/graph.cjs": "e94087ccd767404d986816a6f48c98b9160dd84cdeaa88e8f520e480ba1f5d40",
+    "../../scripts/browserslist-conformance/measure.cjs": "42e1a19912ec4aca2d93ab4cbd88440305185fdd0d817270141b2d132449499f",
+    "PROVENANCE.json": "3e3b4ce86e0def1b0376ca5e2c8f05ad24437cb88092560926d250be53f4d31b",
+    "bench/compare.cjs": "1bbd51c3a499424ba785aaca7ee5ed149ce0929f4bcbdc6744889ec322e20628",
+    "index.cjs": "e327653dede8c9feb0154da37d9a34ec281fb0c2221c12142cb533bbb907ee7e",
+    "package.json": "1b0f158dc320ff18205c26ef87f79502e1b25ba693443db4ebf3bc261584e534",
+    "timeline.json": "315a628ccae00e77c2083df3ba9d626a50eac9d794e595bb01b6ee002face842"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 90242,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Select 2024 core browser minimums",
+            "iterations": 283,
+            "samples": [
+              35299.0282685513,
+              34883.09893992932,
+              37967.16961130742,
+              35460.54063604233,
+              34805.35689045939,
+              34698.173144876404,
+              34676.82332155492,
+              35060.95406360431,
+              35195.81978798569,
+              34917.10954063613,
+              34850.265017667974,
+              35598.64664310948
+            ]
+          },
+          {
+            "case": "Select dated minimums with downstream browsers",
+            "iterations": 281,
+            "samples": [
+              34265.124555160255,
+              34176.45551601407,
+              34756.22775800694,
+              34712.1886120998,
+              35045.2241992883,
+              35002.37366548023,
+              35553.82562277588,
+              33999.55516014216,
+              34794.928825622796,
+              34422.59786476851,
+              35494.5160142346,
+              36716.63701067605
+            ]
+          },
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 152,
+            "samples": [
+              64819.631578947236,
+              67386.23684210521,
+              64731.08552631632,
+              63158.17105263178,
+              62512.88157894776,
+              63176.809210526575,
+              63149.40131578938,
+              62790.5657894738,
+              66304.00000000012,
+              63637.335526316376,
+              64137.059210526255,
+              64385.41447368388
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 479,
+            "samples": [
+              22428.49686847597,
+              22938.84759916516,
+              22008.00417536557,
+              23483.210855949954,
+              22243.47599164905,
+              22584.116910229757,
+              23213.37787056382,
+              24472.42588726498,
+              22934.58663883121,
+              24810.36951983285,
+              24555.062630480472,
+              23262.78705636744
+            ]
+          },
+          {
+            "case": "Resolve Baseline 2024 through Browserslist",
+            "iterations": 60,
+            "samples": [
+              168070.13333333316,
+              167906.93333333594,
+              173083.33333333317,
+              160681.25000000084,
+              157731.93333333213,
+              167096.53333333562,
+              178495.83333333308,
+              165424.3000000027,
+              156890.28333333303,
+              175477.7666666655,
+              170033.3333333333,
+              161500.0000000009
+            ]
+          }
+        ],
+        "checksum": 12967
+      },
+      "vpm": {
+        "pid": 90244,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Select 2024 core browser minimums",
+            "iterations": 283,
+            "samples": [
+              204.20848056540214,
+              226.44522968200792,
+              202.73851590098616,
+              202.44169611314712,
+              204.50530035334162,
+              202.15194346289854,
+              202.29681978802284,
+              202.8869257950061,
+              204.06360424027784,
+              202.44522968194235,
+              202.44522968194235,
+              203.32508833927463
+            ]
+          },
+          {
+            "case": "Select dated minimums with downstream browsers",
+            "iterations": 281,
+            "samples": [
+              500.5907473309971,
+              512.60498220625,
+              498.0711743771484,
+              512.7508896797982,
+              501.33451957313497,
+              524.9110320283969,
+              502.37010676155995,
+              501.3345195729327,
+              509.49110320266385,
+              501.7793594304723,
+              514.380782918163,
+              493.4733096085431
+            ]
+          },
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 152,
+            "samples": [
+              62751.91447368469,
+              67697.92105263144,
+              67997.53289473643,
+              66686.12500000019,
+              64705.322368421555,
+              72695.72368421064,
+              65812.23026315802,
+              64426.26315789524,
+              62080.59210526372,
+              65241.50000000056,
+              66316.88815789523,
+              60946.54605263148
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 479,
+            "samples": [
+              23496.868475991643,
+              23427.1064718163,
+              24507.30688935265,
+              23484.68893528196,
+              23806.279749477973,
+              22669.9728601253,
+              26684.1503131526,
+              22885.350730688715,
+              24756.0897703551,
+              24799.14822546968,
+              22946.849686847327,
+              23717.118997912323
+            ]
+          },
+          {
+            "case": "Resolve Baseline 2024 through Browserslist",
+            "iterations": 60,
+            "samples": [
+              134581.9499999986,
+              133878.48333333447,
+              135748.61666666795,
+              132183.3333333302,
+              122993.75000000054,
+              119177.76666666668,
+              114461.79999999989,
+              117715.96666666634,
+              128888.18333333348,
+              129455.55000000012,
+              122034.73333333552,
+              129111.81666666684
+            ]
+          }
+        ],
+        "checksum": 215120
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 90245,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Select 2024 core browser minimums",
+            "iterations": 49740,
+            "samples": [
+              212.4807398472055,
+              211.03572577402542,
+              221.72129071170065,
+              213.79674306393264,
+              219.04320466425344,
+              211.4763570566942,
+              219.10434258142263,
+              214.3688781664658,
+              222.2565540812227,
+              214.94270205066394,
+              221.3300965018095,
+              221.25050261359172
+            ]
+          },
+          {
+            "case": "Select dated minimums with downstream browsers",
+            "iterations": 19292,
+            "samples": [
+              571.3853410740176,
+              565.6360149284664,
+              559.2753991291719,
+              554.7117976363264,
+              593.2446091644158,
+              574.1866576819427,
+              524.6151254405949,
+              561.3639332365751,
+              558.1350818992354,
+              558.5994194484731,
+              548.3296184947154,
+              558.4612274517916
+            ]
+          },
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 171,
+            "samples": [
+              66930.3099415202,
+              61164.95906432742,
+              59004.63157894797,
+              64391.32163742662,
+              59509.26315789442,
+              62582.3625730989,
+              60235.380116959095,
+              66980.26315789467,
+              65842.83625731018,
+              64685.18713450266,
+              63646.684210526575,
+              69903.99415204668
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 439,
+            "samples": [
+              23522.39863325787,
+              22858.296127562473,
+              23180.332574031814,
+              24767.65375854225,
+              21229.97266514816,
+              22353.929384965722,
+              25535.118451024842,
+              24406.416856492346,
+              25958.428246013973,
+              24138.287015944894,
+              24549.924829157208,
+              23269.835990888154
+            ]
+          },
+          {
+            "case": "Resolve Baseline 2024 through Browserslist",
+            "iterations": 73,
+            "samples": [
+              122647.26027396985,
+              111771.10958904026,
+              126666.67123287829,
+              131157.53424657456,
+              123298.52054794584,
+              125445.20547945244,
+              115942.91780821948,
+              134449.7671232864,
+              129256.84931506985,
+              123678.08219177937,
+              124919.52054794438,
+              123658.68493150767
+            ]
+          }
+        ],
+        "checksum": 36288
+      },
+      "upstream": {
+        "pid": 90246,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Select 2024 core browser minimums",
+            "iterations": 49740,
+            "samples": [
+              35341.878588661035,
+              35457.2518898271,
+              35289.70229191797,
+              35422.46851628468,
+              35211.03069963814,
+              35287.01497788504,
+              35068.499537595475,
+              35333.64495375957,
+              35153.0148572578,
+              35109.35448331324,
+              35405.88811821474,
+              35140.97054684362
+            ]
+          },
+          {
+            "case": "Select dated minimums with downstream browsers",
+            "iterations": 19292,
+            "samples": [
+              38969.626891976106,
+              34877.187849885864,
+              35065.33148455314,
+              34887.0818473978,
+              35024.070858386745,
+              35168.77679867313,
+              35243.43427327396,
+              34714.996319717895,
+              34887.45552560654,
+              35744.5054945058,
+              34934.77436243019,
+              34681.31220194907
+            ]
+          },
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 171,
+            "samples": [
+              66544.1052631607,
+              68751.947368391,
+              62667.883040924,
+              69714.67251462041,
+              67473.68421052904,
+              71043.37426898653,
+              65904.23976608664,
+              72520.46783624575,
+              66770.70760233831,
+              68033.13450293298,
+              60323.09941520263,
+              62033.140350857204
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 439,
+            "samples": [
+              23031.701594528822,
+              23614.08428246633,
+              22641.419134394993,
+              25404.801822310164,
+              23219.15489750472,
+              24013.47835991409,
+              23720.482915711746,
+              23320.710706150112,
+              23877.373576314207,
+              23932.42141229508,
+              23244.02050113113,
+              23486.236902049943
+            ]
+          },
+          {
+            "case": "Resolve Baseline 2024 through Browserslist",
+            "iterations": 73,
+            "samples": [
+              155741.43835622896,
+              161765.41095883792,
+              156444.06849306717,
+              177506.27397258978,
+              179858.45205480908,
+              163805.36986302826,
+              171001.15068492477,
+              173433.7945205992,
+              161618.72602740864,
+              166547.94520542203,
+              160221.46575345038,
+              174474.87671228845
+            ]
+          }
+        ],
+        "checksum": 7968
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 91207,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Select 2024 core browser minimums",
+            "iterations": 273,
+            "samples": [
+              35449.787545787585,
+              34822.34432234418,
+              35519.83882783899,
+              36442.91575091574,
+              35821.88644688651,
+              35629.732600732445,
+              36084.70695970705,
+              35724.81684981691,
+              33920.02197802187,
+              34357.90476190474,
+              35605.615384615325,
+              35628.355311355306
+            ]
+          },
+          {
+            "case": "Select dated minimums with downstream browsers",
+            "iterations": 281,
+            "samples": [
+              34853.3487544486,
+              34307.97864768677,
+              35485.91459074733,
+              36584.96441281156,
+              35349.049822064095,
+              34899.3167259785,
+              34326.957295373424,
+              34209.81850533784,
+              34716.63701067601,
+              34550.71174377228,
+              34265.715302490935,
+              32827.697508896985
+            ]
+          },
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 149,
+            "samples": [
+              60470.080536913505,
+              64684.000000000124,
+              62087.805369127476,
+              70684.00671140953,
+              61365.77181208065,
+              61492.449664429514,
+              66584.45637583936,
+              68816.0000000003,
+              63243.85234899375,
+              62986.3020134227,
+              61069.91275167796,
+              64129.75167785247
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 456,
+            "samples": [
+              23567.70833333343,
+              24516.357456140246,
+              21827.576754386075,
+              24072.278508772102,
+              22542.763157894955,
+              23452.850877193116,
+              22624.26973684222,
+              23860.10526315798,
+              22665.844298245476,
+              22616.410087719312,
+              25740.861842105565,
+              22766.539473683893
+            ]
+          },
+          {
+            "case": "Resolve Baseline 2024 through Browserslist",
+            "iterations": 62,
+            "samples": [
+              169447.58064516186,
+              164686.1612903231,
+              166866.2580645134,
+              161756.0483870963,
+              155115.5967741953,
+              155706.3225806426,
+              158336.01612903367,
+              163091.4032258048,
+              155530.91935484073,
+              156026.88709677456,
+              167661.29032258035,
+              162811.14516128847
+            ]
+          }
+        ],
+        "checksum": 12632
+      },
+      "vpm": {
+        "pid": 91209,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Select 2024 core browser minimums",
+            "iterations": 273,
+            "samples": [
+              204.21245421251834,
+              204.97435897437344,
+              202.98901098893663,
+              202.5347985348299,
+              203.14652014646455,
+              203.75457875454958,
+              203.60073260067543,
+              203.60073260077957,
+              228.32967032974798,
+              202.3809523809557,
+              202.9926739926945,
+              203.1428571428108
+            ]
+          },
+          {
+            "case": "Select dated minimums with downstream browsers",
+            "iterations": 281,
+            "samples": [
+              535.5871886119766,
+              528.7651245550666,
+              537.5124555160877,
+              1421.7081850535442,
+              539.7366548043925,
+              521.647686832815,
+              522.8362989322902,
+              517.9430604981411,
+              533.8078291816161,
+              505.932384341538,
+              512.3060498220563,
+              532.4733096085927
+            ]
+          },
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 149,
+            "samples": [
+              68326.0671140944,
+              61808.72483221509,
+              67956.93959731546,
+              62872.4832214761,
+              62478.744966443206,
+              59817.38926174553,
+              58740.77181208074,
+              61927.85234899347,
+              61079.69798657777,
+              60624.724832214204,
+              58010.63087248343,
+              60738.25503355751
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 456,
+            "samples": [
+              23776.041666666824,
+              22514.072368420904,
+              24128.28947368408,
+              30659.17324561409,
+              23230.6293859649,
+              23020.103070175417,
+              24428.087719298364,
+              22356.44956140342,
+              23782.438596491193,
+              23274.489035087667,
+              23802.265350877213,
+              24237.572368421
+            ]
+          },
+          {
+            "case": "Resolve Baseline 2024 through Browserslist",
+            "iterations": 62,
+            "samples": [
+              120260.08064516015,
+              129116.93548387355,
+              125159.93548387058,
+              115837.3548387097,
+              124241.25806451743,
+              125039.6612903233,
+              125130.37096774101,
+              125015.46774193495,
+              116368.95161290516,
+              127247.32258064822,
+              136044.35483871162,
+              119397.17741935392
+            ]
+          }
+        ],
+        "checksum": 221978
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 91210,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Select 2024 core browser minimums",
+            "iterations": 49391,
+            "samples": [
+              212.94786499564694,
+              209.3633860419914,
+              209.51691603733545,
+              222.44520256727014,
+              213.7433945455653,
+              214.44105201352565,
+              219.91522747059162,
+              216.78965803486412,
+              223.20108926727482,
+              225.15152558158448,
+              222.9370330627046,
+              208.38478670203042
+            ]
+          },
+          {
+            "case": "Select dated minimums with downstream browsers",
+            "iterations": 16988,
+            "samples": [
+              551.7595950082407,
+              561.2221568165764,
+              554.8082764304265,
+              559.1790087120308,
+              561.1877796091356,
+              551.7350482693679,
+              539.6971391570502,
+              572.997586531666,
+              541.2374617376946,
+              559.524841064283,
+              558.1489286555177,
+              570.8024487873836
+            ]
+          },
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 158,
+            "samples": [
+              62988.39873417742,
+              61850.208860759514,
+              60134.49367088553,
+              64534.284810126555,
+              67818.56962025307,
+              63335.70886075993,
+              63313.55696202556,
+              66858.91772151909,
+              63975.20886075999,
+              61111.28481012645,
+              61878.42405063294,
+              63124.734177215105
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 441,
+            "samples": [
+              23342.591836734693,
+              21535.054421768848,
+              23845.89795918387,
+              24576.530612244936,
+              23678.666666666555,
+              25422.24036281166,
+              23166.09977324251,
+              23001.32426303836,
+              23642.57369614514,
+              22919.97278911565,
+              23276.832199546494,
+              23353.362811790998
+            ]
+          },
+          {
+            "case": "Resolve Baseline 2024 through Browserslist",
+            "iterations": 70,
+            "samples": [
+              126622.01428571343,
+              119424.99999999785,
+              119677.38571428787,
+              137438.68571428783,
+              125963.08571428705,
+              122282.72857143046,
+              121845.82857143076,
+              116587.5000000012,
+              124978.57142857031,
+              147563.08571428625,
+              118405.95714285687,
+              121204.17142857278
+            ]
+          }
+        ],
+        "checksum": 35916
+      },
+      "upstream": {
+        "pid": 91240,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Select 2024 core browser minimums",
+            "iterations": 49391,
+            "samples": [
+              36038.78996173391,
+              36047.05057601589,
+              36309.12261343161,
+              36096.918811119445,
+              35073.76428904052,
+              35012.83634670283,
+              35008.60142536087,
+              35006.756453604896,
+              35031.6353181754,
+              35017.771456338145,
+              34892.37158591649,
+              35051.763823368594
+            ]
+          },
+          {
+            "case": "Select dated minimums with downstream browsers",
+            "iterations": 16988,
+            "samples": [
+              34729.0440310807,
+              34910.79485519187,
+              34729.37026136084,
+              34901.567753708354,
+              34987.53043324703,
+              35059.82652460568,
+              35077.93983988666,
+              35264.10060042384,
+              34767.4387803154,
+              34769.33959265329,
+              34896.20373204608,
+              35725.32817282807
+            ]
+          },
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 158,
+            "samples": [
+              64854.95569621532,
+              66224.42405062464,
+              71256.32911394651,
+              70189.34810125009,
+              67253.68987338962,
+              64811.449367109075,
+              71958.60126583146,
+              65107.59493673355,
+              65700.9493671133,
+              67111.81645566941,
+              69881.86075950235,
+              66940.40506330496
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 441,
+            "samples": [
+              27408.068027210586,
+              24297.05215420359,
+              22628.49433105975,
+              24072.65759635872,
+              24209.37188207663,
+              23164.49433106144,
+              23410.430839003453,
+              23452.476190472793,
+              23942.365079360952,
+              30823.69614513686,
+              24016.818594095235,
+              24202.854875278506
+            ]
+          },
+          {
+            "case": "Resolve Baseline 2024 through Browserslist",
+            "iterations": 70,
+            "samples": [
+              176982.72857139402,
+              170515.4714285787,
+              179191.07142858722,
+              162039.28571433478,
+              175892.27142858104,
+              151261.3142857195,
+              170725.60000004678,
+              176075.60000001933,
+              154431.54285718006,
+              167594.64285714785,
+              163476.18571432706,
+              171619.04285718006
+            ]
+          }
+        ],
+        "checksum": 8032
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 91502,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Select 2024 core browser minimums",
+            "iterations": 272,
+            "samples": [
+              36945.46691176464,
+              36795.34558823526,
+              37080.268382353075,
+              37283.24264705893,
+              36559.28308823524,
+              35456.34191176482,
+              34456.49632352958,
+              36152.26838235293,
+              35042.7389705883,
+              35520.22058823525,
+              35705.88235294135,
+              35812.50000000016
+            ]
+          },
+          {
+            "case": "Select dated minimums with downstream browsers",
+            "iterations": 281,
+            "samples": [
+              35224.04982206412,
+              36004.44839857656,
+              35708.18505338076,
+              36757.70818505315,
+              35313.46263345203,
+              34079.33096085438,
+              34527.58007117455,
+              34500.29893238461,
+              34475.683274021474,
+              37471.23487544472,
+              34411.18149466184,
+              34707.44483985765
+            ]
+          },
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 132,
+            "samples": [
+              67491.79545454525,
+              68723.48484848496,
+              68395.20454545495,
+              60744.31818181879,
+              68561.24242424306,
+              62776.83333333374,
+              64169.825757575745,
+              69138.57575757602,
+              70832.07575757566,
+              76405.30303030321,
+              72408.45454545524,
+              64595.32575757545
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 388,
+            "samples": [
+              22344.07216494838,
+              23401.95360824751,
+              21910.865979381608,
+              23833.33247422687,
+              21983.786082474002,
+              22102.126288659656,
+              22367.48195876319,
+              23138.425257731968,
+              24271.58505154637,
+              25881.871134020494,
+              23181.809278350283,
+              24670.74742268026
+            ]
+          },
+          {
+            "case": "Resolve Baseline 2024 through Browserslist",
+            "iterations": 60,
+            "samples": [
+              168944.4499999998,
+              166055.54999999868,
+              162122.91666666942,
+              187968.74999999694,
+              178177.76666666608,
+              160022.216666664,
+              170422.91666666642,
+              170627.76666666652,
+              166479.16666666637,
+              157054.84999999727,
+              158913.18333333402,
+              170763.20000000278
+            ]
+          }
+        ],
+        "checksum": 12227
+      },
+      "vpm": {
+        "pid": 91512,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Select 2024 core browser minimums",
+            "iterations": 272,
+            "samples": [
+              35364.889705882335,
+              36483.30147058817,
+              38285.08088235286,
+              35066.481617647165,
+              35016.393382352864,
+              35833.94485294111,
+              35968.29044117639,
+              36710.4779411765,
+              36340.22794117651,
+              35020.98529411768,
+              35505.05514705883,
+              35266.393382352806
+            ]
+          },
+          {
+            "case": "Select dated minimums with downstream browsers",
+            "iterations": 281,
+            "samples": [
+              36013.04982206423,
+              32749.704626334587,
+              34124.55516014255,
+              34851.277580070935,
+              34206.8505338078,
+              36546.5622775801,
+              35953.736654804095,
+              34572.508896797175,
+              34968.56583629872,
+              34710.85409252658,
+              34781.43772241962,
+              36863.28469750873
+            ]
+          },
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 132,
+            "samples": [
+              70396.46212121201,
+              68103.21969697005,
+              64547.66666666612,
+              65545.7651515147,
+              70256.94696969684,
+              94381.3106060609,
+              68711.80303030336,
+              65675.18939393945,
+              68664.77272727294,
+              61162.56818181786,
+              61987.37121212099,
+              60533.77272727265
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 388,
+            "samples": [
+              25931.056701030855,
+              28593.96391752527,
+              23109.858247422737,
+              23208.87113402063,
+              24950.81443298975,
+              23299.61340206131,
+              25449.525773195575,
+              22924.935567010198,
+              24217.247422680164,
+              25223.260309278245,
+              22937.391752577692,
+              24955.1134020622
+            ]
+          },
+          {
+            "case": "Resolve Baseline 2024 through Browserslist",
+            "iterations": 60,
+            "samples": [
+              167096.5166666671,
+              166469.4499999996,
+              196373.61666666492,
+              173842.36666666766,
+              171090.98333333276,
+              169093.74999999805,
+              177546.53333333103,
+              165848.61666666484,
+              165204.16666666808,
+              156500.68333333515,
+              152762.49999999814,
+              181580.55000000104
+            ]
+          }
+        ],
+        "checksum": 10340
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 91521,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Select 2024 core browser minimums",
+            "iterations": 273,
+            "samples": [
+              36763.432234432235,
+              34618.7435897436,
+              34914.377289377255,
+              36025.94505494505,
+              36527.472527472666,
+              36270.29670329671,
+              36180.556776556616,
+              36220.84981684973,
+              35141.333333333205,
+              33075.39560439561,
+              37694.13919413923,
+              34842.94871794881
+            ]
+          },
+          {
+            "case": "Select dated minimums with downstream browsers",
+            "iterations": 281,
+            "samples": [
+              37581.701067615395,
+              35575.772241992985,
+              35993.622775800985,
+              36335.85409252669,
+              33158.06405693983,
+              34652.879003558926,
+              35202.10320284661,
+              35334.220640569656,
+              34737.249110320285,
+              35511.71174377225,
+              36742.88256227756,
+              35465.30249110345
+            ]
+          },
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 142,
+            "samples": [
+              62718.605633803316,
+              61023.76760563328,
+              65394.3661971835,
+              70004.40140845119,
+              66292.5422535212,
+              65888.5000000002,
+              68124.11971830996,
+              64589.1971830983,
+              64982.39436619773,
+              68142.30985915555,
+              66677.5281690141,
+              72191.9014084509
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 453,
+            "samples": [
+              23097.40618101543,
+              24577.629139073233,
+              22693.708609271576,
+              28714.67991169975,
+              28042.863134657713,
+              23879.507726269265,
+              23638.061810154475,
+              26579.836644591833,
+              24029.98454746136,
+              23186.348785871996,
+              24899.192052980274,
+              23734.73289183255
+            ]
+          },
+          {
+            "case": "Resolve Baseline 2024 through Browserslist",
+            "iterations": 67,
+            "samples": [
+              175069.64179104407,
+              182729.477611939,
+              172829.59701492474,
+              176051.6119402993,
+              163305.35820895366,
+              168794.77611940328,
+              184796.01492537375,
+              172814.0447761207,
+              182293.53731343264,
+              167816.5373134324,
+              159429.1044776114,
+              185601.37313433012
+            ]
+          }
+        ],
+        "checksum": 12240
+      },
+      "upstream": {
+        "pid": 91563,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Select 2024 core browser minimums",
+            "iterations": 273,
+            "samples": [
+              37411.7802197802,
+              36959.556776556856,
+              36201.769230769234,
+              36545.787545787665,
+              37164.53113553112,
+              34761.29304029316,
+              36170.787545787476,
+              35821.120879120994,
+              37528.54212454194,
+              35640.109890109976,
+              37072.648351648364,
+              36580.73992674008
+            ]
+          },
+          {
+            "case": "Select dated minimums with downstream browsers",
+            "iterations": 281,
+            "samples": [
+              36172.00355871906,
+              36042.40569395028,
+              37758.59786476845,
+              35956.55516014234,
+              34726.277580070964,
+              36183.718861210116,
+              36469.90035587167,
+              35650.80071174379,
+              35935.053380782985,
+              36150.056939501555,
+              37294.62989323836,
+              36402.87544484016
+            ]
+          },
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 142,
+            "samples": [
+              69930.4577464787,
+              65264.669014084124,
+              60438.38028169046,
+              63918.71830985917,
+              66519.65492957736,
+              63062.795774648046,
+              70379.69718309867,
+              67161.97183098616,
+              68929.57746478882,
+              65939.26056338042,
+              64550.76760563367,
+              62537.55633802862
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 453,
+            "samples": [
+              23513.704194260703,
+              22470.38410595999,
+              30862.949227373025,
+              24537.896247240184,
+              24322.754966887827,
+              23130.24282560721,
+              23013.98013245013,
+              24193.249448123745,
+              23818.615894039332,
+              26214.40397350999,
+              24571.651214127956,
+              24267.56732891803
+            ]
+          },
+          {
+            "case": "Resolve Baseline 2024 through Browserslist",
+            "iterations": 67,
+            "samples": [
+              172929.73134328294,
+              164969.52238805953,
+              165908.58208955167,
+              166310.32835821042,
+              181845.14925372973,
+              174490.67164179112,
+              181582.0895522379,
+              172399.88059701494,
+              172301.62686567032,
+              175875.00000000044,
+              167080.22388059756,
+              162756.22388059727
+            ]
+          }
+        ],
+        "checksum": 9952
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Select 2024 core browser minimums",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 34989.03180212022,
+          "vpmNs": 202.81272084799613,
+          "changePct": -99.42035343534226
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 35288.35863490151,
+          "vpmNs": 216.9929533574587,
+          "changePct": -99.38508629544803
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 35616.98534798532,
+          "vpmNs": 203.37362637357,
+          "changePct": -99.42899820300183
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 35041.699570772,
+          "vpmNs": 215.61535502419488,
+          "changePct": -99.38468921980018
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 35982.38419117655,
+          "vpmNs": 35669.49999999997,
+          "changePct": -0.8695482475930549
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 36563.26373626388,
+          "vpmNs": 36103.25091575083,
+          "changePct": -1.2581284423381467
+        }
+      ]
+    },
+    {
+      "case": "Select dated minimums with downstream browsers",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 34775.57829181487,
+          "vpmNs": 502.07473309601613,
+          "changePct": -98.55624332431536
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 34979.42261040847,
+          "vpmNs": 558.9374092888224,
+          "changePct": -98.40209652539403
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 34633.674377224146,
+          "vpmNs": 530.6192170818297,
+          "changePct": -98.46790955154681
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 34906.18130445011,
+          "vpmNs": 558.6639686837743,
+          "changePct": -98.39952711008078
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 34965.74733096088,
+          "vpmNs": 34816.35765124528,
+          "changePct": -0.42724577942404585
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 36161.03024911031,
+          "vpmNs": 35488.50711743785,
+          "changePct": -1.859800805008871
+        }
+      ]
+    },
+    {
+      "case": "Resolve the production browser query",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 63887.197368421315,
+          "vpmNs": 65526.865131579296,
+          "changePct": 2.566504449557283
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 67122.19590643368,
+          "vpmNs": 64019.0029239766,
+          "changePct": -4.623199435821257
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 63115.077181208224,
+          "vpmNs": 61444.211409396434,
+          "changePct": -2.647332216697773
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 67026.11075948719,
+          "vpmNs": 63219.145569620334,
+          "changePct": -5.67982409650406
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 68478.223484849,
+          "vpmNs": 66889.20454545475,
+          "changePct": -2.3204733688014456
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 65601.96478873226,
+          "vpmNs": 66090.5211267607,
+          "changePct": 0.7447282098970609
+        }
+      ]
+    },
+    {
+      "case": "Resolve the development browser query",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 23076.11273486449,
+          "vpmNs": 23606.993736951983,
+          "changePct": 2.3005651263152904
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 23550.160592258137,
+          "vpmNs": 23830.342824601383,
+          "changePct": 1.1897253576918398
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 23109.695175438505,
+          "vpmNs": 23779.24013157901,
+          "changePct": 2.897247025794236
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 24044.738095226978,
+          "vpmNs": 23347.977324262843,
+          "changePct": -2.8977681861398374
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 23160.117268041125,
+          "vpmNs": 24584.03092783496,
+          "changePct": 6.148128022472088
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 24230.40838852089,
+          "vpmNs": 23954.746136865313,
+          "changePct": -1.1376706790718782
+        }
+      ]
+    },
+    {
+      "case": "Resolve Baseline 2024 through Browserslist",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 167501.73333333578,
+          "vpmNs": 129000.00000000016,
+          "changePct": -22.985871588991557
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 165176.65753422515,
+          "vpmNs": 124298.80136986187,
+          "changePct": -24.747961833465027
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 162283.59677419238,
+          "vpmNs": 125027.56451612912,
+          "changePct": -22.957361679568102
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 170620.53571431275,
+          "vpmNs": 122064.27857143061,
+          "changePct": -28.458624244495866
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 167711.8083333331,
+          "vpmNs": 168095.13333333257,
+          "changePct": 0.22856172371454875
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 172350.75373134261,
+          "vpmNs": 173949.6194029844,
+          "changePct": 0.9276812761341624
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Select 2024 core browser minimums",
+      "upstream_ns": 35165,
+      "vpm_ns": 209,
+      "change_pct": -99.4,
+      "upstream_first_pct": -99.4,
+      "vpm_first_pct": -99.4,
+      "process_range_pct": "-99.4, -99.4, -99.4, -99.4",
+      "control_max_abs_pct": 1.3,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Select dated minimums with downstream browsers",
+      "upstream_ns": 34841,
+      "vpm_ns": 545,
+      "change_pct": -98.4,
+      "upstream_first_pct": -98.5,
+      "vpm_first_pct": -98.4,
+      "process_range_pct": "-98.6, -98.4, -98.5, -98.4",
+      "control_max_abs_pct": 1.9,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Resolve the production browser query",
+      "upstream_ns": 65457,
+      "vpm_ns": 63619,
+      "change_pct": -3.6,
+      "upstream_first_pct": 0,
+      "vpm_first_pct": -5.2,
+      "process_range_pct": "2.6, -4.6, -2.6, -5.7",
+      "control_max_abs_pct": 2.3,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Resolve the development browser query",
+      "upstream_ns": 23330,
+      "vpm_ns": 23693,
+      "change_pct": 1.7,
+      "upstream_first_pct": 2.6,
+      "vpm_first_pct": -0.9,
+      "process_range_pct": "2.3, 1.2, 2.9, -2.9",
+      "control_max_abs_pct": 6.1,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Resolve Baseline 2024 through Browserslist",
+      "upstream_ns": 166339,
+      "vpm_ns": 124663,
+      "change_pct": -23.9,
+      "upstream_first_pct": -23,
+      "vpm_first_pct": -26.6,
+      "process_range_pct": "-23.0, -24.7, -23.0, -28.5",
+      "control_max_abs_pct": 0.9,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

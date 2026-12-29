@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "baseline-browser-mapping",
+    "version": "2.11.46",
+    "npmIntegrity": "sha512-Jk24mGVzPSBapc3c6BQYCfVl0utM/TSF2m45rv7N751py9N6Xyfu+gDyAXEUxxREstjLmpCgHq4ucYuQaP9BQQ==",
+    "repository": "https://github.com/web-platform-dx/baseline-browser-mapping",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Production and development browser queries with Browserslist 4.30.0."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Select minimum browser versions by Baseline year or UTC availability date. See README for limits.",
+    "data": "Project the public getTimeline API of Web Platform DX baseline-browser-mapping into per-browser thresholds under Apache-2.0. See BASELINE-LICENSE.txt."
+  },
+  "changes": [
+    "Load browser thresholds on the first Baseline query.",
+    "Select change points using UTC dates, avoiding host timezone variation."
+  ],
+  "references": [
+    "https://github.com/web-platform-dx/baseline-browser-mapping",
+    "https://github.com/browserslist/browserslist"
+  ]
+}

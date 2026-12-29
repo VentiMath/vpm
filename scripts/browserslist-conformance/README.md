@@ -15,3 +15,9 @@ The [benchmark](../../packages/vnode-releases/bench/results) also decodes the tw
 Run `node electron-data.cjs` to build the [forward lookup](../../packages/velectron-to-chromium) from the current fixture’s ISC-licensed full build history. The last build for each minor line determines the Chromium major. Taking the maximum would give the wrong result for Electron 1.4. Excluding every prerelease would lose 2.1.
 
 Run `node electron.cjs` and `bun electron.cjs` to compare the ordered table against the separate upstream short map, then exercise Browserslist with the Electron map alone and with both VPM tables together. Checks include application queries, every minor line, every stable patch, ranges, mixed targets and unknown versions. The [benchmark](../../packages/velectron-to-chromium/bench/results) measures the two browser queries and two Electron selectors.
+
+## Baseline browser mapping
+
+Run `node baseline-data.cjs` to regenerate the [thresholds](../../packages/vbaseline-browser-mapping) from the current fixture's public timeline. Each browser keeps only entries where its version, release date or engine changed. Run `node baseline.cjs` and `bun baseline.cjs` for 12 year-end selections, every threshold and the millisecond immediately before it, and real Browserslist queries. The test computes each activation date by adding 30 months to a milestone. The runtime searches in the other direction.
+
+For the date-boundary regression, run `TZ=UTC node --test ../../packages/vbaseline-browser-mapping/test/baseline.test.cjs` and repeat with `TZ=America/Los_Angeles`. The [measurements](../../packages/vbaseline-browser-mapping/bench/results) separate minimum version selection from complete browser queries.

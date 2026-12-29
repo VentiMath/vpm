@@ -30,30 +30,33 @@ function current(...names) {
 function graph(...names) {
   return caller(__dirname, names);
 }
+// Lazy imports can run well after Browserslist returns, including inside
+// benchmark iterations. Own the private graphs for the worker lifetime.
+const graphs = [];
+process.once("exit", () => {
+  for (const dir of graphs) fs.rmSync(dir, { recursive: true, force: true });
+});
 function caller(base, names) {
-  const dir = fs.mkdtempSync(path.join(base, "graph-"));
-  try {
-    const modules = path.join(dir, "node_modules");
-    fs.cpSync(
-      path.join(base, "node_modules/browserslist"),
-      path.join(modules, "browserslist"),
-      { recursive: true },
+  const dir = fs.mkdtempSync(path.join(base, "node_modules", ".graph-"));
+  graphs.push(dir);
+
+  const modules = path.join(dir, "node_modules");
+  fs.cpSync(
+    path.join(base, "node_modules/browserslist"),
+    path.join(modules, "browserslist"),
+    { recursive: true },
+  );
+  const load = createRequire(path.join(dir, "package.json"));
+  const fromCaller = createRequire(load.resolve("browserslist"));
+  for (const name of names) {
+    const target = folder("v" + name);
+    fs.symlinkSync(target, path.join(modules, name), "dir");
+    assert.equal(
+      fs.realpathSync(fromCaller.resolve(name + "/package.json")),
+      fs.realpathSync(path.join(target, "package.json")),
     );
-    const load = createRequire(path.join(dir, "package.json"));
-    const fromCaller = createRequire(load.resolve("browserslist"));
-    for (const name of names) {
-      const target = folder("v" + name);
-      fs.symlinkSync(target, path.join(modules, name), "dir");
-      assert.equal(
-        fs.realpathSync(fromCaller.resolve(name + "/package.json")),
-        fs.realpathSync(path.join(target, "package.json")),
-      );
-    }
-    const caller = load("browserslist");
-    return caller;
-  } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
   }
+  return load("browserslist");
 }
 function outcome(fn, query, options) {
   try {
