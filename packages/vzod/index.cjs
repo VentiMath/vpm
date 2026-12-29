@@ -883,7 +883,13 @@ function record(key, value, options) {
 const lazy = (getter) => new Schema("lazy", { _getter: getter }),
   unknown = () => new Schema("unknown"),
   any = () => new Schema("any");
+function custom(check = () => true, options) {
+  const config = typeof options === "string" ? { message: options } : options;
+  // A subsequent refinement may depend on the type guaranteed by this check.
+  return unknown().refine(check, { ...config, abort: config?.abort ?? true });
+}
 const api = {
+  custom,
   string,
   number,
   boolean,

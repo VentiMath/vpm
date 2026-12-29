@@ -163,3 +163,19 @@ test("deep untrusted input terminates with a validation error", () => {
   for (let i = 0; i < 300; i++) value = { child: value };
   assert.equal(schema.safeParse(value).success, false);
 });
+test("custom preserves callbacks, paths and predicate boundaries", async () => {
+  const fn = () => 42;
+  assert.equal(z.custom().parse(fn), fn);
+  const schema = z.z.custom(value => typeof value === "function", {
+    message: "Expected function", path: ["handler"]
+  }).refine(value => value() === 42);
+  assert.equal(schema.parse(fn), fn);
+  const bad = z.object({run: schema}).safeParse({run: 42});
+  assert.deepEqual(bad.error.issues, [{code:"custom", path:["run","handler"],message:"Expected function"}]);
+  assert.equal(z.custom(() => false, {abort:false}).refine(() => false).safeParse(123).error.issues.length,2);
+  assert.equal(schema.optional().parse(undefined),undefined);
+  const asyncSchema = z.custom(async value => value === fn);
+  assert.throws(() => asyncSchema.parse(fn), /async|promise/i);
+  assert.equal(await asyncSchema.parseAsync(fn), fn);
+  await assert.rejects(z.custom(async () => {throw Error("callback failed")}).parseAsync(fn),/callback failed/);
+});

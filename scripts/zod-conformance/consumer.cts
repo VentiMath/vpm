@@ -1,6 +1,12 @@
 import { z, type ZodType, type input, type output, ZodError } from "vzod";
 import { zodResolver } from "vhookform-resolvers/zod";
 import { useForm } from "vreact-hook-form";
+import { custom } from "vzod";
+const callback = z.custom((value): value is () => number => typeof value === "function", "Expected function");
+const answer: number = callback.parse(() => 42)();
+const explicit: string = custom<string>(v => typeof v === "string").parse("x");
+// @ts-expect-error the default result is unknown
+custom().parse("x").trim();
 const event = z.object({
   id: z.string(),
   title: z.string().nonempty(),

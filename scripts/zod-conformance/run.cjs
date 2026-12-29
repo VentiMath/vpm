@@ -30,6 +30,20 @@ function visible(r) {
   const left = cases(own),
     right = cases(current);
   let count = 0;
+  const fn = () => 42;
+  for (const options of [undefined, "Expected function", {message:"Expected function",path:["call"]}, {abort:false}]) {
+    for (const value of [fn, false, null, undefined, {}]) {
+      const compare = async (z) => {
+        let ran = false;
+        const run = z.custom(x => typeof x === "function", options).refine(() => (ran = true));
+        const result = visible(z.object({run}).safeParse({run:value}));
+        const asyncResult = visible(await z.custom(async x => x === fn, options).safeParseAsync(value));
+        return {ran, result, asyncResult};
+      };
+      assert.deepEqual(await compare(own), await compare(current));
+      count += 2;
+    }
+  }
   for (let i = 0; i < left.length; i++)
     for (const value of cases.inputs)
       for (const async of left[i][2] ? [true] : [false, true]) {

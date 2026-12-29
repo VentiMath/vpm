@@ -192,6 +192,9 @@ export declare function record<T extends ZodTypeAny>(
 export declare function lazy<T extends ZodTypeAny>(
   getter: () => T,
 ): ZodType<output<T>, input<T>>;
+type CustomOptions = ErrorOptions & { path?: (string | number)[]; abort?: boolean };
+export declare function custom<T>(check: (value: unknown) => value is T, options?: CustomOptions): ZodType<T>;
+export declare function custom<T = unknown>(check?: (value: unknown) => unknown, options?: CustomOptions): ZodType<T>;
 export declare function unknown(): ZodType<unknown>;
 export declare function any(): ZodType<any>;
 export declare function email(options?: ErrorOptions): ZodString;
@@ -225,6 +228,7 @@ export declare const z: {
   enum: typeof enumeration;
   record: typeof record;
   lazy: typeof lazy;
+  custom: typeof custom;
   unknown: typeof unknown;
   any: typeof any;
   email: typeof email;

@@ -15,6 +15,17 @@ const values = Object.fromEntries(
 );
 const cases = [
   {
+    name: "validate a CLI callback",
+    make(file) {
+      const schema = require(file).custom(v => typeof v === "function", {message: "Expected function"});
+      const fn = () => 42;
+      return () => schema.parse(fn);
+    },
+    validate(fn) {
+      assert.equal(fn(), 42);
+    },
+  },
+  {
     name: "construct twenty-field form schema",
     make(file) {
       const z = require(file);

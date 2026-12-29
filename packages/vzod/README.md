@@ -16,6 +16,11 @@ const data = schema.parse(input);
 const resolver = zodResolver(schema);
 ```
 
+Use `z.custom(value => typeof value === "function", "Expected function")`
+for CLI hooks. A failed predicate normally stops later refinements on that
+field. Set `abort: false` to continue, or use `parseAsync` for async predicates.
+Without a predicate the schema accepts any value and supplies no runtime type check.
+
 The verified language covers strings and their length/email/regex checks,
 finite numbers and bounds, booleans, literals/enums, objects and extensions,
 arrays, unions, string-key records, lazy recursion, unknown values,

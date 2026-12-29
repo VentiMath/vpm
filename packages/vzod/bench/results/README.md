@@ -23,29 +23,31 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-11-12T20:59:04.109Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T23:50:29.809Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| construct twenty-field form schema | 68036 | 4371 | -93.5% | -93.2% | -93.7% | 36.1% | lower time in every pair, beyond control spread |
-| valid twenty-field form | 530 | 1352 | 156% | 155.4% | 157.3% | 13.6% | higher time in every pair, beyond control spread |
-| invalid twenty-field form | 1896 | 1660 | -12.3% | -10% | -18.2% | 16.8% | unestablished at this precision |
-| recursive presentation document | 3824 | 12531 | 230.1% | 217.2% | 241.3% | 2.5% | higher time in every pair, beyond control spread |
+| validate a CLI callback | 26 | 36 | 40.4% | 27.6% | 48.4% | 62.4% | unestablished at this precision |
+| construct twenty-field form schema | 72764 | 4654 | -93.7% | -92.2% | -94.3% | 42.4% | lower time in every pair, beyond control spread |
+| valid twenty-field form | 649 | 1423 | 124.8% | 88.3% | 159.6% | 21.2% | higher time in every pair, beyond control spread |
+| invalid twenty-field form | 2168 | 1767 | -19.6% | -13.8% | -26.6% | 45% | unestablished at this precision |
+| recursive presentation document | 4088 | 13362 | 216.1% | 216.1% | 225.7% | 24.7% | higher time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-11-12T21:00:13.320Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T23:50:55.864Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| construct twenty-field form schema | 36408 | 4710 | -86.9% | -87.6% | -86.6% | 8.2% | lower time in every pair, beyond control spread |
-| valid twenty-field form | 582 | 1034 | 78.1% | 83.9% | 74.1% | 1.4% | higher time in every pair, beyond control spread |
-| invalid twenty-field form | 1635 | 1770 | 3.8% | -29.3% | 9.5% | 11% | unestablished at this precision |
-| recursive presentation document | 5299 | 12883 | 144% | 144% | 126.4% | 7.1% | higher time in every pair, beyond control spread |
+| validate a CLI callback | 36 | 90 | 179.5% | 146.8% | 198.9% | 36.2% | higher time in every pair, beyond control spread |
+| construct twenty-field form schema | 45151 | 5952 | -87.2% | -88.7% | -86.3% | 41.3% | lower time in every pair, beyond control spread |
+| valid twenty-field form | 779 | 1187 | 56.9% | 44% | 66.8% | 73.5% | unestablished at this precision |
+| invalid twenty-field form | 1652 | 2185 | 37.9% | 45.2% | 34.2% | 31.1% | unestablished at this precision |
+| recursive presentation document | 5208 | 18888 | 243.4% | 223.1% | 243.4% | 33.7% | higher time in every pair, beyond control spread |
 
 ## Reproduce
 
