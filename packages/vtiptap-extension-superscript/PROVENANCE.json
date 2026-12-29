@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "@tiptap/extension-superscript",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-29",
+    "npmIntegrity": "sha512-genlthY1xAF6Fm7pF1k4bYXDlkblgXwDS1JEbyTRDLIR6t0r3DGz/Pm0wKGBviLhFPVUaqqBCVhKLVwDTpX9nQ=="
+  },
+  "caller": {
+    "revision": "40237b099581198a7d900bc1276b47f73ca73070",
+    "version": "2.11.7",
+    "npmIntegrity": "sha512-dNRpCcRJs0Qvv0sZRgbH7Y5hDVbWsGSZjtwFCs/mysPrvHqmXjzo7568kYWTggxEYxnXw6n0FfkCAEHlt0N90Q==",
+    "scope": "The SimpleEditor example's toolbar, shortcut and content round trip"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Tiptap superscript formatting, HTML and keyboard commands for rich-text editors. The editor and schema come from the host."
+  },
+  "changes": [
+    "Share a mark definition at build time, with no runtime dependency on the sibling mark.",
+    "Use the editor's own Tiptap core and attribute merging rules."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extension-superscript",
+    "https://tiptap.dev/docs/editor/extensions/marks/superscript"
+  ]
+}

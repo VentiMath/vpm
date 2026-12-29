@@ -481,8 +481,11 @@ jobs:
           node scripts/tiptap-marks-conformance/generate.cjs subscript
           node --test packages/vtiptap-extension-subscript/test/*.test.cjs
           node scripts/tiptap-marks-conformance/contract.cjs subscript
-          node scripts/tiptap-marks-conformance/archives.cjs subscript
-          node scripts/tiptap-marks-conformance/browser.cjs subscript
+          node scripts/tiptap-marks-conformance/generate.cjs superscript
+          node --test packages/vtiptap-extension-superscript/test/*.test.cjs
+          node scripts/tiptap-marks-conformance/contract.cjs superscript
+          node scripts/tiptap-marks-conformance/archives.cjs superscript subscript
+          node scripts/tiptap-marks-conformance/browser.cjs superscript subscript
       - name: Vite path filters on node
         run: |
           npm --prefix scripts/vite-files-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3047,6 +3050,9 @@ jobs:
           node scripts/tiptap-marks-conformance/generate.cjs subscript
           bun test packages/vtiptap-extension-subscript/test/*.test.cjs
           bun scripts/tiptap-marks-conformance/contract.cjs subscript
+          node scripts/tiptap-marks-conformance/generate.cjs superscript
+          bun test packages/vtiptap-extension-superscript/test/*.test.cjs
+          bun scripts/tiptap-marks-conformance/contract.cjs superscript
       - name: Vite path filters on bun
         run: |
           npm --prefix scripts/vite-files-conformance ci --ignore-scripts --no-audit --no-fund

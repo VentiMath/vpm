@@ -3190,6 +3190,17 @@
         "@tiptap/core": "^2.27.2 || ^3.35.3",
       },
     },
+    "packages/vtiptap-extension-superscript": {
+      "name": "vtiptap-extension-superscript",
+      "version": "3.35.3",
+      "devDependencies": {
+        "@tiptap/core": "3.35.3",
+        "@tiptap/pm": "3.35.3",
+      },
+      "peerDependencies": {
+        "@tiptap/core": "^2.27.2 || ^3.35.3",
+      },
+    },
     "packages/vtldts": {
       "name": "vtldts",
       "version": "7.6.10",
@@ -4546,6 +4557,8 @@
     "vtinyglobby": ["vtinyglobby@workspace:packages/vtinyglobby"],
 
     "vtiptap-extension-subscript": ["vtiptap-extension-subscript@workspace:packages/vtiptap-extension-subscript"],
+
+    "vtiptap-extension-superscript": ["vtiptap-extension-superscript@workspace:packages/vtiptap-extension-superscript"],
 
     "vtldts": ["vtldts@workspace:packages/vtldts"],
 

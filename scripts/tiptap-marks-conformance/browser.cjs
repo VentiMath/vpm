@@ -22,11 +22,13 @@ async function bundle(root, names, candidate) {
     `
  import {Editor} from "@tiptap/core"
  import StarterKit from "@tiptap/starter-kit"
+ import {closeHistory} from "@tiptap/pm/history"
  const editor = new Editor({
  element:document.querySelector("main"),extensions:[StarterKit,${names.map(title)}],
  content:"<p>n2</p>"
  })
  window.editor=editor
+ window.endGroup=()=>editor.view.dispatch(closeHistory(editor.state.tr))
  for(const button of document.querySelectorAll("button")){
  button.onclick=()=>{
  if(editor.isActive("codeBlock")||!editor.can().toggleMark(button.id))return
@@ -132,6 +134,23 @@ async function observe(browser, root, names, candidate) {
         if (text.includes("vertical-align:" + alignment))
           assert.equal(stored.html, html);
       }
+      await select();
+      await page.evaluate((value) => {
+        const data = new DataTransfer();
+        data.setData(
+          "text/html",
+          '<span style="vertical-align:' + value + '">2</span>',
+        );
+        data.setData("text/plain", "2");
+        editor.view.dom.dispatchEvent(
+          new ClipboardEvent("paste", {
+            bubbles: true,
+            cancelable: true,
+            clipboardData: data,
+          }),
+        );
+      }, alignment);
+      assert.equal((await snapshot(name)).html, html);
       await page.evaluate(() =>
         editor.commands.setContent("<pre><code>n2</code></pre>"),
       );
@@ -149,14 +168,20 @@ async function observe(browser, root, names, candidate) {
       await page.evaluate((s) => editor.commands.setContent(s), saved.html);
       assert.deepEqual((await snapshot(names[1])).json, saved.json);
       await select();
+      // Separate edits explicitly so undo never depends on machine speed.
+      const toggles = [];
       for (const name of names) {
+        await page.evaluate(() => window.endGroup());
         await page.click("#" + name);
-        await snapshot(name);
+        const change = await snapshot(name);
+        assert.ok(change.active);
+        toggles.push(change);
       }
-      await page.evaluate(() => editor.commands.undo());
-      await snapshot(names[0]);
-      await page.evaluate(() => editor.commands.redo());
-      await snapshot(names[0]);
+      assert.notEqual(toggles[0].html, toggles[1].html);
+      assert.ok(await page.evaluate(() => editor.commands.undo()));
+      assert.deepEqual((await snapshot(names[0])).json, toggles[0].json);
+      assert.ok(await page.evaluate(() => editor.commands.redo()));
+      assert.deepEqual((await snapshot(names[0])).json, toggles[1].json);
     }
     await page.evaluate(() => editor.destroy());
     assert.deepEqual(errors, []);

@@ -9,6 +9,7 @@ const body = fs
   .readFileSync(path.join(__dirname, "mark-factory.cjs"), "utf8")
   .split("module.exports = create;")[0];
 const specs = {
+  superscript: ["Superscript", "sup", "super", "Mod-."],
   subscript: ["Subscript", "sub", "sub", "Mod-,"],
 };
 const name = process.argv[2];
