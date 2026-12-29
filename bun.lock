@@ -1609,6 +1609,16 @@
         "@babel/parser",
       ],
     },
+    "packages/vjsdom": {
+      "name": "vjsdom",
+      "version": "31.3.0",
+      "dependencies": {
+        "vacemir-cssom": "0.10.1",
+        "vasamuzakjp-dom-selector": "10.0.10",
+        "vcssstyle": "6.2.0",
+        "vparse5": "8.1.1",
+      },
+    },
     "packages/vjsesc": {
       "name": "vjsesc",
       "version": "3.1.0",
@@ -3921,6 +3931,8 @@
     "vjs-tokens": ["vjs-tokens@workspace:packages/vjs-tokens"],
 
     "vjscodeshift": ["vjscodeshift@workspace:packages/vjscodeshift"],
+
+    "vjsdom": ["vjsdom@workspace:packages/vjsdom"],
 
     "vjsesc": ["vjsesc@workspace:packages/vjsesc"],
 

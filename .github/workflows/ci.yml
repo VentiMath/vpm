@@ -444,6 +444,11 @@ jobs:
           node --test packages/vtesting-library-react/test/*.test.cjs
           node scripts/testing-library-conformance/testing-library-react-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vtesting-library-react scripts/testing-library-conformance/testing-library-react-contract.cjs
+      - name: Test windows and controlled React fields on node
+        run: |
+          node --test packages/vjsdom/test/*.test.cjs
+          node scripts/testing-library-conformance/window-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vjsdom scripts/testing-library-conformance/window-contract.cjs
       - name: Vite path filters on node
         run: |
           npm --prefix scripts/vite-files-conformance ci --ignore-scripts --no-audit --no-fund
@@ -2976,6 +2981,10 @@ jobs:
           npm --prefix scripts/testing-library-conformance/react-control ci --ignore-scripts --no-audit --no-fund
           bun test packages/vtesting-library-react/test/*.test.cjs
           bun scripts/testing-library-conformance/testing-library-react-contract.cjs
+      - name: Test windows and controlled React fields on bun
+        run: |
+          bun test packages/vjsdom/test/*.test.cjs
+          bun scripts/testing-library-conformance/window-contract.cjs
       - name: Vite path filters on bun
         run: |
           npm --prefix scripts/vite-files-conformance ci --ignore-scripts --no-audit --no-fund

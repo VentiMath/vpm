@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vjsdom": ["vacemir-cssom", "vasamuzakjp-dom-selector", "vcssstyle", "vparse5"],
     "vws": [],
     "vparse5": ["ventities"],
     "vvitejs-plugin-react": [],

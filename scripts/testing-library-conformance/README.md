@@ -1200,3 +1200,40 @@ node scripts/testing-library-conformance/leaf-archives.cjs vws scripts/testing-l
 ```
 
 A separate VentiMath check used Bun 1.5.0 with the existing test runner and a temporary preload. The preload substituted the VPM parser and WebSocket modules before the browser setup. Each browser process checked that the parser was called and the client module resolved to VPM. All 557 test files passed, including 460 that used browser setup. The socket traffic above is synthetic. This result exercises two dependency substitutions and keeps jsdom itself installed. It does not establish complete HTML or WebSocket API coverage.
+
+## Test windows
+
+The browser preload needs a document before React DOM loads. The window
+comparison uses the same form with jsdom 27.4.0 and vjsdom. It checks HTML
+and SVG, tree moves, live and static collections, accessible form labels,
+selection, focus, event order, styles, observer records, print windows and
+storage. A React 19.3.1 render then exercises controlled text fields, a
+checkbox activated through its label and retained focus during a rerender.
+The handwriting caller expects synthetic pen input to fall back when capture
+fails. The reference has no capture method in 27.4.0. In 31.3.0 it throws
+`NotFoundError` on that input. The contract checks the fallback on both.
+
+Install this fixture and its `react-control` subdirectory with
+`npm ci --ignore-scripts`. From the workspace root run
+
+```sh
+node --test packages/vjsdom/test/*.test.cjs
+bun test packages/vjsdom/test/*.test.cjs
+node scripts/testing-library-conformance/window-contract.cjs
+bun scripts/testing-library-conformance/window-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vjsdom scripts/testing-library-conformance/window-contract.cjs
+```
+
+The default reference is the pinned app version. For the additional current
+reference comparison, set `VPM_JSDOM_REFERENCE` to the absolute directory
+of a separate jsdom 31.3.0 install. The [Node and Bun benchmarks](../../packages/vjsdom/bench/results)
+use the app version. The complete application test timings are a separate
+measurement.
+
+The application comparison installed vjsdom and its 17 VPM dependencies
+from local archives. A temporary test preload checked the bundled constructor
+before substituting it for jsdom. All 557 frontend files passed with each
+library on Bun 1.5.0, with the same 460 files receiving browser setup. The
+sets of application lines instrumented and hit were identical. This includes
+the handwriting fallback above. Timing and coverage should be checked again
+in the consumer once it imports the published package directly.

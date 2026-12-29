@@ -1,0 +1,55 @@
+{
+  "name": "vjsdom",
+  "version": "31.3.0",
+  "description": "In-process DOM windows for isolated React tests, HTML imports and print preview",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "index.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md",
+    "events.cjs",
+    "dom.cjs",
+    "elements.cjs",
+    "styles.cjs",
+    "window.cjs"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vjsdom"
+  },
+  "dependencies": {
+    "vacemir-cssom": "0.10.1",
+    "vasamuzakjp-dom-selector": "10.0.10",
+    "vcssstyle": "6.2.0",
+    "vparse5": "8.1.1"
+  },
+  "vpm": {
+    "platform": "browser"
+  }
+}

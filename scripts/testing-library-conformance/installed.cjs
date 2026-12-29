@@ -37,6 +37,9 @@ module.exports = function checkInstalled(
     );
     process.stdout.write(run(runtime, [control], dir));
   }
+  if (name === "vjsdom") {
+    process.stdout.write(run("bun", ["./window-bundle.cjs"], __dirname));
+  }
   if (name === "vtesting-library-jest-dom") {
     run("bun", ["test", "./probes/jest-bun.test.cjs"], __dirname);
   }

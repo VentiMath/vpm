@@ -1,0 +1,23 @@
+{
+  "upstream": {
+    "name": "jsdom",
+    "version": "31.3.0",
+    "npmIntegrity": "sha512-hyf2HAV7ephSEDFJmJDEgNqPb303dTULcAgSJWnbNMzSd1Rcaj/CNZ6NUKnA3b59WvlMnq4jufTJ1x9TNY1fmQ==",
+    "repository": "https://github.com/jsdom/jsdom",
+    "checked": "2026-12-29"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "targetScope": "Isolated React tests, trusted interactive fixtures, print windows and HTML article checks. See README for exclusions."
+  },
+  "caller": {
+    "revision": "c46d71a31a41c1689000a2d3937a17248c0eca54",
+    "version": "27.4.0",
+    "scope": "Bun frontend preload, print preview, article tools and outside-only room tests."
+  },
+  "changes": [
+    "Construct window-local DOM classes and route HTML directly through vparse5.",
+    "Use VPM styles and selectors and keep document resources inert."
+  ],
+  "source": "Written from the consumer API and differential behavior checks. The reference DOM is a test fixture only."
+}
