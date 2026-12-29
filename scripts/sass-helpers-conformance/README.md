@@ -74,3 +74,19 @@ Bun 1.4.4. Three passes through the same compiler produced identical CSS
 with the original stack and with VPM child processes, message ports,
 diagnostic color detection and varints. The public checks use synthetic
 stylesheets and require no application checkout.
+
+## Values
+
+Run `node scripts/sass-helpers-conformance/values.cjs` and the same command with Bun.
+An isolated copy of Sass Embedded resolves [vimmutable](../../packages/vimmutable)
+instead of Immutable.js 5.2.1. The comparison exercises 5,120 seeded collection
+operations, 36 value groups and real sync and async callbacks with unit conversion,
+nested lists, map keys and keyword arguments.
+
+The editor's 16 stylesheets use the native Sass compiler. An application trace
+observed four JavaScript hash calls during initialization and no extra collection
+calls during ordinary compilation. The [benchmarks](../../packages/vimmutable/bench/results)
+exercise those calls and synthetic callback work. They do not time a site build.
+
+In an isolated application check, substituting vimmutable left all 16 editor CSS
+outputs and source maps identical on both Node and Bun in sync and async modes.
