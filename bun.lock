@@ -1470,6 +1470,19 @@
       "name": "vjs-tokens",
       "version": "4.0.0",
     },
+    "packages/vjscodeshift": {
+      "name": "vjscodeshift",
+      "version": "17.3.0",
+      "dependencies": {
+        "vrecast": "0.23.12",
+      },
+      "peerDependencies": {
+        "@babel/parser": "^7.29.0",
+      },
+      "optionalPeers": [
+        "@babel/parser",
+      ],
+    },
     "packages/vjsesc": {
       "name": "vjsesc",
       "version": "3.1.0",
@@ -3685,6 +3698,8 @@
     "vjs-cookie": ["vjs-cookie@workspace:packages/vjs-cookie"],
 
     "vjs-tokens": ["vjs-tokens@workspace:packages/vjs-tokens"],
+
+    "vjscodeshift": ["vjscodeshift@workspace:packages/vjscodeshift"],
 
     "vjsesc": ["vjsesc@workspace:packages/vjsesc"],
 

@@ -1,0 +1,1328 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-29T05:36:25.826Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/pirates-conformance/ast-control/package-lock.json": "c1e06434366e15c2251952bb15703c7eb007d24e578469440f5aa3316292750a",
+    "../../scripts/pirates-conformance/source-cli.cjs": "4199e8385fcdba7128131122777b095549a12e2612a28db7eaf80614eb56d20d",
+    "../vast-types/index.cjs": "61e21e62d0b36036b4be4d1d820ee7c98cc4890d6e251991c5c7f32c78ba97bb",
+    "../vast-types/paths.cjs": "bc7ab1174b83fa7fb40c031e3cdf14e924fd0100e711f9ff37196b8b49b5aa1d",
+    "../vast-types/schema.cjs": "de9b57fd75a203d840f5e2c0222e777c7326ac991a463843d5aad67da14d70f4",
+    "../vrecast/generate.cjs": "4bb30a7829240ea66fb78f899f69b01a8fb3dbcc53e6481a360b0dac51342369",
+    "../vrecast/index.cjs": "ac558bb3df8cbce6e70beda62ddb3c298b3d325476ba7b19cd5a68ef54d38ad9",
+    "PROVENANCE.json": "c753abfb249888c55451b6425ca31d8fe2d08c4867474531c32ed478af3767ed",
+    "bench/compare.cjs": "e5ea9bc1b1d22810f423a475aab2e485d9d5ec6d272d58e6daf1e779f9f58260",
+    "index.cjs": "b18617a0addc4812f7bdac96e9d0fdd32569640637abf9ae47c26acec13c71b5",
+    "package.json": "557ac96de822121e5bae9f09f666bb8d2a69bea848614a05b1ef54d58aae78f1"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 58625,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "JSX toolbar migration",
+            "iterations": 45,
+            "samples": [
+              133715.73333333293,
+              196615.75555555575,
+              136582.4222222222,
+              185859.26666666713,
+              132844.44444444336,
+              148962.02222222302,
+              152246.28888888925,
+              190272.2222222211,
+              151287.0222222217,
+              169724.08888888897,
+              129661.11111111077,
+              209375.9333333335
+            ]
+          },
+          {
+            "case": "TSX toolbar migration",
+            "iterations": 68,
+            "samples": [
+              168822.2941176471,
+              149618.86764705877,
+              177503.07352941143,
+              173395.83823529296,
+              166748.16176470465,
+              170195.47058823417,
+              217077.82352941216,
+              176626.83823529418,
+              179900.73529411762,
+              154901.3529411759,
+              165860.29411764716,
+              165468.13235294
+            ]
+          },
+          {
+            "case": "TSX migration over 12 toolbars",
+            "iterations": 8,
+            "samples": [
+              1134333.2499999974,
+              1191046.8749999837,
+              1096557.3750000033,
+              1187093.7500000026,
+              984890.6249999914,
+              1003046.8749999955,
+              1282552.0000000098,
+              1061119.7499999888,
+              1221666.6250000116,
+              1121531.250000004,
+              1313880.1250000256,
+              1073072.8750000081
+            ]
+          }
+        ],
+        "checksum": 1669888
+      },
+      "vpm": {
+        "pid": 58647,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "JSX toolbar migration",
+            "iterations": 45,
+            "samples": [
+              52858.33333333332,
+              32583.333333333387,
+              32141.666666667054,
+              56643.51111111109,
+              33056.466666666514,
+              35929.62222222253,
+              39313.88888888895,
+              61363.8888888886,
+              32929.622222222104,
+              36961.11111111122,
+              35404.622222222315,
+              61556.466666667126
+            ]
+          },
+          {
+            "case": "TSX toolbar migration",
+            "iterations": 68,
+            "samples": [
+              33443.63235294084,
+              54835.79411764715,
+              31219.97058823504,
+              48901.95588235295,
+              39609.69117647003,
+              35501.8382352943,
+              49700.367647059305,
+              41919.73529411792,
+              52031.2499999997,
+              33845.5882352946,
+              47791.05882352961,
+              33232.235294117716
+            ]
+          },
+          {
+            "case": "TSX migration over 12 toolbars",
+            "iterations": 8,
+            "samples": [
+              281593.74999999895,
+              475161.374999999,
+              238177.1250000071,
+              262145.87500000163,
+              504151.00000000733,
+              300083.3749999998,
+              285385.49999998964,
+              476286.5000000005,
+              235057.249999997,
+              268713.6250000037,
+              544791.7500000016,
+              287203.1250000049
+            ]
+          }
+        ],
+        "checksum": 3355216
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 58648,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "JSX toolbar migration",
+            "iterations": 168,
+            "samples": [
+              42576.14285714289,
+              42471.232142857116,
+              42625.5000000001,
+              44480.65476190454,
+              43838.785714285674,
+              41929.56547619057,
+              42642.36309523825,
+              39583.08928571409,
+              39932.54166666661,
+              40856.89880952394,
+              40340.029761904494,
+              40297.61904761894
+            ]
+          },
+          {
+            "case": "TSX toolbar migration",
+            "iterations": 183,
+            "samples": [
+              40074.90710382515,
+              38018.90163934411,
+              47320.35519125686,
+              42223.36065573805,
+              41675.775956284764,
+              40518.21857923458,
+              46678.73224043693,
+              41073.31693989097,
+              41931.23497267808,
+              39685.562841529645,
+              39580.83060109288,
+              48994.0765027322
+            ]
+          },
+          {
+            "case": "TSX migration over 12 toolbars",
+            "iterations": 28,
+            "samples": [
+              350229.178571429,
+              366078.8571428546,
+              373038.6785714269,
+              436560.99999999953,
+              414915.1785714277,
+              392684.535714287,
+              323403.28571428603,
+              315500.00000000215,
+              350547.64285714313,
+              334470.2499999975,
+              342023.8214285689,
+              339278.28571428417
+            ]
+          }
+        ],
+        "checksum": 2190752
+      },
+      "upstream": {
+        "pid": 58650,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "JSX toolbar migration",
+            "iterations": 168,
+            "samples": [
+              146668.64880952382,
+              144833.58333333334,
+              150775.05357142838,
+              142965.7738095236,
+              149577.62499999985,
+              175790.67857142878,
+              157034.7202380954,
+              148988.8392857143,
+              145261.16071428554,
+              138470.73214285675,
+              151337.5476190477,
+              145898.31547619015
+            ]
+          },
+          {
+            "case": "TSX toolbar migration",
+            "iterations": 183,
+            "samples": [
+              183234.51912568317,
+              168473.1366120221,
+              163099.72677595585,
+              167593.1256830606,
+              160694.89617486318,
+              160489.7540983609,
+              184227.912568306,
+              160996.35519125653,
+              177492.93989070997,
+              157510.24590164013,
+              157663.25136611986,
+              165869.9890710381
+            ]
+          },
+          {
+            "case": "TSX migration over 12 toolbars",
+            "iterations": 28,
+            "samples": [
+              1256666.642857145,
+              1068788.6785714307,
+              1200160.7142857194,
+              1207543.1785714272,
+              1214306.5714285674,
+              1323238.1071428563,
+              1344227.6785714286,
+              1193803.5714285725,
+              1202861.6071428603,
+              1071531.2499999965,
+              1120038.6785714289,
+              1171188.9642857045
+            ]
+          }
+        ],
+        "checksum": 1056160
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 58652,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "JSX toolbar migration",
+            "iterations": 69,
+            "samples": [
+              152621.37681159395,
+              176583.33333333363,
+              146121.37681159438,
+              195795.89855072508,
+              141954.7101449274,
+              154185.37681159374,
+              158038.043478261,
+              156169.695652174,
+              159574.2753623189,
+              141400.36231884037,
+              156617.15942028965,
+              154636.47826086954
+            ]
+          },
+          {
+            "case": "TSX toolbar migration",
+            "iterations": 58,
+            "samples": [
+              138180.31034482742,
+              170762.93103448357,
+              169635.05172413832,
+              173927.43103448147,
+              146071.82758620716,
+              175099.13793103467,
+              178984.91379310342,
+              161410.2068965504,
+              152433.189655173,
+              192917.39655172423,
+              174575.4310344821,
+              166375.7241379299
+            ]
+          },
+          {
+            "case": "TSX migration over 12 toolbars",
+            "iterations": 8,
+            "samples": [
+              1172119.7500000075,
+              1068348.8749999981,
+              1117593.7499999974,
+              1034447.8749999837,
+              1207328.1249999753,
+              1114776.0000000063,
+              1058640.6250000095,
+              1199635.3749999856,
+              1062849,
+              1166203.1250000098,
+              1098135.3749999981,
+              1231442.749999985
+            ]
+          }
+        ],
+        "checksum": 1601824
+      },
+      "vpm": {
+        "pid": 58653,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "JSX toolbar migration",
+            "iterations": 69,
+            "samples": [
+              52840.57971014473,
+              35262.07246376786,
+              50870.768115942155,
+              33010.869565217356,
+              59245.15942028996,
+              33060.98550724627,
+              33573.07246376809,
+              52611.101449275404,
+              32182.376811594237,
+              44864.73913043466,
+              34000.60869565192,
+              35737.92753623174
+            ]
+          },
+          {
+            "case": "TSX toolbar migration",
+            "iterations": 58,
+            "samples": [
+              37693.965517240904,
+              59963.36206896523,
+              34486.36206896524,
+              57501.43103448271,
+              31936.068965516846,
+              36430.31034482745,
+              60044.534482758216,
+              33035.18965517254,
+              55897.982758621314,
+              41347.68965517149,
+              35993.53448275867,
+              57964.79310344854
+            ]
+          },
+          {
+            "case": "TSX migration over 12 toolbars",
+            "iterations": 8,
+            "samples": [
+              445072.87500000815,
+              259052.12499999662,
+              253838.6250000002,
+              250473.8750000115,
+              443781.2500000007,
+              274906.2500000008,
+              259161.50000000471,
+              432697.8750000023,
+              245307.25000001042,
+              260234.374999996,
+              496046.87500000466,
+              259760.37499999904
+            ]
+          }
+        ],
+        "checksum": 3359996
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 58655,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "JSX toolbar migration",
+            "iterations": 277,
+            "samples": [
+              41103.790613718316,
+              42938.02527075823,
+              47973.22743682295,
+              41614.46931407933,
+              44060.317689530624,
+              43291.51624548745,
+              45655.534296028956,
+              39939.07942238272,
+              48805.80866425989,
+              72238.56678700364,
+              58433.36462093878,
+              67631.62093862826
+            ]
+          },
+          {
+            "case": "TSX toolbar migration",
+            "iterations": 174,
+            "samples": [
+              43253.59195402287,
+              42462.64367816104,
+              41462.4080459772,
+              41636.97701149408,
+              47093.390804597766,
+              41485.1551724134,
+              39366.13793103428,
+              38192.7701149424,
+              39052.925287356324,
+              42847.93678160877,
+              45187.741379310275,
+              42220.06321839118
+            ]
+          },
+          {
+            "case": "TSX migration over 12 toolbars",
+            "iterations": 30,
+            "samples": [
+              371352.76666666643,
+              490422.19999999664,
+              372483.3333333322,
+              352855.5666666686,
+              331904.16666666727,
+              407655.5666666688,
+              424916.66666666867,
+              301698.5999999937,
+              307131.96666666435,
+              307215.2999999996,
+              311462.4999999933,
+              313106.93333333195
+            ]
+          }
+        ],
+        "checksum": 2233376
+      },
+      "upstream": {
+        "pid": 58690,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "JSX toolbar migration",
+            "iterations": 277,
+            "samples": [
+              151982.99999999997,
+              150502.55956678704,
+              145467.3574007221,
+              146011.12996389877,
+              147004.81588447644,
+              144957.4296028883,
+              145107.85198555965,
+              146031.13718411574,
+              150468.41155234663,
+              141935.76895306844,
+              143689.68231046942,
+              149490.8231046931
+            ]
+          },
+          {
+            "case": "TSX toolbar migration",
+            "iterations": 174,
+            "samples": [
+              156760.53448275875,
+              164596.02298850665,
+              164320.1609195398,
+              154188.93678160876,
+              152686.30459770103,
+              146002.15517241423,
+              163990.425287356,
+              156163.07471264424,
+              160456.17816091923,
+              172134.10344827507,
+              163448.51149425324,
+              153688.93678160882
+            ]
+          },
+          {
+            "case": "TSX migration over 12 toolbars",
+            "iterations": 30,
+            "samples": [
+              1049833.3333333372,
+              1066329.1666666663,
+              1100411.1000000043,
+              1143576.4000000062,
+              1152230.5666666701,
+              1063513.8666666686,
+              1106251.3666666595,
+              1166058.3333333307,
+              1098359.7333333364,
+              1058458.3333333286,
+              1117154.166666675,
+              1242086.1333333354
+            ]
+          }
+        ],
+        "checksum": 1088800
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 58704,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "JSX toolbar migration",
+            "iterations": 55,
+            "samples": [
+              159253.0181818182,
+              158391.6727272729,
+              119540.14545454521,
+              160595.4545454541,
+              155522.72727272796,
+              126968.94545454555,
+              156914.39999999994,
+              159823.49090909027,
+              141246.19999999946,
+              163477.27272727236,
+              129028.03636363635,
+              154305.3090909087
+            ]
+          },
+          {
+            "case": "TSX toolbar migration",
+            "iterations": 44,
+            "samples": [
+              182549.24999999904,
+              146902.45454545447,
+              180299.25000000058,
+              145083.3409090897,
+              175157.204545454,
+              174487.68181818185,
+              166109.84090909202,
+              183933.70454545406,
+              140374.04545454602,
+              168994.31818181783,
+              150435.61363636245,
+              171094.70454545575
+            ]
+          },
+          {
+            "case": "TSX migration over 12 toolbars",
+            "iterations": 9,
+            "samples": [
+              1013527.7777777801,
+              1229416.666666667,
+              1017347.2222222319,
+              1211277.777777784,
+              986203.6666666605,
+              1173236.1111111105,
+              1087273.2222222288,
+              1157759.2222222267,
+              1125296.3333333305,
+              1155874.9999999993,
+              1096425.8888888909,
+              1159370.4444444485
+            ]
+          }
+        ],
+        "checksum": 1590336
+      },
+      "vpm": {
+        "pid": 58706,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "JSX toolbar migration",
+            "iterations": 55,
+            "samples": [
+              136524.2545454552,
+              167068.92727272693,
+              165518.94545454552,
+              134694.69090909095,
+              171219.6909090918,
+              141052.27272727297,
+              154497.72727272686,
+              155687.87272727294,
+              144433.32727272698,
+              153393.94545454546,
+              162664.38181818227,
+              121150.74545454573
+            ]
+          },
+          {
+            "case": "TSX toolbar migration",
+            "iterations": 44,
+            "samples": [
+              162219.68181818107,
+              163192.22727272825,
+              166395.84090909082,
+              145773.6818181817,
+              172744.31818181957,
+              137140.15909090967,
+              190833.31818182033,
+              146879.72727272517,
+              167986.75000000105,
+              189630.68181818182,
+              142361.74999999983,
+              161710.22727272863
+            ]
+          },
+          {
+            "case": "TSX migration over 12 toolbars",
+            "iterations": 9,
+            "samples": [
+              1344013.8888888797,
+              1063861.1111111105,
+              1232824.111111111,
+              1049351.888888888,
+              1353694.4444444492,
+              1112449.1111111185,
+              1283388.888888895,
+              1105180.5555555474,
+              1271249.9999999965,
+              1194199.000000001,
+              1221893.5555555515,
+              1208402.7777777666
+            ]
+          }
+        ],
+        "checksum": 1491556
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 58738,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "JSX toolbar migration",
+            "iterations": 48,
+            "samples": [
+              178200.52083333235,
+              133240.4375000008,
+              164703.9999999992,
+              128415.79166666743,
+              158151.04166666672,
+              139641.47916666648,
+              155643.2291666674,
+              161769.95833333288,
+              136399.29166666677,
+              150067.70833333387,
+              129700.5208333329,
+              150728.3125000001
+            ]
+          },
+          {
+            "case": "TSX toolbar migration",
+            "iterations": 54,
+            "samples": [
+              167196.75925925988,
+              162870.3703703696,
+              143733.0185185201,
+              166859.5555555549,
+              159154.31481481492,
+              159486.11111111142,
+              146334.09259259148,
+              161724.53703703862,
+              164358.7962962956,
+              145383.50000000096,
+              167472.22222222423,
+              171820.98148148102
+            ]
+          },
+          {
+            "case": "TSX migration over 12 toolbars",
+            "iterations": 10,
+            "samples": [
+              1184216.7000000016,
+              1239620.9,
+              1097304.1999999965,
+              1189745.8000000028,
+              1007833.4000000041,
+              1127858.3000000026,
+              1045975.0000000212,
+              1076116.6999999885,
+              1091058.3000000087,
+              1181491.6000000038,
+              1065495.8000000077,
+              1200341.7000000128
+            ]
+          }
+        ],
+        "checksum": 1592372
+      },
+      "upstream": {
+        "pid": 58768,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "JSX toolbar migration",
+            "iterations": 48,
+            "samples": [
+              165912.33333333358,
+              128816.83333333409,
+              170855.0416666661,
+              138195.31250000003,
+              171810.74999999997,
+              154251.72916666695,
+              135936.62500000055,
+              163785.58333333378,
+              145139.74999999965,
+              174228.31250000096,
+              128588.54166666708,
+              156184.8958333331
+            ]
+          },
+          {
+            "case": "TSX toolbar migration",
+            "iterations": 54,
+            "samples": [
+              166375.75925925898,
+              173988.42592592488,
+              139153.53703703624,
+              156382.72222222187,
+              179696.0000000017,
+              156649.68518518453,
+              138024.70370370237,
+              157821.75925925947,
+              170782.407407408,
+              151029.31481481442,
+              178630.4074074089,
+              150580.2407407415
+            ]
+          },
+          {
+            "case": "TSX migration over 12 toolbars",
+            "iterations": 10,
+            "samples": [
+              1248233.4000000036,
+              1235370.7999999984,
+              1112604.0999999987,
+              1223070.800000005,
+              1204045.8999999943,
+              1284754.0999999978,
+              1214545.8000000077,
+              1240699.9999999925,
+              1110883.4000000115,
+              1163004.100000012,
+              1097191.6000000192,
+              1265170.8000000098
+            ]
+          }
+        ],
+        "checksum": 1413054
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "JSX toolbar migration",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 151766.65555555548,
+          "vpmNs": 36445.36666666687,
+          "changePct": -75.9859196124107
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 147828.74404761905,
+          "vpmNs": 42200.398809523846,
+          "changePct": -71.45318450657328
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 155403.0869565218,
+          "vpmNs": 35499.999999999796,
+          "changePct": -77.15618093871464
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 146021.13357400725,
+          "vpmNs": 44857.92599277979,
+          "changePct": -69.27983991437469
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 156218.56363636395,
+          "vpmNs": 153945.83636363616,
+          "changePct": -1.454838157402405
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 155218.31250000003,
+          "vpmNs": 150398.01041666698,
+          "changePct": -3.1054983176247664
+        }
+      ]
+    },
+    {
+      "case": "TSX toolbar migration",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 169508.88235294062,
+          "vpmNs": 40764.71323529397,
+          "changePct": -75.95128192137078
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 164484.85792349698,
+          "vpmNs": 41374.546448087865,
+          "changePct": -74.84598462714942
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 170198.99137931096,
+          "vpmNs": 39520.8275862062,
+          "changePct": -76.77963467002644
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 158608.35632183898,
+          "vpmNs": 41928.52011494263,
+          "changePct": -73.56474709953889
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 170044.5113636368,
+          "vpmNs": 162705.95454545465,
+          "changePct": -4.315668150257901
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 157235.72222222202,
+          "vpmNs": 162297.45370370412,
+          "changePct": 3.219199435054798
+        }
+      ]
+    },
+    {
+      "case": "TSX migration over 12 toolbars",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 1127932.2500000007,
+          "vpmNs": 286294.31249999726,
+          "changePct": -74.61777402853788
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1201511.1607142899,
+          "vpmNs": 350388.41071428603,
+          "changePct": -70.83768988829179
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 1116184.8750000019,
+          "vpmNs": 259997.37499999753,
+          "changePct": -76.7066029272259
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1103331.233333332,
+          "vpmNs": 342379.8666666679,
+          "changePct": -68.96853308210208
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 1140585.6666666649,
+          "vpmNs": 1215148.166666659,
+          "changePct": 6.537211730698078
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1218808.3000000063,
+          "vpmNs": 1112581.2499999995,
+          "changePct": -8.715648720147884
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "JSX toolbar migration",
+      "upstream_ns": 149798,
+      "vpm_ns": 39323,
+      "change_pct": -73.7,
+      "upstream_first_pct": -76.6,
+      "vpm_first_pct": -70.4,
+      "process_range_pct": "-76.0, -71.5, -77.2, -69.3",
+      "control_max_abs_pct": 3.1,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "TSX toolbar migration",
+      "upstream_ns": 166997,
+      "vpm_ns": 41070,
+      "change_pct": -75.4,
+      "upstream_first_pct": -76.4,
+      "vpm_first_pct": -74.2,
+      "process_range_pct": "-76.0, -74.8, -76.8, -73.6",
+      "control_max_abs_pct": 4.3,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "TSX migration over 12 toolbars",
+      "upstream_ns": 1122059,
+      "vpm_ns": 314337,
+      "change_pct": -72.7,
+      "upstream_first_pct": -75.7,
+      "vpm_first_pct": -69.9,
+      "process_range_pct": "-74.6, -70.8, -76.7, -69.0",
+      "control_max_abs_pct": 8.7,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

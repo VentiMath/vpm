@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "jscodeshift",
+    "version": "17.3.0",
+    "npmIntegrity": "sha512-LjFrGOIORqXBU+jwfC9nbkjmQfFldtMIoS6d9z2LG/lkmyNXsJAySPT+2SWXJEoE68/bCWcxKpXH37npftgmow==",
+    "repository": "https://github.com/facebook/jscodeshift",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Astryx CLI 0.1.2 in-process TSX and Babel codemods."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "In-process JS and TSX codemods for the Astryx CLI. See README for limits."
+  },
+  "changes": [
+    "Use the host Babel parser with VPM source edits and queries.",
+    "Keep the CLI runner and worker pipeline out of this package."
+  ],
+  "references": [
+    "https://github.com/facebook/jscodeshift"
+  ]
+}

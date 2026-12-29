@@ -156,3 +156,9 @@ On Bun the harness runs the installed CLI's 41 codemod test files with both bind
 After installing `ast-control` as above, run `node recast.cjs` and `bun recast.cjs`. The Bun check runs the 491 installed Astryx codemod tests with upstream jscodeshift, first on upstream Recast and then on [vrecast](../../packages/vrecast). The second installation excludes Esprima. A temporary test adapter exposes Bun's testing API for Vitest imports.
 
 The harness captures all 345 printed programs and reparses them with the same Babel parser. Compare the resulting trees independently of source locations and formatting. The upstream icon button import migration prints a second semicolon after a client directive. VPM preserves the original, avoiding an extra empty statement. The comparison accounts for just this difference. Separate tests cover line endings, attached comments, aliases, JSX entity escaping and typed names.
+
+## jscodeshift
+
+Using the same installed controls, run `node shift.cjs` and `bun shift.cjs`. Compare Babel, TypeScript and TSX parsing, identifier order, nested filters, rewrites and diagnostics. The installed toolbar transform and Astryx output validator exercise both application parser modes.
+
+The Bun check repeats the [Recast comparison](#recast) with [vjscodeshift](../../packages/vjscodeshift), vrecast and vast-types together. Neither Esprima nor upstream Recast or jscodeshift is installed in the candidate directory. The host provides the Babel parser. Neither the full CLI runner nor a project migration is invoked.

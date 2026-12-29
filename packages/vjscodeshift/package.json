@@ -1,0 +1,58 @@
+{
+  "name": "vjscodeshift",
+  "version": "17.3.0",
+  "description": "In-process JS and TSX codemods for the Astryx CLI",
+  "type": "commonjs",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json",
+    "./dist/testUtils.js": {
+      "types": "./test-utils.d.cts",
+      "default": "./test-utils.cjs"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "index.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md",
+    "test-utils.cjs",
+    "test-utils.d.cts"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vjscodeshift"
+  },
+  "dependencies": {
+    "vrecast": "0.23.12"
+  },
+  "peerDependencies": {
+    "@babel/parser": "^7.29.0"
+  },
+  "peerDependenciesMeta": {
+    "@babel/parser": {
+      "optional": true
+    }
+  }
+}
