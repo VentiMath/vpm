@@ -45,3 +45,11 @@ The [benchmarks](../../packages/vclone-deep/bench/results) compare copying a rep
 After installing this directory's locked controls, run `node scripts/pirates-conformance/pkg.cjs` and repeat with Bun. The test compares [vpkg-dir](../../packages/vpkg-dir) against pkg-dir 3.0.0 on 51 lookup cases. Each case checks the synchronous and asynchronous results, then runs the same find-cache-dir 2.1.0 with each root finder. Temporary workspaces exercise relative starts, missing descendants and the addition and removal of nested manifests.
 
 In a separate regression the control accepts a directory named `package.json`. VPM continues to the enclosing package, keeping the cache at the actual package root. The [benchmarks](../../packages/vpkg-dir/bench/results) time repeated lookups in a temporary workspace at the root and four levels below it. They include the filesystem probes and exclude fixture setup and teardown.
+
+## find-cache-dir
+
+After installing this directory's locked controls, run `node scripts/pirates-conformance/cache.cjs` and repeat with Bun. The test compares [vfind-cache-dir](../../packages/vfind-cache-dir) with find-cache-dir 2.1.0 on 48 combinations of working directory, file set and cache name, including three thunk calls per combination. It checks recursive creation separately. Two deliberate differences cover a single filename and a name with a parent segment.
+
+The cache and transform workers from Babel Register 7.29.7 run with each implementation in a temporary workspace. A transform counts visitor calls. A fresh process must reuse the saved code and mappings without visiting the input again. The checks cover nested packages, an explicit cache path, the home fallback and disabled caching. In the disabled case both processes must transform the file and neither may save it.
+
+The [benchmarks](../../packages/vfind-cache-dir/bench/results) include directory lookup and a separate case for ensuring an existing directory. They exclude Babel transformation and reading or writing cache entries.

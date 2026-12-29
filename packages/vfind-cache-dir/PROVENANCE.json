@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "find-cache-dir",
+    "version": "2.1.0",
+    "npmIntegrity": "sha512-Tq6PixE0w/VMFfCgbONnkiQIVol/JJL7nRMi20fqzA4NRs9AfeqMGeRdPi3wIhYkxjeBaWh2rxwapn5Tu3IqOQ==",
+    "repository": "https://github.com/avajs/find-cache-dir",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Astryx CLI installs jscodeshift 17.3.0. Its worker uses Babel Register 7.29.7, which asks find-cache-dir 2.1.0 for the package-local @babel/register cache."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Resolve package-local cache directories for Babel Register. See README for limits."
+  },
+  "changes": [
+    "Use vpkg-dir as the only runtime dependency and create directories with the native filesystem.",
+    "Support single-file input and reject cache paths that escape their directory."
+  ],
+  "references": [
+    "https://github.com/avajs/find-cache-dir"
+  ]
+}
