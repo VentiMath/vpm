@@ -34,18 +34,18 @@ Recorded 2026-12-29T13:38:52.497Z on Apple M1 Pro, darwin/arm64.
 | Serialize 12 questions | 10607 | 11242 | 6.1% | 4.1% | 7.8% | 0.7% | higher time in every pair, beyond control spread |
 | jsdom innerHTML round trip | 76010 | 58306 | -23.2% | -21.2% | -23.2% | 4.6% | lower time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-29T13:39:10.631Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T13:55:09.939Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Empty document | 1156 | 939 | -18.8% | -18.5% | -18.8% | 5.5% | lower time in every pair, beyond control spread |
-| Question fragment | 4369 | 3374 | -22.8% | -24.9% | -22.8% | 4.1% | lower time in every pair, beyond control spread |
-| Serialize 12 questions | 8816 | 9309 | 4.8% | 4% | 6.3% | 2.2% | higher time in every pair, beyond control spread |
-| jsdom innerHTML round trip | 46028 | 35282 | -22.7% | -22.7% | -23.6% | 4.2% | lower time in every pair, beyond control spread |
+| Empty document | 1917 | 1560 | -18.2% | -16.9% | -18.9% | 15.6% | unestablished at this precision |
+| Question fragment | 6940 | 5203 | -23.3% | -11.2% | -38.5% | 98.7% | unestablished at this precision |
+| Serialize 12 questions | 12431 | 13072 | -8% | 34.5% | -8% | 7.2% | unestablished at this precision |
+| jsdom innerHTML round trip | 66183 | 57057 | -14.2% | -14.2% | -9.6% | 259.7% | unestablished at this precision |
 
 ## Reproduce
 

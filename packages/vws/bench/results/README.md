@@ -33,17 +33,17 @@ Recorded 2026-12-29T13:48:40.783Z on Apple M1 Pro, darwin/arm64.
 | 4 KiB binary echo | 71949 | 61957 | -6.7% | 4.6% | -27.6% | 6.2% | unestablished at this precision |
 | 64 KiB binary echo | 244191 | 200138 | -21.4% | -14.7% | -32.4% | 0.8% | lower time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-29T13:50:11.800Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T13:55:23.715Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Text echo | 29082 | 34350 | 21.2% | 21.2% | 21.4% | 63.1% | unestablished at this precision |
-| 4 KiB binary echo | 35075 | 51154 | 38.9% | 38.9% | 14% | 18.2% | unestablished at this precision |
-| 64 KiB binary echo | 128307 | 168342 | 29.9% | 34.1% | 17.6% | 55.5% | unestablished at this precision |
+| Text echo | 34142 | 47515 | 29.4% | 49.2% | 16.4% | 376.5% | unestablished at this precision |
+| 4 KiB binary echo | 67270 | 67529 | 8.5% | 19.6% | 0.6% | 84.8% | unestablished at this precision |
+| 64 KiB binary echo | 190442 | 197618 | 24.1% | 33.5% | -15.6% | 9.2% | unestablished at this precision |
 
 ## Reproduce
 

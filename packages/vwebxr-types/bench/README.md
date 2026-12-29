@@ -6,7 +6,7 @@ TypeScript 7.1.0-beta checked twelve copies of the same [consumer](../test/consu
 
 Mode | Reference ms | VPM ms | Paired change | Control spread | Wall time
 --- | ---: | ---: | ---: | ---: | ---
-Skip library checking | 115 | 116 | 0.7% | 2.0% | inconclusive
-Strict library checking | 583 | 533 | -8.0% | 2.0% | shorter
+Skip library checking | 223 | 195 | 0.1% | 21.5% | inconclusive
+Strict library checking | 935 | 774 | -18.3% | 44.8% | inconclusive
 
 The times are medians of four comparisons in balanced order after warmup. The percentage is the median paired change. Two same-package pairs estimate noise with a 2% floor. A direction requires all four comparisons to clear that spread. [Samples](samples.json) include compiler diagnostics. These times include process startup and say nothing about browser runtime or the duration of a full build.
