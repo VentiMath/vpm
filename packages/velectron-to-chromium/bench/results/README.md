@@ -23,29 +23,29 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-29T06:37:33.857Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T06:52:34.338Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Resolve the production browser query | 93317 | 96971 | 4% | 2.9% | 4% | 4.6% | unestablished at this precision |
-| Resolve the development browser query | 33216 | 33532 | 0.9% | 2.7% | 0.9% | 3.8% | unestablished at this precision |
-| Select an Electron patch release | 80167 | 77553 | -1.8% | -3.5% | -0.6% | 4.5% | unestablished at this precision |
-| Map the last three Electron major lines | 69193 | 68118 | -1% | -1.1% | -0.6% | 3.2% | unestablished at this precision |
+| Resolve the production browser query | 82251 | 81319 | -1.8% | 0% | -3.8% | 3.5% | unestablished at this precision |
+| Resolve the development browser query | 30202 | 30630 | 1.8% | 0.7% | 1.8% | 3.8% | unestablished at this precision |
+| Select an Electron patch release | 72041 | 73164 | 1.1% | 3.6% | 0.3% | 2.7% | unestablished at this precision |
+| Map the last three Electron major lines | 62216 | 63063 | 1.4% | 2.5% | -0.3% | 1.2% | unestablished at this precision |
 
 ## Bun 1.4.4
 
-Recorded 2026-12-29T06:37:50.019Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T06:52:50.319Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Resolve the production browser query | 65428 | 66326 | -0.1% | -3% | 0.9% | 2.3% | unestablished at this precision |
-| Resolve the development browser query | 25810 | 23616 | -8% | -7.6% | -8.8% | 2% | lower time in every pair, beyond control spread |
-| Select an Electron patch release | 53442 | 52693 | -2.4% | -2.4% | -1.5% | 2.3% | unestablished at this precision |
-| Map the last three Electron major lines | 45505 | 45176 | -1.6% | 0.2% | -2.3% | 5.8% | unestablished at this precision |
+| Resolve the production browser query | 62962 | 62050 | -1.3% | -1.2% | -1.3% | 1.6% | unestablished at this precision |
+| Resolve the development browser query | 22907 | 22655 | -1.1% | 0.6% | -2.5% | 2.2% | unestablished at this precision |
+| Select an Electron patch release | 50048 | 49447 | -1.2% | -1.2% | 0% | 1.8% | unestablished at this precision |
+| Map the last three Electron major lines | 42960 | 42582 | -0.9% | -0.7% | -1.3% | 2.3% | unestablished at this precision |
 
 ## Reproduce
 
