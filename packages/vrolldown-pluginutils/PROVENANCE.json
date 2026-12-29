@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@rolldown/pluginutils",
+    "version": "1.1.2",
+    "npmIntegrity": "sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==",
+    "repository": "https://github.com/rolldown/plugins/tree/main/packages/pluginutils",
+    "checked": "2026-12-29"
+  },
+  "caller": {
+    "revision": "56c1239fe7b2ed1daf5949b980e094141e199be9",
+    "scope": "Vite 8.4.6 and Rolldown 1.6.0 hook filters with React and the VPM Emotion JSX runtime."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Rolldown hook filters and query-aware Vite module matchers. See README for limits."
+  },
+  "changes": [
+    "Construct filter records without a plugin runtime.",
+    "Keep global and sticky expressions deterministic across repeated module checks."
+  ],
+  "references": [
+    "https://github.com/rolldown/plugins/tree/main/packages/pluginutils"
+  ]
+}
