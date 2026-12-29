@@ -103,3 +103,11 @@ The [benchmarks](../../packages/vneo-async/bench/results) isolate callback dispa
 Run `node temp.cjs` and `bun temp.cjs` with the locked worker-control fixture installed. Feed local transform bytes to the pinned jscodeshift download handler through a stand-in HTTPS response. Check that the real runner writes and closes the file, loads the transform, processes the same 24 inputs and removes the temporary file on normal exit. A separate file marked for retention must survive. Compare reuse of a closed descriptor and replacement of a pathname in isolated temporary directories.
 
 The [vtmp benchmarks](../../packages/vtmp/bench/results) time exclusive creation, cleanup and the runner's write and close pattern. Explicit removal keeps disk use bounded. Network and compilation time are excluded.
+
+## write-file-atomic
+
+Run `node atomic.cjs` and `bun atomic.cjs` with worker-control installed. The jscodeshift runner and worker perform 22 actual replacements in a 24-file batch. Compare the reference with [vwrite-file-atomic](../../packages/vwrite-file-atomic) alone, then exercise the download path with vtmp, vgraceful-fs, vneo-async and the VPM writer together. Verify the packed writer has exactly one runtime dependency, vsignal-exit, and the clean install has no imurmurhash.
+
+Check byte views and text, a 20-write queue, simulated UUID collisions and a child exiting between creation and rename. On POSIX, the 5.0.1 reference fails to replace a file with a 255-byte basename and observes changes to a submitted buffer. The VPM writer replaces the long name and stores the original bytes.
+
+The [benchmarks](../../packages/vwrite-file-atomic/bench/results) overwrite an existing file with the pinned worker source via the callback. jscodeshift uses the default flush. The separate no-flush comparison helps distinguish file synchronization time from other work.

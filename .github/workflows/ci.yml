@@ -1471,6 +1471,11 @@ jobs:
           node --test packages/vtmp/test/temp.test.cjs
           node scripts/pirates-conformance/temp.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vtmp scripts/pirates-conformance/temp.cjs
+      - name: Atomic worker writes on node
+        run: |
+          node --test packages/vwrite-file-atomic/test/atomic.test.cjs
+          node scripts/pirates-conformance/atomic.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vwrite-file-atomic scripts/pirates-conformance/atomic.cjs vgraceful-fs vneo-async vtmp
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3495,6 +3500,10 @@ jobs:
         run: |
           bun test packages/vtmp/test/temp.test.cjs
           bun scripts/pirates-conformance/temp.cjs
+      - name: Atomic worker writes on bun
+        run: |
+          bun test packages/vwrite-file-atomic/test/atomic.test.cjs
+          bun scripts/pirates-conformance/atomic.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -4393,6 +4402,8 @@ jobs:
         run: node --test packages/vneo-async/test/each.test.cjs
       - name: Windows Temporary transforms
         run: node --test packages/vtmp/test/temp.test.cjs
+      - name: Windows Atomic worker writes
+        run: node --test packages/vwrite-file-atomic/test/atomic.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

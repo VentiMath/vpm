@@ -10,7 +10,7 @@ const { rebind } = require("../native-run-conformance/fixture.cjs");
 const local = createRequire(
   path.join(__dirname, "worker-control/package.json"),
 );
-async function batch(fs, async, { download } = {}) {
+async function batch(fs, async, { download, atomic } = {}) {
   const directory = native.mkdtempSync(
     path.join(require("node:os").tmpdir(), "vpm-codemod-"),
   );
@@ -54,6 +54,7 @@ async function batch(fs, async, { download } = {}) {
     function load(id) {
       if (id === "graceful-fs") return observed;
       if (id === "neo-async") return { each: watch(async, "each") };
+      if (id === "write-file-atomic" && atomic) return atomic;
       return fromWorker(id);
     }
     compileFunction(

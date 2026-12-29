@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vwrite-file-atomic": ["vsignal-exit"],
     "vbabel-register": ["vclone-deep", "vfind-cache-dir", "vpirates", "vsource-map-support"],
     "vsource-map-support": ["vsource-map"],
     "vsource-map": ["vsource-map-js"],

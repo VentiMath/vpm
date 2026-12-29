@@ -4,6 +4,7 @@ const { candidate } = require("../native-run-conformance/fixture.cjs");
 const { existsSync } = require("node:fs");
 const assert = require("node:assert/strict");
 const dir = process.argv[3];
+const chain = process.argv[2] === "chain";
 const tmp = process.argv[2] === "control" ? local("tmp") : candidate("vtmp");
 let calls = 0,
   enables = 0,
@@ -25,9 +26,21 @@ const download = {
   },
 };
 (async () => {
-  const result = await batch(local("graceful-fs"), local("neo-async"), {
-    download,
-  });
+  let writes = 0;
+  const result = await batch(
+    chain ? candidate("vgraceful-fs") : local("graceful-fs"),
+    chain ? candidate("vneo-async") : local("neo-async"),
+    {
+      download,
+      atomic: chain
+        ? (name, text, done) => {
+            writes++;
+            return candidate("vwrite-file-atomic")(name, text, done);
+          }
+        : undefined,
+    },
+  );
+  if (chain) assert.equal(writes, 22);
   assert.equal(calls, 1);
   assert.equal(enables, 1);
   assert.ok(existsSync(generated));
