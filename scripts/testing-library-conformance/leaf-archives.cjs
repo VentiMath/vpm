@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vshallow-clone": ["vkind-of"],
     "vis-plain-object": ["visobject"],
     "vbabel-preset-typescript": ["vbabel-helper-plugin-utils", "vbabel-helper-validator-option", "vbabel-plugin-transform-modules-commonjs", "vbabel-plugin-transform-typescript"],
     "vbabel-plugin-transform-typescript": ["vbabel-helper-create-class-features-plugin", "vbabel-helper-plugin-utils", "vbabel-plugin-syntax-typescript"],

@@ -23,3 +23,11 @@ Run `node scripts/pirates-conformance/plain.cjs` and repeat with Bun. The compar
 The suite compares 256 combinations of inherited options, frozen records, cross-realm objects, class instances, callbacks, regular expressions and dictionaries. It checks equality and reference sharing separately. In the control an instance with an `isPrototypeOf` method causes its constructor to run again during copying. Another input has a constructor getter which throws when the control reads it. The VPM pair preserves each input by reference.
 
 The [benchmark](../../packages/vis-plain-object/bench/results) isolates the plain-record check in two batches. It also times copies with only the predicate replaced and with both VPM classifiers. The caller, input shape and cloning algorithms are the same in each comparison. These measurements cover a transitive development tool and give no estimate of site rendering performance.
+
+## shallow-clone
+
+After installing the locked controls here, run `node scripts/pirates-conformance/shallow.cjs` and repeat with Bun. The fixture compares [vshallow-clone](../../packages/vshallow-clone) with shallow-clone 3.0.1 on 162 inputs. For patterns it checks flags, source, match result and position before and after execution. These comparisons include 120 combinations of pattern, flags and initial position.
+
+Separate checks cover intentional changes. The control changes a copy's prototype when the source has an enumerable `__proto__` key, wraps primitive symbols and consults the source constructor on five built-in inputs. VPM preserves the key as data, keeps the primitive and copies those built-ins even with a throwing constructor getter.
+
+The worker check binds just this package into the unchanged clone-deep 4.0.1 and compares Babel Register's synchronous and asynchronous results. The [benchmarks](../../packages/vshallow-clone/bench/results) time individual operations on a worker record, plugin list, ignore pattern and numeric subview.

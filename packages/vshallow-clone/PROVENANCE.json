@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "shallow-clone",
+    "version": "3.0.1",
+    "npmIntegrity": "sha512-/6KqX+GVUdqPuPPd2LxDDxzX6CAbjJehAAOKlNpqqUpAqPM6HeL8f+o3a+JsyGjn2lv0WY8UsTgUJjU9Ok55NA==",
+    "repository": "https://github.com/jonschlinkert/shallow-clone",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Astryx CLI installs jscodeshift 17.3.0. Its worker uses Babel Register 7.29.7, which copies transform options with clone-deep 4.0.1."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Copy one level of Babel options and preserve regular expression state. See README for limits."
+  },
+  "changes": [
+    "Copy enumerable keys as data, including __proto__.",
+    "Use intrinsic built-ins for arrays, dates, patterns and views without consulting source constructors."
+  ],
+  "references": [
+    "https://github.com/jonschlinkert/shallow-clone"
+  ]
+}
