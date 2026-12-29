@@ -1,0 +1,1325 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-29T05:13:06.742Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/pirates-conformance/ast-cli.cjs": "bf4efda06451514f100cd16fcf772b01d972f182d874bf5b958c08b40b0c5782",
+    "../../scripts/pirates-conformance/ast-control/package-lock.json": "c1e06434366e15c2251952bb15703c7eb007d24e578469440f5aa3316292750a",
+    "PROVENANCE.json": "b29d0c14b5b9b9cee0662d3d752c55aa63353a17c7734b5f1418f760c1c87219",
+    "bench/compare.cjs": "39b40d0c415bfc0d05eaa830a6b0189cf1850fe83c0908fcceeb3f017d2f799b",
+    "index.cjs": "61e21e62d0b36036b4be4d1d820ee7c98cc4890d6e251991c5c7f32c78ba97bb",
+    "package.json": "44d301ea934e6acd10807a51c7654cee5996830c845f701808b45be70ce8c3a0",
+    "paths.cjs": "bc7ab1174b83fa7fb40c031e3cdf14e924fd0100e711f9ff37196b8b49b5aa1d",
+    "schema.cjs": "f564fb68e00b5f8ee8c9cb56fdf1b61e282ea5a6ee9cf2ad66c7889f7e8d9cae"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 22826,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build a JSX opening tag",
+            "iterations": 8135,
+            "samples": [
+              1398.7246465888138,
+              1402.5866011063347,
+              1386.2682237246452,
+              1419.9036263060814,
+              1401.7977873386574,
+              1513.4092194222544,
+              1453.0168408113084,
+              1447.8641671788548,
+              1457.0221266134038,
+              1474.026797787342,
+              1445.7590657652142,
+              1462.144068838353
+            ]
+          },
+          {
+            "case": "Visit 24 typed JSX rows",
+            "iterations": 61,
+            "samples": [
+              168148.22950819784,
+              182545.08196721377,
+              170478.83606557257,
+              178999.99999999974,
+              181340.1639344256,
+              174963.11475409757,
+              173793.0327868846,
+              167554.6393442618,
+              175991.11475409826,
+              162316.93442622802,
+              183676.22950819676,
+              183046.45901639375
+            ]
+          },
+          {
+            "case": "Parse, change a prop and print TSX",
+            "iterations": 40,
+            "samples": [
+              171397.9249999994,
+              213319.77499999935,
+              166112.50000000268,
+              197106.25000000163,
+              226513.52500000145,
+              175983.32499999856,
+              188008.3500000012,
+              212157.27499999842,
+              184171.87499999843,
+              174597.9249999948,
+              218754.174999998,
+              182959.37500000148
+            ]
+          }
+        ],
+        "checksum": 178672
+      },
+      "vpm": {
+        "pid": 22835,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build a JSX opening tag",
+            "iterations": 8135,
+            "samples": [
+              426.22409342347834,
+              349.9026429010464,
+              831.9402581438258,
+              452.9144437615212,
+              333.51776275353393,
+              352.1102642901049,
+              356.97602950215423,
+              479.4816226183174,
+              329.2102028272888,
+              354.69170251997417,
+              363.1223110018449,
+              331.09514443761753
+            ]
+          },
+          {
+            "case": "Visit 24 typed JSX rows",
+            "iterations": 61,
+            "samples": [
+              49556.01639344273,
+              55622.9508196726,
+              54444.672131147454,
+              59162.573770491195,
+              54617.49180327839,
+              55267.081967212835,
+              61352.45901639356,
+              61193.9836065569,
+              60708.34426229534,
+              49976.786885245056,
+              59439.19672131135,
+              59373.639344262745
+            ]
+          },
+          {
+            "case": "Parse, change a prop and print TSX",
+            "iterations": 40,
+            "samples": [
+              211852.07499999873,
+              121125.00000000067,
+              142266.67499999906,
+              124699.99999999856,
+              139371.8750000005,
+              111781.24999999853,
+              141919.79999999944,
+              155560.40000000165,
+              112839.575000001,
+              157033.32500000045,
+              124791.67500000016,
+              140526.04999999973
+            ]
+          }
+        ],
+        "checksum": 166171
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 22847,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build a JSX opening tag",
+            "iterations": 30783,
+            "samples": [
+              377.9724198421212,
+              354.86983075073897,
+              334.4053536042625,
+              361.6877172465325,
+              352.83409674170787,
+              361.8420231946217,
+              356.9340220251441,
+              360.2610531787012,
+              347.27635383165983,
+              358.06558814930145,
+              348.74768541077873,
+              362.4768541077862
+            ]
+          },
+          {
+            "case": "Visit 24 typed JSX rows",
+            "iterations": 145,
+            "samples": [
+              56072.7034482758,
+              54655.744827586015,
+              60440.51724137999,
+              58077.875862068926,
+              56208.04827586214,
+              58166.37931034479,
+              57432.47586206915,
+              57934.19999999969,
+              57783.91034482724,
+              57870.11724137928,
+              56862.068965517276,
+              57782.17931034494
+            ]
+          },
+          {
+            "case": "Parse, change a prop and print TSX",
+            "iterations": 88,
+            "samples": [
+              124567.70454545434,
+              189641.1022727268,
+              313999.5340909097,
+              159443.6590909086,
+              132159.09090909085,
+              130267.51136363596,
+              195697.92045454515,
+              123451.22727272827,
+              112394.88636363408,
+              129382.57954545469,
+              121667.1363636382,
+              136605.5909090924
+            ]
+          }
+        ],
+        "checksum": 259392
+      },
+      "upstream": {
+        "pid": 22886,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build a JSX opening tag",
+            "iterations": 30783,
+            "samples": [
+              1448.766364551863,
+              1504.150017867003,
+              1468.158853912873,
+              1452.7607120813432,
+              1450.4867296884659,
+              1441.0876132930512,
+              1428.6727414482023,
+              1441.5816522106365,
+              1427.662995809373,
+              1439.8788941948485,
+              1441.6696553292402,
+              1435.3877464834507
+            ]
+          },
+          {
+            "case": "Visit 24 typed JSX rows",
+            "iterations": 145,
+            "samples": [
+              172622.4137931036,
+              182349.42068965494,
+              169083.6206896557,
+              181242.531034482,
+              182833.3310344831,
+              173914.08275862134,
+              171526.43448275738,
+              168210.3448275876,
+              183199.42758620653,
+              175954.31034482757,
+              172541.6620689649,
+              172187.64137931052
+            ]
+          },
+          {
+            "case": "Parse, change a prop and print TSX",
+            "iterations": 88,
+            "samples": [
+              181919.97727272607,
+              201710.7045454545,
+              213087.12499999997,
+              191741.47727272578,
+              192035.5113636354,
+              186432.28409090862,
+              199263.73863636245,
+              182807.76136363516,
+              171461.17045454515,
+              187720.64772727244,
+              283205.0227272718,
+              182350.37499999863
+            ]
+          }
+        ],
+        "checksum": 166688
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 22893,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build a JSX opening tag",
+            "iterations": 7217,
+            "samples": [
+              1537.9889150616618,
+              1485.9303034501843,
+              1547.55549397257,
+              1468.6562283497365,
+              1438.680615214082,
+              1410.8759872523156,
+              1385.9059165858348,
+              1399.8140501593477,
+              1411.3897741443784,
+              1398.6535956768755,
+              1349.7066648191783,
+              1436.0537619509457
+            ]
+          },
+          {
+            "case": "Visit 24 typed JSX rows",
+            "iterations": 47,
+            "samples": [
+              168928.19148936126,
+              168489.3617021273,
+              193863.46808510632,
+              184658.6808510631,
+              180645.38297872507,
+              171702.12765957313,
+              176566.48936170005,
+              189368.78723404356,
+              167363.46808510646,
+              168796.08510638465,
+              164158.6808510641,
+              173378.5319148952
+            ]
+          },
+          {
+            "case": "Parse, change a prop and print TSX",
+            "iterations": 54,
+            "samples": [
+              189993.0555555561,
+              171412.03703703746,
+              181347.2222222235,
+              184383.50000000087,
+              170567.90740740846,
+              250483.0185185201,
+              177959.8888888906,
+              181902.77777777854,
+              170222.22222222236,
+              198806.3333333314,
+              158554.77777777784,
+              191012.33333333314
+            ]
+          }
+        ],
+        "checksum": 210736
+      },
+      "vpm": {
+        "pid": 22902,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build a JSX opening tag",
+            "iterations": 7217,
+            "samples": [
+              314.37924345295943,
+              342.02230843841056,
+              334.23971179160213,
+              304.7030622142192,
+              331.42801718165174,
+              350.27241235970297,
+              299.75529998614275,
+              339.1125121241544,
+              300.10738534016906,
+              346.58902591104174,
+              350.98254122211404,
+              299.65124012747845
+            ]
+          },
+          {
+            "case": "Visit 24 typed JSX rows",
+            "iterations": 47,
+            "samples": [
+              57644.51063829798,
+              57539.89361702186,
+              47855.48936170235,
+              53873.21276595729,
+              52531.02127659546,
+              46869.68085106396,
+              57041.68085106446,
+              60509.744680850774,
+              51437.93617021232,
+              57582.44680851021,
+              47902.489361700995,
+              59156.91489361685
+            ]
+          },
+          {
+            "case": "Parse, change a prop and print TSX",
+            "iterations": 54,
+            "samples": [
+              109172.83333333216,
+              130899.685185185,
+              126439.03703703759,
+              119988.42592592601,
+              130870.37037037051,
+              124790.90740740689,
+              117701.38888889042,
+              129485.33333333342,
+              115339.49999999827,
+              118979.16666666536,
+              115591.83333333244,
+              117992.296296296
+            ]
+          }
+        ],
+        "checksum": 212082
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 22903,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build a JSX opening tag",
+            "iterations": 31685,
+            "samples": [
+              329.12917784440606,
+              313.83803061385544,
+              327.94830361369725,
+              339.1654726211138,
+              326.10332965125536,
+              330.99125769291476,
+              323.1984219662302,
+              326.33081899952623,
+              327.8641312924095,
+              329.08054284361697,
+              310.6846141707433,
+              333.8396086476242
+            ]
+          },
+          {
+            "case": "Visit 24 typed JSX rows",
+            "iterations": 197,
+            "samples": [
+              57793.78172588809,
+              53117.172588832276,
+              54279.82233502485,
+              54439.086294416426,
+              55508.035532994734,
+              54759.730964467286,
+              55836.9289340106,
+              55799.27918781754,
+              53718.27411167503,
+              56292.09137055864,
+              54371.82741116783,
+              54991.116751268564
+            ]
+          },
+          {
+            "case": "Parse, change a prop and print TSX",
+            "iterations": 94,
+            "samples": [
+              118121.45744680768,
+              116690.15957446836,
+              118307.61702127624,
+              118154.69148936162,
+              126803.19148936139,
+              144878.10638297803,
+              114208.3404255321,
+              111203.90425532043,
+              125770.38297872315,
+              113274.38297872321,
+              111156.46808510771,
+              110867.02127659736
+            ]
+          }
+        ],
+        "checksum": 291232
+      },
+      "upstream": {
+        "pid": 22904,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build a JSX opening tag",
+            "iterations": 31685,
+            "samples": [
+              1455.5454631529121,
+              1451.2348114249642,
+              1421.59539214139,
+              1406.667192677923,
+              1385.5715007101155,
+              1337.8175792961993,
+              1404.6118036925998,
+              1422.2252801009952,
+              1396.0312450686445,
+              1403.9240334543128,
+              1393.4130029982653,
+              1377.594571563832
+            ]
+          },
+          {
+            "case": "Visit 24 typed JSX rows",
+            "iterations": 197,
+            "samples": [
+              173083.32994923776,
+              182529.4010152286,
+              173456.43147208192,
+              173339.4670050767,
+              170918.98984771603,
+              173679.7817258884,
+              173660.11167512758,
+              180550.55329949278,
+              165910.95939086325,
+              177158.41624365494,
+              172619.28934010194,
+              175733.50253807113
+            ]
+          },
+          {
+            "case": "Parse, change a prop and print TSX",
+            "iterations": 94,
+            "samples": [
+              196710.106382978,
+              202701.6808510635,
+              189806.29787233978,
+              182730.05319149,
+              202250.44680851267,
+              201128.55319148654,
+              182243.351063828,
+              188604.6063829752,
+              174384.75531914865,
+              212158.24468085304,
+              178833.32978723297,
+              184361.70212766365
+            ]
+          }
+        ],
+        "checksum": 166624
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 22921,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build a JSX opening tag",
+            "iterations": 8099,
+            "samples": [
+              1414.6603284356097,
+              1422.6807013211537,
+              1460.9622175577204,
+              1400.6872453389274,
+              1393.4385726632922,
+              1420.3091739720956,
+              1435.9540684035078,
+              1541.7900975429084,
+              1360.3891838498562,
+              1401.042350907525,
+              1371.805161130998,
+              1400.430176565008
+            ]
+          },
+          {
+            "case": "Visit 24 typed JSX rows",
+            "iterations": 58,
+            "samples": [
+              184156.6034482749,
+              166541.67241379246,
+              184383.62068965536,
+              174929.58620689556,
+              177670.25862069032,
+              173071.12068965382,
+              176538.79310344777,
+              179737.7931034487,
+              164015.08620689667,
+              173880.74137931128,
+              169138.63793103566,
+              178206.18965517243
+            ]
+          },
+          {
+            "case": "Parse, change a prop and print TSX",
+            "iterations": 53,
+            "samples": [
+              175260.99999999913,
+              203521.9999999994,
+              180621.84905660324,
+              207665.86792452892,
+              165982.69811320835,
+              196905.6603773613,
+              201741.35849056512,
+              158804.24528302014,
+              175850.64150943304,
+              174227.98113207653,
+              211934.7547169805,
+              182282.22641509742
+            ]
+          }
+        ],
+        "checksum": 213259
+      },
+      "vpm": {
+        "pid": 22953,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build a JSX opening tag",
+            "iterations": 8099,
+            "samples": [
+              1493.6463760958163,
+              1496.9491295221612,
+              1472.5068526978653,
+              1538.132362020003,
+              1434.734782071866,
+              1440.3578219533279,
+              1451.249043091734,
+              1513.5047536732945,
+              1445.9912334856124,
+              1448.6562538585001,
+              1468.2883071984247,
+              1522.1375478454117
+            ]
+          },
+          {
+            "case": "Visit 24 typed JSX rows",
+            "iterations": 58,
+            "samples": [
+              211143.67241379202,
+              179823.98275862107,
+              190234.1896551728,
+              188816.81034482733,
+              176560.34482758617,
+              187092.67241379243,
+              181107.0344827597,
+              180345.53448275942,
+              170405.87931034548,
+              186249.275862069,
+              177081.8965517245,
+              180606.3275862059
+            ]
+          },
+          {
+            "case": "Parse, change a prop and print TSX",
+            "iterations": 53,
+            "samples": [
+              205896.22641509477,
+              207106.9056603778,
+              223888.3584905661,
+              168497.64150943232,
+              214214.62264150783,
+              202643.07547170075,
+              196716.98113207417,
+              207445.75471697762,
+              183307.3962264168,
+              194044.01886792138,
+              202083.33962264165,
+              194173.73584905843
+            ]
+          }
+        ],
+        "checksum": 163063
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 22969,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build a JSX opening tag",
+            "iterations": 7722,
+            "samples": [
+              1468.1484071484106,
+              1501.510748510751,
+              1473.2527842527822,
+              1445.6692566692554,
+              1436.167314167313,
+              1453.6282051282058,
+              1483.5156695156643,
+              1622.5933695933647,
+              1476.7547267547277,
+              1422.6344211344237,
+              1498.5485625485646,
+              1514.5795130795132
+            ]
+          },
+          {
+            "case": "Visit 24 typed JSX rows",
+            "iterations": 60,
+            "samples": [
+              161346.53333333327,
+              178320.83333333343,
+              173684.03333333237,
+              157372.91666666616,
+              176316.66666666587,
+              167073.6166666662,
+              173379.85000000155,
+              162681.24999999904,
+              179248.59999999966,
+              167438.8833333315,
+              197062.50000000032,
+              169157.633333333
+            ]
+          },
+          {
+            "case": "Parse, change a prop and print TSX",
+            "iterations": 55,
+            "samples": [
+              179162.89090909148,
+              167490.90909090888,
+              184237.1090909079,
+              179353.78181818206,
+              208045.4545454524,
+              176873.49090909018,
+              191801.5090909111,
+              162652.27272727483,
+              172403.8000000002,
+              179512.1090909106,
+              173365.1636363654,
+              204775.00000000128
+            ]
+          }
+        ],
+        "checksum": 210192
+      },
+      "upstream": {
+        "pid": 22992,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build a JSX opening tag",
+            "iterations": 7722,
+            "samples": [
+              1406.3444703444702,
+              1527.9018389018404,
+              1473.7654752654746,
+              1452.392514892514,
+              1461.3442113442086,
+              1464.4900284900264,
+              1468.8228438228412,
+              1513.2413882413878,
+              1408.7724682724663,
+              1425.7749287749305,
+              1389.3745143745132,
+              1459.153457653458
+            ]
+          },
+          {
+            "case": "Visit 24 typed JSX rows",
+            "iterations": 60,
+            "samples": [
+              190397.9166666678,
+              178581.2500000001,
+              180111.09999999916,
+              169867.3666666669,
+              189505.54999999932,
+              174890.9666666672,
+              188325.68333333483,
+              176347.91666666654,
+              185734.03333333356,
+              164617.36666666603,
+              179523.61666666737,
+              207210.41666666715
+            ]
+          },
+          {
+            "case": "Parse, change a prop and print TSX",
+            "iterations": 55,
+            "samples": [
+              164974.23636363816,
+              216768.18181818115,
+              169370.45454545485,
+              173519.69090908908,
+              181324.99999999875,
+              175087.1272727264,
+              198981.81818181748,
+              177080.30909090917,
+              196837.8727272755,
+              175728.78181818355,
+              188217.4363636378,
+              181697.72727272756
+            ]
+          }
+        ],
+        "checksum": 175068
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Build a JSX opening tag",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 1446.8116164720345,
+          "vpmNs": 355.8338660110642,
+          "changePct": -75.4056532336432
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1441.6256537699383,
+          "vpmNs": 357.49980508722274,
+          "changePct": -75.20162018813004
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 1423.721768047662,
+          "vpmNs": 332.8338644866269,
+          "changePct": -76.62226763990276
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1404.2679185734564,
+          "vpmNs": 327.9062174530534,
+          "changePct": -76.64931220630882
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 1407.8513396715673,
+          "vpmNs": 1470.397579948145,
+          "changePct": 4.442673634218286
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1460.2488344988333,
+          "vpmNs": 1475.003755503755,
+          "changePct": 1.0104388140111498
+        }
+      ]
+    },
+    {
+      "case": "Visit 24 typed JSX rows",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 175477.11475409791,
+          "vpmNs": 57392.7622950819,
+          "changePct": -67.29330638043123
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 173268.24827586248,
+          "vpmNs": 57783.04482758609,
+          "changePct": -66.651105783912
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 172540.32978723416,
+          "vpmNs": 55457.446808510875,
+          "changePct": -67.85827007697418
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 173558.27157360475,
+          "vpmNs": 54875.42385786792,
+          "changePct": -68.382132778618
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 175734.18965517165,
+          "vpmNs": 180856.68103448278,
+          "changePct": 2.9149088116333877
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 179817.35833333328,
+          "vpmNs": 171268.74166666728,
+          "changePct": -4.754055306951599
+        }
+      ]
+    },
+    {
+      "case": "Parse, change a prop and print TSX",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 186090.1124999998,
+          "vpmNs": 139948.9625000001,
+          "changePct": -24.795057287097798
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 189731.06249999913,
+          "vpmNs": 131213.3011363634,
+          "changePct": -30.84247808059156
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 181625.00000000102,
+          "vpmNs": 119483.79629629568,
+          "changePct": -34.21401442736682
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 189205.45212765748,
+          "vpmNs": 117405.80851063802,
+          "changePct": -37.94797814207597
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 181452.03773585032,
+          "vpmNs": 202363.20754717122,
+          "changePct": 11.524351047389402
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 179202.65454545396,
+          "vpmNs": 179258.33636363677,
+          "changePct": 0.031071982903396744
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Build a JSX opening tag",
+      "upstream_ns": 1433,
+      "vpm_ns": 344,
+      "change_pct": -76,
+      "upstream_first_pct": -76,
+      "vpm_first_pct": -75.9,
+      "process_range_pct": "-75.4, -75.2, -76.6, -76.6",
+      "control_max_abs_pct": 4.4,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Visit 24 typed JSX rows",
+      "upstream_ns": 173413,
+      "vpm_ns": 56425,
+      "change_pct": -67.6,
+      "upstream_first_pct": -67.6,
+      "vpm_first_pct": -67.5,
+      "process_range_pct": "-67.3, -66.7, -67.9, -68.4",
+      "control_max_abs_pct": 4.8,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Parse, change a prop and print TSX",
+      "upstream_ns": 187648,
+      "vpm_ns": 125349,
+      "change_pct": -32.5,
+      "upstream_first_pct": -29.5,
+      "vpm_first_pct": -34.4,
+      "process_range_pct": "-24.8, -30.8, -34.2, -37.9",
+      "control_max_abs_pct": 11.5,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

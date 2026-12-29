@@ -140,3 +140,13 @@ For an optional local comparison run `node ignore.cjs --audit /path/to/checkout 
 With the Flow and worker controls installed, run `node preset.cjs` and `bun preset.cjs`. In each installation, compare six input modules under nine filename choices and five option sets (270 emitted outputs or diagnostics). The process check substitutes [vbabel-preset-flow](../../packages/vbabel-preset-flow) at the worker's own preset import, checks the preset was requested once, and compares TS, TSX and Flow-authored JS transforms against the original worker. The preset is for the optional transform loader. Astryx can use the parser API without invoking that loader.
 
 [Benchmarks](../../packages/vbabel-preset-flow/bench/results) separate setup, the opt-in filename filter and a full typed module compilation.
+
+## ast-types
+
+Run `npm ci --prefix ast-control --legacy-peer-deps --ignore-scripts`, followed by `node ast.cjs` and `bun ast.cjs`. The separate lock pins ast-types 0.16.1, Recast 0.23.12, jscodeshift 17.3.0, Babel parser 7.29.0 and Astryx CLI 0.1.2.
+
+Each comparison loads Recast and jscodeshift in temporary directories and checks Recast's NodePath identity. Only the ast-types binding changes. Compare builder results, array edits, six TSX prop rewrites, a shadowed variable, an import insertion and the installed toolbar transform. An additional check demonstrates stale bindings after an upstream identifier replacement. [vast-types](../../packages/vast-types) refreshes those bindings automatically.
+
+On Bun the harness runs the installed CLI's 41 codemod test files with both bindings. A temporary module exposes Bun's test API to the Vitest imports. Both runs must pass 491 tests. The package contains no CLI, Recast or jscodeshift sources.
+
+[Benchmarks](../../packages/vast-types/bench/results) measure JSX construction, traversal of a parsed tree and a full TSX parse, edit and print. Installation and setup of the isolated comparison directories happen outside timing.

@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "ast-types",
+    "version": "0.16.1",
+    "npmIntegrity": "sha512-6t10qk83GOG8p0vKmaCr8eiilZwO171AvbROMtvvNiwrTly62t+7XkA8RdIIVbpMhCASAsxgAzdRSwh6nw/5Dg==",
+    "repository": "https://github.com/benjamn/ast-types",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Recast 0.23.12 and jscodeshift 17.3.0 in the Astryx CLI 0.1.2 codemods."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Syntax tree traversal and editing for Recast and jscodeshift. See README for limits."
+  },
+  "changes": [
+    "Implement traversal and mutation without a runtime helper library.",
+    "Keep tree metadata out of the printed program."
+  ],
+  "references": [
+    "https://github.com/benjamn/ast-types"
+  ]
+}

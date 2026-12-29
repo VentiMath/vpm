@@ -360,6 +360,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vbabel-plugin-syntax-flow](packages/vbabel-plugin-syntax-flow) | @babel/plugin-syntax-flow 7.29.7 | Merges existing Flow settings into one effective parser entry. Explicit false takes effect without changing shared options. Defers to TypeScript. | [Caller checks](scripts/pirates-conformance#babel-plugin-syntax-flow), [measurements](packages/vbabel-plugin-syntax-flow/bench/results) |
 | [vbabel-plugin-transform-flow-strip-types](packages/vbabel-plugin-transform-flow-strip-types) | @babel/plugin-transform-flow-strip-types 7.29.7 | Strips Flow annotations in JavaScript worker transforms. Preserves unrelated comments and rejects missing directives without leaking state between files. | [Caller checks](scripts/pirates-conformance#babel-plugin-transform-flow-strip-types), [measurements](packages/vbabel-plugin-transform-flow-strip-types/bench/results) |
 | [vbabel-preset-flow](packages/vbabel-preset-flow) | @babel/preset-flow 7.29.7 | Configures both VPM Flow plugins for JavaScript codemods and preserves Babel filename filtering. | [Caller checks](scripts/pirates-conformance#babel-preset-flow), [measurements](packages/vbabel-preset-flow/bench/results) |
+| [vast-types](packages/vast-types) | ast-types 0.16.1 | Recast and jscodeshift builders, visitors and path edits for TSX codemods without a tslib dependency. | [Caller checks](scripts/pirates-conformance#ast-types), [measurements](packages/vast-types/bench/results) |
 | [vxmlbuilder](packages/vxmlbuilder) | xmlbuilder 15.1.1 and 11.0.1 | One iterative XML writer serves plist and the older xml2js builder. Validates XML characters and keeps formatting separate from text values. | [Caller checks](scripts/plist-conformance#xml-writer), [measurements](packages/vxmlbuilder/bench/results) |
 | [vplist](packages/vplist) | plist 6.0.2 and 3.1.0 | The installed 3.1.0 encoder includes neighboring bytes of a typed array view and its reader rounds large integers. VPM preserves only the selected bytes and exact 64-bit integers, while retaining Buffer output for native-run. | [Caller checks](scripts/plist-conformance#apple-property-lists), [measurements](packages/vplist/bench/results) |
 | [vsax](packages/vsax) | sax 2.0.1, 1.5.0 and 1.1.4 | One strict parser over vsaxes serves xml2js and elementtree. Rejects duplicate attributes that both installed SAX versions silently discard. | [Caller checks](scripts/sax-conformance), [measurements](packages/vsax/bench/results) |
@@ -708,9 +709,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 372 Node runtime packages' public declarations compile
+recorded by the tests. All 373 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **483 packages**, including eight declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **484 packages**, including eight declaration-only packages and
 browser packages `vtesting-library-react`, `vtesting-library-dom`, `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,
