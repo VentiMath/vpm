@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "tmp",
+    "version": "0.2.7",
+    "npmIntegrity": "sha512-e0votIpp4Uo2AJYSzVHV6xCcawuiez3DzqDAbrTc3YxBkplN6e+dM13ZeIcZnDg/QpSuU2zfZ3rzwY8ukEnaXw==",
+    "repository": "https://github.com/raszi/node-tmp",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "jscodeshift 17.3.0 opts into exit cleanup and writes a downloaded transform to a prefixed temporary file."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Temporary transform files for the jscodeshift runner. See README for limits."
+  },
+  "changes": [
+    "Open exclusively without probing the path first.",
+    "Check the original file identity before cleanup of a closed descriptor or replaced path."
+  ],
+  "references": [
+    "https://github.com/raszi/node-tmp"
+  ]
+}

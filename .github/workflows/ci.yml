@@ -1466,6 +1466,11 @@ jobs:
           node --test packages/vneo-async/test/each.test.cjs
           node scripts/pirates-conformance/each.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vneo-async scripts/pirates-conformance/each.cjs vgraceful-fs
+      - name: Temporary transforms on node
+        run: |
+          node --test packages/vtmp/test/temp.test.cjs
+          node scripts/pirates-conformance/temp.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vtmp scripts/pirates-conformance/temp.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3486,6 +3491,10 @@ jobs:
         run: |
           bun test packages/vneo-async/test/each.test.cjs
           bun scripts/pirates-conformance/each.cjs
+      - name: Temporary transforms on bun
+        run: |
+          bun test packages/vtmp/test/temp.test.cjs
+          bun scripts/pirates-conformance/temp.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -4382,6 +4391,8 @@ jobs:
         run: node --test packages/vgraceful-fs/test/files.test.cjs
       - name: Windows Worker batch iteration
         run: node --test packages/vneo-async/test/each.test.cjs
+      - name: Windows Temporary transforms
+        run: node --test packages/vtmp/test/temp.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

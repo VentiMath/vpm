@@ -97,3 +97,9 @@ The [benchmarks](../../packages/vgraceful-fs/bench/results) exercise one real wo
 Run `node each.cjs` and `bun each.cjs` after installing the worker-control fixture. Compare [vneo-async](../../packages/vneo-async) against neo-async 2.6.2 in 1,024 deterministic schedules covering arrays, records, sets, early completion, failures and out-of-order callbacks. Compare the unchanged jscodeshift batch with the reference pair, the VPM iterator alone, then both VPM implementations.
 
 The [benchmarks](../../packages/vneo-async/bench/results) isolate callback dispatch for empty, 24-file and 50-file batches, including a microtask per file in the queued case. The worker sends chunks of up to 50 files when splitting work between processes. These numbers exclude filesystem reads and rewriting.
+
+## tmp
+
+Run `node temp.cjs` and `bun temp.cjs` with the locked worker-control fixture installed. Feed local transform bytes to the pinned jscodeshift download handler through a stand-in HTTPS response. Check that the real runner writes and closes the file, loads the transform, processes the same 24 inputs and removes the temporary file on normal exit. A separate file marked for retention must survive. Compare reuse of a closed descriptor and replacement of a pathname in isolated temporary directories.
+
+The [vtmp benchmarks](../../packages/vtmp/bench/results) time exclusive creation, cleanup and the runner's write and close pattern. Explicit removal keeps disk use bounded. Network and compilation time are excluded.

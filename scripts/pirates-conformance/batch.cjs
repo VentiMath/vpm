@@ -10,7 +10,7 @@ const { rebind } = require("../native-run-conformance/fixture.cjs");
 const local = createRequire(
   path.join(__dirname, "worker-control/package.json"),
 );
-async function batch(fs, async) {
+async function batch(fs, async, { download } = {}) {
   const directory = native.mkdtempSync(
     path.join(require("node:os").tmpdir(), "vpm-codemod-"),
   );
@@ -61,11 +61,33 @@ async function batch(fs, async) {
       ["require", "exports", "module", "__filename", "__dirname"],
       { filename: file },
     )(load, worker.exports, worker, file, path.dirname(file));
+    const overrides = {};
+    let input = transform;
+    if (download) {
+      input = "https://example.invalid/convert.cjs";
+      const { Readable } = require("node:stream");
+      const source = native.readFileSync(transform);
+      // Supply local bytes only. The real runner writes the file, closes
+      // the descriptor and passes the new filename to the real worker.
+      overrides.https = {
+        get(url, receive) {
+          assert.equal(url, input);
+          const stream = Readable.from([
+            source.subarray(0, 24),
+            source.subarray(24),
+          ]);
+          receive(stream);
+          return stream;
+        },
+      };
+      overrides.tmp = download;
+    }
     const runner = rebind(local.resolve("jscodeshift/src/Runner.js"), {
       "graceful-fs": observed,
       "./Worker": worker.exports,
+      ...overrides,
     });
-    const result = await runner.run(transform, [root], {
+    const result = await runner.run(input, [root], {
       extensions: "ts",
       parser: "ts",
       runInBand: true,
@@ -81,7 +103,7 @@ async function batch(fs, async) {
       stats: {},
     });
     assert.deepEqual(counts, {
-      existsSync: 1,
+      ...(download ? {} : { existsSync: 1 }),
       lstat: 1,
       readdir: 2,
       stat: 26,
