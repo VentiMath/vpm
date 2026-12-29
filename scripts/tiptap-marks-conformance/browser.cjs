@@ -190,8 +190,7 @@ async function observe(browser, root, names, candidate) {
     await page.close();
   }
 }
-async function main() {
-  const names = process.argv.slice(2);
+async function compare(names, inspect) {
   const executablePath =
     process.env.CHROME_BIN ||
     [
@@ -206,8 +205,14 @@ async function main() {
     for (const tier of ["app", "current"]) {
       const ctx = stage(tier, names);
       try {
-        const expected = await observe(browser, pinned(tier), names, false);
-        const actual = await observe(browser, ctx.temp, names, true);
+        const expected = await inspect(
+          browser,
+          pinned(tier),
+          names,
+          false,
+          tier,
+        );
+        const actual = await inspect(browser, ctx.temp, names, true, tier);
         assert.deepEqual(actual, expected);
         console.log(
           tier,
@@ -224,8 +229,8 @@ async function main() {
   }
 }
 if (require.main === module)
-  main().catch((e) => {
+  compare(process.argv.slice(2), observe).catch((e) => {
     console.error(e);
     process.exitCode = 1;
   });
-module.exports = { observe };
+module.exports = { observe, compare };

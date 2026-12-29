@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 29, 2026 the workspace has **523 package folders**. GitHub has
+As of December 29, 2026 the workspace has **524 package folders**. GitHub has
 **39 release families** with 82 published revisions and archives for **164 distinct
-package folders**. The other 359 folders have no published archive. Each family
+package folders**. The other 360 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -218,6 +218,7 @@ entries blurred those boundaries.
 | `vcsstype` | Unpublished. [Caller checks](../scripts/build-types-conformance#vcsstype) | React and Emotion CSS declarations. |
 | `vreact-types` | Unpublished. [Caller checks](../scripts/react-types-conformance#vreact-types) | React frontend declarations. |
 | `vreact-dom-types` | Unpublished. [Caller checks](../scripts/react-types-conformance#vreact-dom-types) | React DOM frontend declarations. |
+| `vtiptap-extension-underline` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor toolbar, keyboard and decorated paste. Disable the bundled copy with StarterKit 3. |
 | `vtiptap-extension-subscript` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Simple editor subscript toolbar, shortcut and HTML round trips. The host supplies Tiptap core and its editor dependencies. |
 | `vtiptap-extension-superscript` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Simple editor superscript toolbar, shortcut and HTML round trips. The host supplies Tiptap core and its editor dependencies. |
 | `vtailwindcss-node` | Unpublished. [Build checks](../scripts/tailwind-build-conformance) | CSS layer imports, JS plugins, incremental builds and optimized maps. Requires Tailwind and Lightning CSS. Nested relative asset rebasing and TS plugin loading remain out of scope. |

@@ -15,28 +15,53 @@ function describe(load, mark, name) {
     },
   };
   const configured = mark.configure(settings);
-  const schema = core.getSchema([kit, configured]);
+  // StarterKit 3 registers its own Underline. Never compare two marks sharing a name.
+  const base = name === "underline" ? kit.configure({ underline: false }) : kit;
+  const schema = core.getSchema([base, configured]);
   const type = schema.marks[name],
     instance = type.create(),
     spec = type.spec;
   assert.ok(type);
   const results = [];
-  const sample = [
-    "sub",
-    "super",
-    "sup",
-    "SUB",
-    "Super",
-    "text-top",
-    "baseline",
-    "inherit",
-    "-0.2em",
-    "superior",
-    "subscript",
-    "1px",
-  ];
-  const rule = spec.parseDOM.find((r) => r.style === "vertical-align");
-  for (const value of sample) results.push(rule.getAttrs(value));
+  if (name === "underline") {
+    const rule = spec.parseDOM.find((r) => r.style === "text-decoration");
+    results.push(rule.consuming);
+    for (const css of [
+      "underline",
+      "underline solid blue",
+      "overline underline",
+      "line-through underline",
+      "underline line-through",
+      "none",
+      "overline",
+      "inherit",
+      "line-through",
+      "dotted red",
+      "initial",
+      "",
+    ])
+      results.push(rule.getAttrs(css));
+    assert.equal(rule.consuming, false);
+    assert.equal(spec.toDOM(instance)[0], "u");
+  } else {
+    assert.equal(spec.toDOM(instance)[0], tag(name));
+    const sample = [
+      "sub",
+      "super",
+      "sup",
+      "SUB",
+      "Super",
+      "text-top",
+      "baseline",
+      "inherit",
+      "-0.2em",
+      "superior",
+      "subscript",
+      "1px",
+    ];
+    const rule = spec.parseDOM.find((r) => r.style === "vertical-align");
+    for (const value of sample) results.push(rule.getAttrs(value));
+  }
   const attrs = Object.freeze({
     "data-kind": "index",
     class: "value tight",
@@ -46,7 +71,7 @@ function describe(load, mark, name) {
     spec.toDOM(instance),
     configured.config.renderHTML.call(configured, { HTMLAttributes: attrs }),
   );
-  assert.equal(spec.toDOM(instance)[0], tag(name));
+
   const doc = schema.node("doc", null, [
     schema.node("paragraph", null, schema.text("m12 + π = 34")),
   ]);

@@ -9,7 +9,10 @@ const work = fs.realpathSync(
   fs.mkdtempSync(path.join(os.tmpdir(), "vpm-mark-pack-")),
 );
 const names = process.argv.slice(2);
-assert.ok(names.length && names.every((n) => /^(sub|super)script$/.test(n)));
+assert.ok(
+  names.length &&
+    names.every((n) => /^(?:(?:sub|super)script|underline)$/.test(n)),
+);
 function run(cmd, args, cwd = work) {
   return execFileSync(cmd, args, {
     cwd,

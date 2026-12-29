@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "@tiptap/extension-underline",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-29",
+    "npmIntegrity": "sha512-1lP5TZil1Kbf4PmHYFKgKdCt0HguHUxaDtOot7IFJp5SY1iuyVowuamvx2EwAdSU+QYt3AzW6xK8JmaDFYPCMg=="
+  },
+  "caller": {
+    "revision": "40237b099581198a7d900bc1276b47f73ca73070",
+    "version": "2.11.7",
+    "npmIntegrity": "sha512-NtoQw6PGijOAtXC6G+0Aq0/Z5wwEjPhNHs8nsjXogfWIgaj/aI4/zfBnA06eI3WT+emMYQTl0fTc4CUPnLVU8g==",
+    "scope": "SimpleEditor toolbar, keyboard shortcut and HTML updates"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Tiptap underline formatting for the toolbar, shortcuts and rich-text paste. The host provides the editor, schema and history. Markdown is outside this scope."
+  },
+  "changes": [
+    "Match a full underline decoration token, including in a compound decoration.",
+    "Allow simultaneous strike and underline marks when importing HTML."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extension-underline",
+    "https://tiptap.dev/docs/editor/extensions/marks/underline"
+  ]
+}
