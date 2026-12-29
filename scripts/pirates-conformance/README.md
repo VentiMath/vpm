@@ -9,3 +9,9 @@ The integration loads the unchanged Babel Register 7.29.7 hook and local client 
 On Node the suite also exercises default export syntax. On Bun 1.4.4 an unhandled TSX file falls through to the JavaScript loader in pirates and fails on an interface before Babel runs. The test verifies that failure and uses plain JavaScript in that control file for the registration comparison. VPM compiles the typed TSX input on both runtimes. Native ESM loading remains outside the hook contract.
 
 The [benchmarks](../../packages/vpirates/bench/results) measure registering and removing eight extensions and dispatching through a small in-memory loader. The results exclude file reads and Babel compilation. Astryx's direct jscodeshift parser usage does not require the worker's compile hooks.
+
+## kind-of
+
+Run `node scripts/pirates-conformance/kind.cjs` and repeat with Bun after installing this directory's locked dependencies. The fixture uses the two cloning libraries under Babel Register 7.29.7. It binds [vkind-of](../../packages/vkind-of) into both libraries, compares 76 labels with kind-of 6.0.3 and exercises 36 clone operations. Two more cases demonstrate nested records shared by the control when their methods resemble a generator or an arguments object.
+
+The worker check runs Babel Register's own option copying in both synchronous and asynchronous transforms. It checks callback identity, independent configuration objects, matching code and mappings, and ignored files. The [benchmark](../../packages/vkind-of/bench/results) times mixed classification, binary and collection values, and a complete copy of a representative worker configuration. It excludes compilation.

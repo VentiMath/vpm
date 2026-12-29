@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "kind-of",
+    "version": "6.0.3",
+    "npmIntegrity": "sha512-dcS1ul+9tmeD95T+x28/ehLgd9mENa3LsvDTtzm3vyBEO7RPptvAD+t44WVXaUjTBRcrpFeFlC8WCruUR456hw==",
+    "repository": "https://github.com/jonschlinkert/kind-of",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Astryx CLI installs jscodeshift 17.3.0. Its worker uses Babel Register 7.29.7, which copies transform options with clone-deep 4.0.1."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Classify Babel configuration values for deep and shallow cloning. See README for limits."
+  },
+  "changes": [
+    "Classify built-ins without reading user constructors or iterator methods.",
+    "Preserve ordinary option records with callee, next or throw fields."
+  ],
+  "references": [
+    "https://github.com/jonschlinkert/kind-of"
+  ]
+}

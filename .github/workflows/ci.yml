@@ -1404,6 +1404,11 @@ jobs:
           node --test packages/vpirates/test/*.test.cjs
           node scripts/pirates-conformance/register.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vpirates scripts/pirates-conformance/register.cjs vbabel-preset-typescript
+      - name: Babel option classification on node
+        run: |
+          node --test packages/vkind-of/test/kind.test.cjs
+          node scripts/pirates-conformance/kind.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vkind-of scripts/pirates-conformance/kind.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3374,6 +3379,10 @@ jobs:
           npm --prefix scripts/pirates-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vpirates/test/*.test.cjs
           bun scripts/pirates-conformance/register.cjs
+      - name: Babel option classification on bun
+        run: |
+          bun test packages/vkind-of/test/kind.test.cjs
+          bun scripts/pirates-conformance/kind.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -4246,6 +4255,8 @@ jobs:
         run: node --test packages/vbabel-preset-typescript/test/babel-preset-typescript.test.cjs
       - name: Windows CommonJS compile hooks
         run: node --test packages/vpirates/test/pirates.test.cjs
+      - name: Windows Babel option classification
+        run: node --test packages/vkind-of/test/kind.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund
