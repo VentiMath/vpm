@@ -27,3 +27,7 @@ For the date-boundary regression, run `TZ=UTC node --test ../../packages/vbaseli
 Run `node usage-data.cjs` to regenerate [global data and decoder dictionaries](../../packages/vcaniuse-lite) from the current fixture. The package stores one offset per browser and omits leading and trailing empty slots on disk. The runtime restores those slots before Browserslist selects versions.
 
 Run `node usage.cjs` and `bun usage.cjs`. Both check the 19 browser tables and feed the decoders 584 feature records and 240 region records from the fixture. The four VPM data packages run together in Browserslist for production and development, with separate cases for previews, release dates, coverage and Baseline. Country and feature queries fail explicitly when the optional files are absent. The [benchmark](../../packages/vcaniuse-lite/bench/results) keeps the other dependencies fixed and measures the global selection work.
+
+## Browserslist
+
+Run `node list.cjs` and `bun list.cjs` with the current fixture installed. These exercise [vbrowserslist](../../packages/vbrowserslist) with both project environments, 348 query and option combinations, global coverage, and the Node release list. Both application arrays must match in order. One additional ordering rule places Safari TP after an integer version, with the same selected set. The [benchmark](../../packages/vbrowserslist/bench/results) disables result caches on both sides. It measures repeated selections with loaded data, excluding installation, filesystem discovery and full builds.

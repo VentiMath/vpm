@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "browserslist",
+    "version": "4.30.0",
+    "npmIntegrity": "sha512-t4ozzUM4hG9tl8A7aKwCVFmXBSbKDkYeduivsnuYQ50ZremInN4uYkxAq4AnwqLxOp03cC4cMf3Dl2VkCxOUEQ==",
+    "repository": "https://github.com/browserslist/browserslist",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Production and development browser queries and compilation targets."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Resolve global browser queries and project environments for JavaScript builds. See README for limits."
+  },
+  "changes": [
+    "Read configuration on demand to observe edits between builds.",
+    "Order targets using indexed release data with four VPM inputs. No database updater or CLI in the runtime."
+  ],
+  "references": [
+    "https://github.com/browserslist/browserslist",
+    "https://github.com/browserslist/browserslist",
+    "https://babeljs.io/docs/babel-helper-compilation-targets"
+  ]
+}

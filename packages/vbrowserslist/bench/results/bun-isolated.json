@@ -1,0 +1,1600 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-29T07:13:58.599Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/browserslist-conformance/current/package-lock.json": "257ac13b99873f32edb8ffdbdd3df9384546167d4e343c088ac9f3712cc13b79",
+    "../../scripts/browserslist-conformance/graph.cjs": "e94087ccd767404d986816a6f48c98b9160dd84cdeaa88e8f520e480ba1f5d40",
+    "../vbaseline-browser-mapping/index.cjs": "e327653dede8c9feb0154da37d9a34ec281fb0c2221c12142cb533bbb907ee7e",
+    "../vbaseline-browser-mapping/timeline.json": "315a628ccae00e77c2083df3ba9d626a50eac9d794e595bb01b6ee002face842",
+    "../vcaniuse-lite/agents.cjs": "9c647c015f0b061c3223777dd2431ec9b6cc00d852931e635126dea35e8b92f9",
+    "../vcaniuse-lite/global.json": "be97df7f4b42937772d73e70e61a3047c7c7848a491df79890b22dc22cd0b7ce",
+    "../velectron-to-chromium/versions.cjs": "a6f8cfe02367933ea91f9dc52c0bf64abdffc12803e2d875274f07e6275caf39",
+    "../vnode-releases/index.cjs": "50cc35f81f8036c2fe45718448d6c10ecb3c2fc7fa6b93eba9f0d7c5cba4943c",
+    "PROVENANCE.json": "23019336b7d435b8c7701e24d61d3c890a057926f039a856e6c1092d800b6b42",
+    "bench/compare.cjs": "d010d85f221f767865c208dffc42f9aa635897bc24ded060c11b3b74dee954fc",
+    "config.cjs": "a16ec1daedfd27c025fd63c9887f439b698ad14d6f834e3085313a447dee4956",
+    "index.cjs": "75a436894f980aead5331605f69ec75e9c6469456c6148563a84a6802c4e7282",
+    "package.json": "f02e9c9cf891a311f7472d2e6cec59d551bb9e6d1c7905ee1d8fd015d6c564c2"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 22828,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Production usage and exclusions",
+            "iterations": 130,
+            "samples": [
+              73676.27692307705,
+              91774.36153846176,
+              72795.83846153846,
+              97976.60000000011,
+              91033.65384615402,
+              87983.97692307713,
+              85461.22307692311,
+              95209.61538461542,
+              77033.65384615408,
+              72605.44615384631,
+              98029.48461538457,
+              91075.96153846158
+            ]
+          },
+          {
+            "case": "Development recent versions",
+            "iterations": 392,
+            "samples": [
+              24055.484693877585,
+              23346.72448979599,
+              37959.609693877625,
+              43067.390306122536,
+              41411.45663265308,
+              27339.178571428514,
+              41938.77551020393,
+              28567.81632653057,
+              26648.278061224624,
+              23274.658163265198,
+              25757.438775510112,
+              23639.88010204087
+            ]
+          },
+          {
+            "case": "Global coverage to 90%",
+            "iterations": 92,
+            "samples": [
+              111751.35869565188,
+              110853.26086956485,
+              115670.73913043596,
+              105278.53260869645,
+              110082.42391304304,
+              107275.81521739121,
+              109062.04347826261,
+              112779.89130434701,
+              109880.43478260786,
+              104834.23913043403,
+              108619.56521739064,
+              105725.5434782588
+            ]
+          },
+          {
+            "case": "Baseline 2024 mobile targets",
+            "iterations": 44,
+            "samples": [
+              225121.2045454529,
+              264027.4772727273,
+              260571.95454545348,
+              246730.1136363641,
+              221308.7272727266,
+              302714.9545454532,
+              238933.70454545572,
+              235566.2727272726,
+              250249.04545454195,
+              234785.04545454372,
+              241288.81818181855,
+              259579.54545454888
+            ]
+          }
+        ],
+        "checksum": 8697
+      },
+      "vpm": {
+        "pid": 22837,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Production usage and exclusions",
+            "iterations": 130,
+            "samples": [
+              5597.438461538436,
+              5679.161538461568,
+              5581.407692307695,
+              5725.323076923089,
+              6059.29230769216,
+              9707.376923077067,
+              6693.584615384488,
+              6234.938461538447,
+              5967.946153845979,
+              5796.46923076911,
+              6517.3076923077115,
+              8863.146153846146
+            ]
+          },
+          {
+            "case": "Development recent versions",
+            "iterations": 392,
+            "samples": [
+              1425.0637755102205,
+              1415.0714285714416,
+              2316.8596938775495,
+              1490.2193877552008,
+              1483.0994897958674,
+              1456.844387755215,
+              1437.1811224489993,
+              1466.732142857233,
+              2423.7882653061583,
+              1568.0280612246277,
+              1459.6071428570956,
+              1448.5535714285902
+            ]
+          },
+          {
+            "case": "Global coverage to 90%",
+            "iterations": 92,
+            "samples": [
+              3773.5543478262293,
+              3791.206521739192,
+              3819.293478261072,
+              3802.989130434753,
+              7423.010869565563,
+              3704.2500000002638,
+              3643.5652173921703,
+              3693.8478260869156,
+              3731.880434782931,
+              3693.8369565217254,
+              3637.2282608703663,
+              3636.7717391299166
+            ]
+          },
+          {
+            "case": "Baseline 2024 mobile targets",
+            "iterations": 44,
+            "samples": [
+              151063.45454545465,
+              148154.3409090901,
+              152152.45454545695,
+              143830.49999999933,
+              143571.95454545293,
+              148587.11363636312,
+              146298.2954545463,
+              148256.63636363824,
+              149464.97727272726,
+              151246.20454545316,
+              154970.65909090938,
+              154626.88636363644
+            ]
+          }
+        ],
+        "checksum": 48820
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 22842,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Production usage and exclusions",
+            "iterations": 1481,
+            "samples": [
+              5944.997299122215,
+              6042.088453747461,
+              5752.898041863598,
+              6038.769074949366,
+              6103.392977717767,
+              6107.894665766378,
+              5785.617825793364,
+              6230.081026333546,
+              5661.095881161399,
+              6869.964213369349,
+              6285.477380148537,
+              5807.478055367977
+            ]
+          },
+          {
+            "case": "Development recent versions",
+            "iterations": 6040,
+            "samples": [
+              1617.6668874172208,
+              1659.1956953642496,
+              1682.2640728476877,
+              1613.9140728476916,
+              1619.7433774834549,
+              1672.620033112581,
+              1657.595198675502,
+              1624.3584437086006,
+              1645.957450331132,
+              1661.106456953648,
+              1612.479304635761,
+              1657.3950331125852
+            ]
+          },
+          {
+            "case": "Global coverage to 90%",
+            "iterations": 2288,
+            "samples": [
+              4184.239947552438,
+              4295.0358391608415,
+              4304.833479020989,
+              3987.2705419580516,
+              4159.218094405605,
+              3882.3024475524385,
+              4089.980332167848,
+              4024.111013986027,
+              4503.041520979065,
+              3952.833479020979,
+              3978.6931818181824,
+              4102.3636363636415
+            ]
+          },
+          {
+            "case": "Baseline 2024 mobile targets",
+            "iterations": 62,
+            "samples": [
+              155839.38709677305,
+              150612.2258064491,
+              153960.3548387108,
+              155223.7903225806,
+              156590.72580645134,
+              147059.82258064684,
+              155153.88709677095,
+              170272.85483871147,
+              150836.69354838444,
+              154934.1451612918,
+              159450.93548386847,
+              151271.49999999977
+            ]
+          }
+        ],
+        "checksum": 13621
+      },
+      "upstream": {
+        "pid": 22862,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Production usage and exclusions",
+            "iterations": 1481,
+            "samples": [
+              65748.64956110733,
+              65766.8528021607,
+              65399.50506414586,
+              67039.8939905469,
+              65397.95746117481,
+              68766.17758271439,
+              67612.50844024311,
+              66708.58676569888,
+              67362.22754895342,
+              66371.39905469288,
+              64583.248480756316,
+              67264.34841323433
+            ]
+          },
+          {
+            "case": "Development recent versions",
+            "iterations": 6040,
+            "samples": [
+              23941.22516556292,
+              23599.724172185466,
+              23293.29470198674,
+              23505.05645695359,
+              23479.566721854277,
+              24387.286258278113,
+              23827.63526490066,
+              23593.93625827817,
+              25217.625496688714,
+              25188.155298013313,
+              41338.74867549659,
+              25566.473509933687
+            ]
+          },
+          {
+            "case": "Global coverage to 90%",
+            "iterations": 2288,
+            "samples": [
+              111537.6420454545,
+              108442.36232517463,
+              106409.3640734264,
+              110493.40777972041,
+              113708.49737762222,
+              108859.5021853147,
+              106519.50393356645,
+              105954.45410839168,
+              109534.89204545449,
+              108133.65034965011,
+              109629.88068181768,
+              108917.35882867077
+            ]
+          },
+          {
+            "case": "Baseline 2024 mobile targets",
+            "iterations": 62,
+            "samples": [
+              237960.3387096781,
+              227000.6774193579,
+              230870.30645159932,
+              270917.3387096774,
+              270178.0967741914,
+              353062.4999999829,
+              307778.22580644314,
+              252950.27419354982,
+              358648.53225804487,
+              314562.5000000021,
+              235679.43548386532,
+              231400.5322580875
+            ]
+          }
+        ],
+        "checksum": 5194
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 22920,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Production usage and exclusions",
+            "iterations": 162,
+            "samples": [
+              77235.08024691352,
+              76381.6851851853,
+              68214.25308641965,
+              65011.31481481485,
+              67115.48148148142,
+              70366.7654320986,
+              64436.98765432085,
+              69494.08641975302,
+              65692.90123456785,
+              87996.65432098751,
+              64692.388888888854,
+              69472.22222222226
+            ]
+          },
+          {
+            "case": "Development recent versions",
+            "iterations": 426,
+            "samples": [
+              23419.21126760564,
+              25996.380281690257,
+              22531.103286384994,
+              23445.323943661966,
+              22419.307511737014,
+              22260.17370892025,
+              24717.136150234706,
+              22555.35915492947,
+              24904.441314553947,
+              22796.361502347565,
+              25369.718309859163,
+              28260.953051643246
+            ]
+          },
+          {
+            "case": "Global coverage to 90%",
+            "iterations": 96,
+            "samples": [
+              109804.6874999999,
+              110366.74999999955,
+              115933.16666666571,
+              111512.15624999959,
+              109095.9270833333,
+              104618.48958333419,
+              127335.93749999983,
+              106128.46874999942,
+              106055.98958333336,
+              107549.04166666772,
+              113050.78125000041,
+              109062.06250000022
+            ]
+          },
+          {
+            "case": "Baseline 2024 mobile targets",
+            "iterations": 40,
+            "samples": [
+              249345.84999999744,
+              206939.57500000123,
+              242856.24999999983,
+              231253.12500000064,
+              254497.92499999833,
+              212238.5500000007,
+              234456.24999999948,
+              231929.14999999627,
+              221354.14999999627,
+              243543.75000000343,
+              238729.17499999743,
+              217859.37500000047
+            ]
+          }
+        ],
+        "checksum": 9184
+      },
+      "vpm": {
+        "pid": 22922,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Production usage and exclusions",
+            "iterations": 162,
+            "samples": [
+              5908.95061728405,
+              5755.148148148131,
+              5707.820987654318,
+              5826.907407407449,
+              8500.518518518673,
+              6123.456790123571,
+              5834.617283950667,
+              6443.932098765391,
+              6911.0123456790325,
+              8366.000000000124,
+              6730.1975308642295,
+              5902.777777777848
+            ]
+          },
+          {
+            "case": "Development recent versions",
+            "iterations": 426,
+            "samples": [
+              1567.8802816902473,
+              1505.0845070422497,
+              1466.7441314554549,
+              1650.8215962441914,
+              2778.854460093856,
+              1586.3638497652673,
+              1461.6572769952606,
+              1528.5610328638186,
+              1551.5469483567867,
+              2564.6525821595783,
+              3894.659624413186,
+              1962.3427230047068
+            ]
+          },
+          {
+            "case": "Global coverage to 90%",
+            "iterations": 96,
+            "samples": [
+              4109.374999999934,
+              3875.864583333074,
+              4073.354166666358,
+              4163.635416666978,
+              8627.166666666852,
+              3973.520833332837,
+              3776.479166667457,
+              4147.5624999994425,
+              4057.291666666648,
+              3913.1979166657043,
+              3884.98958333372,
+              4044.6979166676538
+            ]
+          },
+          {
+            "case": "Baseline 2024 mobile targets",
+            "iterations": 40,
+            "samples": [
+              154814.57500000033,
+              141243.750000001,
+              154712.49999999942,
+              152938.52500000183,
+              155940.6249999995,
+              150045.82500000083,
+              149629.17500000115,
+              149995.8499999991,
+              150528.1249999996,
+              151693.75000000116,
+              149404.14999999802,
+              157677.07500000086
+            ]
+          }
+        ],
+        "checksum": 37808
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 22939,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Production usage and exclusions",
+            "iterations": 1350,
+            "samples": [
+              6128.085925925933,
+              6410.987407407405,
+              6138.611111111113,
+              6151.173333333347,
+              6031.9748148148,
+              6348.08666666669,
+              6232.5311111111305,
+              5890.308888888916,
+              7804.197037037032,
+              5942.037037037035,
+              6939.228148148139,
+              5997.839259259258
+            ]
+          },
+          {
+            "case": "Development recent versions",
+            "iterations": 7007,
+            "samples": [
+              1753.282431853863,
+              1821.3988868274496,
+              1748.3350934779512,
+              1683.9112316255191,
+              1666.874839446271,
+              1714.357071499935,
+              1540.566576280865,
+              1588.8635650064161,
+              1627.9138004852284,
+              1614.6295133438014,
+              1590.2371913800464,
+              1721.9922934208694
+            ]
+          },
+          {
+            "case": "Global coverage to 90%",
+            "iterations": 2378,
+            "samples": [
+              4005.9398654331285,
+              4025.511354079069,
+              4184.731707317107,
+              7649.687973086637,
+              4814.882674516402,
+              4047.6589571067934,
+              4111.473507148842,
+              5082.667788057198,
+              4246.162741799855,
+              4574.922624053849,
+              4397.673254836003,
+              4521.674516400362
+            ]
+          },
+          {
+            "case": "Baseline 2024 mobile targets",
+            "iterations": 66,
+            "samples": [
+              162708.33333333305,
+              144628.15151515233,
+              157894.57575757487,
+              149060.60606060553,
+              151923.60606060488,
+              153129.4242424241,
+              152685.60606060334,
+              146897.0909090923,
+              147176.13636363778,
+              155569.45454545366,
+              150114.27272727154,
+              157237.99999999977
+            ]
+          }
+        ],
+        "checksum": 13253
+      },
+      "upstream": {
+        "pid": 22949,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Production usage and exclusions",
+            "iterations": 1350,
+            "samples": [
+              64729.999999999985,
+              65571.97555555553,
+              70980.06222222222,
+              74888.1792592593,
+              70163.95037037034,
+              67206.91333333333,
+              70671.23481481487,
+              69124.62962962965,
+              69607.96296296293,
+              67276.57407407419,
+              69334.62962962966,
+              66230.12370370378
+            ]
+          },
+          {
+            "case": "Development recent versions",
+            "iterations": 7007,
+            "samples": [
+              23070.530754959327,
+              23049.78350221202,
+              23298.61809618951,
+              25081.644641073162,
+              24606.19138004852,
+              23644.682745825612,
+              23862.50663622093,
+              23789.603253888956,
+              24337.822891394368,
+              23536.142428999516,
+              23862.286570572298,
+              23402.633081204513
+            ]
+          },
+          {
+            "case": "Global coverage to 90%",
+            "iterations": 2378,
+            "samples": [
+              114508.28763666937,
+              112933.71530698033,
+              107514.84104289347,
+              107437.97308662749,
+              108616.36206896538,
+              110912.96972245579,
+              108610.01892346509,
+              106760.60092514685,
+              112814.91799831785,
+              119081.8086627421,
+              117998.82590412114,
+              113322.97813288463
+            ]
+          },
+          {
+            "case": "Baseline 2024 mobile targets",
+            "iterations": 66,
+            "samples": [
+              245227.27272729255,
+              237465.2727272736,
+              233544.8181818058,
+              227979.7878787907,
+              227402.77272725618,
+              220964.65151516345,
+              230511.36363637578,
+              230859.84848484895,
+              225595.96969696225,
+              233294.18181817868,
+              228017.68181816995,
+              235854.78787878278
+            ]
+          }
+        ],
+        "checksum": 5056
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 23022,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Production usage and exclusions",
+            "iterations": 172,
+            "samples": [
+              68203.25000000007,
+              67049.66279069771,
+              65392.68023255822,
+              64174.418604651226,
+              65200.098837209116,
+              64053.29651162774,
+              67855.13372092997,
+              73336.23837209302,
+              73577.76162790693,
+              74236.43023255812,
+              75772.52906976739,
+              78607.55813953471
+            ]
+          },
+          {
+            "case": "Development recent versions",
+            "iterations": 308,
+            "samples": [
+              22031.792207792256,
+              26240.396103896106,
+              24940.071428571544,
+              24445.753246753055,
+              48572.240259740174,
+              25292.074675324526,
+              45798.02597402582,
+              33264.61038961037,
+              26505.139610389666,
+              26903.678571428612,
+              31254.058441558533,
+              23918.558441558638
+            ]
+          },
+          {
+            "case": "Global coverage to 90%",
+            "iterations": 90,
+            "samples": [
+              111499.53333333416,
+              116843.97777777728,
+              118074.53333333341,
+              129568.05555555523,
+              123503.6999999996,
+              132815.27777777833,
+              130278.70000000045,
+              120018.97777777737,
+              113233.33333333243,
+              101744.44444444362,
+              110598.1444444448,
+              109668.52222222263
+            ]
+          },
+          {
+            "case": "Baseline 2024 mobile targets",
+            "iterations": 40,
+            "samples": [
+              222872.89999999868,
+              255927.07499999963,
+              208516.67499999847,
+              233029.14999999868,
+              242805.19999999795,
+              240844.80000000214,
+              207948.95000000222,
+              217696.87500000146,
+              228880.22500000033,
+              221204.17499999687,
+              239348.95000000438,
+              215760.425000002
+            ]
+          }
+        ],
+        "checksum": 8176
+      },
+      "vpm": {
+        "pid": 23051,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Production usage and exclusions",
+            "iterations": 172,
+            "samples": [
+              70507.02325581393,
+              77915.45348837221,
+              88977.47093023256,
+              70868.70348837205,
+              65855.37790697688,
+              70516.71511627904,
+              71929.74999999999,
+              86533.91279069756,
+              70665.21511627888,
+              71456.63953488381,
+              67549.90697674417,
+              68561.29069767424
+            ]
+          },
+          {
+            "case": "Development recent versions",
+            "iterations": 308,
+            "samples": [
+              26434.65909090918,
+              25222.133116883113,
+              28273.133116883106,
+              51053.03246753246,
+              26772.321428571282,
+              23569.12987012974,
+              22294.509740259786,
+              24821.70129870129,
+              40827.110389610374,
+              25200.081168831104,
+              27797.753246753095,
+              23663.55519480511
+            ]
+          },
+          {
+            "case": "Global coverage to 90%",
+            "iterations": 90,
+            "samples": [
+              124812.03333333295,
+              106793.97777777871,
+              123381.02222222208,
+              119750.92222222152,
+              120011.1111111116,
+              116713.43333333274,
+              111710.64444444534,
+              110176.3888888892,
+              105487.9555555557,
+              111516.66666666718,
+              110331.47777777811,
+              106714.34444444432
+            ]
+          },
+          {
+            "case": "Baseline 2024 mobile targets",
+            "iterations": 40,
+            "samples": [
+              220171.87499999977,
+              219094.77499999636,
+              243338.5500000043,
+              239872.9249999974,
+              216305.20000000502,
+              228968.74999999566,
+              238937.50000000294,
+              255566.64999999726,
+              219598.94999999963,
+              231935.42500000037,
+              216358.3249999988,
+              246181.2500000008
+            ]
+          }
+        ],
+        "checksum": 7296
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 23093,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Production usage and exclusions",
+            "iterations": 148,
+            "samples": [
+              70303.77702702697,
+              66702.98648648664,
+              64693.41216216234,
+              67246.62162162154,
+              66034.91216216216,
+              64757.60135135154,
+              63868.80405405408,
+              65214.80405405408,
+              63129.790540540555,
+              68661.60135135107,
+              63544.76351351358,
+              67092.06081081073
+            ]
+          },
+          {
+            "case": "Development recent versions",
+            "iterations": 398,
+            "samples": [
+              25045.017587939838,
+              21960.53266331675,
+              21827.364321608224,
+              24316.268844221035,
+              22119.974874371954,
+              23340.138190954647,
+              23402.113065326568,
+              22482.097989949918,
+              25574.54020100507,
+              22211.577889447137,
+              25592.756281407077,
+              24003.34924623132
+            ]
+          },
+          {
+            "case": "Global coverage to 90%",
+            "iterations": 93,
+            "samples": [
+              106706.54838709587,
+              151359.76344086023,
+              139993.7204301073,
+              105569.8924731181,
+              107735.66666666641,
+              109933.68817204316,
+              141969.08602150538,
+              112193.54838709644,
+              115094.08602150551,
+              113118.27956989227,
+              128285.39784946179,
+              115691.75268817172
+            ]
+          },
+          {
+            "case": "Baseline 2024 mobile targets",
+            "iterations": 45,
+            "samples": [
+              223290.7333333363,
+              237962.95555555643,
+              234584.26666666634,
+              220094.4444444455,
+              222600.00000000116,
+              229223.1555555544,
+              208648.15555555146,
+              233772.22222222068,
+              219929.6222222175,
+              198173.1333333351,
+              209975.9111111123,
+              218759.266666666
+            ]
+          }
+        ],
+        "checksum": 8440
+      },
+      "upstream": {
+        "pid": 23116,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Production usage and exclusions",
+            "iterations": 148,
+            "samples": [
+              78959.45945945951,
+              68903.15540540538,
+              69887.66891891879,
+              72262.10810810816,
+              68036.0337837836,
+              64999.71621621619,
+              67443.41216216222,
+              79597.41216216216,
+              69903.14864864861,
+              65759.8513513514,
+              65667.22972972973,
+              63030.96621621609
+            ]
+          },
+          {
+            "case": "Development recent versions",
+            "iterations": 398,
+            "samples": [
+              27978.43467336702,
+              24971.419597989956,
+              24302.763819095224,
+              24391.12311557764,
+              22380.864321607864,
+              24110.13316582907,
+              21962.520100502523,
+              22168.761306532695,
+              23180.067839196094,
+              21448.912060301707,
+              22639.44723618114,
+              21339.721105527587
+            ]
+          },
+          {
+            "case": "Global coverage to 90%",
+            "iterations": 93,
+            "samples": [
+              109102.15053763383,
+              107813.17204301161,
+              105033.60215053699,
+              109578.39784946227,
+              107495.52688172135,
+              105526.88172043095,
+              100012.53763440947,
+              107215.0537634409,
+              110952.50537634396,
+              103960.12903225754,
+              108111.10752688097,
+              108380.82795698963
+            ]
+          },
+          {
+            "case": "Baseline 2024 mobile targets",
+            "iterations": 45,
+            "samples": [
+              237465.73333333395,
+              211420.3555555529,
+              230899.99999999942,
+              224032.4000000025,
+              217888.8888888903,
+              228045.3777777792,
+              224087.04444444287,
+              226052.77777778005,
+              216901.84444444437,
+              222730.5555555581,
+              220256.48888888504,
+              218104.62222221962
+            ]
+          }
+        ],
+        "checksum": 7539
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Production usage and exclusions",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 89508.81538461558,
+          "vpmNs": 6013.619230769069,
+          "changePct": -93.28153410931783
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 66539.99291019588,
+          "vpmNs": 6040.428764348413,
+          "changePct": -90.92210789306705
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 68843.23765432095,
+          "vpmNs": 6016.203703703811,
+          "changePct": -91.26100992821885
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 69229.62962962966,
+          "vpmNs": 6144.89222222223,
+          "changePct": -91.12389845923389
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 68029.19186046501,
+          "vpmNs": 70766.95930232547,
+          "changePct": 4.024400947575435
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 68469.5945945945,
+          "vpmNs": 65624.85810810812,
+          "changePct": -4.154744165391866
+        }
+      ]
+    },
+    {
+      "case": "Development recent versions",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 26993.728316326567,
+          "vpmNs": 1463.1696428571643,
+          "changePct": -94.579594097892
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 23884.43021523179,
+          "vpmNs": 1651.6762417218586,
+          "changePct": -93.08471574645922
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 23432.267605633802,
+          "vpmNs": 1577.1220657277572,
+          "changePct": -93.2694432640033
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 23717.142999857286,
+          "vpmNs": 1675.393035535895,
+          "changePct": -92.93594074317477
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 26372.767857142884,
+          "vpmNs": 25828.396103896146,
+          "changePct": -2.06414342322927
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 22909.757537688616,
+          "vpmNs": 23371.12562814061,
+          "changePct": 2.0138497305918657
+        }
+      ]
+    },
+    {
+      "case": "Global coverage to 90%",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 109471.23913043523,
+          "vpmNs": 3718.0652173915973,
+          "changePct": -96.60361456860691
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 108888.43050699274,
+          "vpmNs": 4096.171984265745,
+          "changePct": -96.238193566393
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 109450.3072916666,
+          "vpmNs": 4050.994791667151,
+          "changePct": -96.29878171024963
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 111863.94386038682,
+          "vpmNs": 4321.917998317929,
+          "changePct": -96.1364512557219
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 117459.25555555534,
+          "vpmNs": 111613.65555555627,
+          "changePct": -4.976704451557035
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 107654.34946236649,
+          "vpmNs": 114106.1827956989,
+          "changePct": 5.993100479036229
+        }
+      ]
+    },
+    {
+      "case": "Baseline 2024 mobile targets",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 244009.46590909135,
+          "vpmNs": 149026.04545454518,
+          "changePct": -38.926121206270494
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 261564.18548387062,
+          "vpmNs": 155044.01612903137,
+          "changePct": -40.72429455805899
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 233192.69999999786,
+          "vpmNs": 151110.93750000038,
+          "changePct": -35.19911322266873
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 230685.60606061236,
+          "vpmNs": 152304.6060606041,
+          "changePct": -33.977412521964524
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 225876.5624999995,
+          "vpmNs": 230452.08749999802,
+          "changePct": 2.0256749745775515
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 223381.4777777803,
+          "vpmNs": 221347.22222222332,
+          "changePct": -0.9106643826488847
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Production usage and exclusions",
+      "upstream_ns": 69036,
+      "vpm_ns": 6028,
+      "change_pct": -91.2,
+      "upstream_first_pct": -92.3,
+      "vpm_first_pct": -91,
+      "process_range_pct": "-93.3, -90.9, -91.3, -91.1",
+      "control_max_abs_pct": 4.2,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Development recent versions",
+      "upstream_ns": 23801,
+      "vpm_ns": 1614,
+      "change_pct": -93.2,
+      "upstream_first_pct": -93.9,
+      "vpm_first_pct": -93,
+      "process_range_pct": "-94.6, -93.1, -93.3, -92.9",
+      "control_max_abs_pct": 2.1,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Global coverage to 90%",
+      "upstream_ns": 109461,
+      "vpm_ns": 4074,
+      "change_pct": -96.3,
+      "upstream_first_pct": -96.5,
+      "vpm_first_pct": -96.2,
+      "process_range_pct": "-96.6, -96.2, -96.3, -96.1",
+      "control_max_abs_pct": 6,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Baseline 2024 mobile targets",
+      "upstream_ns": 238601,
+      "vpm_ns": 151708,
+      "change_pct": -37.1,
+      "upstream_first_pct": -37.1,
+      "vpm_first_pct": -37.4,
+      "process_range_pct": "-38.9, -40.7, -35.2, -34.0",
+      "control_max_abs_pct": 2,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

@@ -1554,6 +1554,11 @@ jobs:
           node --test packages/vcaniuse-lite/test/usage.test.cjs
           node scripts/browserslist-conformance/usage.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vcaniuse-lite scripts/browserslist-conformance/usage.cjs vbaseline-browser-mapping vnode-releases velectron-to-chromium
+      - name: Global browser targets on node
+        run: |
+          node --test packages/vbrowserslist/test/list.test.cjs
+          node scripts/browserslist-conformance/list.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbrowserslist scripts/browserslist-conformance/list.cjs
       - name: Worker ignore rules on node
         run: |
           node scripts/pirates-conformance/ignore.cjs
@@ -3649,6 +3654,10 @@ jobs:
         run: |
           bun test packages/vcaniuse-lite/test/usage.test.cjs
           bun scripts/browserslist-conformance/usage.cjs
+      - name: Global browser targets on bun
+        run: |
+          bun test packages/vbrowserslist/test/list.test.cjs
+          bun scripts/browserslist-conformance/list.cjs
       - name: Worker ignore rules on bun
         run: |
           bun scripts/pirates-conformance/ignore.cjs
@@ -4580,6 +4589,8 @@ jobs:
         run: node --test packages/vbaseline-browser-mapping/test/baseline.test.cjs
       - name: Windows Global browser usage
         run: node --test packages/vcaniuse-lite/test/usage.test.cjs
+      - name: Windows Global browser targets
+        run: node --test packages/vbrowserslist/test/list.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund
