@@ -4,6 +4,7 @@ export interface ParserOptions {
   sourceFilename?: string;
   plugins?: readonly ParserPlugin[];
   ranges?: boolean;
+  createImportExpressions?: boolean;
   createParenthesizedExpressions?: boolean;
 }
 export interface Position {

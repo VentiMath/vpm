@@ -20,7 +20,20 @@ function positions(node, out = []) {
   }
   return out;
 }
-const cases = samples.map(([name, text, opts]) => {
+const codemod = [
+  "interface Options { readonly onSubmit?: (id: number) => void; items: Row<Entry>[] }",
+  "borderRadius: theme.tokens['shape']",
+  "const rows = memo<Column<Item>[]>(() => [], []);",
+  "const load = () => import('./app');",
+].join("\n");
+const cases = [
+  ...samples,
+  [
+    "TSX codemod source",
+    codemod,
+    { sourceType: "module", plugins: ["typescript", "jsx"] },
+  ],
+].map(([name, text, opts]) => {
   const expected = positions(source(upstream).parse(text, opts)).sort();
   return {
     name,

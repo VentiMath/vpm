@@ -267,6 +267,14 @@ class Parser extends JSX {
         const args = this.args();
         if (args.length < 1 || args.length > 2)
           this.error("Expected a module specifier");
+        if (this.options.createImportExpressions === false) {
+          const { name, ...callee } = meta;
+          callee.type = "Import";
+          return this.node(start, "CallExpression", {
+            callee,
+            arguments: args,
+          });
+        }
         return this.node(start, "ImportExpression", {
           source: args[0],
           options: args[1] ?? null,
@@ -975,6 +983,16 @@ class Parser extends JSX {
       );
     }
     const expression = this.expression();
+    if (
+      expression.type === "Identifier" &&
+      expression.start === start &&
+      this.eat(":")
+    ) {
+      return this.node(start, "LabeledStatement", {
+        label: expression,
+        body: this.statement(),
+      });
+    }
     this.semi();
     return this.node(start, "ExpressionStatement", { expression });
   }

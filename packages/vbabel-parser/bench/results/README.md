@@ -23,27 +23,29 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-29T11:42:53.638Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T23:53:45.759Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| CLI handlers | 39966 | 58051 | 45.4% | 38.2% | 54.2% | 5.9% | higher time in every pair, beyond control spread |
-| Typed document writes | 58775 | 75513 | 27.6% | 30.4% | 26.7% | 13.1% | higher time in every pair, beyond control spread |
-| JSX with nested callbacks | 9712 | 11438 | 16.4% | 15.8% | 16.4% | 1.5% | higher time in every pair, beyond control spread |
+| CLI handlers | 48566 | 60270 | 26.5% | 22.8% | 30% | 8.4% | higher time in every pair, beyond control spread |
+| Typed document writes | 64709 | 77842 | 18.3% | 19.2% | 18.1% | 12% | higher time in every pair, beyond control spread |
+| JSX with nested callbacks | 10644 | 11431 | 7.4% | 10% | 6.2% | 5.5% | higher time in every pair, beyond control spread |
+| TSX codemod source | 10665 | 13251 | 25.1% | 24.3% | 26.2% | 7.6% | higher time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-29T11:43:07.003Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T23:54:01.576Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| CLI handlers | 49173 | 60651 | 25.7% | 20.3% | 25.7% | 3.9% | higher time in every pair, beyond control spread |
-| Typed document writes | 93921 | 85156 | -9.9% | 11.5% | -9.9% | 18.9% | unestablished at this precision |
-| JSX with nested callbacks | 15467 | 13352 | -14.5% | -16.7% | -7.4% | 11.9% | unestablished at this precision |
+| CLI handlers | 49380 | 54621 | 10.6% | 10.8% | 10.6% | 11.6% | unestablished at this precision |
+| Typed document writes | 95807 | 79151 | -19.6% | -26.4% | -6% | 15.4% | unestablished at this precision |
+| JSX with nested callbacks | 14979 | 12310 | -14.9% | -25.9% | -12.4% | 9.5% | lower time in every pair, beyond control spread |
+| TSX codemod source | 14956 | 14381 | -3.2% | 1.7% | -8.3% | 47.9% | unestablished at this precision |
 
 ## Reproduce
 

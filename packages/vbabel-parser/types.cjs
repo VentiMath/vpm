@@ -44,6 +44,21 @@ module.exports = class Typed extends Scanner {
   }
   generic(declaration = false) {
     const start = this.i;
+    // Only consume our own '>' when nested type arguments end in '>>'.
+    if (!declaration) {
+      const parsed = this.attempt(() => {
+        this.want("<");
+        const params = [];
+        while (!this.t.startsWith(">")) {
+          params.push(this.typeExpr());
+          if (!this.eat(",")) break;
+        }
+        if (!params.length || !this.t.startsWith(">")) this.error();
+        this.advance(this.i + 1);
+        return this.rawType(start, "TSTypeParameterInstantiation", { params });
+      });
+      if (parsed) return parsed;
+    }
     this.group();
     return this.rawType(
       start,
@@ -65,10 +80,22 @@ module.exports = class Typed extends Scanner {
     if (this.t === "(" || this.t === "<") {
       if (this.t === "<") this.generic(true);
       if (this.t !== "(") this.error();
+      const mark = this.save();
       this.group();
-      if (!arrowReturn && this.eat("=>")) {
-        this.typeExpr(true);
-        type = this.rawType(start, "TSFunctionType");
+      if (!arrowReturn && this.t === "=>") {
+        this.restore(mark);
+        const params = this.attempt(() => this.parameters());
+        if (!params) this.group();
+        const arrow = this.i;
+        this.want("=>");
+        const typeAnnotation = this.typeExpr(true);
+        const returnType = this.node(arrow, "TSTypeAnnotation", {
+          typeAnnotation,
+        });
+        type = this.rawType(start, "TSFunctionType", {
+          ...(params && { params }),
+          returnType,
+        });
       } else type = this.rawType(start, "TSParenthesizedType");
     } else if (this.t === "{" || this.t === "[") {
       const kind = this.t === "{" ? "TSTypeLiteral" : "TSTupleType";
@@ -148,6 +175,42 @@ module.exports = class Typed extends Scanner {
     }
     return type;
   }
+  interfaceBody() {
+    const start = this.i;
+    this.want("{");
+    const body = [];
+    while (this.t !== "}") {
+      if (this.eat(";")) continue;
+      const pos = this.i;
+      const readonly =
+        this.t === "readonly" && ![":", "?", "("].includes(this.ahead());
+      if (readonly) this.advance();
+      if (!["id", "str", "num"].includes(this.kind)) this.error();
+      const key = this.kind === "id" ? this.id() : this.literal();
+      const optional = this.eat("?");
+      const method = this.t === "(" || this.t === "<";
+      const fields = { key, optional, computed: false };
+      if (method) {
+        fields.kind = "method";
+        if (this.t === "<") fields.typeParameters = this.generic(true);
+        if (this.t !== "(") this.error();
+        fields.params = this.parameters();
+      } else if (readonly) fields.readonly = true;
+      if (this.t === ":")
+        fields[method ? "returnType" : "typeAnnotation"] = this.annotation();
+      if (!this.eat(";") && !this.eat(",") && !this.newline && this.t !== "}")
+        this.error();
+      body.push(
+        this.node(
+          pos,
+          method ? "TSMethodSignature" : "TSPropertySignature",
+          fields,
+        ),
+      );
+    }
+    this.advance();
+    return this.rawType(start, "TSInterfaceBody", { body });
+  }
   typeDeclaration() {
     const start = this.i,
       kind = this.advance(),
@@ -170,12 +233,13 @@ module.exports = class Typed extends Scanner {
       } while (this.eat(","));
     const pos = this.i;
     if (this.t !== "{") this.error();
-    this.group();
+    const body = this.attempt(() => this.interfaceBody());
+    if (!body) this.group();
     return this.node(start, "TSInterfaceDeclaration", {
       id,
       typeParameters,
       extends: bases,
-      body: this.rawType(pos, "TSInterfaceBody"),
+      body: body || this.rawType(pos, "TSInterfaceBody"),
     });
   }
 };

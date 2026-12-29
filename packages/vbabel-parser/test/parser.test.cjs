@@ -202,3 +202,42 @@ test("type templates use type expressions and only tagged templates allow invali
     SyntaxError,
   );
 });
+test("labeled statements retain nested token expressions and literal slices", () => {
+  const source = "radius: vars['sm']; corner: 'var(--sm)';";
+  const [first, second] = parse(source, opts).program.body;
+  assert.equal(first.type, "LabeledStatement");
+  assert.equal(first.label.name, "radius");
+  assert.equal(first.body.expression.property.value, "sm");
+  assert.equal(source.slice(...second.body.expression.range), "'var(--sm)'");
+  assert.throws(() => parse("label:", opts), SyntaxError);
+});
+test("source edits can target type arguments and interface keys", () => {
+  const code =
+    "interface Props { readonly run?: (key: string) => void; stop(): boolean; entries: Row<Entry>[] } const cols = memo<Array<Column<Issue>>[]>(() => [], []);";
+  const [decl, statement] = parse(code, opts).program.body;
+  const [run, stop, entries] = decl.body.body;
+  assert.equal(run.type, "TSPropertySignature");
+  assert.equal(run.readonly && run.optional, true);
+  assert.equal(code.slice(...run.key.range), "run");
+  assert.equal(stop.type, "TSMethodSignature");
+  assert.equal(entries.key.name, "entries");
+  const array = statement.declarations[0].init.typeArguments.params[0];
+  const col = array.elementType.typeArguments.params[0];
+  assert.equal(code.slice(...col.range), "Column<Issue>");
+  assert.equal(col.typeArguments.params[0].typeName.name, "Issue");
+  assert.equal(
+    parseExpression("a < b && c > d", opts).type,
+    "LogicalExpression",
+  );
+});
+test("dynamic imports opt into the call shape without changing import.meta", () => {
+  const legacy = { ...opts, createImportExpressions: false };
+  const text = "import('m', {with:{type:'json'}})";
+  assert.equal(parseExpression(text, opts).type, "ImportExpression");
+  const call = parseExpression(text, legacy);
+  assert.equal(call.type, "CallExpression");
+  assert.equal(call.arguments.length, 2);
+  assert.equal(call.callee.type, "Import");
+  assert.equal(text.slice(...call.callee.range), "import");
+  assert.equal(parseExpression("import.meta", legacy).type, "MetaProperty");
+});

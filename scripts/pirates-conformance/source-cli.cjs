@@ -39,7 +39,14 @@ function harness(side, run) {
       link("jscodeshift", path.join(controls, "jscodeshift"));
       link("recast", path.join(controls, "recast"));
     } else {
-      link("@babel", path.join(controls, "@babel"));
+      if (side === "parser") {
+        // Match the codemods' Babel 7 dynamic import contract while exercising
+        // the unmodified transforms and the VPM source printer end to end.
+        fs.mkdirSync(path.join(modules, "@babel"));
+        link("vbabel-parser", folder("vbabel-parser"));
+        fs.writeFileSync(path.join(modules, "@babel/parser.js"),
+          'exports.parse=(source,opts)=>require("vbabel-parser").parse(source,{...opts,createImportExpressions:false});');
+      } else link("@babel", path.join(controls, "@babel"));
       link("vast-types", folder("vast-types"));
       if (side === "recast") {
         for (const name of Object.keys(
@@ -92,7 +99,7 @@ function suite(side) {
     fs.writeFileSync(
       path.join(dir, "capture.cjs"),
       `
- const rc=require("${side === "shift" ? "vrecast" : "recast"}");
+ const rc=require("${side === "shift" || side === "parser" ? "vrecast" : "recast"}");
  const print=rc.print;
  rc.print=function(...args){
    const out=print(...args);

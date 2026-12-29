@@ -113,7 +113,10 @@ async function main() {
   console.log(
     "42 parser, query and edit comparisons, two Astryx transform validations and an import insertion matched",
   );
-  if (process.versions.bun) compare("shift");
+  if (process.versions.bun) {
+    compare("shift");
+    if (!process.env.VPM_LEAF_INSTALL) compare("parser");
+  }
 }
 main().catch((e) => {
   console.error(e);
