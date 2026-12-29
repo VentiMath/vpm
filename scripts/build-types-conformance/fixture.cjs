@@ -18,7 +18,7 @@ function run(command, args, cwd) {
     throw Error(
       command +
         " failed\n" +
-        String(error.stdout).slice(0, 3100) +
+        String(error.stdout).slice(0, 12000) +
         "\n" +
         String(error.stderr).slice(0, 800),
     );
@@ -50,6 +50,31 @@ function fixture(pkg, action) {
       files.push(name);
     }
     const paths = { [upstream.name]: [file] };
+    if (pkg === "vcsstype") {
+      // Resolve the same UI declarations in both comparisons. Their peer
+      // queries must see the same React and CSS types as the fixture.
+      paths.react = [path.join(modules, "@types/react/index.d.ts")];
+      for (const name of [
+        "vmui-system",
+        "vmui-styled-engine",
+        "vmui-private-theming",
+        "vemotion-serialize",
+        "vemotion-utils",
+        "vemotion-sheet",
+        "vemotion-cache",
+        "vemotion-react",
+        "vemotion-styled",
+      ]) {
+        paths[name] = [
+          path.join(
+            root,
+            "packages",
+            name,
+            name.startsWith("vmui-") ? "index.d.mts" : "index.d.ts",
+          ),
+        ];
+      }
+    }
     if (extra) {
       // Exercise the archive's own name through package exports as well.
       const probe = path.join(path.dirname(path.dirname(dir)), id + ".mts");

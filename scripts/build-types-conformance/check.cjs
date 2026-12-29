@@ -4,7 +4,15 @@ const fs = require("node:fs"),
   path = require("node:path"),
   assert = require("node:assert/strict");
 const pkg = process.argv[2];
-fixture(pkg, ({ base, reference, tmp, prepare }) => {
+fixture(pkg, ({ base, reference, tmp, prepare, tsc }) => {
+  if (pkg === "vcsstype")
+    require(path.join(base, "test/values.cjs"))({
+      tmp,
+      base,
+      reference,
+      tsc,
+      run,
+    });
   for (const [id, dir] of [
     ["upstream", reference],
     ["candidate", base],

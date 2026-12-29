@@ -17,3 +17,27 @@ The compiler benchmarks use separate processes in balanced order, with same-pack
 The [consumer](../../packages/voxc-project-types/test/consumer.mts) checks Rolldown 1.6.0 configuration, plugin parsing, sync and async parser results and visitor callbacks. Its utility declarations reference 175 distinct syntax types. The archive checks also ask Rolldown to parse six JavaScript, TS and TSX examples, then type-check the resulting trees against `Program`. The negative cases check invalid roots, missing arguments and incorrect name assumptions.
 
 Separately, the VentiMath frontend check loaded 5,205 files with its original 0.164.0 dependency and again with the candidate. Both checks passed. Only the selected Oxc declarations appeared in each compiler file list.
+
+## vcsstype
+
+```sh
+node scripts/build-types-conformance/check.cjs vcsstype
+node scripts/build-types-conformance/measure.cjs vcsstype
+```
+
+The [consumer](../../packages/vcsstype/test/consumer.mts) checks React 19.3.0
+declarations, VPM Emotion serialization and Material System props. Cases cover
+score tables, grid layouts, icons, time and length units, CSS variables, pseudo
+maps, fallback arrays, hyphenated names and spelling errors.
+
+A source scan found 454 JSX style attributes, including 370 direct object
+literals or asserted object literals. The [value check](../../packages/vcsstype/test/values.cjs)
+uses the 61 distinct identifier keys from those objects. It compares 26
+assignments per property with csstype 3.2.4. All 1,586 decisions agree. This
+sample excludes computed keys and properties introduced only by spreading
+other objects.
+
+Separately, TypeScript checked the VentiMath frontend with its current
+csstype 3.2.3, with vcsstype alone and with both VPM declarations together.
+Each compiler run loaded 5,205 files. The selected declarations replaced
+the originals in the file list.

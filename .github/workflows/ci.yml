@@ -80,6 +80,7 @@ jobs:
       - run: node scripts/type-fest-conformance/check.cjs
       - run: npm --prefix scripts/build-types-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/build-types-conformance/check.cjs voxc-project-types
+      - run: node scripts/build-types-conformance/check.cjs vcsstype
       - run: npm --prefix scripts/statuses-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/consumers ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/motion-utils-conformance ci --ignore-scripts --no-audit --no-fund
