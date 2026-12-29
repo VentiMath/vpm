@@ -2,7 +2,7 @@
 
 Controls: **tsconfck 3.1.6**, unchanged **vite-tsconfig-paths 6.1.1** and the app's **5.1.4**, with Vite **6.3.5** as the application build control. The app passes `parseNative: false`; no TypeScript compiler is installed or loaded by the reader fixture.
 
-`run.cjs` performs 619 checks across generated JSONC, extends chains/arrays, inherited paths, `${configDir}`, solution references, JavaScript defaults, package configuration lookup, directory discovery and parse errors. Two differences are explicit: VPM preserves the raw source `extends` array instead of reversing it, and a configuration package created after earlier lookups still resolves on Bun where the control reproduces `EXTENDS_RESOLVE`.
+`run.cjs` performs 619 checks across generated JSONC, extends chains/arrays, inherited paths, `${configDir}`, solution references, JavaScript defaults, package configuration lookup, directory discovery and parse errors. VPM preserves the raw source `extends` array in its original order. With Bun 1.4.4, the control reported `EXTENDS_RESOLVE` for a configuration package created after earlier lookups. On Bun 1.5.0 both readers now resolve the package and inherit its settings. The gate compares the full result on both runtimes and checks the inherited strict flag.
 
 Eight fixed package regressions cover prototype-looking JSON keys, root-isolated lookup caches, cache clearing during pending work, source-array order, bounded cycles, invalid shapes/native-mode rejection, and scanning without following symlink cycles.
 

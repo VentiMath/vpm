@@ -164,17 +164,10 @@ const fs = require("node:fs"),
       compilerOptions: { baseUrl: ".", strict: true },
     });
     put("package/tsconfig.json", { extends: "@fixture/config" });
-    if (process.versions.bun) {
-      await assert.rejects(up.parse(root + "/package/tsconfig.json"), {
-        code: "EXTENDS_RESOLVE",
-      });
-      assert.equal(
-        (await own.parse(root + "/package/tsconfig.json")).tsconfig
-          .compilerOptions.strict,
-        true,
-      );
-      checks++;
-    } else await match(root + "/package/tsconfig.json");
+    // Bun 1.5 resolves this late-created package, as Node does.
+    const derived = root + "/package/tsconfig.json";
+    await match(derived);
+    assert.equal((await own.parse(derived)).tsconfig.compilerOptions.strict, true);
     for (const [name, value] of [
       ["bad.json", "{"],
       ["missing.json", { extends: "./absent" }],
