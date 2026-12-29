@@ -1,7 +1,8 @@
 # vtesting-library-jest-dom
 
 DOM assertions for VentiMath's Bun test preload. The package registers with
-the active `expect` and provides TypeScript declarations for Bun and Jest.
+`globalThis.expect` when a preload supplies it. Otherwise it uses Bun's built-in
+`expect` on Bun. TypeScript declarations cover both Bun and Jest.
 
 ```ts
 // In the preload, after installing jsdom

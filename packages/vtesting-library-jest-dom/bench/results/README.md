@@ -23,29 +23,29 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-22T02:46:20.389Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T13:59:40.037Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Three contest links | 1816 | 791 | -54.8% | -59.6% | -54.8% | 13.3% | lower time in every pair, beyond control spread |
-| Absent title | 575 | 324 | -49.7% | 27.4% | -53.4% | 9.3% | unestablished at this precision |
-| Wrong link report | 2115 | 1094 | -50.2% | -37.7% | -54.2% | 25.1% | unestablished at this precision |
-| Missing title report | 1403 | 910 | -34.1% | -5.5% | -38.4% | 14.4% | unestablished at this precision |
+| Three contest links | 1514 | 724 | -52.2% | -51.4% | -53.3% | 1.2% | lower time in every pair, beyond control spread |
+| Absent title | 545 | 266 | -51% | -50.6% | -51.9% | 2.4% | lower time in every pair, beyond control spread |
+| Wrong link report | 1528 | 774 | -48.6% | -49.5% | -44.8% | 4.3% | lower time in every pair, beyond control spread |
+| Missing title report | 1364 | 725 | -46.6% | -47.4% | -46.6% | 3.3% | lower time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-22T02:46:44.510Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T13:59:59.265Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Three contest links | 816 | 364 | -55.9% | -49.4% | -64.3% | 102.1% | unestablished at this precision |
-| Absent title | 321 | 122 | -57.6% | -67.4% | -57.6% | 20.6% | lower time in every pair, beyond control spread |
-| Wrong link report | 1553 | 569 | -61.3% | -65.1% | -59.9% | 8.4% | lower time in every pair, beyond control spread |
-| Missing title report | 1320 | 559 | -53.1% | -75.8% | -48.2% | 12.4% | lower time in every pair, beyond control spread |
+| Three contest links | 620 | 266 | -56.8% | -56.8% | -53.5% | 8.8% | lower time in every pair, beyond control spread |
+| Absent title | 232 | 105 | -54.5% | -54.2% | -55.2% | 3.2% | lower time in every pair, beyond control spread |
+| Wrong link report | 1050 | 526 | -49.9% | -47.5% | -52.1% | 3.1% | lower time in every pair, beyond control spread |
+| Missing title report | 948 | 496 | -47.7% | -47.7% | -47.6% | 2% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

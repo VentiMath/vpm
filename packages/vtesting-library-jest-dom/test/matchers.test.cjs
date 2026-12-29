@@ -7,7 +7,7 @@ test("explicit exports agree and importing the matcher set needs no runner", asy
   for (const name of Object.keys(all)) assert.equal(esm[name], all[name]);
   assert.equal(Object.keys(all).length, 8);
 });
-test("automatic registration runs once across both entry points", async () => {
+test("both entry points honor the explicitly installed global runner exactly once", async () => {
   const descriptor = Object.getOwnPropertyDescriptor(globalThis, "expect");
   const calls = [];
   Object.defineProperty(globalThis, "expect", {

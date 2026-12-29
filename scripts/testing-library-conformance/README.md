@@ -265,6 +265,13 @@ Jest DOM form matcher and direct calls on three groups of identifiers.
 
 ## DOM assertions
 
+Bun 1.5.0 can bind a bare `expect` to its built-in runner even after a preload
+sets `globalThis.expect`. The registration test supplies a runner and verifies
+one call across CommonJS and ESM. The Bun probe checks the default runner
+separately. With only the matcher import redirected in a temporary preload,
+the application's five contest person tests passed on Bun 1.5.0 with both
+the original and replacement modules, including all three link checks.
+
 VentiMath at `0f2abd96` registers Jest DOM 6.9.1 in its test preload.
 The three matcher calls in PersonView check a relative winner URL, an
 external source URL and a person URL. An isolated copy passed all five tests
