@@ -91,3 +91,9 @@ The [benchmarks](../../packages/vbabel-register/bench/results) use the same Babe
 Run `node files.cjs` and `bun files.cjs` after installing the locked worker-control, fs-extra-conformance, tailwind-resolve-conformance and testing-library-conformance/leaves fixtures. Compare [vgraceful-fs](../../packages/vgraceful-fs) with graceful-fs 4.2.11 through the unchanged jscodeshift runner and worker, the enhanced-resolve default filesystem, jsonfile and both fs-extra filesystem adapters. The batch checks discovery, filtering, 24 reads, skip and no-change statuses, and 22 atomic rewrites. The Unix Node check temporarily caps a child process at 80 descriptors and releases them through native fs while 24 reads are waiting.
 
 The [benchmarks](../../packages/vgraceful-fs/bench/results) exercise one real worker source read, a directory listing and 24 concurrent reads. They measure ordinary warm filesystem operations. Exhaustion and recovery are correctness checks.
+
+## neo-async
+
+Run `node each.cjs` and `bun each.cjs` after installing the worker-control fixture. Compare [vneo-async](../../packages/vneo-async) against neo-async 2.6.2 in 1,024 deterministic schedules covering arrays, records, sets, early completion, failures and out-of-order callbacks. Compare the unchanged jscodeshift batch with the reference pair, the VPM iterator alone, then both VPM implementations.
+
+The [benchmarks](../../packages/vneo-async/bench/results) isolate callback dispatch for empty, 24-file and 50-file batches, including a microtask per file in the queued case. The worker sends chunks of up to 50 files when splitting work between processes. These numbers exclude filesystem reads and rewriting.

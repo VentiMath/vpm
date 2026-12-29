@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "neo-async",
+    "version": "2.6.2",
+    "npmIntegrity": "sha512-Yd3UES5mWCSqR+qNT93S3UoYUkqAZ9lLg8a7g9rimsWmYGK8cVToA4/sF3RrshdyV3sAGMXVUmpMYOw+dLpOuw==",
+    "repository": "https://github.com/suguru03/neo-async",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "jscodeshift 17.3.0 dispatches its file batches with each."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Parallel callback iteration for file transforms. See README for limits."
+  },
+  "changes": [
+    "Keep per-item callback guards and finish once.",
+    "Iterate collections directly and avoid process-wide scheduler changes."
+  ],
+  "references": [
+    "https://github.com/suguru03/neo-async"
+  ]
+}
