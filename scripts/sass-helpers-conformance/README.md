@@ -90,3 +90,23 @@ exercise those calls and synthetic callback work. They do not time a site build.
 
 In an isolated application check, substituting vimmutable left all 16 editor CSS
 outputs and source maps identical on both Node and Bun in sync and async modes.
+
+## Color values
+
+Run `node scripts/sass-helpers-conformance/color-values.cjs` and repeat with Bun.
+The tests install [vcolorjs-io](../../packages/vcolorjs-io) alongside
+[vimmutable](../../packages/vimmutable) in the same isolated Sass host.
+
+Against Color.js 0.7.1, 960 seeded inputs exercise all 15 target spaces,
+14,400 conversions, 14,400 gamut decisions, 1,920 mappings into sRGB, 960
+unmapped CSS strings and 64 additional hue mixes. Numerical comparisons allow
+less than 0.000002 per channel and require matching missing values. A separate
+neutral Lab test covers the deliberate absence of a computed hue when conversion
+leaves only rounding noise. The sync and async Sass checks send real colors
+through JavaScript callbacks, including a missing red channel and missing alpha.
+
+The compiler imported Color.js while compiling the editor stylesheets but created
+no JavaScript colors on that path. With both replacements loaded, all 16 CSS
+outputs and source maps matched on Node and Bun in both compilation modes.
+The [benchmarks](../../packages/vcolorjs-io/bench/results) measure operations
+inside the JavaScript color API, independently of Sass compilation and startup.

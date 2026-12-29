@@ -517,6 +517,11 @@ jobs:
           node --test packages/vimmutable/test/values.test.cjs
           node scripts/sass-helpers-conformance/values.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vimmutable scripts/sass-helpers-conformance/values.cjs
+      - name: Sass color values on node
+        run: |
+          node --test packages/vcolorjs-io/test/color-values.test.cjs
+          node scripts/sass-helpers-conformance/color-values.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vcolorjs-io scripts/sass-helpers-conformance/color-values.cjs vimmutable
       - name: Astryx CLI truncated width on node
         run: |
           npm --prefix scripts/cli-width-conformance ci --ignore-scripts --no-audit --no-fund
@@ -2996,6 +3001,10 @@ jobs:
         run: |
           bun test packages/vimmutable/test/values.test.cjs
           bun scripts/sass-helpers-conformance/values.cjs
+      - name: Sass color values on bun
+        run: |
+          bun test packages/vcolorjs-io/test/color-values.test.cjs
+          bun scripts/sass-helpers-conformance/color-values.cjs
       - name: Astryx CLI truncated width on bun
         run: |
           npm --prefix scripts/cli-width-conformance ci --ignore-scripts --no-audit --no-fund
@@ -4686,6 +4695,8 @@ jobs:
         run: node --test packages/vvitejs-plugin-react/test/react.test.cjs
       - name: Windows Sass immutable values
         run: node --test packages/vimmutable/test/values.test.cjs
+      - name: Windows Sass color values
+        run: node --test packages/vcolorjs-io/test/color-values.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund
