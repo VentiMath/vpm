@@ -23,29 +23,29 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-29T01:44:28.603Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T02:23:47.238Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Register and revert | 2082 | 1578 | -24.2% | -24.2% | -22.9% | 7% | lower time in every pair, beyond control spread |
-| TypeScript transform | 1595516 | 1590802 | -0.6% | 28.8% | -17.5% | 4.3% | unestablished at this precision |
-| Cached TypeScript reload | 125060 | 116642 | -7.3% | -14% | -7.3% | 5.4% | unestablished at this precision |
-| Ignored file | 35173 | 35828 | 2.7% | 5.9% | 2.7% | 4.2% | unestablished at this precision |
+| Register and revert | 2183 | 1637 | -24.8% | -21.8% | -24.8% | 13.2% | unestablished at this precision |
+| TypeScript transform | 1709225 | 1828149 | 6.7% | 24.8% | -1.6% | 63.5% | unestablished at this precision |
+| Cached TypeScript reload | 129260 | 154565 | 14.2% | 19.7% | -2% | 47.6% | unestablished at this precision |
+| Ignored file | 40784 | 39978 | -11.9% | -18.2% | 0.4% | 43.7% | unestablished at this precision |
 
 ## Bun 1.4.4
 
-Recorded 2026-12-29T01:44:47.987Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T02:24:08.583Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Register and revert | 3803 | 2978 | -21.1% | -21.1% | -19.9% | 1.5% | lower time in every pair, beyond control spread |
-| TypeScript transform | 1639229 | 1672625 | 1.9% | 8.1% | -2.9% | 27.6% | unestablished at this precision |
-| Cached TypeScript reload | 136469 | 136822 | 0.4% | 0.4% | 0.8% | 6.3% | unestablished at this precision |
-| Ignored file | 39378 | 39804 | 1.2% | 1.2% | -5.3% | 7.4% | unestablished at this precision |
+| Register and revert | 4036 | 3200 | -19.5% | -19.5% | -21% | 27.1% | unestablished at this precision |
+| TypeScript transform | 2613406 | 2068675 | -13% | -35.1% | 44.9% | 30.2% | unestablished at this precision |
+| Cached TypeScript reload | 197794 | 178117 | -13.6% | -13.6% | 39.6% | 26.1% | unestablished at this precision |
+| Ignored file | 47061 | 53283 | 9.3% | -16% | 62.1% | 20.5% | unestablished at this precision |
 
 ## Reproduce
 

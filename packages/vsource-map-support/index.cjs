@@ -198,6 +198,13 @@ function resetRetrieveHandlers() {
 }
 function uninstall() {
   if (Error.prepareStackTrace === prepare) {
+    // Bun also tracks this formatter internally. Redefining the descriptor
+    // alone restores the visible value but leaves util.getCallSites broken.
+    if (
+      previous?.writable &&
+      Object.getOwnPropertyDescriptor(Error, "prepareStackTrace")?.writable
+    )
+      Error.prepareStackTrace = previous.value;
     if (previous) Object.defineProperty(Error, "prepareStackTrace", previous);
     else delete Error.prepareStackTrace;
   }

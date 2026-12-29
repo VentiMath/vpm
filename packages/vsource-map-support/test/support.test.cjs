@@ -35,6 +35,7 @@ test("imports agree and the hook leaves exception handling alone", async (t) => 
   assert.notEqual(Error.prepareStackTrace, initial?.value);
   assert.deepEqual(process.listeners("uncaughtException"), listeners);
   support.uninstall();
+  assert.ok(Array.isArray(require("node:util").getCallSites(4)));
   assert.deepEqual(
     Object.getOwnPropertyDescriptor(Error, "prepareStackTrace"),
     initial,
@@ -174,6 +175,7 @@ test("cleanup restores a custom formatter and respects a later owner", (t) => {
   const initial = Object.getOwnPropertyDescriptor(Error, "prepareStackTrace");
   t.after(() => {
     support.uninstall();
+    if (initial?.writable) Error.prepareStackTrace = initial.value;
     if (initial) Object.defineProperty(Error, "prepareStackTrace", initial);
     else delete Error.prepareStackTrace;
   });
@@ -183,6 +185,7 @@ test("cleanup restores a custom formatter and respects a later owner", (t) => {
   assert.match(new Error("custom").stack, /^frames /);
   support.uninstall();
   assert.equal(Error.prepareStackTrace, format);
+  assert.match(new Error("after uninstall").stack, /^frames /);
   support.install();
   const replacement = () => "other";
   Error.prepareStackTrace = replacement;

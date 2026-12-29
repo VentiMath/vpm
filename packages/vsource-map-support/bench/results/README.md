@@ -23,27 +23,27 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-29T01:21:55.042Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T02:23:10.776Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Babel in-memory lookup | 303 | 30 | -89.9% | -90.1% | -89.8% | 1.2% | lower time in every pair, beyond control spread |
-| Unmapped worker frame | 14 | 15 | 6.6% | 6.6% | 8.1% | 9.1% | unestablished at this precision |
-| Error stack with a mapped frame | 17884 | 7286 | -59.2% | -60.6% | -57% | 5.1% | lower time in every pair, beyond control spread |
+| Babel in-memory lookup | 337 | 32 | -90.3% | -90.3% | -89.6% | 10.9% | lower time in every pair, beyond control spread |
+| Unmapped worker frame | 16 | 16 | 5.8% | 11.7% | -17.8% | 14.8% | unestablished at this precision |
+| Error stack with a mapped frame | 22059 | 7691 | -64.8% | -64.5% | -65.1% | 25% | lower time in every pair, beyond control spread |
 
 ## Bun 1.4.4
 
-Recorded 2026-12-29T01:22:08.665Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T02:23:24.845Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Babel in-memory lookup | 168 | 28 | -83.2% | -82.6% | -83.6% | 3.5% | lower time in every pair, beyond control spread |
-| Unmapped worker frame | 10 | 11 | 8.1% | 8.1% | 8.8% | 2.6% | higher time in every pair, beyond control spread |
-| Error stack with a mapped frame | 4406 | 2557 | -43% | -43.4% | -42.1% | 3.6% | lower time in every pair, beyond control spread |
+| Babel in-memory lookup | 179 | 31 | -82.8% | -85.7% | -81.6% | 1% | lower time in every pair, beyond control spread |
+| Unmapped worker frame | 11 | 11 | 5.6% | -8.2% | 5.6% | 1.7% | unestablished at this precision |
+| Error stack with a mapped frame | 5050 | 2680 | -46.1% | -52.3% | -46.1% | 3.1% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 
