@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vsource-map": ["vsource-map-js"],
     "vfind-cache-dir": ["vpkg-dir"],
     "vclone-deep": ["vis-plain-object", "vkind-of", "vshallow-clone"],
     "vshallow-clone": ["vkind-of"],

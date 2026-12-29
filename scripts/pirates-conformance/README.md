@@ -53,3 +53,11 @@ After installing this directory's locked controls, run `node scripts/pirates-con
 The cache and transform workers from Babel Register 7.29.7 run with each implementation in a temporary workspace. A transform counts visitor calls. A fresh process must reuse the saved code and mappings without visiting the input again. The checks cover nested packages, an explicit cache path, the home fallback and disabled caching. In the disabled case both processes must transform the file and neither may save it.
 
 The [benchmarks](../../packages/vfind-cache-dir/bench/results) include directory lookup and a separate case for ensuring an existing directory. They exclude Babel transformation and reading or writing cache entries.
+
+## source-map
+
+Install the pinned controls with npm ci in this folder and in its recast subfolder. Run `node scripts/pirates-conformance/map.cjs` and repeat with Bun. The fixture runs Recast 0.23.12's line mapper and composition utility with source-map 0.6.1 and [vsource-map](../../packages/vsource-map). It compares code, mappings, source text and original positions in two passes over 72 cases. Those include non-ASCII text, tabs, different indentation, source names and both lookup biases. A separate check covers unmapped gaps and 15 root and map URL combinations.
+
+The [measurements](../../packages/vsource-map/bench/results) time Recast line printing and composition separately. A fixed map with 24 lines and 30 segments per line exercises first and repeated lookups. These timings exclude parsing and the rest of the build.
+
+A separate local check used the 204 JavaScript and TypeScript family files under the application's tools directory that were at most 12,000 bytes each (1,135,950 bytes total). Both runtimes matched the control's line output, first map and second-pass composition. Only text was passed to the line mapper. The check did not execute the files.

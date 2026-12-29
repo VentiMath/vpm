@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "source-map",
+    "version": "0.6.1",
+    "npmIntegrity": "sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==",
+    "repository": "https://github.com/mozilla/source-map",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "The Astryx CLI installs jscodeshift 17.3.0. Recast 0.23.12 composes printed maps and source-map-support 0.5.21 resolves original stack positions."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Synchronous flat source maps for Recast and Babel stack traces. See README for limits."
+  },
+  "changes": [
+    "Share VPM's flat map engine with the CSS packages. Resolve source names and map URLs for JavaScript tooling.",
+    "Keep unmapped segments anonymous and isolate source metadata from caller mutation."
+  ],
+  "references": [
+    "https://github.com/mozilla/source-map"
+  ]
+}

@@ -1,0 +1,1599 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-29T01:16:03.563Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/pirates-conformance/maps.cjs": "1638a15cf173f26daa63c5d32e40be6232a00359c21e0d34dd4b1ff7b13abee5",
+    "../../scripts/pirates-conformance/package-lock.json": "22acf0829153eaecf47af3f0de5a57a172a2d330acc64741eb2775db3865ee5a",
+    "../../scripts/pirates-conformance/recast/package-lock.json": "5ecf1843427668ca7f4ed7a053aff9c2ddfa60f00639d9dc7a02962f9b019887",
+    "../vsource-map-js/codec.cjs": "8b52cd2fef2d3766e2eedc8c9ffe41d231e6049b721b9a589cc76cc5bec5a2b9",
+    "../vsource-map-js/consumer.cjs": "1a862e965dd41e6bb6bb88defe153afbf56d296d7ad38681d58e9de838402852",
+    "../vsource-map-js/generator.cjs": "f2e67cb7e030e2337ed73b8e2060fc2aae9405ec53155d739d2c17efa3c6ff1a",
+    "../vsource-map-js/index.cjs": "19833a1b8d9dcbb26445deb089d32a351c143e0751638c3e550f599bb07640ff",
+    "../vsource-map-js/paths.cjs": "9e4abea857860fdbaadbc2c32ac07f609fda80c8f0236f27ca37d930233dfd59",
+    "PROVENANCE.json": "54191aad2515fbb223df3105a5dc508bc16cf8304f33cc6c64c48248a22f659c",
+    "bench/compare.cjs": "00d734093bf397292ed60f0fe00be0f462c57e3b2eb351b9abfcc30dd5d62f40",
+    "index.cjs": "43a4209964b2b5abb29022b40192963a4b7983d29012312ad22840721ee68036",
+    "package.json": "39e7a726bf834fe370d2d615f5c25264e401755b398f59fd558a492c028c4ab7"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 73676,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Recast print and map",
+            "iterations": 65,
+            "samples": [
+              139973.07692307702,
+              138499.99999999997,
+              103542.93846153881,
+              140655.76923076937,
+              133564.73846153868,
+              131119.23076923037,
+              125498.07692307695,
+              155109.61538461567,
+              124390.3846153846,
+              105072.43076923137,
+              151294.87692307748,
+              137564.10769230765
+            ]
+          },
+          {
+            "case": "Recast map composition",
+            "iterations": 20,
+            "samples": [
+              520010.400000001,
+              487993.74999999825,
+              561022.9000000004,
+              544891.6499999996,
+              491937.5000000002,
+              572052.100000002,
+              576299.9999999977,
+              496427.0999999996,
+              538475.0000000054,
+              545606.2499999973,
+              500204.2000000017,
+              537891.6500000003
+            ]
+          },
+          {
+            "case": "First mapped stack position",
+            "iterations": 74,
+            "samples": [
+              142116.55405405373,
+              132952.7027027036,
+              132018.02702702646,
+              136550.10810810755,
+              132639.63513513526,
+              138574.32432432444,
+              133340.08108108258,
+              126841.7837837826,
+              133109.7972972995,
+              130059.12162162298,
+              130159.35135135007,
+              127008.44594594339
+            ]
+          },
+          {
+            "case": "Warm mapped stack position",
+            "iterations": 62764,
+            "samples": [
+              160.08912752533246,
+              153.70275954368643,
+              160.23051430756598,
+              156.89462112038822,
+              164.4413995283907,
+              159.40733541520623,
+              151.69989165763658,
+              159.6894716716603,
+              157.9541297559121,
+              161.1260595245689,
+              151.830014020774,
+              155.6804059652027
+            ]
+          }
+        ],
+        "checksum": 8992
+      },
+      "vpm": {
+        "pid": 73694,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Recast print and map",
+            "iterations": 65,
+            "samples": [
+              132980.769230769,
+              126846.80000000019,
+              119464.73846153848,
+              105553.84615384687,
+              137701.9230769231,
+              130230.13846153881,
+              124689.10769230731,
+              133280.7692307693,
+              127658.98461538498,
+              138061.5384615383,
+              130762.81538461495,
+              132628.2153846154
+            ]
+          },
+          {
+            "case": "Recast map composition",
+            "iterations": 20,
+            "samples": [
+              117435.3999999994,
+              185829.1500000007,
+              118018.7499999988,
+              172143.75000000358,
+              116852.09999999983,
+              188587.49999999985,
+              113512.50000000163,
+              210397.9000000038,
+              118225.00000000105,
+              182964.54999999696,
+              117612.49999999562,
+              196199.9999999989
+            ]
+          },
+          {
+            "case": "First mapped stack position",
+            "iterations": 74,
+            "samples": [
+              27891.32432432374,
+              27720.14864864854,
+              26109.229729730192,
+              33428.48648648632,
+              27449.324324324323,
+              28315.878378378242,
+              27623.310810810923,
+              33923.986486485854,
+              27761.256756757328,
+              28577.702702702136,
+              26475.229729729454,
+              31220.716216216406
+            ]
+          },
+          {
+            "case": "Warm mapped stack position",
+            "iterations": 62764,
+            "samples": [
+              33.43477152507719,
+              32.132926518386526,
+              33.154626856159574,
+              35.37523102415357,
+              35.314160984003394,
+              32.328771270155094,
+              38.345357211139834,
+              32.65274679752824,
+              31.377461602192557,
+              30.428812695176312,
+              30.280766044228745,
+              31.396724236824145
+            ]
+          }
+        ],
+        "checksum": 15200
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 73730,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Recast print and map",
+            "iterations": 67,
+            "samples": [
+              136641.16417910438,
+              125281.71641791014,
+              127441.5522388062,
+              137842.04477612002,
+              126031.71641791108,
+              119179.1044776113,
+              137160.44776119408,
+              117146.14925373139,
+              138104.47761194006,
+              106845.14925373177,
+              116871.89552238822,
+              132082.08955223934
+            ]
+          },
+          {
+            "case": "Recast map composition",
+            "iterations": 68,
+            "samples": [
+              144754.8970588223,
+              145237.1323529412,
+              138974.88235294103,
+              150090.67647058732,
+              150328.42647058726,
+              146141.54411764577,
+              144650.7352941169,
+              138050.86764705935,
+              150079.0441176471,
+              148271.4411764702,
+              153811.2794117644,
+              137035.52941176575
+            ]
+          },
+          {
+            "case": "First mapped stack position",
+            "iterations": 666,
+            "samples": [
+              14978.478978978876,
+              15114.80180180182,
+              15653.590090090112,
+              15295.858858858886,
+              15505.818318318275,
+              15207.519519519477,
+              15796.109609609643,
+              14654.654654654641,
+              15187.06156156145,
+              14538.539039038924,
+              16361.1111111112,
+              15466.340840840781
+            ]
+          },
+          {
+            "case": "Warm mapped stack position",
+            "iterations": 303357,
+            "samples": [
+              33.963145732585666,
+              31.87374941076066,
+              31.864133677482627,
+              33.856288135760764,
+              32.49980056501101,
+              39.10999910996023,
+              32.94811393836348,
+              34.01726348823346,
+              33.263887103313834,
+              33.91740754292761,
+              31.819496500822677,
+              31.56113424117502
+            ]
+          }
+        ],
+        "checksum": 12093
+      },
+      "upstream": {
+        "pid": 73811,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Recast print and map",
+            "iterations": 67,
+            "samples": [
+              117603.23880597041,
+              129150.49253731358,
+              129912.94029850721,
+              141698.38805970128,
+              143875.61194029817,
+              138670.40298507432,
+              192793.53731343293,
+              115055.97014925303,
+              125179.10447761194,
+              149222.01492537346,
+              157402.98507462675,
+              160217.65671641772
+            ]
+          },
+          {
+            "case": "Recast map composition",
+            "iterations": 68,
+            "samples": [
+              556995.7058823534,
+              518089.4558823535,
+              542769.000000001,
+              513873.1617647051,
+              548649.514705881,
+              507560.05882352975,
+              530734.073529412,
+              515715.07352941175,
+              518631.13235294336,
+              541140.9264705887,
+              496272.6764705863,
+              535616.4264705867
+            ]
+          },
+          {
+            "case": "First mapped stack position",
+            "iterations": 666,
+            "samples": [
+              129364.36486486482,
+              131069.31831831859,
+              131278.2792792791,
+              131030.09309309305,
+              131539.47597597574,
+              130351.85135135172,
+              130764.70270270288,
+              131853.60360360352,
+              130869.7447447443,
+              131321.82282282264,
+              130683.49699699717,
+              130663.85135135129
+            ]
+          },
+          {
+            "case": "Warm mapped stack position",
+            "iterations": 303357,
+            "samples": [
+              160.24038344260984,
+              161.10116793085302,
+              162.56629977221615,
+              159.98037625635834,
+              161.4549853802621,
+              161.61802101154788,
+              161.63752608313004,
+              165.44972754872973,
+              158.8691970186937,
+              160.0340819562426,
+              162.6158849144728,
+              162.40298723945708
+            ]
+          }
+        ],
+        "checksum": 5888
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 73905,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Recast print and map",
+            "iterations": 71,
+            "samples": [
+              133510.5633802818,
+              149279.92957746508,
+              133651.4084507046,
+              139652.5915492962,
+              159081.57746478915,
+              105988.84507042203,
+              130408.45070422556,
+              150922.5352112671,
+              139293.4366197184,
+              146598.01408450693,
+              154578.05633802857,
+              160079.81690140808
+            ]
+          },
+          {
+            "case": "Recast map composition",
+            "iterations": 18,
+            "samples": [
+              473747.666666668,
+              533615.7777777733,
+              500414.3333333357,
+              547312.5000000007,
+              490805.55555555824,
+              478256.9444444423,
+              573983.8333333359,
+              475458.3333333294,
+              513770.83333332825,
+              652393.555555553,
+              497856.4444444499,
+              582865.7777777772
+            ]
+          },
+          {
+            "case": "First mapped stack position",
+            "iterations": 74,
+            "samples": [
+              134545.04054054015,
+              145121.05405405437,
+              152582.7702702698,
+              160365.43243243202,
+              150040.5405405399,
+              158994.36486486476,
+              179688.63513513532,
+              150972.97297297334,
+              138456.08108108165,
+              131295.0405405402,
+              133365.98648648712,
+              140774.78378378355
+            ]
+          },
+          {
+            "case": "Warm mapped stack position",
+            "iterations": 63058,
+            "samples": [
+              163.69651749183598,
+              159.51519236258898,
+              168.92912873862156,
+              160.23475213295612,
+              155.24333153604704,
+              168.76194931649883,
+              158.7202892575078,
+              164.90438960956615,
+              155.55916775032543,
+              155.0034571347021,
+              168.0166037616161,
+              182.27465190776567
+            ]
+          }
+        ],
+        "checksum": 8256
+      },
+      "vpm": {
+        "pid": 73915,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Recast print and map",
+            "iterations": 71,
+            "samples": [
+              129093.88732394348,
+              111469.47887323983,
+              122410.21126760563,
+              126565.73239436651,
+              132056.92957746456,
+              116139.6760563375,
+              121919.60563380292,
+              124473.5915492958,
+              126553.40845070443,
+              115483.56338028124,
+              120163.73239436567,
+              128615.02816901398
+            ]
+          },
+          {
+            "case": "Recast map composition",
+            "iterations": 18,
+            "samples": [
+              167238.3888888918,
+              113476.88888889075,
+              164888.88888889304,
+              115354.16666666581,
+              144261.55555555748,
+              158539.38888888783,
+              120696.77777777897,
+              189685.16666666977,
+              110754.61111110801,
+              188870.3888888838,
+              115386.55555555502,
+              207030.11111111083
+            ]
+          },
+          {
+            "case": "First mapped stack position",
+            "iterations": 74,
+            "samples": [
+              19519.135135135766,
+              14529.283783784847,
+              14948.202702703076,
+              14570.945945946289,
+              18238.175675676488,
+              14695.945945945638,
+              14201.013513513772,
+              14804.054054054262,
+              19897.527027027892,
+              13858.10810810764,
+              13692.00000000104,
+              13637.945945946727
+            ]
+          },
+          {
+            "case": "Warm mapped stack position",
+            "iterations": 63058,
+            "samples": [
+              32.01549367249155,
+              36.350804021693634,
+              31.402962352121246,
+              32.43309334263685,
+              34.045386786767935,
+              35.29355513971298,
+              32.941894763551794,
+              32.00493196739428,
+              37.478733864061795,
+              31.073900218846784,
+              30.96553966189876,
+              30.95892670239982
+            ]
+          }
+        ],
+        "checksum": 19616
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 73916,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Recast print and map",
+            "iterations": 76,
+            "samples": [
+              131753.2894736842,
+              131732.44736842092,
+              116996.15789473677,
+              127784.53947368455,
+              127875.00000000007,
+              117984.64473684221,
+              119831.14473684215,
+              137851.43421052667,
+              112499.4473684211,
+              115515.90789473733,
+              113524.11842105276,
+              123294.4078947364
+            ]
+          },
+          {
+            "case": "Recast map composition",
+            "iterations": 64,
+            "samples": [
+              149210.28124999936,
+              149922.5156249988,
+              146826.17187500035,
+              144161.45312499927,
+              151383.46874999974,
+              147916.01562500035,
+              138897.1250000015,
+              148401.68749999983,
+              143530.59375000044,
+              147779.95312500102,
+              162922.53124999866,
+              155839.20312499977
+            ]
+          },
+          {
+            "case": "First mapped stack position",
+            "iterations": 663,
+            "samples": [
+              15352.500754147855,
+              15105.33031674218,
+              15143.476621417782,
+              15317.68476621433,
+              15345.901960784213,
+              15861.739064856589,
+              15271.619909502286,
+              15123.805429864175,
+              15193.815987933584,
+              15205.003016591252,
+              14871.165912518918,
+              15535.194570135624
+            ]
+          },
+          {
+            "case": "Warm mapped stack position",
+            "iterations": 316906,
+            "samples": [
+              32.16989896057475,
+              31.68552820079142,
+              33.57975235558801,
+              31.992136469489445,
+              33.78972629107686,
+              32.46256934232877,
+              31.513944197963937,
+              34.58294257603219,
+              32.39867026815525,
+              33.63195079929079,
+              33.066849475869645,
+              32.991514834051635
+            ]
+          }
+        ],
+        "checksum": 12552
+      },
+      "upstream": {
+        "pid": 73925,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Recast print and map",
+            "iterations": 76,
+            "samples": [
+              159571.27631578958,
+              137136.5131578946,
+              112985.75000000036,
+              135558.11842105328,
+              119342.65789473684,
+              142137.60526315792,
+              128877.1973684211,
+              155598.68421052603,
+              133904.60526315751,
+              141698.4736842108,
+              133739.5921052628,
+              152559.7631578946
+            ]
+          },
+          {
+            "case": "Recast map composition",
+            "iterations": 64,
+            "samples": [
+              536524.7343749999,
+              521302.0781250002,
+              525879.5468750001,
+              585578.1250000014,
+              521579.4374999998,
+              532641.2656249993,
+              558557.9374999998,
+              514221.359375,
+              518524.09374999907,
+              565989.5781250003,
+              527543.6249999999,
+              524106.1093750012
+            ]
+          },
+          {
+            "case": "First mapped stack position",
+            "iterations": 663,
+            "samples": [
+              132936.33634992442,
+              132485.54600301667,
+              132585.9095022624,
+              134195.5746606337,
+              130875.18853695328,
+              131325.85369532456,
+              244824.28355957812,
+              134271.24132729982,
+              138194.1930618401,
+              134917.4841628959,
+              134466.18853695286,
+              136334.15082956242
+            ]
+          },
+          {
+            "case": "Warm mapped stack position",
+            "iterations": 316906,
+            "samples": [
+              161.95575344108275,
+              163.95529589215676,
+              159.70364082724845,
+              161.47308981212018,
+              159.15353133105737,
+              159.16864937867982,
+              159.97501467312148,
+              159.4254289915625,
+              161.556187008136,
+              159.2069099354386,
+              159.6973266520677,
+              163.2664733390982
+            ]
+          }
+        ],
+        "checksum": 5696
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 74042,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Recast print and map",
+            "iterations": 62,
+            "samples": [
+              144203.62903225824,
+              146176.0806451608,
+              111029.56451612964,
+              137920.69354838718,
+              136371.64516129022,
+              157022.8548387094,
+              103459.01612903262,
+              159413.30645161282,
+              146637.0967741935,
+              154453.62903225792,
+              165339.37096774174,
+              169370.30645161326
+            ]
+          },
+          {
+            "case": "Recast map composition",
+            "iterations": 18,
+            "samples": [
+              568745.3333333299,
+              556050.9444444443,
+              487437.50000000495,
+              586919.0000000042,
+              626006.9444444474,
+              491770.8333333305,
+              602372.6666666676,
+              508699.05555555306,
+              571689.8333333298,
+              665136.5555555534,
+              510069.4444444432,
+              673048.6111111102
+            ]
+          },
+          {
+            "case": "First mapped stack position",
+            "iterations": 47,
+            "samples": [
+              140405.14893617138,
+              124813.82978723482,
+              127796.10638297991,
+              131581.57446808586,
+              128242.02127659589,
+              138015.0638297877,
+              132562.063829787,
+              134490.25531914967,
+              127999.99999999921,
+              139242.02127659458,
+              132526.59574468064,
+              127039.89361702323
+            ]
+          },
+          {
+            "case": "Warm mapped stack position",
+            "iterations": 62740,
+            "samples": [
+              159.698756773986,
+              162.03710551482462,
+              157.34977685686755,
+              154.02123047497537,
+              162.59364042078494,
+              159.2830092445015,
+              162.0643289767274,
+              158.97884921899725,
+              159.4550366592277,
+              160.78989480395396,
+              156.00160981829646,
+              155.33087344596723
+            ]
+          }
+        ],
+        "checksum": 8064
+      },
+      "vpm": {
+        "pid": 74098,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Recast print and map",
+            "iterations": 62,
+            "samples": [
+              95760.75806451593,
+              137930.79032258093,
+              137356.8548387095,
+              136147.85483870885,
+              118025.54838709605,
+              112702.29032258003,
+              121588.70967741933,
+              128270.83870967722,
+              135093.40322580634,
+              121568.54838709632,
+              162110.20967741864,
+              144791.00000000064
+            ]
+          },
+          {
+            "case": "Recast map composition",
+            "iterations": 18,
+            "samples": [
+              544469.8888888853,
+              495525.50000000413,
+              541465.277777781,
+              493789.3333333313,
+              526446.7777777782,
+              515960.61111111636,
+              477990.7222222227,
+              539439.7777777789,
+              538469.8888888882,
+              477675.88888888847,
+              569143.5555555574,
+              513305.55555555667
+            ]
+          },
+          {
+            "case": "First mapped stack position",
+            "iterations": 47,
+            "samples": [
+              132546.97872340342,
+              128158.68085106392,
+              138821.80851063863,
+              132255.31914893634,
+              129773.93617021055,
+              131733.14893617044,
+              140004.44680851238,
+              130476.95744680679,
+              130559.40425531729,
+              127643.61702127576,
+              136224.27659574558,
+              130697.70212765927
+            ]
+          },
+          {
+            "case": "Warm mapped stack position",
+            "iterations": 62740,
+            "samples": [
+              163.23783869939402,
+              154.36058335989762,
+              156.13976729359402,
+              159.212623525662,
+              155.7213579853341,
+              161.36503028371285,
+              159.44705132291935,
+              155.79840612049625,
+              164.54348103283507,
+              155.63371055148212,
+              163.7970194453294,
+              159.3208798214845
+            ]
+          }
+        ],
+        "checksum": 7109
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 74100,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Recast print and map",
+            "iterations": 50,
+            "samples": [
+              147335.84000000008,
+              135641.66,
+              144089.9999999999,
+              145557.50000000047,
+              114509.16000000008,
+              131542.49999999933,
+              174092.4999999993,
+              132667.50000000003,
+              144644.16000000027,
+              97414.1599999996,
+              134284.99999999985,
+              159078.3399999998
+            ]
+          },
+          {
+            "case": "Recast map composition",
+            "iterations": 20,
+            "samples": [
+              534479.2000000041,
+              555477.1000000017,
+              543858.3499999993,
+              498004.1500000027,
+              544866.6500000001,
+              584139.5999999975,
+              482293.7500000023,
+              553966.7000000009,
+              560845.8499999983,
+              506341.6999999958,
+              500777.04999999923,
+              541589.5999999975
+            ]
+          },
+          {
+            "case": "First mapped stack position",
+            "iterations": 76,
+            "samples": [
+              133725.88157894797,
+              131472.03947368488,
+              132015.8947368414,
+              128296.0526315803,
+              129907.89473684272,
+              134838.2763157893,
+              128117.32894736773,
+              134945.7236842098,
+              129884.315789474,
+              133696.81578947286,
+              137652.96052631614,
+              129426.539473684
+            ]
+          },
+          {
+            "case": "Warm mapped stack position",
+            "iterations": 62558,
+            "samples": [
+              161.40488826369332,
+              163.67877809392888,
+              157.57377154001202,
+              163.17323124140867,
+              170.70891013139834,
+              163.6994309280975,
+              167.1395504971405,
+              159.81169474727366,
+              156.6592921768619,
+              160.49573196073896,
+              160.35584577512168,
+              161.45351513795117
+            ]
+          }
+        ],
+        "checksum": 8096
+      },
+      "upstream": {
+        "pid": 74134,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Recast print and map",
+            "iterations": 50,
+            "samples": [
+              149859.16000000032,
+              114789.16000000027,
+              141014.16000000027,
+              144527.49999999983,
+              167467.5000000002,
+              97718.34000000013,
+              153208.3399999999,
+              139448.34000000014,
+              216648.3400000004,
+              130049.99999999996,
+              97779.18,
+              161907.4999999998
+            ]
+          },
+          {
+            "case": "Recast map composition",
+            "iterations": 20,
+            "samples": [
+              598035.4499999976,
+              549637.5,
+              535691.6500000011,
+              549658.3499999986,
+              471645.85000000446,
+              591402.0499999992,
+              590647.8999999991,
+              495039.6000000012,
+              575656.2499999973,
+              548493.7500000001,
+              571747.9500000024,
+              475193.7499999997
+            ]
+          },
+          {
+            "case": "First mapped stack position",
+            "iterations": 76,
+            "samples": [
+              136451.21052631663,
+              126589.92105263087,
+              132506.57894736892,
+              131310.30263157957,
+              127546.05263158008,
+              136191.3289473687,
+              131870.61842105372,
+              132220.39473684115,
+              132069.61842105238,
+              128290.57894736862,
+              133205.59210526248,
+              127557.01315789511
+            ]
+          },
+          {
+            "case": "Warm mapped stack position",
+            "iterations": 62558,
+            "samples": [
+              157.44122254547923,
+              159.65783752677567,
+              159.96420921384708,
+              159.3274721058862,
+              168.99050481153765,
+              159.84166693308407,
+              158.24514850218978,
+              161.5627417756337,
+              161.21504843505383,
+              168.2538604175324,
+              160.54701237251822,
+              159.4686850602642
+            ]
+          }
+        ],
+        "checksum": 6856
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Recast print and map",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 135564.42307692318,
+          "vpmNs": 130496.47692307687,
+          "changePct": -3.7384042500373527
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 140184.39552238781,
+          "vpmNs": 126736.63432835863,
+          "changePct": -9.592908785544207
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 143125.30281690156,
+          "vpmNs": 123441.9014084507,
+          "changePct": -13.75256577352475
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 136347.31578947394,
+          "vpmNs": 121562.77631578928,
+          "changePct": -10.843293385043696
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 146406.58870967716,
+          "vpmNs": 131682.12096774176,
+          "changePct": -10.057243920308723
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 142770.83000000005,
+          "vpmNs": 139865.82999999996,
+          "changePct": -2.034729363133969
+        }
+      ]
+    },
+    {
+      "case": "Recast map composition",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 538183.3250000027,
+          "vpmNs": 145184.37500000233,
+          "changePct": -73.02324909453455
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 524682.6029411777,
+          "vpmNs": 145689.3382352935,
+          "changePct": -72.23286279769661
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 507092.583333332,
+          "vpmNs": 151400.47222222266,
+          "changePct": -70.14342603336773
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 526711.5859375,
+          "vpmNs": 148158.8515625001,
+          "changePct": -71.87097160606588
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 570217.5833333298,
+          "vpmNs": 521203.6944444473,
+          "changePct": -8.595646700749072
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 549647.9249999993,
+          "vpmNs": 542723.9749999985,
+          "changePct": -1.2597063838639788
+        }
+      ]
+    },
+    {
+      "case": "First mapped stack position",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 132796.16891891943,
+          "vpmNs": 27826.290540540533,
+          "changePct": -79.04586347100852
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 130949.91891891867,
+          "vpmNs": 15251.689189189183,
+          "changePct": -88.35303655389608
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 147580.79729729713,
+          "vpmNs": 14633.445945945963,
+          "changePct": -90.08445121998676
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 134233.40799396677,
+          "vpmNs": 15238.311463046768,
+          "changePct": -88.64789943816992
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 132054.08510638325,
+          "vpmNs": 131215.42553191487,
+          "changePct": -0.6350879443015822
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 131970.11842105305,
+          "vpmNs": 131743.96710526315,
+          "changePct": -0.17136554736456588
+        }
+      ]
+    },
+    {
+      "case": "Warm mapped stack position",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 158.68073258555916,
+          "vpmNs": 32.49075903384167,
+          "changePct": -79.52444603422602
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 161.53650319590497,
+          "vpmNs": 33.106000520838656,
+          "changePct": -79.50556074580305
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 161.96563481239605,
+          "vpmNs": 32.2242935075642,
+          "changePct": -80.10424029462212
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 159.83932775018496,
+          "vpmNs": 32.7270420881902,
+          "changePct": -79.5250377057768
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 159.3690229518646,
+          "vpmNs": 159.26675167357325,
+          "changePct": -0.06417262049867034
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 159.90293807346558,
+          "vpmNs": 161.42920170082226,
+          "changePct": 0.954493798391276
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Recast print and map",
+      "upstream_ns": 138266,
+      "vpm_ns": 125089,
+      "change_pct": -10.2,
+      "upstream_first_pct": -8.7,
+      "vpm_first_pct": -10.2,
+      "process_range_pct": "-3.7, -9.6, -13.8, -10.8",
+      "control_max_abs_pct": 10.1,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Recast map composition",
+      "upstream_ns": 525697,
+      "vpm_ns": 146924,
+      "change_pct": -72.1,
+      "upstream_first_pct": -71.6,
+      "vpm_first_pct": -72.1,
+      "process_range_pct": "-73.0, -72.2, -70.1, -71.9",
+      "control_max_abs_pct": 8.6,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "First mapped stack position",
+      "upstream_ns": 133515,
+      "vpm_ns": 15245,
+      "change_pct": -88.5,
+      "upstream_first_pct": -84.6,
+      "vpm_first_pct": -88.5,
+      "process_range_pct": "-79.0, -88.4, -90.1, -88.6",
+      "control_max_abs_pct": 0.6,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Warm mapped stack position",
+      "upstream_ns": 161,
+      "vpm_ns": 33,
+      "change_pct": -79.5,
+      "upstream_first_pct": -79.8,
+      "vpm_first_pct": -79.5,
+      "process_range_pct": "-79.5, -79.5, -80.1, -79.5",
+      "control_max_abs_pct": 1,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

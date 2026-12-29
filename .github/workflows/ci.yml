@@ -1434,6 +1434,12 @@ jobs:
           node --test packages/vfind-cache-dir/test/cache.test.cjs
           node scripts/pirates-conformance/cache.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vfind-cache-dir scripts/pirates-conformance/cache.cjs
+      - name: Recast source maps on node
+        run: |
+          npm --prefix scripts/pirates-conformance/recast ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vsource-map/test/map.test.cjs
+          node scripts/pirates-conformance/map.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vsource-map scripts/pirates-conformance/map.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3428,6 +3434,11 @@ jobs:
         run: |
           bun test packages/vfind-cache-dir/test/cache.test.cjs
           bun scripts/pirates-conformance/cache.cjs
+      - name: Recast source maps on bun
+        run: |
+          npm --prefix scripts/pirates-conformance/recast ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vsource-map/test/map.test.cjs
+          bun scripts/pirates-conformance/map.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -4312,6 +4323,8 @@ jobs:
         run: node --test packages/vpkg-dir/test/pkg.test.cjs
       - name: Windows Babel cache discovery
         run: node --test packages/vfind-cache-dir/test/cache.test.cjs
+      - name: Windows Recast source maps
+        run: node --test packages/vsource-map/test/map.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund
