@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "detect-libc",
+    "version": "2.1.2",
+    "npmIntegrity": "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==",
+    "repository": "https://github.com/lovell/detect-libc",
+    "checked": "2026-12-29"
+  },
+  "caller": {
+    "revision": "56c1239fe7b2ed1daf5949b980e094141e199be9",
+    "scope": "Linux native module selection by Lightning CSS 1.33.0 and the optional Parcel watcher 2.6.0."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Linux C library detection for native build tools. See README for limits."
+  },
+  "changes": [
+    "Identify the active Linux loader before considering system tools.",
+    "Keep file reads bounded and avoid shell execution for binding selection."
+  ],
+  "references": [
+    "https://github.com/lovell/detect-libc",
+    "https://gabi.xinuos.com/elf/02-eheader.html",
+    "https://gabi.xinuos.com/elf/07-pheader.html"
+  ]
+}

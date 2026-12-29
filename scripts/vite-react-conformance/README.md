@@ -36,3 +36,28 @@ three filters and four URL variants against 2,518 application sources.
 All 30,216 decisions matched on both runtimes. The
 [benchmarks](../../packages/vrolldown-pluginutils/bench/results) isolate filter
 construction and evaluation from the compiler.
+
+## Libc
+
+Install the main fixture above and run the additional native checks from the workspace root.
+
+```sh
+npm --prefix scripts/vite-react-conformance/native ci --ignore-scripts
+node scripts/vite-react-conformance/libc.cjs
+bun scripts/vite-react-conformance/libc.cjs
+```
+
+The harness intercepts the native package requested by the unchanged Lightning CSS
+1.33.0 and @parcel/watcher 2.6.0 entry points. Twelve simulated Linux cases
+cover x64, arm64 and arm with glibc and musl. An additional ARM fixture removes
+both fallback sources to check direct 32-bit interpreter detection.
+
+On the host, the harness installs each caller beside the candidate detector,
+checks native CSS output and source maps, and checks that the watcher reports
+a new stylesheet using its brute-force snapshot backend. This exercises native
+binding loading and filesystem snapshots. It does not time live event delivery.
+
+The [benchmarks](../../packages/vdetect-libc/bench/results) measure the first
+family lookup with an in-memory Linux file and a fresh detector, holding compiled
+code and helper modules constant. Other cases measure reuse and host lookups.
+They exclude disk latency, native compilation and overall build time.

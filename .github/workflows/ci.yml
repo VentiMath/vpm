@@ -1624,6 +1624,12 @@ jobs:
           node --test packages/vrolldown-pluginutils/test/filters.test.cjs
           node scripts/vite-react-conformance/filters.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vrolldown-pluginutils scripts/vite-react-conformance/filters.cjs vvitejs-plugin-react
+      - name: Linux C library detection on node
+        run: |
+          npm --prefix scripts/vite-react-conformance/native ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vdetect-libc/test/libc.test.cjs
+          node scripts/vite-react-conformance/libc.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vdetect-libc scripts/vite-react-conformance/libc.cjs
       - name: Worker ignore rules on node
         run: |
           node scripts/pirates-conformance/ignore.cjs
@@ -3775,6 +3781,11 @@ jobs:
         run: |
           bun test packages/vrolldown-pluginutils/test/filters.test.cjs
           bun scripts/vite-react-conformance/filters.cjs
+      - name: Linux C library detection on bun
+        run: |
+          npm --prefix scripts/vite-react-conformance/native ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vdetect-libc/test/libc.test.cjs
+          bun scripts/vite-react-conformance/libc.cjs
       - name: Worker ignore rules on bun
         run: |
           bun scripts/pirates-conformance/ignore.cjs
@@ -4732,6 +4743,8 @@ jobs:
         run: node --test packages/vrxjs/test/streams.test.cjs
       - name: Windows Rolldown hook filters
         run: node --test packages/vrolldown-pluginutils/test/filters.test.cjs
+      - name: Windows Linux C library detection
+        run: node --test packages/vdetect-libc/test/libc.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund
