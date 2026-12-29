@@ -10,7 +10,7 @@ const { rebind } = require("../native-run-conformance/fixture.cjs");
 const local = createRequire(
   path.join(__dirname, "worker-control/package.json"),
 );
-async function batch(fs, async, { download, atomic } = {}) {
+async function batch(fs, async, { download, atomic, matcher } = {}) {
   const directory = native.mkdtempSync(
     path.join(require("node:os").tmpdir(), "vpm-codemod-"),
   );
@@ -39,6 +39,8 @@ async function batch(fs, async, { download, atomic } = {}) {
             : "const before: number = " + i + ";\n",
       );
     native.writeFileSync(path.join(sub, "avoid.txt"), "before");
+    const excluded = path.join(sub, "omit.ts");
+    if (matcher) native.writeFileSync(excluded, "const before = 3;");
     const counts = {};
     const watch = (api, key) =>
       function (...args) {
@@ -63,6 +65,11 @@ async function batch(fs, async, { download, atomic } = {}) {
       { filename: file },
     )(load, worker.exports, worker, file, path.dirname(file));
     const overrides = {};
+    if (matcher)
+      overrides["./ignoreFiles"] = rebind(
+        local.resolve("jscodeshift/src/ignoreFiles.js"),
+        { micromatch: matcher },
+      );
     let input = transform;
     if (download) {
       input = "https://example.invalid/convert.cjs";
@@ -89,6 +96,7 @@ async function batch(fs, async, { download, atomic } = {}) {
       ...overrides,
     });
     const result = await runner.run(input, [root], {
+      ...(matcher ? { ignorePattern: ["**/omit*.ts", "**/*.js"] } : {}),
       extensions: "ts",
       parser: "ts",
       runInBand: true,
@@ -107,7 +115,7 @@ async function batch(fs, async, { download, atomic } = {}) {
       ...(download ? {} : { existsSync: 1 }),
       lstat: 1,
       readdir: 2,
-      stat: 26,
+      stat: matcher ? 27 : 26,
       each: 1,
       readFile: 24,
     });
@@ -124,6 +132,8 @@ async function batch(fs, async, { download, atomic } = {}) {
       native.readFileSync(path.join(sub, "avoid.txt"), "utf8"),
       "before",
     );
+    if (matcher)
+      assert.equal(native.readFileSync(excluded, "utf8"), "const before = 3;");
     return { counts, summary };
   } finally {
     native.rmSync(directory, { recursive: true, force: true });

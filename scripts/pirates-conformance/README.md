@@ -123,3 +123,14 @@ For each plugin version (7.29.7 and 7.29.17), compare 162 ASTs or parser diagnos
 After the same control installs, run `node strip.cjs` and `bun strip.cjs`. Each runtime checks 336 emitted code or diagnostic comparisons per plugin version, including directive modes, typed imports and exports, classes, casts, optional calls, JSX and malformed syntax. A separate execution check passes a nested cast through the actual preset and verifies a single side effect. Directive-like words and email addresses are intentional differences.
 
 The worker comparison loads JavaScript with Flow annotations, TypeScript and TSX transforms using jscodeshift's own worker, first with the VPM register and plugin set, then with the upstream set. Both must produce the same TSX rewrite. Benchmarks measure Babel compilation of typed and untyped transform modules independently of worker startup.
+
+## Worker ignore rules
+
+The frontend lock reaches micromatch 4.0.8 through jscodeshift 17.3.0. Its file filter only needs `isMatch(path, patterns, { dot: true })`. Substituting [vpicomatch](../../packages/vpicomatch) at that boundary drops the need to port micromatch, braces and fill-range for this caller. The upstream CLI still installs them. No package alias or global override is needed for this experiment.
+
+With `worker-control` installed, run `node ignore.cjs` and `bun ignore.cjs` here. The fixture exercises the original ignore-file reader, additional rules and actual runner. Both runs skip a matching TypeScript file, read 24 selected inputs and rewrite 22. Of 72,828 generated decisions, 72,776 match. The other 52 illustrate two differences outside the observed rules.
+
+- `**/app{1..10}.tsx` matches a numeric range in VPM. The control misses 39 paths containing 3, 4 or 10 in that position.
+- `!(foo).js` excludes the exact stem in VPM. The control also excludes 13 paths named `foo.test.js`.
+
+For an optional local comparison run `node ignore.cjs --audit /path/to/checkout HEAD`. It reports counts only. Against 4,364 tracked application paths, both relative and absolute, the 51 individual rules produced 43,654 positive matches in 445,128 decisions with zero differences. Both filters ignored **every** input when given the entire list. The separate rule checks prevent that broad match from masking discrepancies. This measures jscodeshift's glob semantics only. It does not test Git's own ignore semantics or imply the app runs a codemod across all those files.

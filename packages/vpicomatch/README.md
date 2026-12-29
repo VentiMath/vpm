@@ -32,3 +32,7 @@ this scope. The package is unpublished.
 
 [Comparisons](../../scripts/vite-files-conformance#path-filters) ·
 [Measurements](bench/results) · [Provenance](PROVENANCE.json)
+
+### jscodeshift
+
+The [worker ignore checks](../../scripts/pirates-conformance#worker-ignore-rules) exercise `isMatch` with dotfiles and lists through jscodeshift 17.3.0. This covers the observed ignore rules. Multi-digit brace ranges and some negated groups differ from micromatch 4.0.8, so avoid a general registry override.
