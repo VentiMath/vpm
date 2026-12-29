@@ -231,6 +231,22 @@
         "vbabel-plugin-transform-typescript": "7.29.7",
       },
     },
+    "packages/vbabel-register": {
+      "name": "vbabel-register",
+      "version": "7.29.7",
+      "dependencies": {
+        "vclone-deep": "4.0.1",
+        "vfind-cache-dir": "2.1.0",
+        "vpirates": "4.0.7",
+        "vsource-map-support": "0.5.21",
+      },
+      "peerDependencies": {
+        "@babel/core": "^7.0.0-0",
+      },
+      "optionalPeers": [
+        "@babel/core",
+      ],
+    },
     "packages/vbabel-runtime": {
       "name": "vbabel-runtime",
       "version": "8.1.8",
@@ -3238,6 +3254,8 @@
     "vbabel-plugin-transform-typescript": ["vbabel-plugin-transform-typescript@workspace:packages/vbabel-plugin-transform-typescript"],
 
     "vbabel-preset-typescript": ["vbabel-preset-typescript@workspace:packages/vbabel-preset-typescript"],
+
+    "vbabel-register": ["vbabel-register@workspace:packages/vbabel-register"],
 
     "vbabel-runtime": ["vbabel-runtime@workspace:packages/vbabel-runtime"],
 

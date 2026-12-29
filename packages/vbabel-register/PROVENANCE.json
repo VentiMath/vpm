@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@babel/register",
+    "version": "7.29.7",
+    "npmIntegrity": "sha512-AMGJoWuES861riy6pcB0fphE1YXybtQnBYQMuIyPv6mKLiosfa79BKTnAOyx215c/3RJPJpdQwoHZ3earVH7AA==",
+    "repository": "https://github.com/babel/babel/tree/main/packages/babel-register",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "The Astryx CLI installs jscodeshift 17.3.0. The worker registers TypeScript, TSX and CommonJS transforms with external config files disabled."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Synchronous CommonJS transforms for Babel 7 tooling. See README for limits."
+  },
+  "changes": [
+    "Use the VPM module hooks, deep option copies, cache location and source map packages.",
+    "Validate source contents on cache hits and create cache directories with the native filesystem."
+  ],
+  "references": [
+    "https://github.com/babel/babel/tree/main/packages/babel-register"
+  ]
+}

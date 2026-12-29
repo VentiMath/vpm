@@ -1450,6 +1450,12 @@ jobs:
           node --test packages/vjson5/test/json.test.cjs
           node scripts/pirates-conformance/json.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vjson5 scripts/pirates-conformance/json.cjs
+      - name: Babel CommonJS registration on node
+        run: |
+          npm --prefix scripts/pirates-conformance/worker-control ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vbabel-register/test/hook.test.cjs
+          node scripts/pirates-conformance/hook.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbabel-register scripts/pirates-conformance/hook.cjs vbabel-preset-typescript vbabel-plugin-transform-class-properties vbabel-plugin-transform-private-methods vbabel-plugin-transform-modules-commonjs vbabel-plugin-transform-optional-chaining vbabel-plugin-transform-nullish-coalescing-operator
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3457,6 +3463,11 @@ jobs:
         run: |
           bun test packages/vjson5/test/json.test.cjs
           bun scripts/pirates-conformance/json.cjs
+      - name: Babel CommonJS registration on bun
+        run: |
+          npm --prefix scripts/pirates-conformance/worker-control ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vbabel-register/test/hook.test.cjs
+          bun scripts/pirates-conformance/hook.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -4347,6 +4358,8 @@ jobs:
         run: node --test packages/vsource-map-support/test/support.test.cjs
       - name: Windows JSON5 configuration
         run: node --test packages/vjson5/test/json.test.cjs
+      - name: Windows Babel CommonJS registration
+        run: node --test packages/vbabel-register/test/hook.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

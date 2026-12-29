@@ -193,3 +193,46 @@ test("preserve accessor and read-only loader descriptors", () =>
       assert.deepEqual(desc(suffix), before);
     }
   }));
+
+test("only a single JavaScript emitter can skip a redundant Node TypeScript pass", () => {
+  let hint;
+  withLoader(
+    () => {
+      const run = (format) => {
+        hint = format;
+        return table[suffix](
+          { _compile: (code, file, kind) => kind },
+          "app" + suffix,
+        );
+      };
+      const remove = attach((s) => s + "!", { output: "javascript" });
+      try {
+        assert.equal(run("typescript"), undefined);
+        assert.equal(run("module-typescript"), "module");
+        assert.equal(run("commonjs-typescript"), "commonjs");
+        assert.equal(run("custom"), "custom");
+        const second = attach((s) => s + "?");
+        try {
+          assert.equal(run("typescript"), "typescript");
+        } finally {
+          second();
+        }
+      } finally {
+        remove();
+      }
+      const pass = attach((s) => s, { output: "javascript" });
+      try {
+        assert.equal(run("typescript"), "typescript");
+      } finally {
+        pass();
+      }
+      const standard = attach((s) => s + "!");
+      try {
+        assert.equal(run("typescript"), "typescript");
+      } finally {
+        standard();
+      }
+    },
+    (m, f) => m._compile("source", f, hint),
+  );
+});

@@ -75,3 +75,13 @@ A separate regression queries a filename before a map exists, supplies a map, th
 With the locked controls installed in this directory, run `node scripts/pirates-conformance/json.cjs` and repeat with Bun. The checks compare [vjson5](../../packages/vjson5) with JSON5 2.2.3 on 576 combinations of keys, values and separators. Babel Core 7.29.0's real configuration reader also loads 13 temporary files with each parser. The checks cover valid options, schema removal, invalid syntax, missing content and rejected top-level values.
 
 The [benchmarks](../../packages/vjson5/bench/results) time parsing a commented configuration, strict JSON options and 64 overrides. These measure a parser available to the build tools. The jscodeshift worker disables external configuration.
+
+## babel-register
+
+Install the locked controls in this directory and in worker-control. Run `node scripts/pirates-conformance/hook.cjs` and repeat with Bun. The worker fixture pins jscodeshift 17.3.0 and its direct dependencies to the application lockfile. Its CommonJS modules run in temporary projects with a separate process and cache per scenario.
+
+The unmodified worker rewrites a TSX file with JavaScript, TypeScript and TSX transforms. First replace only @babel/register 7.29.7 with [vbabel-register](../../packages/vbabel-register), then replace all five transform plugins and the TypeScript preset with VPM packages too. The JS transform keeps the Flow preset. Bun preprocesses the control's TSX module, so the common comparison uses JavaScript-compatible syntax there. The VPM combination also runs a typed TSX module.
+
+The tests check ignored paths, replacement and removal, recovery after a syntax error, cached stack locations, both opt-outs, corrupt cache recovery and cross-process reuse. When an edit preserves the timestamp, the control serves stale code. VPM compares compiler input and returns the updated result. VPM also isolates registered plugin options from later caller mutations.
+
+The [benchmarks](../../packages/vbabel-register/bench/results) use the same Babel Core peer, TypeScript preset and plugins on both sides. They measure registration, actual TypeScript loads with and without the transform cache, and ignored files. The runtime module cache is cleared for each timed load. A visitor counter checks when compilation runs. The Astryx CLI calls jscodeshift's parser API directly. The optional worker is a separate supported path and these measurements do not represent application startup.

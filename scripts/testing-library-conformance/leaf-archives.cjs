@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vbabel-register": ["vclone-deep", "vfind-cache-dir", "vpirates", "vsource-map-support"],
     "vsource-map-support": ["vsource-map"],
     "vsource-map": ["vsource-map-js"],
     "vfind-cache-dir": ["vpkg-dir"],
@@ -179,7 +180,7 @@ try {
       ).sort(),
     );
     const expected =
-      entry === "vtesting-library-react"
+      entry === "vbabel-register" ? { "@babel/core": "^7.0.0-0" } : entry === "vtesting-library-react"
         ? { react: "^19.3.0", "react-dom": "^19.3.0" }
         : {};
     for (const dep of edges[entry] ?? []) {

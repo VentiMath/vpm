@@ -23,29 +23,29 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-28T22:33:13.453Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T01:43:50.740Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Register and revert eight extensions | 700 | 1565 | 125.7% | 128.3% | 119.7% | 3.6% | higher time in every pair, beyond control spread |
-| Single register hook | 452 | 122 | -72.9% | -72.9% | -72.9% | 0.2% | lower time in every pair, beyond control spread |
-| Stacked hooks | 1411 | 618 | -55.9% | -55.6% | -56.2% | 2.5% | lower time in every pair, beyond control spread |
-| Ignore dependencies | 790 | 655 | -17% | -17% | -16.8% | 0.9% | lower time in every pair, beyond control spread |
+| Register and revert eight extensions | 769 | 1682 | 118.9% | 118.9% | 74.3% | 2.6% | higher time in every pair, beyond control spread |
+| Single register hook | 480 | 133 | -72.4% | -73% | -71.8% | 3.2% | lower time in every pair, beyond control spread |
+| Stacked hooks | 1498 | 652 | -56% | -56.6% | -55.4% | 3.5% | lower time in every pair, beyond control spread |
+| Ignore dependencies | 856 | 685 | -18.2% | -20.2% | -11.1% | 1.9% | lower time in every pair, beyond control spread |
 
 ## Bun 1.4.4
 
-Recorded 2026-12-28T22:33:29.436Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T01:44:06.740Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Register and revert eight extensions | 7685 | 6616 | -14.5% | -13.5% | -16% | 2.8% | lower time in every pair, beyond control spread |
-| Single register hook | 271 | 133 | -50.8% | -50.1% | -51.6% | 4.5% | lower time in every pair, beyond control spread |
-| Stacked hooks | 793 | 336 | -57.6% | -58.4% | -57% | 2% | lower time in every pair, beyond control spread |
-| Ignore dependencies | 366 | 290 | -21.5% | -21.5% | -20.2% | 2.2% | lower time in every pair, beyond control spread |
+| Register and revert eight extensions | 7884 | 6873 | -13.6% | -13.6% | -13.1% | 0.6% | lower time in every pair, beyond control spread |
+| Single register hook | 274 | 143 | -47.8% | -48.1% | -47.6% | 1.6% | lower time in every pair, beyond control spread |
+| Stacked hooks | 820 | 351 | -57.1% | -57.5% | -56.6% | 3.2% | lower time in every pair, beyond control spread |
+| Ignore dependencies | 370 | 297 | -19.8% | -19.8% | -19.8% | 2.9% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

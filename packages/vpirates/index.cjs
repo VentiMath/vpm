@@ -51,6 +51,7 @@ function intercept(mod, filename, previous, receiver, selected) {
   function compileOnce(source, ...args) {
     // Restore before invoking user code, including a nested require or throw.
     restore();
+    const input = source;
     for (let i = selected.length - 1; i >= 0; --i) {
       const transform = selected[i].hook;
       source = transform(source, filename);
@@ -58,6 +59,14 @@ function intercept(mod, filename, previous, receiver, selected) {
         throw new TypeError(
           "The hook for " + filename + " must return a string",
         );
+    }
+    // Node passes a format hint to _compile. When the only hook has
+    // emitted JS, keep the original module kind without stripping types
+    // again. Ignored files and mixed hook chains keep their native hint.
+    if (selected.length === 1 && selected[0].javascript && source !== input) {
+      if (args[1] === "typescript") args[1] = undefined;
+      else if (args[1] === "commonjs-typescript") args[1] = "commonjs";
+      else if (args[1] === "module-typescript") args[1] = "module";
     }
     return compile.call(this, source, ...args);
   }
@@ -146,7 +155,12 @@ function addHook(hook, options = {}) {
       throw new TypeError("Invalid extension: " + String(key));
   }
   const groups = [];
-  const entry = { hook, matcher, ignore: ignoreNodeModules !== false };
+  const entry = {
+    hook,
+    matcher,
+    ignore: ignoreNodeModules !== false,
+    javascript: options.output === "javascript",
+  };
   try {
     for (const key of unique)
       groups.push(attach(Module._extensions, key, entry));

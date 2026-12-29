@@ -9,6 +9,8 @@ export interface Options {
   ext?: Extensions;
   ignoreNodeModules?: boolean;
   matcher?: Matcher | null;
+  /** A changed result is already JavaScript, even for TypeScript inputs. */
+  output?: "javascript";
 }
 export function addHook(hook: Hook, options?: Options): RevertFunction;
 declare const hooks: { addHook: typeof addHook };
