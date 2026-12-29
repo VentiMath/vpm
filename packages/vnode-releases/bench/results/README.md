@@ -23,29 +23,29 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-29T06:27:25.755Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T06:38:51.495Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Decode both JSON tables and collect Node versions | 106471 | 41080 | -61.4% | -61.4% | -61.4% | 0.2% | lower time in every pair, beyond control spread |
-| Resolve the production browser query | 124430 | 131244 | 6.8% | 6.5% | 6.8% | 10.6% | unestablished at this precision |
-| Resolve the development browser query | 33486 | 34773 | 3.4% | 3.3% | 4.2% | 3.1% | unestablished at this precision |
-| Select the last three major Node lines | 98223 | 100487 | 2.3% | -0.4% | 4.6% | 2.1% | unestablished at this precision |
+| Decode both JSON tables and collect Node versions | 134754 | 50770 | -61.8% | -62.1% | -61.8% | 5.7% | lower time in every pair, beyond control spread |
+| Resolve the production browser query | 90307 | 92609 | -0.7% | 1% | -0.7% | 0.4% | unestablished at this precision |
+| Resolve the development browser query | 33784 | 33584 | -2.6% | 0.2% | -2.7% | 1.9% | unestablished at this precision |
+| Select the last three major Node lines | 103031 | 101651 | 0.7% | -2.7% | 3.6% | 5.4% | unestablished at this precision |
 
 ## Bun 1.4.4
 
-Recorded 2026-12-29T06:27:42.307Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T06:39:08.542Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Decode both JSON tables and collect Node versions | 77002 | 30482 | -60.3% | -61% | -60.3% | 0.7% | lower time in every pair, beyond control spread |
-| Resolve the production browser query | 81979 | 83813 | 1.3% | -1% | 3.6% | 4.1% | unestablished at this precision |
-| Resolve the development browser query | 27926 | 27112 | -2.6% | -3.1% | -1.3% | 4.6% | unestablished at this precision |
-| Select the last three major Node lines | 77254 | 77602 | 0.6% | -0.7% | 2.5% | 3.9% | unestablished at this precision |
+| Decode both JSON tables and collect Node versions | 96950 | 40473 | -58.1% | -57.5% | -59.1% | 12.8% | lower time in every pair, beyond control spread |
+| Resolve the production browser query | 71975 | 71810 | 0.3% | -0.4% | 0.3% | 12.1% | unestablished at this precision |
+| Resolve the development browser query | 24974 | 24914 | -1% | -3.2% | 0.4% | 17.3% | unestablished at this precision |
+| Select the last three major Node lines | 72224 | 73795 | 0.5% | -2.3% | 3.9% | 30.3% | unestablished at this precision |
 
 ## Reproduce
 

@@ -1,14 +1,14 @@
 {
   "upstream": {
     "name": "node-releases",
-    "version": "2.0.36",
-    "npmIntegrity": "sha512-TdC8FSgHz8Mwtw9g5L4gR/Sh9XhSP/0DEkQxfEFXOpiul5IiHgHan2VhYYb6agDSfp4KuvltmGApc8HMgUrIkA==",
+    "version": "2.0.71",
+    "npmIntegrity": "sha512-cStaBkGexA4a3nKGgUOEwSMTmRkRtj6KQGFAPpa/erYWTA72Hkc63mAP1pAC+TA96cdXdGbX5mKDojzdqRR1Kg==",
     "repository": "https://github.com/chicoxyzzy/node-releases",
     "checked": "2026-12-28"
   },
   "caller": {
     "revision": "cb35a83a0770303447747df3515e73125b24e953",
-    "scope": "Browserslist 4.28.1 in the Babel compilation target graph, with development and production browser queries."
+    "scope": "Browserslist 4.30.0 with production and development browser queries. The installed 4.28.1 graph is a migration check."
   },
   "implementation": {
     "kind": "independent implementation",
@@ -18,7 +18,8 @@
   },
   "changes": [
     "Keep only the fields read by Browserslist in the two JSON paths.",
-    "Reject unordered or duplicate releases and invalid maintenance dates at generation time."
+    "Reject unordered or duplicate releases and invalid maintenance dates at generation time.",
+    "Exclude prerelease targets at generation time, including for callers that do not yet filter them."
   ],
   "references": [
     "https://github.com/chicoxyzzy/node-releases",

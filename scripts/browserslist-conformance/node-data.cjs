@@ -1,5 +1,6 @@
 "use strict";
 const fs = require("node:fs");
+const { source } = require("./graph.cjs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
 const history = "data/processed/envs.json";
@@ -12,9 +13,16 @@ function date(value) {
 }
 function project(rows, windows) {
   let previous;
-  const releases = rows.map(({ name, version }) => {
+  const releases = [];
+  for (const { name, version } of rows) {
     assert.equal(name, "nodejs");
-    assert.match(version, /^\d+\.\d+\.\d+$/);
+    assert.match(
+      version,
+      /^\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/,
+    );
+    // Browserslist 4.30 filters these before target selection. Do it once
+    // here so earlier callers also see only released versions.
+    if (version.includes("-")) continue;
     const parts = version.split(".").map(Number);
     if (previous) {
       const first = parts.findIndex((value, i) => value !== previous[i]);
@@ -24,8 +32,8 @@ function project(rows, windows) {
       );
     }
     previous = parts;
-    return { version };
-  });
+    releases.push({ version });
+  }
   const dates = Object.entries(windows).map(([key, { start, end }]) => {
     assert.match(key, /^v\d+(?:\.\d+)?$/);
     assert.ok(date(start) < date(end), "invalid window for " + key);
@@ -36,8 +44,8 @@ function project(rows, windows) {
 }
 function generate() {
   return project(
-    require("node-releases/" + history),
-    require("node-releases/" + schedule),
+    source("node-releases/" + history),
+    source("node-releases/" + schedule),
   );
 }
 if (require.main === module) {

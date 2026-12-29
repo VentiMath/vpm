@@ -49,7 +49,7 @@ for (const names of [
   ["electron-to-chromium"],
   ["electron-to-chromium", "node-releases"],
 ]) {
-  const upstream = current(...names.slice(1));
+  const upstream = current();
   const candidate = current(...names);
   assert.deepEqual(candidate.nodeVersions, upstream.nodeVersions);
   check(graph(), graph(...names), application);

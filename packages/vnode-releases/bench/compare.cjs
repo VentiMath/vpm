@@ -11,8 +11,10 @@ const { history, schedule } = require(
 );
 const upstream = "node-releases",
   vpm = "vnode-releases";
-const baseline = path.join(root, controls, "node_modules", upstream);
-const expected = require(path.join(baseline, history)).map((r) => r.version);
+const baseline = path.join(root, controls, "current/node_modules", upstream);
+const expected = require(path.join(baseline, history))
+  .filter((r) => !r.version.includes("-"))
+  .map((r) => r.version);
 const cases = [
   {
     name: "Decode both JSON tables and collect Node versions",
@@ -21,7 +23,9 @@ const cases = [
       const records = fs.readFileSync(path.join(base, history), "utf8");
       const windows = fs.readFileSync(path.join(base, schedule), "utf8");
       return () => [
-        JSON.parse(records).map((r) => r.version),
+        JSON.parse(records)
+          .filter((r) => !r.version.includes("-"))
+          .map((r) => r.version),
         JSON.parse(windows),
       ];
     },
@@ -46,9 +50,12 @@ require("../../../scripts/bench-process.cjs")
       "PROVENANCE.json",
       history,
       schedule,
-      ...["measure.cjs", "graph.cjs", "node-data.cjs", "package-lock.json"].map(
-        (s) => controls + s,
-      ),
+      ...[
+        "measure.cjs",
+        "graph.cjs",
+        "node-data.cjs",
+        "current/package-lock.json",
+      ].map((s) => controls + s),
     ],
   })
   .catch((e) => {

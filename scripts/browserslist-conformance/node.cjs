@@ -1,13 +1,27 @@
 "use strict";
-const { folder, graph, application, check, unknown } = require("./graph.cjs");
+const {
+  folder,
+  graph,
+  current,
+  source,
+  application,
+  check,
+  unknown,
+} = require("./graph.cjs");
 const { generate, project, history, schedule } = require("./node-data.cjs");
 const assert = require("node:assert/strict"),
   fs = require("node:fs"),
   path = require("node:path");
 const base = folder("vnode-releases");
 const { releases, schedule: dates } = require(base);
-const rows = require("node-releases/" + history);
-const windows = require("node-releases/" + schedule);
+const raw = source("node-releases/" + history);
+const rows = raw.filter((r) => !r.version.includes("-"));
+assert.ok(raw.length > rows.length);
+assert.equal(
+  source("node-releases/package.json").version,
+  require(base + "/package.json").version,
+);
+const windows = source("node-releases/" + schedule);
 assert.deepEqual(
   releases,
   rows.map((r) => ({ version: r.version })),
@@ -35,8 +49,17 @@ assert.throws(
   () => project(rows, { v24: { start: "2026-02-04", end: "2026-02-04" } }),
   /window/,
 );
-const upstream = graph(),
-  vpm = graph("node-releases");
+assert.throws(() => project([{ name: "nodejs", version: "27.0.0-" }], windows));
+const upstream = current(),
+  vpm = current("node-releases");
+const installed = graph("node-releases");
+check(graph(), installed, application);
+assert.deepEqual(installed.nodeVersions, upstream.nodeVersions);
+check(upstream, installed, [
+  "last 3 node versions",
+  "last 3 node major versions",
+  "maintained node versions",
+]);
 assert.deepEqual(vpm.nodeVersions, upstream.nodeVersions);
 const all = new Set([
   "last 2 node versions",
@@ -53,7 +76,7 @@ for (const { version } of rows) {
   all.add("node " + version);
 }
 const selections = check(upstream, vpm, [...application, ...all]);
-for (const query of ["node 26", "node 777.0.0", "node 24.900"])
+for (const query of ["node 27", "node 777.0.0", "node 24.900"])
   unknown(upstream, vpm, query);
 let boundaries = 0;
 const now = Date.now;
@@ -72,5 +95,5 @@ console.log(
   selections,
   "Node and app queries and",
   boundaries,
-  "maintenance boundaries matched Browserslist 4.28.1",
+  "maintenance boundaries matched Browserslist 4.30.0",
 );
