@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "graceful-fs",
+    "version": "4.2.11",
+    "npmIntegrity": "sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==",
+    "repository": "https://github.com/isaacs/node-graceful-fs",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "jscodeshift 17.3.0 discovers and reads files. enhanced-resolve 5.20.0, fs-extra 9.1.0 and 11.3.4 and jsonfile 6.2.0 use the filesystem adapter."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Callback filesystem adapter with local descriptor retries. See README for limits."
+  },
+  "changes": [
+    "Retry descriptor pressure without changing the native close methods or process state.",
+    "Use one deadline per operation and retain directory order for callers."
+  ],
+  "references": [
+    "https://github.com/isaacs/node-graceful-fs"
+  ]
+}

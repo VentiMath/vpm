@@ -85,3 +85,9 @@ The unmodified worker rewrites a TSX file with JavaScript, TypeScript and TSX tr
 The tests check ignored paths, replacement and removal, recovery after a syntax error, cached stack locations, both opt-outs, corrupt cache recovery and cross-process reuse. When an edit preserves the timestamp, the control serves stale code. VPM compares compiler input and returns the updated result. VPM also isolates registered plugin options from later caller mutations.
 
 The [benchmarks](../../packages/vbabel-register/bench/results) use the same Babel Core peer, TypeScript preset and plugins on both sides. They measure registration, actual TypeScript loads with and without the transform cache, and ignored files. The runtime module cache is cleared for each timed load. A visitor counter checks when compilation runs. The Astryx CLI calls jscodeshift's parser API directly. The optional worker is a separate supported path and these measurements do not represent application startup.
+
+## graceful-fs
+
+Run `node files.cjs` and `bun files.cjs` after installing the locked worker-control, fs-extra-conformance, tailwind-resolve-conformance and testing-library-conformance/leaves fixtures. Compare [vgraceful-fs](../../packages/vgraceful-fs) with graceful-fs 4.2.11 through the unchanged jscodeshift runner and worker, the enhanced-resolve default filesystem, jsonfile and both fs-extra filesystem adapters. The batch checks discovery, filtering, 24 reads, skip and no-change statuses, and 22 atomic rewrites. The Unix Node check temporarily caps a child process at 80 descriptors and releases them through native fs while 24 reads are waiting.
+
+The [benchmarks](../../packages/vgraceful-fs/bench/results) exercise one real worker source read, a directory listing and 24 concurrent reads. They measure ordinary warm filesystem operations. Exhaustion and recovery are correctness checks.

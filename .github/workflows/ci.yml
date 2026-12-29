@@ -1456,6 +1456,11 @@ jobs:
           node --test packages/vbabel-register/test/hook.test.cjs
           node scripts/pirates-conformance/hook.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbabel-register scripts/pirates-conformance/hook.cjs vbabel-preset-typescript vbabel-plugin-transform-class-properties vbabel-plugin-transform-private-methods vbabel-plugin-transform-modules-commonjs vbabel-plugin-transform-optional-chaining vbabel-plugin-transform-nullish-coalescing-operator
+      - name: Worker filesystem on node
+        run: |
+          node --test packages/vgraceful-fs/test/files.test.cjs
+          node scripts/pirates-conformance/files.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vgraceful-fs scripts/pirates-conformance/files.cjs
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3468,6 +3473,10 @@ jobs:
           npm --prefix scripts/pirates-conformance/worker-control ci --ignore-scripts --no-audit --no-fund
           bun test packages/vbabel-register/test/hook.test.cjs
           bun scripts/pirates-conformance/hook.cjs
+      - name: Worker filesystem on bun
+        run: |
+          bun test packages/vgraceful-fs/test/files.test.cjs
+          bun scripts/pirates-conformance/files.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -4360,6 +4369,8 @@ jobs:
         run: node --test packages/vjson5/test/json.test.cjs
       - name: Windows Babel CommonJS registration
         run: node --test packages/vbabel-register/test/hook.test.cjs
+      - name: Windows Worker filesystem
+        run: node --test packages/vgraceful-fs/test/files.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund
