@@ -21,3 +21,9 @@ Run `node electron.cjs` and `bun electron.cjs` to compare the ordered table agai
 Run `node baseline-data.cjs` to regenerate the [thresholds](../../packages/vbaseline-browser-mapping) from the current fixture's public timeline. Each browser keeps only entries where its version, release date or engine changed. Run `node baseline.cjs` and `bun baseline.cjs` for 12 year-end selections, every threshold and the millisecond immediately before it, and real Browserslist queries. The test computes each activation date by adding 30 months to a milestone. The runtime searches in the other direction.
 
 For the date-boundary regression, run `TZ=UTC node --test ../../packages/vbaseline-browser-mapping/test/baseline.test.cjs` and repeat with `TZ=America/Los_Angeles`. The [measurements](../../packages/vbaseline-browser-mapping/bench/results) separate minimum version selection from complete browser queries.
+
+## Can I Use Lite
+
+Run `node usage-data.cjs` to regenerate [global data and decoder dictionaries](../../packages/vcaniuse-lite) from the current fixture. The package stores one offset per browser and omits leading and trailing empty slots on disk. The runtime restores those slots before Browserslist selects versions.
+
+Run `node usage.cjs` and `bun usage.cjs`. Both check the 19 browser tables and feed the decoders 584 feature records and 240 region records from the fixture. The four VPM data packages run together in Browserslist for production and development, with separate cases for previews, release dates, coverage and Baseline. Country and feature queries fail explicitly when the optional files are absent. The [benchmark](../../packages/vcaniuse-lite/bench/results) keeps the other dependencies fixed and measures the global selection work.

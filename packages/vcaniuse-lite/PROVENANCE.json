@@ -1,0 +1,31 @@
+{
+  "upstream": {
+    "name": "caniuse-lite",
+    "version": "1.0.30001835",
+    "npmIntegrity": "sha512-IG9v1v4TDMba/t3JZ1D1z1N+t2WIkFg3OnHbYwKR0tgbFbDK86BjYKUF1tPV4AzSESzvrSEDCPHvNs6oL5oyww==",
+    "repository": "https://github.com/browserslist/caniuse-lite",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Production and development browser queries with Browserslist 4.30.0."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Global browser usage, release dates and version data for Browserslist. See README for limits.",
+    "data": "Adapt the Can I Use dataset by Alexis Deveria and contributors via caniuse-lite, under CC BY 4.0. Regroup releases, dates and usage by browser. See CANIUSE-LICENSE.txt.",
+    "format": "Independently decode feature runs and regional numeric streams using the token format documented in caniuse-lite. The generated dictionaries include the published browser keys, support labels and region version order."
+  },
+  "changes": [
+    "Store global observations without repeating padded version arrays.",
+    "Restore version positions including unreleased slots."
+  ],
+  "references": [
+    "https://github.com/browserslist/caniuse-lite",
+    "https://github.com/browserslist/browserslist",
+    "https://caniuse.com/",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://www.npmjs.com/package/caniuse-lite/v/1.0.30001835"
+  ]
+}
