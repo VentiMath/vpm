@@ -1498,6 +1498,11 @@ jobs:
           node --test packages/vast-types/test/ast.test.cjs
           node scripts/pirates-conformance/ast.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vast-types scripts/pirates-conformance/ast.cjs
+      - name: Codemod source printing on node
+        run: |
+          node --test packages/vrecast/test/recast.test.cjs
+          node scripts/pirates-conformance/recast.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vrecast scripts/pirates-conformance/recast.cjs
       - name: Worker ignore rules on node
         run: |
           node scripts/pirates-conformance/ignore.cjs
@@ -3548,6 +3553,10 @@ jobs:
           npm --prefix scripts/pirates-conformance/ast-control ci --legacy-peer-deps --ignore-scripts --no-audit --no-fund
           bun test packages/vast-types/test/ast.test.cjs
           bun scripts/pirates-conformance/ast.cjs
+      - name: Codemod source printing on bun
+        run: |
+          bun test packages/vrecast/test/recast.test.cjs
+          bun scripts/pirates-conformance/recast.cjs
       - name: Worker ignore rules on bun
         run: |
           bun scripts/pirates-conformance/ignore.cjs
@@ -4459,6 +4468,8 @@ jobs:
         run: node --test packages/vbabel-preset-flow/test/preset.test.cjs
       - name: Windows Recast syntax trees
         run: node --test packages/vast-types/test/ast.test.cjs
+      - name: Windows Codemod source printing
+        run: node --test packages/vrecast/test/recast.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

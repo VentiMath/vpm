@@ -150,3 +150,9 @@ Each comparison loads Recast and jscodeshift in temporary directories and checks
 On Bun the harness runs the installed CLI's 41 codemod test files with both bindings. A temporary module exposes Bun's test API to the Vitest imports. Both runs must pass 491 tests. The package contains no CLI, Recast or jscodeshift sources.
 
 [Benchmarks](../../packages/vast-types/bench/results) measure JSX construction, traversal of a parsed tree and a full TSX parse, edit and print. Installation and setup of the isolated comparison directories happen outside timing.
+
+## Recast
+
+After installing `ast-control` as above, run `node recast.cjs` and `bun recast.cjs`. The Bun check runs the 491 installed Astryx codemod tests with upstream jscodeshift, first on upstream Recast and then on [vrecast](../../packages/vrecast). The second installation excludes Esprima. A temporary test adapter exposes Bun's testing API for Vitest imports.
+
+The harness captures all 345 printed programs and reparses them with the same Babel parser. Compare the resulting trees independently of source locations and formatting. The upstream icon button import migration prints a second semicolon after a client directive. VPM preserves the original, avoiding an extra empty statement. The comparison accounts for just this difference. Separate tests cover line endings, attached comments, aliases, JSX entity escaping and typed names.

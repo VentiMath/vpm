@@ -1,0 +1,1326 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-29T05:30:17.599Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/pirates-conformance/ast-control/package-lock.json": "c1e06434366e15c2251952bb15703c7eb007d24e578469440f5aa3316292750a",
+    "../vast-types/index.cjs": "61e21e62d0b36036b4be4d1d820ee7c98cc4890d6e251991c5c7f32c78ba97bb",
+    "../vast-types/paths.cjs": "bc7ab1174b83fa7fb40c031e3cdf14e924fd0100e711f9ff37196b8b49b5aa1d",
+    "../vast-types/schema.cjs": "f564fb68e00b5f8ee8c9cb56fdf1b61e282ea5a6ee9cf2ad66c7889f7e8d9cae",
+    "PROVENANCE.json": "9ca61492ace07f23f84f675f916dcc85e247d0a0a1361f3a3593f63d3cf3d296",
+    "bench/compare.cjs": "436b75819ba811a1894e922bd21ff5f5ea37625d2aff8a1dffd28397763faf20",
+    "generate.cjs": "4bb30a7829240ea66fb78f899f69b01a8fb3dbcc53e6481a360b0dac51342369",
+    "index.cjs": "ac558bb3df8cbce6e70beda62ddb3c298b3d325476ba7b19cd5a68ef54d38ad9",
+    "package.json": "ba24f6f91939f673ef0e89e468bc8906c9c53b88b5fc27fed5afe7b0832b994a"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 51488,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Round trip one TSX component",
+            "iterations": 108,
+            "samples": [
+              97317.89814814819,
+              95758.10185185201,
+              97454.86111111112,
+              107087.58333333311,
+              101917.05555555568,
+              100906.25,
+              97548.61111111128,
+              98752.31481481495,
+              102971.84259259232,
+              102586.80555555581,
+              99468.75000000029,
+              110222.60185185139
+            ]
+          },
+          {
+            "case": "Rename one JSX prop",
+            "iterations": 57,
+            "samples": [
+              279470.0350877197,
+              203464.9122807012,
+              188589.9122807024,
+              181187.12280701793,
+              193492.70175438616,
+              186521.1929824562,
+              192749.26315789513,
+              194945.17543859745,
+              204093.57894736825,
+              171533.61403508802,
+              180339.91228070104,
+              209784.3508771934
+            ]
+          },
+          {
+            "case": "Rename props in 12 components",
+            "iterations": 7,
+            "samples": [
+              1330238.0000000086,
+              1384803.5714285874,
+              1591381.0000000207,
+              1433071.4285714033,
+              1751446.428571431,
+              1469815.4285714347,
+              1782761.8571428566,
+              1382357.1428571476,
+              1332976.1428571406,
+              1459077.428571423,
+              1432452.2857142645,
+              1596696.4285714442
+            ]
+          }
+        ],
+        "checksum": 1967008
+      },
+      "vpm": {
+        "pid": 51543,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Round trip one TSX component",
+            "iterations": 108,
+            "samples": [
+              50881.94444444444,
+              55177.47222222229,
+              22342.98148148139,
+              61035.111111111095,
+              23994.59259259268,
+              33422.45370370365,
+              22676.694444444463,
+              33123.06481481484,
+              33942.12962962966,
+              21409.333333333318,
+              31522.379629629322,
+              22810.574074074244
+            ]
+          },
+          {
+            "case": "Rename one JSX prop",
+            "iterations": 57,
+            "samples": [
+              34721.49122807036,
+              64798.96491228038,
+              35695.91228070198,
+              58048.982456140046,
+              33138.89473684197,
+              67408.63157894713,
+              56120.61403508749,
+              49277.77192982444,
+              66442.98245613986,
+              32396.929824561706,
+              65479.526315790165,
+              32985.38596491179
+            ]
+          },
+          {
+            "case": "Rename props in 12 components",
+            "iterations": 7,
+            "samples": [
+              551416.7142857137,
+              294035.71428572055,
+              269886.8571428648,
+              533624.9999999966,
+              313374.9999999996,
+              279726.28571428364,
+              303357.1428571479,
+              590886.8571428587,
+              266011.8571428549,
+              311595.1428571374,
+              543249.9999999923,
+              267773.8571428563
+            ]
+          }
+        ],
+        "checksum": 3487588
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 51556,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Round trip one TSX component",
+            "iterations": 171,
+            "samples": [
+              37340.88888888885,
+              41256.818713450244,
+              36350.637426900576,
+              38451.26900584791,
+              31150.830409356797,
+              28620.368421052437,
+              28030.701754385966,
+              28842.10526315766,
+              30994.637426900423,
+              27569.68421052648,
+              29722.46783625725,
+              42116.22807017561
+            ]
+          },
+          {
+            "case": "Rename one JSX prop",
+            "iterations": 184,
+            "samples": [
+              43767.891304347824,
+              58049.13586956549,
+              49840.58152173902,
+              54751.358695652205,
+              59000.90217391259,
+              44478.71195652167,
+              55145.3804347826,
+              48200.63586956528,
+              45383.152173913106,
+              46805.70652173922,
+              43312.043478261,
+              51091.48369565236
+            ]
+          },
+          {
+            "case": "Rename props in 12 components",
+            "iterations": 22,
+            "samples": [
+              392967.7727272747,
+              421719.68181818636,
+              422477.27272727137,
+              409359.8636363615,
+              413104.18181817775,
+              412329.5454545438,
+              408452.6363636356,
+              481142.0454545431,
+              423753.7727272732,
+              427731.0454545448,
+              415725.3636363614,
+              441068.1818181853
+            ]
+          }
+        ],
+        "checksum": 2147116
+      },
+      "upstream": {
+        "pid": 51558,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Round trip one TSX component",
+            "iterations": 171,
+            "samples": [
+              93159.11695906427,
+              108262.42690058483,
+              95654.47953216349,
+              102720.02923976589,
+              99318.22222222209,
+              103358.4327485379,
+              98396.69005847945,
+              115442.25146198843,
+              94785.08771929836,
+              121197.60818713473,
+              90619.64327485363,
+              112525.5847953216
+            ]
+          },
+          {
+            "case": "Rename one JSX prop",
+            "iterations": 184,
+            "samples": [
+              205342.61956521752,
+              184611.41304347798,
+              201954.93478260882,
+              201514.945652174,
+              208513.130434783,
+              198780.34239130464,
+              194750.90760869678,
+              186158.96739130424,
+              197284.1956521746,
+              182995.24456521778,
+              201361.41304347734,
+              197351.90217391332
+            ]
+          },
+          {
+            "case": "Rename props in 12 components",
+            "iterations": 22,
+            "samples": [
+              1447905.2727272636,
+              1518687.4999999935,
+              1477170.4545454544,
+              1429570.0454545526,
+              1495323.8636363617,
+              1371890.1363636383,
+              1405965.909090903,
+              1636806.8181818256,
+              1453034.0909090827,
+              1483645.8181818195,
+              1528820.0909090869,
+              1991679.9545454546
+            ]
+          }
+        ],
+        "checksum": 1240544
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 51560,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Round trip one TSX component",
+            "iterations": 83,
+            "samples": [
+              96514.04819277127,
+              117407.12048192795,
+              108954.3253012047,
+              106907.63855421687,
+              96056.21686746992,
+              104513.55421686739,
+              104427.71084337302,
+              90343.37349397564,
+              106454.31325301218,
+              109619.9759036144,
+              109337.8554216867,
+              90077.31325301237
+            ]
+          },
+          {
+            "case": "Rename one JSX prop",
+            "iterations": 41,
+            "samples": [
+              232336.39024390304,
+              305776.4146341464,
+              175460.36585365972,
+              207327.2439024383,
+              160069.12195122114,
+              187487.80487804906,
+              181644.29268292623,
+              225545.7317073151,
+              175200.21951219594,
+              219470.53658536568,
+              179112.80487804816,
+              234474.6097560984
+            ]
+          },
+          {
+            "case": "Rename props in 12 components",
+            "iterations": 7,
+            "samples": [
+              1327363.14285715,
+              1751261.999999997,
+              1347702.428571438,
+              1650613.0000000212,
+              1305631.0000000133,
+              1274125.00000001,
+              1389434.4285714137,
+              1298452.4285714414,
+              1665214.285714293,
+              1326910.714285727,
+              1645148.714285694,
+              1372535.7142857318
+            ]
+          }
+        ],
+        "checksum": 1764640
+      },
+      "vpm": {
+        "pid": 51562,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Round trip one TSX component",
+            "iterations": 83,
+            "samples": [
+              30855.92771084321,
+              36838.34939759029,
+              26557.228915662672,
+              41674.20481927702,
+              25706.3253012051,
+              26793.16867469895,
+              47904.61445783119,
+              24358.939759036202,
+              57547.68674698819,
+              26548.192771084574,
+              52632.530120482064,
+              52222.39759036122
+            ]
+          },
+          {
+            "case": "Rename one JSX prop",
+            "iterations": 41,
+            "samples": [
+              65180.902439024285,
+              43324.17073170767,
+              39940.04878048771,
+              91972.56097561089,
+              39048.780487804856,
+              39643.292682927306,
+              109772.36585365767,
+              46205.292682926236,
+              39966.463414633916,
+              75202.24390243972,
+              61885.170731708204,
+              59057.926829268574
+            ]
+          },
+          {
+            "case": "Rename props in 12 components",
+            "iterations": 7,
+            "samples": [
+              280714.285714274,
+              280940.4285714306,
+              492815.57142856915,
+              286892.85714285367,
+              287779.7142857129,
+              795470.2857142754,
+              275904.71428571356,
+              285934.57142856746,
+              991160.7142857163,
+              492255.9999999976,
+              344565.4285714162,
+              591892.8571428524
+            ]
+          }
+        ],
+        "checksum": 3375718
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 51565,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Round trip one TSX component",
+            "iterations": 190,
+            "samples": [
+              68471.27368421044,
+              39103.94736842112,
+              29921.710526315936,
+              29294.515789473808,
+              29931.578947368485,
+              28934.86842105248,
+              30701.752631579155,
+              31501.9736842107,
+              31421.05263157909,
+              32644.51578947357,
+              71843.19999999981,
+              79481.13684210512
+            ]
+          },
+          {
+            "case": "Rename one JSX prop",
+            "iterations": 230,
+            "samples": [
+              57273.55217391297,
+              58211.59565217365,
+              82074.99999999952,
+              53594.1999999997,
+              83710.86956521752,
+              41715.03913043441,
+              57309.060869564964,
+              72873.36956521764,
+              51658.695652173745,
+              48887.86521739111,
+              54439.4956521738,
+              54323.91304347834
+            ]
+          },
+          {
+            "case": "Rename props in 12 components",
+            "iterations": 27,
+            "samples": [
+              382742.2962962988,
+              375006.18518518645,
+              478998.4814814809,
+              399821.00000000396,
+              386334.8888888907,
+              394391.96296295983,
+              507316.33333333343,
+              488728.40740741004,
+              558055.5555555512,
+              452802.4444444462,
+              461990.7407407448,
+              533118.8148148124
+            ]
+          }
+        ],
+        "checksum": 2370337
+      },
+      "upstream": {
+        "pid": 51598,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Round trip one TSX component",
+            "iterations": 190,
+            "samples": [
+              199250.43684210515,
+              158625.21578947353,
+              231217.9789473685,
+              212784.21052631564,
+              115438.59473684244,
+              234417.1052631581,
+              221622.36842105264,
+              184634.21052631593,
+              160513.15789473715,
+              150752.4105263159,
+              104209.86842105226,
+              139570.17894736832
+            ]
+          },
+          {
+            "case": "Rename one JSX prop",
+            "iterations": 230,
+            "samples": [
+              236776.44782608637,
+              253112.5000000004,
+              264565.94347826013,
+              198413.76521739142,
+              236812.49999999933,
+              209015.03478260903,
+              255718.29565217384,
+              223995.65217391308,
+              272788.7695652172,
+              200042.20869565237,
+              216784.42173912987,
+              223507.60869565164
+            ]
+          },
+          {
+            "case": "Rename props in 12 components",
+            "iterations": 27,
+            "samples": [
+              1858765.4444444422,
+              1642506.1851851852,
+              1864481.4814814776,
+              2000884.259259254,
+              2307060.1851851884,
+              2009685.1851851877,
+              2101243.8518518545,
+              2426666.666666666,
+              2211327.1481481474,
+              2111250.0000000116,
+              2211265.4074074067,
+              1698805.5555555513
+            ]
+          }
+        ],
+        "checksum": 1127136
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 51652,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Round trip one TSX component",
+            "iterations": 60,
+            "samples": [
+              144525.0000000006,
+              106547.2166666666,
+              298750.0000000002,
+              92527.08333333334,
+              142271.51666666582,
+              188397.91666666677,
+              241297.91666666733,
+              138874.29999999955,
+              107765.96666666669,
+              93790.28333333299,
+              183201.38333333394,
+              86136.8166666665
+            ]
+          },
+          {
+            "case": "Rename one JSX prop",
+            "iterations": 26,
+            "samples": [
+              342094.5769230763,
+              526040.076923078,
+              208815.69230769295,
+              183628.19230769062,
+              505980.7692307721,
+              184806.11538461305,
+              170391.03846153783,
+              363501.57692307816,
+              189179.50000000108,
+              179245.19230768966,
+              1027934.3076923055,
+              232881.3846153865
+            ]
+          },
+          {
+            "case": "Rename props in 12 components",
+            "iterations": 3,
+            "samples": [
+              5621624.999999995,
+              3214986.333333324,
+              7969555.333333347,
+              2317513.6666666274,
+              3154097.3333333116,
+              3040805.6666666805,
+              1792902.6666666537,
+              6717000.000000022,
+              8065444.6666666595,
+              4217846.999999968,
+              3431847.3333333563,
+              3095944.3333333638
+            ]
+          }
+        ],
+        "checksum": 1464896
+      },
+      "vpm": {
+        "pid": 51687,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Round trip one TSX component",
+            "iterations": 60,
+            "samples": [
+              166415.28333333327,
+              146800.7,
+              226827.08333333416,
+              235034.71666666653,
+              224036.11666666638,
+              148418.74999999997,
+              159861.79999999973,
+              111276.39999999986,
+              144204.8666666665,
+              162890.9666666658,
+              130476.39999999963,
+              90731.93333333431
+            ]
+          },
+          {
+            "case": "Rename one JSX prop",
+            "iterations": 26,
+            "samples": [
+              730168.2692307692,
+              212222.7692307687,
+              501057.69230769353,
+              546056.0769230806,
+              421703.53846153844,
+              300456.7307692302,
+              204035.26923076663,
+              422823.7307692316,
+              669056.0769230755,
+              205113.8076923105,
+              737503.1923076913,
+              279001.6153846164
+            ]
+          },
+          {
+            "case": "Rename props in 12 components",
+            "iterations": 3,
+            "samples": [
+              2698847.333333333,
+              2037708.3333332848,
+              1442749.9999999327,
+              4518625.000000005,
+              9909514.00000002,
+              2991777.999999992,
+              1388277.6666666814,
+              2952764.0000000396,
+              7467277.666666632,
+              6914472.000000008,
+              6668499.999999995,
+              2358888.666666644
+            ]
+          }
+        ],
+        "checksum": 1531336
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 51694,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Round trip one TSX component",
+            "iterations": 76,
+            "samples": [
+              168330.03947368453,
+              142084.421052632,
+              94160.63157894727,
+              164634.31578947426,
+              123308.11842105273,
+              264080.03947368433,
+              154596.48684210572,
+              214765.35526315687,
+              123230.26315789472,
+              266027.9605263156,
+              103991.77631578925,
+              341912.28947368375
+            ]
+          },
+          {
+            "case": "Rename one JSX prop",
+            "iterations": 28,
+            "samples": [
+              184208.3571428564,
+              176474.71428571342,
+              205659.25000000055,
+              175248.53571428676,
+              170976.1785714282,
+              285889.8928571421,
+              224622.03571428827,
+              2252904.7857142887,
+              335278.2857142854,
+              192459.82142857087,
+              365927.10714285605,
+              379961.2857142855
+            ]
+          },
+          {
+            "case": "Rename props in 12 components",
+            "iterations": 3,
+            "samples": [
+              1433249.9999999676,
+              3059944.3333333055,
+              8908847.333333293,
+              1527055.3333333132,
+              2586902.666666674,
+              4566138.66666665,
+              1663694.3333332965,
+              1874083.3333332983,
+              1481736.3333333256,
+              1538152.666666671,
+              14120263.666666612,
+              6832250.0000000065
+            ]
+          }
+        ],
+        "checksum": 1812736
+      },
+      "upstream": {
+        "pid": 51700,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Round trip one TSX component",
+            "iterations": 76,
+            "samples": [
+              249619.51315789428,
+              190388.69736842095,
+              177539.47368421045,
+              157867.3157894741,
+              141696.82894736834,
+              207379.39473684196,
+              164777.4078947374,
+              101614.03947368423,
+              126267.00000000081,
+              86413.93421052612,
+              197692.43421052652,
+              206362.39473684196
+            ]
+          },
+          {
+            "case": "Rename one JSX prop",
+            "iterations": 28,
+            "samples": [
+              436312.5000000017,
+              250629.4642857126,
+              183288.71428571705,
+              459022.321428571,
+              179558.03571428367,
+              177593.74999999977,
+              439267.85714285594,
+              442529.7499999975,
+              221592.25000000253,
+              503494.07142857264,
+              194940.4642857157,
+              286747.035714289
+            ]
+          },
+          {
+            "case": "Rename props in 12 components",
+            "iterations": 3,
+            "samples": [
+              1849333.333333334,
+              8540971.999999935,
+              3134180.6666666795,
+              1461583.3333333891,
+              2460902.6666666977,
+              1734430.6666666397,
+              1703749.9999999758,
+              2402472.333333283,
+              1505402.6666666686,
+              1619430.6666667063,
+              2754319.6666666367,
+              2218389.0000000396
+            ]
+          }
+        ],
+        "checksum": 1658208
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Round trip one TSX component",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 100187.50000000015,
+          "vpmNs": 32322.72222222208,
+          "changePct": -67.7377694600404
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 101019.12573099398,
+          "vpmNs": 31072.733918128608,
+          "changePct": -69.24074159889993
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 105483.93373493978,
+          "vpmNs": 33847.13855421675,
+          "changePct": -67.91251771168498
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 172573.68421052652,
+          "vpmNs": 31461.513157894893,
+          "changePct": -81.7692290097288
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 140572.90833333269,
+          "vpmNs": 154140.27499999985,
+          "changePct": 9.651480379487932
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 171158.44078947394,
+          "vpmNs": 159615.40131579,
+          "changePct": -6.744066737486798
+        }
+      ]
+    },
+    {
+      "case": "Rename one JSX prop",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 193120.98245614063,
+          "vpmNs": 52699.19298245596,
+          "changePct": -72.71182431229377
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 198066.122282609,
+          "vpmNs": 49020.60869565215,
+          "changePct": -75.25038197814187
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 197407.5243902437,
+          "vpmNs": 52631.6097560974,
+          "changePct": -73.33859997552426
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 230386.04999999973,
+          "vpmNs": 55856.523913043384,
+          "changePct": -75.75524910772877
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 220848.53846153972,
+          "vpmNs": 422263.63461538503,
+          "changePct": 91.20055652481544
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 268688.2500000008,
+          "vpmNs": 215140.6428571444,
+          "changePct": -19.92927012731529
+        }
+      ]
+    },
+    {
+      "case": "Rename props in 12 components",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 1446074.4285714133,
+          "vpmNs": 307476.14285714267,
+          "changePct": -78.73718414612307
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1480408.136363637,
+          "vpmNs": 418722.52272727387,
+          "changePct": -71.71573754277031
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 1360119.0714285849,
+          "vpmNs": 316172.57142856455,
+          "changePct": -76.75405204806984
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 2055464.518518521,
+          "vpmNs": 457396.5925925955,
+          "changePct": -77.74728833936454
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 3323416.8333333405,
+          "vpmNs": 2972271.000000016,
+          "changePct": -10.565807749764877
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 2033861.1666666868,
+          "vpmNs": 2230492.999999986,
+          "changePct": 9.66790833887452
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Round trip one TSX component",
+      "upstream_ns": 103252,
+      "vpm_ns": 31892,
+      "change_pct": -68.6,
+      "upstream_first_pct": -67.8,
+      "vpm_first_pct": -75.5,
+      "process_range_pct": "-67.7, -69.2, -67.9, -81.8",
+      "control_max_abs_pct": 9.7,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Rename one JSX prop",
+      "upstream_ns": 197737,
+      "vpm_ns": 52665,
+      "change_pct": -74.3,
+      "upstream_first_pct": -73,
+      "vpm_first_pct": -75.5,
+      "process_range_pct": "-72.7, -75.3, -73.3, -75.8",
+      "control_max_abs_pct": 91.2,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Rename props in 12 components",
+      "upstream_ns": 1463241,
+      "vpm_ns": 367448,
+      "change_pct": -77.3,
+      "upstream_first_pct": -77.7,
+      "vpm_first_pct": -74.7,
+      "process_range_pct": "-78.7, -71.7, -76.8, -77.7",
+      "control_max_abs_pct": 10.6,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

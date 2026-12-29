@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "recast",
+    "version": "0.23.12",
+    "npmIntegrity": "sha512-dEWRjcINDu/F4l2dYx57ugBtD7HV9KXESyxhzw/MqWLeglJrsjJKqACPyUPg+6AF8mIgm+Zi0dZ3ACoIg+QtpA==",
+    "repository": "https://github.com/benjamn/recast",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Recast 0.23.12 via jscodeshift 17.3.0 in Astryx CLI 0.1.2."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Source-preserving syntax tree edits for Astryx migrations. See README for limits."
+  },
+  "changes": [
+    "Use original source intervals to preserve unedited syntax.",
+    "Use the supplied parser without an Esprima fallback."
+  ],
+  "references": [
+    "https://github.com/benjamn/recast"
+  ]
+}
