@@ -39,3 +39,9 @@ Run `node scripts/pirates-conformance/deep.cjs` and repeat with Bun. Install the
 The worker runs six JavaScript checks followed by ten TypeScript and TSX calls through the same Babel Register code with both synchronous and asynchronous entry points. The latter compare generated code, full source maps and ignored paths while holding the preset and CommonJS plugin fixed.
 
 The [benchmarks](../../packages/vclone-deep/bench/results) compare copying a representative jscodeshift worker configuration, nested plugin settings, ignore expressions and callbacks. They exclude parsing, generation, disk I/O and cache access.
+
+## pkg-dir
+
+After installing this directory's locked controls, run `node scripts/pirates-conformance/pkg.cjs` and repeat with Bun. The test compares [vpkg-dir](../../packages/vpkg-dir) against pkg-dir 3.0.0 on 51 lookup cases. Each case checks the synchronous and asynchronous results, then runs the same find-cache-dir 2.1.0 with each root finder. Temporary workspaces exercise relative starts, missing descendants and the addition and removal of nested manifests.
+
+In a separate regression the control accepts a directory named `package.json`. VPM continues to the enclosing package, keeping the cache at the actual package root. The [benchmarks](../../packages/vpkg-dir/bench/results) time repeated lookups in a temporary workspace at the root and four levels below it. They include the filesystem probes and exclude fixture setup and teardown.

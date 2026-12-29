@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "pkg-dir",
+    "version": "3.0.0",
+    "npmIntegrity": "sha512-/E57AYkoeQ25qkxMj5PBOVgF8Kiu/h7cYS30Z5+R7WaiCCBfLq58ZI/dSeaEKb9WVJV5n/03QwrN3IeWIFllvw==",
+    "repository": "https://github.com/sindresorhus/pkg-dir",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Astryx CLI installs jscodeshift 17.3.0. Its worker uses Babel Register 7.29.7, which asks find-cache-dir 2.1.0 for the package-local @babel/register cache."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Locate the nearest package root for Node build tools. See README for limits."
+  },
+  "changes": [
+    "Find the nearest regular package.json file with native filesystem operations and no runtime dependencies.",
+    "Recheck the directory tree on every call."
+  ],
+  "references": [
+    "https://github.com/sindresorhus/pkg-dir"
+  ]
+}
