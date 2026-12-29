@@ -31,3 +31,9 @@ Run `node usage.cjs` and `bun usage.cjs`. Both check the 19 browser tables and f
 ## Browserslist
 
 Run `node list.cjs` and `bun list.cjs` with the current fixture installed. These exercise [vbrowserslist](../../packages/vbrowserslist) with both project environments, 348 query and option combinations, global coverage, and the Node release list. Both application arrays must match in order. One additional ordering rule places Safari TP after an integer version, with the same selected set. The [benchmark](../../packages/vbrowserslist/bench/results) disables result caches on both sides. It measures repeated selections with loaded data, excluding installation, filesystem discovery and full builds.
+
+## Babel compilation targets
+
+Install the pinned `targets` fixture with `npm --prefix targets ci --ignore-scripts`. Run `node targets-data.cjs` after changing its data version. The generator reads the JSON files independently of module loading order. In Bun, a JSON import through an ES module can add an enumerable `default` key to a later require. The check counts exactly 49 transforms.
+
+Run `node targets.cjs` and `bun targets.cjs`. Each exercises [vbabel-helper-compilation-targets](../../packages/vbabel-helper-compilation-targets) on 37 input sets and checks 1,813 transform decisions. Two explanations for Safari TP preserve the preview label where the reference formatter throws. The project fixture covers automatic discovery, explicit configuration, environment changes and same-path edits. The [measurements](../../packages/vbabel-helper-compilation-targets/bench/results) cover warm explicit queries, transform selection and explanation formatting. They exclude file discovery and compilation.

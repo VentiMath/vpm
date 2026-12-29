@@ -1559,6 +1559,12 @@ jobs:
           node --test packages/vbrowserslist/test/list.test.cjs
           node scripts/browserslist-conformance/list.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbrowserslist scripts/browserslist-conformance/list.cjs
+      - name: Babel compilation targets on node
+        run: |
+          npm --prefix scripts/browserslist-conformance/targets ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vbabel-helper-compilation-targets/test/targets.test.cjs
+          node scripts/browserslist-conformance/targets.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbabel-helper-compilation-targets scripts/browserslist-conformance/targets.cjs
       - name: Worker ignore rules on node
         run: |
           node scripts/pirates-conformance/ignore.cjs
@@ -3658,6 +3664,11 @@ jobs:
         run: |
           bun test packages/vbrowserslist/test/list.test.cjs
           bun scripts/browserslist-conformance/list.cjs
+      - name: Babel compilation targets on bun
+        run: |
+          npm --prefix scripts/browserslist-conformance/targets ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vbabel-helper-compilation-targets/test/targets.test.cjs
+          bun scripts/browserslist-conformance/targets.cjs
       - name: Worker ignore rules on bun
         run: |
           bun scripts/pirates-conformance/ignore.cjs
@@ -4591,6 +4602,8 @@ jobs:
         run: node --test packages/vcaniuse-lite/test/usage.test.cjs
       - name: Windows Global browser targets
         run: node --test packages/vbrowserslist/test/list.test.cjs
+      - name: Windows Babel compilation targets
+        run: node --test packages/vbabel-helper-compilation-targets/test/targets.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

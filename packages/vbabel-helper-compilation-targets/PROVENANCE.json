@@ -1,0 +1,29 @@
+{
+  "upstream": {
+    "name": "@babel/helper-compilation-targets",
+    "version": "8.1.5",
+    "npmIntegrity": "sha512-9Sf3WnKz3YU9FsVQX8Xh/djO6pRRS4uUVPsLfm2npMlHIPxweMsXcZmMspkaLmwsA6edrHw4WmmOKQawgjc8mA==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Production and development browser queries and compilation targets."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Select Babel transforms from browser queries and runtime targets. See README for limits.",
+    "data": "Regroup public @babel/compat-data 8.1.7 plugin thresholds by identical support sets. Native module thresholds come from the same package under MIT. See BABEL-LICENSE.txt.",
+    "dataIntegrity": "sha512-gOxeOLcQCvKeFPhzN1Z4prY+x5nHSCOPEj5Qs7VgL5LwVum2EMzh0C+cgNM02LHhSaJFIQu69LcHwF0cQqKixQ=="
+  },
+  "changes": [
+    "Calculate minimum versions and reasons from the current Babel 8 thresholds.",
+    "Preserve Safari preview labels in explanations even when a support row is missing."
+  ],
+  "references": [
+    "https://github.com/babel/babel",
+    "https://github.com/browserslist/browserslist",
+    "https://babeljs.io/docs/babel-helper-compilation-targets"
+  ]
+}

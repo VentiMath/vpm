@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vbabel-helper-compilation-targets": ["vbrowserslist", "vsemver"],
     "vbrowserslist": ["vbaseline-browser-mapping", "vcaniuse-lite", "velectron-to-chromium", "vnode-releases"],
     "vjscodeshift": ["vrecast"],
     "vbabel-helper-globals": [],
