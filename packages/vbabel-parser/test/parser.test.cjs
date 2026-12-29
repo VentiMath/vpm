@@ -99,3 +99,38 @@ test("destructuring defaults and a postcondition pagination loop", () => {
   );
   assert.equal(tree.program.body[1].type, "DoWhileStatement");
 });
+
+test("TypeScript override is contextual on derived class members", () => {
+  const members = parse(
+    `class Rows extends Map<string, number> {
+    override set(key: string, row: number) { return super.set(key, row); }
+    public static override readonly label: string = "Rows";
+    override() {}
+    override: number;
+    override
+    next() {}
+  }`,
+    opts,
+  ).program.body[0].body.body;
+  assert.deepEqual(
+    members.map((m) => [m.key.name, !!m.override]),
+    [
+      ["set", true],
+      ["label", true],
+      ["override", false],
+      ["override", false],
+      ["override", false],
+      ["next", false],
+    ],
+  );
+  assert.equal(members[0].kind, "method");
+  assert.equal(members[1].readonly, true);
+  assert.throws(
+    () => parse("class Rows {override set() {}}", opts),
+    SyntaxError,
+  );
+  assert.throws(
+    () => parse("class Rows extends Base {override set() {}}"),
+    SyntaxError,
+  );
+});

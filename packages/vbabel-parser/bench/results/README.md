@@ -23,27 +23,27 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-29T08:24:13.607Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T11:30:03.721Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| CLI handlers | 49812 | 63941 | 27.8% | 17.1% | 43.2% | 17.7% | unestablished at this precision |
-| Typed document writes | 61246 | 80216 | 29.3% | 45.9% | 26.1% | 36.9% | unestablished at this precision |
-| JSX with nested callbacks | 11350 | 11889 | 5.3% | -0.6% | 13.3% | 13% | unestablished at this precision |
+| CLI handlers | 47596 | 68250 | 43.4% | 39.9% | 46.2% | 9.2% | higher time in every pair, beyond control spread |
+| Typed document writes | 69785 | 87370 | 29.5% | 35.8% | 23% | 15.9% | higher time in every pair, beyond control spread |
+| JSX with nested callbacks | 10396 | 12145 | 18.9% | 25.2% | 18.9% | 1.1% | unestablished at this precision |
 
 ## Bun 1.4.4
 
-Recorded 2026-12-29T08:24:27.164Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-29T11:30:16.586Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| CLI handlers | 61376 | 68124 | 2.6% | 1.3% | 45.8% | 26.4% | unestablished at this precision |
-| Typed document writes | 117390 | 101254 | -13.3% | -26.5% | 7% | 62.1% | unestablished at this precision |
-| JSX with nested callbacks | 19080 | 17695 | -4.9% | -4.9% | -5.2% | 26.7% | unestablished at this precision |
+| CLI handlers | 52886 | 61570 | 17.7% | 13.2% | 19.5% | 11.9% | unestablished at this precision |
+| Typed document writes | 95221 | 86957 | -8.7% | -5.7% | -17.5% | 11.2% | unestablished at this precision |
+| JSX with nested callbacks | 15138 | 12983 | -14.7% | -17.8% | -14.7% | 24.8% | unestablished at this precision |
 
 ## Reproduce
 

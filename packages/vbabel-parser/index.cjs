@@ -423,7 +423,7 @@ class Parser extends JSX {
       !["(", "=", ":", ",", ";", "}", "<"].includes(this.ahead())
     );
   }
-  member(inClass) {
+  member(inClass, derived = false) {
     const start = this.i,
       flags = {};
     if (inClass) {
@@ -431,6 +431,15 @@ class Parser extends JSX {
       flags.static = this.modifier(["static"]) && this.eat("static");
       if (flags.static && this.t === "{")
         return this.node(start, "StaticBlock", { body: this.block().body });
+      if (this.ts && this.modifier(["override"])) {
+        const mark = this.save();
+        this.advance();
+        if (this.newline) this.restore(mark);
+        else {
+          if (!derived) this.error("Override requires a base class");
+          flags.override = true;
+        }
+      }
       if (this.ts && this.modifier(["readonly"]))
         flags.readonly = this.eat("readonly");
     }
@@ -579,7 +588,8 @@ class Parser extends JSX {
     const pos = this.i;
     this.want("{");
     const body = [];
-    while (this.t !== "}") if (!this.eat(";")) body.push(this.member(true));
+    while (this.t !== "}")
+      if (!this.eat(";")) body.push(this.member(true, Boolean(superClass)));
     this.advance();
     return this.node(
       start,
