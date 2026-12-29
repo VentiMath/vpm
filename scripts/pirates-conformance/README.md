@@ -61,3 +61,11 @@ Install the pinned controls with npm ci in this folder and in its recast subfold
 The [measurements](../../packages/vsource-map/bench/results) time Recast line printing and composition separately. A fixed map with 24 lines and 30 segments per line exercises first and repeated lookups. These timings exclude parsing and the rest of the build.
 
 A separate local check used the 204 JavaScript and TypeScript family files under the application's tools directory that were at most 12,000 bytes each (1,135,950 bytes total). Both runtimes matched the control's line output, first map and second-pass composition. Only text was passed to the line mapper. The check did not execute the files.
+
+## source-map-support
+
+Run `node scripts/pirates-conformance/support.cjs` and repeat with Bun after installing the locked controls in this folder. Each implementation runs in its own process. The real Babel Register 7.29.7 hook installs its map provider once. The checks compare 12 errors from JavaScript, TS and TSX filenames in ordinary and compact output, with both a real require and original text passed directly to the hook. Each mapped position is checked against source-map 0.6.1.
+
+The original input throws on line 6, column 11. On Bun 1.4.4, the CommonJS loader rewrites the module before Babel receives it. Both implementations point to line 4 of the intermediate module in that case. The direct-input path checks the original coordinates and source excerpt on both runtimes.
+
+A separate regression queries a filename before a map exists, supplies a map, then replaces it. The control keeps the miss and also retains the first successful mapping on a second filename. [VPM](../../packages/vsource-map-support) observes both changes. The [measurements](../../packages/vsource-map-support/bench/results) use a single Babel-style provider per worker and time cached hits, misses and a formatted error stack separately.

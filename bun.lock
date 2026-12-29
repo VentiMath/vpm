@@ -2655,6 +2655,13 @@
       "name": "vsource-map-js",
       "version": "1.2.4",
     },
+    "packages/vsource-map-support": {
+      "name": "vsource-map-support",
+      "version": "0.5.21",
+      "dependencies": {
+        "vsource-map": "0.6.1",
+      },
+    },
     "packages/vsourcemap-codec": {
       "name": "vsourcemap-codec",
       "version": "1.6.0",
@@ -3953,6 +3960,8 @@
     "vsource-map": ["vsource-map@workspace:packages/vsource-map"],
 
     "vsource-map-js": ["vsource-map-js@workspace:packages/vsource-map-js"],
+
+    "vsource-map-support": ["vsource-map-support@workspace:packages/vsource-map-support"],
 
     "vsourcemap-codec": ["vsourcemap-codec@workspace:packages/vsourcemap-codec"],
 

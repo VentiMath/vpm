@@ -1,0 +1,1327 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-29T01:22:08.665Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/pirates-conformance/package-lock.json": "22acf0829153eaecf47af3f0de5a57a172a2d330acc64741eb2775db3865ee5a",
+    "../vsource-map-js/codec.cjs": "8b52cd2fef2d3766e2eedc8c9ffe41d231e6049b721b9a589cc76cc5bec5a2b9",
+    "../vsource-map-js/consumer.cjs": "1a862e965dd41e6bb6bb88defe153afbf56d296d7ad38681d58e9de838402852",
+    "../vsource-map-js/index.cjs": "19833a1b8d9dcbb26445deb089d32a351c143e0751638c3e550f599bb07640ff",
+    "../vsource-map-js/paths.cjs": "9e4abea857860fdbaadbc2c32ac07f609fda80c8f0236f27ca37d930233dfd59",
+    "../vsource-map/index.cjs": "43a4209964b2b5abb29022b40192963a4b7983d29012312ad22840721ee68036",
+    "PROVENANCE.json": "e8ca93c0ab6ae6fcc0aad3d311fa3a0b23e0e4ce50aef5a78f950bfe5f155907",
+    "bench/compare.cjs": "3a43c001fc73365082fc7600d9157d1dac4975e308809e6fb3131b7c783658fd",
+    "index.cjs": "b671ee2332db139024e91bd2f05fa74a94e9ef0b80b39a1dbe6b987f8ab1ecdc",
+    "package.json": "e676464f0ac066c6c8807bae2a6ff98bc488d12398a95b21a567133cf5fbc198"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 78541,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Babel in-memory lookup",
+            "iterations": 61438,
+            "samples": [
+              167.17259676421747,
+              168.32958429636395,
+              167.63172629317359,
+              166.34587714443813,
+              171.24715973827233,
+              157.8325629089486,
+              164.09767570558964,
+              166.05086428594717,
+              163.6141313193787,
+              164.49034799309942,
+              164.50730818060435,
+              168.16073114359182
+            ]
+          },
+          {
+            "case": "Unmapped worker frame",
+            "iterations": 1000000,
+            "samples": [
+              10.111583999999992,
+              10.369874999999979,
+              10.259999999999991,
+              10.179416999999944,
+              10.114333999999985,
+              10.38045800000009,
+              10.561958000000004,
+              10.138374999999996,
+              10.29362500000002,
+              10.349083000000064,
+              10.482624999999985,
+              10.827540999999997
+            ]
+          },
+          {
+            "case": "Error stack with a mapped frame",
+            "iterations": 2159,
+            "samples": [
+              4292.207040296446,
+              4470.240852246412,
+              4254.496526169541,
+              4101.8795738767885,
+              4596.553496989385,
+              4291.338582677159,
+              4317.584993052363,
+              4698.761000463186,
+              4333.429828624348,
+              4552.26169522924,
+              4468.426586382586,
+              4607.187123668358
+            ]
+          }
+        ],
+        "checksum": 1825792
+      },
+      "vpm": {
+        "pid": 78561,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Babel in-memory lookup",
+            "iterations": 61438,
+            "samples": [
+              27.15475764185058,
+              28.20729841466154,
+              29.913636511605443,
+              25.268709918942655,
+              27.790211269897863,
+              28.710521175819398,
+              28.287997656174035,
+              29.08623327582288,
+              24.840082684983358,
+              30.343598424427853,
+              29.59284156385314,
+              26.878723265731335
+            ]
+          },
+          {
+            "case": "Unmapped worker frame",
+            "iterations": 1000000,
+            "samples": [
+              10.603624999999965,
+              11.032249999999976,
+              10.751542000000029,
+              11.05458299999998,
+              11.006167000000005,
+              11.26887499999998,
+              10.890041999999994,
+              10.95187500000003,
+              11.006208999999956,
+              11.114250000000027,
+              10.960958000000005,
+              11.137957999999912
+            ]
+          },
+          {
+            "case": "Error stack with a mapped frame",
+            "iterations": 2159,
+            "samples": [
+              2563.5326540064907,
+              2349.6989346919777,
+              2465.7248726262005,
+              2593.2144511347824,
+              2338.254747568347,
+              2398.66095414545,
+              2432.7044928207474,
+              2322.1014358499324,
+              2625.2894858730924,
+              2844.8161185734343,
+              2421.857804539139,
+              2586.6720704029985
+            ]
+          }
+        ],
+        "checksum": 942400
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 78576,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Babel in-memory lookup",
+            "iterations": 409604,
+            "samples": [
+              27.8494594779348,
+              27.83450601068351,
+              27.608372965107716,
+              28.262255739689987,
+              27.66472983662274,
+              27.84233796544944,
+              27.943757873458267,
+              28.056469175105775,
+              27.926668196599632,
+              27.165464692727678,
+              27.48650647942888,
+              27.27308815343607
+            ]
+          },
+          {
+            "case": "Unmapped worker frame",
+            "iterations": 892623,
+            "samples": [
+              10.845751229802458,
+              10.83272781454206,
+              10.917636000864949,
+              10.80224574092298,
+              10.78712177481421,
+              10.778533602651976,
+              10.935327680330882,
+              10.967489074334903,
+              10.608294879249113,
+              10.845937198570947,
+              10.890468876558085,
+              10.972763417478578
+            ]
+          },
+          {
+            "case": "Error stack with a mapped frame",
+            "iterations": 3598,
+            "samples": [
+              2826.3385214007517,
+              2529.159811006116,
+              2716.555586436919,
+              2550.7804335741907,
+              2690.696220122308,
+              2495.402723735389,
+              2650.905503057255,
+              2542.836297943309,
+              2513.572262367968,
+              2645.4858254585906,
+              2767.058087826568,
+              2567.1901056142383
+            ]
+          }
+        ],
+        "checksum": 1449536
+      },
+      "upstream": {
+        "pid": 78578,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Babel in-memory lookup",
+            "iterations": 409604,
+            "samples": [
+              181.55177439673437,
+              198.14402203103478,
+              190.06456968193652,
+              168.9109090731537,
+              171.50385982558782,
+              175.9564310895404,
+              169.0127318092594,
+              167.63945664593123,
+              173.99284674954362,
+              173.43753723108145,
+              163.29552445776912,
+              166.10799699221715
+            ]
+          },
+          {
+            "case": "Unmapped worker frame",
+            "iterations": 892623,
+            "samples": [
+              9.439128276999316,
+              9.843974443858313,
+              9.798322472084852,
+              9.468069946662805,
+              9.749076597847074,
+              10.010712249180216,
+              9.479691874397083,
+              9.696796968036743,
+              9.56828918815686,
+              9.678964131553641,
+              11.222497067631178,
+              10.749032906389363
+            ]
+          },
+          {
+            "case": "Error stack with a mapped frame",
+            "iterations": 3598,
+            "samples": [
+              4426.1047804335685,
+              4286.837687604252,
+              4511.499444135644,
+              4616.580878265733,
+              4406.857976653688,
+              4628.416064480275,
+              4952.253474152283,
+              4763.688160088952,
+              4826.500833796535,
+              4590.513340744885,
+              4721.6045025014555,
+              5036.270150083377
+            ]
+          }
+        ],
+        "checksum": 576640
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 78616,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Babel in-memory lookup",
+            "iterations": 69074,
+            "samples": [
+              156.45539566262252,
+              167.54435822451282,
+              161.15386397197204,
+              162.18475837507614,
+              155.83769580449945,
+              156.27563193097242,
+              162.04600862842776,
+              161.00848365521074,
+              159.90880794510258,
+              158.9949474476648,
+              159.06731910704457,
+              162.44715812027647
+            ]
+          },
+          {
+            "case": "Unmapped worker frame",
+            "iterations": 799141,
+            "samples": [
+              9.934313218818783,
+              9.63023671667454,
+              10.128011202028166,
+              9.501452184282966,
+              10.224208243601662,
+              10.03249113735876,
+              10.246679872513091,
+              9.840202167076864,
+              10.031500073203564,
+              9.967943078881046,
+              9.587273084474393,
+              10.31435629006657
+            ]
+          },
+          {
+            "case": "Error stack with a mapped frame",
+            "iterations": 1984,
+            "samples": [
+              4420.6149193548235,
+              4447.055947580687,
+              4468.917842741963,
+              4287.340221774188,
+              3823.0216733871025,
+              4516.381048387109,
+              4296.853830645146,
+              4402.007560483848,
+              4479.208669354842,
+              4368.468245967762,
+              4237.546370967733,
+              4566.952116935485
+            ]
+          }
+        ],
+        "checksum": 1673984
+      },
+      "vpm": {
+        "pid": 78633,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Babel in-memory lookup",
+            "iterations": 69074,
+            "samples": [
+              27.498291687176067,
+              29.285013174276738,
+              29.287430871239483,
+              29.4774444798332,
+              26.99037264383108,
+              28.932130758317157,
+              28.444740423313963,
+              28.04540058487996,
+              30.353316732779177,
+              29.697006109390227,
+              28.198019515302214,
+              27.99895763963282
+            ]
+          },
+          {
+            "case": "Unmapped worker frame",
+            "iterations": 799141,
+            "samples": [
+              10.953740328677908,
+              11.128772018955365,
+              11.138262209046987,
+              11.098635910308682,
+              11.130440060014438,
+              10.962134341749447,
+              10.845602966184952,
+              10.93465858966066,
+              10.960518857122855,
+              10.857490730672072,
+              10.873654336343611,
+              10.981322444975353
+            ]
+          },
+          {
+            "case": "Error stack with a mapped frame",
+            "iterations": 1984,
+            "samples": [
+              2504.7464717742046,
+              2324.9954637096853,
+              2535.5972782257995,
+              2543.3679435483587,
+              2336.1476814516564,
+              2664.6507056451437,
+              2747.9627016128984,
+              2638.693044354862,
+              2316.7212701612734,
+              2395.413306451583,
+              2558.131552419355,
+              2734.837197580659
+            ]
+          }
+        ],
+        "checksum": 984000
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 78637,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Babel in-memory lookup",
+            "iterations": 391716,
+            "samples": [
+              28.1011396011396,
+              27.53450969580002,
+              27.93243829713366,
+              29.221956723748768,
+              27.258587854465933,
+              28.448649021229578,
+              28.141349855507546,
+              28.6419242512432,
+              29.05548918093725,
+              28.131457484504086,
+              28.370786488170012,
+              28.160281938955702
+            ]
+          },
+          {
+            "case": "Unmapped worker frame",
+            "iterations": 920301,
+            "samples": [
+              11.026465254302742,
+              11.054490867661753,
+              10.905625442110706,
+              10.92676961124678,
+              10.878822254892711,
+              10.979333935310281,
+              11.001653806743628,
+              11.277062613210228,
+              10.997851789794789,
+              10.972180840833607,
+              11.011343027987541,
+              10.873164323411553
+            ]
+          },
+          {
+            "case": "Error stack with a mapped frame",
+            "iterations": 3609,
+            "samples": [
+              2585.676918814058,
+              2548.0282626766393,
+              2572.861734552493,
+              2564.249099473533,
+              2663.1684677196085,
+              2546.4003879190723,
+              2584.614851759476,
+              2574.732058742054,
+              2578.784427819336,
+              2569.536713771129,
+              2538.6763646439604,
+              2606.1005818786207
+            ]
+          }
+        ],
+        "checksum": 1851712
+      },
+      "upstream": {
+        "pid": 78644,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Babel in-memory lookup",
+            "iterations": 391716,
+            "samples": [
+              200.39518426615186,
+              168.1857289464816,
+              249.7892810097111,
+              328.30822075176934,
+              174.45079343197642,
+              173.95553666431803,
+              165.23312552971998,
+              164.9685818296928,
+              166.89429842028386,
+              167.2977590907697,
+              162.47740710106297,
+              170.51618008965642
+            ]
+          },
+          {
+            "case": "Unmapped worker frame",
+            "iterations": 920301,
+            "samples": [
+              9.726799166794372,
+              10.683008059319624,
+              9.790636976380496,
+              10.165469775649449,
+              16.238934870221797,
+              9.889699131045155,
+              10.343355054487613,
+              10.382291228630542,
+              10.49475443360388,
+              23.35553802505913,
+              9.932665508349952,
+              10.543471103475813
+            ]
+          },
+          {
+            "case": "Error stack with a mapped frame",
+            "iterations": 3609,
+            "samples": [
+              4245.843724023315,
+              4493.107509005277,
+              4252.863119977823,
+              4507.827653089486,
+              4532.684400110751,
+              4039.6807980050176,
+              4508.566361873108,
+              4283.21557218069,
+              4258.520365752325,
+              4602.660016625196,
+              4389.200609587093,
+              4201.486838459357
+            ]
+          }
+        ],
+        "checksum": 576640
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 78716,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Babel in-memory lookup",
+            "iterations": 66171,
+            "samples": [
+              167.09044747699113,
+              160.60786447235174,
+              162.55043750283355,
+              165.07294736364844,
+              160.97119584107878,
+              159.2672772060271,
+              158.40650738238736,
+              159.28616765652697,
+              163.2934669265994,
+              165.03326230523928,
+              159.4272113161357,
+              160.0140696075324
+            ]
+          },
+          {
+            "case": "Unmapped worker frame",
+            "iterations": 1000000,
+            "samples": [
+              9.45429200000001,
+              9.715291999999979,
+              9.627542000000062,
+              9.516582999999969,
+              9.860958000000096,
+              9.554957999999942,
+              10.206208999999944,
+              9.898458000000005,
+              9.708957999999939,
+              9.73279100000002,
+              9.837542000000099,
+              9.227792000000022
+            ]
+          },
+          {
+            "case": "Error stack with a mapped frame",
+            "iterations": 2683,
+            "samples": [
+              3991.9556466641848,
+              4522.813641446159,
+              4232.000745434224,
+              4354.873276183374,
+              4139.163250093172,
+              4616.101379053337,
+              4467.698099142725,
+              4315.629146477835,
+              4412.985836749923,
+              4398.419306746192,
+              4461.330600074534,
+              4250.853894893769
+            ]
+          }
+        ],
+        "checksum": 1866112
+      },
+      "vpm": {
+        "pid": 78720,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Babel in-memory lookup",
+            "iterations": 66171,
+            "samples": [
+              161.03480376600018,
+              158.76415650360434,
+              165.71836605159336,
+              166.5142887367582,
+              166.5866920554323,
+              160.23824636169974,
+              165.36827311057732,
+              163.76950627918578,
+              160.7583684695712,
+              162.59704402230582,
+              159.90263106194556,
+              160.86288555409448
+            ]
+          },
+          {
+            "case": "Unmapped worker frame",
+            "iterations": 1000000,
+            "samples": [
+              9.71270800000002,
+              10.709249999999997,
+              10.139084000000025,
+              9.932290999999964,
+              9.54362500000002,
+              9.587583000000109,
+              9.872625000000085,
+              9.621875000000045,
+              9.481666000000018,
+              10.15908300000001,
+              9.756124999999997,
+              9.866499999999974
+            ]
+          },
+          {
+            "case": "Error stack with a mapped frame",
+            "iterations": 2683,
+            "samples": [
+              4637.4550875885025,
+              4599.3134550875975,
+              4762.610137905302,
+              4887.920983973198,
+              4351.736116287732,
+              4224.2046216921235,
+              4809.758852031309,
+              4403.808050689493,
+              4328.08423406635,
+              4442.306373462556,
+              4619.533730898223,
+              4467.464778233333
+            ]
+          }
+        ],
+        "checksum": 642176
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 78727,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Babel in-memory lookup",
+            "iterations": 58166,
+            "samples": [
+              178.9540625107451,
+              176.13167486160265,
+              183.08233332187197,
+              166.92311659732533,
+              175.69327442148355,
+              175.81361964034005,
+              169.30423271326924,
+              189.15976687411944,
+              170.39021077605446,
+              167.67527421517698,
+              174.82149365608723,
+              172.3508235051409
+            ]
+          },
+          {
+            "case": "Unmapped worker frame",
+            "iterations": 1000000,
+            "samples": [
+              9.754541000000017,
+              9.930374999999913,
+              9.547290999999973,
+              9.797791999999959,
+              9.842833000000041,
+              9.640084000000002,
+              9.76354200000003,
+              9.934791000000018,
+              10.454416999999921,
+              9.501874999999927,
+              9.963707999999997,
+              9.801958000000013
+            ]
+          },
+          {
+            "case": "Error stack with a mapped frame",
+            "iterations": 2168,
+            "samples": [
+              3993.984317343219,
+              4385.762453874535,
+              4691.516605166043,
+              4280.404520295182,
+              4142.489391143901,
+              4347.920202952026,
+              4289.975092250965,
+              4339.329797047998,
+              4142.662361623641,
+              4610.89345018448,
+              4166.435885608848,
+              4201.395295202934
+            ]
+          }
+        ],
+        "checksum": 1713728
+      },
+      "upstream": {
+        "pid": 78729,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Babel in-memory lookup",
+            "iterations": 58166,
+            "samples": [
+              169.2268679297186,
+              170.66956641336864,
+              169.51053880273685,
+              171.66385861155976,
+              170.86299556441884,
+              171.8930818691332,
+              170.9074029501776,
+              164.34214145720858,
+              166.72038648007498,
+              167.78917236873824,
+              161.91230271980234,
+              168.72471890795362
+            ]
+          },
+          {
+            "case": "Unmapped worker frame",
+            "iterations": 1000000,
+            "samples": [
+              10.088124999999991,
+              10.043541000000005,
+              10.134667000000036,
+              10.14108299999998,
+              9.851583000000005,
+              10.214875000000006,
+              11.666291999999999,
+              10.118957999999907,
+              9.49912500000005,
+              9.960542000000032,
+              9.92100000000005,
+              9.866125000000011
+            ]
+          },
+          {
+            "case": "Error stack with a mapped frame",
+            "iterations": 2168,
+            "samples": [
+              4305.907749077528,
+              4396.256457564559,
+              4581.046125461287,
+              4378.497693726923,
+              4023.658671586723,
+              4618.234778597792,
+              4267.758302583051,
+              4367.446955719598,
+              4679.523985239864,
+              4459.005996309937,
+              4164.091328413269,
+              4562.230627306249
+            ]
+          }
+        ],
+        "checksum": 707072
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Babel in-memory lookup",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 166.19837071519265,
+          "vpmNs": 28.24764803541779,
+          "changePct": -83.00365526216582
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 172.47069852833465,
+          "vpmNs": 27.83842198806647,
+          "changePct": -83.8590425935493
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 160.45864580015666,
+          "vpmNs": 28.68843559081556,
+          "changePct": -82.12097861866191
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 169.350954518069,
+          "vpmNs": 28.150815897231624,
+          "changePct": -83.37723222325974
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 160.78953015671527,
+          "vpmNs": 161.815923894153,
+          "changePct": 0.6383461264159118
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 169.36870336622772,
+          "vpmNs": 175.2573840387854,
+          "changePct": 3.47684109018922
+        }
+      ]
+    },
+    {
+      "case": "Unmapped worker frame",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 10.321354000000042,
+          "vpmNs": 11.00618799999998,
+          "changePct": 6.635117834345516
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 9.722936782941908,
+          "vpmNs": 10.845844214186702,
+          "changePct": 11.549056178323024
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 9.999721576042305,
+          "vpmNs": 10.961326599436152,
+          "changePct": 9.616317975269384
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 10.362823141559078,
+          "vpmNs": 10.988592862552535,
+          "changePct": 6.038602728670228
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 9.712124999999958,
+          "vpmNs": 9.811312499999985,
+          "changePct": 1.0212749527011677
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 10.065832999999998,
+          "vpmNs": 9.799874999999986,
+          "changePct": -2.6421856988886216
+        }
+      ]
+    },
+    {
+      "case": "Error stack with a mapped frame",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 4400.928207503467,
+          "vpmNs": 2449.2146827234737,
+          "changePct": -44.34777012386553
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 4622.498471373005,
+          "vpmNs": 2606.3379655364142,
+          "changePct": -43.616250352977126
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 4411.311239919336,
+          "vpmNs": 2539.4826108870793,
+          "changePct": -42.43247703978567
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 4336.208090883892,
+          "vpmNs": 2573.7968966472736,
+          "changePct": -40.6440640600661
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 4376.646291464784,
+          "vpmNs": 4533.389116660465,
+          "changePct": 3.5813455042359
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 4387.377075645742,
+          "vpmNs": 4285.189806273073,
+          "changePct": -2.3291198274228098
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Babel in-memory lookup",
+      "upstream_ns": 168,
+      "vpm_ns": 28,
+      "change_pct": -83.2,
+      "upstream_first_pct": -82.6,
+      "vpm_first_pct": -83.6,
+      "process_range_pct": "-83.0, -83.9, -82.1, -83.4",
+      "control_max_abs_pct": 3.5,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Unmapped worker frame",
+      "upstream_ns": 10,
+      "vpm_ns": 11,
+      "change_pct": 8.1,
+      "upstream_first_pct": 8.1,
+      "vpm_first_pct": 8.8,
+      "process_range_pct": "6.6, 11.5, 9.6, 6.0",
+      "control_max_abs_pct": 2.6,
+      "evidence": "higher time in every pair, beyond control spread"
+    },
+    {
+      "case": "Error stack with a mapped frame",
+      "upstream_ns": 4406,
+      "vpm_ns": 2557,
+      "change_pct": -43,
+      "upstream_first_pct": -43.4,
+      "vpm_first_pct": -42.1,
+      "process_range_pct": "-44.3, -43.6, -42.4, -40.6",
+      "control_max_abs_pct": 3.6,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

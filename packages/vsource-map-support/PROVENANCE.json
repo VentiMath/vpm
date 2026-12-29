@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "source-map-support",
+    "version": "0.5.21",
+    "npmIntegrity": "sha512-uBHU3L3czsIyYXKX88fdrGovxdSCoTGDRZ6SYXtSRxLZUzHg5P/66Ht6uoUlHu9EZod+inXhKo3qQgwXUT/y1w==",
+    "repository": "https://github.com/evanw/node-source-map-support",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "The Astryx CLI installs jscodeshift 17.3.0. Babel Register 7.29.7 installs a synchronous in-memory map provider for transformed modules."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Report original file positions for Babel Register stack frames. See README for limits."
+  },
+  "changes": [
+    "Map Babel's in-memory transforms without installing an uncaught exception handler.",
+    "Limit cache retention, support cleanup and preserve frames when maps are missing or invalid."
+  ],
+  "references": [
+    "https://github.com/evanw/node-source-map-support"
+  ]
+}
