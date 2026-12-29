@@ -9,3 +9,9 @@ Production uses `>0.2%`, `not dead` and `not op_mini all`. Development uses the 
 Run `node node-data.cjs` to regenerate the [two JSON tables](../../packages/vnode-releases) from MIT-licensed release facts when updating the snapshot. The generator validates numeric ordering, duplicate versions, calendar dates and support intervals. Run `node node.cjs` and `bun node.cjs` to compare all version and window fields used by the caller, every exact release and prefix, unknown versions and the millisecond before, at and after each start and end date.
 
 The [benchmark](../../packages/vnode-releases/bench/results) also decodes the two in-memory JSON strings and collects version strings as a separate workload. That case isolates data preparation from subsequent target selection.
+
+## Electron to Chromium
+
+Run `node electron-data.cjs` to build the [forward lookup](../../packages/velectron-to-chromium) from the ISC-licensed full build history. The last build for each minor line determines the Chromium major. Taking the maximum would give the wrong result for Electron 1.4. Excluding every prerelease would lose 2.1.
+
+Run `node electron.cjs` and `bun electron.cjs` to compare the ordered table against the separate upstream short map, then exercise Browserslist with the Electron map alone and with both VPM tables together. Checks include application queries, every minor line, every stable patch, ranges, mixed targets and unknown versions. The [benchmark](../../packages/velectron-to-chromium/bench/results) measures the two browser queries and two Electron selectors.

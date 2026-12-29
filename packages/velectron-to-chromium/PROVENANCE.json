@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "electron-to-chromium",
+    "version": "1.5.313",
+    "npmIntegrity": "sha512-QBMrTWEf00GXZmJyx2lbYD45jpI3TUFnNIzJ5BBc8piGUDwMPa1GV6HJWTZVvY/eiN3fSopl7NRbgGp9sZ9LTA==",
+    "repository": "https://github.com/kilian/electron-to-chromium",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Browserslist 4.28.1 in the Babel compilation target graph, with development and production browser queries."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Electron major.minor to Chromium major mapping for Browserslist. See README for limits.",
+    "data": "Derive minor-line mappings from the ISC-licensed full Electron build history. See ELECTRON-TO-CHROMIUM-LICENSE.txt."
+  },
+  "changes": [
+    "Generate the forward lookup from full build pairs, retaining historic prerelease-only lines.",
+    "Omit reverse maps and patch histories from the runtime."
+  ],
+  "references": [
+    "https://github.com/kilian/electron-to-chromium",
+    "https://github.com/browserslist/browserslist"
+  ]
+}

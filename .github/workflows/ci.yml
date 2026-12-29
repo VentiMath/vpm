@@ -1538,6 +1538,11 @@ jobs:
           node --test packages/vnode-releases/test/releases.test.cjs
           node scripts/browserslist-conformance/node.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vnode-releases scripts/browserslist-conformance/node.cjs
+      - name: Electron Chromium mapping on node
+        run: |
+          node --test packages/velectron-to-chromium/test/versions.test.cjs
+          node scripts/browserslist-conformance/electron.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs velectron-to-chromium scripts/browserslist-conformance/electron.cjs vnode-releases
       - name: Worker ignore rules on node
         run: |
           node scripts/pirates-conformance/ignore.cjs
@@ -3620,6 +3625,10 @@ jobs:
           npm --prefix scripts/browserslist-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vnode-releases/test/releases.test.cjs
           bun scripts/browserslist-conformance/node.cjs
+      - name: Electron Chromium mapping on bun
+        run: |
+          bun test packages/velectron-to-chromium/test/versions.test.cjs
+          bun scripts/browserslist-conformance/electron.cjs
       - name: Worker ignore rules on bun
         run: |
           bun scripts/pirates-conformance/ignore.cjs
@@ -4545,6 +4554,8 @@ jobs:
         run: node --test packages/vbabel-template/test/template.test.cjs
       - name: Windows Node release tables
         run: node --test packages/vnode-releases/test/releases.test.cjs
+      - name: Windows Electron Chromium mapping
+        run: node --test packages/velectron-to-chromium/test/versions.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

@@ -1,0 +1,1595 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-29T06:30:21.341Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/browserslist-conformance/electron-data.cjs": "2b080be1a6d80ecd1b8e082c931dd05aa8999429b9016df4c52e2b6336b746cd",
+    "../../scripts/browserslist-conformance/graph.cjs": "b45ef2c10ff5a2eb380ae76bb36a19d10421f5844877fcd4bf82dd18fd3847ea",
+    "../../scripts/browserslist-conformance/measure.cjs": "ad1b56c9bd6add8627f1693ebbebf4162dfdb495cab828a10af8a1c88b14cda6",
+    "../../scripts/browserslist-conformance/package-lock.json": "d51f4f36393abeb3593f9ace94fc24c428c4f79d7e8ab9b85371e2e9848aabc1",
+    "PROVENANCE.json": "844ae4fa9c904db24e4402c14384de96f8f80526d811ecb33164a92a1314c9b3",
+    "bench/compare.cjs": "5985c7b266eb680e07a2a7f6a065afb122e6581f3b1cd5bfaada3933dd87f8eb",
+    "package.json": "b39502a602b1e78a7960e4cdf6c15cef05bfec81b845a13cd245ca49ec07f15a",
+    "versions.cjs": "bf33665ba5d13fe07e41612184c0a7e3eaa17ff48e05e91b4f38ee1f78cdd249"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 47004,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 124,
+            "samples": [
+              79146.16935483864,
+              85337.70161290297,
+              83081.31451612935,
+              76684.1370967745,
+              79018.14516129029,
+              78931.11290322592,
+              80358.5322580648,
+              76465.39516129006,
+              91347.44354838677,
+              83719.08064516135,
+              79029.23387096768,
+              87550.40322580637
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 355,
+            "samples": [
+              26557.746478873236,
+              27313.732394366165,
+              25453.636619718185,
+              26946.478873239525,
+              28551.760563380438,
+              26195.4225352111,
+              28543.780281690273,
+              27197.88732394373,
+              36641.90140845074,
+              25480.752112676,
+              29592.135211267716,
+              27576.171830985873
+            ]
+          },
+          {
+            "case": "Select an Electron patch release",
+            "iterations": 463,
+            "samples": [
+              19378.330453563744,
+              20390.749460043226,
+              19602.503239740843,
+              21076.045356371415,
+              19188.805615550722,
+              19101.423326133998,
+              21718.77321814254,
+              22456.352051835845,
+              20386.609071274223,
+              20361.231101511792,
+              20412.43844492443,
+              20777.177105831473
+            ]
+          },
+          {
+            "case": "Map the last three Electron major lines",
+            "iterations": 215,
+            "samples": [
+              46824.03255814025,
+              46211.04651162801,
+              43184.69302325591,
+              44780.232558138974,
+              45048.641860465825,
+              40056.78139534888,
+              45841.66976744179,
+              44906.00930232578,
+              45950.19069767426,
+              44236.4325581387,
+              41694.76744186055,
+              44743.02325581427
+            ]
+          }
+        ],
+        "checksum": 11584
+      },
+      "vpm": {
+        "pid": 47005,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 124,
+            "samples": [
+              79287.63709677427,
+              80757.05645161301,
+              78591.06451612907,
+              80742.94354838731,
+              81911.95967741935,
+              84271.84677419388,
+              83423.04838709657,
+              81136.75806451635,
+              84497.98387096786,
+              77976.14516129025,
+              82512.09677419387,
+              82220.42741935488
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 355,
+            "samples": [
+              27832.394366197135,
+              25881.33802816923,
+              28332.50985915494,
+              27996.83098591564,
+              25105.515492957788,
+              26669.952112675852,
+              24354.81126760549,
+              27050.47042253503,
+              26312.557746478873,
+              28205.633802816676,
+              27236.38309859146,
+              28117.01971830983
+            ]
+          },
+          {
+            "case": "Select an Electron patch release",
+            "iterations": 463,
+            "samples": [
+              25984.07127429803,
+              23197.354211663005,
+              25002.159827213625,
+              26309.84449244065,
+              20117.52915766725,
+              24063.714902807915,
+              20349.533477321795,
+              20737.58099352049,
+              19530.77753779688,
+              20815.334773218237,
+              19940.874730021565,
+              21688.535637149
+            ]
+          },
+          {
+            "case": "Map the last three Electron major lines",
+            "iterations": 215,
+            "samples": [
+              44708.91627907,
+              41503.48837209221,
+              43443.995348837256,
+              43657.367441860624,
+              45496.89767441863,
+              43759.30232558118,
+              42501.74418604707,
+              43141.27906976822,
+              47285.07906976691,
+              43307.753488372415,
+              43976.93953488289,
+              45728.293023256454
+            ]
+          }
+        ],
+        "checksum": 8256
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 47009,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 136,
+            "samples": [
+              77868.86764705891,
+              79148.89705882355,
+              75606.6176470586,
+              76766.85294117648,
+              79271.74999999999,
+              76028.18382352982,
+              75279.72058823534,
+              73851.10294117639,
+              77925.55147058814,
+              80492.03676470577,
+              79684.125,
+              77172.794117647
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 372,
+            "samples": [
+              25971.551075268893,
+              25356.182795698936,
+              26159.946236559095,
+              26133.400537634454,
+              27511.983870967793,
+              27658.491935484115,
+              25975.35752688166,
+              27896.9543010752,
+              26574.93279569877,
+              28300.5161290322,
+              26116.04032258082,
+              27084.677419354928
+            ]
+          },
+          {
+            "case": "Select an Electron patch release",
+            "iterations": 488,
+            "samples": [
+              21060.02459016391,
+              19988.89959016375,
+              19970.54303278692,
+              26256.829918032905,
+              21022.711065573836,
+              19115.778688524748,
+              19851.008196721225,
+              18603.057377049015,
+              21099.47131147527,
+              19986.594262295126,
+              19692.538934426237,
+              19248.975409835868
+            ]
+          },
+          {
+            "case": "Map the last three Electron major lines",
+            "iterations": 212,
+            "samples": [
+              65675.51415094359,
+              60012.183962264084,
+              46861.63679245279,
+              43693.000000000626,
+              44421.58018867921,
+              45060.731132075874,
+              44465.01415094417,
+              45071.344339623065,
+              45407.033018868104,
+              42680.22641509509,
+              45067.216981132726,
+              48127.358490566985
+            ]
+          }
+        ],
+        "checksum": 10880
+      },
+      "upstream": {
+        "pid": 47039,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 136,
+            "samples": [
+              79404.41176470593,
+              75346.81617647031,
+              83853.86029411739,
+              79156.55882352933,
+              81319.85294117658,
+              79551.47058823542,
+              83172.18382352946,
+              80302.69852941195,
+              76578.125,
+              77041.36029411756,
+              79469.97794117671,
+              79753.05882352966
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 372,
+            "samples": [
+              27819.330645161306,
+              30725.9193548389,
+              27168.120967741914,
+              26372.198924730983,
+              27510.080645161255,
+              26842.62903225805,
+              25733.983870967706,
+              30966.510752688177,
+              28464.045698924983,
+              30669.803763440927,
+              28561.045698924565,
+              29910.05913978487
+            ]
+          },
+          {
+            "case": "Select an Electron patch release",
+            "iterations": 488,
+            "samples": [
+              20773.565573770582,
+              18778.26229508185,
+              18498.719262295093,
+              18101.17827868862,
+              20812.329918032854,
+              18485.655737704834,
+              18858.52049180321,
+              20177.93852459005,
+              19438.182377049092,
+              19614.58401639341,
+              20313.098360655673,
+              20095.456967212976
+            ]
+          },
+          {
+            "case": "Map the last three Electron major lines",
+            "iterations": 212,
+            "samples": [
+              40892.68867924491,
+              41054.44339622628,
+              44020.24056603746,
+              38923.74528301848,
+              43855.93396226418,
+              42193.9858490575,
+              47176.297169811565,
+              46667.45283018929,
+              42043.042452829286,
+              44336.476415094665,
+              44032.235849056604,
+              41468.55660377361
+            ]
+          }
+        ],
+        "checksum": 8192
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 47081,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 127,
+            "samples": [
+              80466.53543307078,
+              79086.61417322821,
+              77861.88188976343,
+              79574.80314960626,
+              77360.23622047239,
+              74232.28346456701,
+              82767.06299212594,
+              78617.12598425196,
+              76572.18110236229,
+              78591.20472440954,
+              78748.36220472428,
+              78828.74015748
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 367,
+            "samples": [
+              24974.455040872184,
+              26683.6975476842,
+              23888.852861035368,
+              25405.768392370406,
+              27812.32970027253,
+              22945.38964577637,
+              29205.495912806353,
+              26572.43324250673,
+              26847.75204359667,
+              25122.730245231705,
+              26867.506811989035,
+              24885.673024522977
+            ]
+          },
+          {
+            "case": "Select an Electron patch release",
+            "iterations": 505,
+            "samples": [
+              20208.992079207772,
+              19952.72277227732,
+              19481.354455445507,
+              20005.609900990163,
+              19402.55841584148,
+              20676.154455445565,
+              18871.700990098812,
+              18569.38811881201,
+              19939.68712871301,
+              20481.188118812028,
+              19268.31683168318,
+              18613.285148514686
+            ]
+          },
+          {
+            "case": "Map the last three Electron major lines",
+            "iterations": 237,
+            "samples": [
+              41510.89873417666,
+              43272.32911392449,
+              41444.092827004926,
+              43381.68354430397,
+              46263.53586497857,
+              43348.45147679385,
+              43684.59915611863,
+              42252.28691983108,
+              44720.46413502156,
+              38363.39662447309,
+              46837.20253164506,
+              44288.85654008421
+            ]
+          }
+        ],
+        "checksum": 11776
+      },
+      "vpm": {
+        "pid": 47082,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 127,
+            "samples": [
+              77560.36220472443,
+              73100.39370078739,
+              79436.02362204713,
+              76908.13385826777,
+              77222.44094488198,
+              77350.06299212611,
+              75777.55905511834,
+              75133.52755905529,
+              80381.2362204724,
+              78238.84251968497,
+              78109.5748031496,
+              72184.05511811018
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 367,
+            "samples": [
+              24708.332425068053,
+              26821.75204359695,
+              24529.291553133215,
+              26313.465940054622,
+              24171.207084468522,
+              26631.471389645638,
+              24541.553133515015,
+              25743.299727520578,
+              28341.506811989162,
+              26119.664850136225,
+              26315.16893732986,
+              23556.425068119956
+            ]
+          },
+          {
+            "case": "Select an Electron patch release",
+            "iterations": 505,
+            "samples": [
+              19514.43960396035,
+              20186.386138614056,
+              21014.932673267256,
+              19012.62376237616,
+              26130.281188118777,
+              21436.633663366178,
+              22066.419801980246,
+              19690.18217821778,
+              20220.79207920792,
+              19829.124752475378,
+              21197.029702970176,
+              19865.34653465332
+            ]
+          },
+          {
+            "case": "Map the last three Electron major lines",
+            "iterations": 237,
+            "samples": [
+              45311.53586497889,
+              42755.44725738417,
+              44622.54008438836,
+              44654.00843881796,
+              40415.26160337529,
+              43139.59493670864,
+              43301.68776371327,
+              42015.82278480931,
+              42594.586497890814,
+              45694.97046413495,
+              44131.15611814377,
+              41292.89873417733
+            ]
+          }
+        ],
+        "checksum": 8064
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 47091,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 130,
+            "samples": [
+              81077.56153846161,
+              75973.4,
+              78871.79999999996,
+              84031.08461538453,
+              78391.98461538435,
+              78987.82307692351,
+              77931.73076923075,
+              75778.5230769234,
+              72384.93846153827,
+              71890.70769230739,
+              75535.25384615402,
+              79605.44615384606
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 366,
+            "samples": [
+              27586.63387978152,
+              25191.710382513524,
+              30788.024590163935,
+              23399.590163934467,
+              25700.934426229356,
+              23917.34972677587,
+              26845.28688524592,
+              25753.30327868848,
+              24594.603825136586,
+              27729.054644808955,
+              24885.245901639202,
+              26722.450819671973
+            ]
+          },
+          {
+            "case": "Select an Electron patch release",
+            "iterations": 532,
+            "samples": [
+              20535.1672932331,
+              19140.821428571384,
+              19218.515037593952,
+              19618.4210526316,
+              18452.77255639094,
+              19987.390977443578,
+              18525.53195488705,
+              20252.584586466095,
+              18263.157894736854,
+              18733.003759398496,
+              19686.169172932478,
+              18338.189849623974
+            ]
+          },
+          {
+            "case": "Map the last three Electron major lines",
+            "iterations": 230,
+            "samples": [
+              40828.80434782609,
+              43331.343478260584,
+              43591.66956521676,
+              44775.7260869564,
+              42427.90000000004,
+              42657.06521739108,
+              39657.24347826045,
+              44984.05652173895,
+              46698.1869565218,
+              41086.234782608735,
+              45156.521739131276,
+              46053.443478261055
+            ]
+          }
+        ],
+        "checksum": 10752
+      },
+      "upstream": {
+        "pid": 47104,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 130,
+            "samples": [
+              77152.5692307692,
+              74287.50000000001,
+              74763.14615384598,
+              79360.89230769225,
+              79162.49999999972,
+              73823.3999999999,
+              76586.21538461497,
+              79108.969230769,
+              74633.97692307712,
+              79832.04615384633,
+              74755.13076923073,
+              79992.9461538463
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 366,
+            "samples": [
+              26169.85519125654,
+              25558.74316939899,
+              26208.4480874315,
+              25369.193989071024,
+              26187.956284152984,
+              25671.10655737704,
+              24887.978142076296,
+              28814.89071038248,
+              25833.103825136684,
+              25818.759562841475,
+              24481.330601092774,
+              27958.789617486145
+            ]
+          },
+          {
+            "case": "Select an Electron patch release",
+            "iterations": 532,
+            "samples": [
+              20230.107142857196,
+              19666.902255639165,
+              19405.466165413556,
+              19630.09210526299,
+              18780.624060150247,
+              21413.84774436085,
+              20025.45300751883,
+              19601.896616541424,
+              18402.490601503952,
+              19360.902255639226,
+              19660.40225563912,
+              19770.52067669175
+            ]
+          },
+          {
+            "case": "Map the last three Electron major lines",
+            "iterations": 230,
+            "samples": [
+              39273.734782608226,
+              42252.8956521734,
+              42155.79565217388,
+              41576.44782608753,
+              43472.826086956404,
+              41689.49565217427,
+              41588.22173913094,
+              44296.739130435446,
+              43784.599999999635,
+              40446.37391304367,
+              43638.76956521796,
+              42470.29130434859
+            ]
+          }
+        ],
+        "checksum": 8192
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 47118,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 138,
+            "samples": [
+              78292.27536231872,
+              74987.92028985484,
+              70833.93478260866,
+              85779.5942028985,
+              77664.85507246353,
+              75347.8260869563,
+              73113.22463768125,
+              75548.00724637658,
+              74338.46376811604,
+              79610.20289855055,
+              81830.00724637661,
+              74821.8623188407
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 387,
+            "samples": [
+              26077.196382429127,
+              23015.93540051669,
+              27409.237726098312,
+              25607.343669250582,
+              26499.568475452066,
+              24463.824289405613,
+              28061.69250645992,
+              26574.612403100953,
+              23330.963824289443,
+              25945.304909560775,
+              24387.490956072586,
+              24527.34625322992
+            ]
+          },
+          {
+            "case": "Select an Electron patch release",
+            "iterations": 529,
+            "samples": [
+              19041.11531190934,
+              23144.37618147451,
+              18171.31379962189,
+              20360.82230623806,
+              20274.969754253307,
+              18081.75803402645,
+              19916.351606805307,
+              18797.574669187037,
+              20586.877126654002,
+              20651.937618147527,
+              21101.606805292933,
+              18944.55009451792
+            ]
+          },
+          {
+            "case": "Map the last three Electron major lines",
+            "iterations": 252,
+            "samples": [
+              41961.3095238091,
+              43864.91269841257,
+              39820.26984126948,
+              40240.07936507926,
+              43784.39285714256,
+              44790.1785714279,
+              40347.555555555686,
+              42220.07142857094,
+              41628.805555555955,
+              43688.49206349252,
+              42832.50396825419,
+              41310.35317460276
+            ]
+          }
+        ],
+        "checksum": 10624
+      },
+      "vpm": {
+        "pid": 47119,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 138,
+            "samples": [
+              82887.68115942033,
+              73473.42753623184,
+              74931.45652173934,
+              77352.65942028986,
+              87225.23913043475,
+              77882.24637681157,
+              78038.347826087,
+              78283.21014492764,
+              76291.97101449291,
+              71865.6376811595,
+              79597.82608695672,
+              75465.5797101452
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 387,
+            "samples": [
+              25454.6718346253,
+              24445.627906976788,
+              25526.268733850007,
+              25996.552971576144,
+              25878.2299741604,
+              26349.806201550295,
+              24119.83204134373,
+              31593.346253230007,
+              25214.14728682174,
+              27010.873385012674,
+              26083.441860465107,
+              23489.77002583987
+            ]
+          },
+          {
+            "case": "Select an Electron patch release",
+            "iterations": 529,
+            "samples": [
+              19524.10207939492,
+              18571.281663516063,
+              20159.02646502838,
+              19480.62381852552,
+              18108.459357277934,
+              18438.79962192825,
+              19862.081285444372,
+              18397.999999999938,
+              18744.251417769363,
+              19254.646502835498,
+              18502.99243856338,
+              18668.085066162515
+            ]
+          },
+          {
+            "case": "Map the last three Electron major lines",
+            "iterations": 252,
+            "samples": [
+              40536.87301587338,
+              41524.638888888825,
+              43245.86507936515,
+              43109.12698412671,
+              39518.186507936865,
+              45304.89285714284,
+              46434.194444444416,
+              44112.10317460242,
+              40665.3412698412,
+              40808.035714285834,
+              42315.30952380949,
+              41275.297619047284
+            ]
+          }
+        ],
+        "checksum": 7936
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 47128,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 127,
+            "samples": [
+              79657.48031496065,
+              75197.83464566959,
+              72662.0708661415,
+              80738.84251968493,
+              77899.60629921277,
+              72638.44881889751,
+              72061.67716535441,
+              74596.45669291336,
+              73859.25196850365,
+              73495.74015748025,
+              81140.0866141734,
+              82561.35433070878
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 402,
+            "samples": [
+              27099.813432835617,
+              28557.109452736346,
+              24260.572139303746,
+              27066.33582089528,
+              25392.723880596877,
+              26450.559701492693,
+              28410.447761193867,
+              24337.37562189062,
+              26576.49253731323,
+              24787.83084577108,
+              26254.353233830905,
+              27767.930348258586
+            ]
+          },
+          {
+            "case": "Select an Electron patch release",
+            "iterations": 509,
+            "samples": [
+              19960.05108055013,
+              21472.41257367378,
+              20094.548133595243,
+              20100.687622789872,
+              18121.72495088394,
+              20802.88212180744,
+              20733.626719056916,
+              19956.614931237717,
+              21306.074656188794,
+              18353.22593320224,
+              19431.563850687642,
+              19816.96070726929
+            ]
+          },
+          {
+            "case": "Map the last three Electron major lines",
+            "iterations": 229,
+            "samples": [
+              40959.240174671686,
+              42535.11790393016,
+              46189.956331878166,
+              42404.47598253247,
+              44325.873362445374,
+              44451.419213973524,
+              42423.034934497344,
+              44396.10480349333,
+              44435.58951965014,
+              42186.681222707455,
+              41476.34934497745,
+              47597.70742358107
+            ]
+          }
+        ],
+        "checksum": 10880
+      },
+      "upstream": {
+        "pid": 47129,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Resolve the production browser query",
+            "iterations": 127,
+            "samples": [
+              81630.25196850415,
+              83724.07874015771,
+              84813.97637795303,
+              84367.7795275593,
+              79272.31496063001,
+              80282.48031496063,
+              79708.66141732276,
+              76317.91338582654,
+              81995.40944881919,
+              79724.08661417359,
+              82256.88976377984,
+              82418.63779527572
+            ]
+          },
+          {
+            "case": "Resolve the development browser query",
+            "iterations": 402,
+            "samples": [
+              24899.77363184062,
+              26132.46268656728,
+              27213.203980099493,
+              26417.599502487512,
+              26711.027363184134,
+              26573.17661691539,
+              25805.24378109444,
+              26505.28606965174,
+              24537.313432835905,
+              27349.191542288536,
+              26063.223880596885,
+              24481.75621890555
+            ]
+          },
+          {
+            "case": "Select an Electron patch release",
+            "iterations": 509,
+            "samples": [
+              20132.039292730846,
+              19160.937131630697,
+              20380.239685658013,
+              56951.375245579555,
+              107506.13948919457,
+              32940.3241650292,
+              54739.603143418586,
+              24860.67387033424,
+              20314.504911591455,
+              19263.09823182698,
+              22147.10216109997,
+              20622.29862475446
+            ]
+          },
+          {
+            "case": "Map the last three Electron major lines",
+            "iterations": 229,
+            "samples": [
+              43254.91266375468,
+              41709.60698689971,
+              44358.44104803508,
+              45582.969432314305,
+              40639.55458515293,
+              44090.79475982555,
+              45965.24454148506,
+              43601.52838427882,
+              45817.68558951971,
+              44271.104803492686,
+              41084.786026200825,
+              43659.38864628841
+            ]
+          }
+        ],
+        "checksum": 8064
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Resolve the production browser query",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 79752.35080645172,
+          "vpmNs": 81524.35887096784,
+          "changePct": 2.221888190877963
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 79510.72426470606,
+          "vpmNs": 77520.83088235295,
+          "changePct": -2.5026729422415794
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 78682.74409448812,
+          "vpmNs": 77286.25196850405,
+          "changePct": -1.774839123947003
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 76869.39230769209,
+          "vpmNs": 78161.85769230756,
+          "changePct": 1.6813784340092175
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 75447.91666666644,
+          "vpmNs": 77617.45289855072,
+          "changePct": 2.8755416023870106
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 81812.83070866167,
+          "vpmNs": 74897.14566929147,
+          "changePct": -8.45305678762931
+        }
+      ]
+    },
+    {
+      "case": "Resolve the development browser query",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 27255.80985915495,
+          "vpmNs": 27143.426760563245,
+          "changePct": -0.41232713015113553
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 28141.688172043145,
+          "vpmNs": 26367.439516128932,
+          "changePct": -6.304698726911518
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 25989.100817438568,
+          "vpmNs": 25931.482288828403,
+          "changePct": -0.22170266303135344
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 25825.931693989078,
+          "vpmNs": 25727.118852458916,
+          "changePct": -0.3826109458547
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 25776.32428940568,
+          "vpmNs": 25702.249354005202,
+          "changePct": -0.28737586697309414
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 26275.031094527396,
+          "vpmNs": 26513.52611940296,
+          "changePct": 0.9076869367634632
+        }
+      ]
+    },
+    {
+      "case": "Select an Electron patch release",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 20388.679265658724,
+          "vpmNs": 21251.935205183618,
+          "changePct": 4.233996367674986
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 19526.383196721254,
+          "vpmNs": 19978.568647541026,
+          "changePct": 2.3157665516658543
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 19710.52079207926,
+          "vpmNs": 20203.589108910986,
+          "changePct": 2.5015489039227568
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 19645.247180451057,
+          "vpmNs": 19179.668233082666,
+          "changePct": -2.369931735100217
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 20095.660680529305,
+          "vpmNs": 18706.16824196594,
+          "changePct": -6.9143904281268265
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 21384.700392927218,
+          "vpmNs": 20027.299607072688,
+          "changePct": -6.347532398927025
+        }
+      ]
+    },
+    {
+      "case": "Map the last three Electron major lines",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 44843.12093023238,
+          "vpmNs": 43708.334883720905,
+          "changePct": -2.5305688430495077
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 43024.95990566084,
+          "vpmNs": 45069.280660377895,
+          "changePct": 4.751476257501586
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 43365.067510548906,
+          "vpmNs": 43220.64135021096,
+          "changePct": -0.33304723970005723
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 42204.34565217364,
+          "vpmNs": 43461.50652173867,
+          "changePct": 2.9787474491984822
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 42090.69047619002,
+          "vpmNs": 41919.97420634916,
+          "changePct": -0.405591516578796
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 43875.09170305698,
+          "vpmNs": 43430.49563318776,
+          "changePct": -1.0133222578273093
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Resolve the production browser query",
+      "upstream_ns": 79097,
+      "vpm_ns": 77841,
+      "change_pct": 0,
+      "upstream_first_pct": 0.2,
+      "vpm_first_pct": -0.4,
+      "process_range_pct": "2.2, -2.5, -1.8, 1.7",
+      "control_max_abs_pct": 8.5,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Resolve the development browser query",
+      "upstream_ns": 26622,
+      "vpm_ns": 26149,
+      "change_pct": -0.4,
+      "upstream_first_pct": -0.3,
+      "vpm_first_pct": -3.3,
+      "process_range_pct": "-0.4, -6.3, -0.2, -0.4",
+      "control_max_abs_pct": 0.9,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Select an Electron patch release",
+      "upstream_ns": 19678,
+      "vpm_ns": 20091,
+      "change_pct": 2.4,
+      "upstream_first_pct": 3.4,
+      "vpm_first_pct": 0,
+      "process_range_pct": "4.2, 2.3, 2.5, -2.4",
+      "control_max_abs_pct": 6.9,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Map the last three Electron major lines",
+      "upstream_ns": 43195,
+      "vpm_ns": 43585,
+      "change_pct": 1.3,
+      "upstream_first_pct": -1.4,
+      "vpm_first_pct": 3.9,
+      "process_range_pct": "-2.5, 4.8, -0.3, 3.0",
+      "control_max_abs_pct": 1,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}
