@@ -1571,6 +1571,11 @@ jobs:
           node --test packages/vbabel-parser/test/parser.test.cjs
           node scripts/babel-language-conformance/parser.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbabel-parser scripts/babel-language-conformance/parser.cjs
+      - name: Babel module generation and mappings on node
+        run: |
+          node --test packages/vbabel-generator/test/generator.test.cjs
+          node scripts/babel-language-conformance/generator.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbabel-generator scripts/babel-language-conformance/generator.cjs vbabel-parser
       - name: Worker ignore rules on node
         run: |
           node scripts/pirates-conformance/ignore.cjs
@@ -3680,6 +3685,10 @@ jobs:
           npm --prefix scripts/babel-language-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vbabel-parser/test/parser.test.cjs
           bun scripts/babel-language-conformance/parser.cjs
+      - name: Babel module generation and mappings on bun
+        run: |
+          bun test packages/vbabel-generator/test/generator.test.cjs
+          bun scripts/babel-language-conformance/generator.cjs
       - name: Worker ignore rules on bun
         run: |
           bun scripts/pirates-conformance/ignore.cjs
@@ -4617,6 +4626,8 @@ jobs:
         run: node --test packages/vbabel-helper-compilation-targets/test/targets.test.cjs
       - name: Windows CLI and Firestore source analysis
         run: node --test packages/vbabel-parser/test/parser.test.cjs
+      - name: Windows Babel module generation and mappings
+        run: node --test packages/vbabel-generator/test/generator.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

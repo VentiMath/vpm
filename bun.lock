@@ -99,6 +99,14 @@
       "name": "vbabel-compat-data",
       "version": "7.29.0",
     },
+    "packages/vbabel-generator": {
+      "name": "vbabel-generator",
+      "version": "8.1.9",
+      "dependencies": {
+        "vgen-mapping": "0.3.13",
+        "vtrace-mapping": "0.3.31",
+      },
+    },
     "packages/vbabel-helper-annotate-as-pure": {
       "name": "vbabel-helper-annotate-as-pure",
       "version": "7.29.7",
@@ -3350,6 +3358,8 @@
     "vbabel-code-frame": ["vbabel-code-frame@workspace:packages/vbabel-code-frame"],
 
     "vbabel-compat-data": ["vbabel-compat-data@workspace:packages/vbabel-compat-data"],
+
+    "vbabel-generator": ["vbabel-generator@workspace:packages/vbabel-generator"],
 
     "vbabel-helper-annotate-as-pure": ["vbabel-helper-annotate-as-pure@workspace:packages/vbabel-helper-annotate-as-pure"],
 

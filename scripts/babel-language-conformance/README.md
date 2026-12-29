@@ -7,3 +7,9 @@ Install the pinned Babel 8.1.9 controls with `npm ci --ignore-scripts` here. The
 Run `node parser.cjs` and `bun parser.cjs`. The public fixtures compare 3,311 node signatures across 111 modules with [vbabel-parser](../../packages/vbabel-parser). They exercise bindings, template paths, TS wrappers, JSX, optional chains and exact offsets. A separate generic-arrow test uses the reference TypeScript result when the reference's combined JSX mode rejects the same input.
 
 In a local application audit, both source readers produced matching results for 87 requests across 18 command files and 140 writes across 133 files selected by the Firestore scan. The reference needed TypeScript-only mode for three plain TypeScript files with generic arrows. These aggregate results are separate from the public fixtures. The [benchmark](../../packages/vbabel-parser/bench/results) times parsing with source locations on synthetic modules and verifies the resulting node spans outside timing.
+
+## Generator
+
+Run `node generator.cjs` and `bun generator.cjs`. The [generator](../../packages/vbabel-generator) suite reparses 16 example modules with two input parsers and two output layouts. It checks grouping on 288 programmatically constructed binary expressions, traces a renamed identifier through two maps and runs an unchanged Babel Core 8.1.9 with the generator, then with the parser and generator together.
+
+The separate local audit regenerated the same 151 application modules from each parser and compared reparsed program trees. All matched after excluding positions, raw spellings and comments. The [public benchmarks](../../packages/vbabel-generator/bench/results) use synthetic inputs with the same prebuilt Babel trees on each side. The typed write case requests and reads the encoded map. Installation, parsing and verification are outside timing.

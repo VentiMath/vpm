@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "@babel/generator",
+    "version": "8.1.9",
+    "npmIntegrity": "sha512-Xifz+mfkJT1FhZ2H5UhimkjQ1vn97uJPaKWL5UQcm7EIHFzIOiO39xuhjAS58oe/nT0xvNs96+B2rbuQ/Ydiqg==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Babel Core transform output for application JavaScript and TypeScript modules."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "JavaScript, TypeScript and JSX generation with named source mappings. See README for limits."
+  },
+  "changes": [
+    "Build mappings through vgen-mapping.",
+    "Emit code from the current nodes, including changed expressions and injected declarations."
+  ],
+  "references": [
+    "https://github.com/babel/babel",
+    "https://babeljs.io/docs/babel-generator"
+  ]
+}
