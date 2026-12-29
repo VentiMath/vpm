@@ -134,3 +134,71 @@ test("TypeScript override is contextual on derived class members", () => {
     SyntaxError,
   );
 });
+test("class contracts and property suffixes preserve runtime initializers", () => {
+  const [t] = parse(
+    "class Editor implements ui.Store<number>, Disposable { label?: string; private buffer!: Uint8Array; count = read(); }",
+    opts,
+  ).program.body;
+  assert.equal(t.implements[0].type, "TSClassImplements");
+  assert.equal(t.implements[0].expression.property.name, "Store");
+  assert.equal(t.implements[1].expression.name, "Disposable");
+  const [optional, definite, value] = t.body.body;
+  assert.equal(optional.optional, true);
+  assert.equal(definite.definite, true);
+  assert.equal(value.value.callee.name, "read");
+  for (const invalid of [
+    "class Row { value!; }",
+    "class Row { value?!: number; }",
+    "class Row implements { }",
+  ])
+    assert.throws(() => parse(invalid, opts), SyntaxError);
+  assert.throws(() => parse("class Row { item?: T }"), SyntaxError);
+});
+test("declarations, overloads, predicates and function-valued arrow results", () => {
+  const ast = parse(
+    [
+      'declare module "*.txt" { const text: string; export default text; }',
+      "declare global { interface Window { item?: string } }",
+      "declare const enabled: boolean;",
+      "function select<T>(p:(x:unknown)=>x is T): T;",
+      "function select(p: unknown) { return read(); }",
+      "const on = (cb: () => void): (() => void) => { return () => cb(); };",
+      "export = enabled ? start() : stop();",
+    ].join("\n"),
+    opts,
+  ).program.body;
+  assert.deepEqual(
+    ast.map((v) => v.type),
+    [
+      "TSModuleDeclaration",
+      "TSModuleDeclaration",
+      "VariableDeclaration",
+      "TSDeclareFunction",
+      "FunctionDeclaration",
+      "VariableDeclaration",
+      "TSExportAssignment",
+    ],
+  );
+  assert.equal(ast[2].declare, true);
+  assert.equal(ast[4].body.body[0].argument.callee.name, "read");
+  assert.equal(ast[5].declarations[0].init.body.type, "BlockStatement");
+  assert.equal(ast[6].expression.alternate.callee.name, "stop");
+  assert.throws(() => parse("const missing: T;", opts), SyntaxError);
+});
+test("type templates use type expressions and only tagged templates allow invalid escapes", () => {
+  const type =
+    "type Stem<K> = K extends `${infer Prefix}_id` ? Prefix : never;";
+  assert.equal(
+    parse(type, opts).program.body[0].typeAnnotation.type,
+    "TSConditionalType",
+  );
+  const tag = parseExpression("String.raw`\\underbrace{a}${read()}`", opts);
+  assert.equal(tag.quasi.quasis[0].value.cooked, null);
+  assert.equal(tag.quasi.quasis[0].value.raw, "\\underbrace{a}");
+  assert.equal(tag.quasi.expressions[0].callee.name, "read");
+  assert.throws(() => parseExpression("`\\underbrace`", opts), SyntaxError);
+  assert.throws(
+    () => parseExpression("String.raw`\\underbrace", opts),
+    SyntaxError,
+  );
+});

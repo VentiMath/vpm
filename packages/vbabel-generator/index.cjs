@@ -219,6 +219,7 @@ class Printer {
   modifiers(n) {
     if (n.accessibility) this.put(n.accessibility + " ");
     if (n.static) this.put("static ");
+    if (n.override) this.put("override ");
     if (n.readonly) this.put("readonly ");
   }
   signature(n) {
@@ -330,6 +331,7 @@ class Printer {
         );
         return this.put(";");
       case "VariableDeclaration":
+        if (n.declare) this.put("declare ");
         this.declaration(n);
         return this.put(";");
       case "VariableDeclarator":
@@ -478,6 +480,10 @@ class Printer {
           this.emit(n.superClass, 17);
           this.emit(n.superTypeArguments);
         }
+        if (n.implements?.length) {
+          this.put(" implements ");
+          this.list(n.implements);
+        }
         this.put(" ");
         return this.emit(n.body);
       case "ClassProperty":
@@ -498,6 +504,7 @@ class Printer {
         if (n.kind === "get" || n.kind === "set") this.put(n.kind + " ");
         if (n.generator) this.put("*");
         this.key(n);
+        if (n.optional) this.put("?");
         this.signature(n);
         this.put(" ");
         return this.emit(n.body);
@@ -650,6 +657,19 @@ class Printer {
         this.emit(n.expression, 10);
         this.put(n.type === "TSAsExpression" ? " as " : " satisfies ");
         return this.emit(n.typeAnnotation);
+      case "TSClassImplements":
+        this.emit(n.expression);
+        return this.emit(n.typeArguments);
+      case "TSExportAssignment":
+        this.put("export = ");
+        this.emit(n.expression);
+        return this.put(";");
+      case "TSDeclareFunction":
+        if (n.declare) this.put("declare ");
+        this.put("function ");
+        this.emit(n.id);
+        this.signature(n);
+        return this.put(";");
       case "TSNonNullExpression":
         this.emit(n.expression, 17);
         return this.put("!");

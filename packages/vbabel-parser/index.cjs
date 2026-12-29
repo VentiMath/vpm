@@ -207,7 +207,7 @@ class Parser extends JSX {
       } else if (this.t === "`") {
         base = this.node(start, "TaggedTemplateExpression", {
           tag: base,
-          quasi: this.template(),
+          quasi: this.template("tagged"),
           ...(typeArguments && { typeArguments }),
         });
       } else if (optional) this.error();
@@ -302,7 +302,7 @@ class Parser extends JSX {
             this.t === "(" ? this.parameters() : async ? [this.id()] : null;
           if (!params) this.error();
           const returnType =
-            this.ts && this.t === ":" ? this.annotation(true) : null;
+            this.ts && this.t === ":" ? this.annotation(true, true) : null;
           if (this.t !== "=>" || this.newline) this.error();
           return { params, async, typeParameters, returnType };
         });
@@ -449,6 +449,7 @@ class Parser extends JSX {
       computed = this.eat("[");
     const key = computed ? this.assign() : this.key();
     if (computed) this.want("]");
+    if (this.ts && inClass && this.eat("?")) flags.optional = true;
     const prefix = key.type === "PrivateName" ? "ClassPrivate" : "Class";
     if (this.t === "(" || (this.ts && this.t === "<")) {
       const signature = this.signature();
@@ -469,6 +470,11 @@ class Parser extends JSX {
     }
     if (kind || async || generator) this.error("Expected method arguments");
     if (inClass) {
+      if (this.ts && !this.newline && this.eat("!")) {
+        if (flags.optional || this.t !== ":")
+          this.error("Expected a definite field annotation");
+        flags.definite = true;
+      }
       const typeAnnotation =
         this.ts && this.t === ":" ? this.annotation() : null;
       const value = this.eat("=") ? this.assign() : null;
@@ -566,6 +572,20 @@ class Parser extends JSX {
     const generator = this.eat("*"),
       id = this.kind === "id" || (declaration && !anonymous) ? this.id() : null;
     const signature = this.signature();
+    if (
+      declaration &&
+      this.ts &&
+      this.t !== "{" &&
+      (this.t === ";" || this.newline || !this.t)
+    ) {
+      this.semi();
+      return this.rawType(start, "TSDeclareFunction", {
+        async,
+        generator,
+        id,
+        ...signature,
+      });
+    }
     return this.node(
       start,
       declaration ? "FunctionDeclaration" : "FunctionExpression",
@@ -585,6 +605,26 @@ class Parser extends JSX {
     const superClass = this.eat("extends") ? this.unary() : null;
     const superTypeArguments =
       superClass && this.ts && this.t === "<" ? this.generic() : null;
+    const interfaces = [];
+    if (this.ts && this.eat("implements")) {
+      do {
+        const from = this.i;
+        let expression = this.id();
+        while (this.eat("."))
+          expression = this.node(from, "MemberExpression", {
+            object: expression,
+            computed: false,
+            property: this.id(),
+          });
+        const typeArguments = this.t === "<" ? this.generic() : null;
+        interfaces.push(
+          this.rawType(from, "TSClassImplements", {
+            expression,
+            typeArguments,
+          }),
+        );
+      } while (this.eat(",") && this.t !== "{");
+    }
     const pos = this.i;
     this.want("{");
     const body = [];
@@ -599,6 +639,7 @@ class Parser extends JSX {
         typeParameters,
         superClass,
         superTypeArguments,
+        ...(interfaces.length && { implements: interfaces }),
         body: this.node(pos, "ClassBody", { body }),
       },
     );
@@ -611,7 +652,7 @@ class Parser extends JSX {
     this.advance();
     return this.node(start, "BlockStatement", { body, directives: [] });
   }
-  variables(loop = false) {
+  variables(loop = false, ambient = false) {
     const start = this.i,
       kind = this.advance(),
       declarations = [];
@@ -619,7 +660,12 @@ class Parser extends JSX {
       const from = this.i,
         id = this.binding(),
         init = this.eat("=") ? this.assign() : null;
-      if (!init && kind === "const" && !(loop && ["of", "in"].includes(this.t)))
+      if (
+        !ambient &&
+        !init &&
+        kind === "const" &&
+        !(loop && ["of", "in"].includes(this.t))
+      )
         this.error("Expected initializer");
       declarations.push(this.node(from, "VariableDeclarator", { id, init }));
     } while (this.eat(","));
@@ -707,6 +753,11 @@ class Parser extends JSX {
   exportNode() {
     const start = this.i;
     this.want("export");
+    if (this.ts && this.eat("=")) {
+      const expression = this.assign();
+      this.semi();
+      return this.node(start, "TSExportAssignment", { expression });
+    }
     if (this.eat("default")) {
       let declaration;
       if (
@@ -799,6 +850,38 @@ class Parser extends JSX {
     if (this.t === "import" && !["(", "."].includes(this.ahead()))
       return this.importNode();
     if (this.t === "export") return this.exportNode();
+    if (
+      this.ts &&
+      this.t === "declare" &&
+      ["module", "global", "namespace", "const", "let", "var"].includes(
+        this.ahead(),
+      )
+    ) {
+      this.advance();
+      if (["const", "let", "var"].includes(this.t)) {
+        const { kind, declarations } = this.variables(false, true);
+        return this.node(start, "VariableDeclaration", {
+          kind,
+          declarations,
+          declare: true,
+        });
+      }
+      const kind = this.t;
+      if (kind !== "global") this.advance();
+      const id = this.kind === "str" ? this.literal() : this.id();
+      let body = null;
+      if (this.t === "{") {
+        const pos = this.i;
+        this.group();
+        body = this.rawType(pos, "TSModuleBlock");
+      } else this.semi();
+      return this.rawType(start, "TSModuleDeclaration", {
+        declare: true,
+        id,
+        kind,
+        body,
+      });
+    }
     if (this.t === "class") return this.classNode(true);
     if (
       this.t === "function" ||

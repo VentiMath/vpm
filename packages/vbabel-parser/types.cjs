@@ -31,7 +31,7 @@ module.exports = class Typed extends Scanner {
       if (!this.t || [")", "}", "]"].includes(this.t))
         this.error("Unclosed type group");
       if (Object.hasOwn(pairs, this.t)) this.group();
-      else if (this.t === "`") this.template();
+      else if (this.t === "`") this.template("type");
       else this.advance();
     }
     this.advance();
@@ -52,13 +52,13 @@ module.exports = class Typed extends Scanner {
         : "TSTypeParameterInstantiation",
     );
   }
-  annotation(predicate = false) {
+  annotation(predicate = false, arrowReturn = false) {
     const start = this.i;
     this.want(":");
-    const typeAnnotation = this.typeExpr(predicate);
+    const typeAnnotation = this.typeExpr(predicate, 0, arrowReturn);
     return this.node(start, "TSTypeAnnotation", { typeAnnotation });
   }
-  typeExpr(predicate = false, precedence = 0) {
+  typeExpr(predicate = false, precedence = 0, arrowReturn = false) {
     const start = this.i;
     if (this.t === "|" || this.t === "&") this.advance();
     let type;
@@ -66,8 +66,8 @@ module.exports = class Typed extends Scanner {
       if (this.t === "<") this.generic(true);
       if (this.t !== "(") this.error();
       this.group();
-      if (this.eat("=>")) {
-        this.typeExpr();
+      if (!arrowReturn && this.eat("=>")) {
+        this.typeExpr(true);
         type = this.rawType(start, "TSFunctionType");
       } else type = this.rawType(start, "TSParenthesizedType");
     } else if (this.t === "{" || this.t === "[") {
@@ -75,7 +75,7 @@ module.exports = class Typed extends Scanner {
       this.group();
       type = this.rawType(start, kind);
     } else if (this.t === "`") {
-      this.template();
+      this.template("type");
       type = this.rawType(start, "TSTemplateLiteralType");
     } else if (
       this.kind === "str" ||

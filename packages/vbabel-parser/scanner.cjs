@@ -251,7 +251,7 @@ class Scanner {
     this.advance(j + 1 + flags.length);
     return this.node(start, "RegExpLiteral", { pattern, flags });
   }
-  template() {
+  template(mode) {
     const start = this.i,
       s = this.s,
       quasis = [],
@@ -266,20 +266,22 @@ class Scanner {
       if (j >= s.length) this.error("Unterminated template", from);
       const raw = s.slice(from, j).replace(/\r\n?/g, "\n"),
         tail = s[j] === "`";
+      let cooked;
+      try {
+        cooked = decode(raw);
+      } catch (error) {
+        if (mode !== "tagged") throw error;
+        cooked = null;
+      }
       quasis.push(
-        this.node(
-          from,
-          "TemplateElement",
-          { value: { raw, cooked: decode(raw) }, tail },
-          j,
-        ),
+        this.node(from, "TemplateElement", { value: { raw, cooked }, tail }, j),
       );
       if (tail) {
         this.advance(j + 1);
         break;
       }
       this.advance(j + 2);
-      expressions.push(this.expression());
+      expressions.push(mode === "type" ? this.typeExpr() : this.expression());
       if (this.t !== "}") this.error("Expected end of interpolation");
       from = this.next;
     }

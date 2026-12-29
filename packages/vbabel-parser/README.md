@@ -18,6 +18,8 @@ The two application readers extract document references, write payloads and CLI 
 
 A generic arrow such as `<T>(x: T): T => x` remains a function when TypeScript and JSX are both enabled. The two plugins together in the reference parser reject this form. JSX expressions remain traversable. Annotations, assertions and parameter properties stay distinct from executable calls. Structural type bodies, type parameter lists and some compound types retain their spelling in `extra.raw`. They are opaque to type-level visitors.
 
+Class members support optional and definite field markers, contextual `override` and `implements` clauses. The reader recognizes overload declarations, typed callback predicates, ambient modules and TypeScript export assignments. Ambient module bodies remain opaque. A tagged template with a malformed Unicode escape preserves its raw text with a null cooked value. The same escape in an ordinary template is an error.
+
 This is a source reader for the documented grammar. It does not implement full ECMAScript validation, Babel's plugin ecosystem, comment attachment, Flow, decorators, token streams, recovery, early error checks or a complete TypeScript type tree. Directives remain string expression statements. Use it on project sources, never as a validator for untrusted programs.
 
 [Checks](../../scripts/babel-language-conformance#parser) · [Measurements](bench/results) · [Provenance](PROVENANCE.json)

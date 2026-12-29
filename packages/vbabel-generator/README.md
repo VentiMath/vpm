@@ -17,6 +17,8 @@ const { code, map } = generate(ast, {
 
 ## Scope
 
+The printer keeps TypeScript class contracts, `override`, optional and definite field annotations, overload signatures and `export =` assignments when processing the corresponding parser nodes.
+
 The printer handles declarations, functions, expression precedence, destructuring, imports and exports, classes, control flow, templates, JSX and the type syntax in the application analysis corpus. It reads Babel trees and [vbabel-parser](../vbabel-parser) trees. Edits to an identifier, literal, or expression are reflected in the output. Structural type regions represented only by the VPM parser's `extra.raw` retain their original text.
 
 Use `comments: false` to omit comments or `shouldPrintComment` to select them. Attached comments print once. Unattached file comments are anchored to statements, so positions of comments inside an expression can change. `compact` reduces line breaks without promising minification.

@@ -107,6 +107,14 @@ for (const [text, opts] of programs) {
   check(text, opts);
   check(text, opts, localParser);
 }
+for (const text of [
+  "class View extends Base implements ui.List<Item>, Disposable { label?: string; items!: Item[]; override render() { return format(this.items) } }",
+  "function size(x: number): number; function size(x: number) { return x }",
+  "declare const on: boolean; export = on ? start() : stop();",
+  "const subscribe = (cb: () => void): (() => void) => { return () => cb() };",
+  "const output = String.raw`\\underbrace{a}`;",
+])
+  check(text, tsx, localParser);
 const expression = parser.parseExpression("a + b * c");
 const operators = [
   "+",
