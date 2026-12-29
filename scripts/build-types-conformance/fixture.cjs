@@ -1,0 +1,138 @@
+"use strict";
+const { compiler, root } = require("../platform-types.cjs");
+const fs = require("node:fs"),
+  path = require("node:path"),
+  os = require("node:os");
+const assert = require("node:assert/strict");
+const { execFileSync } = require("node:child_process");
+const modules = path.join(__dirname, "node_modules");
+function run(command, args, cwd) {
+  try {
+    return execFileSync(command, args, {
+      cwd,
+      encoding: "utf8",
+      stdio: "pipe",
+      maxBuffer: 12 * 1024 * 1024,
+    });
+  } catch (error) {
+    throw Error(
+      command +
+        " failed\n" +
+        String(error.stdout).slice(0, 3100) +
+        "\n" +
+        String(error.stderr).slice(0, 800),
+    );
+  }
+}
+function fixture(pkg, action) {
+  const base = path.join(root, "packages", pkg);
+  const { upstream } = require(path.join(base, "PROVENANCE.json"));
+  const reference = path.join(modules, upstream.name);
+  const meta = require(path.join(reference, "package.json"));
+  assert.equal(meta.version, upstream.version);
+  const tsc = compiler();
+  const tmp = fs.mkdtempSync(
+    path.join(fs.realpathSync(os.tmpdir()), "vpm-declarations-"),
+  );
+  const workload = fs.readFileSync(
+    path.join(base, "test", "consumer.mts"),
+    "utf8",
+  );
+  function prepare(id, dir, extra = false, repeat = 1) {
+    const cwd = path.join(tmp, id),
+      file = path.resolve(dir, require(path.join(dir, "package.json")).types);
+    fs.mkdirSync(cwd);
+    fs.symlinkSync(modules, path.join(cwd, "node_modules"), "junction");
+    const files = [];
+    for (let i = 0; i < repeat; i++) {
+      const name = "consumer-" + i + ".mts";
+      fs.writeFileSync(path.join(cwd, name), workload);
+      files.push(name);
+    }
+    const paths = { [upstream.name]: [file] };
+    if (extra) {
+      // Exercise the archive's own name through package exports as well.
+      const probe = path.join(path.dirname(path.dirname(dir)), id + ".mts");
+      fs.writeFileSync(probe, 'import type * as Public from "' + pkg + '"\n');
+      files.push(probe);
+      const check = path.join(base, "test", "trees.cjs");
+      if (fs.existsSync(check)) {
+        files.push("trees.mts");
+        fs.writeFileSync(path.join(cwd, "trees.mts"), require(check)(require));
+      }
+    }
+    return function compile(mode = "Bundler", skip = false) {
+      const options = {
+        compilerOptions: {
+          noEmit: true,
+          strict: true,
+          skipLibCheck: skip,
+          target: "ESNext",
+          module: mode === "Bundler" ? "ESNext" : "NodeNext",
+          moduleResolution: mode,
+          types: ["node"],
+          paths,
+        },
+        files,
+      };
+      fs.writeFileSync(
+        path.join(cwd, "tsconfig.json"),
+        JSON.stringify(options),
+      );
+      const before = performance.now();
+      const out = run(
+        process.execPath,
+        [
+          tsc.path,
+          "-p",
+          "tsconfig.json",
+          "--listFiles",
+          "--extendedDiagnostics",
+          "--pretty",
+          "false",
+        ],
+        cwd,
+      );
+      const wall = performance.now() - before;
+      const listed = out.replaceAll("\\", "/").split(/\r?\n/);
+      assert(
+        listed.includes(file.replaceAll("\\", "/")),
+        file + " was not loaded",
+      );
+      const unwanted = listed.filter(
+        (line) =>
+          line.includes("/node_modules/" + upstream.name + "/") &&
+          line !== file.replaceAll("\\", "/"),
+      );
+      assert.deepEqual(unwanted, [], "a second copy resolved");
+      function metric(name) {
+        const s = listed.find((l) => l.startsWith(name + ":"));
+        const value = parseFloat(s?.slice(name.length + 1));
+        assert(Number.isFinite(value), name);
+        return value;
+      }
+      return {
+        wallMs: +wall.toFixed(2),
+        memoryK: metric("Memory used"),
+        files: metric("Files"),
+        checkMs: Math.round(metric("Check time") * 1000),
+        instantiations: metric("Instantiations"),
+      };
+    };
+  }
+  try {
+    return action({
+      tmp,
+      base,
+      reference,
+      meta,
+      upstream,
+      tsc,
+      prepare,
+      workload,
+    });
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+}
+module.exports = { fixture, run };

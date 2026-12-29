@@ -385,6 +385,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vrxjs](packages/vrxjs) | rxjs 7.8.2 | Routes compiler packets, handles callbacks and detaches subscriptions on exit without tslib. | [Caller checks](scripts/sass-helpers-conformance#streams), [measurements](packages/vrxjs/bench/results) |
 | [vrolldown-pluginutils](packages/vrolldown-pluginutils) | @rolldown/pluginutils 1.1.2 | Preserves query suffixes in Vite filters. Repeated checks of global and sticky expressions are independent of the previous module. | [Caller checks](scripts/vite-react-conformance#filters), [measurements](packages/vrolldown-pluginutils/bench/results) |
 | [vdetect-libc](packages/vdetect-libc) | detect-libc 2.1.2 | Chooses Linux native bindings without spawning a shell. With no ldd or runtime report, identifies the 32-bit ARM musl loader where 2.1.2 returns unknown. | [Caller checks](scripts/vite-react-conformance#libc), [measurements](packages/vdetect-libc/bench/results) |
+| [voxc-project-types](packages/voxc-project-types) | @oxc-project/types 0.165.1 | Type Rolldown parser output and visitor callbacks with discriminated syntax nodes. Plain JS can omit TypeScript-only fields. | [Caller checks](scripts/build-types-conformance#voxc-project-types), [measurements](packages/voxc-project-types/bench) |
 | [vxmlbuilder](packages/vxmlbuilder) | xmlbuilder 15.1.1 and 11.0.1 | One iterative XML writer serves plist and the older xml2js builder. Validates XML characters and keeps formatting separate from text values. | [Caller checks](scripts/plist-conformance#xml-writer), [measurements](packages/vxmlbuilder/bench/results) |
 | [vplist](packages/vplist) | plist 6.0.2 and 3.1.0 | The installed 3.1.0 encoder includes neighboring bytes of a typed array view and its reader rounds large integers. VPM preserves only the selected bytes and exact 64-bit integers, while retaining Buffer output for native-run. | [Caller checks](scripts/plist-conformance#apple-property-lists), [measurements](packages/vplist/bench/results) |
 | [vsax](packages/vsax) | sax 2.0.1, 1.5.0 and 1.1.4 | One strict parser over vsaxes serves xml2js and elementtree. Rejects duplicate attributes that both installed SAX versions silently discard. | [Caller checks](scripts/sax-conformance), [measurements](packages/vsax/bench/results) |
@@ -735,7 +736,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
 recorded by the tests. All 397 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **508 packages**, including eight declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **509 packages**, including nine declaration-only packages and
 browser packages `vtesting-library-react`, `vtesting-library-dom`, `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

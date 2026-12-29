@@ -1,0 +1,23 @@
+{
+  "upstream": {
+    "name": "@oxc-project/types",
+    "version": "0.165.1",
+    "integrity": "sha512-u0KG+S/5poBpghyPpUabtuANE9DF0xrT60h5ouR2t9GwCHNz6JjBkrlO+/nzTuAlsMJlUysMBsWO3gGcyHGQyg==",
+    "repository": "https://github.com/oxc-project/oxc"
+  },
+  "checked": "2026-12-29",
+  "caller": {
+    "revision": "56c1239fe7b2ed1daf5949b980e094141e199be9",
+    "version": "0.164.0",
+    "scope": "Rolldown 1.6.0 parser results and visitor callbacks in the Vite 8.4.6 build."
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "TypeScript syntax tree declarations for Rolldown and Vite. See README for limits."
+  },
+  "source": "Independent declarations based on Rolldown parser output, public visitor contracts and compiler checks. npm declarations are compiler controls only.",
+  "changes": [
+    "Represent JS and TypeScript parser field differences.",
+    "Narrow computed members and expression-bodied arrows by discriminator."
+  ]
+}

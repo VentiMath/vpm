@@ -1,0 +1,27 @@
+{
+  "name": "voxc-project-types",
+  "version": "0.165.1",
+  "description": "TypeScript syntax tree declarations for Rolldown and Vite",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.d.ts",
+    "PROVENANCE.json"
+  ],
+  "license": "MIT",
+  "vpm": {
+    "kind": "types",
+    "upstream": "@oxc-project/types@0.165.1",
+    "typescript": ">=7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/voxc-project-types"
+  }
+}
