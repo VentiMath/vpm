@@ -1,0 +1,23 @@
+{
+  "upstream": {
+    "name": "@types/estree",
+    "version": "1.0.11",
+    "integrity": "sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/estree"
+  },
+  "checked": "2026-12-29",
+  "caller": {
+    "revision": "4e4716a7f1d3f93515160ecba033e748a4195a18",
+    "version": "1.0.8",
+    "scope": "BaseNode through @rollup/pluginutils 5.3.0 and vite-plugin-svgr 5.2.0."
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "ESTree declarations for Rollup filter and binding utilities. See README for limits."
+  },
+  "source": "Original declarations derived from consumer signatures and compiler tests. The npm types are isolated comparison controls.",
+  "changes": [
+    "Keep the extension point open for syntax tools and discriminate the supported binding patterns.",
+    "Exercise real Rollup scope and name extraction on parser output."
+  ]
+}

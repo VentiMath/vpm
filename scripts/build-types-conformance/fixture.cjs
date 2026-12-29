@@ -50,6 +50,8 @@ function fixture(pkg, action) {
       files.push(name);
     }
     const paths = { [upstream.name]: [file] };
+    // A consumer imports the bare module, not its registry @types name.
+    if (pkg === "vestree-types") paths.estree = [file];
     if (pkg === "vcsstype") {
       // Resolve the same UI declarations in both comparisons. Their peer
       // queries must see the same React and CSS types as the fixture.

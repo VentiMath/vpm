@@ -41,3 +41,9 @@ Separately, TypeScript checked the VentiMath frontend with its current
 csstype 3.2.3, with vcsstype alone and with both VPM declarations together.
 Each compiler run loaded 5,205 files. The selected declarations replaced
 the originals in the file list.
+
+## vestree-types
+
+Run `node scripts/build-types-conformance/check.cjs vestree-types` and `node scripts/build-types-conformance/measure.cjs vestree-types`.
+
+The [consumer](../../packages/vestree-types/test/consumer.mts) loads Rollup plugin utilities 5.3.0, including the filter type used in the SVG plugin. It checks node locations, scope methods and binding patterns. The packed checks parse five binding forms with Rolldown and check the names and scopes returned by the unchanged plugin utilities. They also compile the resulting pattern objects against the installed types.
