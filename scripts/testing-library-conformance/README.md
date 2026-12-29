@@ -1182,3 +1182,14 @@ dependency graph and checks the hashes again. It verifies that callers see
 the same React, React DOM and DOM adapter instances. All four packages run
 their own installed tests and type checks. The Chrome probes cover names,
 generated text and role lookups with the installed accessibility helpers.
+
+## jsdom HTML and WebSocket clients
+
+The application uses jsdom 27.4.0. The [HTML comparison](parse5-contract.cjs) checks document and fragment structures, namespace and text handling, serialization, and dispatch to all four parser entry points through the real jsdom adapter. The [WebSocket comparison](ws-contract.cjs) uses a [local Node peer](ws-peer.cjs) for both runtimes. It checks the window's origin, cookies in both directions, protocol selection, text, binary, TLS, message limits and clean shutdown.
+
+```sh
+node scripts/testing-library-conformance/leaf-archives.cjs vparse5 scripts/testing-library-conformance/parse5-contract.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vws scripts/testing-library-conformance/ws-contract.cjs
+```
+
+A separate VentiMath check used Bun 1.5.0 with the existing test runner and a temporary preload. The preload substituted the VPM parser and WebSocket modules before the browser setup. Each browser process checked that the parser was called and the client module resolved to VPM. All 557 test files passed, including 460 that used browser setup. The socket traffic above is synthetic. This result exercises two dependency substitutions and keeps jsdom itself installed. It does not establish complete HTML or WebSocket API coverage.

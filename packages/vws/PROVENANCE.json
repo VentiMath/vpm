@@ -1,0 +1,23 @@
+{
+  "upstream": {
+    "name": "ws",
+    "version": "8.23.4",
+    "npmIntegrity": "sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==",
+    "repository": "https://github.com/websockets/ws",
+    "checked": "2026-12-29"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "targetScope": "WebSocket client connections for jsdom test windows. See README for limits."
+  },
+  "caller": {
+    "revision": "4e4716a7f1d3f93515160ecba033e748a4195a18",
+    "version": "8.19.0",
+    "scope": "jsdom 27.4.0 loads the client constructor. Loopback checks exercise a synthetic window connection."
+  },
+  "changes": [
+    "Client-only transport using Node HTTP and HTTPS upgrades.",
+    "Bound message assembly and distinguish text and binary deliveries."
+  ],
+  "source": "Original implementation based on the consumer interface and behavioral comparisons. Reference packages are test fixtures."
+}

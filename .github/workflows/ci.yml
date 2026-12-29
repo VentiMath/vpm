@@ -307,6 +307,11 @@ jobs:
           node --test packages/vparse5/test/*.test.cjs
           node scripts/testing-library-conformance/parse5-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vparse5 scripts/testing-library-conformance/parse5-contract.cjs
+      - name: WebSocket client connections for jsdom test windows on node
+        run: |
+          node --test packages/vws/test/*.test.cjs
+          node scripts/testing-library-conformance/ws-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vws scripts/testing-library-conformance/ws-contract.cjs
       - name: CSS tokenization for jsdom on node
         run: |
           npm --prefix scripts/testing-library-conformance/css-app ci --ignore-scripts --no-audit --no-fund
@@ -2859,6 +2864,10 @@ jobs:
         run: |
           bun test packages/vparse5/test/*.test.cjs
           bun scripts/testing-library-conformance/parse5-contract.cjs
+      - name: WebSocket client connections for jsdom test windows on bun
+        run: |
+          bun test packages/vws/test/*.test.cjs
+          bun scripts/testing-library-conformance/ws-contract.cjs
       - name: CSS tokenization for jsdom on bun
         run: |
           npm --prefix scripts/testing-library-conformance/css-app ci --ignore-scripts --no-audit --no-fund
