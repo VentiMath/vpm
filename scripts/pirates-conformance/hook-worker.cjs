@@ -4,7 +4,7 @@ const path = require("node:path");
 const { compileFunction } = require("node:vm");
 const assert = require("node:assert/strict");
 const { createRequire } = require("node:module");
-const { candidate } = require("../native-run-conformance/fixture.cjs");
+const { candidate, rebind } = require("../native-run-conformance/fixture.cjs");
 const local = createRequire(
   path.join(__dirname, "worker-control/package.json"),
 );
@@ -20,7 +20,16 @@ async function shift() {
   const worker = { parent: module, exports: {} };
   let register,
     calls = 0;
+  let usesFlow = 0;
   function provide(id) {
+    if (mode === "flow" && side === "chain" && id === "@babel/preset-flow") {
+      usesFlow++;
+      return rebind(importer.resolve(id), {
+        "@babel/plugin-transform-flow-strip-types": candidate(
+          "vbabel-plugin-transform-flow-strip-types",
+        ),
+      });
+    }
     if (
       side === "chain" &&
       (id === "@babel/preset-typescript" ||
@@ -49,12 +58,19 @@ async function shift() {
     for (const ext of ["ts", "tsx", "js"]) {
       const tr = path.resolve("change." + ext);
       const source = path.resolve("example.tsx");
-      const param = ext === "js" ? "" : ": string";
+      const param = ext === "js" && mode !== "flow" ? "" : ": string";
       const typed =
         side !== "chain" && process.versions.bun && ext === "tsx" ? "" : param;
       fs.writeFileSync(
         tr,
         [
+          ...(mode === "flow" && ext === "js"
+            ? [
+                "// @flow strict",
+                "type LabelName = string;",
+                "const identity = (name:LabelName): string => (name: string);",
+              ]
+            : []),
           "class Label { #rename(name" +
             typed +
             ") { return name?.toUpperCase() ?? 'missing' } apply(s" +
@@ -96,6 +112,7 @@ async function shift() {
       reports.push(output);
     }
     assert.equal(calls, 3);
+    if (mode === "flow" && side === "chain") assert.equal(usesFlow, 1);
     return reports;
   } finally {
     register?.revert();
@@ -219,7 +236,7 @@ function trace() {
 }
 async function run() {
   if (mode === "trace") return trace();
-  if (mode === "worker") return shift();
+  if (mode === "worker" || mode === "flow") return shift();
   if (mode === "lifecycle" || mode === "mutate") return lifecycle();
   return cached();
 }

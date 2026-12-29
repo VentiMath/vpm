@@ -117,3 +117,9 @@ The [benchmarks](../../packages/vwrite-file-atomic/bench/results) overwrite an e
 `flow.cjs` checks the JavaScript syntax path of jscodeshift's Babel worker. The app installs the worker transitively. Calling its parser directly need not start a worker. After installing both `flow-control` and `worker-control` with `npm ci --ignore-scripts`, run `node flow.cjs` and `bun flow.cjs` from this directory.
 
 For each plugin version (7.29.7 and 7.29.17), compare 162 ASTs or parser diagnostics and nine inherited transforms. Two additional runs show why explicit `all` must override a preconfigured value in either direction. For `invoke<T>(value)`, Babel parses a call with `all: true` and comparisons with `all: false` in the absence of a pragma.
+
+## Babel plugin transform Flow strip types
+
+After the same control installs, run `node strip.cjs` and `bun strip.cjs`. Each runtime checks 336 emitted code or diagnostic comparisons per plugin version, including directive modes, typed imports and exports, classes, casts, optional calls, JSX and malformed syntax. A separate execution check passes a nested cast through the actual preset and verifies a single side effect. Directive-like words and email addresses are intentional differences.
+
+The worker comparison loads JavaScript with Flow annotations, TypeScript and TSX transforms using jscodeshift's own worker, first with the VPM register and plugin set, then with the upstream set. Both must produce the same TSX rewrite. Benchmarks measure Babel compilation of typed and untyped transform modules independently of worker startup.

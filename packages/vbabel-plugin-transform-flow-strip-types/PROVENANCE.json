@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@babel/plugin-transform-flow-strip-types",
+    "version": "7.29.7",
+    "npmIntegrity": "sha512-wRHeUjUjCZnMHmiO5bRgjFLcoEh7JyTdByOW11ahhwNa4V0bmeGEaIvt51yq0zQp2yWIpqfxXXPyUP6GFJZHOQ==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "jscodeshift 17.3.0 compiles JavaScript transform modules through preset-flow 7.29.7."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Remove Flow annotations from Babel JavaScript transforms. See README for limits."
+  },
+  "changes": [
+    "Use VPM Flow syntax with the existing Babel peer.",
+    "Preserve unrelated directive-like comments and ordinary JavaScript when directive checks are enabled."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}

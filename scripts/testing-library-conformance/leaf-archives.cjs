@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vbabel-plugin-transform-flow-strip-types": ["vbabel-helper-plugin-utils", "vbabel-plugin-syntax-flow"],
     "vbabel-plugin-syntax-flow": ["vbabel-helper-plugin-utils"],
     "vwrite-file-atomic": ["vsignal-exit"],
     "vbabel-register": ["vclone-deep", "vfind-cache-dir", "vpirates", "vsource-map-support"],

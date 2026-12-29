@@ -1482,6 +1482,11 @@ jobs:
           node --test packages/vbabel-plugin-syntax-flow/test/flow.test.cjs
           node scripts/pirates-conformance/flow.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbabel-plugin-syntax-flow scripts/pirates-conformance/flow.cjs
+      - name: Flow type removal on node
+        run: |
+          node --test packages/vbabel-plugin-transform-flow-strip-types/test/strip.test.cjs
+          node scripts/pirates-conformance/strip.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbabel-plugin-transform-flow-strip-types scripts/pirates-conformance/strip.cjs vbabel-register vbabel-preset-typescript vbabel-plugin-transform-class-properties vbabel-plugin-transform-private-methods vbabel-plugin-transform-modules-commonjs vbabel-plugin-transform-optional-chaining vbabel-plugin-transform-nullish-coalescing-operator
       - name: Independent Docker detection and unchanged opener callers
         run: |
           npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3515,6 +3520,10 @@ jobs:
           npm --prefix scripts/pirates-conformance/flow-control ci --ignore-scripts --no-audit --no-fund
           bun test packages/vbabel-plugin-syntax-flow/test/flow.test.cjs
           bun scripts/pirates-conformance/flow.cjs
+      - name: Flow type removal on bun
+        run: |
+          bun test packages/vbabel-plugin-transform-flow-strip-types/test/strip.test.cjs
+          bun scripts/pirates-conformance/strip.cjs
       - run: npm --prefix scripts/docker-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vis-docker/test
       - run: bun test ./scripts/docker-conformance/upstream.cjs
@@ -4417,6 +4426,8 @@ jobs:
         run: node --test packages/vwrite-file-atomic/test/atomic.test.cjs
       - name: Windows Flow syntax
         run: node --test packages/vbabel-plugin-syntax-flow/test/flow.test.cjs
+      - name: Windows Flow type removal
+        run: node --test packages/vbabel-plugin-transform-flow-strip-types/test/strip.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

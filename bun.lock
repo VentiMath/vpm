@@ -188,6 +188,14 @@
         "vbabel-helper-plugin-utils": "7.29.17",
       },
     },
+    "packages/vbabel-plugin-transform-flow-strip-types": {
+      "name": "vbabel-plugin-transform-flow-strip-types",
+      "version": "7.29.7",
+      "dependencies": {
+        "vbabel-helper-plugin-utils": "7.29.17",
+        "vbabel-plugin-syntax-flow": "7.29.7",
+      },
+    },
     "packages/vbabel-plugin-transform-modules-commonjs": {
       "name": "vbabel-plugin-transform-modules-commonjs",
       "version": "7.29.7",
@@ -3270,6 +3278,8 @@
     "vbabel-plugin-syntax-typescript": ["vbabel-plugin-syntax-typescript@workspace:packages/vbabel-plugin-syntax-typescript"],
 
     "vbabel-plugin-transform-class-properties": ["vbabel-plugin-transform-class-properties@workspace:packages/vbabel-plugin-transform-class-properties"],
+
+    "vbabel-plugin-transform-flow-strip-types": ["vbabel-plugin-transform-flow-strip-types@workspace:packages/vbabel-plugin-transform-flow-strip-types"],
 
     "vbabel-plugin-transform-modules-commonjs": ["vbabel-plugin-transform-modules-commonjs@workspace:packages/vbabel-plugin-transform-modules-commonjs"],
 
