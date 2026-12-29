@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "node-releases",
+    "version": "2.0.36",
+    "npmIntegrity": "sha512-TdC8FSgHz8Mwtw9g5L4gR/Sh9XhSP/0DEkQxfEFXOpiul5IiHgHan2VhYYb6agDSfp4KuvltmGApc8HMgUrIkA==",
+    "repository": "https://github.com/chicoxyzzy/node-releases",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Browserslist 4.28.1 in the Babel compilation target graph, with development and production browser queries."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Node version history and maintenance windows for Browserslist. See README for limits.",
+    "data": "Project version and date fields from MIT-licensed node-releases data. See NODE-RELEASES-LICENSE.txt."
+  },
+  "changes": [
+    "Keep only the fields read by Browserslist in the two JSON paths.",
+    "Reject unordered or duplicate releases and invalid maintenance dates at generation time."
+  ],
+  "references": [
+    "https://github.com/chicoxyzzy/node-releases",
+    "https://github.com/browserslist/browserslist"
+  ]
+}

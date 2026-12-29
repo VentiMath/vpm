@@ -1532,6 +1532,12 @@ jobs:
           node --test packages/vbabel-template/test/template.test.cjs
           node scripts/babel-types-conformance/template.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbabel-template scripts/babel-types-conformance/template.cjs
+      - name: Node release tables on node
+        run: |
+          npm --prefix scripts/browserslist-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vnode-releases/test/releases.test.cjs
+          node scripts/browserslist-conformance/node.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vnode-releases scripts/browserslist-conformance/node.cjs
       - name: Worker ignore rules on node
         run: |
           node scripts/pirates-conformance/ignore.cjs
@@ -3609,6 +3615,11 @@ jobs:
           npm --prefix scripts/babel-types-conformance/template-control ci --ignore-scripts --no-audit --no-fund
           bun test packages/vbabel-template/test/template.test.cjs
           bun scripts/babel-types-conformance/template.cjs
+      - name: Node release tables on bun
+        run: |
+          npm --prefix scripts/browserslist-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vnode-releases/test/releases.test.cjs
+          bun scripts/browserslist-conformance/node.cjs
       - name: Worker ignore rules on bun
         run: |
           bun scripts/pirates-conformance/ignore.cjs
@@ -4532,6 +4543,8 @@ jobs:
         run: node --test packages/vbabel-compat-data/test/compat.test.cjs
       - name: Windows Babel syntax templates
         run: node --test packages/vbabel-template/test/template.test.cjs
+      - name: Windows Node release tables
+        run: node --test packages/vnode-releases/test/releases.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

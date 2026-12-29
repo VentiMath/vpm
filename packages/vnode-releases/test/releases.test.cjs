@@ -1,0 +1,35 @@
+"use strict";
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const data = require("vnode-releases");
+test("Node versions preserve minor order and exact release spellings", () => {
+  const versions = data.releases.map((x) => x.version);
+  assert.equal(versions.length, 359);
+  assert.equal(new Set(versions).size, versions.length);
+  assert.equal(versions[0], "0.2.0");
+  assert.equal(versions.at(-1), "25.8.0");
+  assert.ok(versions.indexOf("0.10.0") > versions.indexOf("0.9.0"));
+  assert.equal(versions.includes("26.0.0"), false);
+});
+test("schedule entries can precede release data", () => {
+  assert.equal(Object.keys(data.schedule).length, 26);
+  assert.deepEqual(data.schedule["v0.10"], {
+    start: "2013-03-11",
+    end: "2016-10-31",
+  });
+  assert.equal(data.schedule.v24.end, "2028-04-30");
+  assert.equal(data.schedule.v26.start, "2026-04-22");
+});
+test("JSON subpaths and both root entry points share their tables", async () => {
+  const esm = await import("vnode-releases");
+  assert.equal(
+    data.releases,
+    require("vnode-releases/data/processed/envs.json"),
+  );
+  assert.equal(
+    data.schedule,
+    require("vnode-releases/data/release-schedule/release-schedule.json"),
+  );
+  assert.equal(esm.schedule, data.schedule);
+  assert.equal(esm.releases, data.releases);
+});
