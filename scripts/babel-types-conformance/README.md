@@ -5,3 +5,21 @@ Install the pinned comparison packages with `npm ci --ignore-scripts` here. The 
 ## Globals
 
 Run `node names.cjs` to regenerate the three compact JSON files from the MIT-licensed globals 16.3.0 dataset. The generator excludes seven newer browser interfaces absent from the 7.28.0 baseline. Run `node globals.cjs` and `bun globals.cjs` to verify every name and its position and compare actual Babel Traverse scope decisions for globals, unknown names and local shadowing. The benchmark includes JSON parsing separately from unchanged list membership checks. It does not time disk reads or claim a compiler speedup.
+
+## Types
+
+The fixture uses Babel Core, Parser, Traverse and Types 7.29.0. The Vite check also needs the pinned dependencies in [react-refresh-conformance](../react-refresh-conformance). Run these checks from the workspace root after installing the workspace.
+
+```sh
+npm --prefix scripts/react-refresh-conformance ci --ignore-scripts --no-audit --no-fund
+npm --prefix scripts/babel-types-conformance ci --ignore-scripts --no-audit --no-fund
+node scripts/babel-types-conformance/types.cjs
+bun scripts/babel-types-conformance/types.cjs
+node scripts/testing-library-conformance/leaf-archives.cjs vbabel-types scripts/babel-types-conformance/types.cjs
+```
+
+The contract compares 253 syntax kinds against 308 type names, rebuilds nodes from representative sources, checks references, assignments, clones, invalid fields and generated code, and runs Vite React 4.4.1 with the Emotion JSX import source. The four modes are development, server rendering, hot reload disabled and production. Benchmarks time individual operations separately from a warm React Refresh transform.
+
+For an optional read-only application check, pass a local checkout and full commit ID to `node scripts/babel-types-conformance/checkout.cjs`. It reads committed source blobs, checks tree operations and compares generated React Refresh code with both VPM packages substituted. It never loads the checkout's configuration or runs its source.
+
+Run `node scripts/babel-types-conformance/schema.cjs` after reviewing changes to the [MIT-licensed grammar](../../packages/vbabel-types/BABEL-LICENSE.txt). This projects data from the public metadata, including field constraints and alias relationships. Runtime validation and traversal are written separately. Run `node scripts/babel-types-conformance/exports.cjs` to update the ESM entry and declarations. The contract checks the grammar and the generator supports `--check`.

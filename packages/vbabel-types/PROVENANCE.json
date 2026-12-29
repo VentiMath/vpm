@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "@babel/types",
+    "version": "7.29.0",
+    "npmIntegrity": "sha512-LwdZHpScM4Qz8Xw2iKSzS+cfglZzJGvofQICy7W7v4caru4EaAmyUuO6BGrbyQ2mYV11W0U8j5mBhd14dd3B0A==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Babel 7.29 and React Refresh 0.17 for the Vite React plugin."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Syntax tree builders and operations for Babel transforms and Fast Refresh. See README for limits.",
+    "data": "Grammar metadata derived from public Babel Types 7.29.0 definitions (MIT). See BABEL-LICENSE.txt. No executable validators or implementation sources imported."
+  },
+  "changes": [
+    "Use one set of grammar tables for traversal, constructors and node checks.",
+    "Use VPM identifier handling and no Babel runtime dependencies."
+  ],
+  "references": [
+    "https://github.com/babel/babel/tree/v7.29.0/packages/babel-types"
+  ]
+}

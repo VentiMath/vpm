@@ -1,0 +1,1597 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-29T05:58:09.875Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/babel-types-conformance/isolated.cjs": "8005638cdc0975d9c6959f14b68a641c1a618a6fb6974f23fdb69dd6f1b075b6",
+    "../../scripts/babel-types-conformance/package-lock.json": "d34e4961b4b84458a1587de08473694590fdf279e23ce8f780f6bd1af0e46511",
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../vbabel-helper-string-parser/index.cjs": "c27d4dd72a73056586cb7cc26f0de2c42808982324c559193103fdf6981ba7c8",
+    "../vbabel-helper-validator-identifier/index.cjs": "0cc1060db0c35038ec76b9191158e5993821e5957467a26711aec01f6f383877",
+    "PROVENANCE.json": "3729758b316efb594406631c503379fb0f1eea877c226302466104847d0ee3e4",
+    "bench/compare.cjs": "00938d7c9335da08b2951debb5408ad1a2a2bb7ae3ddbe6be015f127ef512053",
+    "index.cjs": "69d6416caacc9ac2268919cb10355d249e50e21c09579ecd995e1c1401f9b2ba",
+    "operations.cjs": "5f2823c4fec8f2eca8022cafbace46166c84123efae464f7de026fd6a346c7a0",
+    "package.json": "3847852af425bc08b0f05671439bd55d4ded9f64044c9398292855356a53f5b6",
+    "schema.json": "c638ee1c44ce9904f448b5c277ee36a141c1c8963b2f5550fabad701ac836ee2"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 89180,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build one Fast Refresh registration",
+            "iterations": 97166,
+            "samples": [
+              109.5856575345285,
+              110.20273552477221,
+              110.37811580182391,
+              109.36052734495607,
+              109.99904287507997,
+              110.00848033262643,
+              109.81893872342215,
+              111.66242306979848,
+              110.93301154724941,
+              120.12261490644866,
+              127.95113517073878,
+              114.53852170512333
+            ]
+          },
+          {
+            "case": "Walk and count TSX identifiers",
+            "iterations": 5630,
+            "samples": [
+              1859.1918294849086,
+              1857.1639431616316,
+              1811.049378330365,
+              1805.1287744227327,
+              1779.8401420959094,
+              1827.6420959147424,
+              1832.9779751332119,
+              1807.8227353463599,
+              1810.4943161634105,
+              1790.0385435168662,
+              1803.1380106571894,
+              1830.6097690941376
+            ]
+          },
+          {
+            "case": "Clone a TSX component tree",
+            "iterations": 878,
+            "samples": [
+              14511.247152619675,
+              13738.847380410072,
+              13736.474943052475,
+              13564.208428246093,
+              13705.059225512554,
+              14590.546697038777,
+              14249.383826879222,
+              13521.54441913433,
+              13996.1082004556,
+              14188.686788154784,
+              13585.326879271048,
+              15111.332574031865
+            ]
+          },
+          {
+            "case": "Transform a TSX component with Babel and React Refresh",
+            "iterations": 68,
+            "samples": [
+              149797.79411764664,
+              108798.4117647071,
+              137417.88235293987,
+              151575.98529412007,
+              127645.22058823587,
+              104594.97058823619,
+              131405.02941176383,
+              139127.44117647313,
+              122099.26470588322,
+              114466.29411764607,
+              134185.05882352815,
+              120962.61764706054
+            ]
+          }
+        ],
+        "checksum": 727520
+      },
+      "vpm": {
+        "pid": 89196,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build one Fast Refresh registration",
+            "iterations": 97166,
+            "samples": [
+              80.52413395632216,
+              77.66820698598298,
+              80.46838400263472,
+              78.57730070189159,
+              78.26855072762075,
+              79.51770166519121,
+              79.12189448984192,
+              80.30887347426054,
+              79.40448304962646,
+              79.1986600251113,
+              77.84530597122395,
+              77.83329559722532
+            ]
+          },
+          {
+            "case": "Walk and count TSX identifiers",
+            "iterations": 5630,
+            "samples": [
+              1306.4609236234423,
+              1306.2758436944932,
+              1305.3655417406908,
+              1311.3676731794028,
+              1303.8854351687357,
+              1322.875843694483,
+              1300.1850799289623,
+              1314.0394316163467,
+              1392.6140319715812,
+              1355.602309058607,
+              1317.2660746003523,
+              1303.6117229129475
+            ]
+          },
+          {
+            "case": "Clone a TSX component tree",
+            "iterations": 878,
+            "samples": [
+              3774.535307517182,
+              3175.3041002277823,
+              3152.1924829156633,
+              3732.0615034169778,
+              3246.1560364463944,
+              3217.58769931656,
+              3579.7266514806706,
+              3086.8451025056647,
+              3662.3952164009543,
+              3430.428246013715,
+              3224.6104783599776,
+              4036.1138952163146
+            ]
+          },
+          {
+            "case": "Transform a TSX component with Babel and React Refresh",
+            "iterations": 68,
+            "samples": [
+              150681.98529412015,
+              115270.22058823591,
+              124651.97058823792,
+              152548.4117647058,
+              128474.88235294189,
+              131614.57352941183,
+              153022.0588235305,
+              125777.57352941303,
+              123894.60294117699,
+              148734.05882352966,
+              110142.16176470334,
+              122849.26470588222
+            ]
+          }
+        ],
+        "checksum": 468160
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 89197,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build one Fast Refresh registration",
+            "iterations": 134066,
+            "samples": [
+              76.90211537600878,
+              79.93823937463627,
+              76.56800381901448,
+              79.38595915444648,
+              76.62768337982784,
+              78.36190383840807,
+              77.9348753598974,
+              77.27164232542157,
+              81.85302761326501,
+              78.58380946697892,
+              83.38865185803992,
+              80.03364760640265
+            ]
+          },
+          {
+            "case": "Walk and count TSX identifiers",
+            "iterations": 7913,
+            "samples": [
+              1263.8906862125627,
+              1248.4572222924335,
+              1294.4047769493209,
+              1274.4692278529017,
+              1262.1109566536056,
+              1233.5186402123006,
+              1258.4723872109223,
+              1232.065335523819,
+              1226.031088082905,
+              1282.9943131555663,
+              1241.2380892202686,
+              1232.7761910779714
+            ]
+          },
+          {
+            "case": "Clone a TSX component tree",
+            "iterations": 3165,
+            "samples": [
+              3488.3096366508535,
+              3449.236334913111,
+              3481.556082148509,
+              3479.647393364944,
+              3329.0941548183096,
+              3290.3105845181885,
+              3419.378830963651,
+              3313.5071090047445,
+              3367.640758293846,
+              3559.2679304897324,
+              3451.132385466024,
+              3674.275829383898
+            ]
+          },
+          {
+            "case": "Transform a TSX component with Babel and React Refresh",
+            "iterations": 68,
+            "samples": [
+              133900.73529411867,
+              144598.0441176456,
+              137759.19117646856,
+              115714.4705882361,
+              130368.88235294154,
+              132856.00000000052,
+              144572.3088235294,
+              120821.0735294114,
+              144890.94117647028,
+              137283.70588235266,
+              136087.01470588238,
+              109441.17647058834
+            ]
+          }
+        ],
+        "checksum": 692512
+      },
+      "upstream": {
+        "pid": 89226,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build one Fast Refresh registration",
+            "iterations": 134066,
+            "samples": [
+              108.12149985827858,
+              109.91352766547803,
+              110.54070383244074,
+              108.5180731878329,
+              110.09006011964232,
+              107.98972148046452,
+              113.10940133963878,
+              108.47299837393501,
+              110.03784703056718,
+              109.40879865141054,
+              108.80648337386052,
+              109.56792922888751
+            ]
+          },
+          {
+            "case": "Walk and count TSX identifiers",
+            "iterations": 7913,
+            "samples": [
+              1794.6523442436544,
+              1881.3503096170818,
+              1862.831163907496,
+              1832.9858460760759,
+              1907.646657399211,
+              1912.7016302287418,
+              1857.191709844562,
+              1794.0677366359166,
+              1742.180588904339,
+              1747.2144572222878,
+              1752.1641602426366,
+              1740.8010868191684
+            ]
+          },
+          {
+            "case": "Clone a TSX component tree",
+            "iterations": 3165,
+            "samples": [
+              12998.670142180106,
+              13064.007266982619,
+              13305.476461295397,
+              13631.095418641396,
+              13556.63507109008,
+              13304.397156398078,
+              12836.347867298566,
+              13035.650236966789,
+              13220.563665086846,
+              13439.191785150071,
+              13707.872353870482,
+              13264.467930489724
+            ]
+          },
+          {
+            "case": "Transform a TSX component with Babel and React Refresh",
+            "iterations": 68,
+            "samples": [
+              123855.39705882606,
+              147830.88235294467,
+              124272.67647058883,
+              119858.45588235541,
+              148974.2647058847,
+              119769.60294117924,
+              139652.57352941428,
+              141470.5882352925,
+              124931.36764705656,
+              121281.24999999806,
+              132157.47058823393,
+              110601.72058823274
+            ]
+          }
+        ],
+        "checksum": 430720
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 89227,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build one Fast Refresh registration",
+            "iterations": 93356,
+            "samples": [
+              115.39028021766154,
+              109.87152405844277,
+              110.76639958867108,
+              110.81193495865308,
+              115.77232315009216,
+              108.75037490895102,
+              111.5595141179996,
+              110.17145121898972,
+              114.68420883499715,
+              111.26628176014357,
+              114.96940742962383,
+              110.95965979690692
+            ]
+          },
+          {
+            "case": "Walk and count TSX identifiers",
+            "iterations": 5801,
+            "samples": [
+              1732.7471125668108,
+              1706.2359937941735,
+              1684.443888984647,
+              1692.8619203585579,
+              1768.9550077572828,
+              1724.9612135838777,
+              1693.0701603171892,
+              1724.2285812790903,
+              1710.3301154973194,
+              1697.4875021548019,
+              1711.3142561627456,
+              1688.2792621961794
+            ]
+          },
+          {
+            "case": "Clone a TSX component tree",
+            "iterations": 709,
+            "samples": [
+              13651.85754583922,
+              13726.492242595188,
+              12773.389280677002,
+              13618.124118476762,
+              13913.023977432984,
+              13561.411847672805,
+              13950.517630465525,
+              12894.27644569809,
+              13620.71086036663,
+              14175.540197461281,
+              13496.121297602289,
+              14092.736248236988
+            ]
+          },
+          {
+            "case": "Transform a TSX component with Babel and React Refresh",
+            "iterations": 81,
+            "samples": [
+              139415.6296296303,
+              123284.46913580244,
+              114673.86419753107,
+              152075.09876543353,
+              128255.13580246984,
+              141403.80246913587,
+              115468.09876543272,
+              116297.32098765684,
+              137172.83950617132,
+              112625.51851851968,
+              146654.83950617316,
+              112346.19753086456
+            ]
+          }
+        ],
+        "checksum": 806560
+      },
+      "vpm": {
+        "pid": 89249,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build one Fast Refresh registration",
+            "iterations": 93356,
+            "samples": [
+              81.19769484553736,
+              78.70321136295479,
+              80.57685633489014,
+              80.66166073953464,
+              78.62956853335618,
+              78.8040725823731,
+              80.18900766956553,
+              78.23323621406284,
+              79.39276532842078,
+              76.617100132825,
+              79.74626162217693,
+              77.36470071554068
+            ]
+          },
+          {
+            "case": "Walk and count TSX identifiers",
+            "iterations": 5801,
+            "samples": [
+              1341.9453542492683,
+              1342.8576107567665,
+              1340.5231856576504,
+              1311.260989484573,
+              1354.1485950698138,
+              1340.0491294604444,
+              1328.9734528529602,
+              1324.6853990691382,
+              1326.7252197896883,
+              1390.7157386657477,
+              1322.5952421996383,
+              1324.2544388898496
+            ]
+          },
+          {
+            "case": "Clone a TSX component tree",
+            "iterations": 709,
+            "samples": [
+              3164.668547249615,
+              3865.5980253877638,
+              3369.4753173483814,
+              3369.06346967568,
+              3967.9125528912914,
+              3125.2341325812145,
+              3299.599435825146,
+              3701.2806770098073,
+              3130.8180535965816,
+              3125.1763046543824,
+              3083.332863187503,
+              4119.299012693886
+            ]
+          },
+          {
+            "case": "Transform a TSX component with Babel and React Refresh",
+            "iterations": 81,
+            "samples": [
+              120483.02469135851,
+              143234.04938271566,
+              119896.08641975332,
+              137229.4197530866,
+              113628.08641975217,
+              126725.82716049594,
+              147045.79012345674,
+              123331.79012345658,
+              132939.30864197586,
+              111867.28395061975,
+              138376.024691356,
+              120781.88888888712
+            ]
+          }
+        ],
+        "checksum": 452288
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 89250,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build one Fast Refresh registration",
+            "iterations": 129949,
+            "samples": [
+              85.25427667777363,
+              79.76783199562921,
+              81.15812357155514,
+              82.92130758990089,
+              77.4957868086714,
+              82.81229559288634,
+              83.51449414770401,
+              84.02206250144297,
+              80.57808832695912,
+              85.53547930341861,
+              83.02487899098867,
+              82.73822807409071
+            ]
+          },
+          {
+            "case": "Walk and count TSX identifiers",
+            "iterations": 7941,
+            "samples": [
+              1324.9852663392505,
+              1248.1004911220223,
+              1268.6217101120885,
+              1226.5194559879212,
+              1252.896360659853,
+              1232.1234101498471,
+              1233.7762246568439,
+              1243.7822692356178,
+              1288.413549930746,
+              1246.2168492633173,
+              1262.860470973427,
+              1255.7665281450682
+            ]
+          },
+          {
+            "case": "Clone a TSX component tree",
+            "iterations": 3182,
+            "samples": [
+              3345.7209302325855,
+              3487.0628535512155,
+              3395.793840351956,
+              3403.5326838466176,
+              3538.759585166545,
+              3335.650848522919,
+              3388.36926461345,
+              3528.271213073563,
+              3379.4783155248015,
+              3236.682903834068,
+              3407.7884978001152,
+              3526.215273412947
+            ]
+          },
+          {
+            "case": "Transform a TSX component with Babel and React Refresh",
+            "iterations": 47,
+            "samples": [
+              118808.51063829914,
+              151923.7659574483,
+              107524.80851063876,
+              152449.46808510614,
+              105717.19148936396,
+              163362.59574468096,
+              134504.44680850697,
+              142963.659574468,
+              106384.74468084902,
+              163362.5744680877,
+              105015.95744681059,
+              165313.82978723256
+            ]
+          }
+        ],
+        "checksum": 635056
+      },
+      "upstream": {
+        "pid": 89253,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build one Fast Refresh registration",
+            "iterations": 129949,
+            "samples": [
+              112.62078199909203,
+              114.6392046110396,
+              111.46873004024661,
+              111.4446821445336,
+              114.32369621928638,
+              112.35721706207819,
+              111.37382357694169,
+              110.37214599573697,
+              111.7742960699969,
+              109.92870279879025,
+              113.4005802276277,
+              111.63097061154748
+            ]
+          },
+          {
+            "case": "Walk and count TSX identifiers",
+            "iterations": 7941,
+            "samples": [
+              1693.6207026822772,
+              1697.7763505855658,
+              1688.9297317718165,
+              1684.795113965497,
+              1682.9325022037465,
+              1706.6227175418674,
+              1760.5097594761298,
+              1703.7054527137668,
+              1721.1518700415488,
+              1698.8152625613843,
+              1702.0736683037396,
+              1727.1439365319332
+            ]
+          },
+          {
+            "case": "Clone a TSX component tree",
+            "iterations": 3182,
+            "samples": [
+              13271.828724072906,
+              13143.659648020152,
+              13353.302325581446,
+              13568.811753614053,
+              13677.587366436152,
+              13660.106222501605,
+              13187.159648020115,
+              13231.916404776845,
+              13505.735386549399,
+              13576.340980515371,
+              13902.629478315517,
+              13997.498742928967
+            ]
+          },
+          {
+            "case": "Transform a TSX component with Babel and React Refresh",
+            "iterations": 47,
+            "samples": [
+              124742.91489361542,
+              156704.78723403846,
+              141256.1914893597,
+              111931.72340424891,
+              108488.48936170049,
+              146682.63829787276,
+              108397.17021276265,
+              140258.87234043074,
+              122241.14893617414,
+              164945.04255318502,
+              126943.25531914573,
+              124671.97872340275
+            ]
+          }
+        ],
+        "checksum": 417867
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 89254,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build one Fast Refresh registration",
+            "iterations": 90302,
+            "samples": [
+              112.74990587140935,
+              109.56291112046257,
+              112.78450089699001,
+              110.11522446900399,
+              109.83884077871997,
+              117.57629952824945,
+              110.98822838918325,
+              112.03101813913312,
+              111.40949259152673,
+              108.12745011184668,
+              111.886591659099,
+              107.54053066377247
+            ]
+          },
+          {
+            "case": "Walk and count TSX identifiers",
+            "iterations": 5548,
+            "samples": [
+              1734.8217375630784,
+              1779.9807137707405,
+              1779.8156092285499,
+              1749.96989906273,
+              1733.4776496034453,
+              1844.8689617880261,
+              1776.0079307858707,
+              1732.448630136987,
+              1730.946647440521,
+              1727.6422134102427,
+              1737.7509012256614,
+              1743.9091564527755
+            ]
+          },
+          {
+            "case": "Clone a TSX component tree",
+            "iterations": 813,
+            "samples": [
+              13875.10332103329,
+              13350.912669126816,
+              13428.248462484566,
+              13881.867158671508,
+              13690.036900369,
+              13254.56088560893,
+              13978.013530135373,
+              14026.035670356629,
+              13583.640836408356,
+              14046.432964329671,
+              14357.933579335795,
+              13847.734317343135
+            ]
+          },
+          {
+            "case": "Transform a TSX component with Babel and React Refresh",
+            "iterations": 72,
+            "samples": [
+              139318.86111111188,
+              151592.0138888905,
+              106899.88888888832,
+              146966.44444444473,
+              121418.98611110945,
+              149720.4861111104,
+              129531.83333333286,
+              153460.0694444445,
+              110143.51388888915,
+              152951.38888888952,
+              158626.15277777714,
+              114713.54166666478
+            ]
+          }
+        ],
+        "checksum": 682976
+      },
+      "vpm": {
+        "pid": 89257,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build one Fast Refresh registration",
+            "iterations": 90302,
+            "samples": [
+              113.3391287014683,
+              117.06412925516626,
+              113.36357998715407,
+              116.93217204491606,
+              118.08477110141541,
+              115.84138778764536,
+              112.22112467055024,
+              108.21926424663928,
+              121.09320945272522,
+              116.96954663241078,
+              117.88545104205869,
+              120.76052579123399
+            ]
+          },
+          {
+            "case": "Walk and count TSX identifiers",
+            "iterations": 5548,
+            "samples": [
+              1818.575883201139,
+              1833.3558038933002,
+              1833.5436193222602,
+              1848.4288031723167,
+              1783.0149603460657,
+              1764.186733958195,
+              1825.5528118240945,
+              1817.967555875976,
+              1798.4484498918569,
+              1809.9917087238634,
+              1836.11968276858,
+              1784.3967195385828
+            ]
+          },
+          {
+            "case": "Clone a TSX component tree",
+            "iterations": 813,
+            "samples": [
+              13883.09840098404,
+              13045.971709717045,
+              13531.108241082331,
+              13631.765067650686,
+              13340.867158671623,
+              13658.056580565855,
+              13501.281672816722,
+              13793.461254612494,
+              13511.07011070114,
+              14180.298892988962,
+              14039.052890528967,
+              14162.259532595457
+            ]
+          },
+          {
+            "case": "Transform a TSX component with Babel and React Refresh",
+            "iterations": 72,
+            "samples": [
+              128815.38888889091,
+              137736.11111110996,
+              147623.8333333318,
+              141509.26388888745,
+              131781.24999999834,
+              153839.69444444447,
+              140630.2083333344,
+              145254.05555555594,
+              107379.05555555472,
+              138583.33333333425,
+              149969.9166666662,
+              124549.18055555533
+            ]
+          }
+        ],
+        "checksum": 465088
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 89342,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build one Fast Refresh registration",
+            "iterations": 36645,
+            "samples": [
+              111.46246418338106,
+              109.11562286805881,
+              112.14583162778038,
+              110.14574976122269,
+              110.61424478100706,
+              107.77503069995943,
+              112.23449310956538,
+              110.09119934506813,
+              111.54433074089272,
+              114.25274935189046,
+              112.30386137262929,
+              107.43506617546744
+            ]
+          },
+          {
+            "case": "Walk and count TSX identifiers",
+            "iterations": 5804,
+            "samples": [
+              1781.9534803583674,
+              1797.2661957270839,
+              1807.9197105444475,
+              1804.0646106133736,
+              1807.2808407994412,
+              1799.3983459683002,
+              1762.6278428669818,
+              1814.230186078574,
+              1723.3733631978023,
+              1768.7730875258558,
+              1745.656616126793,
+              1736.8625086147622
+            ]
+          },
+          {
+            "case": "Clone a TSX component tree",
+            "iterations": 726,
+            "samples": [
+              14347.910468319486,
+              13620.006887052266,
+              14259.24104683198,
+              13270.086776859547,
+              13122.18732782367,
+              14699.322314049698,
+              13572.60192837463,
+              14470.041322314113,
+              13811.867768594908,
+              14436.639118457293,
+              13328.111570247895,
+              13629.132231404863
+            ]
+          },
+          {
+            "case": "Transform a TSX component with Babel and React Refresh",
+            "iterations": 87,
+            "samples": [
+              155990.89655172493,
+              121705.9425287349,
+              150566.0919540228,
+              114405.1724137934,
+              143296.93103448482,
+              121787.83908045742,
+              119167.62068965481,
+              133697.31034482754,
+              115160.43678160787,
+              127297.89655172576,
+              126881.71264367731,
+              139261.49425287283
+            ]
+          }
+        ],
+        "checksum": 784288
+      },
+      "upstream": {
+        "pid": 89343,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Build one Fast Refresh registration",
+            "iterations": 36645,
+            "samples": [
+              117.84805566925931,
+              114.31982535134362,
+              111.49995906672117,
+              109.70800927820997,
+              109.17361167962868,
+              114.99069450129599,
+              114.59838995770208,
+              110.21058807477078,
+              110.86778550961915,
+              108.33559830809091,
+              111.35330877336631,
+              110.49141765588755
+            ]
+          },
+          {
+            "case": "Walk and count TSX identifiers",
+            "iterations": 5804,
+            "samples": [
+              1753.8120261888353,
+              1739.411095795997,
+              1764.0349758787004,
+              1775.7222605099905,
+              1744.2999655410072,
+              1736.9774293590606,
+              1753.4531357684405,
+              1788.1705720192842,
+              1767.7248449345414,
+              1821.8182288077053,
+              1765.8511371467994,
+              1776.5406616126688
+            ]
+          },
+          {
+            "case": "Clone a TSX component tree",
+            "iterations": 726,
+            "samples": [
+              14360.48071625342,
+              13318.46969696973,
+              13716.713498622481,
+              12416.150137740939,
+              14638.54407713493,
+              13965.67906336092,
+              14201.331955922835,
+              14453.626721763096,
+              14146.119834710744,
+              13538.683195592397,
+              13323.231404958588,
+              14174.185950413144
+            ]
+          },
+          {
+            "case": "Transform a TSX component with Babel and React Refresh",
+            "iterations": 87,
+            "samples": [
+              158372.60919540218,
+              105483.7126436786,
+              121011.02298850585,
+              134866.85057471303,
+              123826.14942528866,
+              134259.57471264186,
+              115761.01149425366,
+              119793.58620689563,
+              125035.4367816099,
+              123641.28735632336,
+              138934.3793103454,
+              124869.25287356533
+            ]
+          }
+        ],
+        "checksum": 432832
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Build one Fast Refresh registration",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 110.29042566329807,
+          "vpmNs": 79.16027725747661,
+          "changePct": -28.2256127117123
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 109.48836394014901,
+          "vpmNs": 78.4728566526935,
+          "changePct": -28.32767444073775
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 111.11297077852524,
+          "vpmNs": 79.09841895539694,
+          "changePct": -28.812614403894365
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 111.7026333407722,
+          "vpmNs": 82.86680159139362,
+          "changePct": -25.81481822492837
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 111.19886049035499,
+          "vpmNs": 116.95085933866342,
+          "changePct": 5.172713841620102
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 111.11054714149273,
+          "vpmNs": 111.03835448219405,
+          "changePct": -0.06497372315766858
+        }
+      ]
+    },
+    {
+      "case": "Walk and count TSX identifiers",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 1810.7718472468878,
+          "vpmNs": 1308.9142984014225,
+          "changePct": -27.715117705662017
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1813.8190951598651,
+          "vpmNs": 1253.464804751678,
+          "changePct": -30.893615129727092
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 1708.2830546457465,
+          "vpmNs": 1334.5112911567023,
+          "changePct": -21.879966699462152
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1700.444465432562,
+          "vpmNs": 1250.4984258909376,
+          "changePct": -26.46049598727509
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 1740.8300288392184,
+          "vpmNs": 1818.2717195385576,
+          "changePct": 4.44854979615541
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1764.94305651275,
+          "vpmNs": 1789.6098380427256,
+          "changePct": 1.397596451565608
+        }
+      ]
+    },
+    {
+      "case": "Clone a TSX component tree",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 13867.477790432837,
+          "vpmNs": 3338.2921412300548,
+          "changePct": -75.92718595494604
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 13284.432543443902,
+          "vpmNs": 3450.1843601895675,
+          "changePct": -74.02836478783361
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 13636.284203102925,
+          "vpmNs": 3334.331452750413,
+          "changePct": -75.54809357822208
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 13537.273570081725,
+          "vpmNs": 3399.663262099287,
+          "changePct": -74.88664726690043
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 13861.418819188213,
+          "vpmNs": 13644.91082410827,
+          "changePct": -1.5619468533786263
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 14055.899449035831,
+          "vpmNs": 13720.499999999885,
+          "changePct": -2.3861827572973504
+        }
+      ]
+    },
+    {
+      "case": "Transform a TSX component with Babel and React Refresh",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 129525.12499999985,
+          "vpmNs": 127126.22794117747,
+          "changePct": -1.8520708309082035
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 124602.0220588227,
+          "vpmNs": 134993.87500000052,
+          "changePct": 8.34003555437648
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 125769.80246913614,
+          "vpmNs": 125028.80864197627,
+          "changePct": -0.58916672572632
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 125843.08510638057,
+          "vpmNs": 138734.0531914875,
+          "changePct": 10.24368408817189
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 143142.6527777783,
+          "vpmNs": 139606.7708333343,
+          "changePct": -2.470180533773725
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 124347.701149427,
+          "vpmNs": 127089.80459770153,
+          "changePct": 2.205190303421367
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Build one Fast Refresh registration",
+      "upstream_ns": 111,
+      "vpm_ns": 79,
+      "change_pct": -28.3,
+      "upstream_first_pct": -28.5,
+      "vpm_first_pct": -27.1,
+      "process_range_pct": "-28.2, -28.3, -28.8, -25.8",
+      "control_max_abs_pct": 5.2,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Walk and count TSX identifiers",
+      "upstream_ns": 1760,
+      "vpm_ns": 1281,
+      "change_pct": -27.1,
+      "upstream_first_pct": -24.8,
+      "vpm_first_pct": -28.7,
+      "process_range_pct": "-27.7, -30.9, -21.9, -26.5",
+      "control_max_abs_pct": 4.4,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Clone a TSX component tree",
+      "upstream_ns": 13587,
+      "vpm_ns": 3369,
+      "change_pct": -75.2,
+      "upstream_first_pct": -75.7,
+      "vpm_first_pct": -74.5,
+      "process_range_pct": "-75.9, -74.0, -75.5, -74.9",
+      "control_max_abs_pct": 2.4,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Transform a TSX component with Babel and React Refresh",
+      "upstream_ns": 125806,
+      "vpm_ns": 131060,
+      "change_pct": 3.9,
+      "upstream_first_pct": -1.2,
+      "vpm_first_pct": 9.3,
+      "process_range_pct": "-1.9, 8.3, -0.6, 10.2",
+      "control_max_abs_pct": 2.5,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}

@@ -15,8 +15,10 @@ function folder(name) {
     : path.resolve(__dirname, "../../packages", name);
 }
 // Give unmodified callers a private Babel graph. No process-wide resolver hooks.
-function isolated(replacements, run) {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "vpm-babel-"));
+function isolated(replacements, run, base = os.tmpdir()) {
+  const tmp = fs.realpathSync(fs.mkdtempSync(path.join(base, "vpm-babel-")));
+  let pending;
+  const cleanup = () => fs.rmSync(tmp, { recursive: true, force: true });
   try {
     const mods = path.join(tmp, "node_modules"),
       babel = path.join(mods, "@babel");
@@ -43,9 +45,14 @@ function isolated(replacements, run) {
         fs.realpathSync(path.join(folder(candidate), "package.json")),
       );
     }
-    return run(req);
+    const result = run(req, tmp);
+    if (result?.then) {
+      pending = Promise.resolve(result).finally(cleanup);
+      return pending;
+    }
+    return result;
   } finally {
-    fs.rmSync(tmp, { recursive: true, force: true });
+    if (!pending) cleanup();
   }
 }
 module.exports = { isolated, folder };

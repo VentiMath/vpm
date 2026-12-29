@@ -282,6 +282,14 @@
       "name": "vbabel-runtime",
       "version": "8.1.8",
     },
+    "packages/vbabel-types": {
+      "name": "vbabel-types",
+      "version": "7.29.0",
+      "dependencies": {
+        "vbabel-helper-string-parser": "7.29.15",
+        "vbabel-helper-validator-identifier": "7.29.7",
+      },
+    },
     "packages/vbalanced-match": {
       "name": "vbalanced-match",
       "version": "5.0.0",
@@ -3338,6 +3346,8 @@
     "vbabel-register": ["vbabel-register@workspace:packages/vbabel-register"],
 
     "vbabel-runtime": ["vbabel-runtime@workspace:packages/vbabel-runtime"],
+
+    "vbabel-types": ["vbabel-types@workspace:packages/vbabel-types"],
 
     "vbalanced-match": ["vbalanced-match@workspace:packages/vbalanced-match"],
 

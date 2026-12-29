@@ -28,6 +28,7 @@ try {
   const edges = {
     "vjscodeshift": ["vrecast"],
     "vbabel-helper-globals": [],
+    "vbabel-types": ["vbabel-helper-string-parser", "vbabel-helper-validator-identifier"],
     "vrecast": ["vast-types"],
     "vast-types": [],
     "vbabel-preset-flow": ["vbabel-helper-plugin-utils", "vbabel-plugin-transform-flow-strip-types"],
