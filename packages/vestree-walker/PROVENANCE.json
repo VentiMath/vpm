@@ -1,0 +1,33 @@
+{
+  "upstream": {
+    "name": "estree-walker",
+    "version": "3.0.3",
+    "repository": "https://github.com/Rich-Harris/estree-walker",
+    "checked": "2026-12-29",
+    "npmIntegrity": "sha512-7RUKfXgSMMkzt6ZuXmqapOurLGPPfgj6l9uRZ7lRGolvk0y2yocc35LdcxKC5PQZdn2DMqioAQ2NoWcrTKmm6g=="
+  },
+  "alsoCompared": {
+    "name": "estree-walker",
+    "version": "2.0.2",
+    "repository": "https://github.com/Rich-Harris/estree-walker",
+    "checked": "2026-12-29",
+    "npmIntegrity": "sha512-Rfkk/Mp/DL7JVje3u18FxFujQlTNR2q6QfMSMB7AvCBx91NGj/ba3kCfza0f6dVDbw7YlRf/nDrn7pQrCCyQ/w=="
+  },
+  "caller": {
+    "revision": "40237b099581198a7d900bc1276b47f73ca73070",
+    "scope": "Synchronous and asynchronous ESTree visits and edits for Rollup scope analysis"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Synchronous and asynchronous ESTree visits and edits for Rollup scope analysis. See README for limits."
+  },
+  "changes": [
+    "Traverse deep trees without recursive calls.",
+    "Only traverse own enumerable fields and detect ancestor cycles while allowing shared subtrees."
+  ],
+  "references": [
+    "https://github.com/Rich-Harris/estree-walker",
+    "https://www.npmjs.com/package/estree-walker"
+  ]
+}

@@ -449,6 +449,12 @@ jobs:
           node --test packages/vjsdom/test/*.test.cjs
           node scripts/testing-library-conformance/window-contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vjsdom scripts/testing-library-conformance/window-contract.cjs
+      - name: Rollup scope walks and edits on node
+        run: |
+          npm --prefix scripts/build-edits-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vestree-walker/test/*.test.cjs
+          node scripts/build-edits-conformance/walker.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vestree-walker scripts/build-edits-conformance/walker.cjs
       - name: Vite path filters on node
         run: |
           npm --prefix scripts/vite-files-conformance ci --ignore-scripts --no-audit --no-fund
@@ -2985,6 +2991,11 @@ jobs:
         run: |
           bun test packages/vjsdom/test/*.test.cjs
           bun scripts/testing-library-conformance/window-contract.cjs
+      - name: Rollup scope walks and edits on bun
+        run: |
+          npm --prefix scripts/build-edits-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vestree-walker/test/*.test.cjs
+          bun scripts/build-edits-conformance/walker.cjs
       - name: Vite path filters on bun
         run: |
           npm --prefix scripts/vite-files-conformance ci --ignore-scripts --no-audit --no-fund

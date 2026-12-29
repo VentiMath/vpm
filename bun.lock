@@ -841,6 +841,13 @@
       "name": "vestree-types",
       "version": "1.0.11",
     },
+    "packages/vestree-walker": {
+      "name": "vestree-walker",
+      "version": "3.0.3",
+      "dependencies": {
+        "vestree-types": "1.0.11",
+      },
+    },
     "packages/vetag": {
       "name": "vetag",
       "version": "2.0.0",
@@ -3711,6 +3718,8 @@
     "vescape-html": ["vescape-html@workspace:packages/vescape-html"],
 
     "vestree-types": ["vestree-types@workspace:packages/vestree-types"],
+
+    "vestree-walker": ["vestree-walker@workspace:packages/vestree-walker"],
 
     "vetag": ["vetag@workspace:packages/vetag"],
 

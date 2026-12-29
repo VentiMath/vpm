@@ -389,6 +389,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vcsstype](packages/vcsstype) | csstype 3.2.4 | Check React styles, fallback values and pseudo-selectors without an open property index. | [Caller checks](scripts/build-types-conformance#vcsstype), [measurements](packages/vcsstype/bench) |
 | [vreact-types](packages/vreact-types) | @types/react 19.3.4 | Map HTML and SVG props to native DOM targets. Check hooks, ref cleanup and style objects with vcsstype. | [Caller checks](scripts/react-types-conformance#vreact-types), [measurements](packages/vreact-types/bench) |
 | [vreact-dom-types](packages/vreact-dom-types) | @types/react-dom 19.3.0 | Use one React type identity for mounted roots, portals, error handlers and static markup. | [Caller checks](scripts/react-types-conformance#vreact-dom-types), [measurements](packages/vreact-dom-types/bench) |
+| [vestree-walker](packages/vestree-walker) | estree-walker 3.0.3 and 2.0.2 | Iterative sync and async edits walk 40,000 nested nodes, skip inherited fields and reject ancestor cycles. Rollup scopes match. The SVG filter itself never walks a tree. | [Caller comparison](scripts/build-edits-conformance#estree-traversal) · [Benchmarks](packages/vestree-walker/bench/results) |
 | [vestree-types](packages/vestree-types) | @types/estree 1.0.11 | Keep the extension point open for syntax tools and discriminate the supported binding patterns. Exercise real Rollup scope and name extraction on parser output. | [Caller checks](scripts/build-types-conformance#vestree-types), [measurements](packages/vestree-types/bench) |
 | [vwebxr-types](packages/vwebxr-types) | @types/webxr 0.5.24 | Keep browser XR declarations opt-in. Type the Three.js renderer and session boundary without adding a runtime dependency. | [Caller checks](scripts/build-types-conformance#vwebxr-types), [measurements](packages/vwebxr-types/bench) |
 | [vjsdom](packages/vjsdom) | jsdom 31.3.0 and app 27.4.0 | Build isolated test windows with VPM HTML, CSS and selectors. Exercise controlled fields, accessibility queries and print previews without a browser or a runtime dependency on jsdom. | [Caller checks](scripts/testing-library-conformance#test-windows), [measurements](packages/vjsdom/bench/results) |
@@ -742,9 +743,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 399 Node runtime packages' public declarations compile
+recorded by the tests. All 400 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **517 packages**, including fourteen declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **518 packages**, including fourteen declaration-only packages and
 packages with browser types `vjsdom`, `vtesting-library-react`, `vtesting-library-dom`, `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 29, 2026 the workspace has **517 package folders**. GitHub has
+As of December 29, 2026 the workspace has **518 package folders**. GitHub has
 **39 release families** with 82 published revisions and archives for **164 distinct
-package folders**. The other 353 folders have no published archive. Each family
+package folders**. The other 354 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -218,6 +218,7 @@ entries blurred those boundaries.
 | `vcsstype` | Unpublished. [Caller checks](../scripts/build-types-conformance#vcsstype) | React and Emotion CSS declarations. |
 | `vreact-types` | Unpublished. [Caller checks](../scripts/react-types-conformance#vreact-types) | React frontend declarations. |
 | `vreact-dom-types` | Unpublished. [Caller checks](../scripts/react-types-conformance#vreact-dom-types) | React DOM frontend declarations. |
+| `vestree-walker` | Unpublished. [Traversal checks](../scripts/build-edits-conformance#estree-traversal) | Rollup scope analysis. Vite loads the module through the SVG filter but makes no traversal calls in that path. No direct adoption needed for the filter. |
 | `vestree-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vestree-types) | BaseNode through @rollup/pluginutils 5.3.0 and vite-plugin-svgr 5.2.0. |
 | `vwebxr-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vwebxr-types) | Three.js 0.184.1 renderer, controller and session types in the immersive frontend. |
 | `vjsdom` | [Published](INSTALLATION.md#test-windows). [Test windows](../scripts/testing-library-conformance#test-windows) | Isolated test windows, controlled forms, article checks, print previews and trusted scripts. Consumer CI timing is pending. |

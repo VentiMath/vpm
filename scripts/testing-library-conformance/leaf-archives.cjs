@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vestree-walker": ["vestree-types"],
     "vjsdom": ["vacemir-cssom", "vasamuzakjp-dom-selector", "vcssstyle", "vparse5"],
     "vws": [],
     "vparse5": ["ventities"],
@@ -202,6 +203,8 @@ try {
             "package.json",
           ]
         : [
+            // npm includes these automatically, even for type-only packages.
+            ...["LICENSE", "README.md"].filter(file => !meta.files.includes(file)),
             ...meta.files.flatMap(file => file.includes("*")
               ? fs.globSync(file, { cwd: folder })
               : [file]),
