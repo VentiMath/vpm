@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vvitejs-plugin-react": [],
     "vbabel-core": ["vbabel-code-frame", "vbabel-generator", "vbabel-helper-compilation-targets", "vbabel-helpers", "vbabel-parser", "vbabel-template", "vbabel-traverse", "vbabel-types", "vsemver"],
     "vbabel-helpers": ["vbabel-parser"],
     "vbabel-traverse": ["vbabel-helper-globals", "vbabel-types"],
@@ -200,6 +201,7 @@ try {
       ).sort(),
     );
     const expected =
+      entry === "vvitejs-plugin-react" ? {vite: "^8.0.0"} :
       entry === "vjscodeshift" || entry === "vbabel-template" ? { "@babel/parser": "^7.29.0" } :
       entry === "vbabel-register" ? { "@babel/core": "^7.0.0-0" } : entry === "vtesting-library-react"
         ? { react: "^19.3.0", "react-dom": "^19.3.0" }

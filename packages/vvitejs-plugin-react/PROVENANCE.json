@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@vitejs/plugin-react",
+    "version": "6.4.0",
+    "npmIntegrity": "sha512-U2On1kEbvl6L9okr8m5FMTwYmw/FWRStnoiDDJ0LrQFX7MlwliwaauD8xlBwCRGc+GcqqNdymcKd0fdDpAnbfw==",
+    "repository": "https://github.com/vitejs/vite-plugin-react",
+    "checked": "2026-12-29"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Automatic JSX with vemotion-react, Vite dev server and production builds."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "React JSX and Fast Refresh integration for Vite 8. See README for limits."
+  },
+  "changes": [
+    "Use the host Vite JSX transform and an independent React refresh runtime.",
+    "Keep browser development helpers out of production."
+  ],
+  "references": [
+    "https://github.com/vitejs/vite-plugin-react"
+  ]
+}

@@ -1591,6 +1591,13 @@ jobs:
           node --test packages/vbabel-core/test/core.test.cjs
           node scripts/babel-language-conformance/core.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vbabel-core scripts/babel-language-conformance/core.cjs vreact-refresh vbabel-register vbabel-helper-create-class-features-plugin
+      - name: React JSX and Fast Refresh with Vite 8 on node
+        run: |
+          npm --prefix scripts/vite-react-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vvitejs-plugin-react/test/react.test.cjs
+          node scripts/vite-react-conformance/react.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vvitejs-plugin-react scripts/vite-react-conformance/react.cjs
+          node scripts/vite-react-conformance/browser.cjs
       - name: Worker ignore rules on node
         run: |
           node scripts/pirates-conformance/ignore.cjs
@@ -3716,6 +3723,11 @@ jobs:
         run: |
           bun test packages/vbabel-core/test/core.test.cjs
           bun scripts/babel-language-conformance/core.cjs
+      - name: React JSX and Fast Refresh with Vite 8 on bun
+        run: |
+          npm --prefix scripts/vite-react-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vvitejs-plugin-react/test/react.test.cjs
+          bun scripts/vite-react-conformance/react.cjs
       - name: Worker ignore rules on bun
         run: |
           bun scripts/pirates-conformance/ignore.cjs
@@ -4661,6 +4673,8 @@ jobs:
         run: node --test packages/vbabel-helpers/test/helpers.test.cjs
       - name: Windows Babel Core application transforms
         run: node --test packages/vbabel-core/test/core.test.cjs
+      - name: Windows React JSX and Fast Refresh with Vite 8
+        run: node --test packages/vvitejs-plugin-react/test/react.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund
