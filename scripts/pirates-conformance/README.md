@@ -134,3 +134,9 @@ With `worker-control` installed, run `node ignore.cjs` and `bun ignore.cjs` here
 - `!(foo).js` excludes the exact stem in VPM. The control also excludes 13 paths named `foo.test.js`.
 
 For an optional local comparison run `node ignore.cjs --audit /path/to/checkout HEAD`. It reports counts only. Against 4,364 tracked application paths, both relative and absolute, the 51 individual rules produced 43,654 positive matches in 445,128 decisions with zero differences. Both filters ignored **every** input when given the entire list. The separate rule checks prevent that broad match from masking discrepancies. This measures jscodeshift's glob semantics only. It does not test Git's own ignore semantics or imply the app runs a codemod across all those files.
+
+## Babel preset Flow
+
+With the Flow and worker controls installed, run `node preset.cjs` and `bun preset.cjs`. In each installation, compare six input modules under nine filename choices and five option sets (270 emitted outputs or diagnostics). The process check substitutes [vbabel-preset-flow](../../packages/vbabel-preset-flow) at the worker's own preset import, checks the preset was requested once, and compares TS, TSX and Flow-authored JS transforms against the original worker. The preset is for the optional transform loader. Astryx can use the parser API without invoking that loader.
+
+[Benchmarks](../../packages/vbabel-preset-flow/bench/results) separate setup, the opt-in filename filter and a full typed module compilation.

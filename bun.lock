@@ -236,6 +236,14 @@
         "vbabel-plugin-syntax-typescript": "7.29.7",
       },
     },
+    "packages/vbabel-preset-flow": {
+      "name": "vbabel-preset-flow",
+      "version": "7.29.7",
+      "dependencies": {
+        "vbabel-helper-plugin-utils": "7.29.17",
+        "vbabel-plugin-transform-flow-strip-types": "7.29.7",
+      },
+    },
     "packages/vbabel-preset-typescript": {
       "name": "vbabel-preset-typescript",
       "version": "7.29.7",
@@ -3290,6 +3298,8 @@
     "vbabel-plugin-transform-private-methods": ["vbabel-plugin-transform-private-methods@workspace:packages/vbabel-plugin-transform-private-methods"],
 
     "vbabel-plugin-transform-typescript": ["vbabel-plugin-transform-typescript@workspace:packages/vbabel-plugin-transform-typescript"],
+
+    "vbabel-preset-flow": ["vbabel-preset-flow@workspace:packages/vbabel-preset-flow"],
 
     "vbabel-preset-typescript": ["vbabel-preset-typescript@workspace:packages/vbabel-preset-typescript"],
 

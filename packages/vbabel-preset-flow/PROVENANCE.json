@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@babel/preset-flow",
+    "version": "7.29.7",
+    "npmIntegrity": "sha512-KYIRV0BuaN68CDdsqFkAD7MU7yipUqQNuNElwATdxaIdpTjhvtY82QvkBJs7zV3Evxj2jFAAZ1iO8nyy0nhjqA==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "jscodeshift 17.3.0 JavaScript worker transforms under Babel Core 7.29.0."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Babel Flow preset for JavaScript codemods. See README for limits."
+  },
+  "changes": [
+    "Connect the VPM syntax and stripping passes through one preset.",
+    "Keep per-file parser settings isolated."
+  ],
+  "references": [
+    "https://github.com/babel/babel"
+  ]
+}

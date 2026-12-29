@@ -9,6 +9,7 @@ const local = createRequire(
   path.join(__dirname, "worker-control/package.json"),
 );
 const [side, mode] = process.argv.slice(2);
+const typedJS = mode === "flow" || mode === "preset";
 function getRegister() {
   return side === "control"
     ? local("@babel/register")
@@ -22,8 +23,9 @@ async function shift() {
     calls = 0;
   let usesFlow = 0;
   function provide(id) {
-    if (mode === "flow" && side === "chain" && id === "@babel/preset-flow") {
+    if (typedJS && side === "chain" && id === "@babel/preset-flow") {
       usesFlow++;
+      if (mode === "preset") return candidate("vbabel-preset-flow");
       return rebind(importer.resolve(id), {
         "@babel/plugin-transform-flow-strip-types": candidate(
           "vbabel-plugin-transform-flow-strip-types",
@@ -58,13 +60,13 @@ async function shift() {
     for (const ext of ["ts", "tsx", "js"]) {
       const tr = path.resolve("change." + ext);
       const source = path.resolve("example.tsx");
-      const param = ext === "js" && mode !== "flow" ? "" : ": string";
+      const param = ext === "js" && !typedJS ? "" : ": string";
       const typed =
         side !== "chain" && process.versions.bun && ext === "tsx" ? "" : param;
       fs.writeFileSync(
         tr,
         [
-          ...(mode === "flow" && ext === "js"
+          ...(typedJS && ext === "js"
             ? [
                 "// @flow strict",
                 "type LabelName = string;",
@@ -112,7 +114,7 @@ async function shift() {
       reports.push(output);
     }
     assert.equal(calls, 3);
-    if (mode === "flow" && side === "chain") assert.equal(usesFlow, 1);
+    if (typedJS && side === "chain") assert.equal(usesFlow, 1);
     return reports;
   } finally {
     register?.revert();
@@ -236,7 +238,7 @@ function trace() {
 }
 async function run() {
   if (mode === "trace") return trace();
-  if (mode === "worker" || mode === "flow") return shift();
+  if (mode === "worker" || typedJS) return shift();
   if (mode === "lifecycle" || mode === "mutate") return lifecycle();
   return cached();
 }
