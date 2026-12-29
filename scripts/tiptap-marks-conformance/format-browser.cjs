@@ -15,7 +15,9 @@ async function bundle(root, names, candidate, tier) {
         ";",
     )
     .join("\n");
-  const extensions = names.map(title);
+  const extensions = names.map((n) =>
+    n === "highlight" ? "Highlight.configure({multicolor:true})" : title(n),
+  );
   const contents =
     imports +
     `
@@ -27,6 +29,14 @@ async function bundle(root, names, candidate, tier) {
       extensions:[kit,${extensions.join(",")}],
       content:"<p>alpha beta</p>",
     });
+    for(const item of document.querySelectorAll("[data-swatch]")){
+      item.onclick=()=>{
+        const color=item.dataset.swatch;
+        const chain=editor.chain().focus();
+        if(color==="none")chain.unsetMark("highlight").run();
+        else chain.toggleMark("highlight",{color}).run();
+      }
+    }
     const underline = document.querySelector('#underline');
     underline.onclick=()=>{
       if(!editor.isActive("codeBlock") && editor.can().toggleMark("underline"))
@@ -92,6 +102,112 @@ async function checkUnderline({ page, snap, reset, paste, mod }) {
   await page.click("#underline");
   assert.equal((await snap()).html, code.html);
 }
+async function checkHighlight({ page, snap, reset, paste, mod }) {
+  const selection = () => snap("highlight");
+  const choose = async (color) => {
+    await page.click("#" + color);
+    await page.waitForFunction(() => editor.isFocused);
+    return selection();
+  };
+  await reset();
+  for (const option of ["green", "blue", "red", "purple", "yellow"]) {
+    const color = "var(--tt-highlight-" + option + ")";
+    const next = await choose(option);
+    assert.ok(next.active);
+    assert.deepEqual(next.range, [1, 6]);
+    assert.equal(next.attrs.color, color);
+    assert.ok(next.html.includes('data-color="' + color + '"'));
+  }
+  const result = await selection();
+  await page.evaluate(
+    (value) => editor.commands.setContent(value),
+    result.html,
+  );
+  assert.deepEqual((await selection()).json, result.json);
+  await page.evaluate(
+    (value) => editor.commands.setContent(value),
+    result.json,
+  );
+  assert.equal((await selection()).html, result.html);
+  await page.evaluate(() =>
+    editor.commands.setTextSelection({ from: 1, to: 6 }),
+  );
+  assert.equal((await choose("yellow")).active, false);
+  await choose("blue");
+  await page.click("#underline");
+  const mixed = await selection();
+  assert.ok(mixed.html.includes("<u>") && mixed.active);
+  const cleared = await choose("none");
+  assert.ok(!cleared.active);
+  assert.equal(cleared.html, "<p><u>alpha</u> beta</p>");
+  await reset();
+  await page.keyboard.press(mod + "+Shift+h");
+  assert.equal((await selection()).html, "<p><mark>alpha</mark> beta</p>");
+  await page.keyboard.press(mod + "+Shift+h");
+  assert.equal((await selection()).active, false);
+  await page.evaluate(() => editor.commands.setHighlight({ color: "#ff0" }));
+  assert.equal((await selection()).attrs.color, "#ff0");
+  await page.evaluate(() => editor.commands.unsetHighlight());
+  assert.equal((await selection()).active, false);
+  await page.evaluate(() =>
+    editor
+      .chain()
+      .setTextSelection(6)
+      .toggleHighlight({ color: "red" })
+      .insertContent("!")
+      .run(),
+  );
+  assert.ok((await selection()).html.includes('data-color="red"'));
+  for (const [markup, want] of [
+    [
+      '<mark data-color="var(--tt-highlight-blue)" style="background-color:red">alpha</mark>',
+      "var(--tt-highlight-blue)",
+    ],
+    ['<mark style="background-color: red">alpha</mark>', "red"],
+    ['<strong><mark data-color="#f00">alpha</mark></strong>', "#f00"],
+    ["<mark>alpha</mark>", ""],
+  ]) {
+    await reset();
+    await paste(markup);
+    const saved = await selection();
+    const color = await page.evaluate(
+      () =>
+        editor.state.doc.firstChild.firstChild.marks.find(
+          (m) => m.type.name === "highlight",
+        ).attrs.color,
+    );
+    assert.equal(color, want);
+    await page.evaluate(
+      (value) => editor.commands.setContent(value),
+      saved.html,
+    );
+    assert.equal((await selection()).html, saved.html);
+  }
+  await reset();
+  await page.keyboard.type("==value==");
+  assert.ok((await selection()).html.includes("<mark>value</mark>"));
+  await reset();
+  await page.evaluate(() => {
+    const data = new DataTransfer();
+    data.setData("text/plain", "==one== and ==two==");
+    editor.view.dom.dispatchEvent(
+      new ClipboardEvent("paste", {
+        clipboardData: data,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+  });
+  await page.waitForFunction(
+    () => document.querySelectorAll("main mark").length === 2,
+    null,
+    { timeout: 3000 },
+  );
+  assert.equal(
+    (await selection()).html,
+    "<p><mark>one</mark> and <mark>two</mark> beta</p>",
+  );
+}
 async function observe(browser, root, names, candidate, tier) {
   const page = await browser.newPage();
   const rows = [],
@@ -102,8 +218,24 @@ async function observe(browser, root, names, candidate, tier) {
       issues.push(m.text());
   });
   try {
+    const palette = names.includes("highlight")
+      ? ["green", "blue", "red", "purple", "yellow", "none"]
+          .map((id) => {
+            const color = id === "none" ? id : "var(--tt-highlight-" + id + ")";
+            return (
+              '<button id="' +
+              id +
+              '" data-swatch="' +
+              color +
+              '">' +
+              id +
+              "</button>"
+            );
+          })
+          .join("")
+      : "";
     await page.setContent(
-      '<main></main><button id="underline">Underline</button>',
+      '<main></main><button id="underline">Underline</button>' + palette,
     );
     await page.addScriptTag({
       content: await bundle(root, names, candidate, tier),
@@ -149,6 +281,7 @@ async function observe(browser, root, names, candidate, tier) {
     }
     const api = { page, snap, reset, paste, mod };
     await checkUnderline(api);
+    if (names.includes("highlight")) await checkHighlight(api);
     await page.evaluate(() => editor.destroy());
     assert.deepEqual(issues, []);
     return rows;

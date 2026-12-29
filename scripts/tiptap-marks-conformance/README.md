@@ -5,6 +5,7 @@ editor and toggles a mark. The editor owns the document, history and
 selection. VPM supplies the extension and takes Tiptap core as a peer.
 
 - [Underline](../../packages/vtiptap-extension-underline) · [Measurements](../../packages/vtiptap-extension-underline/bench/results)
+- [Highlight](../../packages/vtiptap-extension-highlight) · [Measurements](../../packages/vtiptap-extension-highlight/bench/results)
 - [Subscript](../../packages/vtiptap-extension-subscript) · [Measurements](../../packages/vtiptap-extension-subscript/bench/results)
 - [Superscript](../../packages/vtiptap-extension-superscript) · [Measurements](../../packages/vtiptap-extension-superscript/bench/results)
 
@@ -23,7 +24,7 @@ suite=scripts/tiptap-marks-conformance
 for dir in "$suite" "$suite/app" "$suite/current"; do
   npm --prefix "$dir" ci --ignore-scripts --no-audit --no-fund
 done
-for mark in superscript subscript underline; do
+for mark in superscript subscript underline highlight; do
   package=packages/vtiptap-extension-$mark
   case "$mark" in
     superscript|subscript) node "$suite/generate.cjs" "$mark" ;;
@@ -33,9 +34,9 @@ for mark in superscript subscript underline; do
   node "$suite/contract.cjs" "$mark"
   bun "$suite/contract.cjs" "$mark"
 done
-node "$suite/archives.cjs" superscript subscript underline
+node "$suite/archives.cjs" superscript subscript underline highlight
 node "$suite/browser.cjs" superscript subscript
-node "$suite/format-browser.cjs" underline
+node "$suite/format-browser.cjs" underline highlight
 ```
 
 The contract runs ESM and CommonJS against both schemas, including cursor
@@ -47,10 +48,20 @@ Chrome exercises toolbar clicks, keyboard shortcuts, pasted HTML, JSON
 round trips and the toolbar’s code-block guard. Subscript and Superscript
 share a mixed paragraph, overlapping marks, undo and redo. Underline checks
 include rich paste with strikethrough. The StarterKit 3 fixture disables
-its own Underline before registering the mark under test.
+its own Underline before registering the mark under test. Highlight
+checks cover all five palette variables, switching, clearing while
+preserving underline, HTML and JSON round trips, keyboard shortcuts and
+paste. A separate comparison exercises both double-equals rules on 3,375
+input strings per host and module format.
 
 Benchmarks use the current editor and include schema creation,
 serialization and a ProseMirror toggle on a selection. The last case
 measures the host transaction as well as the mark. The formatting benchmarks
-also measure parsing clipboard attributes. The linked reports
-include control measurements and raw samples.
+also measure parsing clipboard attributes. The Highlight case rotates
+five CSS variables and three inline styles. This isolates attribute
+parsing from DOM and clipboard event costs. The linked reports include
+control measurements and raw samples.
+
+The Subscript and Superscript recordings use the earlier fixture lock
+from [the original marks commit](https://github.com/VentiMath/vpm/tree/2aaf3ad2/scripts/tiptap-marks-conformance).
+Use that revision to verify their original source hashes.

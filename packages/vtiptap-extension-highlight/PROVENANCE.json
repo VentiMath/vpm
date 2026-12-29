@@ -1,0 +1,29 @@
+{
+  "upstream": {
+    "name": "@tiptap/extension-highlight",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-29",
+    "npmIntegrity": "sha512-L3Tzyqn5nRfSnjEbvPLM2PxyGy9Hp4nXE5j0aOvjalc+dduqnXLOhjUoJYztaGi03O51cKSkfIZodrYaR6TdAg=="
+  },
+  "caller": {
+    "revision": "40237b099581198a7d900bc1276b47f73ca73070",
+    "version": "2.11.7",
+    "npmIntegrity": "sha512-c/NH4kIpNOWCUQv8RkFNDyOcgt+2pYFpDf0QBJmzhAuv4BIeS2bDmDtuNS7VgoWRZH+xxCNXfvm2BG+kjtipEg==",
+    "scope": "SimpleEditor highlight palette, active color, removal and HTML updates"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Tiptap highlights with per-selection colors, HTML and text input rules. The host provides the editor, schema and history. Markdown is outside this scope."
+  },
+  "changes": [
+    "Preserve the chosen CSS variable through JSON and HTML.",
+    "Keep color attributes out of single-color schemas.",
+    "Prevent color strings from appending unrelated CSS declarations."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extension-highlight",
+    "https://tiptap.dev/docs/editor/extensions/marks/highlight"
+  ]
+}

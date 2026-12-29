@@ -11,7 +11,7 @@ const work = fs.realpathSync(
 const names = process.argv.slice(2);
 assert.ok(
   names.length &&
-    names.every((n) => /^(?:(?:sub|super)script|underline)$/.test(n)),
+    names.every((n) => /^(?:(?:sub|super)script|underline|highlight)$/.test(n)),
 );
 function run(cmd, args, cwd = work) {
   return execFileSync(cmd, args, {

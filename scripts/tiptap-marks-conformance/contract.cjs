@@ -8,6 +8,7 @@ function describe(load, mark, name) {
   const { EditorState, TextSelection } = load("@tiptap/pm/state");
   const { toggleMark } = load("@tiptap/pm/commands");
   const settings = {
+    ...(name === "highlight" ? { multicolor: true } : {}),
     HTMLAttributes: {
       class: "math value",
       "data-kind": name,
@@ -23,7 +24,36 @@ function describe(load, mark, name) {
     spec = type.spec;
   assert.ok(type);
   const results = [];
-  if (name === "underline") {
+  if (name === "highlight") {
+    const attrs = configured.config.addAttributes.call(configured).color;
+    results.push(mark.config.addAttributes.call(mark), attrs.default);
+    assert.equal(spec.toDOM(instance)[0], "mark");
+    for (const color of [
+      null,
+      "",
+      "blue",
+      "#fff",
+      "#ff0033",
+      "rgb(5, 7, 9)",
+      "hsl(100 20% 40%)",
+      "var(--accent, #abc)",
+      ...["green", "red", "blue", "purple", "yellow"].map(
+        (x) => "var(--tt-highlight-" + x + ")",
+      ),
+    ]) {
+      const input = {
+        getAttribute: () => color,
+        style: { backgroundColor: "red" },
+      };
+      const colored = type.create({ color });
+      results.push(
+        attrs.parseHTML(input),
+        attrs.renderHTML({ color }),
+        spec.toDOM(colored),
+        colored.toJSON(),
+      );
+    }
+  } else if (name === "underline") {
     const rule = spec.parseDOM.find((r) => r.style === "text-decoration");
     results.push(rule.consuming);
     for (const css of [
@@ -83,7 +113,12 @@ function describe(load, mark, name) {
       });
       let state = initial;
       for (let i = 0; i < 2; i++) {
-        const ok = toggleMark(type)(state, (tr) => {
+        const ok = toggleMark(
+          type,
+          name === "highlight"
+            ? { color: "var(--tt-highlight-yellow)" }
+            : undefined,
+        )(state, (tr) => {
           state = state.apply(tr);
         });
         assert.ok(ok);
@@ -97,7 +132,9 @@ function describe(load, mark, name) {
   const bound = { ...mark, name: "renamed" };
   const commands = mark.config.addCommands.call(bound);
   for (const op of ["set", "toggle", "unset"]) {
-    const run = commands[op + title(name)]();
+    const run = commands[op + title(name)](
+      ...(name === "highlight" && op !== "unset" ? [{ color: "red" }] : []),
+    );
     const record = [];
     const result = run({
       commands: {
@@ -111,19 +148,60 @@ function describe(load, mark, name) {
   }
   return results;
 }
+function spans(mod) {
+  const pieces = [
+    "",
+    "==",
+    "==a==",
+    "a",
+    " ",
+    "\n",
+    "\t",
+    "x=",
+    " b ",
+    "==x",
+    "y==",
+    " = ",
+    "===",
+    "==  ==",
+    "==  b ==",
+  ];
+  const out = [];
+  for (const a of pieces)
+    for (const b of pieces)
+      for (const c of pieces) {
+        const text = a + b + c;
+        const match = text.match(mod.inputRegex);
+        out.push([
+          match && [match.index, ...match],
+          Array.from(text.matchAll(mod.pasteRegex), (m) => [m.index, ...m]),
+        ]);
+      }
+  return out;
+}
 async function main(name, tier, installed) {
   const ctx = stage(tier, [name], installed);
   try {
     const control = require("node:module").createRequire(
       require("node:path").join(__dirname, tier, "package.json"),
-    )(original(name)).default;
+    )(original(name));
     const target = ctx.load(pkg(name));
     const esm = await ctx.esm(name);
     assert.equal(target.default, target[title(name)]);
     assert.equal(esm.default, esm[title(name)]);
-    const expected = describe(ctx.load, control, name);
+    const expected = describe(ctx.load, control.default, name);
     for (const ext of [target.default, esm.default])
       assert.deepEqual(describe(ctx.load, ext, name), expected);
+    if (name === "highlight") {
+      const rules = spans(control);
+      for (const module of [target, esm])
+        assert.deepEqual(spans(module), rules);
+      console.log(
+        tier,
+        rules.length,
+        "highlight input and paste comparisons per module format",
+      );
+    }
     console.log(
       tier,
       name,
