@@ -1508,6 +1508,12 @@ jobs:
           node --test packages/vjscodeshift/test/shift.test.cjs
           node scripts/pirates-conformance/shift.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vjscodeshift scripts/pirates-conformance/shift.cjs
+      - name: Babel scope globals on node
+        run: |
+          npm --prefix scripts/babel-types-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vbabel-helper-globals/test/globals.test.cjs
+          node scripts/babel-types-conformance/globals.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vbabel-helper-globals scripts/babel-types-conformance/globals.cjs
       - name: Worker ignore rules on node
         run: |
           node scripts/pirates-conformance/ignore.cjs
@@ -3566,6 +3572,11 @@ jobs:
         run: |
           bun test packages/vjscodeshift/test/shift.test.cjs
           bun scripts/pirates-conformance/shift.cjs
+      - name: Babel scope globals on bun
+        run: |
+          npm --prefix scripts/babel-types-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vbabel-helper-globals/test/globals.test.cjs
+          bun scripts/babel-types-conformance/globals.cjs
       - name: Worker ignore rules on bun
         run: |
           bun scripts/pirates-conformance/ignore.cjs
@@ -4481,6 +4492,8 @@ jobs:
         run: node --test packages/vrecast/test/recast.test.cjs
       - name: Windows Astryx codemods
         run: node --test packages/vjscodeshift/test/shift.test.cjs
+      - name: Windows Babel scope globals
+        run: node --test packages/vbabel-helper-globals/test/globals.test.cjs
       - name: Windows exit-hook contracts
         run: |
           npm --prefix scripts/signal-exit-conformance ci --ignore-scripts --no-audit --no-fund

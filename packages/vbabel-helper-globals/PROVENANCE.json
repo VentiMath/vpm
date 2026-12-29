@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "@babel/helper-globals",
+    "version": "7.28.0",
+    "npmIntegrity": "sha512-+W6cISkXFa1jXsDEdYA8HeevQT/FULhxzR99pxphltZcVaugps53THCeiWA8SguxxpSp3gKPiuYfSWopkLQ4hw==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Babel Traverse 7.29.0 scope analysis."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Versioned global names for Babel scope analysis. See README for limits.",
+    "data": "Name lists generated from globals 16.3.0 (MIT). See GLOBALS-LICENSE.txt."
+  },
+  "changes": [
+    "Generate compact JSON for the three subpaths from the globals dataset.",
+    "Provide direct membership checks without exposing mutable lookup sets."
+  ],
+  "references": [
+    "https://github.com/babel/babel/tree/v7.28.0/packages/babel-helper-globals",
+    "https://github.com/sindresorhus/globals/tree/v16.3.0"
+  ]
+}

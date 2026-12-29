@@ -27,6 +27,7 @@ try {
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
     "vjscodeshift": ["vrecast"],
+    "vbabel-helper-globals": [],
     "vrecast": ["vast-types"],
     "vast-types": [],
     "vbabel-preset-flow": ["vbabel-helper-plugin-utils", "vbabel-plugin-transform-flow-strip-types"],

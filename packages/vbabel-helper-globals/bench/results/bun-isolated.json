@@ -1,0 +1,1054 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-29T05:45:15.787Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/babel-types-conformance/names.cjs": "2d144988a0a7a5f7a4a56731a395b05520777af13899f9fc62fa51f2257841f0",
+    "../../scripts/babel-types-conformance/package-lock.json": "d34e4961b4b84458a1587de08473694590fdf279e23ce8f780f6bd1af0e46511",
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "PROVENANCE.json": "4edf9c0e1c45390507b268dda566d285a890732b8d06f08f30665793bf8954a0",
+    "bench/compare.cjs": "fa602896f52ebb8eba992ccca1bdc48a1421e860c2eba6a6100b0ac6f97d71b8",
+    "data": "4d4026bc925ddda55fa0291f81b6a9d4d08ada54447f025e36c12b1ee0a715d1",
+    "index.cjs": "3db9e190b2ce1162643869efbda5f5f747c7c9cad9e067cdcce59b38696d1314",
+    "package.json": "e723c2288052ca9186d99556004c28094024a6a4635aa14b8237ee83e30ec6ef"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 77713,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Parse and combine both builtin JSON tables",
+            "iterations": 7360,
+            "samples": [
+              1334.7373641304348,
+              1259.6751358695649,
+              1319.706657608696,
+              1272.2656249999973,
+              1457.8804347826074,
+              1301.9191576086905,
+              1307.4161684782557,
+              1235.3600543478233,
+              1294.451902173916,
+              1252.1229619565202,
+              1374.6773097826053,
+              1296.5635869565222
+            ]
+          },
+          {
+            "case": "Check a mixed batch using the same scope list",
+            "iterations": 13671,
+            "samples": [
+              717.3030502523657,
+              720.2380952380928,
+              718.4154780191652,
+              730.6890498134716,
+              728.1441006510164,
+              717.3914124789698,
+              734.7640260405284,
+              699.4184770682438,
+              739.8934971838215,
+              736.4707044107998,
+              723.0146295077149,
+              738.1440275034776
+            ]
+          }
+        ],
+        "checksum": 19264
+      },
+      "vpm": {
+        "pid": 77715,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Parse and combine both builtin JSON tables",
+            "iterations": 7360,
+            "samples": [
+              1211.8716032608697,
+              1123.9584239130436,
+              1202.4059782608686,
+              1134.210869565217,
+              1195.9805706521727,
+              1198.7997282608717,
+              1149.0489130434735,
+              1199.6150815217368,
+              1115.2456521739148,
+              1165.109918478257,
+              1195.9351902173967,
+              1142.1025815217365
+            ]
+          },
+          {
+            "case": "Check a mixed batch using the same scope list",
+            "iterations": 13671,
+            "samples": [
+              780.0636383585679,
+              794.367054348619,
+              843.6959256821026,
+              807.1586570111926,
+              742.2036427474202,
+              736.3275546777838,
+              746.7784361056242,
+              741.7495428278897,
+              745.7178699436756,
+              738.6072708653413,
+              714.0449125886912,
+              718.8513642015923
+            ]
+          }
+        ],
+        "checksum": 4160
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 77739,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Parse and combine both builtin JSON tables",
+            "iterations": 8897,
+            "samples": [
+              1134.9847139485223,
+              1093.0369787568843,
+              1114.8655726649436,
+              1118.415420928401,
+              1179.2926829268256,
+              1167.3972125435516,
+              1289.278183657413,
+              1187.50230414747,
+              1206.7175452399715,
+              1109.4610542879573,
+              1072.997414858938,
+              1136.937507024836
+            ]
+          },
+          {
+            "case": "Check a mixed batch using the same scope list",
+            "iterations": 13532,
+            "samples": [
+              711.4432456399564,
+              725.0251995270419,
+              725.6133609222554,
+              718.346659769439,
+              725.3424475317771,
+              730.6815696127744,
+              718.5190659178212,
+              732.7137895359135,
+              714.6208986107013,
+              706.9354123558948,
+              718.3312148980201,
+              732.1841560744901
+            ]
+          }
+        ],
+        "checksum": 8640
+      },
+      "upstream": {
+        "pid": 77768,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Parse and combine both builtin JSON tables",
+            "iterations": 8897,
+            "samples": [
+              1290.556704507136,
+              1233.6321231875922,
+              1239.4019332359228,
+              1250.2061369000762,
+              1254.3273013375265,
+              1256.6969765089364,
+              1254.8611891648907,
+              1262.7336180735056,
+              1259.024502641342,
+              1272.479487467688,
+              1242.7644149713376,
+              1366.3267393503418
+            ]
+          },
+          {
+            "case": "Check a mixed batch using the same scope list",
+            "iterations": 13532,
+            "samples": [
+              705.4697014484202,
+              712.1114395506966,
+              717.1118829441367,
+              709.9683712681075,
+              706.8861956842998,
+              739.6140999113143,
+              738.4994827076571,
+              720.1140260124175,
+              723.8674992610136,
+              703.7423884126538,
+              716.3143659473853,
+              709.0630357670734
+            ]
+          }
+        ],
+        "checksum": 4032
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 77769,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Parse and combine both builtin JSON tables",
+            "iterations": 7607,
+            "samples": [
+              1319.4590508741953,
+              1302.6542658078117,
+              1295.0954384119877,
+              1459.954647035625,
+              1302.698172735639,
+              1237.106086499276,
+              1242.2877612725129,
+              1256.3482318916822,
+              1278.6852898645936,
+              1294.6135138688026,
+              1341.6480872880243,
+              1213.9367687656115
+            ]
+          },
+          {
+            "case": "Check a mixed batch using the same scope list",
+            "iterations": 14047,
+            "samples": [
+              719.7978215989173,
+              707.808286466854,
+              716.1552644692836,
+              727.9134334733411,
+              729.2690254146818,
+              730.9686053961709,
+              712.0232789919494,
+              708.3689043923907,
+              724.6565102868957,
+              695.1870150210041,
+              711.4270662774987,
+              718.403716095962
+            ]
+          }
+        ],
+        "checksum": 8896
+      },
+      "vpm": {
+        "pid": 77770,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Parse and combine both builtin JSON tables",
+            "iterations": 7607,
+            "samples": [
+              1545.3145786775353,
+              1154.7259103457332,
+              1058.6959379518883,
+              1141.9196792428081,
+              1108.0255028263414,
+              1159.75969501774,
+              1175.3647955830122,
+              1205.244117260419,
+              1116.9371631392112,
+              1132.652031024057,
+              1088.7833574339427,
+              1115.3707111870638
+            ]
+          },
+          {
+            "case": "Check a mixed batch using the same scope list",
+            "iterations": 14047,
+            "samples": [
+              703.646686125146,
+              714.3963123798753,
+              720.6639851925654,
+              700.1613867729733,
+              715.9149996440535,
+              711.4330462020388,
+              718.8307823734654,
+              720.5275147718396,
+              723.8082152772822,
+              719.0444222965752,
+              706.2451057165212,
+              719.1274293443444
+            ]
+          }
+        ],
+        "checksum": 4224
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 77771,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Parse and combine both builtin JSON tables",
+            "iterations": 8867,
+            "samples": [
+              1173.1889026728297,
+              1180.8626367429795,
+              1190.880906732829,
+              1145.558475245292,
+              1176.6615540769178,
+              1201.0121799932356,
+              1153.114469380852,
+              1160.7646329085328,
+              1151.4652080748829,
+              1159.2421337543697,
+              1141.4937408368166,
+              1177.944513364161
+            ]
+          },
+          {
+            "case": "Check a mixed batch using the same scope list",
+            "iterations": 13248,
+            "samples": [
+              743.1530797101514,
+              732.7647192028996,
+              727.0531400966145,
+              734.0322312801951,
+              732.8528079710163,
+              739.7437349033801,
+              697.1901419082091,
+              717.0767663043539,
+              734.8152928743947,
+              740.1494565217345,
+              738.6900664251192,
+              735.5481582125623
+            ]
+          }
+        ],
+        "checksum": 9792
+      },
+      "upstream": {
+        "pid": 77817,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Parse and combine both builtin JSON tables",
+            "iterations": 8867,
+            "samples": [
+              1272.875155069359,
+              1249.1400699221824,
+              1297.0142099921038,
+              1260.5212585992977,
+              1307.276982068346,
+              1334.3813014548307,
+              1328.1596932446148,
+              1328.0703732942384,
+              1296.572572459683,
+              1266.3293109281547,
+              1264.02672831849,
+              1339.7851584526863
+            ]
+          },
+          {
+            "case": "Check a mixed batch using the same scope list",
+            "iterations": 13248,
+            "samples": [
+              719.8161986714954,
+              717.1899909420324,
+              735.1864432367119,
+              735.9758454106312,
+              732.1450785024192,
+              723.1468900966253,
+              721.6277928743939,
+              727.9211956521751,
+              720.552158816427,
+              711.0224184782605,
+              716.5452898550732,
+              718.0706521739156
+            ]
+          }
+        ],
+        "checksum": 4032
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 77820,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Parse and combine both builtin JSON tables",
+            "iterations": 7708,
+            "samples": [
+              1318.5543591074183,
+              1304.7590814737941,
+              1343.3338090295813,
+              1337.50103788272,
+              1258.5463155163498,
+              1321.1489361702083,
+              1306.6347950181662,
+              1312.9486248053959,
+              1278.6390762843798,
+              1305.7537623248577,
+              1327.208744161908,
+              1257.957057602496
+            ]
+          },
+          {
+            "case": "Check a mixed batch using the same scope list",
+            "iterations": 14018,
+            "samples": [
+              719.128977029531,
+              719.6283349978619,
+              731.018476244831,
+              735.9050506491662,
+              750.6984591239815,
+              766.1132115851046,
+              736.8947781423883,
+              744.5962334141853,
+              728.8693822228596,
+              723.5459409330832,
+              730.9649736053647,
+              741.9181052931879
+            ]
+          }
+        ],
+        "checksum": 8768
+      },
+      "vpm": {
+        "pid": 77823,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Parse and combine both builtin JSON tables",
+            "iterations": 7708,
+            "samples": [
+              1268.7467566165003,
+              1408.4933834976666,
+              1361.799429164507,
+              1244.2375454073701,
+              1345.2689413596243,
+              1276.7147119875442,
+              1263.3681888946558,
+              1288.2016087182162,
+              1386.4221587960526,
+              1234.2154903995834,
+              1284.0230928905014,
+              1314.4730150492992
+            ]
+          },
+          {
+            "case": "Check a mixed batch using the same scope list",
+            "iterations": 14018,
+            "samples": [
+              713.2436866885504,
+              711.1154230275394,
+              722.3956341846177,
+              728.5008560422325,
+              740.149593379946,
+              727.2881295477216,
+              733.8392067342007,
+              740.2446854044811,
+              726.6431017263476,
+              724.0096304751058,
+              713.6301184191799,
+              718.7544585532829
+            ]
+          }
+        ],
+        "checksum": 4032
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 77834,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Parse and combine both builtin JSON tables",
+            "iterations": 7510,
+            "samples": [
+              1335.9075898801605,
+              1293.7972037283632,
+              1340.6125166444756,
+              1297.3479360852214,
+              1343.6806924101218,
+              1311.706524633827,
+              1353.2733688415483,
+              1367.4101198402132,
+              1503.2956058588509,
+              1313.2933422103818,
+              1328.9503328894791,
+              1347.786284953394
+            ]
+          },
+          {
+            "case": "Check a mixed batch using the same scope list",
+            "iterations": 13485,
+            "samples": [
+              753.1207267334097,
+              723.952539859106,
+              710.5178346310695,
+              729.9993325917648,
+              735.0296625880615,
+              710.1594364108275,
+              730.0642195031525,
+              741.3948090470884,
+              726.5665554319578,
+              733.8184649610662,
+              736.8804597701135,
+              734.0100111234742
+            ]
+          }
+        ],
+        "checksum": 9088
+      },
+      "upstream": {
+        "pid": 77835,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Parse and combine both builtin JSON tables",
+            "iterations": 7510,
+            "samples": [
+              1326.276031957393,
+              1352.8406125166434,
+              1286.673235685752,
+              1306.6078561917438,
+              1335.2474034620493,
+              1302.2414114513977,
+              1356.7688415446114,
+              1321.820905459387,
+              1294.285352862848,
+              1347.558721704392,
+              1338.5097203728371,
+              1292.4600532623142
+            ]
+          },
+          {
+            "case": "Check a mixed batch using the same scope list",
+            "iterations": 13485,
+            "samples": [
+              741.7593622543626,
+              738.9784946236517,
+              742.9242120875119,
+              746.292176492401,
+              751.557285873188,
+              746.4034111976265,
+              745.5413422321021,
+              732.5732295142727,
+              751.3750092695593,
+              724.5365220615541,
+              737.2852799406712,
+              775.8867630700813
+            ]
+          }
+        ],
+        "checksum": 4096
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Parse and combine both builtin JSON tables",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 1299.2413722826063,
+          "vpmNs": 1180.5225543478268,
+          "changePct": -9.137549070362905
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1255.7790828369134,
+          "vpmNs": 1135.961110486679,
+          "changePct": -9.541325698749114
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 1294.854476140395,
+          "vpmNs": 1137.2858551334325,
+          "changePct": -12.168828537136566
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1296.7933912258934,
+          "vpmNs": 1166.9767677906812,
+          "changePct": -10.010586444498548
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 1309.791709911781,
+          "vpmNs": 1286.1123508043588,
+          "changePct": -1.8078721164769829
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1324.04846870839,
+          "vpmNs": 1338.260053262318,
+          "changePct": 1.073343226459933
+        }
+      ]
+    },
+    {
+      "case": "Check a mixed batch using the same scope list",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 725.5793650793656,
+          "vpmNs": 743.9607563455479,
+          "changePct": 2.533339859268424
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 714.212902749041,
+          "vpmNs": 721.7721327224315,
+          "changePct": 1.0584000855059728
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 717.2794902826228,
+          "vpmNs": 717.3728910087594,
+          "changePct": 0.013021524719736277
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 721.0899758454104,
+          "vpmNs": 734.4237620772949,
+          "changePct": 1.84911546111175
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 733.4617634469987,
+          "vpmNs": 725.3263661007268,
+          "changePct": -1.1091781128492073
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 744.232777159807,
+          "vpmNs": 731.9413422321093,
+          "changePct": -1.6515578599756386
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Parse and combine both builtin JSON tables",
+      "upstream_ns": 1296,
+      "vpm_ns": 1152,
+      "change_pct": -9.8,
+      "upstream_first_pct": -10.7,
+      "vpm_first_pct": -9.8,
+      "process_range_pct": "-9.1, -9.5, -12.2, -10.0",
+      "control_max_abs_pct": 1.8,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Check a mixed batch using the same scope list",
+      "upstream_ns": 719,
+      "vpm_ns": 728,
+      "change_pct": 1.5,
+      "upstream_first_pct": 1.3,
+      "vpm_first_pct": 1.5,
+      "process_range_pct": "2.5, 1.1, 0.0, 1.8",
+      "control_max_abs_pct": 1.7,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}
