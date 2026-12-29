@@ -25,3 +25,28 @@ locked installs under npm and Bun exercise the packed code on Node and Bun
 with the two declared engine peers. Each install compiles a strict consumer.
 The [measurements](../../packages/vtailwindcss-node/bench/results) separate
 compilation, map encoding and minification with remapping.
+
+## Vite adapter
+
+Install the Node fixture above first, then run the Vite checks.
+
+```sh
+npm --prefix scripts/tailwind-build-conformance/vite ci --ignore-scripts
+node --test packages/vtailwindcss-vite/test/*.test.cjs
+bun test packages/vtailwindcss-vite/test/*.test.cjs
+node scripts/tailwind-build-conformance/vite/contract.mjs
+bun scripts/tailwind-build-conformance/vite/contract.mjs
+node scripts/tailwind-build-conformance/archives.cjs vite
+```
+
+The control uses Vite 8.4.6 with the Tailwind 4.3.5 plugin. Eight production
+combinations vary optimization and minification. The development server
+compares direct CSS, inline, raw and plain stylesheet requests. The watcher
+check writes files, sends deterministic change and creation events and checks
+the next CSS response without manually clearing the Vite module cache.
+The archive check repeats these tests from fresh and locked installations.
+
+The [Vite benchmarks](../../packages/vtailwindcss-vite/bench/results)
+time an in-memory production CSS build and a second development request
+after invalidating the stylesheet in Vite. The development measurement
+excludes server startup. Both measurements use a small fixture.

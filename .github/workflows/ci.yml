@@ -467,6 +467,12 @@ jobs:
           node --test packages/vtailwindcss-node/test/*.test.cjs
           node scripts/tailwind-build-conformance/node.cjs
           node scripts/tailwind-build-conformance/archives.cjs
+      - name: Tailwind vite integration on node
+        run: |
+          npm --prefix scripts/tailwind-build-conformance/vite ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vtailwindcss-vite/test/*.test.cjs
+          node scripts/tailwind-build-conformance/vite/contract.mjs
+          node scripts/tailwind-build-conformance/archives.cjs vite
       - name: Vite path filters on node
         run: |
           npm --prefix scripts/vite-files-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3018,6 +3024,11 @@ jobs:
           npm --prefix scripts/tailwind-build-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vtailwindcss-node/test/*.test.cjs
           bun scripts/tailwind-build-conformance/node.cjs
+      - name: Tailwind vite integration on bun
+        run: |
+          npm --prefix scripts/tailwind-build-conformance/vite ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vtailwindcss-vite/test/*.test.cjs
+          bun scripts/tailwind-build-conformance/vite/contract.mjs
       - name: Vite path filters on bun
         run: |
           npm --prefix scripts/vite-files-conformance ci --ignore-scripts --no-audit --no-fund

@@ -41,9 +41,15 @@ try {
     }
     Object.assign(peers, meta.peerDependencies);
   }
-  const main = "vtailwindcss-node";
+  const vite = process.argv[2] === "vite";
+  const main = vite ? "vtailwindcss-vite" : "vtailwindcss-node";
   pack(main);
-  assert.deepEqual(peers, { tailwindcss: "4.3.5", lightningcss: "1.33.0" });
+  assert.deepEqual(peers, {
+    tailwindcss: "4.3.5",
+    lightningcss: "1.33.0",
+    ...(vite ? { "@tailwindcss/oxide": "4.3.5", vite: "^8.0.0" } : {}),
+  });
+  if (vite) peers.vite = "8.4.6";
   for (const tool of ["npm", "bun"]) {
     const npm = tool === "npm",
       dir = path.join(root, tool);
@@ -92,14 +98,19 @@ try {
         );
       }
       assert.ok(!fs.existsSync(dir + "/node_modules/@tailwindcss/node"));
+      assert.ok(!fs.existsSync(dir + "/node_modules/@tailwindcss/vite"));
       for (const runtime of ["node", "bun"]) {
+        if (vite)
+          run(runtime, [path.join(__dirname, "vite/contract.mjs")], dir);
         run(runtime, [path.join(__dirname, "node.cjs")], dir);
         run(
           runtime,
           [
             "--input-type=module",
             "-e",
-            "import {compile} from 'vtailwindcss-node'; if(typeof compile !== 'function') throw Error('Missing export')",
+            vite
+              ? "import plugin from 'vtailwindcss-vite'; if(!Array.isArray(plugin())) throw Error('Missing Vite plugin')"
+              : "import {compile} from 'vtailwindcss-node'; if(typeof compile !== 'function') throw Error('Missing export')",
           ],
           dir,
         );

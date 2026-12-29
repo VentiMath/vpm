@@ -390,6 +390,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vreact-types](packages/vreact-types) | @types/react 19.3.4 | Map HTML and SVG props to native DOM targets. Check hooks, ref cleanup and style objects with vcsstype. | [Caller checks](scripts/react-types-conformance#vreact-types), [measurements](packages/vreact-types/bench) |
 | [vreact-dom-types](packages/vreact-dom-types) | @types/react-dom 19.3.0 | Use one React type identity for mounted roots, portals, error handlers and static markup. | [Caller checks](scripts/react-types-conformance#vreact-dom-types), [measurements](packages/vreact-dom-types/bench) |
 | [vtailwindcss-node](packages/vtailwindcss-node) | @tailwindcss/node 4.3.5 | Loads imports and plugins from their owning files. Local plugin edits refresh the module. VPM generates and composes optimized maps. The compiler and Lightning CSS are peers. | [Build checks](scripts/tailwind-build-conformance) · [Benchmarks](packages/vtailwindcss-node/bench/results) |
+| [vtailwindcss-vite](packages/vtailwindcss-vite) | @tailwindcss/vite 4.3.5 | Tracks scanned sources and stylesheet dependencies per entry. Reuses the compiler for new classes and reloads changed CSS or plugins. Vite and the Oxide scanner remain peers. | [Build checks](scripts/tailwind-build-conformance) · [Benchmarks](packages/vtailwindcss-vite/bench/results) |
 | [vmagic-string](packages/vmagic-string) | magic-string 1.5.4 | Preserves original UTF-16 positions, skips the edit list for unchanged CSS and rejects partial overlaps atomically. Tailwind CSS and composed maps match the control. | [Optimizer checks](scripts/build-edits-conformance#tailwind-css-edits) · [Benchmarks](packages/vmagic-string/bench/results) |
 | [vestree-walker](packages/vestree-walker) | estree-walker 3.0.3 and 2.0.2 | Iterative sync and async edits walk 40,000 nested nodes, skip inherited fields and reject ancestor cycles. Rollup scopes match. The SVG filter itself never walks a tree. | [Caller comparison](scripts/build-edits-conformance#estree-traversal) · [Benchmarks](packages/vestree-walker/bench/results) |
 | [vestree-types](packages/vestree-types) | @types/estree 1.0.11 | Keep the extension point open for syntax tools and discriminate the supported binding patterns. Exercise real Rollup scope and name extraction on parser output. | [Caller checks](scripts/build-types-conformance#vestree-types), [measurements](packages/vestree-types/bench) |
@@ -745,9 +746,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 402 Node runtime packages' public declarations compile
+recorded by the tests. All 403 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **520 packages**, including fourteen declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **521 packages**, including fourteen declaration-only packages and
 packages with browser types `vjsdom`, `vtesting-library-react`, `vtesting-library-dom`, `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

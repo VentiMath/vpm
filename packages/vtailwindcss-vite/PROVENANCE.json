@@ -1,0 +1,26 @@
+{
+  "upstream": {
+    "name": "@tailwindcss/vite",
+    "version": "4.3.5",
+    "repository": "https://github.com/tailwindlabs/tailwindcss",
+    "checked": "2026-12-29",
+    "npmIntegrity": "sha512-BCNiY0a1ZjdOHVqw7kyb7U72BwfMF3dfUuN+tQsLWky/J5JOI/r7abibglXfygrZhVO/3u3V+E25kkKTeMkXaQ=="
+  },
+  "caller": {
+    "revision": "40237b099581198a7d900bc1276b47f73ca73070",
+    "scope": "Incremental Tailwind utility generation and dependency tracking for Vite 8"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Incremental Tailwind utility generation and dependency tracking for Vite 8. See README for peer engines and limits."
+  },
+  "changes": [
+    "Isolate scanning and compiler state by resolved stylesheet and dev server.",
+    "Invalidate watched style and plugin inputs, serialize incremental changes, skip unrelated CSS."
+  ],
+  "references": [
+    "https://github.com/tailwindlabs/tailwindcss",
+    "https://www.npmjs.com/package/@tailwindcss/vite"
+  ]
+}

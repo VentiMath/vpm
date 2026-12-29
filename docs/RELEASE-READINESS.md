@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 29, 2026 the workspace has **520 package folders**. GitHub has
+As of December 29, 2026 the workspace has **521 package folders**. GitHub has
 **39 release families** with 82 published revisions and archives for **164 distinct
-package folders**. The other 356 folders have no published archive. Each family
+package folders**. The other 357 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -219,6 +219,7 @@ entries blurred those boundaries.
 | `vreact-types` | Unpublished. [Caller checks](../scripts/react-types-conformance#vreact-types) | React frontend declarations. |
 | `vreact-dom-types` | Unpublished. [Caller checks](../scripts/react-types-conformance#vreact-dom-types) | React DOM frontend declarations. |
 | `vtailwindcss-node` | Unpublished. [Build checks](../scripts/tailwind-build-conformance) | CSS layer imports, JS plugins, incremental builds and optimized maps. Requires Tailwind and Lightning CSS. Nested relative asset rebasing and TS plugin loading remain out of scope. |
+| `vtailwindcss-vite` | Unpublished. [Build checks](../scripts/tailwind-build-conformance) | Vite 8 app styles, production optimization and development updates. The Tailwind compiler, Lightning CSS and Oxide scanner remain external engines. |
 | `vmagic-string` | Unpublished. [Tailwind checks](../scripts/build-edits-conformance#tailwind-css-edits) | Literal media-query rewrites and source maps for the Tailwind optimizer. Other build tools can require a broader editing API. |
 | `vestree-walker` | Unpublished. [Traversal checks](../scripts/build-edits-conformance#estree-traversal) | Rollup scope analysis. Vite loads the module through the SVG filter but makes no traversal calls in that path. No direct adoption needed for the filter. |
 | `vestree-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vestree-types) | BaseNode through @rollup/pluginutils 5.3.0 and vite-plugin-svgr 5.2.0. |
