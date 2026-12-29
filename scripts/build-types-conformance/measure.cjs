@@ -9,10 +9,22 @@ function median(numbers) {
     i = sorted.length >> 1;
   return (sorted[i] + sorted[(sorted.length - 1) >> 1]) / 2;
 }
-function measure(pkg) {
-  fixture(
+function measure(pkg, setup = fixture, directory = __dirname) {
+  const fixtureDir = path.basename(directory);
+  setup(
     pkg,
-    ({ base, upstream, reference, meta, tsc, prepare, workload }) => {
+    ({
+      base,
+      upstream,
+      reference,
+      meta,
+      tsc,
+      prepare,
+      workload,
+      consumer = "consumer.mts",
+      entries,
+      note,
+    }) => {
       const copies = 12;
       const sides = {
         reference: prepare("first", reference, false, copies),
@@ -28,9 +40,9 @@ function measure(pkg) {
         copies,
         hashes: {
           workload: digest(workload),
-          fixture: digest(fs.readFileSync(path.join(__dirname, "fixture.cjs"))),
+          fixture: digest(fs.readFileSync(path.join(directory, "fixture.cjs"))),
           dependencies: digest(
-            fs.readFileSync(path.join(__dirname, "package-lock.json")),
+            fs.readFileSync(path.join(directory, "package-lock.json")),
           ),
         },
         cases: {},
@@ -39,7 +51,9 @@ function measure(pkg) {
         ["reference", reference, meta.types],
         ["candidate", base, "index.d.ts"],
       ]) {
-        const content = fs.readFileSync(path.resolve(dir, file));
+        const content = Buffer.concat(
+          (entries ?? [file]).map((f) => fs.readFileSync(path.resolve(dir, f))),
+        );
         result.hashes[name] = digest(content);
         result[name + "Bytes"] = content.length;
       }
@@ -104,13 +118,19 @@ function measure(pkg) {
       const report = [
         "# " + pkg + " compiler measurements",
         "",
-        "Run `node scripts/build-types-conformance/measure.cjs " +
+        "Run `node scripts/" +
+          fixtureDir +
+          "/measure.cjs " +
           pkg +
-          "` after [installing the fixture](../../../scripts/build-types-conformance).",
+          "` after [installing the fixture](../../../scripts/" +
+          fixtureDir +
+          ").",
         "",
         "TypeScript " +
           tsc.version +
-          " checked twelve copies of the same [consumer](../test/consumer.mts) using bundler resolution. Each measurement starts a new compiler process. Only the selected declaration file changes. The reference is " +
+          " checked twelve copies of the same [consumer](../test/" +
+          consumer +
+          ") using bundler resolution. Each measurement starts a new compiler process. Only the selected declarations change. The reference is " +
           result.reference +
           " (" +
           result.referenceBytes +
@@ -118,6 +138,7 @@ function measure(pkg) {
           result.candidateBytes +
           " bytes.",
         "",
+        ...(note ? [note, ""] : []),
         "Mode | Reference ms | VPM ms | Paired change | Control spread | Wall time",
         "--- | ---: | ---: | ---: | ---: | ---",
         ...rows,
@@ -130,4 +151,5 @@ function measure(pkg) {
     },
   );
 }
-measure(process.argv[2]);
+module.exports = measure;
+if (require.main === module) measure(process.argv[2]);

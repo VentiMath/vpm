@@ -1,0 +1,38 @@
+{
+  "name": "vreact-types",
+  "version": "19.3.4",
+  "description": "React 19.3 declarations for JSX, native element props, hooks, events and component composition",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts"
+    },
+    "./package.json": "./package.json",
+    "./jsx-runtime": {
+      "types": "./jsx-runtime.d.ts"
+    },
+    "./jsx-dev-runtime": {
+      "types": "./jsx-dev-runtime.d.ts"
+    }
+  },
+  "files": [
+    "index.d.ts",
+    "jsx-runtime.d.ts",
+    "jsx-dev-runtime.d.ts",
+    "PROVENANCE.json"
+  ],
+  "license": "MIT",
+  "vpm": {
+    "kind": "types",
+    "upstream": "@types/react@19.3.4",
+    "typescript": ">=7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vreact-types"
+  },
+  "dependencies": {
+    "vcsstype": "workspace:*"
+  }
+}

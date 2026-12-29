@@ -1,0 +1,23 @@
+{
+  "upstream": {
+    "name": "@types/react",
+    "version": "19.3.4",
+    "integrity": "sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react"
+  },
+  "checked": "2026-12-29",
+  "caller": {
+    "revision": "4e4716a7f1d3f93515160ecba033e748a4195a18",
+    "version": "19.3.0",
+    "scope": "React 19.3 declarations for JSX, native element props, hooks, events and component composition"
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "React 19.3 declarations for JSX, native element props, hooks, events and component composition. See README for limits."
+  },
+  "source": "Original declarations based on consumer imports, JSX usage and compiler tests. Reference packages are isolated compiler controls.",
+  "changes": [
+    "Derive native targets from TypeScript DOM element maps.",
+    "Use vcsstype for style props and preserve element-specific events and refs."
+  ]
+}
