@@ -29,3 +29,9 @@ Run `node scripts/babel-types-conformance/schema.cjs` after reviewing changes to
 Install the target selection controls with `npm --prefix targets-control ci --ignore-scripts` here. Regenerate the two data entry points with `node compat-data.cjs`. Their source is the MIT-licensed Babel compatibility dataset. The generator only reads data from the public subpaths, and the runtime has no dependencies.
 
 Run `node compat.cjs` and `bun compat.cjs`. Each run substitutes the package under Babel's target selector and compares all plugin and module facts, development and production browser selections, support boundaries, plugin inclusion reasons and module intersections. The benchmarks measure warmed target selection with the same caller and browser data on both sides.
+
+## Template
+
+From this directory, also run `npm --prefix template-control ci --ignore-scripts`. The secondary fixture pins Babel Helpers 7.28.6 and Template 7.29.7. Run `node template.cjs` and `bun template.cjs` to check both Template versions. The test graph supplies the host parser and redirects the template entry for the unchanged callers. Tests compare replacement trees and invalid inputs, generate every helper in the pinned library, build four external helper wrappers and inject a template during React Refresh.
+
+For the optional committed-source comparison, append `--templates` after the commit ID when running `checkout.cjs`. This substitutes VPM's syntax operations, scope globals, compatibility tables and templates together. The benchmark uses the same parser version on both sides and measures warmed reuse, immediate helpers and first-time TSX builds separately.

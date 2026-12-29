@@ -286,6 +286,20 @@
       "name": "vbabel-runtime",
       "version": "8.1.8",
     },
+    "packages/vbabel-template": {
+      "name": "vbabel-template",
+      "version": "7.28.6",
+      "dependencies": {
+        "vbabel-code-frame": "7.29.7",
+        "vbabel-types": "7.29.0",
+      },
+      "peerDependencies": {
+        "@babel/parser": "^7.29.0",
+      },
+      "optionalPeers": [
+        "@babel/parser",
+      ],
+    },
     "packages/vbabel-types": {
       "name": "vbabel-types",
       "version": "7.29.0",
@@ -3352,6 +3366,8 @@
     "vbabel-register": ["vbabel-register@workspace:packages/vbabel-register"],
 
     "vbabel-runtime": ["vbabel-runtime@workspace:packages/vbabel-runtime"],
+
+    "vbabel-template": ["vbabel-template@workspace:packages/vbabel-template"],
 
     "vbabel-types": ["vbabel-types@workspace:packages/vbabel-types"],
 

@@ -1,0 +1,1595 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-29T06:12:28.900Z",
+  "runtime": {
+    "node": "26.3.0",
+    "bun": "1.4.4",
+    "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.2",
+    "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+    "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+    "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+    "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+    "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+    "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+    "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+    "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "v8": "14.6.202.34-node.20",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.0.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/babel-types-conformance/package-lock.json": "d34e4961b4b84458a1587de08473694590fdf279e23ce8f780f6bd1af0e46511",
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../vbabel-types/index.cjs": "69d6416caacc9ac2268919cb10355d249e50e21c09579ecd995e1c1401f9b2ba",
+    "../vbabel-types/operations.cjs": "5f2823c4fec8f2eca8022cafbace46166c84123efae464f7de026fd6a346c7a0",
+    "../vbabel-types/schema.json": "c638ee1c44ce9904f448b5c277ee36a141c1c8963b2f5550fabad701ac836ee2",
+    "PROVENANCE.json": "9b303364c318d91e9f0f4031e872f68f27aca61762d1c6ba76602ba7f60038b3",
+    "bench/compare.cjs": "d906a588d422fc20fe11c81765141fdd4998514c94e5340c43f806751757b659",
+    "index.cjs": "e5e80cb5c005b540c15e20673671b290aaf2451be54d3640b339d3b3a177f65c",
+    "package.json": "c262863adca0a40549bac43cfb807bb21f9e8dba8bc705ec3448510c62c41796"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 19338,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Reuse a named statement template",
+            "iterations": 509,
+            "samples": [
+              134819.41846758348,
+              31573.26326129663,
+              5380.074656188566,
+              19747.624754420405,
+              5456.777996070789,
+              6852.571709233771,
+              13666.011787819289,
+              6801.489194498981,
+              6725.196463654166,
+              4808.939096267161,
+              9546.497053045103,
+              37760.55992141453
+            ]
+          },
+          {
+            "case": "Reuse tagged member and argument substitutions",
+            "iterations": 2460,
+            "samples": [
+              3355.0813008129744,
+              3014.058536585362,
+              2927.794715447185,
+              2959.3666666666586,
+              4459.8069105691175,
+              3475.1691056910418,
+              3146.019512195153,
+              2774.373577235787,
+              2740.023983739832,
+              2866.9544715446905,
+              2932.6219512195094,
+              2858.672357723574
+            ]
+          },
+          {
+            "case": "Build a helper program with comments",
+            "iterations": 228,
+            "samples": [
+              42020.469298245385,
+              50102.1578947371,
+              27049.526315789364,
+              33129.754385964916,
+              27656.978070175435,
+              21291.302631579,
+              16262.245614035266,
+              19722.223684210534,
+              29638.157894736563,
+              25098.135964912028,
+              24957.969298245724,
+              20985.01315789473
+            ]
+          },
+          {
+            "case": "Compile and fill a fresh TSX template",
+            "iterations": 301,
+            "samples": [
+              20207.225913621118,
+              18880.538205980443,
+              18821.289036544495,
+              17248.61794019924,
+              22505.259136212688,
+              20870.707641195448,
+              21034.053156146027,
+              19529.06976744255,
+              20441.029900332123,
+              17901.853820597677,
+              18831.2558139529,
+              19535.16279069809
+            ]
+          }
+        ],
+        "checksum": 15040
+      },
+      "vpm": {
+        "pid": 19373,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Reuse a named statement template",
+            "iterations": 509,
+            "samples": [
+              491.73280943025884,
+              501.3909626718701,
+              496.07072691551616,
+              1698.4282907662493,
+              515.0609037328803,
+              513.9174852651685,
+              510.8880157170895,
+              475.6070726915071,
+              484.52848722985175,
+              502.37328094296674,
+              485.9214145382449,
+              483.05500982320683
+            ]
+          },
+          {
+            "case": "Reuse tagged member and argument substitutions",
+            "iterations": 2460,
+            "samples": [
+              735.6032520325092,
+              681.7918699187022,
+              883.7060975609826,
+              673.1878048780543,
+              697.8321138211502,
+              707.8252032520242,
+              985.5353658536608,
+              665.3455284552871,
+              666.0739837398262,
+              751.74430894311,
+              875.8130081300751,
+              688.668699186986
+            ]
+          },
+          {
+            "case": "Build a helper program with comments",
+            "iterations": 228,
+            "samples": [
+              7535.271929824424,
+              7571.092105263332,
+              13756.763157894575,
+              7145.649122807291,
+              7287.644736842387,
+              11752.741228070121,
+              7131.763157894667,
+              7193.530701754438,
+              12422.881578947212,
+              7149.671052631671,
+              8430.372807017768,
+              11637.789473684179
+            ]
+          },
+          {
+            "case": "Compile and fill a fresh TSX template",
+            "iterations": 301,
+            "samples": [
+              8427.189368770969,
+              10701.411960132986,
+              7699.059800664755,
+              8685.631229235865,
+              14648.531561461912,
+              8023.946843853844,
+              9210.132890365401,
+              30146.039867109463,
+              8532.67109634568,
+              15648.53156146168,
+              7910.159468438419,
+              7859.770764119795
+            ]
+          }
+        ],
+        "checksum": 40832
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 19402,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Reuse a named statement template",
+            "iterations": 20672,
+            "samples": [
+              506.050841718265,
+              515.508126934985,
+              514.2664957430346,
+              506.0528734520143,
+              521.9016060371514,
+              559.7264899380813,
+              541.5154798761612,
+              498.2101393188844,
+              553.9699593653245,
+              502.80572755417984,
+              523.2278928018579,
+              560.0833010835933
+            ]
+          },
+          {
+            "case": "Reuse tagged member and argument substitutions",
+            "iterations": 15101,
+            "samples": [
+              724.3614992384606,
+              737.8125951923785,
+              782.2605125488435,
+              741.7913383219626,
+              708.6147275014887,
+              752.041785312231,
+              735.061717767039,
+              751.6279716575045,
+              739.8737169723838,
+              723.359909939738,
+              743.7283623601087,
+              750.4497715383155
+            ]
+          },
+          {
+            "case": "Build a helper program with comments",
+            "iterations": 828,
+            "samples": [
+              12050.67391304341,
+              8678.291062801884,
+              8211.60507246379,
+              9925.87560386484,
+              8382.648550724636,
+              12528.583333333416,
+              10324.324879227053,
+              8483.997584541112,
+              8096.51690821262,
+              8054.39734299516,
+              8190.368357487878,
+              9141.70772946863
+            ]
+          },
+          {
+            "case": "Compile and fill a fresh TSX template",
+            "iterations": 1104,
+            "samples": [
+              9265.360507246305,
+              10462.937500000056,
+              10566.538949275413,
+              10182.366847826033,
+              9195.538949275378,
+              9966.560688405852,
+              8167.30797101459,
+              10561.103260869642,
+              11587.787137681149,
+              8411.986413043584,
+              9805.819746376968,
+              14185.12228260884
+            ]
+          }
+        ],
+        "checksum": 28256
+      },
+      "upstream": {
+        "pid": 19404,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Reuse a named statement template",
+            "iterations": 20672,
+            "samples": [
+              3196.429131191949,
+              3447.38452979876,
+              3703.9110874612975,
+              3813.4191176470595,
+              3265.8648897058847,
+              3138.3755804953544,
+              3270.7264899380775,
+              3159.374226006184,
+              3362.2150251547914,
+              3371.7468072755405,
+              3329.8825948142407,
+              3363.769011222906
+            ]
+          },
+          {
+            "case": "Reuse tagged member and argument substitutions",
+            "iterations": 15101,
+            "samples": [
+              2871.813124958613,
+              2853.828620621147,
+              2824.01271438978,
+              2840.838355075822,
+              2814.81358850407,
+              2887.2563406396853,
+              2909.575524799682,
+              2871.457188265681,
+              3018.32660088738,
+              2777.9203364015725,
+              2934.673200450295,
+              2778.9522548175632
+            ]
+          },
+          {
+            "case": "Build a helper program with comments",
+            "iterations": 828,
+            "samples": [
+              22063.65700483099,
+              27001.862318840813,
+              19847.72463768165,
+              19172.654589371836,
+              19695.652173913033,
+              18244.81642512053,
+              19453.4516908212,
+              20957.074879226864,
+              22919.836956521725,
+              18051.126811594044,
+              19886.071256038573,
+              16508.8574879229
+            ]
+          },
+          {
+            "case": "Compile and fill a fresh TSX template",
+            "iterations": 1104,
+            "samples": [
+              20989.130434782634,
+              22051.36594202906,
+              20116.319746377067,
+              20143.19202898557,
+              22809.291666666686,
+              20007.01992753595,
+              20860.582427536327,
+              23393.115942029006,
+              21363.602355072264,
+              21341.598731884216,
+              17269.09692028982,
+              18045.780797101263
+            ]
+          }
+        ],
+        "checksum": 5184
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 19429,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Reuse a named statement template",
+            "iterations": 3109,
+            "samples": [
+              3140.9080090061125,
+              2881.1379864908245,
+              3095.247668060475,
+              3256.0173689289286,
+              2881.057896429713,
+              3151.8041170794545,
+              2903.854293985198,
+              3113.3673206818944,
+              2942.505628819562,
+              2969.188806690266,
+              3187.024123512382,
+              3186.327114827904
+            ]
+          },
+          {
+            "case": "Reuse tagged member and argument substitutions",
+            "iterations": 3643,
+            "samples": [
+              3228.028547900064,
+              2907.2423826516674,
+              3532.4938237716174,
+              3457.1550919571846,
+              2971.1660719187653,
+              3360.520175679396,
+              3630.1811693659306,
+              3670.4180620367656,
+              3127.916552292062,
+              3073.2797145210043,
+              3082.6011528959657,
+              2834.6944825692985
+            ]
+          },
+          {
+            "case": "Build a helper program with comments",
+            "iterations": 472,
+            "samples": [
+              20895.03813559335,
+              17216.89618644055,
+              35835.89406779681,
+              24866.879237288136,
+              19772.156779660963,
+              22789.546610169724,
+              18681.673728813657,
+              21394.41949152517,
+              19753.531779661258,
+              21749.913135593364,
+              18872.970338982617,
+              15781.25000000004
+            ]
+          },
+          {
+            "case": "Compile and fill a fresh TSX template",
+            "iterations": 400,
+            "samples": [
+              23565.52249999993,
+              24073.960000000057,
+              22710.522499999683,
+              18879.269999999906,
+              43789.3749999995,
+              32347.18750000013,
+              35410.729999999836,
+              32347.49999999963,
+              32367.70750000005,
+              21322.49999999999,
+              21774.895000000353,
+              22098.332500000313
+            ]
+          }
+        ],
+        "checksum": 16369
+      },
+      "vpm": {
+        "pid": 19430,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Reuse a named statement template",
+            "iterations": 3109,
+            "samples": [
+              486.1022836925048,
+              587.3271148279168,
+              521.7111611450581,
+              486.2898037954337,
+              484.01157928594694,
+              584.8343518816359,
+              941.9295593438417,
+              493.82148600836314,
+              509.3142489546411,
+              685.2955934384044,
+              481.8806690254085,
+              484.41331617882986
+            ]
+          },
+          {
+            "case": "Reuse tagged member and argument substitutions",
+            "iterations": 3643,
+            "samples": [
+              693.8421630524315,
+              780.97282459511,
+              738.836947570678,
+              837.782322261865,
+              1465.6648366730788,
+              687.5514685698604,
+              682.5649190227816,
+              929.8311830908491,
+              677.4065330771427,
+              680.9978040076776,
+              807.2558331045835,
+              690.7309909415246
+            ]
+          },
+          {
+            "case": "Build a helper program with comments",
+            "iterations": 472,
+            "samples": [
+              10574.947033898194,
+              34698.53389830505,
+              19253.53177966104,
+              10972.457627118829,
+              11663.13559322033,
+              10437.675847457735,
+              10736.13983050845,
+              7922.05296610161,
+              9052.436440677911,
+              9365.201271186275,
+              7923.993644067869,
+              9866.436440678033
+            ]
+          },
+          {
+            "case": "Compile and fill a fresh TSX template",
+            "iterations": 400,
+            "samples": [
+              9045.00000000013,
+              29388.749999999956,
+              9343.85500000019,
+              26652.709999999897,
+              8803.64500000013,
+              13538.125000000036,
+              8833.855000000029,
+              10537.292500000034,
+              8340.832500000204,
+              12846.145000000035,
+              8615.10250000009,
+              18726.664999999797
+            ]
+          }
+        ],
+        "checksum": 13056
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 19431,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Reuse a named statement template",
+            "iterations": 21175,
+            "samples": [
+              801.6410861865421,
+              489.7461629279795,
+              606.2750885478157,
+              549.9429043683585,
+              683.7977331759156,
+              735.9838488783963,
+              536.5879574970492,
+              557.796127508857,
+              576.3714757969291,
+              495.9130578512381,
+              629.4569067296346,
+              572.5934828807551
+            ]
+          },
+          {
+            "case": "Reuse tagged member and argument substitutions",
+            "iterations": 11865,
+            "samples": [
+              1004.108723135276,
+              1402.3388116308531,
+              1464.5561736198856,
+              1060.7283607248235,
+              790.2619469026608,
+              894.051158870622,
+              807.3711757269219,
+              722.4855457227096,
+              816.6315212810816,
+              920.4804045512042,
+              773.8762747576832,
+              723.5812895069516
+            ]
+          },
+          {
+            "case": "Build a helper program with comments",
+            "iterations": 1241,
+            "samples": [
+              7923.113618049957,
+              8796.266720386764,
+              8925.463336019347,
+              9718.506849315134,
+              9508.93150684928,
+              10944.130539887221,
+              10135.106365834019,
+              8237.241740531972,
+              11646.253021756627,
+              9738.819500402891,
+              10642.760676873502,
+              7760.9121676067925
+            ]
+          },
+          {
+            "case": "Compile and fill a fresh TSX template",
+            "iterations": 327,
+            "samples": [
+              10298.80428134519,
+              11671.761467890423,
+              9412.590214067493,
+              13410.932721712743,
+              8403.033639143396,
+              8785.425076452635,
+              12857.66972477043,
+              13639.397553516637,
+              20116.718654433927,
+              10508.66666666663,
+              26318.425076451967,
+              38077.47094801217
+            ]
+          }
+        ],
+        "checksum": 39616
+      },
+      "upstream": {
+        "pid": 19446,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Reuse a named statement template",
+            "iterations": 21175,
+            "samples": [
+              7114.364439197165,
+              7143.138512396693,
+              5996.336103896102,
+              3511.932278630457,
+              3778.795749704844,
+              3724.5788902007107,
+              3134.519858323496,
+              3403.770200708383,
+              3221.7591499409764,
+              3378.7917827626825,
+              4461.568311688306,
+              3573.41992916175
+            ]
+          },
+          {
+            "case": "Reuse tagged member and argument substitutions",
+            "iterations": 11865,
+            "samples": [
+              2824.346818373343,
+              2793.436578171075,
+              2814.429667088071,
+              2905.453687315625,
+              2769.5287821323213,
+              2853.978761061952,
+              3318.678887484178,
+              2928.6064896754997,
+              3596.4847029077,
+              3438.4921196797254,
+              3449.912178676774,
+              3358.329793510325
+            ]
+          },
+          {
+            "case": "Build a helper program with comments",
+            "iterations": 1241,
+            "samples": [
+              98952.32393231259,
+              79972.87187751844,
+              39872.98549556813,
+              27421.132151490834,
+              34634.70346494763,
+              32264.302981466528,
+              20649.34165995133,
+              17222.199838839642,
+              16957.62771958113,
+              15315.303787268356,
+              18829.50523771156,
+              22938.792908944575
+            ]
+          },
+          {
+            "case": "Compile and fill a fresh TSX template",
+            "iterations": 327,
+            "samples": [
+              160324.54128440353,
+              80176.09785932719,
+              35482.798165137734,
+              23957.568807339016,
+              65734.07033639183,
+              84856.52293577966,
+              30513.886850152445,
+              49426.22324158986,
+              20175.587155963152,
+              47573.64831804157,
+              17658.256880735145,
+              18865.571865443395
+            ]
+          }
+        ],
+        "checksum": 5568
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 19478,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Reuse a named statement template",
+            "iterations": 2540,
+            "samples": [
+              27069.455511811022,
+              23132.9559055118,
+              5151.47637795275,
+              9671.653543307099,
+              4462.385433070881,
+              4959.104330708673,
+              4017.5362204724643,
+              3702.8216535433094,
+              4443.044488188946,
+              3663.2712598425205,
+              4708.070866141717,
+              5485.712204724418
+            ]
+          },
+          {
+            "case": "Reuse tagged member and argument substitutions",
+            "iterations": 2823,
+            "samples": [
+              3342.6617074034675,
+              3272.892313142046,
+              3235.6092809068105,
+              3619.7159050655528,
+              3654.194828196949,
+              4097.8126106978425,
+              3259.1509032943864,
+              3666.0910379029433,
+              2778.102727594753,
+              3116.2033297910143,
+              3354.6021962451014,
+              3387.575274530646
+            ]
+          },
+          {
+            "case": "Build a helper program with comments",
+            "iterations": 322,
+            "samples": [
+              60124.35403726715,
+              57178.70186335421,
+              26832.68633540341,
+              40827.509316769996,
+              30665.89130434781,
+              23470.4968944096,
+              29913.559006211482,
+              37713.76708074561,
+              22871.6366459629,
+              22033.515527950614,
+              31453.158385093244,
+              30188.922360248707
+            ]
+          },
+          {
+            "case": "Compile and fill a fresh TSX template",
+            "iterations": 542,
+            "samples": [
+              29746.30996309953,
+              21740.852398524217,
+              29002.15313653131,
+              19546.125461254705,
+              20301.046125461395,
+              23186.346863468647,
+              23325.031365314022,
+              21400.830258302973,
+              19779.904059040702,
+              18342.175276752576,
+              21067.418819188202,
+              17021.142066420663
+            ]
+          }
+        ],
+        "checksum": 14594
+      },
+      "vpm": {
+        "pid": 19496,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Reuse a named statement template",
+            "iterations": 2540,
+            "samples": [
+              4084.153543307076,
+              5087.647637795269,
+              4570.751181102367,
+              5859.350393700783,
+              4039.403149606301,
+              2876.443700787408,
+              2859.2681102362203,
+              2860.0885826771523,
+              3032.5460629921336,
+              2906.4303149606367,
+              3008.7598425197034,
+              2799.950787401574
+            ]
+          },
+          {
+            "case": "Reuse tagged member and argument substitutions",
+            "iterations": 2823,
+            "samples": [
+              2909.3606092809036,
+              2940.990789939777,
+              3610.5352461919965,
+              3578.22670917462,
+              3749.202975557898,
+              2795.1647183847062,
+              5241.4690046050555,
+              3106.269925611054,
+              4442.127169677644,
+              2886.2171448813665,
+              3918.0099185263693,
+              3804.979808714122
+            ]
+          },
+          {
+            "case": "Build a helper program with comments",
+            "iterations": 322,
+            "samples": [
+              46576.60559006204,
+              43506.59937888211,
+              60535.19565217401,
+              55012.55279503125,
+              39656.70496894405,
+              27223.472049689302,
+              22336.44099378905,
+              18442.673913044142,
+              21173.136645962524,
+              33550.33540372684,
+              24669.903726708468,
+              18674.689440993698
+            ]
+          },
+          {
+            "case": "Compile and fill a fresh TSX template",
+            "iterations": 542,
+            "samples": [
+              21507.994464944848,
+              19809.963099631143,
+              28063.11439114385,
+              32610.625461254927,
+              22974.245387453888,
+              21131.073800737762,
+              36805.27490774899,
+              20428.35239852405,
+              16523.832103321034,
+              25171.89298893001,
+              24279.214022140117,
+              27331.411439114396
+            ]
+          }
+        ],
+        "checksum": 6464
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 19529,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Reuse a named statement template",
+            "iterations": 994,
+            "samples": [
+              6840.794768611688,
+              9088.866197183102,
+              10829.979879275641,
+              6079.854124748517,
+              10495.59859154927,
+              8137.281690140848,
+              12435.65593561368,
+              5787.517102615693,
+              10121.604627766608,
+              7110.160965794764,
+              4993.712273641856,
+              6264.419517102615
+            ]
+          },
+          {
+            "case": "Reuse tagged member and argument substitutions",
+            "iterations": 1263,
+            "samples": [
+              4266.990498812302,
+              4347.0902612826385,
+              5473.673792557452,
+              6558.689627870173,
+              5166.633412509954,
+              4604.281868566892,
+              4368.996041171842,
+              4090.360253364977,
+              3909.112430720458,
+              3577.757719714922,
+              3573.6017418844117,
+              3460.5439429928947
+            ]
+          },
+          {
+            "case": "Build a helper program with comments",
+            "iterations": 535,
+            "samples": [
+              34550.00000000017,
+              40099.299065420564,
+              39650.00000000006,
+              183807.39999999976,
+              26790.42056074777,
+              38201.63551401841,
+              26986.214953271076,
+              53493.84672897167,
+              27016.199999999993,
+              20639.25233644844,
+              25907.78691588792,
+              41173.67476635515
+            ]
+          },
+          {
+            "case": "Compile and fill a fresh TSX template",
+            "iterations": 489,
+            "samples": [
+              41742.16155419203,
+              35036.89570552133,
+              29637.10020449889,
+              26296.52351738226,
+              29543.883435582575,
+              45074.30061349672,
+              21746.079754601422,
+              22304.531697341794,
+              21502.384458077315,
+              19436.52147239263,
+              21190.779141104118,
+              19919.817995909907
+            ]
+          }
+        ],
+        "checksum": 11968
+      },
+      "upstream": {
+        "pid": 19535,
+        "runtime": {
+          "node": "26.3.0",
+          "bun": "1.4.4",
+          "boringssl": "41bf9b59c2ebf277a7aa427e1ecad5cc80dd4d4f",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.2",
+          "libarchive": "27cbc7827172698143e440801fc0ba39ccb4f1f5",
+          "mimalloc": "92ef6587c57b262f6e6abf513f7776a2f8d12aeb",
+          "picohttpparser": "f4d94b48b31e0abae029ebeafcfd9ca0680ede58",
+          "uwebsockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "webkit": "d6375c72affe0f70222cdcb45012b10f0bf3a9d5",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "12731092979c6d07f42da27da673a9f6c7b13586",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+          "libdeflate": "92e6a0db9fa848d742f9eb286c92afc60f2c3dda",
+          "usockets": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+          "lshpack": "cf0f70dd10b352194c97448eb5d00b4aa484f531",
+          "zstd": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "v8": "14.6.202.34-node.20",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.0.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Reuse a named statement template",
+            "iterations": 994,
+            "samples": [
+              7267.354124748486,
+              6793.594567404408,
+              5927.439637826961,
+              4551.139839034229,
+              3053.4034205231246,
+              3045.439637826982,
+              3200.955734406461,
+              2908.576458752503,
+              3181.715291750494,
+              3048.12173038229,
+              3059.439637826976,
+              3151.0734406439014
+            ]
+          },
+          {
+            "case": "Reuse tagged member and argument substitutions",
+            "iterations": 1263,
+            "samples": [
+              3384.0728424386507,
+              3009.0063341250784,
+              3411.8828186856786,
+              3359.6595407759214,
+              3063.8361045130973,
+              3078.0554235945738,
+              3134.7648456056927,
+              2965.689627870173,
+              3015.3072050673036,
+              2951.5368171021573,
+              3065.584323040365,
+              2867.610451306435
+            ]
+          },
+          {
+            "case": "Build a helper program with comments",
+            "iterations": 535,
+            "samples": [
+              19571.650467289663,
+              20758.334579439128,
+              22308.95514018693,
+              25326.168224299003,
+              18857.55514018694,
+              20989.87476635523,
+              19415.342056074744,
+              19518.613084112127,
+              21283.566355140185,
+              21720.09345794403,
+              30433.723364486068,
+              19121.261682242977
+            ]
+          },
+          {
+            "case": "Compile and fill a fresh TSX template",
+            "iterations": 489,
+            "samples": [
+              52218.04703476484,
+              25139.31492842519,
+              16676.210633946866,
+              20129.942740286442,
+              21326.515337423356,
+              18310.83844580814,
+              19851.22699386489,
+              20446.57464212704,
+              18518.063394683064,
+              16267.80981595075,
+              17949.642126789146,
+              21342.963190184182
+            ]
+          }
+        ],
+        "checksum": 8640
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Reuse a named statement template",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 8199.534381139438,
+          "vpmNs": 498.7308447936931,
+          "changePct": -93.91757114963902
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 3346.048809984516,
+          "vpmNs": 518.7048664860681,
+          "changePct": -84.49798864444932
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 3104.3074943711845,
+          "vpmNs": 501.5678674815021,
+          "changePct": -83.84284197390373
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 3648.9994096812306,
+          "vpmNs": 574.482479338842,
+          "changePct": -84.25643813987277
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 4833.587598425194,
+          "vpmNs": 3020.6529527559187,
+          "changePct": -37.50701955334249
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 3166.394366197198,
+          "vpmNs": 7623.721327967805,
+          "changePct": 140.76979827133172
+        }
+      ]
+    },
+    {
+      "case": "Reuse tagged member and argument substitutions",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 2945.994308943084,
+          "vpmNs": 702.8286585365872,
+          "changePct": -76.14290508291116
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 2862.642904443414,
+          "vpmNs": 740.8325276471733,
+          "changePct": -74.12067965245515
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 3177.972550096063,
+          "vpmNs": 716.3395553115547,
+          "changePct": -77.4592277302741
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 2917.0300884955623,
+          "vpmNs": 855.3413400758518,
+          "changePct": -70.67766481226157
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 3348.6319518242844,
+          "vpmNs": 3594.380977683308,
+          "changePct": 7.338788776865823
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 3064.710213776731,
+          "vpmNs": 4307.0403800474705,
+          "changePct": 40.53662759650545
+        }
+      ]
+    },
+    {
+      "case": "Build a helper program with comments",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 26073.831140350696,
+          "vpmNs": 7553.182017543878,
+          "changePct": -71.03156042974095
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 19771.688405797344,
+          "vpmNs": 8581.144323671499,
+          "changePct": -56.598828852899665
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 20333.597457627155,
+          "vpmNs": 10506.311440677964,
+          "changePct": -48.33028704058939
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 25179.962530217705,
+          "vpmNs": 9613.719178082207,
+          "changePct": -61.81996233495155
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 30427.406832298257,
+          "vpmNs": 30386.90372670807,
+          "changePct": -0.13311389239779592
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 20874.104672897178,
+          "vpmNs": 36375.81775700929,
+          "changePct": 74.2628885263733
+        }
+      ]
+    },
+    {
+      "case": "Compile and fill a fresh TSX template",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 19532.11627907032,
+          "vpmNs": 8609.151162790773,
+          "changePct": -55.923101010739295
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 20924.856431159482,
+          "vpmNs": 10074.463768115944,
+          "changePct": -51.85408415460415
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 23819.741249999992,
+          "vpmNs": 9940.573750000112,
+          "changePct": -58.267499022475256
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 41528.22324158965,
+          "vpmNs": 12264.715596330427,
+          "changePct": -70.46655349307704
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 21234.124538745586,
+          "vpmNs": 23626.729704797002,
+          "changePct": 11.267736334905942
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 19990.584867075668,
+          "vpmNs": 24300.527607362026,
+          "changePct": 21.559863150301318
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Reuse a named statement template",
+      "upstream_ns": 3498,
+      "vpm_ns": 510,
+      "change_pct": -84.4,
+      "upstream_first_pct": -88.9,
+      "vpm_first_pct": -84.4,
+      "process_range_pct": "-93.9, -84.5, -83.8, -84.3",
+      "control_max_abs_pct": 140.8,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Reuse tagged member and argument substitutions",
+      "upstream_ns": 2932,
+      "vpm_ns": 729,
+      "change_pct": -75.1,
+      "upstream_first_pct": -76.8,
+      "vpm_first_pct": -72.4,
+      "process_range_pct": "-76.1, -74.1, -77.5, -70.7",
+      "control_max_abs_pct": 40.5,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "Build a helper program with comments",
+      "upstream_ns": 22757,
+      "vpm_ns": 9097,
+      "change_pct": -59.2,
+      "upstream_first_pct": -59.7,
+      "vpm_first_pct": -59.2,
+      "process_range_pct": "-71.0, -56.6, -48.3, -61.8",
+      "control_max_abs_pct": 74.3,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Compile and fill a fresh TSX template",
+      "upstream_ns": 22372,
+      "vpm_ns": 10008,
+      "change_pct": -57.1,
+      "upstream_first_pct": -57.1,
+      "vpm_first_pct": -61.2,
+      "process_range_pct": "-55.9, -51.9, -58.3, -70.5",
+      "control_max_abs_pct": 21.6,
+      "evidence": "lower time in every pair, beyond control spread"
+    }
+  ]
+}

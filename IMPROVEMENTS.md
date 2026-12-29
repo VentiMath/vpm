@@ -366,6 +366,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vbabel-helper-globals](packages/vbabel-helper-globals) | @babel/helper-globals 7.28.0 | Generates compact name tables and checks local shadowing through Babel Traverse. | [Caller checks](scripts/babel-types-conformance#globals), [measurements](packages/vbabel-helper-globals/bench/results) |
 | [vbabel-types](packages/vbabel-types) | @babel/types 7.29.0 | Shared grammar tables for syntax construction, traversal and checks. Exercises React Refresh with the in-house runtime. | [Caller checks](scripts/babel-types-conformance#types), [measurements](packages/vbabel-types/bench/results) |
 | [vbabel-compat-data](packages/vbabel-compat-data) | @babel/compat-data 7.29.0 | Builds the two tables used by target selection. Shares repeated data while preserving independent rows. | [Caller checks](scripts/babel-types-conformance#compat), [measurements](packages/vbabel-compat-data/bench/results) |
+| [vbabel-template](packages/vbabel-template) | @babel/template 7.28.6 | Compiles reusable placeholder edits for Babel helpers and TSX builds with VPM syntax trees and code frames. | [Caller checks](scripts/babel-types-conformance#template), [measurements](packages/vbabel-template/bench/results) |
 | [vxmlbuilder](packages/vxmlbuilder) | xmlbuilder 15.1.1 and 11.0.1 | One iterative XML writer serves plist and the older xml2js builder. Validates XML characters and keeps formatting separate from text values. | [Caller checks](scripts/plist-conformance#xml-writer), [measurements](packages/vxmlbuilder/bench/results) |
 | [vplist](packages/vplist) | plist 6.0.2 and 3.1.0 | The installed 3.1.0 encoder includes neighboring bytes of a typed array view and its reader rounds large integers. VPM preserves only the selected bytes and exact 64-bit integers, while retaining Buffer output for native-run. | [Caller checks](scripts/plist-conformance#apple-property-lists), [measurements](packages/vplist/bench/results) |
 | [vsax](packages/vsax) | sax 2.0.1, 1.5.0 and 1.1.4 | One strict parser over vsaxes serves xml2js and elementtree. Rejects duplicate attributes that both installed SAX versions silently discard. | [Caller checks](scripts/sax-conformance), [measurements](packages/vsax/bench/results) |
@@ -714,9 +715,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 378 Node runtime packages' public declarations compile
+recorded by the tests. All 379 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **489 packages**, including eight declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **490 packages**, including eight declaration-only packages and
 browser packages `vtesting-library-react`, `vtesting-library-dom`, `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

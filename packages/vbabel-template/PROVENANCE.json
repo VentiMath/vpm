@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "name": "@babel/template",
+    "version": "7.28.6",
+    "npmIntegrity": "sha512-YA6Ma2KsCdGb+WC6UpBVFJGXL58MDA6oyONbjyF/+5sBgxY/dwkhLogbMT2GXXyU84/IhRw/2D1Os1B/giz+BQ==",
+    "repository": "https://github.com/babel/babel",
+    "checked": "2026-12-28"
+  },
+  "caller": {
+    "revision": "cb35a83a0770303447747df3515e73125b24e953",
+    "scope": "Babel 7.29 Core, Helpers and Traverse, including Vite React and React Refresh."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Babel syntax templates for React tooling, helper injection and source transforms. See README for limits."
+  },
+  "changes": [
+    "Compile placeholder edits once for each builder, with independent output trees.",
+    "Use VPM node operations and code frames and accept the host parser."
+  ],
+  "references": [
+    "https://github.com/babel/babel/tree/v7.28.6/packages/babel-template"
+  ]
+}

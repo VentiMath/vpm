@@ -30,6 +30,8 @@ try {
     "vbabel-helper-globals": [],
     "vbabel-types": ["vbabel-helper-string-parser", "vbabel-helper-validator-identifier"],
     "vbabel-compat-data": [],
+    "vbabel-template": ["vbabel-code-frame", "vbabel-types"],
+    "vbabel-code-frame": ["vjs-tokens", "vpicocolors", "vbabel-helper-validator-identifier"],
     "vrecast": ["vast-types"],
     "vast-types": [],
     "vbabel-preset-flow": ["vbabel-helper-plugin-utils", "vbabel-plugin-transform-flow-strip-types"],
@@ -190,7 +192,7 @@ try {
       ).sort(),
     );
     const expected =
-      entry === "vjscodeshift" ? { "@babel/parser": "^7.29.0" } :
+      entry === "vjscodeshift" || entry === "vbabel-template" ? { "@babel/parser": "^7.29.0" } :
       entry === "vbabel-register" ? { "@babel/core": "^7.0.0-0" } : entry === "vtesting-library-react"
         ? { react: "^19.3.0", "react-dom": "^19.3.0" }
         : {};
