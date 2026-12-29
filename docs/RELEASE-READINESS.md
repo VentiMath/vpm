@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 28, 2026 the workspace has **504 package folders**. GitHub has
-**36 release families** with 78 published revisions and archives for **122 distinct
-package folders**. The other 382 folders have no published archive. Each family
+As of December 29, 2026 the workspace has **504 package folders**. GitHub has
+**38 release families** with 80 published revisions and archives for **147 distinct
+package folders**. The other 357 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -192,22 +192,22 @@ entries blurred those boundaries.
 | `vast-types` | Unpublished. [Caller checks](../scripts/pirates-conformance#ast-types) | Recast syntax trees. |
 | `vrecast` | Unpublished. [Caller checks](../scripts/pirates-conformance#recast) | Codemod source printing. |
 | `vjscodeshift` | Unpublished. [Caller checks](../scripts/pirates-conformance#jscodeshift) | Astryx codemods. |
-| `vbabel-helper-globals` | Unpublished. [Caller checks](../scripts/babel-types-conformance#globals) | Babel scope globals. |
-| `vbabel-types` | Unpublished. [Caller checks](../scripts/babel-types-conformance#types) | Babel syntax operations. |
+| `vbabel-helper-globals` | [Published with vbabel-core](INSTALLATION.md#vite-and-babel). [Caller checks](../scripts/babel-types-conformance#globals) | Babel scope globals. |
+| `vbabel-types` | [Published with vbabel-core](INSTALLATION.md#vite-and-babel). [Caller checks](../scripts/babel-types-conformance#types) | Babel syntax operations. |
 | `vbabel-compat-data` | Unpublished. [Caller checks](../scripts/babel-types-conformance#compat) | Babel compatibility data. |
-| `vbabel-template` | Unpublished. [Caller checks](../scripts/babel-types-conformance#template) | Babel syntax templates. |
-| `vnode-releases` | Unpublished. [Caller checks](../scripts/browserslist-conformance#node-releases) | Node release tables. |
-| `velectron-to-chromium` | Unpublished. [Caller checks](../scripts/browserslist-conformance#electron-to-chromium) | Electron Chromium mapping. |
-| `vbaseline-browser-mapping` | Unpublished. [Caller checks](../scripts/browserslist-conformance#baseline-browser-mapping) | Baseline minimum browser versions. |
-| `vcaniuse-lite` | Unpublished. [Caller checks](../scripts/browserslist-conformance#caniuse-lite) | Global browser usage. |
-| `vbrowserslist` | Unpublished. [Caller checks](../scripts/browserslist-conformance#browserslist) | Global browser targets. |
-| `vbabel-helper-compilation-targets` | Unpublished. [Caller checks](../scripts/browserslist-conformance#babel-compilation-targets) | Babel compilation targets. |
-| `vbabel-parser` | Unpublished. [Caller checks](../scripts/babel-language-conformance#parser) | CLI and Firestore source analysis. |
-| `vbabel-generator` | Unpublished. [Caller checks](../scripts/babel-language-conformance#generator) | Babel module generation and mappings. |
-| `vbabel-traverse` | Unpublished. [Caller checks](../scripts/babel-language-conformance#traverse) | Babel traversal and Fast Refresh. |
-| `vbabel-helpers` | Unpublished. [Caller checks](../scripts/babel-language-conformance#helpers) | Babel helper injection and execution. |
-| `vbabel-core` | Unpublished. [Caller checks](../scripts/babel-language-conformance#core) | Babel Core application transforms. |
-| `vvitejs-plugin-react` | Unpublished. [Caller checks](../scripts/vite-react-conformance#react) | React JSX and Fast Refresh with Vite 8. |
+| `vbabel-template` | [Published with vbabel-core](INSTALLATION.md#vite-and-babel). [Caller checks](../scripts/babel-types-conformance#template) | Babel syntax templates. |
+| `vnode-releases` | [Published with vbabel-core](INSTALLATION.md#vite-and-babel). [Caller checks](../scripts/browserslist-conformance#node-releases) | Node release tables. |
+| `velectron-to-chromium` | [Published with vbabel-core](INSTALLATION.md#vite-and-babel). [Caller checks](../scripts/browserslist-conformance#electron-to-chromium) | Electron Chromium mapping. |
+| `vbaseline-browser-mapping` | [Published with vbabel-core](INSTALLATION.md#vite-and-babel). [Caller checks](../scripts/browserslist-conformance#baseline-browser-mapping) | Baseline minimum browser versions. |
+| `vcaniuse-lite` | [Published with vbabel-core](INSTALLATION.md#vite-and-babel). [Caller checks](../scripts/browserslist-conformance#caniuse-lite) | Global browser usage. |
+| `vbrowserslist` | [Published with vbabel-core](INSTALLATION.md#vite-and-babel). [Caller checks](../scripts/browserslist-conformance#browserslist) | Global browser targets. |
+| `vbabel-helper-compilation-targets` | [Published with vbabel-core](INSTALLATION.md#vite-and-babel). [Caller checks](../scripts/browserslist-conformance#babel-compilation-targets) | Babel compilation targets. |
+| `vbabel-parser` | [Published with vbabel-core](INSTALLATION.md#vite-and-babel). [Caller checks](../scripts/babel-language-conformance#parser) | CLI and Firestore source analysis. |
+| `vbabel-generator` | [Published with vbabel-core](INSTALLATION.md#vite-and-babel). [Caller checks](../scripts/babel-language-conformance#generator) | Babel module generation and mappings. |
+| `vbabel-traverse` | [Published with vbabel-core](INSTALLATION.md#vite-and-babel). [Caller checks](../scripts/babel-language-conformance#traverse) | Babel traversal and Fast Refresh. |
+| `vbabel-helpers` | [Published with vbabel-core](INSTALLATION.md#vite-and-babel). [Caller checks](../scripts/babel-language-conformance#helpers) | Babel helper injection and execution. |
+| `vbabel-core` | [Published with vbabel-core](INSTALLATION.md#vite-and-babel). [Caller checks](../scripts/babel-language-conformance#core) | Babel Core application transforms. |
+| `vvitejs-plugin-react` | [Published with vvitejs-plugin-react](INSTALLATION.md#vite-and-babel). [Caller checks](../scripts/vite-react-conformance#react) | React JSX and Fast Refresh with Vite 8. |
 | `vimmutable` | Unpublished. [Caller checks](../scripts/sass-helpers-conformance#values) | Sass immutable values. |
 | `vcolorjs-io` | Unpublished. [Caller checks](../scripts/sass-helpers-conformance#color-values) | Sass color values. |
 | `ventities` | Unpublished. [Character references and parse5](../scripts/testing-library-conformance#character-references) | Review normalized attribute output when moving from entities 6 and test both parse5 entry points. |

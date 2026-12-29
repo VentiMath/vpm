@@ -44,7 +44,8 @@ async function main(){
   const lock=path.join(dir,manager==='npm'?'package-lock.json':'bun.lock');
   const frozen=fs.readFileSync(lock);
   const reactTests=family==='vtesting-library-react' ? require('./testing-library-conformance/release-react.cjs') : null;
-  const terminal=family==='vwrap-ansi'?require('./terminal-layout-conformance/release.cjs'):null;
+  const buildTools=family==='vbabel-core'||family==='vvitejs-plugin-react';
+  const terminal=family==='vwrap-ansi'||buildTools?require('./terminal-layout-conformance/release.cjs'):null;
   if(terminal && !stagedBun){
    terminal.verifyInstall(dir,manifest);
    fs.rmSync(path.join(dir,'node_modules'),{recursive:true,force:true});
@@ -67,7 +68,12 @@ async function main(){
   }
   if(terminal){
    terminal.verifyInstall(dir,manifest);
-   terminal.check(dir,manager,stagedBun,run);
+   if(buildTools){
+    const installed=require('./testing-library-conformance/installed.cjs');
+    installed(family,dir,path.join(fixture,config.contract+'.cjs'),manager,stagedBun);
+    if(family==='vbabel-core')installed('vbabel-parser',dir,path.join(fixture,'parser.cjs'),manager,stagedBun);
+    if(family==='vvitejs-plugin-react'&&manager==='npm') process.stdout.write(run('node',[fixture+'/browser.cjs'],dir,{VPM_LEAF_INSTALL:dir}));
+   }else terminal.check(dir,manager,stagedBun,run);
    continue;
   }
   if(reactTests){
