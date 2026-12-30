@@ -1,21 +1,21 @@
 # Tiptap editor extensions
 
-The editor example uses a toolbar that checks the selection, focuses the
-editor and toggles a mark. The editor owns the document, history and
+The editor uses toolbar actions, typing rules and an image upload placeholder. The editor owns the document, history and
 selection. VPM supplies the extension and takes Tiptap core as a peer. Link also uses
 the host's ProseMirror package.
 
 - [Text Align](../../packages/vtiptap-extension-text-align) · [Measurements](../../packages/vtiptap-extension-text-align/bench/results)
 - [Link](../../packages/vtiptap-extension-link) · [Measurements](../../packages/vtiptap-extension-link/bench/results)
 - [Typography](../../packages/vtiptap-extension-typography) · [Measurements](../../packages/vtiptap-extension-typography/bench/results)
+- [Image](../../packages/vtiptap-extension-image) · [Measurements](../../packages/vtiptap-extension-image/bench/results)
 - [Underline](../../packages/vtiptap-extension-underline) · [Measurements](../../packages/vtiptap-extension-underline/bench/results)
 - [Highlight](../../packages/vtiptap-extension-highlight) · [Measurements](../../packages/vtiptap-extension-highlight/bench/results)
 - [Subscript](../../packages/vtiptap-extension-subscript) · [Measurements](../../packages/vtiptap-extension-subscript/bench/results)
 - [Superscript](../../packages/vtiptap-extension-superscript) · [Measurements](../../packages/vtiptap-extension-superscript/bench/results)
 
 The `app` fixture pins extensions 2.11.7 and core 2.27.2. The `current`
-fixture pins 3.35.3 throughout. Each test compares the VPM mark with the
-corresponding upstream mark in the same editor. Upstream implementations
+fixture pins 3.35.3 throughout. Each test compares the VPM extension with the
+corresponding upstream extension in the same editor. Upstream implementations
 are test inputs only. Subscript and Superscript share generated source.
 After changing `mark-factory.cjs`, rerun `generate.cjs` with `--write` for those two.
 The other extensions have their own implementations.
@@ -38,9 +38,14 @@ for mark in superscript subscript underline highlight; do
   node "$suite/contract.cjs" "$mark"
   bun "$suite/contract.cjs" "$mark"
 done
-node "$suite/archives.cjs" superscript subscript underline highlight text-align link typography
+node "$suite/archives.cjs" superscript subscript underline highlight text-align link typography image
 node "$suite/browser.cjs" superscript subscript
 node "$suite/format-browser.cjs" underline highlight
+node --test packages/vtiptap-extension-image/test/*.test.cjs
+bun test packages/vtiptap-extension-image/test/*.test.cjs
+node "$suite/image-contract.cjs"
+bun "$suite/image-contract.cjs"
+node "$suite/image-browser.cjs"
 node --test packages/vtiptap-extension-typography/test/*.test.cjs
 bun test packages/vtiptap-extension-typography/test/*.test.cjs
 node "$suite/typography-contract.cjs"
@@ -70,6 +75,15 @@ It does not measure the production site.
 
 Typography compares all 22 typing rules, including fraction and multiplication boundaries. Chrome covers undo, pasted text, code, strong text and directional quote settings.
 
+Image checks replace a temporary upload node at its original position, preserve the filename in the alt text and title, reload saved HTML and JSON, and cover undo, paste, shortcuts and inline mode.
+
+A separate local check used the application's React upload component,
+placeholder URL callback and editor configuration with all eight VPM
+extensions. A synthetic file with a Unicode name produced the same image,
+saved HTML and document JSON as the original extensions. The comparison
+also covered reloading that HTML and typing a product, arrow and fraction.
+This check does not exercise remote file storage.
+
 The contract runs ESM and CommonJS against both schemas, including cursor
 positions, ranged selections and renamed marks. The archive checks install
 the packed files offline with npm and Bun, repeat with locked dependencies
@@ -89,6 +103,12 @@ The Text Align benchmarks cover inline style parsing, heading serialization,
 and a transaction on two block types. Link measures three detected links in
 a fixed prose sample, validation of five different anchor targets, rendering
 one link, and schema creation. Both drivers use the current fixture.
+
+Typography measures initialization, scanning successive typed prefixes,
+six shorthand matches and a long number without an operator. Image measures
+schema creation, a document transaction replacing the upload placeholder,
+image serialization and four typed endings. Timings exclude file handling
+and the progress timer.
 
 The original four mark benchmarks use the current editor and include schema creation,
 serialization and a ProseMirror toggle on a selection. The last case

@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "@tiptap/extension-image",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-29",
+    "npmIntegrity": "sha512-7nEwvMGTmLEkhTHP0SVLhL8e8uS0VIFjbNcE6YUhif96tOS95AVYitlyqBb0LB7Inl8f7Juhm6hzSTvZr5c3+g=="
+  },
+  "caller": {
+    "revision": "42e1c134c9d242182ea38b8890039cd612556a9d",
+    "version": "2.11.7",
+    "npmIntegrity": "sha512-YvCmTDB7Oo+A56tR4S/gcNaYpqU4DDlSQcRp5IQvmQV5EekSe0lnEazGDoqOCwsit9qQhj4MPQJhKrnaWrJUrg==",
+    "scope": "SimpleEditor block images, upload placeholder replacement and saved HTML"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Block and inline images, HTML and JSON, setImage and typed image shortcuts. No resizable node view or Markdown document conversion."
+  },
+  "changes": [
+    "Match the installed editor schema for image dimensions.",
+    "Reject data URLs in imported HTML regardless of scheme casing or leading whitespace unless explicitly enabled."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extension-image",
+    "https://tiptap.dev/docs/editor/extensions/nodes/image"
+  ]
+}

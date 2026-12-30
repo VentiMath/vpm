@@ -3202,6 +3202,17 @@
         "@tiptap/core": "^2.27.2 || ^3.35.3",
       },
     },
+    "packages/vtiptap-extension-image": {
+      "name": "vtiptap-extension-image",
+      "version": "3.35.3",
+      "devDependencies": {
+        "@tiptap/core": "3.35.3",
+        "@tiptap/pm": "3.35.3",
+      },
+      "peerDependencies": {
+        "@tiptap/core": "^2.27.2 || ^3.35.3",
+      },
+    },
     "packages/vtiptap-extension-link": {
       "name": "vtiptap-extension-link",
       "version": "3.35.3",
@@ -4627,6 +4638,8 @@
     "vtinyglobby": ["vtinyglobby@workspace:packages/vtinyglobby"],
 
     "vtiptap-extension-highlight": ["vtiptap-extension-highlight@workspace:packages/vtiptap-extension-highlight"],
+
+    "vtiptap-extension-image": ["vtiptap-extension-image@workspace:packages/vtiptap-extension-image"],
 
     "vtiptap-extension-link": ["vtiptap-extension-link@workspace:packages/vtiptap-extension-link"],
 

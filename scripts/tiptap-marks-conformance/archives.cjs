@@ -12,7 +12,7 @@ const names = process.argv.slice(2);
 assert.ok(
   names.length &&
     names.every((n) =>
-      /^(?:(?:sub|super)script|underline|highlight|text-align|link|typography)$/.test(
+      /^(?:(?:sub|super)script|underline|highlight|text-align|link|typography|image)$/.test(
         n,
       ),
     ),
@@ -140,7 +140,7 @@ try {
             for (const runtime of ["node", "bun"])
               run(
                 runtime,
-                ["text-align", "link", "typography"].includes(name)
+                ["text-align", "link", "typography", "image"].includes(name)
                   ? [__dirname + "/" + name + "-contract.cjs", tier]
                   : [__dirname + "/contract.cjs", name, tier],
                 dir,
