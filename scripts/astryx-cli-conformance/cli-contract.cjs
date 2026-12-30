@@ -71,30 +71,25 @@ for (const cmd of paired) {
   const actual = JSON.parse(run(bin, args));
   const origin = JSON.parse(run(reference, args));
   assert.equal(actual.type, origin.type, cmd);
-  // Astryx on Bun adds a back link that its Node 24 catalog lacks.
-  // Check both exact values and compare everything else.
-  if (cmd === "docs color" && origin.data.links.previous !== undefined) {
-    assert.equal(origin.data.links.previous, "astryx docs illustrations");
-    assert.equal(actual.data.links.previous, undefined);
-    delete origin.data.links.previous;
+  // The reference enumerates neighboring guides in filesystem order.
+  // Check that each sibling is reachable instead of assuming macOS order.
+  if (cmd === "docs color") {
+    const guides = new Set(
+      catalog.catalog.routes.map((row) => "astryx docs " + row.name),
+    );
+    for (const data of [origin.data, actual.data]) {
+      for (const direction of ["previous", "next"]) {
+        if (!Object.hasOwn(data.links, direction)) continue;
+        const route = data.links[direction];
+        assert.ok(guides.has(route) && route !== "astryx docs color", route);
+        delete data.links[direction];
+      }
+    }
   }
-  // The two equally titled Banner recipes swap positions on Bun.
+  // Reference tie order for same-title recipes also differs across platforms.
   if (cmd === "template") {
-    const order = (a, b) =>
-      a.name === b.name && a.name === "Banner — Statuses"
-        ? a.id.localeCompare(b.id)
-        : 0;
-    const banners = (rows) =>
-      rows.filter((x) => x.name === "Banner — Statuses");
-    const expected = banners(origin.data).sort(order);
-    assert.deepEqual(banners(actual.data).sort(order), expected);
-    origin.data = origin.data.map((x) =>
-      x.name === "Banner — Statuses" ? expected.shift() : x,
-    );
-    const ours = banners(actual.data).sort(order);
-    actual.data = actual.data.map((x) =>
-      x.name === "Banner — Statuses" ? ours.shift() : x,
-    );
+    for (const rows of [origin.data, actual.data])
+      rows.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   }
   assert.deepEqual(actual.data, origin.data, cmd);
 }

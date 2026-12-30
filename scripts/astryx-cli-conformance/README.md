@@ -12,9 +12,9 @@ node scripts/testing-library-conformance/leaf-archives.cjs vastryxdesign-cli scr
 The fixture pins Astryx CLI, Core and the neutral theme at 0.7.36. These upstream
 packages are comparison and data inputs only. The contract verifies all 1,139
 records, compares 11 JSON reads with the installed command, and checks the
-independent ranking, command help and error handling separately. Upstream Bun
-can reverse two identically titled Banner entries and add a previous-topic
-link to the color guide. Only these differences are allowed.
+independent ranking, command help and error handling separately. On different filesystems, upstream can order same-title templates differently
+and choose different adjacent color guides. Compare every template by ID and
+validate the navigation destinations independently of the page content.
 
 `node scripts/astryx-cli-conformance/catalog.cjs` regenerates the raw data in
 memory and checks its hashes. Pass `--write` to refresh the Brotli JSON files.
