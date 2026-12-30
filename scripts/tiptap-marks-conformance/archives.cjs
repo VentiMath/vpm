@@ -12,11 +12,14 @@ const names = process.argv.slice(2);
 assert.ok(
   names.length &&
     names.every((n) =>
-      /^(?:(?:sub|super)script|underline|highlight|text-align|link|typography|image|task-item|task-list|bold|italic|strike|code)$/.test(
+      /^(?:(?:sub|super)script|underline|highlight|text-align|link|typography|image|task-item|task-list|bold|italic|strike|code|code-block)$/.test(
         n,
       ),
     ),
 );
+const tiers = names.some((n) => ["code-block"].includes(n))
+  ? ["current"]
+  : ["app", "current"];
 function run(cmd, args, cwd = work) {
   return execFileSync(cmd, args, {
     cwd,
@@ -50,7 +53,7 @@ try {
     );
     assert.deepEqual(
       Object.keys(meta.peerDependencies),
-      ["task-item", "link"].includes(name)
+      ["task-item", "link", "code-block"].includes(name)
         ? ["@tiptap/core", "@tiptap/pm"]
         : ["@tiptap/core"],
     );
@@ -61,7 +64,7 @@ try {
   for (const manager of ["npm", "bun"]) {
     if (manager === "bun")
       fs.symlinkSync(
-        pinned("app") + "/node_modules/@tiptap",
+        pinned(tiers[0]) + "/node_modules/@tiptap",
         work + "/editor",
         "dir",
       );
@@ -80,7 +83,9 @@ try {
           ...(!npm
             ? {
                 "@tiptap/core": "link:../editor/core",
-                ...(names.includes("link") || names.includes("task-item")
+                ...(names.includes("link") ||
+                names.includes("task-item") ||
+                names.includes("code-block")
                   ? { "@tiptap/pm": "link:../editor/pm" }
                   : {}),
               }
@@ -134,7 +139,7 @@ try {
           recursive: true,
           force: true,
         });
-      for (const tier of ["app", "current"]) {
+      for (const tier of tiers) {
         const peer = dir + "/node_modules/@tiptap";
         fs.symlinkSync(pinned(tier) + "/node_modules/@tiptap", peer, "dir");
         try {
@@ -173,7 +178,8 @@ try {
       console.log(
         manager,
         phase,
-        "both Tiptap hosts, Node, Bun and strict consumer types passed",
+        tiers.join("+"),
+        "Node, Bun and strict consumer types passed",
       );
     }
   }

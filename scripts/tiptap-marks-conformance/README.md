@@ -14,12 +14,14 @@ the host's ProseMirror package.
 - [Italic](../../packages/vtiptap-extension-italic) · [Measurements](../../packages/vtiptap-extension-italic/bench/results)
 - [Strike](../../packages/vtiptap-extension-strike) · [Measurements](../../packages/vtiptap-extension-strike/bench/results)
 - [Code](../../packages/vtiptap-extension-code) · [Measurements](../../packages/vtiptap-extension-code/bench/results)
+- [Code Block](../../packages/vtiptap-extension-code-block) · [Measurements](../../packages/vtiptap-extension-code-block/bench/results)
 - [Underline](../../packages/vtiptap-extension-underline) · [Measurements](../../packages/vtiptap-extension-underline/bench/results)
 - [Highlight](../../packages/vtiptap-extension-highlight) · [Measurements](../../packages/vtiptap-extension-highlight/bench/results)
 - [Subscript](../../packages/vtiptap-extension-subscript) · [Measurements](../../packages/vtiptap-extension-subscript/bench/results)
 - [Superscript](../../packages/vtiptap-extension-superscript) · [Measurements](../../packages/vtiptap-extension-superscript/bench/results)
 
-The `app` fixture pins StarterKit 2.11.7, Bold, Italic, Strike, Code and Core 2.27.2. The `current`
+The application now uses Tiptap 3.35.3. Code Block targets this version and uses the host ProseMirror state package.
+The historical `app` fixture pins StarterKit 2.11.7, Bold, Italic, Strike, Code and Core 2.27.2. The `current`
 fixture pins 3.35.3 throughout. Each test compares the VPM extension with the
 corresponding upstream extension in the same editor. Upstream implementations
 are test inputs only. Subscript and Superscript share generated source.
@@ -45,6 +47,7 @@ for mark in superscript subscript underline highlight bold italic strike code; d
   bun "$suite/contract.cjs" "$mark"
 done
 node "$suite/emphasis-browser.cjs" bold italic
+node "$suite/archives.cjs" code-block
 node "$suite/archives.cjs" superscript subscript underline highlight text-align link typography image task-item task-list bold italic strike code
 node "$suite/browser.cjs" superscript subscript
 node "$suite/format-browser.cjs" underline highlight strike code
@@ -63,6 +66,11 @@ bun test packages/vtiptap-extension-task-list/test/*.test.cjs
 node "$suite/task-list-contract.cjs"
 bun "$suite/task-list-contract.cjs"
 node "$suite/task-list-browser.cjs"
+node --test packages/vtiptap-extension-code-block/test/*.test.cjs
+bun test packages/vtiptap-extension-code-block/test/*.test.cjs
+node "$suite/code-block-contract.cjs"
+bun "$suite/code-block-contract.cjs"
+node "$suite/code-block-browser.cjs"
 node --test packages/vtiptap-extension-typography/test/*.test.cjs
 bun test packages/vtiptap-extension-typography/test/*.test.cjs
 node "$suite/typography-contract.cjs"

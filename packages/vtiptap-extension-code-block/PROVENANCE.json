@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "@tiptap/extension-code-block",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-29",
+    "npmIntegrity": "sha512-jRv53z5KjR9OvQSLMhBWGmYcSasAU2DIGCH3B0mAl/YR7dfvooo2djrbbsaV5w2X2uQGge61sXMYsVgseBgP8w=="
+  },
+  "caller": {
+    "revision": "3e570b48766d5a8efe719512d13e3733a9fbf3ea",
+    "version": "3.35.3",
+    "npmIntegrity": "sha512-jRv53z5KjR9OvQSLMhBWGmYcSasAU2DIGCH3B0mAl/YR7dfvooo2djrbbsaV5w2X2uQGge61sXMYsVgseBgP8w==",
+    "scope": "SimpleEditor saved document and NodeButton with StarterKit"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Tiptap code blocks with literal whitespace, fenced input, cursor exits and editor paste. HTML and JSON, excluding Markdown document conversion."
+  },
+  "changes": [
+    "Treat invalid editor clipboard metadata as a normal paste.",
+    "Allow removing the last space in an indented selection without constructing an empty text node."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extension-code-block",
+    "https://tiptap.dev/docs/editor/extensions/nodes/codeblock"
+  ]
+}

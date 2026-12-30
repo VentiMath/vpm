@@ -190,7 +190,7 @@ async function observe(browser, root, names, candidate) {
     await page.close();
   }
 }
-async function compare(names, inspect) {
+async function compare(names, inspect, tiers = ["app","current"]) {
   const executablePath =
     process.env.CHROME_BIN ||
     [
@@ -202,7 +202,7 @@ async function compare(names, inspect) {
     throw Error("Set CHROME_BIN to run the editor comparison");
   const browser = await chromium.launch({ executablePath, headless: true });
   try {
-    for (const tier of ["app", "current"]) {
+    for (const tier of tiers) {
       const ctx = stage(tier, names);
       try {
         const expected = await inspect(
