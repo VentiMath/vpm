@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 29, 2026 the workspace has **533 package folders**. GitHub has
+As of December 29, 2026 the workspace has **534 package folders**. GitHub has
 **40 release families** with 83 published revisions and archives for **166 distinct
-package folders**. The other 367 folders have no published archive. Each family
+package folders**. The other 368 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -233,6 +233,7 @@ entries blurred those boundaries.
 | `vtiptap-extension-task-item` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Keeps the app’s checkbox indicator visible and puts its accessible name on the input. Refreshes that name when task text changes and excludes nested task labels. |
 | `vtiptap-extension-task-list` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Uses the host editor’s list command for the checklist toolbar, keyboard shortcut and saved list schema. No additional list runtime. |
 | `vtiptap-extension-bold` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Preserves nested formatting when an imported weight clears bold. Handles toolbar selections and double delimiters through one editor instance. |
+| `vtiptap-extension-italic` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Preserves bold spans when normal font style clears italics. Handles mixed toolbar selections and single delimiters in the same editor. |
 | `vtiptap-extension-underline` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor toolbar, keyboard and decorated paste. Disable the bundled copy with StarterKit 3. |
 | `vtiptap-extension-highlight` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Color selection, switching, removal, paste and HTML updates. Requires multicolor mode for the editor palette. |
 | `vtiptap-extension-subscript` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Simple editor subscript toolbar, shortcut and HTML round trips. The host supplies Tiptap core and its editor dependencies. |

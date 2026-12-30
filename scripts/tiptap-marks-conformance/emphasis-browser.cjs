@@ -167,6 +167,50 @@ async function observe(browser, root, names, candidate) {
       await page.click("#" + name);
       assert.equal((await snap(name)).html, code.html);
     }
+    if (names.includes("bold") && names.includes("italic")) {
+      await select();
+      await page.click("#bold");
+      await page.evaluate(() =>
+        editor.chain().focus().setTextSelection({ from: 3, to: 11 }).run(),
+      );
+      await page.click("#italic");
+      const mixed = await snap("italic");
+      assert.ok(mixed.active);
+      const spans = mixed.json.content[0].content;
+      assert.deepEqual(
+        spans.map((n) => n.marks.map((m) => m.type).sort()),
+        [["bold"], ["bold", "italic"], ["italic"]],
+      );
+      for (const key of ["json", "html"]) {
+        await page.evaluate(
+          (input) => editor.commands.setContent(input),
+          mixed[key],
+        );
+        assert.deepEqual((await snap("bold")).json, mixed.json);
+      }
+      await page.evaluate(() =>
+        editor.chain().focus().setTextSelection({ from: 3, to: 6 }).run(),
+      );
+      await page.click("#italic");
+      assert.ok((await snap("bold")).active);
+      assert.equal((await snap("italic")).active, false);
+      await select(
+        '<p><strong><em>ab<span style="font-style:normal">c</span><span style="font-weight:400">de</span></em></strong> step</p>',
+      );
+      const reset = await snap("bold");
+      assert.deepEqual(
+        reset.json.content[0].content
+          .slice(0, 3)
+          .map((n) => n.marks.map((m) => m.type).sort()),
+        [["bold", "italic"], ["bold"], ["italic"]],
+      );
+      await select();
+      await paste("**first** and _second_", "text/plain");
+      assert.equal(
+        (await snap("italic")).html,
+        "<p><strong>first</strong> and <em>second</em> step</p>",
+      );
+    }
     await page.evaluate(() => editor.destroy());
     assert.deepEqual(errors, []);
     return states;

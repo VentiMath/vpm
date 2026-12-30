@@ -11,12 +11,13 @@ the host's ProseMirror package.
 - [Task Item](../../packages/vtiptap-extension-task-item) · [Measurements](../../packages/vtiptap-extension-task-item/bench/results)
 - [Task List](../../packages/vtiptap-extension-task-list) · [Measurements](../../packages/vtiptap-extension-task-list/bench/results)
 - [Bold](../../packages/vtiptap-extension-bold) · [Measurements](../../packages/vtiptap-extension-bold/bench/results)
+- [Italic](../../packages/vtiptap-extension-italic) · [Measurements](../../packages/vtiptap-extension-italic/bench/results)
 - [Underline](../../packages/vtiptap-extension-underline) · [Measurements](../../packages/vtiptap-extension-underline/bench/results)
 - [Highlight](../../packages/vtiptap-extension-highlight) · [Measurements](../../packages/vtiptap-extension-highlight/bench/results)
 - [Subscript](../../packages/vtiptap-extension-subscript) · [Measurements](../../packages/vtiptap-extension-subscript/bench/results)
 - [Superscript](../../packages/vtiptap-extension-superscript) · [Measurements](../../packages/vtiptap-extension-superscript/bench/results)
 
-The `app` fixture pins StarterKit 2.11.7, Bold and Core 2.27.2. The `current`
+The `app` fixture pins StarterKit 2.11.7, Bold, Italic and Core 2.27.2. The `current`
 fixture pins 3.35.3 throughout. Each test compares the VPM extension with the
 corresponding upstream extension in the same editor. Upstream implementations
 are test inputs only. Subscript and Superscript share generated source.
@@ -31,7 +32,7 @@ suite=scripts/tiptap-marks-conformance
 for dir in "$suite" "$suite/app" "$suite/current"; do
   npm --prefix "$dir" ci --ignore-scripts --no-audit --no-fund
 done
-for mark in superscript subscript underline highlight bold; do
+for mark in superscript subscript underline highlight bold italic; do
   package=packages/vtiptap-extension-$mark
   case "$mark" in
     superscript|subscript) node "$suite/generate.cjs" "$mark" ;;
@@ -41,8 +42,8 @@ for mark in superscript subscript underline highlight bold; do
   node "$suite/contract.cjs" "$mark"
   bun "$suite/contract.cjs" "$mark"
 done
-node "$suite/emphasis-browser.cjs" bold
-node "$suite/archives.cjs" superscript subscript underline highlight text-align link typography image task-item task-list bold
+node "$suite/emphasis-browser.cjs" bold italic
+node "$suite/archives.cjs" superscript subscript underline highlight text-align link typography image task-item task-list bold italic
 node "$suite/browser.cjs" superscript subscript
 node "$suite/format-browser.cjs" underline highlight
 node --test packages/vtiptap-extension-image/test/*.test.cjs
@@ -135,12 +136,24 @@ Each checklist benchmark replaces just one extension. The wrapping case
 routes the named command to a ProseMirror transaction on the same three
 selected paragraphs. It excludes DOM updates and toolbar rendering.
 
-Bold is supplied through StarterKit. The browser check disables that
-registration before adding the subject to each editor. For the standalone
-package, keep `emphasis.cjs` in sync with the file in this directory.
+Bold and Italic are supplied through StarterKit. The browser check disables that
+registration before adding both marks to each editor. It also checks mixed
+selection, saved mark order and independent clearing. Each editor matched
+across 57 browser states. In each package, keep `emphasis.cjs` in sync with
+the file in this directory.
 The contract checks the bytes and compares both module formats on typing
 and paste cases. The benchmark covers schema setup, serialization,
 typed and pasted delimiter scans and the host selection transaction.
+
+A separate React check used the application's extension configuration,
+saved example and toolbar functions. In each host, replacing all twelve
+extensions together preserved the HTML and JSON for the full example,
+the toolbar state when both marks overlapped and the code block guard.
+This check substituted Bold and Italic inside StarterKit. The 3.35.3
+configuration disabled StarterKit's Link, Underline and TrailingNode
+because the application already registers them. This was an isolated
+editor check. It did not migrate the application or exercise the rest
+of the page.
 
 The original four mark benchmarks use the current editor and include schema creation,
 serialization and a ProseMirror toggle on a selection. The last case

@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "@tiptap/extension-italic",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-29",
+    "npmIntegrity": "sha512-22dQ/mK6wa81lICPfJnd8XRXjZUix+uZDrOo7B6eg3G9enuPbwEhXVvKr97vcN25Fqa1XitV6L4KgpMnEsKkXQ=="
+  },
+  "caller": {
+    "revision": "d7d3263527a3be8efbca3d1864f4fb6631d7eab8",
+    "version": "2.27.2",
+    "npmIntegrity": "sha512-1OFsw2SZqfaqx5Fa5v90iNlPRcqyt+lVSjBwTDzuPxTPFY4Q0mL89mKgkq2gVHYNCiaRkXvFLDxaSvBWbmthgg==",
+    "scope": "SimpleEditor via StarterKit, MarkButton and saved italic spans"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Tiptap italic formatting for StarterKit, toolbar commands, shortcuts and clipboard input. Includes HTML and JSON. Excludes the separate Markdown document codec."
+  },
+  "changes": [
+    "Share the delimiter and command logic across standalone marks while keeping the editor as the only peer.",
+    "Preserve other marks when normal font style clears italic formatting."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extension-italic",
+    "https://tiptap.dev/docs/editor/extensions/marks/italic"
+  ]
+}

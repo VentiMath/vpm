@@ -18,7 +18,7 @@ function describe(load, mark, name) {
   };
   const configured = mark.configure(settings);
   // Disable the built-in mark so each name is registered only once.
-  const base = ["underline", "bold"].includes(name)
+  const base = ["underline", "bold", "italic"].includes(name)
     ? kit.configure({ [name]: false })
     : kit;
   const schema = core.getSchema([base, configured]);
@@ -56,7 +56,7 @@ function describe(load, mark, name) {
         colored.toJSON(),
       );
     }
-  } else if (name === "bold") {
+  } else if (name === "bold" || name === "italic") {
     results.push(styleCases(spec, name));
   } else if (name === "underline") {
     const rule = spec.parseDOM.find((r) => r.style === "text-decoration");
@@ -197,7 +197,7 @@ async function main(name, tier, installed) {
     const expected = describe(ctx.load, control.default, name);
     for (const ext of [target.default, esm.default])
       assert.deepEqual(describe(ctx.load, ext, name), expected);
-    if (name === "bold")
+    if (name === "bold" || name === "italic")
       console.log(
         tier,
         name,
