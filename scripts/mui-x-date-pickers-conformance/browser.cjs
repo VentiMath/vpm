@@ -126,11 +126,99 @@ async function local(page, mobile) {
     await input.fill("02/31/2028 01:10 PM");
     await input.press("Enter");
     assert.equal(await input.getAttribute("aria-invalid"), "true");
-    assert.deepEqual(await values(page), []);
+    const invalid = ["change", null, "invalidDate"];
+    assert.deepEqual(await values(page), [invalid]);
+    await input.blur();
+    assert.deepEqual(
+      await values(page),
+      [invalid],
+      "Enter then blur reports once",
+    );
     await input.fill("02/22/2028 12:05 AM");
     await input.press("Enter");
     assert.deepEqual(await values(page), [
+      invalid,
       ["change", "2028-02-22T08:05:17.123Z"],
+    ]);
+
+    // The calendar serializes the change into its form before saving.
+    // A partially cleared field must invalidate the old value on blur.
+    await page.evaluate(() => window.show({}));
+    const partial = (await input.inputValue()).slice(2);
+    await input.fill(partial);
+    await input.blur();
+    assert.deepEqual(await values(page), [invalid]);
+    assert.equal(await input.inputValue(), partial);
+    assert.equal(await input.getAttribute("aria-invalid"), "true");
+    await input.fill("01" + partial);
+    await input.blur();
+    assert.equal(await input.getAttribute("aria-invalid"), "false");
+    assert.deepEqual(await values(page), [
+      invalid,
+      ["change", "2028-01-14T21:35:17.123Z"],
+    ]);
+
+    await input.fill("02/25/2028 02:00 PM");
+    await input.blur();
+    assert.deepEqual((await values(page)).at(-1), ["change", null, "maxDate"]);
+    await input.fill("");
+    await input.blur();
+    assert.deepEqual((await values(page)).at(-1), ["change", null]);
+    assert.equal(await input.getAttribute("aria-invalid"), "false");
+
+    await page.evaluate(() => window.show({}));
+    const saved = await input.inputValue();
+    await input.fill(partial);
+    await input.press("Escape");
+    assert.equal(await input.inputValue(), saved);
+    assert.deepEqual(await values(page), []);
+    await input.fill("");
+    await input.blur();
+    assert.deepEqual(await values(page), [["change", null]]);
+
+    // Exercise the actual delete/repair path, including the controlled
+    // null echo and preservation of the same focused section.
+    await page.evaluate(() =>
+      window.show({
+        initial: "2028-01-31T12:20:17.123",
+        options: { maxDate: null },
+      }),
+    );
+    const month = page.getByRole("spinbutton", { name: "Month" });
+    await month.click();
+    await page.keyboard.press("Delete");
+    assert.deepEqual(await values(page), [invalid]);
+    assert.equal(await month.innerText(), "MM");
+    assert.equal(await month.getAttribute("aria-invalid"), "true");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Shift+Tab");
+    assert.ok(await month.evaluate((el) => el === document.activeElement));
+    await page.keyboard.press("End");
+    assert.equal(await input.inputValue(), "12/31/2028 12:20 PM");
+    assert.deepEqual(await values(page), [
+      invalid,
+      ["change", "2028-12-31T20:20:17.123Z"],
+    ]);
+    await month.press("Home");
+    await month.press("ArrowUp");
+    assert.equal(await input.inputValue(), "02/29/2028 12:20 PM");
+    await month.press("ArrowRight");
+    assert.equal(
+      await page.evaluate(() =>
+        document.activeElement.getAttribute("aria-label"),
+      ),
+      "Day",
+    );
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowUp");
+    assert.equal(await input.inputValue(), "02/28/2029 12:20 PM");
+    await month.press("0");
+    await page.keyboard.press("3");
+    await page.keyboard.press("Enter");
+    assert.equal(await input.inputValue(), "03/28/2029 12:20 PM");
+    assert.deepEqual((await values(page)).at(-1), [
+      "change",
+      "2029-03-28T19:20:17.123Z",
     ]);
   }
   assert.deepEqual(page.errors, []);

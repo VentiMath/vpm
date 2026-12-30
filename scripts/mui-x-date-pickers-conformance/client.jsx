@@ -12,9 +12,11 @@ window.show = (opts) => {
         <Scene
           {...opts}
           key={++n}
-          record={(event, date) =>
-            window.events.push([event, date?.toISOString() ?? null])
-          }
+          record={(event, date, error) => {
+            const entry = [event, date?.toISOString() ?? null];
+            if (error) entry.push(error);
+            window.events.push(entry);
+          }}
         />
       </React.StrictMode>,
     ),

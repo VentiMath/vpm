@@ -6,7 +6,7 @@ React 19.3.1. They run in separate bundles and call the public API.
 
 ## Reproduce
 
-Use Node 24, Bun 1.4.4 and Chrome. Set `CHROME_BIN` if necessary. From the
+Use Node 24, Bun 1.5.0 and Chrome. Set `CHROME_BIN` if necessary. From the
 repository root, install the three locked comparison fixtures.
 
 ```sh
@@ -45,7 +45,22 @@ on change and closes the popup. VPM returns `2028-02-14T21:12:45.345Z`,
 the current instant. Selecting day 20 yields `2028-02-20T08:00:00.000Z` in
 all three. The Today action returns the current instant in all three.
 
-## Application check
+## Partial edits
+
+The original VPM field showed an error while retaining the last valid
+timestamp in the parent form. Chrome tests cover clearing and repairing a
+month, tabbing out, preserving seconds and milliseconds, editing a leap
+day, rejecting a range violation, clearing the full input and cancelling
+a draft. Enter followed by blur must report the same error only once.
+
+An isolated copy of VentiMath at `bb968f17` used the packed picker with
+the app's existing Material and date peers. The two EventDialog tests
+cleared the month from a May end date and verified that Add and Save
+stayed disabled. End restored December and each action submitted exactly
+once with the repaired timestamp. A separate native-input probe checked
+blur and stale submissions. Both reminder tests passed.
+
+## Earlier application check
 
 A separate checkout of VentiMath at `26bd2561` used the local package archive
 and replaced six source and test imports, including the root providers,

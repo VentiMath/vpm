@@ -52,8 +52,8 @@ export function Scene({
                 className: "flex min-w-0 flex-auto",
               })}
           value={value}
-          onChange={(v) => {
-            record("change", v);
+          onChange={(v, context) => {
+            record("change", v, context?.validationError);
             setValue(v);
             if (note) setShow(false);
           }}

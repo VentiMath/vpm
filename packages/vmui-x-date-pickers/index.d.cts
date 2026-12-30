@@ -19,12 +19,16 @@ export function LocalizationProvider(
 ): React.ReactElement;
 
 type Action = "clear" | "today" | "cancel" | "next" | "accept";
-type Change = (value: Date | null, context: { validationError: null }) => void;
+type FieldError = "invalidDate" | "minDate" | "maxDate" | "disablePast";
+type Change<Error = FieldError> = (
+  value: Date | null,
+  context: { validationError: Error | null },
+) => void;
 export interface DateTimePickerProps {
   value?: Date | null;
   defaultValue?: Date | null;
   onChange?: Change;
-  onAccept?: Change;
+  onAccept?: Change<never>;
   minDate?: Date;
   maxDate?: Date;
   disablePast?: boolean;

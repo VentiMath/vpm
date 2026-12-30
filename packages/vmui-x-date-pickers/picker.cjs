@@ -6,6 +6,7 @@ const Popover = require("vmui-material/Popover").default;
 const Dialog = require("vmui-material/Dialog").default;
 const useMediaQuery = require("vmui-material/useMediaQuery").default;
 const { useAdapter } = require("./locale.cjs");
+const { DateField, FieldContext } = require("./field.cjs");
 const { Panel } = require("./panel.cjs");
 const { valid, same, error, bounds } = require("./dates.cjs");
 const h = React.createElement;
@@ -67,8 +68,7 @@ const DateTimePicker = React.forwardRef(function DateTimePicker(props, ref) {
   const wide = useMediaQuery("(min-width: 540px)", { defaultMatches: true });
   const desktop = fine && wide;
   const id = React.useId();
-  const [draft, setDraft] = React.useState(null);
-  const [problem, setProblem] = React.useState(null);
+  const [edit, setEdit] = React.useState(null);
   const formatted = adapter.field(value);
   const now = new Date();
   const range = bounds(props, now);
@@ -76,23 +76,25 @@ const DateTimePicker = React.forwardRef(function DateTimePicker(props, ref) {
   const title = label ?? field.label;
   const titleText = typeof title === "string" ? title : "Date and time";
   const fieldLabel = titleText + (valid(value) ? ", " + formatted : "");
-  const issue =
-    problem ?? (draft === null && valid(value) ? error(value, range) : null);
+  const issue = edit ? edit.problem : valid(value) ? error(value, range) : null;
   const html = field.slotProps?.htmlInput ?? field.inputProps;
   const input = field.slotProps?.input ?? field.InputProps;
 
   layout(() => {
     if (!open) previous.current = value;
   }, [open, value]);
+  // A controlled form echoes null when we invalidate a committed value.
+  // Keep the user's text and the original seconds/offset for the repair.
+  const instant = valid(value) ? +value : null;
   React.useEffect(() => {
-    setDraft(null);
-    setProblem(null);
-  }, [formatted]);
+    setEdit((current) =>
+      instant === null && current?.reported ? current : null,
+    );
+  }, [instant]);
 
   function publish(next) {
-    setProblem(null);
-    setDraft(null);
-    if (same(next, value)) return;
+    setEdit(null);
+    if (same(next, value) && !edit?.reported) return;
     if (controlled === undefined) setLocal(next);
     onChange?.(next, { validationError: null });
   }
@@ -124,20 +126,32 @@ const DateTimePicker = React.forwardRef(function DateTimePicker(props, ref) {
   }
   function start() {
     if (disabled || readOnly || open) return;
-    setProblem(null);
-    setDraft(null);
+    setEdit(null);
     if (openProp === undefined) setVisible(true);
     onOpen?.();
   }
-  function commit() {
-    if (draft === null) return;
-    const next = adapter.read(draft, value);
+  function changeText(text) {
+    if (disabled || readOnly || !desktop) return;
+    setEdit({
+      text,
+      reference: edit ? edit.reference : value,
+      reported: edit?.reported,
+      problem: null,
+    });
+  }
+  function commit(text = edit?.text) {
+    if (text == null || disabled || readOnly || !desktop) return;
+    if (!text.trim()) return publish(null);
+    const reference = edit ? edit.reference : value;
+    const next = adapter.read(text, reference);
     const failure = error(next, bounds(props, new Date()));
-    if (failure) {
-      setProblem(failure);
-      return;
-    }
-    publish(next);
+    if (!failure) return publish(next);
+    // An error message alone leaves a valid, stale timestamp in the form.
+    // Never pass an invalid Date to consumers that call toISOString().
+    setEdit({ text, reference, problem: failure, reported: failure });
+    if (edit?.reported === failure) return;
+    if (controlled === undefined) setLocal(null);
+    onChange?.(null, { validationError: failure });
   }
   function keys(event) {
     html?.onKeyDown?.(event);
@@ -150,16 +164,15 @@ const DateTimePicker = React.forwardRef(function DateTimePicker(props, ref) {
       return;
     if (event.key === "Enter") {
       event.preventDefault();
-      if (draft === null) start();
+      if (!edit) start();
       else commit();
     } else if (event.key === "ArrowDown" && event.altKey) {
       event.preventDefault();
       start();
-    } else if (event.key === "Escape" && draft !== null) {
+    } else if (event.key === "Escape" && edit) {
       event.preventDefault();
       event.stopPropagation();
-      setProblem(null);
-      setDraft(null);
+      setEdit(null);
     }
   }
   const opener = h(
@@ -177,7 +190,7 @@ const DateTimePicker = React.forwardRef(function DateTimePicker(props, ref) {
     calendar,
   );
   const { startAdornment, ...fieldProps } = field;
-  const box = h(TextField, {
+  const fieldElement = h(TextField, {
     ...fieldProps,
     ref,
     label: title,
@@ -190,11 +203,8 @@ const DateTimePicker = React.forwardRef(function DateTimePicker(props, ref) {
     error: !!issue || field.error,
     helperText: messages[issue] ?? field.helperText,
     placeholder: formatHint,
-    value: draft ?? formatted,
-    onChange: (e) => {
-      setDraft(e.target.value);
-      setProblem(null);
-    },
+    value: edit?.text ?? formatted,
+    onChange: (e) => changeText(e.target.value),
     onBlur: (e) => {
       commit();
       field.onBlur?.(e);
@@ -202,6 +212,7 @@ const DateTimePicker = React.forwardRef(function DateTimePicker(props, ref) {
     slotProps: {
       ...field.slotProps,
       input: {
+        inputComponent: desktop ? DateField : "input",
         ...input,
         ref: anchor,
         startAdornment: startAdornment ?? input?.startAdornment,
@@ -222,6 +233,13 @@ const DateTimePicker = React.forwardRef(function DateTimePicker(props, ref) {
       },
     },
   });
+  const box = desktop
+    ? h(
+        FieldContext.Provider,
+        { value: { commit, changeText, range, name: titleText } },
+        fieldElement,
+      )
+    : fieldElement;
   if (!open) return h(React.Fragment, null, box, null);
   const body = h(Panel, {
     value,

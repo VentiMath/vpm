@@ -6,19 +6,20 @@
     "integrity": "sha512-4ZxWPf79VLsEkOKA7D0aRwQlQdvAA753cdwXx6N+X/FvO8Fadw2Mfx3ita9QN3VT1n9b3zfUNf9qNUosQQ52xA=="
   },
   "license": "MIT",
-  "checked": "2026-12-20",
+  "checked": "2026-12-30",
   "implementation": {
     "kind": "independent",
     "targetScope": "Local DateTimePicker, LocalizationProvider and an en-US AdapterDateFns for event dates and note reminders."
   },
   "source": "Independent implementation from VentiMath application calls and black-box checks against MUI X 8.7.0 and 9.20.0. The comparison packages are fixtures only.",
   "caller": {
-    "revision": "26bd2561fa4757aaf6fd3e34a03939c6c44dc8e1",
+    "revision": "bb968f1783521032cc72111f5af6a66f5a8cd073",
     "path": "EventDialog, NoteFormReminder, SimpleFormExample, App and RootApp"
   },
   "changes": [
     "Prevent past same-day reminders when the caller saves the first change.",
     "Reject nonexistent local times and preserve an unchanged repeated-hour instant.",
-    "Use the installed VPM date and Material peers."
+    "Use the installed VPM date and Material peers.",
+    "Invalidate a stale form value when a section is cleared, retaining the draft and original sub-minute precision for repair."
   ]
 }

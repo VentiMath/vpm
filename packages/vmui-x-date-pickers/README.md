@@ -28,9 +28,14 @@ and end fall on the same day, the caller still owns their time ordering.
 
 ## Interaction
 
-- Desktop uses a text field, a calendar and three time columns. Type
+- Desktop has keyboard-editable date and time sections. Left and Right move
+  between sections. Up and Down adjust a value, Home and End select its
+  extremes, and Delete or Backspace clears it. Changing a month or year
+  clamps the day to the last valid day.
+- Enter or F2 in a section switches to text entry. Type or paste
   `MM/DD/YYYY hh:mm AM` and press Enter or leave the field to commit.
-  Alt+Down opens the popup. Arrow keys move between days, Home and End move
+  Escape discards an uncommitted text edit. Alt+Down opens the popup.
+  Arrow keys move between days, Home and End move
   within the week, and Page Up and Page Down move by month. Hold Shift for
   years. A month heading opens year selection.
 - Touch and narrow layouts use a dialog with date and time steps. Pick a day
@@ -50,11 +55,17 @@ even with `disablePast`. This implementation advances an elapsed same-day
 choice to the current instant. Empty reminders on future days start at local
 midnight. Changing the date of an existing event keeps the local time,
 including seconds and milliseconds. Editing a repeated hour prefers the
-original UTC offset. Invalid dates and missing spring-forward times show
-feedback without emitting an invalid date. See [time zone guidance](../../docs/TIME-ZONES.md).
+original UTC offset. See [time zone guidance](../../docs/TIME-ZONES.md).
 
-The field is a single input. It does not reproduce MUI X's segmented editor,
-analog clock, animation or internal DOM. The provider and adapter support
+Clearing a section or committing invalid text sends `null` to `onChange`
+with a `validationError` of `invalidDate`, `minDate`, `maxDate` or `disablePast`.
+This clears the previous timestamp in the form. The field keeps the draft
+for repair. Pass the null value back to the controlled field and keep
+required actions disabled until it is valid. Clearing the entire input
+reports `null` with no validation error. Invalid edits never call `onAccept`.
+
+The field uses a native text input and desktop spinbuttons. It omits the
+analog clock and MUI X's internal DOM and animation. The provider and adapter support
 plain dates and en-US. Other adapters, named display zones, date-only,
 time-only and range components are outside this scope.
 

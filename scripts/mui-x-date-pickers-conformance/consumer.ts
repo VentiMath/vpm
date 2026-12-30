@@ -29,6 +29,13 @@ const note: DateTimePickerProps = {
 DateTimePicker(note);
 FromRoot({
   value: new Date(),
+  onChange(value, { validationError }) {
+    if (!validationError) value?.toISOString();
+  },
+  onAccept(value, { validationError }) {
+    const ok: null = validationError;
+    value?.toISOString();
+  },
   maxDate: new Date(),
   slotProps: { textField: { size: "small", variant: "outlined" } },
 });
