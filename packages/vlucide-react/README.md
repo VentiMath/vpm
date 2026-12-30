@@ -1,8 +1,8 @@
 # vlucide-react
 
 Original line icons for reading, contest tools and Campus Quest. The package
-covers [82 import names](../../scripts/lucide-react-conformance/names.cjs)
-used by VentiMath and its neutral theme, with 77 drawings. React 19.3 is the only peer.
+covers [100 import names](../../scripts/lucide-react-conformance/names.cjs)
+used by VentiMath and its neutral theme, with 94 drawings. React 19.3 is the only peer.
 
 ```tsx
 import { ChevronLeftIcon, Circle, Star } from "vlucide-react";
@@ -21,8 +21,9 @@ name. The package exports the types `LucideProps` and `LucideIcon`.
 
 ## Including the neutral theme
 
-The app imports 64 names directly. Astryx's neutral theme uses another
-18 names, including two aliases for drawings the app already uses.
+VentiMath uses 79 names directly. The 30 Astryx neutral theme slots add
+20 names. The earlier `LogIn` import remains available. `Globe2` shares
+its drawing with `Earth`.
 Keep direct imports under `vlucide-react`. To use one implementation in
 Vite, map the neutral theme's bare `lucide-react` import to the installed
 VPM module. Use an absolute path so a linked theme can resolve it.

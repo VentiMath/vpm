@@ -5,7 +5,10 @@ const path = require("node:path");
 const { buildSync } = require("esbuild");
 const { renderToStaticMarkup } = require("react-dom/server");
 const dir = path.resolve(process.argv[2]);
-const file = path.join(dir, "dist", "icons.js");
+const modern = path.join(dir, "dist", "icons.mjs");
+const file = require("node:fs").existsSync(modern)
+  ? modern
+  : path.join(dir, "dist", "icons.js");
 const theme = require(path.join(dir, "package.json"));
 assert.equal(theme.name, "@astryxdesign/theme-neutral");
 const modules = path.join(__dirname, "node_modules");
@@ -33,7 +36,10 @@ function check(own) {
     !own,
   );
   const { neutralIconRegistry } = require(outfile);
-  assert.equal(Object.keys(neutralIconRegistry).length, 26);
+  assert.equal(
+    Object.keys(neutralIconRegistry).length,
+    file === modern ? 30 : 26,
+  );
   return Object.fromEntries(
     Object.entries(neutralIconRegistry).map(([key, element]) => {
       const markup = renderToStaticMarkup(element);
@@ -46,7 +52,7 @@ function check(own) {
 }
 assert.deepEqual(check(true), check(false));
 console.log(
-  "All 26 neutral theme icons matched",
+  "All neutral theme icons matched",
   theme.version,
   "with the original caller.",
 );

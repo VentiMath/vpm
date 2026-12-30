@@ -1,4 +1,8 @@
 export {
+  default as ALargeSmall,
+  default as ALargeSmallIcon,
+} from "./icons/ALargeSmall.cjs";
+export {
   default as Activity,
   default as ActivityIcon,
 } from "./icons/Activity.cjs";
@@ -6,6 +10,10 @@ export {
   default as ArrowDownWideNarrow,
   default as ArrowDownWideNarrowIcon,
 } from "./icons/ArrowDownWideNarrow.cjs";
+export {
+  default as ArrowLeft,
+  default as ArrowLeftIcon,
+} from "./icons/ArrowLeft.cjs";
 export {
   default as ArrowRight,
   default as ArrowRightIcon,
@@ -18,6 +26,7 @@ export {
   default as ArrowUpRight,
   default as ArrowUpRightIcon,
 } from "./icons/ArrowUpRight.cjs";
+export { default as Bell, default as BellIcon } from "./icons/Bell.cjs";
 export {
   default as BookOpen,
   default as BookOpenIcon,
@@ -51,6 +60,14 @@ export {
   default as ChevronRight,
   default as ChevronRightIcon,
 } from "./icons/ChevronRight.cjs";
+export {
+  default as ChevronsLeft,
+  default as ChevronsLeftIcon,
+} from "./icons/ChevronsLeft.cjs";
+export {
+  default as ChevronsRight,
+  default as ChevronsRightIcon,
+} from "./icons/ChevronsRight.cjs";
 export { default as Circle, default as CircleIcon } from "./icons/Circle.cjs";
 export {
   default as CircleDot,
@@ -73,6 +90,12 @@ export {
   default as DoorOpenIcon,
 } from "./icons/DoorOpen.cjs";
 export {
+  default as Earth,
+  default as EarthIcon,
+  default as Globe2,
+  default as Globe2Icon,
+} from "./icons/Earth.cjs";
+export {
   default as Ellipsis,
   default as EllipsisIcon,
 } from "./icons/Ellipsis.cjs";
@@ -88,12 +111,21 @@ export {
   default as FileText,
   default as FileTextIcon,
 } from "./icons/FileText.cjs";
+export {
+  default as GripVertical,
+  default as GripVerticalIcon,
+} from "./icons/GripVertical.cjs";
 export { default as Hand, default as HandIcon } from "./icons/Hand.cjs";
 export { default as Heart, default as HeartIcon } from "./icons/Heart.cjs";
 export { default as List, default as ListIcon } from "./icons/List.cjs";
 export { default as LogIn, default as LogInIcon } from "./icons/LogIn.cjs";
 export { default as LogOut, default as LogOutIcon } from "./icons/LogOut.cjs";
+export { default as Mail, default as MailIcon } from "./icons/Mail.cjs";
 export { default as Map, default as MapIcon } from "./icons/Map.cjs";
+export {
+  default as Maximize,
+  default as MaximizeIcon,
+} from "./icons/Maximize.cjs";
 export { default as Menu, default as MenuIcon } from "./icons/Menu.cjs";
 export {
   default as MessageSquareText,
@@ -101,6 +133,10 @@ export {
 } from "./icons/MessageSquareText.cjs";
 export { default as Mic, default as MicIcon } from "./icons/Mic.cjs";
 export { default as MicOff, default as MicOffIcon } from "./icons/MicOff.cjs";
+export {
+  default as Minimize,
+  default as MinimizeIcon,
+} from "./icons/Minimize.cjs";
 export { default as Minus, default as MinusIcon } from "./icons/Minus.cjs";
 export {
   default as MonitorUp,
@@ -110,12 +146,17 @@ export {
   default as MonitorX,
   default as MonitorXIcon,
 } from "./icons/MonitorX.cjs";
+export { default as Moon, default as MoonIcon } from "./icons/Moon.cjs";
 export { default as Move, default as MoveIcon } from "./icons/Move.cjs";
 export { default as Move3d, default as Move3dIcon } from "./icons/Move3d.cjs";
 export {
   default as Newspaper,
   default as NewspaperIcon,
 } from "./icons/Newspaper.cjs";
+export {
+  default as NotebookPen,
+  default as NotebookPenIcon,
+} from "./icons/NotebookPen.cjs";
 export {
   default as PanelLeft,
   default as PanelLeftIcon,
@@ -124,6 +165,11 @@ export {
   default as PanelRight,
   default as PanelRightIcon,
 } from "./icons/PanelRight.cjs";
+export {
+  default as PenLine,
+  default as PenLineIcon,
+} from "./icons/PenLine.cjs";
+export { default as Pencil, default as PencilIcon } from "./icons/Pencil.cjs";
 export {
   default as PencilLine,
   default as PencilLineIcon,
@@ -143,6 +189,8 @@ export {
 } from "./icons/RotateCcwClock.cjs";
 export { default as Search, default as SearchIcon } from "./icons/Search.cjs";
 export { default as Star, default as StarIcon } from "./icons/Star.cjs";
+export { default as Sun, default as SunIcon } from "./icons/Sun.cjs";
+export { default as Timer, default as TimerIcon } from "./icons/Timer.cjs";
 export {
   default as Trash,
   default as TrashIcon,
@@ -153,6 +201,7 @@ export { default as Trophy, default as TrophyIcon } from "./icons/Trophy.cjs";
 export { default as Tv, default as TvIcon } from "./icons/Tv.cjs";
 export { default as Type, default as TypeIcon } from "./icons/Type.cjs";
 export { default as Undo2, default as Undo2Icon } from "./icons/Undo2.cjs";
+export { default as Upload, default as UploadIcon } from "./icons/Upload.cjs";
 export {
   default as UserPlus,
   default as UserPlusIcon,

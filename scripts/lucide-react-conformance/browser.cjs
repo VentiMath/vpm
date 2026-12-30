@@ -7,7 +7,7 @@ const names = require("./names.cjs");
 async function run(browser, line, mode) {
   const page = await browser.newPage({
     offline: true,
-    viewport: { width: 1100, height: 990 },
+    viewport: { width: 1100, height: 1160 },
   });
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
@@ -103,7 +103,8 @@ async function main() {
         assert.deepEqual(actual, await run(browser, line, mode));
       console.log(
         mode,
-        "246 states per control, bounds, refs, clicks and keyboard passed",
+        actual.length * names.length,
+        "states per control, bounds, refs, clicks and keyboard passed",
       );
     }
   } finally {

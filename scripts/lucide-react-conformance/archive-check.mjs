@@ -12,9 +12,10 @@ for (const name of names) {
   assert.equal(component, common[name]);
   assert.ok(component);
   assert.equal(component, icons[component.displayName]);
+  assert.equal(component, icons[component.displayName + "Icon"]);
   assert.match(render(h(component, { size: 16 })), /<svg .*width="16"/);
 }
-assert.equal(new Set(Object.values(icons)).size, 77);
+assert.equal(new Set(Object.values(icons)).size, 94);
 console.log(
   "All application names, CommonJS and ESM identity, aliases and SSR passed.",
 );
