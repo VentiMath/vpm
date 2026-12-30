@@ -3247,6 +3247,17 @@
         "@tiptap/core": "^2.27.2 || ^3.35.3",
       },
     },
+    "packages/vtiptap-extension-typography": {
+      "name": "vtiptap-extension-typography",
+      "version": "3.35.3",
+      "devDependencies": {
+        "@tiptap/core": "3.35.3",
+        "@tiptap/pm": "3.35.3",
+      },
+      "peerDependencies": {
+        "@tiptap/core": "^2.27.2 || ^3.35.3",
+      },
+    },
     "packages/vtiptap-extension-underline": {
       "name": "vtiptap-extension-underline",
       "version": "3.35.3",
@@ -4624,6 +4635,8 @@
     "vtiptap-extension-superscript": ["vtiptap-extension-superscript@workspace:packages/vtiptap-extension-superscript"],
 
     "vtiptap-extension-text-align": ["vtiptap-extension-text-align@workspace:packages/vtiptap-extension-text-align"],
+
+    "vtiptap-extension-typography": ["vtiptap-extension-typography@workspace:packages/vtiptap-extension-typography"],
 
     "vtiptap-extension-underline": ["vtiptap-extension-underline@workspace:packages/vtiptap-extension-underline"],
 

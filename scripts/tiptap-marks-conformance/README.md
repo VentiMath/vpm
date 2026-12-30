@@ -7,6 +7,7 @@ the host's ProseMirror package.
 
 - [Text Align](../../packages/vtiptap-extension-text-align) · [Measurements](../../packages/vtiptap-extension-text-align/bench/results)
 - [Link](../../packages/vtiptap-extension-link) · [Measurements](../../packages/vtiptap-extension-link/bench/results)
+- [Typography](../../packages/vtiptap-extension-typography) · [Measurements](../../packages/vtiptap-extension-typography/bench/results)
 - [Underline](../../packages/vtiptap-extension-underline) · [Measurements](../../packages/vtiptap-extension-underline/bench/results)
 - [Highlight](../../packages/vtiptap-extension-highlight) · [Measurements](../../packages/vtiptap-extension-highlight/bench/results)
 - [Subscript](../../packages/vtiptap-extension-subscript) · [Measurements](../../packages/vtiptap-extension-subscript/bench/results)
@@ -37,9 +38,14 @@ for mark in superscript subscript underline highlight; do
   node "$suite/contract.cjs" "$mark"
   bun "$suite/contract.cjs" "$mark"
 done
-node "$suite/archives.cjs" superscript subscript underline highlight text-align link
+node "$suite/archives.cjs" superscript subscript underline highlight text-align link typography
 node "$suite/browser.cjs" superscript subscript
 node "$suite/format-browser.cjs" underline highlight
+node --test packages/vtiptap-extension-typography/test/*.test.cjs
+bun test packages/vtiptap-extension-typography/test/*.test.cjs
+node "$suite/typography-contract.cjs"
+bun "$suite/typography-contract.cjs"
+node "$suite/typography-browser.cjs"
 node --test packages/vtiptap-extension-link/test/*.test.cjs
 bun test packages/vtiptap-extension-link/test/*.test.cjs
 node "$suite/link-contract.cjs"
@@ -61,6 +67,8 @@ comparison used the application wrapper with both replacements together.
 The 28 link states and 14 alignment states matched the original editor.
 That comparison checks an isolated editor and the application's link wrapper.
 It does not measure the production site.
+
+Typography compares all 22 typing rules, including fraction and multiplication boundaries. Chrome covers undo, pasted text, code, strong text and directional quote settings.
 
 The contract runs ESM and CommonJS against both schemas, including cursor
 positions, ranged selections and renamed marks. The archive checks install
