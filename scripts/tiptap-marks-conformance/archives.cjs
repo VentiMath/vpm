@@ -12,7 +12,7 @@ const names = process.argv.slice(2);
 assert.ok(
   names.length &&
     names.every((n) =>
-      /^(?:(?:sub|super)script|underline|highlight|text-align)$/.test(n),
+      /^(?:(?:sub|super)script|underline|highlight|text-align|link)$/.test(n),
     ),
 );
 function run(cmd, args, cwd = work) {
@@ -46,7 +46,10 @@ try {
       archive.files.map((f) => f.path).sort(),
       [...meta.files, "package.json"].sort(),
     );
-    assert.deepEqual(Object.keys(meta.peerDependencies), ["@tiptap/core"]);
+    assert.deepEqual(
+      Object.keys(meta.peerDependencies),
+      name === "link" ? ["@tiptap/core", "@tiptap/pm"] : ["@tiptap/core"],
+    );
     assert.deepEqual(meta.dependencies || {}, {});
     packages[pkg(name)] = "file:../" + archive.filename;
     console.log(archive.name, archive.size, "bytes");
@@ -70,7 +73,14 @@ try {
         private: true,
         dependencies: {
           ...packages,
-          ...(!npm ? { "@tiptap/core": "link:../editor/core" } : {}),
+          ...(!npm
+            ? {
+                "@tiptap/core": "link:../editor/core",
+                ...(names.includes("link")
+                  ? { "@tiptap/pm": "link:../editor/pm" }
+                  : {}),
+              }
+            : {}),
         },
       }),
     );
@@ -128,7 +138,7 @@ try {
             for (const runtime of ["node", "bun"])
               run(
                 runtime,
-                name === "text-align"
+                name === "text-align" || name === "link"
                   ? [__dirname + "/" + name + "-contract.cjs", tier]
                   : [__dirname + "/contract.cjs", name, tier],
                 dir,

@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "@tiptap/extension-link",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-29",
+    "npmIntegrity": "sha512-Yb9l2EqH0Mu475m/bvnUVBWXo/ZQrmi3ZAco0jAOlVflwZ03/XHIQs3i5n43UUufuYSAyiiKdYDYy02tiQ0JoQ=="
+  },
+  "caller": {
+    "revision": "9f247037d1849d53a02f5b4dd45f2c33566aaea3",
+    "version": "2.11.7",
+    "npmIntegrity": "sha512-qKIowE73aAUrnQCIifYP34xXOHOsZw46cT/LBDlb0T60knVfQoKVE4ku08fJzAV+s6zqgsaaZ4HVOXkQYLoW7g==",
+    "scope": "SimpleEditor link popover, custom link selection, typing and paste"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "HTML and JSON links with the editor popover, URL and email detection, and non-navigating click selection. No Markdown conversion or complete linkify grammar."
+  },
+  "changes": [
+    "Share one URI policy across link commands, parsing, rendering and paste.",
+    "Keep automatic URL recognition local to the editor without a linkifyjs dependency."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extension-link",
+    "https://tiptap.dev/docs/editor/extensions/marks/link"
+  ]
+}

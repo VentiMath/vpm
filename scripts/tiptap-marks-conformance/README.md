@@ -2,9 +2,11 @@
 
 The editor example uses a toolbar that checks the selection, focuses the
 editor and toggles a mark. The editor owns the document, history and
-selection. VPM supplies the extension and takes Tiptap core as a peer.
+selection. VPM supplies the extension and takes Tiptap core as a peer. Link also uses
+the host's ProseMirror package.
 
 - [Text Align](../../packages/vtiptap-extension-text-align) · [Measurements](../../packages/vtiptap-extension-text-align/bench/results)
+- [Link](../../packages/vtiptap-extension-link) · [Measurements](../../packages/vtiptap-extension-link/bench/results)
 - [Underline](../../packages/vtiptap-extension-underline) · [Measurements](../../packages/vtiptap-extension-underline/bench/results)
 - [Highlight](../../packages/vtiptap-extension-highlight) · [Measurements](../../packages/vtiptap-extension-highlight/bench/results)
 - [Subscript](../../packages/vtiptap-extension-subscript) · [Measurements](../../packages/vtiptap-extension-subscript/bench/results)
@@ -15,7 +17,7 @@ fixture pins 3.35.3 throughout. Each test compares the VPM mark with the
 corresponding upstream mark in the same editor. Upstream implementations
 are test inputs only. Subscript and Superscript share generated source.
 After changing `mark-factory.cjs`, rerun `generate.cjs` with `--write` for those two.
-The other marks have their own implementations.
+The other extensions have their own implementations.
 
 Run from the repository root with Node, Bun, npm and Chrome installed.
 Set `CHROME_BIN` for a nonstandard Chrome location.
@@ -35,9 +37,14 @@ for mark in superscript subscript underline highlight; do
   node "$suite/contract.cjs" "$mark"
   bun "$suite/contract.cjs" "$mark"
 done
-node "$suite/archives.cjs" superscript subscript underline highlight text-align
+node "$suite/archives.cjs" superscript subscript underline highlight text-align link
 node "$suite/browser.cjs" superscript subscript
 node "$suite/format-browser.cjs" underline highlight
+node --test packages/vtiptap-extension-link/test/*.test.cjs
+bun test packages/vtiptap-extension-link/test/*.test.cjs
+node "$suite/link-contract.cjs"
+bun "$suite/link-contract.cjs"
+node "$suite/link-browser.cjs"
 node --test packages/vtiptap-extension-text-align/test/*.test.cjs
 bun test packages/vtiptap-extension-text-align/test/*.test.cjs
 node "$suite/text-align-contract.cjs"
@@ -46,6 +53,14 @@ node "$suite/text-align-browser.cjs"
 ```
 
 Text Align checks span headings and paragraphs, four buttons and keyboard shortcuts, a code block, saved HTML and JSON, undo and redo. The current host adds toggle coverage.
+
+Link checks cover the application's non-navigating extension, popover edits,
+selection, paste and automatic links. StarterKit 3 disables its built-in Link.
+The current comparison uses its locked Link dependency. An additional local
+comparison used the application wrapper with both replacements together.
+The 28 link states and 14 alignment states matched the original editor.
+That comparison checks an isolated editor and the application's link wrapper.
+It does not measure the production site.
 
 The contract runs ESM and CommonJS against both schemas, including cursor
 positions, ranged selections and renamed marks. The archive checks install
@@ -62,7 +77,12 @@ preserving underline, HTML and JSON round trips, keyboard shortcuts and
 paste. A separate comparison exercises both double-equals rules on 3,375
 input strings per host and module format.
 
-Benchmarks use the current editor and include schema creation,
+The Text Align benchmarks cover inline style parsing, heading serialization,
+and a transaction on two block types. Link measures three detected links in
+a fixed prose sample, validation of five different anchor targets, rendering
+one link, and schema creation. Both drivers use the current fixture.
+
+The original four mark benchmarks use the current editor and include schema creation,
 serialization and a ProseMirror toggle on a selection. The last case
 measures the host transaction as well as the mark. The formatting benchmarks
 also measure parsing clipboard attributes. The Highlight case rotates
