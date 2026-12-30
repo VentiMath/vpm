@@ -5,7 +5,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {execFileSync}=require('node:child_process'),{createHash}=require('node:crypto');
 const root=path.resolve(__dirname,'..');
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
-function build({ref,tag,out,packageName='vlx',tagPrefix='vlx',installName=packageName,names=['vlx','vresvg','vpngjs']}) {
+function build({ref,tag,out,externalPins={},packageName='vlx',tagPrefix='vlx',installName=packageName,names=['vlx','vresvg','vpngjs']}) {
  assert.ok(new RegExp('^'+tagPrefix+'-\\d+\\.\\d+\\.\\d+(?:-[a-z0-9.-]+)?$').test(tag),'Invalid release tag');
  assert.ok(out,'An output directory is required');out=path.resolve(out);
  fs.mkdirSync(out,{recursive:true});assert.equal(fs.readdirSync(out).length,0,'Output must be empty; existing release assets are never overwritten');
@@ -24,6 +24,17 @@ function build({ref,tag,out,packageName='vlx',tagPrefix='vlx',installName=packag
    if(name==='vlx'){assert.equal(provenance.implementation.kind,'independent parser, layout and bounded PNG rasterizer implementation');assert.ok(tag==='vlx-'+original.version||tag.startsWith('vlx-'+original.version+'-'),'Tag must identify the VLX version');}
    else assert.equal(original.version,provenance.upstream.version,name+': package version must match the upstream baseline');
    for(const field of ['dependencies','optionalDependencies'])for(const dependency of Object.keys(published[field]||{})) {
+    // Only explicitly listed, version-matched dependencies may come from
+    // outside this tag (e.g. previously released Tiptap extensions).
+    if (Object.hasOwn(externalPins,dependency)) {
+     const pin=externalPins[dependency];
+     assert.ok(!assets[dependency]);
+     assert.equal(published[field][dependency],original.version);
+     assert.ok(pin===original.version && dependency.startsWith('@tiptap/') ||
+       pin.startsWith('https://github.com/VentiMath/vpm/releases/download/') && pin.endsWith('/'+dependency+'-'+original.version+'.tgz'));
+     published[field][dependency]=pin;
+     continue;
+    }
     assert.ok(assets[dependency],name+': dependency is missing from this release: '+dependency);
     published[field][dependency]=base+'/'+assets[dependency];
    }

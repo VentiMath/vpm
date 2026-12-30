@@ -4,7 +4,9 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {execFileSync}=require('node:child_process');
 const materialPeers={'vmui-material':'https://github.com/VentiMath/vpm/releases/download/vmui-material-9.5.0-r4/vmui-material-9.5.0.tgz'};
 const tiptap=require('./tiptap-marks-conformance/release.cjs');
+const starter=require('./tiptap-marks-conformance/starter-release.cjs');
 const configs={
+ 'vtiptap-starter-kit':{names:starter.names,direct:['vtiptap-starter-kit'],fixture:'tiptap-marks',contract:'starter-kit',host:starter.host,externalPins:starter.externalPins},
  'vtiptap-extensions':{names:tiptap.names,direct:tiptap.names,fixture:'tiptap-marks',contract:'editor',host:tiptap.host,packageName:tiptap.names[0]},
  'vastryxdesign-cli':{
   names:['vastryxdesign-cli','vcommander','vbabel-parser','vzod'],
@@ -45,7 +47,7 @@ const configs={
 configs['vmui-material'].direct=configs['vmui-material'].names;
 function build({family,ref,tag,out}) {
  const config=configs[family];assert.ok(config,'Unknown app release family');
- const manifest=require('./pack-vlx-release.cjs').build({ref,tag,out,packageName:config.packageName??family,tagPrefix:family,names:config.names});
+ const manifest=require('./pack-vlx-release.cjs').build({ref,tag,out,packageName:config.packageName??family,tagPrefix:family,names:config.names,externalPins:config.externalPins});
  const consumer={dependencies:Object.fromEntries(config.direct.map(name=>[name,manifest.packages.find(p=>p.name===name).url]))};
  Object.assign(consumer.dependencies,config.peers);
  fs.writeFileSync(path.join(out,'consumer-package.json'),JSON.stringify(consumer,null,2)+'\n');

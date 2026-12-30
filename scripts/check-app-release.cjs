@@ -20,10 +20,11 @@ async function main(){
  assert.deepEqual([...sums.keys()].sort(),files.toSorted());
  for(const name of files)assert.equal(sha(fs.readFileSync(path.join(directory,name))),sums.get(name),name);
  const tiptap=family==='vtiptap-extensions'?require('./tiptap-marks-conformance/release.cjs'):null;
+ const starter=family==='vtiptap-starter-kit'?require('./tiptap-marks-conformance/starter-release.cjs'):null;
  const base='https://github.com/VentiMath/vpm/releases/download/'+manifest.tag;
  for(const item of manifest.packages){
   assert.equal(item.url,base+'/'+item.asset);assert.equal(item.sha256,sums.get(item.asset));
-  for(const [dep,url] of Object.entries(item.dependencies))assert.equal(url,manifest.packages.find(p=>p.name===dep)?.url,'Missing pinned dependency: '+dep);
+  for(const [dep,url] of Object.entries(item.dependencies))assert.equal(url,config.externalPins?.[dep]??manifest.packages.find(p=>p.name===dep)?.url,'Missing pinned dependency: '+dep);
  }
  if(published)for(const name of [...files,'SHA256SUMS']){const r=await fetch(base+'/'+name);assert.ok(r.ok,name+': '+r.status);assert.deepEqual(Buffer.from(await r.arrayBuffer()),fs.readFileSync(path.join(directory,name)),name);}
  for(const manager of ['npm','bun']){
@@ -39,14 +40,15 @@ async function main(){
   const dependencies=config.contract ? standalone??pins : config.leaf ? {...pins,
     ...(config.peers||config.react?{...config.peers,react:'19.3.1','react-dom':'19.3.1','@types/react':'19.2.2',csstype:'3.1.3'}:{}),...(family==='vperfect-scrollbar'?{react:'19.3.1','@types/react':'19.2.2'}:{})} :
     {...(stagedBun?{}:pins),react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0'};
+  if(stagedBun && starter)Object.assign(dependencies,starter.externalPins);
   if(config.host) Object.assign(dependencies,config.host);
   if(config.react && config.contract)Object.assign(dependencies,{react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0'});
   fs.writeFileSync(dir+'/package.json',JSON.stringify({private:true,type:'module',dependencies,...(!published&&!stagedBun&&!config.leaf&&!tiptap?{overrides:local}:{})}));
   run(manager,manager==='npm'?['install','--ignore-scripts','--no-audit','--no-fund']:['install','--ignore-scripts'],dir);
   const lock=path.join(dir,manager==='npm'?'package-lock.json':'bun.lock');
   const frozen=fs.readFileSync(lock);
-  if(tiptap){
-   tiptap.checkGraph(dir);
+  if(tiptap || starter){
+   if(tiptap)tiptap.checkGraph(dir);
    fs.rmSync(path.join(dir,'node_modules'),{recursive:true,force:true});
   }
   const reactTests=family==='vtesting-library-react' ? require('./testing-library-conformance/release-react.cjs') : null;
@@ -73,6 +75,7 @@ async function main(){
    assert.equal(sha(fs.readFileSync(pkg+'/package.json')),item.packageJsonSHA256);
    for(const [file,hash] of Object.entries(item.sourceFiles))assert.equal(sha(fs.readFileSync(pkg+'/'+file)),hash,item.name+'/'+file);
   }
+  if(starter){starter.check(dir,manager,run);continue;}
   if(tiptap){tiptap.test(dir,manager,run);continue;}
   if(verifyGraph)verifyGraph(dir,manifest);
   if(terminal){

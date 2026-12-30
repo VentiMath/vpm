@@ -6,8 +6,10 @@ const { createRequire } = require("node:module");
 const { pathToFileURL } = require("node:url");
 const tag = (name) => (name === "subscript" ? "sub" : "sup");
 const title = (name) => name[0].toUpperCase() + name.slice(1);
-const pkg = (name) => "vtiptap-extension-" + name;
-const original = (name) => "@tiptap/extension-" + name;
+const pkg = (name) =>
+  name === "starter-kit" ? "vtiptap-starter-kit" : "vtiptap-extension-" + name;
+const original = (name) =>
+  name === "starter-kit" ? "@tiptap/starter-kit" : "@tiptap/extension-" + name;
 const source = (name) => path.resolve(__dirname, "../../packages", pkg(name));
 const pinned = (tier) => path.join(__dirname, tier);
 function stage(tier, names, installed) {
@@ -22,7 +24,16 @@ function stage(tier, names, installed) {
     path.join(modules, "@tiptap"),
     "dir",
   );
-  for (const name of names) {
+  const requested = new Set(names);
+  if (requested.has("starter-kit")) {
+    for (const dep of Object.keys(
+      require(path.join(source("starter-kit"), "package.json")).dependencies,
+    )) {
+      if (dep.startsWith("vtiptap-extension-"))
+        requested.add(dep.slice("vtiptap-extension-".length));
+    }
+  }
+  for (const name of requested) {
     const p = path.join(modules, pkg(name));
     if (installed) {
       fs.symlinkSync(path.join(installed, "node_modules", pkg(name)), p, "dir");
