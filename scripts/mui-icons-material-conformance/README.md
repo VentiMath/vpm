@@ -1,13 +1,13 @@
 # Material icon checks
 
-The fixture uses all 30 icon names imported in 32 source files at application
-revision `70f97bab`. It compares the app's 7.2.0 icons with shared VPM
+The fixture uses all 31 icon names imported in 33 source files at application
+revision `bb968f17`. It compares the app's 7.2.0 icons with shared VPM
 Material, 9.6.0 icons with npm Material 9.6.0, and VPM's original drawings
 with VPM Material. The npm controls are test dependencies only.
 
 ## Reproduce
 
-Use Node 24, Bun 1.4.4 and Chrome. Run from the repository root.
+Use Node 24, Bun 1.5.0 and Chrome. Run from the repository root.
 
 ```sh
 npm --prefix scripts/mui-system-conformance ci --ignore-scripts --no-audit --no-fund --legacy-peer-deps
@@ -24,7 +24,7 @@ node scripts/mui-icons-material-conformance/browser.cjs
 node scripts/mui-material-conformance/archives.cjs --icons
 ```
 
-Each server run compares 150 combinations of outer SVG attributes, classes
+Each server run compares 155 combinations of outer SVG attributes, classes
 and accessible titles. It excludes geometry, generated CSS hashes and style
 tags. Chrome checks computed colors, sizing and spacing, title visibility,
 SVG refs, updates, unmount, clicks and keyboard activation on light and dark
@@ -50,3 +50,8 @@ activity. These checks used local data and stubbed persistence.
 The [benchmark](../../packages/vmui-icons-material/bench/results/README.md)
 uses the app's existing Material peer on both sides and times server
 rendering after the modules have loaded.
+
+At `bb968f17`, an isolated sign-in form with the platform set to iOS
+rendered both Apple actions and invoked their respective mocked handlers.
+Both buttons retained accessible names with a decorative SVG. This checks
+the React caller, without contacting Apple or exercising a device.

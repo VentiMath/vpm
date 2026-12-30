@@ -1,4 +1,5 @@
 export { default as AccountCircle } from "./AccountCircle.mjs";
+export { default as Apple } from "./Apple.mjs";
 export { default as ArrowBack } from "./ArrowBack.mjs";
 export { default as ArrowForward } from "./ArrowForward.mjs";
 export { default as AutoAwesome } from "./AutoAwesome.mjs";

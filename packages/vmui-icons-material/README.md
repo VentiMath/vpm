@@ -1,6 +1,6 @@
 # vmui-icons-material
 
-Thirty independently drawn SVG icons for the VentiMath interface. The package
+Thirty-one independently drawn SVG icons for the VentiMath interface. The package
 targets the icon imports used with Material Icons 7.2.0 and 9.6.0. Each glyph
 is a 24-unit silhouette that uses the shared Material theme. The shapes
 intentionally differ from the upstream artwork.
@@ -28,7 +28,7 @@ identifiers such as `ChevronLeftIcon` for tests.
 
 ## Included icons
 
-`AccountCircle`, `ArrowBack`, `ArrowForward`, `AutoAwesome`, `Check`,
+`AccountCircle`, `Apple`, `ArrowBack`, `ArrowForward`, `AutoAwesome`, `Check`,
 `CheckCircle`, `ChevronLeft`, `ChevronRight`, `Close`, `CloseRounded`,
 `ContentCopy`, `Description`, `Edit`, `EmojiEvents`, `ExpandLess`,
 `ExpandMore`, `Flag`, `Groups`, `Leaderboard`, `Lock`,

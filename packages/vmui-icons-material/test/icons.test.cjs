@@ -6,7 +6,7 @@ const names = require("../../../scripts/mui-icons-material-conformance/names.cjs
 const pkg = require("../package.json");
 
 test("explicit direct imports cover the application, with no private helper exports", () => {
-  assert.equal(new Set(names).size, 30);
+  assert.equal(new Set(names).size, 31);
   assert.deepEqual(
     Object.keys(pkg.exports).sort(),
     [".", "./package.json", ...names.map((n) => "./" + n)].sort(),

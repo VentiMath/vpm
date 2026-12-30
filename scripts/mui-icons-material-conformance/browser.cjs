@@ -8,7 +8,7 @@ const { build } = require("./build.cjs");
 const names = require("./names.cjs");
 async function scene(browser, line, mode) {
   const page = await browser.newPage({
-    viewport: { width: 880, height: 530 },
+    viewport: { width: 880, height: 620 },
     offline: true,
   });
   const errors = [];
@@ -21,7 +21,10 @@ async function scene(browser, line, mode) {
   );
   await page.addScriptTag({ path: build(line, true, mode) });
   assert.ok(await page.evaluate(() => window.mounted));
-  assert.equal(await page.getByRole("img").count(), 15);
+  assert.equal(
+    await page.getByRole("img").count(),
+    Math.floor(names.length / 2),
+  );
   const sizes = [];
   for (const large of [false, true]) {
     const result = await page.evaluate((large) => {
@@ -95,13 +98,17 @@ async function main() {
   });
   try {
     const modeOverride = process.env.VPM_REACT_MODE;
-    for (const mode of modeOverride ? [modeOverride] : ["production", "development"]) {
+    for (const mode of modeOverride
+      ? [modeOverride]
+      : ["production", "development"]) {
       const app = await scene(browser, "app", mode);
       for (const line of ["current", "vpm"])
         assert.deepEqual(await scene(browser, line, mode), app);
       console.log(
         mode,
-        "Chrome matched 60 icon states, refs, click and keyboard handling",
+        "Chrome matched",
+        names.length * app.length,
+        "icon states, refs, click and keyboard handling",
       );
     }
   } finally {

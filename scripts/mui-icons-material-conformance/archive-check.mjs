@@ -12,7 +12,14 @@ assert.equal(
 );
 const icons = await import("vmui-icons-material");
 const cjs = require("vmui-icons-material");
-assert.equal(Object.keys(icons).length, 30);
+const apple = (await import("vmui-icons-material/Apple")).default;
+assert.equal(icons.Apple, apple);
+const logo = renderToStaticMarkup(
+  createElement(apple, { "aria-hidden": true }),
+);
+assert.match(logo, /aria-hidden="true"/);
+assert.doesNotMatch(logo, /<title/);
+assert.equal(Object.keys(icons).length, 31);
 for (const [name, Icon] of Object.entries(icons)) {
   const spec = "vmui-icons-material/" + name;
   assert.equal(Icon, (await import(spec)).default);

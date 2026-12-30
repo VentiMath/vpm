@@ -1,6 +1,7 @@
-// Default imports in the application's 32 consumers.
+// Default imports in the application's 33 consumers.
 module.exports = [
   "AccountCircle",
+  "Apple",
   "ArrowBack",
   "ArrowForward",
   "AutoAwesome",

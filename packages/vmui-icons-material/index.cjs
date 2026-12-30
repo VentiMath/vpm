@@ -1,5 +1,6 @@
 "use strict";
 exports.AccountCircle = require("./AccountCircle.cjs").default;
+exports.Apple = require("./Apple.cjs").default;
 exports.ArrowBack = require("./ArrowBack.cjs").default;
 exports.ArrowForward = require("./ArrowForward.cjs").default;
 exports.AutoAwesome = require("./AutoAwesome.cjs").default;

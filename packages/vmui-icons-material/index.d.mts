@@ -1,6 +1,7 @@
 import type SvgIcon from "vmui-material/SvgIcon";
 export type SvgIconComponent = typeof SvgIcon;
 export declare const AccountCircle: SvgIconComponent;
+export declare const Apple: SvgIconComponent;
 export declare const ArrowBack: SvgIconComponent;
 export declare const ArrowForward: SvgIconComponent;
 export declare const AutoAwesome: SvgIconComponent;
