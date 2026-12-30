@@ -244,7 +244,8 @@ history, silent content loading, formatting, links and images.
 ## StarterKit, Heading and Horizontal Rule
 
 The original [StarterKit](../../packages/vtiptap-starter-kit) release combines ten VPM extensions
-with the shared Core, PM and six supporting Tiptap packages. The contract
+with the shared Core, PM and six supporting Tiptap packages. Revision 2
+replaces those six packages while keeping Core and PM shared. The contract
 compares order and independent switches. The browser exercises history,
 silent loading, nested lists, links, headings, dividers and hard breaks.
 
@@ -290,7 +291,7 @@ bun test packages/vtiptap-starter-kit/test/*.test.cjs
 node scripts/tiptap-marks-conformance/starter-kit-contract.cjs
 bun scripts/tiptap-marks-conformance/starter-kit-contract.cjs
 node scripts/tiptap-marks-conformance/starter-kit-browser.cjs
-node scripts/pack-app-release.cjs --family vtiptap-starter-kit --tag vtiptap-starter-kit-3.35.3 --ref vtiptap-starter-kit-3.35.3 --out "$out"
+node scripts/pack-app-release.cjs --family vtiptap-starter-kit --tag vtiptap-starter-kit-3.35.3-r2 --ref vtiptap-starter-kit-3.35.3-r2 --out "$out"
 node scripts/check-app-release.cjs "$out"
 node scripts/check-app-release.cjs "$out" --published
 ```
@@ -314,7 +315,7 @@ runs. Most of the work happens in the host schema, so the timings describe
 the full operations. They do not measure browser rendering.
 
 Use a fresh tag for a new release. The command above reproduces the
-first release from its original source.
+second revision from its tagged source.
 
 Before publication the Bun check installs the existing pins and local leaf
 archives, then extracts the exact kit archive. After publication the consumer

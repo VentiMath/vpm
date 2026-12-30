@@ -21,9 +21,9 @@ the editor host are outside this release.
 
 ## Tiptap StarterKit
 
-[vtiptap-starter-kit 3.35.3](https://github.com/VentiMath/vpm/releases/tag/vtiptap-starter-kit-3.35.3)
-includes Heading and Horizontal Rule. Replace the upstream StarterKit
-dependency with this [single pin](https://github.com/VentiMath/vpm/releases/download/vtiptap-starter-kit-3.35.3/consumer-package.json).
+[vtiptap-starter-kit 3.35.3 r2](https://github.com/VentiMath/vpm/releases/tag/vtiptap-starter-kit-3.35.3-r2)
+uses VPM packages for all 16 direct extension dependencies. To upgrade
+from the first kit, change only this [single pin](https://github.com/VentiMath/vpm/releases/download/vtiptap-starter-kit-3.35.3-r2/consumer-package.json).
 Keep Core, PM and the React bindings at 3.35.3. Change the import in the
 [registration example](../scripts/tiptap-marks-conformance/release-editor.mts).
 
@@ -32,10 +32,10 @@ import { StarterKit } from "vtiptap-starter-kit"
 ```
 
 Keep the previous 16 pins, disabled entries and custom extensions. The kit
-pins its two new extensions and reuses eight of the previous URLs.
+pins eight extensions from r2 and reuses eight of the previous URLs.
 No overrides or separate Heading and Horizontal Rule registrations are needed.
-Regenerate the lockfile and check the [SHA-256 sums](https://github.com/VentiMath/vpm/releases/download/vtiptap-starter-kit-3.35.3/SHA256SUMS).
-See [verification](../scripts/release-verification/2026-12-29-vtiptap-starter-kit.json)
+Regenerate the lockfile and check the [SHA-256 sums](https://github.com/VentiMath/vpm/releases/download/vtiptap-starter-kit-3.35.3-r2/SHA256SUMS).
+See [verification](../scripts/release-verification/2026-12-30-vtiptap-starter-kit-r2.json)
 for browser, lockfile and install results.
 
 ## Astryx design tools

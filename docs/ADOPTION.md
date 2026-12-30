@@ -7,6 +7,12 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## December 30 StarterKit revision 2
+
+The [r2 trial](../scripts/release-verification/2026-12-30-vtiptap-starter-kit-r2.json)
+replaced six upstream entries one for one. Main at `bb968f17` still uses the
+first kit. Revision 2 needs only a new URL and lockfile.
+
 ## December 29 Tiptap extensions
 
 VentiMath main adopted [16 VPM extensions](INSTALLATION.md#tiptap-extensions)

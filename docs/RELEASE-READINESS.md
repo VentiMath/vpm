@@ -1,16 +1,16 @@
 # Release readiness
 
 As of December 30, 2026 the workspace has **547 package folders**. GitHub has
-**42 release families** with 85 published revisions and archives for **185 distinct
-package folders**. The other 362 folders have no published archive. Each family
+**42 release families** with 86 published revisions and archives for **191 distinct
+package folders**. The other 356 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
 The [Tiptap 3.35.3 release](INSTALLATION.md#tiptap-extensions) includes
 16 extensions. [Public verification](../scripts/release-verification/2026-12-29-vtiptap.json)
 covers both package managers and the combined editor. The separate
-[StarterKit release](INSTALLATION.md#tiptap-starterkit) adds the kit, Heading
-and Horizontal Rule. The application supplies Core, React bindings and PM.
+[StarterKit release](INSTALLATION.md#tiptap-starterkit) now supplies nine archives, including
+the kit and its six remaining replacements for shared Tiptap packages. The application supplies Core, React bindings and PM.
 
 The [Astryx CLI release](INSTALLATION.md#astryx-design-tools) supports design
 lookups, four migrations used in the 0.1.2 upgrade, template writes and
@@ -244,15 +244,15 @@ entries blurred those boundaries.
 | `vtiptap-extension-code` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Uses exact backtick ranges for typing and paste on both editor versions. Keeps neighboring text intact and prevents other marks from formatting literal code. |
 | `vtiptap-extension-code-block` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Preserves whitespace and language through HTML and JSON. Invalid VS Code metadata falls back to regular paste. Outdenting a selection of spaces can remove the whole selection safely. |
 | `vtiptap-extension-blockquote` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Wraps selected blocks, preserves mixed formatting and lifts a later paragraph on Backspace without joining it to its neighbor. |
-| `vtiptap-extension-heading` | [Published 3.35.3](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | A single typing rule respects exactly the enabled heading levels. With levels 4, 1, 2 a single hash creates H1. Upstream turns it into H4. |
-| `vtiptap-extension-paragraph` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor text blocks, heading and code toggles, nested items, trailing paragraphs and alignment. |
-| `vtiptap-extension-hard-break` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor soft line breaks, continued marks, nested items and exiting code blocks. |
-| `vtiptap-extension-document` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor root structure, nested blocks, empty documents and silent replacement. |
-| `vtiptap-extension-text` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor inline text, Unicode, formatting boundaries, escaping and code whitespace. |
-| `vtiptap-extension-list` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor toolbar, numbered and bulleted lists, nested items and keyboard boundaries, alongside separate task extensions. |
-| `vtiptap-extensions` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor undo, redo, drop and gap cursors and opt-out for the custom trailing paragraph. |
-| `vtiptap-starter-kit` | [Published 3.35.3](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | Published kit includes ten VPM extensions. All sixteen dependencies in the workspace kit are VPM packages. Core and PM are host peers. |
-| `vtiptap-extension-horizontal-rule` | [Published 3.35.3](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | Keeps surrounding text when inserting a divider. Places the cursor in the following block and reuses an existing heading or paragraph. |
+| `vtiptap-extension-heading` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | A single typing rule respects exactly the enabled heading levels. With levels 4, 1, 2 a single hash creates H1. Upstream turns it into H4. |
+| `vtiptap-extension-paragraph` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor text blocks, heading and code toggles, nested items, trailing paragraphs and alignment. |
+| `vtiptap-extension-hard-break` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor soft line breaks, continued marks, nested items and exiting code blocks. |
+| `vtiptap-extension-document` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor root structure, nested blocks, empty documents and silent replacement. |
+| `vtiptap-extension-text` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor inline text, Unicode, formatting boundaries, escaping and code whitespace. |
+| `vtiptap-extension-list` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor toolbar, numbered and bulleted lists, nested items and keyboard boundaries, alongside separate task extensions. |
+| `vtiptap-extensions` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor undo, redo, drop and gap cursors and opt-out for the custom trailing paragraph. |
+| `vtiptap-starter-kit` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | All sixteen direct kit dependencies are VPM packages. Core and PM are host peers. |
+| `vtiptap-extension-horizontal-rule` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | Keeps surrounding text when inserting a divider. Places the cursor in the following block and reuses an existing heading or paragraph. |
 | `vtiptap-extension-underline` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor toolbar, keyboard and decorated paste. Disable the bundled copy with StarterKit 3. |
 | `vtiptap-extension-highlight` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Color selection, switching, removal, paste and HTML updates. Requires multicolor mode for the editor palette. |
 | `vtiptap-extension-subscript` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Simple editor subscript toolbar, shortcut and HTML round trips. The host supplies Tiptap core and its editor dependencies. |
