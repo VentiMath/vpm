@@ -1,0 +1,10 @@
+"use strict";
+const bind = require("./mark.cjs");
+const Code = bind(require("@tiptap/core"));
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Code = Code;
+exports.default = Code;
+exports.inputRegex = bind.inputRegex;
+exports.pasteRegex = bind.pasteRegex;
+exports.inputRegexMatch = bind.inputRegexMatch;
+exports.pasteRegexMatch = bind.pasteRegexMatch;

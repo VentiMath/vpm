@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "@tiptap/extension-code",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-29",
+    "npmIntegrity": "sha512-EHo7wJ0Jlzf/4pmBRtzB22F2cPshuzinZdIwPaezUq+em7JWLDjHewYH2tKg+nyph5QvrBLBrz1OjYt4SVMVjQ=="
+  },
+  "caller": {
+    "revision": "d7d3263527a3be8efbca3d1864f4fb6631d7eab8",
+    "version": "2.27.2",
+    "npmIntegrity": "sha512-7X9AgwqiIGXoZX7uvdHQsGsjILnN/JaEVtqfXZnPECzKGaWHeK/Ao4sYvIIIffsyZJA8k5DC7ny2/0sAgr2TuA==",
+    "scope": "SimpleEditor toolbar and saved code marks through StarterKit"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Tiptap inline code with exclusive formatting and prefix-preserving backtick input. Includes HTML and JSON. Excludes the separate Markdown document codec."
+  },
+  "changes": [
+    "Avoid the preceding character loss reproduced on 2.27.2. Report only the backtick span to both hosts, matching 3.35.3.",
+    "Skip ordinary typed text without scanning the entire paragraph."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extension-code",
+    "https://tiptap.dev/docs/editor/extensions/marks/code"
+  ]
+}

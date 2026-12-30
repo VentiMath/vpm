@@ -13,12 +13,13 @@ the host's ProseMirror package.
 - [Bold](../../packages/vtiptap-extension-bold) · [Measurements](../../packages/vtiptap-extension-bold/bench/results)
 - [Italic](../../packages/vtiptap-extension-italic) · [Measurements](../../packages/vtiptap-extension-italic/bench/results)
 - [Strike](../../packages/vtiptap-extension-strike) · [Measurements](../../packages/vtiptap-extension-strike/bench/results)
+- [Code](../../packages/vtiptap-extension-code) · [Measurements](../../packages/vtiptap-extension-code/bench/results)
 - [Underline](../../packages/vtiptap-extension-underline) · [Measurements](../../packages/vtiptap-extension-underline/bench/results)
 - [Highlight](../../packages/vtiptap-extension-highlight) · [Measurements](../../packages/vtiptap-extension-highlight/bench/results)
 - [Subscript](../../packages/vtiptap-extension-subscript) · [Measurements](../../packages/vtiptap-extension-subscript/bench/results)
 - [Superscript](../../packages/vtiptap-extension-superscript) · [Measurements](../../packages/vtiptap-extension-superscript/bench/results)
 
-The `app` fixture pins StarterKit 2.11.7, Bold, Italic, Strike and Core 2.27.2. The `current`
+The `app` fixture pins StarterKit 2.11.7, Bold, Italic, Strike, Code and Core 2.27.2. The `current`
 fixture pins 3.35.3 throughout. Each test compares the VPM extension with the
 corresponding upstream extension in the same editor. Upstream implementations
 are test inputs only. Subscript and Superscript share generated source.
@@ -33,7 +34,7 @@ suite=scripts/tiptap-marks-conformance
 for dir in "$suite" "$suite/app" "$suite/current"; do
   npm --prefix "$dir" ci --ignore-scripts --no-audit --no-fund
 done
-for mark in superscript subscript underline highlight bold italic strike; do
+for mark in superscript subscript underline highlight bold italic strike code; do
   package=packages/vtiptap-extension-$mark
   case "$mark" in
     superscript|subscript) node "$suite/generate.cjs" "$mark" ;;
@@ -44,9 +45,9 @@ for mark in superscript subscript underline highlight bold italic strike; do
   bun "$suite/contract.cjs" "$mark"
 done
 node "$suite/emphasis-browser.cjs" bold italic
-node "$suite/archives.cjs" superscript subscript underline highlight text-align link typography image task-item task-list bold italic strike
+node "$suite/archives.cjs" superscript subscript underline highlight text-align link typography image task-item task-list bold italic strike code
 node "$suite/browser.cjs" superscript subscript
-node "$suite/format-browser.cjs" underline highlight strike
+node "$suite/format-browser.cjs" underline highlight strike code
 node --test packages/vtiptap-extension-image/test/*.test.cjs
 bun test packages/vtiptap-extension-image/test/*.test.cjs
 node "$suite/image-contract.cjs"
@@ -162,6 +163,26 @@ underline and strikethrough decoration. The CSS keyword test also checks
 the intentional difference for partial and uppercase names.
 The benchmark includes decoration parsing, typed and pasted corrections,
 registration, serialization and a host selection transaction.
+
+The formatting comparison runs Underline, Highlight, Strike and Code
+together. Chrome matched 86 shared states per host. Eight additional
+checks on each host exercise a typed or pasted backtick span directly
+after a parenthesis, a letter, π or an emoji. The 2.27.2 control loses
+one UTF-16 code unit. VPM on both hosts and the 3.35.3 control preserve
+the prefix. The code contract compares 3,950 strings per module format
+with the current finder and expression outputs. The 2.27.2 mark did
+not export the function-based finders.
+
+The isolated React check also ran with all fourteen replacements,
+including Strike and Code inside StarterKit. HTML and JSON round trips,
+toolbar state and the code block guard matched on both hosts. This
+completed the inline mark buttons used by the example.
+
+Code benchmarks use the current function-based finders. The typing
+case advances through the characters of a sentence after a paragraph
+and counts matched content. A single unchanging input that never
+matched gave a near-zero reading on Bun and was discarded. Timings
+exclude the browser and React.
 
 The original four mark benchmarks use the current editor and include schema creation,
 serialization and a ProseMirror toggle on a selection. The last case

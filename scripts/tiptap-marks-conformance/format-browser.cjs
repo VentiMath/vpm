@@ -21,7 +21,10 @@ async function bundle(root, names, candidate, tier) {
   const disable = Object.fromEntries(
     names
       .filter(
-        (n) => n === "strike" || (n === "underline" && tier === "current"),
+        (n) =>
+          n === "code" ||
+          n === "strike" ||
+          (n === "underline" && tier === "current"),
       )
       .map((n) => [n, false]),
   );
@@ -275,6 +278,105 @@ async function checkStrike({ page, snap, reset, paste, pasteText, mod }) {
   assert.equal((await read()).html, guard.html);
 }
 
+async function checkCode(
+  { page, snap, reset, paste, pasteText, mod },
+  tier,
+  candidate,
+) {
+  const read = () => snap("code");
+  const marked = "<p><code>alpha</code> beta</p>";
+  await reset();
+  await page.click("#code");
+  await page.waitForFunction(() => editor.isFocused);
+  const code = await read();
+  assert.equal(code.html, marked);
+  assert.ok(code.active);
+  assert.equal(
+    await page.evaluate(
+      () =>
+        editor.isActive("code") ||
+        editor.isActive("codeBlock") ||
+        editor.isActive("imageUpload"),
+    ),
+    true,
+  );
+  await page.evaluate(() => editor.commands.undo());
+  assert.equal((await read()).active, false);
+  await page.evaluate(() => editor.commands.redo());
+  assert.equal((await read()).html, marked);
+  await page.keyboard.press(mod + "+e");
+  assert.equal((await read()).active, false);
+  await page.keyboard.press(mod + "+e");
+  assert.equal((await read()).html, marked);
+  await page.evaluate(() => editor.commands.unsetCode());
+  assert.equal((await read()).active, false);
+  await page.evaluate(() =>
+    editor
+      .chain()
+      .setUnderline()
+      .setStrike()
+      .setHighlight({ color: "red" })
+      .run(),
+  );
+  assert.equal((await read()).json.content[0].content[0].marks.length, 3);
+  await page.evaluate(() => editor.commands.setCode());
+  assert.equal((await read()).html, marked);
+  await page.click("#strike");
+  assert.equal((await read()).html, marked);
+  await reset();
+  await paste("<code>**</code> and <code>⌘+B</code> and <code>-&gt;</code>");
+  const saved = await read();
+  assert.deepEqual(
+    saved.json.content[0].content.filter((n) => n.marks).map((n) => n.text),
+    ["**", "⌘+B", "->"],
+  );
+  for (const key of ["json", "html"]) {
+    await page.evaluate(
+      (value) => editor.commands.setContent(value),
+      saved[key],
+    );
+    assert.deepEqual((await read()).json, saved.json);
+  }
+  await reset();
+  await page.keyboard.type("`alpha`");
+  assert.equal((await read()).html, marked);
+  await reset();
+  await pasteText("`one` and `two`");
+  assert.equal(
+    (await read()).html,
+    "<p><code>one</code> and <code>two</code> beta</p>",
+  );
+  await reset("<p><code>alpha</code></p>");
+  await page.evaluate(() => editor.chain().focus().setTextSelection(6).run());
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.type("x");
+  assert.ok((await read()).html.includes("</code> x"));
+  await reset("<pre><code>alpha beta</code></pre>");
+  const guard = await read();
+  assert.ok(guard.disabled);
+  await page.click("#code");
+  assert.equal((await read()).html, guard.html);
+  for (const prefix of ["(", "x", "π", "🙃"]) {
+    for (const mode of ["type", "paste"]) {
+      await reset();
+      if (mode === "paste") await pasteText(prefix + "`alpha`");
+      else {
+        await page.keyboard.insertText(prefix);
+        await page.keyboard.type("`alpha`");
+      }
+      const html = await page.evaluate(() => editor.getHTML());
+      // 2.27.2 consumes one UTF-16 unit before the delimiter. Keep this
+      // control explicit and require intact text for both VPM hosts and v3.
+      const kept = tier === "app" && !candidate ? prefix.slice(0, -1) : prefix;
+      assert.equal(
+        html,
+        "<p>" + kept + "<code>alpha</code> beta</p>",
+        mode + " after " + prefix,
+      );
+    }
+  }
+}
+
 async function observe(browser, root, names, candidate, tier) {
   const page = await browser.newPage();
   const rows = [],
@@ -369,6 +471,7 @@ async function observe(browser, root, names, candidate, tier) {
     await checkUnderline(api);
     if (names.includes("highlight")) await checkHighlight(api);
     if (names.includes("strike")) await checkStrike(api);
+    if (names.includes("code")) await checkCode(api, tier, candidate);
     await page.evaluate(() => editor.destroy());
     assert.deepEqual(issues, []);
     return rows;

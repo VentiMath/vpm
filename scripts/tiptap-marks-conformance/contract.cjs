@@ -18,7 +18,7 @@ function describe(load, mark, name) {
   };
   const configured = mark.configure(settings);
   // Disable the built-in mark so each name is registered only once.
-  const base = ["underline", "bold", "italic", "strike"].includes(name)
+  const base = ["underline", "bold", "italic", "strike", "code"].includes(name)
     ? kit.configure({ [name]: false })
     : kit;
   const schema = core.getSchema([base, configured]);
@@ -58,6 +58,12 @@ function describe(load, mark, name) {
     }
   } else if (name === "bold" || name === "italic") {
     results.push(styleCases(spec, name));
+  } else if (name === "code") {
+    assert.equal(spec.code, true);
+    assert.equal(spec.excludes, "_");
+    assert.equal(mark.config.exitable, true);
+    assert.equal(spec.toDOM(instance)[0], "code");
+    results.push(spec.parseDOM.map((r) => r.tag));
   } else if (name === "strike") {
     const rule = spec.parseDOM.find((r) => r.style === "text-decoration");
     assert.equal(rule.consuming, false);
@@ -202,6 +208,48 @@ function spans(mod, name) {
       }
   return out;
 }
+// v2 has only the legacy expressions. Compare offsets to the v3 finder
+// contract even when applying spans on a v2 editor.
+function compareCode(control, candidates) {
+  const parts = [
+    "",
+    " ",
+    "A",
+    "\n",
+    "\t",
+    "🙃",
+    "π",
+    "x y",
+    "`",
+    "``",
+    "`a`",
+    "`a",
+    "a`",
+    "```",
+    "(`π`)",
+    "` `",
+    " * ",
+  ];
+  const cases = new Set();
+  for (const a of parts)
+    for (const b of parts) for (const c of parts) cases.add(a + b + c);
+  function read(mod, value) {
+    const ending = value.match(mod.inputRegex);
+    return [
+      ending && [ending.index, ...ending],
+      Array.from(value.matchAll(mod.pasteRegex), (m) => [m.index, ...m]),
+      mod.inputRegexMatch(value),
+      mod.pasteRegexMatch(value),
+    ];
+  }
+  for (const value of cases) {
+    const expected = read(control, value);
+    for (const candidate of candidates)
+      assert.deepEqual(read(candidate, value), expected, JSON.stringify(value));
+  }
+  return cases.size;
+}
+
 async function main(name, tier, installed) {
   const ctx = stage(tier, [name], installed);
   try {
@@ -222,6 +270,14 @@ async function main(name, tier, installed) {
         delimiters(name, control, [target, esm]),
         "input and paste comparisons per module format",
       );
+    if (name === "code") {
+      const current = require("./current/node_modules/@tiptap/extension-code");
+      console.log(
+        tier,
+        compareCode(current, [target, esm]),
+        "code input and paste comparisons to v3 per module format",
+      );
+    }
     if (name === "highlight" || name === "strike") {
       const rules = spans(control, name);
       for (const module of [target, esm])

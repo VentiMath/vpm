@@ -494,6 +494,8 @@ jobs:
           node scripts/tiptap-marks-conformance/contract.cjs italic
           node --test packages/vtiptap-extension-strike/test/*.test.cjs
           node scripts/tiptap-marks-conformance/contract.cjs strike
+          node --test packages/vtiptap-extension-code/test/*.test.cjs
+          node scripts/tiptap-marks-conformance/contract.cjs code
           node scripts/tiptap-marks-conformance/emphasis-browser.cjs bold italic
           node --test packages/vtiptap-extension-text-align/test/*.test.cjs
           node scripts/tiptap-marks-conformance/text-align-contract.cjs
@@ -513,9 +515,9 @@ jobs:
           node --test packages/vtiptap-extension-task-list/test/*.test.cjs
           node scripts/tiptap-marks-conformance/task-list-contract.cjs
           node scripts/tiptap-marks-conformance/task-list-browser.cjs
-          node scripts/tiptap-marks-conformance/archives.cjs superscript subscript underline highlight text-align link typography image task-item task-list bold italic strike
+          node scripts/tiptap-marks-conformance/archives.cjs superscript subscript underline highlight text-align link typography image task-item task-list bold italic strike code
           node scripts/tiptap-marks-conformance/browser.cjs superscript subscript
-          node scripts/tiptap-marks-conformance/format-browser.cjs underline highlight strike
+          node scripts/tiptap-marks-conformance/format-browser.cjs underline highlight strike code
       - name: Vite path filters on node
         run: |
           npm --prefix scripts/vite-files-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3099,6 +3101,8 @@ jobs:
           bun scripts/tiptap-marks-conformance/contract.cjs italic
           bun test packages/vtiptap-extension-strike/test/*.test.cjs
           bun scripts/tiptap-marks-conformance/contract.cjs strike
+          bun test packages/vtiptap-extension-code/test/*.test.cjs
+          bun scripts/tiptap-marks-conformance/contract.cjs code
           bun test packages/vtiptap-extension-text-align/test/*.test.cjs
           bun scripts/tiptap-marks-conformance/text-align-contract.cjs
           bun test packages/vtiptap-extension-link/test/*.test.cjs
