@@ -209,3 +209,22 @@ control measurements and raw samples.
 The Subscript and Superscript recordings use the earlier fixture lock
 from [the original marks commit](https://github.com/VentiMath/vpm/tree/2aaf3ad2/scripts/tiptap-marks-conformance).
 Use that revision to verify their original source hashes.
+
+## Tiptap 3.35.3 release
+
+The release packs 16 independent extensions from one Git commit. The application
+provides Core, ProseMirror and StarterKit. Register each extension once as in
+[the combined editor](release-editor.mts). Keep any application customization of
+Link and trailing paragraphs. The `current` fixture supplies the upstream control.
+
+```sh
+node scripts/pack-app-release.cjs --family vtiptap-extensions --tag vtiptap-extensions-3.35.3 --ref HEAD --out "$out"
+node scripts/check-app-release.cjs "$out"
+node scripts/check-app-release.cjs "$out" --published
+```
+
+Use a new empty output directory. The last check, run after publication,
+compares every asset with the staged files. Both checks use clean and frozen
+npm and Bun installs with a shared 3.35.3 host, strict TypeScript, Node, Bun
+and Chrome. They exercise the 16 packages together, including nested tasks,
+history, silent content loading, formatting, links and images.

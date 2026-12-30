@@ -19,6 +19,7 @@ async function main(){
  const sums=new Map(fs.readFileSync(path.join(directory,'SHA256SUMS'),'utf8').trim().split('\n').map(line=>{const [sum,name]=line.split('  ');return[name,sum]}));
  assert.deepEqual([...sums.keys()].sort(),files.toSorted());
  for(const name of files)assert.equal(sha(fs.readFileSync(path.join(directory,name))),sums.get(name),name);
+ const tiptap=family==='vtiptap-extensions'?require('./tiptap-marks-conformance/release.cjs'):null;
  const base='https://github.com/VentiMath/vpm/releases/download/'+manifest.tag;
  for(const item of manifest.packages){
   assert.equal(item.url,base+'/'+item.asset);assert.equal(item.sha256,sums.get(item.asset));
@@ -29,7 +30,7 @@ async function main(){
   const dir=path.join(scratch,manager);fs.mkdirSync(dir);
   const local=Object.fromEntries(manifest.packages.map(p=>[p.name,'file:'+path.join(directory,p.asset)]));
   // A standalone leaf installs directly from its tarball with either manager.
-  const stagedBun=manager==='bun'&&!published&&!config.leaf;
+  const stagedBun=manager==='bun'&&!published&&!config.leaf&&!tiptap;
   const pins=published?consumer.dependencies:local;
   // Bun resolves nested tarball URLs even with local overrides. Install the
   // standalone helpers first and extract the remaining staged archives below.
@@ -38,11 +39,16 @@ async function main(){
   const dependencies=config.contract ? standalone??pins : config.leaf ? {...pins,
     ...(config.peers||config.react?{...config.peers,react:'19.3.1','react-dom':'19.3.1','@types/react':'19.2.2',csstype:'3.1.3'}:{}),...(family==='vperfect-scrollbar'?{react:'19.3.1','@types/react':'19.2.2'}:{})} :
     {...(stagedBun?{}:pins),react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0'};
+  if(config.host) Object.assign(dependencies,config.host);
   if(config.react && config.contract)Object.assign(dependencies,{react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0'});
-  fs.writeFileSync(dir+'/package.json',JSON.stringify({private:true,type:'module',dependencies,...(!published&&!stagedBun&&!config.leaf?{overrides:local}:{})}));
+  fs.writeFileSync(dir+'/package.json',JSON.stringify({private:true,type:'module',dependencies,...(!published&&!stagedBun&&!config.leaf&&!tiptap?{overrides:local}:{})}));
   run(manager,manager==='npm'?['install','--ignore-scripts','--no-audit','--no-fund']:['install','--ignore-scripts'],dir);
   const lock=path.join(dir,manager==='npm'?'package-lock.json':'bun.lock');
   const frozen=fs.readFileSync(lock);
+  if(tiptap){
+   tiptap.checkGraph(dir);
+   fs.rmSync(path.join(dir,'node_modules'),{recursive:true,force:true});
+  }
   const reactTests=family==='vtesting-library-react' ? require('./testing-library-conformance/release-react.cjs') : null;
   const buildTools=family==='vbabel-core'||family==='vvitejs-plugin-react';
   const terminal=family==='vwrap-ansi'||buildTools?require('./terminal-layout-conformance/release.cjs'):null;
@@ -67,6 +73,7 @@ async function main(){
    assert.equal(sha(fs.readFileSync(pkg+'/package.json')),item.packageJsonSHA256);
    for(const [file,hash] of Object.entries(item.sourceFiles))assert.equal(sha(fs.readFileSync(pkg+'/'+file)),hash,item.name+'/'+file);
   }
+  if(tiptap){tiptap.test(dir,manager,run);continue;}
   if(verifyGraph)verifyGraph(dir,manifest);
   if(terminal){
    if(buildTools){
