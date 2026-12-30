@@ -1,0 +1,107 @@
+{
+  "checkedOn": "2026-12-29",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.5.0",
+    "Tiptap 3.35.3",
+    "React 19.3.1"
+  ],
+  "appCommit": "3e570b48766d5a8efe719512d13e3733a9fbf3ea",
+  "publicAssets": "All 19 files matched the staged release bytes and GitHub SHA-256 digests.",
+  "verification": [
+    "Fresh and frozen npm and Bun installs from the 16 direct public URL pins shared Core and ProseMirror 3.35.3. Both passed strict TypeScript, ESM and CommonJS checks.",
+    "Both public installs matched 11 combined editor states in Chrome, including HTML and JSON, silent updates, undo and redo, nested tasks, a link and an image.",
+    "64 package tests passed on each runtime. Chrome matched 23 Code Block and 19 Blockquote states against 3.35.3. Additional checks cover malformed clipboard metadata and empty selections after outdent.",
+    "An isolated React check used the staged archives and the application editor configuration. The full saved example matched through HTML and JSON reloads, silent replacement, toolbar toggles and a task checkbox. Application adoption is separate."
+  ],
+  "releases": [
+    {
+      "tag": "vtiptap-extensions-3.35.3",
+      "sourceCommit": "3eb3d2113ffa37bbb8929181d8a9374a11b2e74f",
+      "package": "vtiptap-extension-bold",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vtiptap-extensions-3.35.3/vtiptap-extension-bold-3.35.3.tgz",
+      "archiveSha256": "ca8bdca09a98510fd61f356de35f6bc28d0cca45bb57a477514ab167cee8b14f",
+      "archives": 16,
+      "assets": 19,
+      "checksumsSha256": "bbb7d1ecbd625a4fae334bb109b04849c6576733703dfdac2fb49fff1d525967",
+      "helpers": [
+        {
+          "package": "vtiptap-extension-blockquote",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtiptap-extensions-3.35.3/vtiptap-extension-blockquote-3.35.3.tgz",
+          "archiveSha256": "9f836cfb745021e0b575f6b5797c36b851213da2fe51260b332a4ac3a932b34d"
+        },
+        {
+          "package": "vtiptap-extension-code",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtiptap-extensions-3.35.3/vtiptap-extension-code-3.35.3.tgz",
+          "archiveSha256": "e8bd6c933d4e25fce3ffe8a03821462402d58e345563bdd34f03ce2a00505cfd"
+        },
+        {
+          "package": "vtiptap-extension-code-block",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtiptap-extensions-3.35.3/vtiptap-extension-code-block-3.35.3.tgz",
+          "archiveSha256": "35796ef9d1d2d8c18d8361d6c7b84b613478c88b1e8a7cb622333782b86e0b4f"
+        },
+        {
+          "package": "vtiptap-extension-italic",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtiptap-extensions-3.35.3/vtiptap-extension-italic-3.35.3.tgz",
+          "archiveSha256": "ae69bb8f5aefd6b9078fe33203664e1b4c553d6cbce140f9c729ca5a11a1d1bc"
+        },
+        {
+          "package": "vtiptap-extension-strike",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtiptap-extensions-3.35.3/vtiptap-extension-strike-3.35.3.tgz",
+          "archiveSha256": "66384025a7ffc7fb18b850261c9e15b1b5ac55330b525a29ef852628f64b8838"
+        },
+        {
+          "package": "vtiptap-extension-text-align",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtiptap-extensions-3.35.3/vtiptap-extension-text-align-3.35.3.tgz",
+          "archiveSha256": "81f639826a4e1abc1d3555538fc009151537f5c442b4687be5a54b0a601315ec"
+        },
+        {
+          "package": "vtiptap-extension-underline",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtiptap-extensions-3.35.3/vtiptap-extension-underline-3.35.3.tgz",
+          "archiveSha256": "722671fe28b5fbe7c663bf1e96814f5595977c9fab17954cda1a6e3943827dc6"
+        },
+        {
+          "package": "vtiptap-extension-task-list",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtiptap-extensions-3.35.3/vtiptap-extension-task-list-3.35.3.tgz",
+          "archiveSha256": "71d312265901679e28a21db30173e45321463104a57b1a23d370632db2f5d9c9"
+        },
+        {
+          "package": "vtiptap-extension-task-item",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtiptap-extensions-3.35.3/vtiptap-extension-task-item-3.35.3.tgz",
+          "archiveSha256": "a78422841f883ca557837678c9f247e85d75ea05b4480a2581c827d76bb8b671"
+        },
+        {
+          "package": "vtiptap-extension-highlight",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtiptap-extensions-3.35.3/vtiptap-extension-highlight-3.35.3.tgz",
+          "archiveSha256": "d5a2c17524bda3c2444da09c7af9ec0f006150122fdf28e1bc12781aaa5a769c"
+        },
+        {
+          "package": "vtiptap-extension-image",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtiptap-extensions-3.35.3/vtiptap-extension-image-3.35.3.tgz",
+          "archiveSha256": "d31f0f3678f58554854ec7c282a246ff656339be8658d5547b5ced03034e3bdc"
+        },
+        {
+          "package": "vtiptap-extension-typography",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtiptap-extensions-3.35.3/vtiptap-extension-typography-3.35.3.tgz",
+          "archiveSha256": "6aefb95ac7533b66451d34324e00edc27abb0d81e902d8622eb3064a97df22d9"
+        },
+        {
+          "package": "vtiptap-extension-superscript",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtiptap-extensions-3.35.3/vtiptap-extension-superscript-3.35.3.tgz",
+          "archiveSha256": "2b54a20f24fe8c11900a84dc6e555159a14aa77265271bce29a48eb1f11d715a"
+        },
+        {
+          "package": "vtiptap-extension-subscript",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtiptap-extensions-3.35.3/vtiptap-extension-subscript-3.35.3.tgz",
+          "archiveSha256": "9a68426193faae2a014e553c2b374c1310027f4464938041adb512d439c6da4d"
+        },
+        {
+          "package": "vtiptap-extension-link",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtiptap-extensions-3.35.3/vtiptap-extension-link-3.35.3.tgz",
+          "archiveSha256": "5cf78d7391f854176064fc3f7fc2a6082e7aa87e69aeea0aa18a7984f8d6012d"
+        }
+      ]
+    }
+  ]
+}

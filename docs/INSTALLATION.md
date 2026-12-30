@@ -1,5 +1,24 @@
 # Installing VPM packages
 
+## Tiptap extensions
+
+[vtiptap-extensions 3.35.3](https://github.com/VentiMath/vpm/releases/tag/vtiptap-extensions-3.35.3)
+contains 16 editor extensions. Merge the [dependency pins](https://github.com/VentiMath/vpm/releases/download/vtiptap-extensions-3.35.3/consumer-package.json)
+under their VPM names and regenerate the lockfile. No overrides are needed.
+Keep one shared copy of Tiptap Core, ProseMirror, StarterKit and the React
+bindings at 3.35.3. Check the [SHA-256 sums](https://github.com/VentiMath/vpm/releases/download/vtiptap-extensions-3.35.3/SHA256SUMS).
+
+The [registration example](../scripts/tiptap-marks-conformance/release-editor.mts)
+shows every import. Disable StarterKit's Bold, Blockquote, Code, Code Block,
+Italic, Strike, Link and Underline before adding their replacements. Disable
+its trailing node if the application provides one. Keep the custom selection,
+upload and trailing node extensions. Extend Link from `vtiptap-extension-link`
+and import TaskItem and TaskList separately, enabling nested tasks.
+
+The [verified scope](../scripts/release-verification/2026-12-29-vtiptap.json)
+covers the HTML and JSON editor. Markdown document conversion and replacing
+the editor host are outside this release.
+
 ## Astryx design tools
 
 Use [vastryxdesign-cli 0.7.36](https://github.com/VentiMath/vpm/releases/tag/vastryxdesign-cli-0.7.36)

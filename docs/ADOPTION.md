@@ -7,6 +7,12 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## December 29 Tiptap extensions
+
+The SimpleEditor example uses Tiptap 3.35.3 at `3e570b48`. Its saved document
+and toolbar passed an isolated check with [16 VPM extensions](INSTALLATION.md#tiptap-extensions).
+That revision still imports the upstream packages. Application adoption is pending.
+
 ## December 21 VLX
 
 Site and Functions at `0016f83a` both pin VLX 0.3.8. [VLX 0.3.10](INSTALLATION.md#vlx-math-rendering)

@@ -1,10 +1,15 @@
 # Release readiness
 
 As of December 29, 2026 the workspace has **538 package folders**. GitHub has
-**40 release families** with 83 published revisions and archives for **166 distinct
-package folders**. The other 372 folders have no published archive. Each family
+**41 release families** with 84 published revisions and archives for **182 distinct
+package folders**. The other 356 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
+
+The [Tiptap 3.35.3 release](INSTALLATION.md#tiptap-extensions) includes
+16 extensions. [Public verification](../scripts/release-verification/2026-12-29-vtiptap.json)
+covers both package managers and the combined editor. The application still
+supplies Tiptap Core, React bindings, StarterKit and ProseMirror.
 
 The [Astryx CLI release](INSTALLATION.md#astryx-design-tools) supports design
 lookups, four migrations used in the 0.1.2 upgrade, template writes and
@@ -226,22 +231,22 @@ entries blurred those boundaries.
 | `vcsstype` | Unpublished. [Caller checks](../scripts/build-types-conformance#vcsstype) | React and Emotion CSS declarations. |
 | `vreact-types` | Unpublished. [Caller checks](../scripts/react-types-conformance#vreact-types) | React frontend declarations. |
 | `vreact-dom-types` | Unpublished. [Caller checks](../scripts/react-types-conformance#vreact-dom-types) | React DOM frontend declarations. |
-| `vtiptap-extension-text-align` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Aligns headings and paragraphs in one selection. Checks saved values against allowed alignment keywords before emitting a style, including on the 2.x host. |
-| `vtiptap-extension-link` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Keeps the SimpleEditor link popover, selection and paste behavior. Checks URL schemes when rendering saved marks and detects common web and email links without linkifyjs. |
-| `vtiptap-extension-typography` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Preserves all 22 editor typing rules. Prevents repeated scans inside long numbers when checking for multiplication. |
-| `vtiptap-extension-image` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Preserves uploaded image positions, filenames and the host schema on reload. Checks the data URL opt-in even for mixed case and leading whitespace. |
-| `vtiptap-extension-task-item` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Keeps the app’s checkbox indicator visible and puts its accessible name on the input. Refreshes that name when task text changes and excludes nested task labels. |
-| `vtiptap-extension-task-list` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Uses the host editor’s list command for the checklist toolbar, keyboard shortcut and saved list schema. No additional list runtime. |
-| `vtiptap-extension-bold` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Preserves nested formatting when an imported weight clears bold. Handles toolbar selections and double delimiters through one editor instance. |
-| `vtiptap-extension-italic` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Preserves bold spans when normal font style clears italics. Handles mixed toolbar selections and single delimiters in the same editor. |
-| `vtiptap-extension-strike` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Keeps underline and strikethrough together on paste. Matches complete CSS keywords so a variable name containing line-through alone cannot add the mark. |
-| `vtiptap-extension-code` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Uses exact backtick ranges for typing and paste on both editor versions. Keeps neighboring text intact and prevents other marks from formatting literal code. |
-| `vtiptap-extension-code-block` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Preserves whitespace and language through HTML and JSON. Invalid VS Code metadata falls back to regular paste. Outdenting a selection of spaces can remove the whole selection safely. |
-| `vtiptap-extension-blockquote` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Wraps selected blocks, preserves mixed formatting and lifts a later paragraph on Backspace without joining it to its neighbor. |
-| `vtiptap-extension-underline` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor toolbar, keyboard and decorated paste. Disable the bundled copy with StarterKit 3. |
-| `vtiptap-extension-highlight` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Color selection, switching, removal, paste and HTML updates. Requires multicolor mode for the editor palette. |
-| `vtiptap-extension-subscript` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Simple editor subscript toolbar, shortcut and HTML round trips. The host supplies Tiptap core and its editor dependencies. |
-| `vtiptap-extension-superscript` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Simple editor superscript toolbar, shortcut and HTML round trips. The host supplies Tiptap core and its editor dependencies. |
+| `vtiptap-extension-text-align` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Aligns headings and paragraphs in one selection. Checks saved values against allowed alignment keywords before emitting a style, including on the 2.x host. |
+| `vtiptap-extension-link` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Keeps the SimpleEditor link popover, selection and paste behavior. Checks URL schemes when rendering saved marks and detects common web and email links without linkifyjs. |
+| `vtiptap-extension-typography` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Preserves all 22 editor typing rules. Prevents repeated scans inside long numbers when checking for multiplication. |
+| `vtiptap-extension-image` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Preserves uploaded image positions, filenames and the host schema on reload. Checks the data URL opt-in even for mixed case and leading whitespace. |
+| `vtiptap-extension-task-item` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Keeps the app’s checkbox indicator visible and puts its accessible name on the input. Refreshes that name when task text changes and excludes nested task labels. |
+| `vtiptap-extension-task-list` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Uses the host editor’s list command for the checklist toolbar, keyboard shortcut and saved list schema. No additional list runtime. |
+| `vtiptap-extension-bold` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Preserves nested formatting when an imported weight clears bold. Handles toolbar selections and double delimiters through one editor instance. |
+| `vtiptap-extension-italic` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Preserves bold spans when normal font style clears italics. Handles mixed toolbar selections and single delimiters in the same editor. |
+| `vtiptap-extension-strike` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Keeps underline and strikethrough together on paste. Matches complete CSS keywords so a variable name containing line-through alone cannot add the mark. |
+| `vtiptap-extension-code` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Uses exact backtick ranges for typing and paste on both editor versions. Keeps neighboring text intact and prevents other marks from formatting literal code. |
+| `vtiptap-extension-code-block` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Preserves whitespace and language through HTML and JSON. Invalid VS Code metadata falls back to regular paste. Outdenting a selection of spaces can remove the whole selection safely. |
+| `vtiptap-extension-blockquote` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Wraps selected blocks, preserves mixed formatting and lifts a later paragraph on Backspace without joining it to its neighbor. |
+| `vtiptap-extension-underline` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor toolbar, keyboard and decorated paste. Disable the bundled copy with StarterKit 3. |
+| `vtiptap-extension-highlight` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Color selection, switching, removal, paste and HTML updates. Requires multicolor mode for the editor palette. |
+| `vtiptap-extension-subscript` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Simple editor subscript toolbar, shortcut and HTML round trips. The host supplies Tiptap core and its editor dependencies. |
+| `vtiptap-extension-superscript` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Simple editor superscript toolbar, shortcut and HTML round trips. The host supplies Tiptap core and its editor dependencies. |
 | `vtailwindcss-node` | Unpublished. [Build checks](../scripts/tailwind-build-conformance) | CSS layer imports, JS plugins, incremental builds and optimized maps. Requires Tailwind and Lightning CSS. Nested relative asset rebasing and TS plugin loading remain out of scope. |
 | `vtailwindcss-vite` | Unpublished. [Build checks](../scripts/tailwind-build-conformance) | Vite 8 app styles, production optimization and development updates. The Tailwind compiler, Lightning CSS and Oxide scanner remain external engines. |
 | `vmagic-string` | Unpublished. [Tailwind checks](../scripts/build-edits-conformance#tailwind-css-edits) | Literal media-query rewrites and source maps for the Tailwind optimizer. Other build tools can require a broader editing API. |
