@@ -3191,6 +3191,17 @@
         "vpicomatch": "4.0.7",
       },
     },
+    "packages/vtiptap-extension-blockquote": {
+      "name": "vtiptap-extension-blockquote",
+      "version": "3.35.3",
+      "devDependencies": {
+        "@tiptap/core": "3.35.3",
+        "@tiptap/pm": "3.35.3",
+      },
+      "peerDependencies": {
+        "@tiptap/core": "^3.35.3",
+      },
+    },
     "packages/vtiptap-extension-bold": {
       "name": "vtiptap-extension-bold",
       "version": "3.35.3",
@@ -4715,6 +4726,8 @@
     "vtiny-invariant": ["vtiny-invariant@workspace:packages/vtiny-invariant"],
 
     "vtinyglobby": ["vtinyglobby@workspace:packages/vtinyglobby"],
+
+    "vtiptap-extension-blockquote": ["vtiptap-extension-blockquote@workspace:packages/vtiptap-extension-blockquote"],
 
     "vtiptap-extension-bold": ["vtiptap-extension-bold@workspace:packages/vtiptap-extension-bold"],
 

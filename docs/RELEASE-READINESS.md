@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 29, 2026 the workspace has **537 package folders**. GitHub has
+As of December 29, 2026 the workspace has **538 package folders**. GitHub has
 **40 release families** with 83 published revisions and archives for **166 distinct
-package folders**. The other 371 folders have no published archive. Each family
+package folders**. The other 372 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -237,6 +237,7 @@ entries blurred those boundaries.
 | `vtiptap-extension-strike` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Keeps underline and strikethrough together on paste. Matches complete CSS keywords so a variable name containing line-through alone cannot add the mark. |
 | `vtiptap-extension-code` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Uses exact backtick ranges for typing and paste on both editor versions. Keeps neighboring text intact and prevents other marks from formatting literal code. |
 | `vtiptap-extension-code-block` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Preserves whitespace and language through HTML and JSON. Invalid VS Code metadata falls back to regular paste. Outdenting a selection of spaces can remove the whole selection safely. |
+| `vtiptap-extension-blockquote` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Wraps selected blocks, preserves mixed formatting and lifts a later paragraph on Backspace without joining it to its neighbor. |
 | `vtiptap-extension-underline` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor toolbar, keyboard and decorated paste. Disable the bundled copy with StarterKit 3. |
 | `vtiptap-extension-highlight` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Color selection, switching, removal, paste and HTML updates. Requires multicolor mode for the editor palette. |
 | `vtiptap-extension-subscript` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Simple editor subscript toolbar, shortcut and HTML round trips. The host supplies Tiptap core and its editor dependencies. |

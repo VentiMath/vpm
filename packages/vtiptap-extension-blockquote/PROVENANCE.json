@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "@tiptap/extension-blockquote",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-29",
+    "npmIntegrity": "sha512-qkdphFSgYENgiBF1o8YQ514b70v7Dj5DC7eZXInnkxORl76iKBc0Oz2/Hqj3JfLsAJR1dqwVRAwo/s5j6P26LA=="
+  },
+  "caller": {
+    "revision": "3e570b48766d5a8efe719512d13e3733a9fbf3ea",
+    "version": "3.35.3",
+    "npmIntegrity": "sha512-qkdphFSgYENgiBF1o8YQ514b70v7Dj5DC7eZXInnkxORl76iKBc0Oz2/Hqj3JfLsAJR1dqwVRAwo/s5j6P26LA==",
+    "scope": "SimpleEditor saved document and NodeButton with StarterKit"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Tiptap block quotations with structural wrapping, shortcut and input rules. HTML and JSON, excluding Markdown document conversion."
+  },
+  "changes": [
+    "Use the host schema and transform commands for wrapping and lifting. Preserve siblings on Backspace at a later quoted block."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extension-blockquote",
+    "https://tiptap.dev/docs/editor/extensions/nodes/blockquote"
+  ]
+}

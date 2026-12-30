@@ -518,7 +518,10 @@ jobs:
           node --test packages/vtiptap-extension-code-block/test/*.test.cjs
           node scripts/tiptap-marks-conformance/code-block-contract.cjs
           node scripts/tiptap-marks-conformance/code-block-browser.cjs
-          node scripts/tiptap-marks-conformance/archives.cjs code-block
+          node --test packages/vtiptap-extension-blockquote/test/*.test.cjs
+          node scripts/tiptap-marks-conformance/blockquote-contract.cjs
+          node scripts/tiptap-marks-conformance/blockquote-browser.cjs
+          node scripts/tiptap-marks-conformance/archives.cjs code-block blockquote
           node scripts/tiptap-marks-conformance/archives.cjs superscript subscript underline highlight text-align link typography image task-item task-list bold italic strike code
           node scripts/tiptap-marks-conformance/browser.cjs superscript subscript
           node scripts/tiptap-marks-conformance/format-browser.cjs underline highlight strike code
@@ -3121,6 +3124,8 @@ jobs:
           bun scripts/tiptap-marks-conformance/task-list-contract.cjs
           bun test packages/vtiptap-extension-code-block/test/*.test.cjs
           bun scripts/tiptap-marks-conformance/code-block-contract.cjs
+          bun test packages/vtiptap-extension-blockquote/test/*.test.cjs
+          bun scripts/tiptap-marks-conformance/blockquote-contract.cjs
       - name: Vite path filters on bun
         run: |
           npm --prefix scripts/vite-files-conformance ci --ignore-scripts --no-audit --no-fund
