@@ -18,7 +18,7 @@ const {
   UndoRedo,
   TrailingNode,
 } = require("@tiptap/extensions");
-const { HardBreak } = require("@tiptap/extension-hard-break");
+const { HardBreak } = require("vtiptap-extension-hard-break");
 const { Heading } = require("vtiptap-extension-heading");
 const { HorizontalRule } = require("vtiptap-extension-horizontal-rule");
 const { Italic } = require("vtiptap-extension-italic");

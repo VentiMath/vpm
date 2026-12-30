@@ -17,7 +17,7 @@ import {
   UndoRedo,
   TrailingNode,
 } from "@tiptap/extensions";
-import { HardBreak } from "@tiptap/extension-hard-break";
+import { HardBreak } from "vtiptap-extension-hard-break";
 import { Heading } from "vtiptap-extension-heading";
 import { HorizontalRule } from "vtiptap-extension-horizontal-rule";
 import { Italic } from "vtiptap-extension-italic";

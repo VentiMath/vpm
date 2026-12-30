@@ -255,6 +255,12 @@ node scripts/tiptap-marks-conformance/paragraph-contract.cjs
 bun scripts/tiptap-marks-conformance/paragraph-contract.cjs
 node scripts/tiptap-marks-conformance/paragraph-browser.cjs
 node scripts/tiptap-marks-conformance/archives.cjs paragraph
+node --test packages/vtiptap-extension-hard-break/test/*.test.cjs
+bun test packages/vtiptap-extension-hard-break/test/*.test.cjs
+node scripts/tiptap-marks-conformance/hard-break-contract.cjs
+bun scripts/tiptap-marks-conformance/hard-break-contract.cjs
+node scripts/tiptap-marks-conformance/hard-break-browser.cjs
+node scripts/tiptap-marks-conformance/archives.cjs hard-break
 node --test packages/vtiptap-starter-kit/test/*.test.cjs
 bun test packages/vtiptap-starter-kit/test/*.test.cjs
 node scripts/tiptap-marks-conformance/starter-kit-contract.cjs
@@ -265,7 +271,7 @@ node scripts/check-app-release.cjs "$out"
 node scripts/check-app-release.cjs "$out" --published
 ```
 
-The workspace kit replaces Paragraph. Its checks cover aligned blocks, nested lists, heading toggles and the default paragraph after a divider. Use a fresh tag for a new release. The command above reproduces the first release from its original source.
+The workspace kit replaces Paragraph and Hard Break. Its checks cover aligned blocks, nested lists, heading toggles, the default paragraph after a divider and typed breaks with and without active marks. Use a fresh tag for a new release. The command above reproduces the first release from its original source.
 
 Before publication the Bun check installs the existing pins and local leaf
 archives, then extracts the exact kit archive. After publication the consumer

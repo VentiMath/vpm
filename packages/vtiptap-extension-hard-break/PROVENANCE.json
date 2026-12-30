@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "@tiptap/extension-hard-break",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-30",
+    "npmIntegrity": "sha512-P/v1e305qLrpDjMlT+p3SiapSfC4Kf9cdvytga+du5IE6QNNu1BvpYCjoPzn2+a/nbOIsGMGWLRA9ccTw1FKLQ=="
+  },
+  "caller": {
+    "revision": "fd76d9d0dfa7c5ed57ef8443270b534a6f41c07e",
+    "version": "3.35.3",
+    "npmIntegrity": "sha512-P/v1e305qLrpDjMlT+p3SiapSfC4Kf9cdvytga+du5IE6QNNu1BvpYCjoPzn2+a/nbOIsGMGWLRA9ccTw1FKLQ==",
+    "scope": "SimpleEditor soft line breaks, continued marks, nested items and exiting code blocks"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Tiptap inline line breaks for formatted paragraphs, lists and code exits. HTML, JSON and keyboard commands. Excludes Markdown conversion."
+  },
+  "changes": [
+    "Insert an unmarked break and restore only marks the host permits across splits.",
+    "Keep code exits and inline breaks separate, including the keyboard shortcuts."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extension-hard-break",
+    "https://tiptap.dev/docs/editor/extensions/nodes/hardbreak"
+  ]
+}
