@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "@tiptap/extension-horizontal-rule",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-29",
+    "npmIntegrity": "sha512-UVbduWvA3tqhu/fQqHrfEG8VrC9YxhKXj5tZjHM/hxhL2kCNEajP3l25KW5BL80Tb3JK5wf+83Jtv9zWGo2BjA=="
+  },
+  "caller": {
+    "revision": "efc0397dbf52bcaa4f287703e7c2f1312ac944c8",
+    "version": "3.35.3",
+    "npmIntegrity": "sha512-UVbduWvA3tqhu/fQqHrfEG8VrC9YxhKXj5tZjHM/hxhL2kCNEajP3l25KW5BL80Tb3JK5wf+83Jtv9zWGo2BjA==",
+    "scope": "SimpleEditor saved divider before an aligned heading and typing rules alongside Typography"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Tiptap dividers with typed separators and selection-aware document insertion. HTML and JSON, excluding Markdown document conversion."
+  },
+  "changes": [
+    "Fit the divider to the selection and place the cursor using the resulting document, including inside a quote or list.",
+    "Keep existing content after the divider and supply a text block only when it needs one."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extension-horizontal-rule",
+    "https://tiptap.dev/docs/editor/extensions/nodes/horizontalrule"
+  ]
+}
