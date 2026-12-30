@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "@tiptap/extension-heading",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-29",
+    "npmIntegrity": "sha512-Uxnnt2k0yDU+n7t7Ir9ph3qqFmEIAskJTwNc4e4iB3RjxRMuv+Jcc304YIZW8LXXT68v78VA9uq94qKK1QpEAw=="
+  },
+  "caller": {
+    "revision": "3e570b48766d5a8efe719512d13e3733a9fbf3ea",
+    "version": "3.35.3",
+    "npmIntegrity": "sha512-Uxnnt2k0yDU+n7t7Ir9ph3qqFmEIAskJTwNc4e4iB3RjxRMuv+Jcc304YIZW8LXXT68v78VA9uq94qKK1QpEAw==",
+    "scope": "SimpleEditor heading menu, keyboard shortcuts, aligned headings and saved document"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Tiptap heading levels for formatting menus, keyboard shortcuts and exact hash input. HTML and JSON, excluding Markdown document conversion."
+  },
+  "changes": [
+    "Use one exact heading rule so reordering or skipping levels cannot change the requested level.",
+    "Check every nonempty subset of levels 1 through 6."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extension-heading",
+    "https://tiptap.dev/docs/editor/extensions/nodes/heading"
+  ]
+}

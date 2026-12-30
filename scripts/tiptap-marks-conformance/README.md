@@ -16,12 +16,13 @@ the host's ProseMirror package.
 - [Code](../../packages/vtiptap-extension-code) · [Measurements](../../packages/vtiptap-extension-code/bench/results)
 - [Code Block](../../packages/vtiptap-extension-code-block) · [Measurements](../../packages/vtiptap-extension-code-block/bench/results)
 - [Blockquote](../../packages/vtiptap-extension-blockquote) · [Measurements](../../packages/vtiptap-extension-blockquote/bench/results)
+- [Heading](../../packages/vtiptap-extension-heading) · [Measurements](../../packages/vtiptap-extension-heading/bench/results)
 - [Underline](../../packages/vtiptap-extension-underline) · [Measurements](../../packages/vtiptap-extension-underline/bench/results)
 - [Highlight](../../packages/vtiptap-extension-highlight) · [Measurements](../../packages/vtiptap-extension-highlight/bench/results)
 - [Subscript](../../packages/vtiptap-extension-subscript) · [Measurements](../../packages/vtiptap-extension-subscript/bench/results)
 - [Superscript](../../packages/vtiptap-extension-superscript) · [Measurements](../../packages/vtiptap-extension-superscript/bench/results)
 
-The application now uses Tiptap 3.35.3. Code Block and Blockquote target this version. Code Block uses the host ProseMirror state package.
+The application now uses Tiptap 3.35.3. Heading, Code Block and Blockquote target this version. Code Block uses the host ProseMirror state package.
 The historical `app` fixture pins StarterKit 2.11.7, Bold, Italic, Strike, Code and Core 2.27.2. The `current`
 fixture pins 3.35.3 throughout. Each test compares the VPM extension with the
 corresponding upstream extension in the same editor. Upstream implementations
@@ -48,7 +49,7 @@ for mark in superscript subscript underline highlight bold italic strike code; d
   bun "$suite/contract.cjs" "$mark"
 done
 node "$suite/emphasis-browser.cjs" bold italic
-node "$suite/archives.cjs" code-block blockquote
+node "$suite/archives.cjs" code-block blockquote heading
 node "$suite/archives.cjs" superscript subscript underline highlight text-align link typography image task-item task-list bold italic strike code
 node "$suite/browser.cjs" superscript subscript
 node "$suite/format-browser.cjs" underline highlight strike code
@@ -77,6 +78,11 @@ bun test packages/vtiptap-extension-blockquote/test/*.test.cjs
 node "$suite/blockquote-contract.cjs"
 bun "$suite/blockquote-contract.cjs"
 node "$suite/blockquote-browser.cjs"
+node --test packages/vtiptap-extension-heading/test/*.test.cjs
+bun test packages/vtiptap-extension-heading/test/*.test.cjs
+node "$suite/heading-contract.cjs"
+bun "$suite/heading-contract.cjs"
+node "$suite/heading-browser.cjs"
 node --test packages/vtiptap-extension-typography/test/*.test.cjs
 bun test packages/vtiptap-extension-typography/test/*.test.cjs
 node "$suite/typography-contract.cjs"

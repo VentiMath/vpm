@@ -12,12 +12,14 @@ const names = process.argv.slice(2);
 assert.ok(
   names.length &&
     names.every((n) =>
-      /^(?:(?:sub|super)script|underline|highlight|text-align|link|typography|image|task-item|task-list|bold|italic|strike|code|code-block|blockquote)$/.test(
+      /^(?:(?:sub|super)script|underline|highlight|text-align|link|typography|image|task-item|task-list|bold|italic|strike|code|code-block|blockquote|heading)$/.test(
         n,
       ),
     ),
 );
-const tiers = names.some((n) => ["code-block", "blockquote"].includes(n))
+const tiers = names.some((n) =>
+  ["code-block", "blockquote", "heading"].includes(n),
+)
   ? ["current"]
   : ["app", "current"];
 function run(cmd, args, cwd = work) {
