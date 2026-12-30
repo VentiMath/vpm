@@ -2,6 +2,7 @@
 const assert = require("node:assert/strict");
 const { stage, pkg, original, tag, title } = require("./host.cjs");
 
+const { styleCases, delimiters } = require("./emphasis-contract.cjs");
 function describe(load, mark, name) {
   const core = load("@tiptap/core");
   const kit = load("@tiptap/starter-kit").default;
@@ -16,8 +17,10 @@ function describe(load, mark, name) {
     },
   };
   const configured = mark.configure(settings);
-  // StarterKit 3 registers its own Underline. Never compare two marks sharing a name.
-  const base = name === "underline" ? kit.configure({ underline: false }) : kit;
+  // Disable the built-in mark so each name is registered only once.
+  const base = ["underline", "bold"].includes(name)
+    ? kit.configure({ [name]: false })
+    : kit;
   const schema = core.getSchema([base, configured]);
   const type = schema.marks[name],
     instance = type.create(),
@@ -53,6 +56,8 @@ function describe(load, mark, name) {
         colored.toJSON(),
       );
     }
+  } else if (name === "bold") {
+    results.push(styleCases(spec, name));
   } else if (name === "underline") {
     const rule = spec.parseDOM.find((r) => r.style === "text-decoration");
     results.push(rule.consuming);
@@ -192,6 +197,13 @@ async function main(name, tier, installed) {
     const expected = describe(ctx.load, control.default, name);
     for (const ext of [target.default, esm.default])
       assert.deepEqual(describe(ctx.load, ext, name), expected);
+    if (name === "bold")
+      console.log(
+        tier,
+        name,
+        delimiters(name, control, [target, esm]),
+        "input and paste comparisons per module format",
+      );
     if (name === "highlight") {
       const rules = spans(control);
       for (const module of [target, esm])

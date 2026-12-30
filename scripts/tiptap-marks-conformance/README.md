@@ -10,12 +10,13 @@ the host's ProseMirror package.
 - [Image](../../packages/vtiptap-extension-image) · [Measurements](../../packages/vtiptap-extension-image/bench/results)
 - [Task Item](../../packages/vtiptap-extension-task-item) · [Measurements](../../packages/vtiptap-extension-task-item/bench/results)
 - [Task List](../../packages/vtiptap-extension-task-list) · [Measurements](../../packages/vtiptap-extension-task-list/bench/results)
+- [Bold](../../packages/vtiptap-extension-bold) · [Measurements](../../packages/vtiptap-extension-bold/bench/results)
 - [Underline](../../packages/vtiptap-extension-underline) · [Measurements](../../packages/vtiptap-extension-underline/bench/results)
 - [Highlight](../../packages/vtiptap-extension-highlight) · [Measurements](../../packages/vtiptap-extension-highlight/bench/results)
 - [Subscript](../../packages/vtiptap-extension-subscript) · [Measurements](../../packages/vtiptap-extension-subscript/bench/results)
 - [Superscript](../../packages/vtiptap-extension-superscript) · [Measurements](../../packages/vtiptap-extension-superscript/bench/results)
 
-The `app` fixture pins extensions 2.11.7 and core 2.27.2. The `current`
+The `app` fixture pins StarterKit 2.11.7, Bold and Core 2.27.2. The `current`
 fixture pins 3.35.3 throughout. Each test compares the VPM extension with the
 corresponding upstream extension in the same editor. Upstream implementations
 are test inputs only. Subscript and Superscript share generated source.
@@ -30,7 +31,7 @@ suite=scripts/tiptap-marks-conformance
 for dir in "$suite" "$suite/app" "$suite/current"; do
   npm --prefix "$dir" ci --ignore-scripts --no-audit --no-fund
 done
-for mark in superscript subscript underline highlight; do
+for mark in superscript subscript underline highlight bold; do
   package=packages/vtiptap-extension-$mark
   case "$mark" in
     superscript|subscript) node "$suite/generate.cjs" "$mark" ;;
@@ -40,7 +41,8 @@ for mark in superscript subscript underline highlight; do
   node "$suite/contract.cjs" "$mark"
   bun "$suite/contract.cjs" "$mark"
 done
-node "$suite/archives.cjs" superscript subscript underline highlight text-align link typography image task-item task-list
+node "$suite/emphasis-browser.cjs" bold
+node "$suite/archives.cjs" superscript subscript underline highlight text-align link typography image task-item task-list bold
 node "$suite/browser.cjs" superscript subscript
 node "$suite/format-browser.cjs" underline highlight
 node --test packages/vtiptap-extension-image/test/*.test.cjs
@@ -132,6 +134,13 @@ command, selection, nesting, keyboard shortcut, clipboard and persistence.
 Each checklist benchmark replaces just one extension. The wrapping case
 routes the named command to a ProseMirror transaction on the same three
 selected paragraphs. It excludes DOM updates and toolbar rendering.
+
+Bold is supplied through StarterKit. The browser check disables that
+registration before adding the subject to each editor. For the standalone
+package, keep `emphasis.cjs` in sync with the file in this directory.
+The contract checks the bytes and compares both module formats on typing
+and paste cases. The benchmark covers schema setup, serialization,
+typed and pasted delimiter scans and the host selection transaction.
 
 The original four mark benchmarks use the current editor and include schema creation,
 serialization and a ProseMirror toggle on a selection. The last case

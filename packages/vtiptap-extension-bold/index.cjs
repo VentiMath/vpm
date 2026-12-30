@@ -1,0 +1,10 @@
+"use strict";
+const bind = require("./mark.cjs");
+const Bold = bind(require("@tiptap/core"));
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Bold = Bold;
+exports.default = Bold;
+exports.starInputRegex = bind.starInputRegex;
+exports.starPasteRegex = bind.starPasteRegex;
+exports.underscoreInputRegex = bind.underscoreInputRegex;
+exports.underscorePasteRegex = bind.underscorePasteRegex;

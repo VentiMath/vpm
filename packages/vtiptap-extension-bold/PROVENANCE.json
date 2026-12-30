@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "@tiptap/extension-bold",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-29",
+    "npmIntegrity": "sha512-462Ltz2x7UarED5Zr+mKc4oa4Jk6UrPsPdjvv0RrnhGwvIc76cLULMojZFfuagPXeIGjAGV5boRWmeSVNr1ggA=="
+  },
+  "caller": {
+    "revision": "d7d3263527a3be8efbca3d1864f4fb6631d7eab8",
+    "version": "2.27.2",
+    "npmIntegrity": "sha512-bR7J5IwjCGQ0s3CIxyMvOCnMFMzIvsc5OVZKscTN5UkXzFsaY6muUAIqtKxayBUucjtUskm5qZowJITCeCb1/A==",
+    "scope": "SimpleEditor via StarterKit, MarkButton and saved bold spans"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Tiptap bold formatting for StarterKit, toolbar commands, shortcuts and clipboard input. Includes HTML and JSON. Excludes the separate Markdown document codec."
+  },
+  "changes": [
+    "Share the delimiter and command logic across standalone marks while keeping the editor as the only peer.",
+    "Keep normal-weight content distinct from bold text and preserve inner marks on a weight reset."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extension-bold",
+    "https://tiptap.dev/docs/editor/extensions/marks/bold"
+  ]
+}
