@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "@tiptap/extension-strike",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-29",
+    "npmIntegrity": "sha512-w+sAF+0DKTTYpigcSysjCeZ6/aw6RLexIybp9NUJg/hKugOU5Xb05ZpeUyFCWl1OkZICsqkTPPnL/kTmNtKhnA=="
+  },
+  "caller": {
+    "revision": "d7d3263527a3be8efbca3d1864f4fb6631d7eab8",
+    "version": "2.27.2",
+    "npmIntegrity": "sha512-HHIjhafLhS2lHgfAsCwC1okqMsQzR4/mkGDm4M583Yftyjri1TNA7lzhzXWRFWiiMfJxKtdjHjUAQaHuteRTZw==",
+    "scope": "SimpleEditor toolbar and saved strike marks through StarterKit"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Tiptap strikethrough for toolbar actions, pasted decorations and tilde input. Includes HTML and JSON. Excludes the separate Markdown document codec."
+  },
+  "changes": [
+    "Match whole line-through tokens and allow the underline parser to read the same decoration."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extension-strike",
+    "https://tiptap.dev/docs/editor/extensions/marks/strike"
+  ]
+}

@@ -12,12 +12,13 @@ the host's ProseMirror package.
 - [Task List](../../packages/vtiptap-extension-task-list) · [Measurements](../../packages/vtiptap-extension-task-list/bench/results)
 - [Bold](../../packages/vtiptap-extension-bold) · [Measurements](../../packages/vtiptap-extension-bold/bench/results)
 - [Italic](../../packages/vtiptap-extension-italic) · [Measurements](../../packages/vtiptap-extension-italic/bench/results)
+- [Strike](../../packages/vtiptap-extension-strike) · [Measurements](../../packages/vtiptap-extension-strike/bench/results)
 - [Underline](../../packages/vtiptap-extension-underline) · [Measurements](../../packages/vtiptap-extension-underline/bench/results)
 - [Highlight](../../packages/vtiptap-extension-highlight) · [Measurements](../../packages/vtiptap-extension-highlight/bench/results)
 - [Subscript](../../packages/vtiptap-extension-subscript) · [Measurements](../../packages/vtiptap-extension-subscript/bench/results)
 - [Superscript](../../packages/vtiptap-extension-superscript) · [Measurements](../../packages/vtiptap-extension-superscript/bench/results)
 
-The `app` fixture pins StarterKit 2.11.7, Bold, Italic and Core 2.27.2. The `current`
+The `app` fixture pins StarterKit 2.11.7, Bold, Italic, Strike and Core 2.27.2. The `current`
 fixture pins 3.35.3 throughout. Each test compares the VPM extension with the
 corresponding upstream extension in the same editor. Upstream implementations
 are test inputs only. Subscript and Superscript share generated source.
@@ -32,7 +33,7 @@ suite=scripts/tiptap-marks-conformance
 for dir in "$suite" "$suite/app" "$suite/current"; do
   npm --prefix "$dir" ci --ignore-scripts --no-audit --no-fund
 done
-for mark in superscript subscript underline highlight bold italic; do
+for mark in superscript subscript underline highlight bold italic strike; do
   package=packages/vtiptap-extension-$mark
   case "$mark" in
     superscript|subscript) node "$suite/generate.cjs" "$mark" ;;
@@ -43,9 +44,9 @@ for mark in superscript subscript underline highlight bold italic; do
   bun "$suite/contract.cjs" "$mark"
 done
 node "$suite/emphasis-browser.cjs" bold italic
-node "$suite/archives.cjs" superscript subscript underline highlight text-align link typography image task-item task-list bold italic
+node "$suite/archives.cjs" superscript subscript underline highlight text-align link typography image task-item task-list bold italic strike
 node "$suite/browser.cjs" superscript subscript
-node "$suite/format-browser.cjs" underline highlight
+node "$suite/format-browser.cjs" underline highlight strike
 node --test packages/vtiptap-extension-image/test/*.test.cjs
 bun test packages/vtiptap-extension-image/test/*.test.cjs
 node "$suite/image-contract.cjs"
@@ -154,6 +155,13 @@ configuration disabled StarterKit's Link, Underline and TrailingNode
 because the application already registers them. This was an isolated
 editor check. It did not migrate the application or exercise the rest
 of the page.
+
+Strike checks include the host shortcut, toolbar, saved JSON and HTML,
+legacy tags, typed and pasted tilde pairs, and both orders of a combined
+underline and strikethrough decoration. The CSS keyword test also checks
+the intentional difference for partial and uppercase names.
+The benchmark includes decoration parsing, typed and pasted corrections,
+registration, serialization and a host selection transaction.
 
 The original four mark benchmarks use the current editor and include schema creation,
 serialization and a ProseMirror toggle on a selection. The last case

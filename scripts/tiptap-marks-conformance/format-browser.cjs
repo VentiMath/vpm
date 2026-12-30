@@ -18,12 +18,19 @@ async function bundle(root, names, candidate, tier) {
   const extensions = names.map((n) =>
     n === "highlight" ? "Highlight.configure({multicolor:true})" : title(n),
   );
+  const disable = Object.fromEntries(
+    names
+      .filter(
+        (n) => n === "strike" || (n === "underline" && tier === "current"),
+      )
+      .map((n) => [n, false]),
+  );
   const contents =
     imports +
     `
     import {Editor} from "@tiptap/core";
     import StarterKit from "@tiptap/starter-kit";
-    const kit=${tier === "current" ? "StarterKit.configure({underline:false})" : "StarterKit"};
+    const kit=StarterKit.configure(${JSON.stringify(disable)});
     const editor=window.editor=new Editor({
       element:document.querySelector('main'),
       extensions:[kit,${extensions.join(",")}],
@@ -37,11 +44,13 @@ async function bundle(root, names, candidate, tier) {
         else chain.toggleMark("highlight",{color}).run();
       }
     }
-    const underline = document.querySelector('#underline');
-    underline.onclick=()=>{
-      if(!editor.isActive("codeBlock") && editor.can().toggleMark("underline"))
-        editor.chain().focus().toggleMark("underline").run()
-    };
+    for (const button of document.querySelectorAll("[data-mark]")) {
+      const mark=button.id
+      button.onclick=()=>{
+        if(!editor.isActive("codeBlock") && editor.can().toggleMark(mark))
+          editor.chain().focus().toggleMark(mark).run()
+      }
+    }
   `;
   const out = await build({
     stdin: { contents, resolveDir: root },
@@ -208,6 +217,64 @@ async function checkHighlight({ page, snap, reset, paste, mod }) {
     "<p><mark>one</mark> and <mark>two</mark> beta</p>",
   );
 }
+async function checkStrike({ page, snap, reset, paste, pasteText, mod }) {
+  const read = () => snap("strike");
+  await reset();
+  await page.click("#strike");
+  await page.waitForFunction(() => editor.isFocused);
+  const struck = await read();
+  assert.ok(struck.active);
+  assert.equal(struck.html, "<p><s>alpha</s> beta</p>");
+  await page.evaluate(() => editor.commands.undo());
+  assert.equal((await read()).active, false);
+  await page.evaluate(() => editor.commands.redo());
+  assert.equal((await read()).html, struck.html);
+  await page.keyboard.press(mod + "+Shift+s");
+  assert.equal((await read()).active, false);
+  await page.keyboard.press(mod + "+Shift+s");
+  assert.equal((await read()).html, struck.html);
+  await page.evaluate(() => editor.commands.unsetStrike());
+  assert.equal((await read()).active, false);
+  await page.evaluate(() => editor.commands.setStrike());
+  assert.equal((await read()).html, struck.html);
+  for (const tag of ["s", "del", "strike"]) {
+    await reset();
+    await paste("<" + tag + ">alpha</" + tag + ">");
+    assert.equal((await read()).html, struck.html);
+  }
+  for (const css of ["line-through underline", "underline line-through"]) {
+    await reset();
+    await paste('<span style="text-decoration:' + css + '">alpha</span>');
+    const both = await read();
+    assert.deepEqual(
+      both.json.content[0].content[0].marks.map((m) => m.type).sort(),
+      ["strike", "underline"],
+    );
+    for (const form of ["html", "json"]) {
+      await page.evaluate(
+        (value) => editor.commands.setContent(value),
+        both[form],
+      );
+      assert.deepEqual((await read()).json, both.json);
+    }
+    await page.evaluate(() =>
+      editor.chain().setTextSelection({ from: 1, to: 6 }).toggleStrike().run(),
+    );
+    assert.equal((await read()).html, "<p><u>alpha</u> beta</p>");
+  }
+  await reset();
+  await page.keyboard.type("~~alpha~~");
+  assert.equal((await read()).html, struck.html);
+  await reset();
+  await pasteText("~~one~~ and ~~two~~");
+  assert.equal((await read()).html, "<p><s>one</s> and <s>two</s> beta</p>");
+  await reset("<pre><code>alpha beta</code></pre>");
+  const guard = await read();
+  assert.ok(guard.disabled);
+  await page.click("#strike");
+  assert.equal((await read()).html, guard.html);
+}
+
 async function observe(browser, root, names, candidate, tier) {
   const page = await browser.newPage();
   const rows = [],
@@ -235,7 +302,14 @@ async function observe(browser, root, names, candidate, tier) {
           .join("")
       : "";
     await page.setContent(
-      '<main></main><button id="underline">Underline</button>' + palette,
+      "<main></main>" +
+        names
+          .filter((n) => n !== "highlight")
+          .map(
+            (n) => '<button data-mark id="' + n + '">' + title(n) + "</button>",
+          )
+          .join("") +
+        palette,
     );
     await page.addScriptTag({
       content: await bundle(root, names, candidate, tier),
@@ -279,9 +353,22 @@ async function observe(browser, root, names, candidate, tier) {
       rows.push(row);
       return row;
     }
-    const api = { page, snap, reset, paste, mod };
+    const pasteText = (text) =>
+      page.evaluate((value) => {
+        const data = new DataTransfer();
+        data.setData("text/plain", value);
+        editor.view.dom.dispatchEvent(
+          new ClipboardEvent("paste", {
+            clipboardData: data,
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+      }, text);
+    const api = { page, snap, reset, paste, pasteText, mod };
     await checkUnderline(api);
     if (names.includes("highlight")) await checkHighlight(api);
+    if (names.includes("strike")) await checkStrike(api);
     await page.evaluate(() => editor.destroy());
     assert.deepEqual(issues, []);
     return rows;

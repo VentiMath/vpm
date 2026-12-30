@@ -18,7 +18,7 @@ function describe(load, mark, name) {
   };
   const configured = mark.configure(settings);
   // Disable the built-in mark so each name is registered only once.
-  const base = ["underline", "bold", "italic"].includes(name)
+  const base = ["underline", "bold", "italic", "strike"].includes(name)
     ? kit.configure({ [name]: false })
     : kit;
   const schema = core.getSchema([base, configured]);
@@ -58,6 +58,23 @@ function describe(load, mark, name) {
     }
   } else if (name === "bold" || name === "italic") {
     results.push(styleCases(spec, name));
+  } else if (name === "strike") {
+    const rule = spec.parseDOM.find((r) => r.style === "text-decoration");
+    assert.equal(rule.consuming, false);
+    assert.equal(spec.toDOM(instance)[0], "s");
+    results.push(spec.parseDOM.map((r) => r.tag || r.style));
+    for (const value of [
+      "line-through",
+      "underline",
+      "underline line-through",
+      "line-through underline",
+      "solid line-through red",
+      "none",
+      "overline",
+      "inherit",
+      "",
+    ])
+      results.push(rule.getAttrs(value));
   } else if (name === "underline") {
     const rule = spec.parseDOM.find((r) => r.style === "text-decoration");
     results.push(rule.consuming);
@@ -153,7 +170,7 @@ function describe(load, mark, name) {
   }
   return results;
 }
-function spans(mod) {
+function spans(mod, name) {
   const pieces = [
     "",
     "==",
@@ -175,7 +192,8 @@ function spans(mod) {
   for (const a of pieces)
     for (const b of pieces)
       for (const c of pieces) {
-        const text = a + b + c;
+        const text =
+          name === "strike" ? (a + b + c).replaceAll("=", "~") : a + b + c;
         const match = text.match(mod.inputRegex);
         out.push([
           match && [match.index, ...match],
@@ -204,14 +222,14 @@ async function main(name, tier, installed) {
         delimiters(name, control, [target, esm]),
         "input and paste comparisons per module format",
       );
-    if (name === "highlight") {
-      const rules = spans(control);
+    if (name === "highlight" || name === "strike") {
+      const rules = spans(control, name);
       for (const module of [target, esm])
-        assert.deepEqual(spans(module), rules);
+        assert.deepEqual(spans(module, name), rules);
       console.log(
         tier,
         rules.length,
-        "highlight input and paste comparisons per module format",
+        name + " input and paste comparisons per module format",
       );
     }
     console.log(
