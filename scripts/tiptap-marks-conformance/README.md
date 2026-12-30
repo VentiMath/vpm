@@ -1,13 +1,14 @@
 # Tiptap editor extensions
 
 The editor uses toolbar actions, typing rules and an image upload placeholder. The editor owns the document, history and
-selection. VPM supplies the extension and takes Tiptap core as a peer. Link also uses
+selection. VPM supplies the extension and takes Tiptap core as a peer. Task Item uses the host ProseMirror model types. Link uses
 the host's ProseMirror package.
 
 - [Text Align](../../packages/vtiptap-extension-text-align) · [Measurements](../../packages/vtiptap-extension-text-align/bench/results)
 - [Link](../../packages/vtiptap-extension-link) · [Measurements](../../packages/vtiptap-extension-link/bench/results)
 - [Typography](../../packages/vtiptap-extension-typography) · [Measurements](../../packages/vtiptap-extension-typography/bench/results)
 - [Image](../../packages/vtiptap-extension-image) · [Measurements](../../packages/vtiptap-extension-image/bench/results)
+- [Task Item](../../packages/vtiptap-extension-task-item) · [Measurements](../../packages/vtiptap-extension-task-item/bench/results)
 - [Underline](../../packages/vtiptap-extension-underline) · [Measurements](../../packages/vtiptap-extension-underline/bench/results)
 - [Highlight](../../packages/vtiptap-extension-highlight) · [Measurements](../../packages/vtiptap-extension-highlight/bench/results)
 - [Subscript](../../packages/vtiptap-extension-subscript) · [Measurements](../../packages/vtiptap-extension-subscript/bench/results)
@@ -38,7 +39,7 @@ for mark in superscript subscript underline highlight; do
   node "$suite/contract.cjs" "$mark"
   bun "$suite/contract.cjs" "$mark"
 done
-node "$suite/archives.cjs" superscript subscript underline highlight text-align link typography image
+node "$suite/archives.cjs" superscript subscript underline highlight text-align link typography image task-item
 node "$suite/browser.cjs" superscript subscript
 node "$suite/format-browser.cjs" underline highlight
 node --test packages/vtiptap-extension-image/test/*.test.cjs
@@ -46,6 +47,11 @@ bun test packages/vtiptap-extension-image/test/*.test.cjs
 node "$suite/image-contract.cjs"
 bun "$suite/image-contract.cjs"
 node "$suite/image-browser.cjs"
+node --test packages/vtiptap-extension-task-item/test/*.test.cjs
+bun test packages/vtiptap-extension-task-item/test/*.test.cjs
+node "$suite/task-item-contract.cjs"
+bun "$suite/task-item-contract.cjs"
+node "$suite/task-item-browser.cjs"
 node --test packages/vtiptap-extension-typography/test/*.test.cjs
 bun test packages/vtiptap-extension-typography/test/*.test.cjs
 node "$suite/typography-contract.cjs"
@@ -83,6 +89,8 @@ extensions. A synthetic file with a Unicode name produced the same image,
 saved HTML and document JSON as the original extensions. The comparison
 also covered reloading that HTML and typing a product, arrow and fraction.
 This check does not exercise remote file storage.
+
+Task Item checks use the upstream list on both hosts. Chrome compares checkbox changes, undo, redo, nesting, splitting, shorthand and read-only callbacks. Additional assertions check live accessible names and the checkbox indicator.
 
 The contract runs ESM and CommonJS against both schemas, including cursor
 positions, ranged selections and renamed marks. The archive checks install

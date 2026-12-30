@@ -3247,6 +3247,18 @@
         "@tiptap/core": "^2.27.2 || ^3.35.3",
       },
     },
+    "packages/vtiptap-extension-task-item": {
+      "name": "vtiptap-extension-task-item",
+      "version": "3.35.3",
+      "devDependencies": {
+        "@tiptap/core": "3.35.3",
+        "@tiptap/pm": "3.35.3",
+      },
+      "peerDependencies": {
+        "@tiptap/core": "^2.27.2 || ^3.35.3",
+        "@tiptap/pm": "^2.11.7 || ^3.35.3",
+      },
+    },
     "packages/vtiptap-extension-text-align": {
       "name": "vtiptap-extension-text-align",
       "version": "3.35.3",
@@ -4646,6 +4658,8 @@
     "vtiptap-extension-subscript": ["vtiptap-extension-subscript@workspace:packages/vtiptap-extension-subscript"],
 
     "vtiptap-extension-superscript": ["vtiptap-extension-superscript@workspace:packages/vtiptap-extension-superscript"],
+
+    "vtiptap-extension-task-item": ["vtiptap-extension-task-item@workspace:packages/vtiptap-extension-task-item"],
 
     "vtiptap-extension-text-align": ["vtiptap-extension-text-align@workspace:packages/vtiptap-extension-text-align"],
 

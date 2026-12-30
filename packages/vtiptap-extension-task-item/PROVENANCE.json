@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "@tiptap/extension-task-item",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-29",
+    "npmIntegrity": "sha512-LxS1ZHQKyiAM3k2QXWKhMbN+qwfYLZ3HTfqXwhp2In7EmohFuRNNrce/+VcndJaGLCwAPQzLs4yX3PwN40EMrg=="
+  },
+  "caller": {
+    "revision": "42e1c134c9d242182ea38b8890039cd612556a9d",
+    "version": "2.11.7",
+    "npmIntegrity": "sha512-m+UyE85nnqhQ4epLMYqdwaQj6DoqGGUNE0gyJOtJB1qhBi7GM7yPEDoiX82ByaQetWjoZIduRuQSRfgkD0MEeA==",
+    "scope": "SimpleEditor nested checkboxes and list styling"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "HTML and JSON task items, checkbox views, typing shortcuts, splitting, nesting and outdenting."
+  },
+  "changes": [
+    "Keep a visible checkbox indicator span and a live accessible name on both hosts.",
+    "Read the current position and attributes for each edit. Detach event listeners on destruction."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extension-task-item",
+    "https://tiptap.dev/docs/editor/extensions/nodes/taskitem"
+  ]
+}

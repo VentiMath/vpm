@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 29, 2026 the workspace has **530 package folders**. GitHub has
+As of December 29, 2026 the workspace has **531 package folders**. GitHub has
 **40 release families** with 83 published revisions and archives for **166 distinct
-package folders**. The other 364 folders have no published archive. Each family
+package folders**. The other 365 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -230,6 +230,7 @@ entries blurred those boundaries.
 | `vtiptap-extension-link` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Keeps the SimpleEditor link popover, selection and paste behavior. Checks URL schemes when rendering saved marks and detects common web and email links without linkifyjs. |
 | `vtiptap-extension-typography` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Preserves all 22 editor typing rules. Prevents repeated scans inside long numbers when checking for multiplication. |
 | `vtiptap-extension-image` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Preserves uploaded image positions, filenames and the host schema on reload. Checks the data URL opt-in even for mixed case and leading whitespace. |
+| `vtiptap-extension-task-item` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Keeps the app’s checkbox indicator visible and puts its accessible name on the input. Refreshes that name when task text changes and excludes nested task labels. |
 | `vtiptap-extension-underline` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor toolbar, keyboard and decorated paste. Disable the bundled copy with StarterKit 3. |
 | `vtiptap-extension-highlight` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Color selection, switching, removal, paste and HTML updates. Requires multicolor mode for the editor palette. |
 | `vtiptap-extension-subscript` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Simple editor subscript toolbar, shortcut and HTML round trips. The host supplies Tiptap core and its editor dependencies. |

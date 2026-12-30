@@ -12,7 +12,7 @@ const names = process.argv.slice(2);
 assert.ok(
   names.length &&
     names.every((n) =>
-      /^(?:(?:sub|super)script|underline|highlight|text-align|link|typography|image)$/.test(
+      /^(?:(?:sub|super)script|underline|highlight|text-align|link|typography|image|task-item)$/.test(
         n,
       ),
     ),
@@ -50,7 +50,9 @@ try {
     );
     assert.deepEqual(
       Object.keys(meta.peerDependencies),
-      name === "link" ? ["@tiptap/core", "@tiptap/pm"] : ["@tiptap/core"],
+      ["task-item", "link"].includes(name)
+        ? ["@tiptap/core", "@tiptap/pm"]
+        : ["@tiptap/core"],
     );
     assert.deepEqual(meta.dependencies || {}, {});
     packages[pkg(name)] = "file:../" + archive.filename;
@@ -78,7 +80,7 @@ try {
           ...(!npm
             ? {
                 "@tiptap/core": "link:../editor/core",
-                ...(names.includes("link")
+                ...(names.includes("link") || names.includes("task-item")
                   ? { "@tiptap/pm": "link:../editor/pm" }
                   : {}),
               }
@@ -140,9 +142,11 @@ try {
             for (const runtime of ["node", "bun"])
               run(
                 runtime,
-                ["text-align", "link", "typography", "image"].includes(name)
-                  ? [__dirname + "/" + name + "-contract.cjs", tier]
-                  : [__dirname + "/contract.cjs", name, tier],
+                ["subscript", "superscript", "highlight", "underline"].includes(
+                  name,
+                )
+                  ? [__dirname + "/contract.cjs", name, tier]
+                  : [__dirname + "/" + name + "-contract.cjs", tier],
                 dir,
               );
           try {
