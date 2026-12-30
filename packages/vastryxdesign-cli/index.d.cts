@@ -60,3 +60,21 @@ export function query(
   args?: readonly string[],
   options?: Options,
 ): Result;
+export interface ExecuteOptions extends Options {
+  skeleton?: boolean;
+  overwrite?: boolean;
+  list?: boolean;
+  from?: string;
+  apply?: boolean;
+  codemod?: string;
+  skipCodemod?: string | readonly string[];
+  path?: string;
+  name?: string;
+  out?: string;
+  check?: boolean;
+}
+export function execute(
+  command: Command | "upgrade",
+  args?: readonly string[],
+  options?: ExecuteOptions,
+): Result;

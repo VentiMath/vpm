@@ -19,58 +19,69 @@ const median = (xs) => {
 };
 const round = (x) => Number(x.toFixed(2));
 const results = [];
-for (const args of [
-  ["component", "Button"],
-  ["docs", "tokens"],
-  ["template", "dashboard", "--skeleton"],
-]) {
-  let expected;
-  function launch(bin) {
-    const start = performance.now();
-    const out = execFileSync(process.execPath, [bin, "--json", ...args], {
-      cwd,
-      timeout: 30000,
-      encoding: "utf8",
-    });
-    const elapsed = performance.now() - start;
-    const { type, data } = JSON.parse(out);
-    expected ??= { type, data };
-    assert.deepEqual({ type, data }, expected);
-    return elapsed;
+const { fixture, commands, measureOutput } = require(
+  path.join(cwd, "project.cjs"),
+);
+const project = fixture();
+try {
+  for (const args of [
+    ["component", "Button"],
+    ["docs", "tokens"],
+    ["template", "dashboard", "--skeleton"],
+    ...commands,
+  ]) {
+    let expected;
+    function launch(bin) {
+      project.reset();
+      const start = performance.now();
+      const out = execFileSync(process.execPath, [bin, "--json", ...args], {
+        cwd: project.cwd,
+        timeout: 30000,
+        encoding: "utf8",
+      });
+      const elapsed = performance.now() - start;
+      const sample = measureOutput(project, JSON.parse(out));
+      expected ??= sample;
+      assert.deepEqual(sample, expected);
+      return elapsed;
+    }
+    launch(reference);
+    launch(candidate);
+    const pairs = [];
+    for (let i = 0; i < 12; i++) {
+      const control = i % 3 === 1,
+        first = i % 2 === 0;
+      const second = control ? reference : candidate;
+      const a = launch(first ? reference : second),
+        b = launch(first ? second : reference);
+      pairs.push({
+        control,
+        referenceFirst: first,
+        referenceMs: first ? a : b,
+        secondMs: first ? b : a,
+      });
+    }
+    const cases = pairs.filter((x) => !x.control);
+    const delta = (x) => 100 * (x.secondMs / x.referenceMs - 1);
+    const control = Math.max(
+      ...pairs.filter((x) => x.control).map((x) => Math.abs(delta(x))),
+    );
+    const row = {
+      command: args.join(" "),
+      referenceMs: round(median(cases.map((x) => x.referenceMs))),
+      vpmMs: round(median(cases.map((x) => x.secondMs))),
+      pairedChangePct: round(median(cases.map(delta))),
+      maxControlPct: round(control),
+      clearGain: cases.every((x) => delta(x) < -Math.max(control, 2)),
+    };
+    console.log(row);
+    results.push({ ...row, pairs });
   }
-  launch(reference);
-  launch(candidate);
-  const pairs = [];
-  for (let i = 0; i < 12; i++) {
-    const control = i % 3 === 1,
-      first = i % 2 === 0;
-    const second = control ? reference : candidate;
-    const a = launch(first ? reference : second),
-      b = launch(first ? second : reference);
-    pairs.push({
-      control,
-      referenceFirst: first,
-      referenceMs: first ? a : b,
-      secondMs: first ? b : a,
-    });
-  }
-  const cases = pairs.filter((x) => !x.control);
-  const delta = (x) => 100 * (x.secondMs / x.referenceMs - 1);
-  const control = Math.max(
-    ...pairs.filter((x) => x.control).map((x) => Math.abs(delta(x))),
-  );
-  const row = {
-    command: args.join(" "),
-    referenceMs: round(median(cases.map((x) => x.referenceMs))),
-    vpmMs: round(median(cases.map((x) => x.secondMs))),
-    pairedChangePct: round(median(cases.map(delta))),
-    maxControlPct: round(control),
-    clearGain: cases.every((x) => delta(x) < -Math.max(control, 2)),
-  };
-  console.log(row);
-  results.push({ ...row, pairs });
+} finally {
+  project.cleanup();
 }
 const files = [
+  "../../scripts/astryx-cli-conformance/project.cjs",
   ...require("../package.json").files.filter((f) => /\.br$|\.cjs$/.test(f)),
   "package.json",
   "bench/compare.cjs",

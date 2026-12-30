@@ -309,7 +309,7 @@ function lookup(command, args = [], options = {}) {
       return kit(args.join(" ").trim());
     case "theme":
       if (args.length)
-        fail("Theme writes are unsupported. Use vastryxdesign-cli docs theme.");
+        fail("query is read-only. Use execute for theme generation.");
       return lookup("docs", ["theme"]);
     case "doctor":
       return doctor(args, options.cwd || process.cwd());
@@ -321,4 +321,38 @@ function lookup(command, args = [], options = {}) {
 function query(command, args, options) {
   return structuredClone(lookup(command, args, options));
 }
-module.exports = { query, version };
+// Keep the lookup API side-effect free. Only execute can request project writes.
+function execute(command, args = [], options = {}) {
+  if (options.list && args.length) fail("--list takes no names");
+  if (command === "upgrade") {
+    if (args.length) fail("upgrade takes named options only");
+    const data = require("./upgrade.cjs").upgrade(options);
+    return response(options.list ? "upgrade.list" : "upgrade.run", data, core);
+  }
+  if (command === "template") {
+    if (
+      args.length > 2 ||
+      (options.skeleton && args.length !== 1) ||
+      (options.overwrite && args.length !== 2)
+    )
+      fail("Use template <name> [destination] or template <name> --skeleton");
+    if (!args.length || options.skeleton) return query(command, args, options);
+    lookup(command, [args[0]], options);
+    const recipe = exact(load("recipes"), args[0], "template");
+    if (args.length === 1)
+      return response("template.show", structuredClone(recipe), core);
+    return response(
+      "template.copy",
+      structuredClone(
+        require("./template.cjs").write(recipe, args[1], options),
+      ),
+      core,
+    );
+  }
+  if (command === "theme" && args.length) {
+    const [type, data] = require("./theme.cjs").run(args, options);
+    return response(type, data, core);
+  }
+  return query(command, args, options);
+}
+module.exports = { query, execute, version };

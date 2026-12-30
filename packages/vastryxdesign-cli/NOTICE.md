@@ -1,9 +1,12 @@
-# Astryx documentation
+# Astryx documentation and examples
 
-The five Brotli files hold JSON reference data derived from the English documentation,
-examples and skeleton descriptions in @astryxdesign/core and @astryxdesign/cli 0.7.36.
-The upstream authors own this material. The command implementation, ranking,
-local project checks and presentation are independent VentiMath work.
+The six Brotli files contain data derived from the English documentation,
+examples and layout descriptions in @astryxdesign/core and @astryxdesign/cli
+0.7.36. The recipes.br file includes 809 TSX examples returned by the public
+template command. Their source notices belong to Meta Platforms, Inc. and
+affiliates. Preserve this license when redistributing those examples.
+The CLI implementation, migration rules and theme compiler are independent
+VentiMath work.
 
 MIT License
 

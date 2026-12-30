@@ -112,7 +112,7 @@ assert.equal(
 );
 for (const cmd of [
   ["upgrade", "--apply"],
-  ["template", "table", "out.tsx"],
+  ["template", "table", "out.tsx", "--skeleton"],
   ["component", "missing"],
   ["docs", "__proto__"],
 ]) {
@@ -141,3 +141,4 @@ console.log(
   paired.length,
   "reference calls, all 1139 records, guard suggestions, read-only failures and CLI flags pass",
 );
+require("./writes.cjs")({ root, api, bin, reference });

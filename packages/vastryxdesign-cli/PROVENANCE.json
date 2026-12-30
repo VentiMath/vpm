@@ -8,18 +8,18 @@
   },
   "caller": {
     "revision": "9f247037d1849d53a02f5b4dd45f2c33566aaea3",
-    "scope": "VentiMath UI authoring and the design guard's build, color and token lookups. Read-only workflow."
+    "scope": "UI authoring, design guard, migrations that affect the application from 0.1.2 to 0.7.36, TSX templates and the Neutral theme."
   },
   "implementation": {
     "kind": "independent implementation",
     "replacementStatus": "complete for documented application scope",
-    "targetScope": "Offline English design reference, ranked page and component suggestions, template outlines and static project inspection. No migration, install, theme generation or template file writes."
+    "targetScope": "Offline lookup, import checks, four project migration rules, page and block writes and declarative theme generation using the installed Astryx theme API."
   },
   "data": {
     "license": "MIT",
     "notice": "NOTICE.md",
     "generator": "scripts/astryx-cli-conformance/catalog.cjs",
-    "source": "English documentation and non-executable layout outlines from the public 0.7.36 JSON commands. No upstream CLI code or template source shipped.",
+    "source": "English guides, outlines and 809 licensed TSX examples from the public 0.7.36 JSON commands. The command implementation is independent.",
     "coreIntegrity": "sha512-RSQ+g/ZzFyLSkEUfo1NL3iRdkrSlHfwGGmyIqfOMQmMcc4njVmWiqHzRzvOk6vd/ikjOxdO8hPySgU0MPwNaaA==",
     "sha256": {
       "components": "e34ad97985bacb9857847959b270ec78ace20aca4545ae6b682ad9c039d6526f",
@@ -27,12 +27,16 @@
       "topics": "4a200ebeeaaa51c0fbdae0a1a48dac9e20d51e3e2aa7c92b408a419a90588dd6",
       "catalog": "608f6f81de0ee9da69d150fcbbc6ac93cd991b4614b3f1fe5de37ee2f22a7442",
       "layouts": "a04691c66459371fb19a69eaaccd134683f77f821f3df5cd1dacd67005eaeb50"
-    }
+    },
+    "templatesSha256": "bb3063e3d6f1b9907b2194ec86d664ce3582265d2e64bb57169e31e8209be891",
+    "templateGenerator": "scripts/astryx-cli-conformance/recipes.cjs"
   },
   "changes": [
     "Read reference data without project imports, network access or npm runtime dependencies.",
     "Identify public re-exports when checking component import paths.",
-    "Surface a missing project theme and version discrepancies without running project scripts."
+    "Surface a missing project theme and version discrepancies without running project scripts.",
+    "Plan source edits by imported component binding and refuse the batch on ambiguous changes.",
+    "Stage project writes and check generated Neutral theme artifacts without importing the theme source."
   ],
   "references": [
     "https://github.com/meta/astryx",

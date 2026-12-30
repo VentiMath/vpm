@@ -51,6 +51,47 @@ module.exports = function format({ type, data: d }) {
     case "component.detail.props":
     case "hook.detail":
       return detail(d);
+    case "template.show":
+      return d.source;
+    case "template.copy":
+      lines = [d.outputDir + "/" + d.fileName, ...d.notes];
+      break;
+    case "upgrade.list":
+      lines = d.map((x) => x.version + "  " + x.name + "  " + x.title);
+      break;
+    case "upgrade.run":
+      lines = [
+        (d.applied ? "Applied" : "Preview") +
+          "  " +
+          d.from +
+          " → " +
+          d.to +
+          "  " +
+          d.filesChanged +
+          " files",
+        d.scope,
+        ...d.changes.map((x) => x.file + "  " + x.rules.join(", ")),
+        ...d.declinedCandidates.map(
+          (x) => "Review " + x.file + "#" + x.line + "  " + x.reason,
+        ),
+      ];
+      break;
+    case "theme.build":
+      lines = [d]
+        .flat()
+        .flatMap((x) => [
+          (x.checked ? "Checked " : "Built ") + x.name,
+          ...Object.values(x.outputs),
+          ...x.warnings.map((w) => w.message || String(w)),
+        ]);
+      break;
+    case "theme.template":
+      return (d.written ? "Created " : "Kept existing ") + d.path;
+    case "theme.list":
+      lines = d.map((x) => x.slug + (x.default ? " (default)" : ""));
+      break;
+    case "theme.app":
+      return (d.written ? "Created " : "Using ") + d.modulePath;
     case "template.list":
       lines = d.map((x) => "[" + x.type + "] " + x.id + "   " + x.name);
       break;

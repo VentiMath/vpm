@@ -6,11 +6,13 @@ package folders**. The other 362 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
-The [Astryx CLI candidate](../packages/vastryxdesign-cli) covers the read-only
-authoring workflow. Its four archives include the CLI, command routing, parser
-and schema validation. Before replacing the upstream installation, retain a
-separate path for project upgrades, template writes and theme generation.
-The candidate has no public URL yet.
+The [Astryx CLI candidate](../packages/vastryxdesign-cli) supports design
+lookups, four migrations used in the 0.1.2 upgrade, template writes and
+declarative Neutral theme builds. Its four archives include the executable,
+command routing, parser and schema validation. The project supplies Astryx
+Core and Neutral for theme generation. Keep upstream available for other
+migrations, project setup and integrations. [Verification](../scripts/astryx-cli-conformance)
+covers local installs. The candidate has no public URL yet.
 
 The December 16 releases address eight reported problems in VLX, Material,
 Material React Table, translations and Scrumboard drag handling. The
