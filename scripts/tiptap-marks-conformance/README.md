@@ -1,9 +1,10 @@
-# Tiptap editor marks
+# Tiptap editor extensions
 
 The editor example uses a toolbar that checks the selection, focuses the
 editor and toggles a mark. The editor owns the document, history and
 selection. VPM supplies the extension and takes Tiptap core as a peer.
 
+- [Text Align](../../packages/vtiptap-extension-text-align) · [Measurements](../../packages/vtiptap-extension-text-align/bench/results)
 - [Underline](../../packages/vtiptap-extension-underline) · [Measurements](../../packages/vtiptap-extension-underline/bench/results)
 - [Highlight](../../packages/vtiptap-extension-highlight) · [Measurements](../../packages/vtiptap-extension-highlight/bench/results)
 - [Subscript](../../packages/vtiptap-extension-subscript) · [Measurements](../../packages/vtiptap-extension-subscript/bench/results)
@@ -34,10 +35,17 @@ for mark in superscript subscript underline highlight; do
   node "$suite/contract.cjs" "$mark"
   bun "$suite/contract.cjs" "$mark"
 done
-node "$suite/archives.cjs" superscript subscript underline highlight
+node "$suite/archives.cjs" superscript subscript underline highlight text-align
 node "$suite/browser.cjs" superscript subscript
 node "$suite/format-browser.cjs" underline highlight
+node --test packages/vtiptap-extension-text-align/test/*.test.cjs
+bun test packages/vtiptap-extension-text-align/test/*.test.cjs
+node "$suite/text-align-contract.cjs"
+bun "$suite/text-align-contract.cjs"
+node "$suite/text-align-browser.cjs"
 ```
+
+Text Align checks span headings and paragraphs, four buttons and keyboard shortcuts, a code block, saved HTML and JSON, undo and redo. The current host adds toggle coverage.
 
 The contract runs ESM and CommonJS against both schemas, including cursor
 positions, ranged selections and renamed marks. The archive checks install

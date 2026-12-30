@@ -11,7 +11,9 @@ const work = fs.realpathSync(
 const names = process.argv.slice(2);
 assert.ok(
   names.length &&
-    names.every((n) => /^(?:(?:sub|super)script|underline|highlight)$/.test(n)),
+    names.every((n) =>
+      /^(?:(?:sub|super)script|underline|highlight|text-align)$/.test(n),
+    ),
 );
 function run(cmd, args, cwd = work) {
   return execFileSync(cmd, args, {
@@ -124,7 +126,13 @@ try {
         try {
           for (const name of names)
             for (const runtime of ["node", "bun"])
-              run(runtime, [__dirname + "/contract.cjs", name, tier], dir);
+              run(
+                runtime,
+                name === "text-align"
+                  ? [__dirname + "/" + name + "-contract.cjs", tier]
+                  : [__dirname + "/contract.cjs", name, tier],
+                dir,
+              );
           try {
             run(
               path.resolve(__dirname, "../../node_modules/.bin/tsc"),

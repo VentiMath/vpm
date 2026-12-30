@@ -1,0 +1,28 @@
+{
+  "upstream": {
+    "name": "@tiptap/extension-text-align",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-29",
+    "npmIntegrity": "sha512-52DIubjvadA9JSutprLkCTA1fzWv8291ANCkJpichsan7e28oe9244ptCVG2bjx0OdqUNF+3NToLlueqUiVkag=="
+  },
+  "caller": {
+    "revision": "9f247037d1849d53a02f5b4dd45f2c33566aaea3",
+    "version": "2.11.7",
+    "npmIntegrity": "sha512-3M8zd9ROADXazVNpgR6Ejs1evSvBveN36qN4GgV71GqrNlTcjqYgQcXFLQrsd2hnE+aXir8/8bLJ+aaJXDninA==",
+    "scope": "SimpleEditor paragraph and heading alignment buttons and active state"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Block alignment, selection commands, configured defaults and keyboard shortcuts on host editor documents."
+  },
+  "changes": [
+    "Reject unsupported saved alignment values during serialization.",
+    "Limit style values to known alignment keywords, including in custom allowlists."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extension-text-align",
+    "https://tiptap.dev/docs/editor/extensions/functionality/textalign"
+  ]
+}

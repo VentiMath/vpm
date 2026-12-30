@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 29, 2026 the workspace has **526 package folders**. GitHub has
+As of December 29, 2026 the workspace has **527 package folders**. GitHub has
 **40 release families** with 83 published revisions and archives for **166 distinct
-package folders**. The other 360 folders have no published archive. Each family
+package folders**. The other 361 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -226,6 +226,7 @@ entries blurred those boundaries.
 | `vcsstype` | Unpublished. [Caller checks](../scripts/build-types-conformance#vcsstype) | React and Emotion CSS declarations. |
 | `vreact-types` | Unpublished. [Caller checks](../scripts/react-types-conformance#vreact-types) | React frontend declarations. |
 | `vreact-dom-types` | Unpublished. [Caller checks](../scripts/react-types-conformance#vreact-dom-types) | React DOM frontend declarations. |
+| `vtiptap-extension-text-align` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Aligns headings and paragraphs in one selection. Checks saved values against allowed alignment keywords before emitting a style, including on the 2.x host. |
 | `vtiptap-extension-underline` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor toolbar, keyboard and decorated paste. Disable the bundled copy with StarterKit 3. |
 | `vtiptap-extension-highlight` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Color selection, switching, removal, paste and HTML updates. Requires multicolor mode for the editor palette. |
 | `vtiptap-extension-subscript` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Simple editor subscript toolbar, shortcut and HTML round trips. The host supplies Tiptap core and its editor dependencies. |
