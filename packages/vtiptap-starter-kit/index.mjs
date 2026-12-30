@@ -24,7 +24,7 @@ import { Italic } from "vtiptap-extension-italic";
 import { Link } from "vtiptap-extension-link";
 import { Paragraph } from "vtiptap-extension-paragraph";
 import { Strike } from "vtiptap-extension-strike";
-import { Text } from "@tiptap/extension-text";
+import { Text } from "vtiptap-extension-text";
 import { Underline } from "vtiptap-extension-underline";
 export const StarterKit = create(Extension, {
   Bold,

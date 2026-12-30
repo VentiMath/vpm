@@ -267,6 +267,12 @@ node scripts/tiptap-marks-conformance/document-browser.cjs
 bun test packages/vtiptap-extension-document/test/*.test.cjs
 bun scripts/tiptap-marks-conformance/document-contract.cjs
 node scripts/tiptap-marks-conformance/archives.cjs document
+node --test packages/vtiptap-extension-text/test/*.test.cjs
+node scripts/tiptap-marks-conformance/text-contract.cjs
+node scripts/tiptap-marks-conformance/text-browser.cjs
+bun test packages/vtiptap-extension-text/test/*.test.cjs
+bun scripts/tiptap-marks-conformance/text-contract.cjs
+node scripts/tiptap-marks-conformance/archives.cjs text
 node --test packages/vtiptap-starter-kit/test/*.test.cjs
 bun test packages/vtiptap-starter-kit/test/*.test.cjs
 node scripts/tiptap-marks-conformance/starter-kit-contract.cjs
@@ -277,7 +283,20 @@ node scripts/check-app-release.cjs "$out"
 node scripts/check-app-release.cjs "$out" --published
 ```
 
-The workspace kit replaces Paragraph, Hard Break and Document. The document checks cover empty input, invalid roots, mixed blocks and silent HTML and JSON imports. Its checks cover aligned blocks, nested lists, heading toggles, the default paragraph after a divider and typed breaks with and without active marks. Use a fresh tag for a new release. The command above reproduces the first release from its original source.
+The workspace kit adds four VPM nodes to the published kit.
+Paragraph and Hard Break cover alignment, nested lists, heading toggles,
+the paragraph after a divider and typed breaks with and without active marks.
+Document covers empty input, invalid roots, mixed blocks and silent HTML and
+JSON imports. Text covers marked ranges, Unicode, HTML escaping and code
+whitespace.
+
+The node benchmarks use the same Tiptap host on both sides. The Document
+and Text cases include a synthetic sample with 11 paragraphs and 43 text
+runs. Most of the work happens in the host schema, so the timings describe
+the full operations. They do not measure browser rendering.
+
+Use a fresh tag for a new release. The command above reproduces the
+first release from its original source.
 
 Before publication the Bun check installs the existing pins and local leaf
 archives, then extracts the exact kit archive. After publication the consumer

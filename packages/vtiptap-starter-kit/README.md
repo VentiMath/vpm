@@ -29,10 +29,11 @@ does not install upstream StarterKit or its ten corresponding mark and
 block packages. Applications still supply Core, PM and their UI bindings.
 
 The workspace also uses [VPM Paragraph](../vtiptap-extension-paragraph),
-[VPM Hard Break](../vtiptap-extension-hard-break)
-and [VPM Document](../vtiptap-extension-document). Three shared Tiptap
-packages remain for Text, lists and editor services. These
-changes await a new release.
+[VPM Hard Break](../vtiptap-extension-hard-break),
+[VPM Document](../vtiptap-extension-document)
+and [VPM Text](../vtiptap-extension-text). The two remaining shared
+packages are `@tiptap/extension-list` and `@tiptap/extensions`. They provide
+lists, cursors, history and trailing nodes. These changes await a new release.
 
 The tested scope is HTML and JSON editing, including nested lists,
 independent task extensions, keyboard input and silent document replacement.

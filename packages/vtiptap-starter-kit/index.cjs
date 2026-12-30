@@ -25,7 +25,7 @@ const { Italic } = require("vtiptap-extension-italic");
 const { Link } = require("vtiptap-extension-link");
 const { Paragraph } = require("vtiptap-extension-paragraph");
 const { Strike } = require("vtiptap-extension-strike");
-const { Text } = require("@tiptap/extension-text");
+const { Text } = require("vtiptap-extension-text");
 const { Underline } = require("vtiptap-extension-underline");
 const StarterKit = create(Extension, {
   Bold,

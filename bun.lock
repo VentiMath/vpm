@@ -3393,6 +3393,17 @@
         "@tiptap/core": "^2.27.2 || ^3.35.3",
       },
     },
+    "packages/vtiptap-extension-text": {
+      "name": "vtiptap-extension-text",
+      "version": "3.35.3",
+      "devDependencies": {
+        "@tiptap/core": "3.35.3",
+        "@tiptap/pm": "3.35.3",
+      },
+      "peerDependencies": {
+        "@tiptap/core": "^3.35.3",
+      },
+    },
     "packages/vtiptap-extension-text-align": {
       "name": "vtiptap-extension-text-align",
       "version": "3.35.3",
@@ -3431,7 +3442,6 @@
       "version": "3.35.3",
       "dependencies": {
         "@tiptap/extension-list": "3.35.3",
-        "@tiptap/extension-text": "3.35.3",
         "@tiptap/extensions": "3.35.3",
         "vtiptap-extension-blockquote": "3.35.3",
         "vtiptap-extension-bold": "3.35.3",
@@ -3445,6 +3455,7 @@
         "vtiptap-extension-link": "3.35.3",
         "vtiptap-extension-paragraph": "3.35.3",
         "vtiptap-extension-strike": "3.35.3",
+        "vtiptap-extension-text": "3.35.3",
         "vtiptap-extension-underline": "3.35.3",
       },
       "devDependencies": {
@@ -3742,8 +3753,6 @@
     "@tiptap/core": ["@tiptap/core@3.35.3", "", { "peerDependencies": { "@tiptap/pm": "3.35.3" } }, "sha512-19yPUOZOP9lw3Jyok97qTHFM4mFgan7RoNmT8HXo4aPiH66opOzTSPDMwKhCkUBnDuS5/GEH9kjD8E8AFThXRQ=="],
 
     "@tiptap/extension-list": ["@tiptap/extension-list@3.35.3", "", { "peerDependencies": { "@tiptap/core": "3.35.3", "@tiptap/pm": "3.35.3" } }, "sha512-+RbNb7rUN6lPBQSudFlTlCjr+uY0aWF37mnCRBQ6hKmHW/k5zUZzXmOBOu/nPnSUSpJyMVR6aHBkBC0tU6E6PA=="],
-
-    "@tiptap/extension-text": ["@tiptap/extension-text@3.35.3", "", { "peerDependencies": { "@tiptap/core": "3.35.3" } }, "sha512-WpF8yYta1vI1S7EooFEbfh1A+OMmxfnLBogVOg0oMpvdF7joxikUb0RdMQ7A20tiFTERvzdhPx9irPXMSFvr6g=="],
 
     "@tiptap/extensions": ["@tiptap/extensions@3.35.3", "", { "peerDependencies": { "@tiptap/core": "3.35.3", "@tiptap/pm": "3.35.3" } }, "sha512-BE1WnssGBAmpRmJjsigauAImV29TQu8Fm9ovZrQv9MFLCg894Tefc7kPanhCvHfKm/gAP1ulHh7erynynCYgsw=="],
 
@@ -4854,6 +4863,8 @@
     "vtiptap-extension-task-item": ["vtiptap-extension-task-item@workspace:packages/vtiptap-extension-task-item"],
 
     "vtiptap-extension-task-list": ["vtiptap-extension-task-list@workspace:packages/vtiptap-extension-task-list"],
+
+    "vtiptap-extension-text": ["vtiptap-extension-text@workspace:packages/vtiptap-extension-text"],
 
     "vtiptap-extension-text-align": ["vtiptap-extension-text-align@workspace:packages/vtiptap-extension-text-align"],
 

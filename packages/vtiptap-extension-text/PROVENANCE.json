@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "@tiptap/extension-text",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-30",
+    "npmIntegrity": "sha512-WpF8yYta1vI1S7EooFEbfh1A+OMmxfnLBogVOg0oMpvdF7joxikUb0RdMQ7A20tiFTERvzdhPx9irPXMSFvr6g=="
+  },
+  "caller": {
+    "revision": "fd76d9d0dfa7c5ed57ef8443270b534a6f41c07e",
+    "version": "3.35.3",
+    "npmIntegrity": "sha512-WpF8yYta1vI1S7EooFEbfh1A+OMmxfnLBogVOg0oMpvdF7joxikUb0RdMQ7A20tiFTERvzdhPx9irPXMSFvr6g==",
+    "scope": "SimpleEditor inline text, Unicode, formatting boundaries, escaping and code whitespace"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "SimpleEditor inline text, Unicode, formatting boundaries, escaping and code whitespace. HTML and JSON editing. Markdown is outside this scope."
+  },
+  "changes": [
+    "Use the host text node directly. Formatting and escaping stay with the editor schema and serializer."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extension-text",
+    "https://tiptap.dev/docs/editor/extensions/nodes/text"
+  ]
+}
