@@ -12,10 +12,12 @@ async function contract(name, symbol, inspect, tiers = ["app", "current"]) {
       const ref = createRequire(path.join(pinned(tier), "package.json"))(
         original(name),
       );
-      const expected = inspect(ctx.load, ref.default, tier);
+      const inspectPackage = (api) =>
+        inspect(ctx.load, symbol ? api.default : api, tier);
+      const expected = inspectPackage(ref);
       for (const candidate of [ctx.load(pkg(name)), await ctx.esm(name)]) {
-        assert.equal(candidate.default, candidate[symbol]);
-        assert.deepEqual(inspect(ctx.load, candidate.default, tier), expected);
+        if (symbol) assert.equal(candidate.default, candidate[symbol]);
+        assert.deepEqual(inspectPackage(candidate), expected);
       }
       console.log(tier, name, "ESM and CommonJS matched on the same host");
     } finally {
@@ -23,7 +25,14 @@ async function contract(name, symbol, inspect, tiers = ["app", "current"]) {
     }
   }
 }
-function browser(name, program, observe, companions = {}, tiers) {
+function browser(
+  name,
+  program,
+  observe,
+  companions = {},
+  tiers,
+  namespace = false,
+) {
   const extensions = [name, ...Object.keys(companions)];
   return compare(
     extensions,
@@ -37,7 +46,7 @@ function browser(name, program, observe, companions = {}, tiers) {
       const contents =
         peers +
         "\n" +
-        'import Subject from "' +
+        (namespace ? 'import * as Subject from "' : 'import Subject from "') +
         (candidate ? pkg(name) : original(name)) +
         '";\n' +
         'import {Editor,getMarkRange} from "@tiptap/core";\nimport StarterKit from "@tiptap/starter-kit";\n' +

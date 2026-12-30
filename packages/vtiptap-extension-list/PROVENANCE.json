@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "@tiptap/extension-list",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-30",
+    "npmIntegrity": "sha512-+RbNb7rUN6lPBQSudFlTlCjr+uY0aWF37mnCRBQ6hKmHW/k5zUZzXmOBOu/nPnSUSpJyMVR6aHBkBC0tU6E6PA=="
+  },
+  "caller": {
+    "revision": "a3e5859d79c817b562d9f8d4af658f3999afafaa",
+    "version": "3.35.3",
+    "npmIntegrity": "sha512-+RbNb7rUN6lPBQSudFlTlCjr+uY0aWF37mnCRBQ6hKmHW/k5zUZzXmOBOu/nPnSUSpJyMVR6aHBkBC0tU6E6PA==",
+    "scope": "SimpleEditor toolbar, numbered and bulleted lists, nested items and keyboard boundaries, alongside separate task extensions"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "SimpleEditor toolbar, numbered and bulleted lists, nested items and keyboard boundaries, alongside separate task extensions. HTML and JSON editing on Tiptap 3.35.3."
+  },
+  "changes": [
+    "Use the shared editor schema for toggles and indentation. Keep list typing and paste rules separate from task checkboxes."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extension-list",
+    "https://tiptap.dev/docs/editor/extensions/nodes/bullet-list"
+  ]
+}

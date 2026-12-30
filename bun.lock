@@ -3326,6 +3326,18 @@
         "@tiptap/pm": "^2.11.7 || ^3.35.3",
       },
     },
+    "packages/vtiptap-extension-list": {
+      "name": "vtiptap-extension-list",
+      "version": "3.35.3",
+      "devDependencies": {
+        "@tiptap/core": "3.35.3",
+        "@tiptap/pm": "3.35.3",
+      },
+      "peerDependencies": {
+        "@tiptap/core": "^3.35.3",
+        "@tiptap/pm": "^3.35.3",
+      },
+    },
     "packages/vtiptap-extension-paragraph": {
       "name": "vtiptap-extension-paragraph",
       "version": "3.35.3",
@@ -3441,7 +3453,6 @@
       "name": "vtiptap-starter-kit",
       "version": "3.35.3",
       "dependencies": {
-        "@tiptap/extension-list": "3.35.3",
         "@tiptap/extensions": "3.35.3",
         "vtiptap-extension-blockquote": "3.35.3",
         "vtiptap-extension-bold": "3.35.3",
@@ -3453,6 +3464,7 @@
         "vtiptap-extension-horizontal-rule": "3.35.3",
         "vtiptap-extension-italic": "3.35.3",
         "vtiptap-extension-link": "3.35.3",
+        "vtiptap-extension-list": "3.35.3",
         "vtiptap-extension-paragraph": "3.35.3",
         "vtiptap-extension-strike": "3.35.3",
         "vtiptap-extension-text": "3.35.3",
@@ -3751,8 +3763,6 @@
     "@tailwindcss/oxide-win32-x64-msvc": ["@tailwindcss/oxide-win32-x64-msvc@4.3.5", "", { "os": "win32", "cpu": "x64" }, "sha512-XiKFfIy1RWe7qK4WqByxNW7Oz1/nkOy8o/BWhHminyV1PmpUd8Eedj5v2A8h2kpqeVlz6xRnwk9Fr/ZXNLcZfg=="],
 
     "@tiptap/core": ["@tiptap/core@3.35.3", "", { "peerDependencies": { "@tiptap/pm": "3.35.3" } }, "sha512-19yPUOZOP9lw3Jyok97qTHFM4mFgan7RoNmT8HXo4aPiH66opOzTSPDMwKhCkUBnDuS5/GEH9kjD8E8AFThXRQ=="],
-
-    "@tiptap/extension-list": ["@tiptap/extension-list@3.35.3", "", { "peerDependencies": { "@tiptap/core": "3.35.3", "@tiptap/pm": "3.35.3" } }, "sha512-+RbNb7rUN6lPBQSudFlTlCjr+uY0aWF37mnCRBQ6hKmHW/k5zUZzXmOBOu/nPnSUSpJyMVR6aHBkBC0tU6E6PA=="],
 
     "@tiptap/extensions": ["@tiptap/extensions@3.35.3", "", { "peerDependencies": { "@tiptap/core": "3.35.3", "@tiptap/pm": "3.35.3" } }, "sha512-BE1WnssGBAmpRmJjsigauAImV29TQu8Fm9ovZrQv9MFLCg894Tefc7kPanhCvHfKm/gAP1ulHh7erynynCYgsw=="],
 
@@ -4851,6 +4861,8 @@
     "vtiptap-extension-italic": ["vtiptap-extension-italic@workspace:packages/vtiptap-extension-italic"],
 
     "vtiptap-extension-link": ["vtiptap-extension-link@workspace:packages/vtiptap-extension-link"],
+
+    "vtiptap-extension-list": ["vtiptap-extension-list@workspace:packages/vtiptap-extension-list"],
 
     "vtiptap-extension-paragraph": ["vtiptap-extension-paragraph@workspace:packages/vtiptap-extension-paragraph"],
 

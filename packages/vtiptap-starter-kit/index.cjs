@@ -8,7 +8,7 @@ const {
   ListItem,
   ListKeymap,
   OrderedList,
-} = require("@tiptap/extension-list");
+} = require("vtiptap-extension-list");
 const { Code } = require("vtiptap-extension-code");
 const { CodeBlock } = require("vtiptap-extension-code-block");
 const { Document } = require("vtiptap-extension-document");

@@ -538,12 +538,15 @@ jobs:
           node --test packages/vtiptap-extension-text/test/*.test.cjs
           node scripts/tiptap-marks-conformance/text-contract.cjs
           node scripts/tiptap-marks-conformance/text-browser.cjs
+          node --test packages/vtiptap-extension-list/test/*.test.cjs
+          node scripts/tiptap-marks-conformance/list-contract.cjs
+          node scripts/tiptap-marks-conformance/list-browser.cjs
           node --test packages/vtiptap-starter-kit/test/*.test.cjs
           node scripts/tiptap-marks-conformance/starter-kit-contract.cjs
           node scripts/tiptap-marks-conformance/starter-kit-browser.cjs
           node_modules/.bin/tsc --ignoreConfig --target es2022 --module nodenext --noEmit --strict packages/vtiptap-starter-kit/test/consumer.mts packages/vtiptap-starter-kit/index.d.cts
           node scripts/tiptap-marks-conformance/horizontal-rule-browser.cjs
-          node scripts/tiptap-marks-conformance/archives.cjs code-block blockquote heading paragraph hard-break document text horizontal-rule
+          node scripts/tiptap-marks-conformance/archives.cjs code-block blockquote heading paragraph hard-break document list text horizontal-rule
           node scripts/tiptap-marks-conformance/archives.cjs superscript subscript underline highlight text-align link typography image task-item task-list bold italic strike code
           node scripts/tiptap-marks-conformance/browser.cjs superscript subscript
           node scripts/tiptap-marks-conformance/format-browser.cjs underline highlight strike code
@@ -3160,6 +3163,8 @@ jobs:
           bun scripts/tiptap-marks-conformance/document-contract.cjs
           bun test packages/vtiptap-extension-text/test/*.test.cjs
           bun scripts/tiptap-marks-conformance/text-contract.cjs
+          bun test packages/vtiptap-extension-list/test/*.test.cjs
+          bun scripts/tiptap-marks-conformance/list-contract.cjs
           bun test packages/vtiptap-starter-kit/test/*.test.cjs
           bun scripts/tiptap-marks-conformance/starter-kit-contract.cjs
       - name: Vite path filters on bun

@@ -7,7 +7,7 @@ import {
   ListItem,
   ListKeymap,
   OrderedList,
-} from "@tiptap/extension-list";
+} from "vtiptap-extension-list";
 import { Code } from "vtiptap-extension-code";
 import { CodeBlock } from "vtiptap-extension-code-block";
 import { Document } from "vtiptap-extension-document";

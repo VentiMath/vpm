@@ -31,9 +31,9 @@ block packages. Applications still supply Core, PM and their UI bindings.
 The workspace also uses [VPM Paragraph](../vtiptap-extension-paragraph),
 [VPM Hard Break](../vtiptap-extension-hard-break),
 [VPM Document](../vtiptap-extension-document)
-and [VPM Text](../vtiptap-extension-text). The two remaining shared
-packages are `@tiptap/extension-list` and `@tiptap/extensions`. They provide
-lists, cursors, history and trailing nodes. These changes await a new release.
+and [VPM Text](../vtiptap-extension-text). The workspace uses
+[VPM List](../vtiptap-extension-list) for lists and keyboard editing.
+Only `@tiptap/extensions` still provides cursors, history and trailing nodes. These changes await a new release.
 
 The tested scope is HTML and JSON editing, including nested lists,
 independent task extensions, keyboard input and silent document replacement.

@@ -6,10 +6,10 @@ const { createRequire } = require("node:module");
 const { pathToFileURL } = require("node:url");
 const tag = (name) => (name === "subscript" ? "sub" : "sup");
 const title = (name) => name[0].toUpperCase() + name.slice(1);
-const pkg = (name) =>
-  name === "starter-kit" ? "vtiptap-starter-kit" : "vtiptap-extension-" + name;
-const original = (name) =>
-  name === "starter-kit" ? "@tiptap/starter-kit" : "@tiptap/extension-" + name;
+const moduleName = (name) =>
+  ["starter-kit", "extensions"].includes(name) ? name : "extension-" + name;
+const pkg = (name) => "vtiptap-" + moduleName(name);
+const original = (name) => "@tiptap/" + moduleName(name);
 const source = (name) => path.resolve(__dirname, "../../packages", pkg(name));
 const pinned = (tier) => path.join(__dirname, tier);
 function stage(tier, names, installed) {
@@ -29,7 +29,8 @@ function stage(tier, names, installed) {
     for (const dep of Object.keys(
       require(path.join(source("starter-kit"), "package.json")).dependencies,
     )) {
-      if (dep.startsWith("vtiptap-extension-"))
+      if (dep === "vtiptap-extensions") requested.add("extensions");
+      else if (dep.startsWith("vtiptap-extension-"))
         requested.add(dep.slice("vtiptap-extension-".length));
     }
   }

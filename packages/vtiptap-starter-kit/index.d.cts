@@ -6,7 +6,7 @@ import type {
   ListItem,
   ListKeymap,
   OrderedList,
-} from "@tiptap/extension-list";
+} from "vtiptap-extension-list";
 import type { Code } from "vtiptap-extension-code";
 import type { CodeBlock } from "vtiptap-extension-code-block";
 import type { Dropcursor, UndoRedo, TrailingNode } from "@tiptap/extensions";

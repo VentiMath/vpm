@@ -273,6 +273,12 @@ node scripts/tiptap-marks-conformance/text-browser.cjs
 bun test packages/vtiptap-extension-text/test/*.test.cjs
 bun scripts/tiptap-marks-conformance/text-contract.cjs
 node scripts/tiptap-marks-conformance/archives.cjs text
+node --test packages/vtiptap-extension-list/test/*.test.cjs
+node scripts/tiptap-marks-conformance/list-contract.cjs
+node scripts/tiptap-marks-conformance/list-browser.cjs
+bun test packages/vtiptap-extension-list/test/*.test.cjs
+bun scripts/tiptap-marks-conformance/list-contract.cjs
+node scripts/tiptap-marks-conformance/archives.cjs list
 node --test packages/vtiptap-starter-kit/test/*.test.cjs
 bun test packages/vtiptap-starter-kit/test/*.test.cjs
 node scripts/tiptap-marks-conformance/starter-kit-contract.cjs
@@ -289,6 +295,8 @@ the paragraph after a divider and typed breaks with and without active marks.
 Document covers empty input, invalid roots, mixed blocks and silent HTML and
 JSON imports. Text covers marked ranges, Unicode, HTML escaping and code
 whitespace.
+
+SimpleEditor toolbar, numbered and bulleted lists, nested items and keyboard boundaries, alongside separate task extensions.
 
 The node benchmarks use the same Tiptap host on both sides. The Document
 and Text cases include a synthetic sample with 11 paragraphs and 43 text

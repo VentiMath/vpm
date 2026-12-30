@@ -12,7 +12,7 @@ const names = process.argv.slice(2);
 assert.ok(
   names.length &&
     names.every((n) =>
-      /^(?:(?:sub|super)script|underline|highlight|text-align|link|typography|image|task-item|task-list|bold|italic|strike|code|code-block|blockquote|heading|horizontal-rule|paragraph|hard-break|document|text)$/.test(
+      /^(?:(?:sub|super)script|underline|highlight|text-align|link|typography|image|task-item|task-list|bold|italic|strike|code|code-block|blockquote|heading|horizontal-rule|paragraph|hard-break|document|list|text)$/.test(
         n,
       ),
     ),
@@ -25,6 +25,7 @@ const tiers = names.some((n) =>
     "paragraph",
     "hard-break",
     "document",
+    "list",
     "text",
     "horizontal-rule",
   ].includes(n),
@@ -64,7 +65,9 @@ try {
     );
     assert.deepEqual(
       Object.keys(meta.peerDependencies),
-      ["task-item", "link", "code-block", "horizontal-rule"].includes(name)
+      ["list", "task-item", "link", "code-block", "horizontal-rule"].includes(
+        name,
+      )
         ? ["@tiptap/core", "@tiptap/pm"]
         : ["@tiptap/core"],
     );
@@ -94,7 +97,8 @@ try {
           ...(!npm
             ? {
                 "@tiptap/core": "link:../editor/core",
-                ...(names.includes("link") ||
+                ...(names.includes("list") ||
+                names.includes("link") ||
                 names.includes("task-item") ||
                 names.includes("code-block") ||
                 names.includes("horizontal-rule")
