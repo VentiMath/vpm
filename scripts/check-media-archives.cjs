@@ -32,7 +32,21 @@ try {
     if (metadata.vpm?.platform === 'browser') {
       optionalArchives[name] = 'file:' + packed;
       assert.equal(metadata.engines?.node, '>=24', name + ': packed runtime baseline');
-      for (const [dependency, version] of Object.entries(metadata.dependencies || {})) assert.equal(version, require(path.join(root, 'packages', dependency, 'package.json')).version);
+      // StarterKit shares the editor's six upstream services and base nodes.
+      // Require precisely the approved set and validate the installed versions.
+      const hostPins = name === 'vtiptap-starter-kit'
+        ? require('./tiptap-marks-conformance/starter-release.cjs').externalPins : {};
+      if (name === 'vtiptap-starter-kit') {
+        assert.deepEqual(Object.keys(metadata.dependencies).sort(), [
+          ...Object.keys(hostPins), 'vtiptap-extension-heading', 'vtiptap-extension-horizontal-rule',
+        ].sort());
+      }
+      for (const [dependency, version] of Object.entries(metadata.dependencies || {})) {
+        const external = Object.hasOwn(hostPins, dependency) && dependency.startsWith('@tiptap/');
+        if (external) assert.equal(version, hostPins[dependency], dependency);
+        const base = external ? path.join(root, 'packages', name, 'node_modules') : path.join(root, 'packages');
+        assert.equal(version, require(path.join(base, dependency, 'package.json')).version, dependency);
+      }
       const entries = run('tar', ['-tzf', packed]).trim().split('\n').filter(f => !f.endsWith('/')).map(f => f.replace(/^package\//, ''));
       assert.ok(!entries.some(f => /^(test|bench|node_modules)\//.test(f)), name + ': no test, bench or node_modules files');
       if (name === 'vfullcalendar-react') {
