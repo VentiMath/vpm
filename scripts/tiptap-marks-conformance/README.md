@@ -9,6 +9,7 @@ the host's ProseMirror package.
 - [Typography](../../packages/vtiptap-extension-typography) · [Measurements](../../packages/vtiptap-extension-typography/bench/results)
 - [Image](../../packages/vtiptap-extension-image) · [Measurements](../../packages/vtiptap-extension-image/bench/results)
 - [Task Item](../../packages/vtiptap-extension-task-item) · [Measurements](../../packages/vtiptap-extension-task-item/bench/results)
+- [Task List](../../packages/vtiptap-extension-task-list) · [Measurements](../../packages/vtiptap-extension-task-list/bench/results)
 - [Underline](../../packages/vtiptap-extension-underline) · [Measurements](../../packages/vtiptap-extension-underline/bench/results)
 - [Highlight](../../packages/vtiptap-extension-highlight) · [Measurements](../../packages/vtiptap-extension-highlight/bench/results)
 - [Subscript](../../packages/vtiptap-extension-subscript) · [Measurements](../../packages/vtiptap-extension-subscript/bench/results)
@@ -39,7 +40,7 @@ for mark in superscript subscript underline highlight; do
   node "$suite/contract.cjs" "$mark"
   bun "$suite/contract.cjs" "$mark"
 done
-node "$suite/archives.cjs" superscript subscript underline highlight text-align link typography image task-item
+node "$suite/archives.cjs" superscript subscript underline highlight text-align link typography image task-item task-list
 node "$suite/browser.cjs" superscript subscript
 node "$suite/format-browser.cjs" underline highlight
 node --test packages/vtiptap-extension-image/test/*.test.cjs
@@ -52,6 +53,11 @@ bun test packages/vtiptap-extension-task-item/test/*.test.cjs
 node "$suite/task-item-contract.cjs"
 bun "$suite/task-item-contract.cjs"
 node "$suite/task-item-browser.cjs"
+node --test packages/vtiptap-extension-task-list/test/*.test.cjs
+bun test packages/vtiptap-extension-task-list/test/*.test.cjs
+node "$suite/task-list-contract.cjs"
+bun "$suite/task-list-contract.cjs"
+node "$suite/task-list-browser.cjs"
 node --test packages/vtiptap-extension-typography/test/*.test.cjs
 bun test packages/vtiptap-extension-typography/test/*.test.cjs
 node "$suite/typography-contract.cjs"
@@ -92,6 +98,8 @@ This check does not exercise remote file storage.
 
 Task Item checks use the upstream list on both hosts. Chrome compares checkbox changes, undo, redo, nesting, splitting, shorthand and read-only callbacks. Additional assertions check live accessible names and the checkbox indicator.
 
+Task List checks run the paired replacements together and compare toolbar command availability, active state, keyboard toggling, mixed lists and clipboard HTML. The command checks also run against the original item.
+
 The contract runs ESM and CommonJS against both schemas, including cursor
 positions, ranged selections and renamed marks. The archive checks install
 the packed files offline with npm and Bun, repeat with locked dependencies
@@ -117,6 +125,13 @@ six shorthand matches and a long number without an operator. Image measures
 schema creation, a document transaction replacing the upload placeholder,
 image serialization and four typed endings. Timings exclude file handling
 and the progress timer.
+
+The Task Item browser check pairs the item with the host list. The Task
+List check replaces both nodes together. It exercises the toolbar's list
+command, selection, nesting, keyboard shortcut, clipboard and persistence.
+Each checklist benchmark replaces just one extension. The wrapping case
+routes the named command to a ProseMirror transaction on the same three
+selected paragraphs. It excludes DOM updates and toolbar rendering.
 
 The original four mark benchmarks use the current editor and include schema creation,
 serialization and a ProseMirror toggle on a selection. The last case

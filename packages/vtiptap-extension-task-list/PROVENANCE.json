@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "@tiptap/extension-task-list",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-29",
+    "npmIntegrity": "sha512-vAJ8PpiIsHO0k//KM1y3TOTC/n0qKLfqVweYFN+kQFPeSbQPW7FlfbwqYveldQDE7kppGK0moZiqPRLEScMAxg=="
+  },
+  "caller": {
+    "revision": "42e1c134c9d242182ea38b8890039cd612556a9d",
+    "version": "2.11.7",
+    "npmIntegrity": "sha512-rgpkLvKxeSWibMpZazR5PkISSwz90Wnpe/KqIWLu/s3UuRE0Sc5kA8ZOva4ZAvcpSWEJ1cNn1OqllwHsj0NxwQ==",
+    "scope": "SimpleEditor toolbar checks and toggleList with taskList and taskItem"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Checklist container, HTML and JSON persistence, toggle command and keyboard shortcut."
+  },
+  "changes": [
+    "Use the existing editor list command and schema without requiring the umbrella list package."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extension-task-list",
+    "https://tiptap.dev/docs/editor/extensions/nodes/tasklist"
+  ]
+}

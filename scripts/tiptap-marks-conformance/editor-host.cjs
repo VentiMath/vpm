@@ -23,9 +23,18 @@ async function contract(name, symbol, inspect) {
     }
   }
 }
-function browser(name, program, observe) {
-  return compare([name], async (instance, root, names, candidate, tier) => {
+function browser(name, program, observe, companions = {}) {
+  const extensions = [name, ...Object.keys(companions)];
+  return compare(extensions, async (instance, root, names, candidate, tier) => {
+    const peers = Object.entries(companions)
+      .map(
+        ([peer, symbol]) =>
+          `import ${symbol} from "${candidate ? pkg(peer) : original(peer)}";`,
+      )
+      .join("\n");
     const contents =
+      peers +
+      "\n" +
       'import Subject from "' +
       (candidate ? pkg(name) : original(name)) +
       '";\n' +
