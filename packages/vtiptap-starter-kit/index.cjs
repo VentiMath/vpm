@@ -11,7 +11,7 @@ const {
 } = require("@tiptap/extension-list");
 const { Code } = require("vtiptap-extension-code");
 const { CodeBlock } = require("vtiptap-extension-code-block");
-const { Document } = require("@tiptap/extension-document");
+const { Document } = require("vtiptap-extension-document");
 const {
   Dropcursor,
   Gapcursor,

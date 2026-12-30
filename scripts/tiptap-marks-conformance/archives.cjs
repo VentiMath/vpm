@@ -12,7 +12,7 @@ const names = process.argv.slice(2);
 assert.ok(
   names.length &&
     names.every((n) =>
-      /^(?:(?:sub|super)script|underline|highlight|text-align|link|typography|image|task-item|task-list|bold|italic|strike|code|code-block|blockquote|heading|horizontal-rule|paragraph|hard-break)$/.test(
+      /^(?:(?:sub|super)script|underline|highlight|text-align|link|typography|image|task-item|task-list|bold|italic|strike|code|code-block|blockquote|heading|horizontal-rule|paragraph|hard-break|document)$/.test(
         n,
       ),
     ),
@@ -24,6 +24,7 @@ const tiers = names.some((n) =>
     "heading",
     "paragraph",
     "hard-break",
+    "document",
     "horizontal-rule",
   ].includes(n),
 )

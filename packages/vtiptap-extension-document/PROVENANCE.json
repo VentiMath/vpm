@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "@tiptap/extension-document",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-30",
+    "npmIntegrity": "sha512-vfWnaRDLfMWyc4L4FeqN9zsbXIXkUVnlpMzJ4bWuwS/awYveYIO1XIMxwpcRNHSdCyfc5DxNcIN1lS5Cny+Vhw=="
+  },
+  "caller": {
+    "revision": "fd76d9d0dfa7c5ed57ef8443270b534a6f41c07e",
+    "version": "3.35.3",
+    "npmIntegrity": "sha512-vfWnaRDLfMWyc4L4FeqN9zsbXIXkUVnlpMzJ4bWuwS/awYveYIO1XIMxwpcRNHSdCyfc5DxNcIN1lS5Cny+Vhw==",
+    "scope": "SimpleEditor root structure, nested blocks, empty documents and silent replacement"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "SimpleEditor root structure, nested blocks, empty documents and silent replacement. HTML and JSON editing. Markdown is outside this scope."
+  },
+  "changes": [
+    "Require one or more blocks and let the host schema select the default block."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extension-document",
+    "https://tiptap.dev/docs/editor/extensions/nodes/document"
+  ]
+}

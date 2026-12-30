@@ -261,6 +261,12 @@ node scripts/tiptap-marks-conformance/hard-break-contract.cjs
 bun scripts/tiptap-marks-conformance/hard-break-contract.cjs
 node scripts/tiptap-marks-conformance/hard-break-browser.cjs
 node scripts/tiptap-marks-conformance/archives.cjs hard-break
+node --test packages/vtiptap-extension-document/test/*.test.cjs
+node scripts/tiptap-marks-conformance/document-contract.cjs
+node scripts/tiptap-marks-conformance/document-browser.cjs
+bun test packages/vtiptap-extension-document/test/*.test.cjs
+bun scripts/tiptap-marks-conformance/document-contract.cjs
+node scripts/tiptap-marks-conformance/archives.cjs document
 node --test packages/vtiptap-starter-kit/test/*.test.cjs
 bun test packages/vtiptap-starter-kit/test/*.test.cjs
 node scripts/tiptap-marks-conformance/starter-kit-contract.cjs
@@ -271,10 +277,10 @@ node scripts/check-app-release.cjs "$out"
 node scripts/check-app-release.cjs "$out" --published
 ```
 
-The workspace kit replaces Paragraph and Hard Break. Its checks cover aligned blocks, nested lists, heading toggles, the default paragraph after a divider and typed breaks with and without active marks. Use a fresh tag for a new release. The command above reproduces the first release from its original source.
+The workspace kit replaces Paragraph, Hard Break and Document. The document checks cover empty input, invalid roots, mixed blocks and silent HTML and JSON imports. Its checks cover aligned blocks, nested lists, heading toggles, the default paragraph after a divider and typed breaks with and without active marks. Use a fresh tag for a new release. The command above reproduces the first release from its original source.
 
 Before publication the Bun check installs the existing pins and local leaf
 archives, then extracts the exact kit archive. After publication the consumer
 installs only the kit URL and the two host peers from a clean directory.
-The release check requires one shared Core and PM and verifies that the ten
-replaced upstream packages cannot resolve.
+The release check requires one shared Core and PM and verifies that each
+upstream package replaced in the tested revision cannot resolve.

@@ -70,7 +70,7 @@ module.exports = async function measure(name, key, cases) {
           return () => getSchema(ext);
         },
         validate(s) {
-          assert.ok(s.nodes[key]);
+          assert.ok(s.nodes[key === "document" ? "doc" : key]);
         },
       },
       ...cases((line) => getSchema(extensions(line)), command),

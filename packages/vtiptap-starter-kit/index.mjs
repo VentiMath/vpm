@@ -10,7 +10,7 @@ import {
 } from "@tiptap/extension-list";
 import { Code } from "vtiptap-extension-code";
 import { CodeBlock } from "vtiptap-extension-code-block";
-import { Document } from "@tiptap/extension-document";
+import { Document } from "vtiptap-extension-document";
 import {
   Dropcursor,
   Gapcursor,

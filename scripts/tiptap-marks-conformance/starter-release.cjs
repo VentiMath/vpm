@@ -33,7 +33,7 @@ const reused = [
 ].map((x) => "vtiptap-extension-" + x);
 // A public tag keeps its original dependency graph even as the local
 // StarterKit replaces more of the editor's shared nodes.
-const replacements = ["paragraph", "hard-break"];
+const replacements = ["paragraph", "hard-break", "document"];
 function forTag(tag) {
   const added = tag === name + "-" + version ? [] : replacements;
   const names = [
