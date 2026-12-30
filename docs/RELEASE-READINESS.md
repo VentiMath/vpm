@@ -1,15 +1,16 @@
 # Release readiness
 
 As of December 29, 2026 the workspace has **541 package folders**. GitHub has
-**41 release families** with 84 published revisions and archives for **182 distinct
-package folders**. The other 359 folders have no published archive. Each family
+**42 release families** with 85 published revisions and archives for **185 distinct
+package folders**. The other 356 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
 The [Tiptap 3.35.3 release](INSTALLATION.md#tiptap-extensions) includes
 16 extensions. [Public verification](../scripts/release-verification/2026-12-29-vtiptap.json)
-covers both package managers and the combined editor. The application still
-supplies Tiptap Core, React bindings, StarterKit and ProseMirror.
+covers both package managers and the combined editor. The separate
+[StarterKit release](INSTALLATION.md#tiptap-starterkit) adds the kit, Heading
+and Horizontal Rule. The application supplies Core, React bindings and PM.
 
 The [Astryx CLI release](INSTALLATION.md#astryx-design-tools) supports design
 lookups, four migrations used in the 0.1.2 upgrade, template writes and
@@ -243,9 +244,9 @@ entries blurred those boundaries.
 | `vtiptap-extension-code` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Uses exact backtick ranges for typing and paste on both editor versions. Keeps neighboring text intact and prevents other marks from formatting literal code. |
 | `vtiptap-extension-code-block` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Preserves whitespace and language through HTML and JSON. Invalid VS Code metadata falls back to regular paste. Outdenting a selection of spaces can remove the whole selection safely. |
 | `vtiptap-extension-blockquote` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Wraps selected blocks, preserves mixed formatting and lifts a later paragraph on Backspace without joining it to its neighbor. |
-| `vtiptap-extension-heading` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | A single typing rule respects exactly the enabled heading levels. With levels 4, 1, 2 a single hash creates H1. Upstream turns it into H4. |
-| `vtiptap-starter-kit` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Configurable HTML and JSON kit with ten VPM extensions. Retains Core, PM, lists, cursors, history and four foundational nodes from Tiptap. |
-| `vtiptap-extension-horizontal-rule` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | Keeps surrounding text when inserting a divider. Places the cursor in the following block and reuses an existing heading or paragraph. |
+| `vtiptap-extension-heading` | [Published 3.35.3](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | A single typing rule respects exactly the enabled heading levels. With levels 4, 1, 2 a single hash creates H1. Upstream turns it into H4. |
+| `vtiptap-starter-kit` | [Published 3.35.3](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | Configurable HTML and JSON kit with ten VPM extensions. Retains Core, PM, lists, cursors, history and four foundational nodes from Tiptap. |
+| `vtiptap-extension-horizontal-rule` | [Published 3.35.3](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | Keeps surrounding text when inserting a divider. Places the cursor in the following block and reuses an existing heading or paragraph. |
 | `vtiptap-extension-underline` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor toolbar, keyboard and decorated paste. Disable the bundled copy with StarterKit 3. |
 | `vtiptap-extension-highlight` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Color selection, switching, removal, paste and HTML updates. Requires multicolor mode for the editor palette. |
 | `vtiptap-extension-subscript` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Simple editor subscript toolbar, shortcut and HTML round trips. The host supplies Tiptap core and its editor dependencies. |

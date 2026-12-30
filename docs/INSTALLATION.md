@@ -19,6 +19,25 @@ The [verified scope](../scripts/release-verification/2026-12-29-vtiptap.json)
 covers the HTML and JSON editor. Markdown document conversion and replacing
 the editor host are outside this release.
 
+## Tiptap StarterKit
+
+[vtiptap-starter-kit 3.35.3](https://github.com/VentiMath/vpm/releases/tag/vtiptap-starter-kit-3.35.3)
+includes Heading and Horizontal Rule. Replace the upstream StarterKit
+dependency with this [single pin](https://github.com/VentiMath/vpm/releases/download/vtiptap-starter-kit-3.35.3/consumer-package.json).
+Keep Core, PM and the React bindings at 3.35.3. Change the import in the
+[registration example](../scripts/tiptap-marks-conformance/release-editor.mts).
+
+```ts
+import { StarterKit } from "vtiptap-starter-kit"
+```
+
+Keep the previous 16 pins, disabled entries and custom extensions. The kit
+pins its two new extensions and reuses eight of the previous URLs.
+No overrides or separate Heading and Horizontal Rule registrations are needed.
+Regenerate the lockfile and check the [SHA-256 sums](https://github.com/VentiMath/vpm/releases/download/vtiptap-starter-kit-3.35.3/SHA256SUMS).
+See [verification](../scripts/release-verification/2026-12-29-vtiptap-starter-kit.json)
+for browser, lockfile and install results.
+
 ## Astryx design tools
 
 Use [vastryxdesign-cli 0.7.36](https://github.com/VentiMath/vpm/releases/tag/vastryxdesign-cli-0.7.36)

@@ -9,9 +9,15 @@ See [release readiness](RELEASE-READINESS.md) for unpublished packages and their
 
 ## December 29 Tiptap extensions
 
-The SimpleEditor example uses Tiptap 3.35.3 at `3e570b48`. Its saved document
-and toolbar passed an isolated check with [16 VPM extensions](INSTALLATION.md#tiptap-extensions).
-That revision still imports the upstream packages. Application adoption is pending.
+VentiMath main at `efc0397d` uses all [16 VPM extensions](INSTALLATION.md#tiptap-extensions)
+in the SimpleEditor documentation example. Eight corresponding upstream
+packages remain in the lockfile via StarterKit, with their registrations
+disabled. This records adoption on main. Deployment was not checked.
+
+In an [isolated comparison](../scripts/release-verification/2026-12-29-vtiptap-starter-kit.json),
+switching only the kit dependency and import to [vtiptap-starter-kit](INSTALLATION.md#tiptap-starterkit)
+removed those eight copies. The lockfile shrank by 15 entries overall.
+The kit and its built-in Heading and Horizontal Rule await application adoption.
 
 ## December 21 VLX
 

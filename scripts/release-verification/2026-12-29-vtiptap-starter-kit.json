@@ -1,0 +1,43 @@
+{
+  "checkedOn": "2026-12-29",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.5.0",
+    "Tiptap 3.35.3",
+    "React 19.3.1"
+  ],
+  "appCommit": "efc0397dbf52bcaa4f287703e7c2f1312ac944c8",
+  "publicAssets": "All six downloads matched the staged bytes and GitHub SHA-256 digests.",
+  "verification": [
+    "Clean and locked npm and Bun installs from the public kit URL with Core and PM 3.35.3. Both shared a single host and passed strict TypeScript, ESM and CommonJS checks. All ten replaced upstream extension imports were absent.",
+    "On both installs Chrome matched 13 editor states for HTML and JSON, silent loading, nested lists, links, history, heading and divider input and hard breaks.",
+    "An isolated application copy changed only the kit dependency and its import, then regenerated the lock. The 16 prior VPM pins, editor settings, custom Link and trailing node stayed unchanged. Both the baseline and the public pin passed typechecking and 11 editor tests with 112 assertions.",
+    "The public switch removed 18 Bun lock entries and added three, from 1,189 to 1,174. All eight disabled extensions disappeared, along with upstream Heading, Horizontal Rule, StarterKit, six forwarding packages and linkifyjs. No retained resolution changed.",
+    "Chrome compared the saved example, toolbar, HTML and JSON reloads, silent replacement, code and mixed formatting, a task checkbox, heading toggles and a divider. This application comparison is isolated from deployment."
+  ],
+  "releases": [
+    {
+      "tag": "vtiptap-starter-kit-3.35.3",
+      "sourceCommit": "90dcd5a406dacf485988491144efd143440a0511",
+      "package": "vtiptap-starter-kit",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vtiptap-starter-kit-3.35.3/vtiptap-starter-kit-3.35.3.tgz",
+      "archiveSha256": "4e1345997666fa22b2aef2f90cdfb82f32bb12c635a15b719ed6cd25eb2d8c60",
+      "archives": 3,
+      "assets": 6,
+      "checksumsSha256": "26a3decb7e3382a0b9bc9015a7368fa8f151576396362cc54e4afc1c84fa21ad",
+      "helpers": [
+        {
+          "package": "vtiptap-extension-heading",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtiptap-starter-kit-3.35.3/vtiptap-extension-heading-3.35.3.tgz",
+          "archiveSha256": "35a3dea99d0ac26be20817541d371c565d508cf0b9fa06379714cb7f518d6e14"
+        },
+        {
+          "package": "vtiptap-extension-horizontal-rule",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vtiptap-starter-kit-3.35.3/vtiptap-extension-horizontal-rule-3.35.3.tgz",
+          "archiveSha256": "f9837931cb6ec275745c64edc4e913590214efa8d44d3754c0821b8c5724f249"
+        }
+      ]
+    }
+  ]
+}
