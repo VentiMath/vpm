@@ -75,6 +75,18 @@
       "name": "vast-types",
       "version": "0.16.1",
     },
+    "packages/vastryxdesign-cli": {
+      "name": "vastryxdesign-cli",
+      "version": "0.7.36",
+      "bin": {
+        "vastryxdesign-cli": "./bin.cjs",
+      },
+      "dependencies": {
+        "vbabel-parser": "8.1.9",
+        "vcommander": "12.1.0",
+        "vzod": "4.6.7",
+      },
+    },
     "packages/vasync-retry": {
       "name": "vasync-retry",
       "version": "0.1.0",
@@ -3645,6 +3657,8 @@
     "vasamuzakjp-nwsapi": ["vasamuzakjp-nwsapi@workspace:packages/vasamuzakjp-nwsapi"],
 
     "vast-types": ["vast-types@workspace:packages/vast-types"],
+
+    "vastryxdesign-cli": ["vastryxdesign-cli@workspace:packages/vastryxdesign-cli"],
 
     "vasync-retry": ["vasync-retry@workspace:packages/vasync-retry"],
 

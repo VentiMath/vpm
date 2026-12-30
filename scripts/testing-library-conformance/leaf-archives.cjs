@@ -26,6 +26,7 @@ try {
   const dependencies = {};
   // Require local archives for the complete dependency set. No registry fallback.
   const edges = {
+    "vastryxdesign-cli": ["vcommander", "vbabel-parser", "vzod"],
     "vmagic-string": ["vsourcemap-codec"],
     "vestree-walker": ["vestree-types"],
     "vjsdom": ["vacemir-cssom", "vasamuzakjp-dom-selector", "vcssstyle", "vparse5"],

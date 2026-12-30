@@ -285,6 +285,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vfast-wrap-ansi](packages/vfast-wrap-ansi) | fast-wrap-ansi 0.2.2 | Keeps combined glyphs, terminal styles and hyperlinks intact at inserted breaks. | [Caller checks](scripts/cli-width-conformance), [measurements](packages/vfast-wrap-ansi/bench/results) |
 | [vclack-core](packages/vclack-core) | @clack/core 1.4.2 | Restores input state on cancellation, errors and EOF. Edits whole graphemes. | [Caller checks](scripts/cli-width-conformance), [measurements](packages/vclack-core/bench/results) |
 | [vclack-prompts](packages/vclack-prompts) | @clack/prompts 1.6.0 | Renders the setup menus, path validation and logs with VPM terminal packages. | [Caller checks](scripts/cli-width-conformance), [measurements](packages/vclack-prompts/bench/results) |
+| [vastryxdesign-cli](packages/vastryxdesign-cli) | @astryxdesign/cli 0.7.36 | Searches the offline design reference and checks imports without executing project code. Includes layout outlines and leaves source files untouched. | [Checks](scripts/astryx-cli-conformance), [measurements](packages/vastryxdesign-cli/bench/results) |
 | [vcommander](packages/vcommander) | commander 12.1.0 | Dispatches nested commands with inherited flags, typed option errors and ordered action hooks. | [Caller checks](scripts/astryx-conformance), [measurements](packages/vcommander/bench/results) |
 | [vjiti](packages/vjiti) | jiti 2.7.0 | Loads trusted project modules using the host runtime and supports uncached theme edits. | [Caller checks](scripts/astryx-conformance), [measurements](packages/vjiti/bench/results) |
 | [vslice-ansi](packages/vslice-ansi) | slice-ansi 10.0.1 | Keeps whole graphemes, colors and hyperlinks when clipping terminal columns. | [Caller checks](scripts/terminal-layout-conformance), [measurements](packages/vslice-ansi/bench/results) |
@@ -750,9 +751,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 ## Current verification
 
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
-recorded by the tests. All 403 Node runtime packages' public declarations compile
+recorded by the tests. All 404 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **525 packages**, including fourteen declaration-only packages and
+compiler in NodeNext and bundler resolution modes. The catalog covers **526 packages**, including fourteen declaration-only packages and
 packages with browser types `vtiptap-extension-highlight`, `vtiptap-extension-underline`, `vtiptap-extension-superscript`, `vtiptap-extension-subscript`, `vjsdom`, `vtesting-library-react`, `vtesting-library-dom`, `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
 `vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
 `vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,

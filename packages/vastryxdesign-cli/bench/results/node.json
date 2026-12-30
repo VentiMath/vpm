@@ -1,0 +1,265 @@
+{
+  "node": "v24.22.1",
+  "version": "0.7.36",
+  "inputs": {
+    "index.cjs": "87025e122b2b4450e47e17ccb79a266b8e8f7ff6e1a5fd75dfdb9f7b3d27df88",
+    "bin.cjs": "f76532e69b5d29173f8711394d9c01675e7724ac178a503250fa65df2a05d691",
+    "text.cjs": "15ee1c274cfa1529943717bf50e35874ea27035a7bff873f32abb39ac685d930",
+    "catalog.br": "c7f6cb322cda23bca3539a435f6efcbe7964de73dd03200bfbd6e4733c376366",
+    "components.br": "01ce608a8937f3b144a48c54be1c42a25fd1922a44bf3957ea64c64405c08a5b",
+    "hooks.br": "e5489a21d0b34deaf47ca33ea91a3751229a1ebdeaacec4765876b9b09865649",
+    "layouts.br": "639f5254c81dfe9ccb068f8ab77c4fb59c676cde9d051a635b227924c2eceeba",
+    "topics.br": "981e7a0308ad452f1c14c57a3b984a600bf8848995e24f1d662e8f7852a5da0f",
+    "package.json": "b067ee5d6b2e55b6de61037b3bdd7ea8bbd23571ad62df809ce6e51751d8d73c",
+    "bench/compare.cjs": "2b8eda662febc2b33b54eda75d9569c644504224f6a9f7c3919c532261a15b66",
+    "../../scripts/astryx-cli-conformance/package-lock.json": "5370f480a50ec42387905daa7ac032df47e45b208b5d53115404e067dee93648"
+  },
+  "results": [
+    {
+      "command": "component Button",
+      "referenceMs": 341.37,
+      "vpmMs": 70.93,
+      "pairedChangePct": -78.27,
+      "maxControlPct": 27.01,
+      "clearGain": true,
+      "pairs": [
+        {
+          "control": false,
+          "referenceFirst": true,
+          "referenceMs": 507.075208,
+          "secondMs": 63.544582999999875
+        },
+        {
+          "control": true,
+          "referenceFirst": false,
+          "referenceMs": 486.4183750000002,
+          "secondMs": 355.05274999999983
+        },
+        {
+          "control": false,
+          "referenceFirst": true,
+          "referenceMs": 396.5709579999998,
+          "secondMs": 63.65437500000007
+        },
+        {
+          "control": false,
+          "referenceFirst": false,
+          "referenceMs": 368.0185419999998,
+          "secondMs": 93.06775000000016
+        },
+        {
+          "control": true,
+          "referenceFirst": true,
+          "referenceMs": 454.3437920000001,
+          "secondMs": 399.7836670000006
+        },
+        {
+          "control": false,
+          "referenceFirst": false,
+          "referenceMs": 358.09429199999977,
+          "secondMs": 78.2113330000002
+        },
+        {
+          "control": false,
+          "referenceFirst": true,
+          "referenceMs": 324.6397500000003,
+          "secondMs": 85.7847499999998
+        },
+        {
+          "control": true,
+          "referenceFirst": false,
+          "referenceMs": 292.85991600000034,
+          "secondMs": 357.53258300000016
+        },
+        {
+          "control": false,
+          "referenceFirst": true,
+          "referenceMs": 288.36083300000064,
+          "secondMs": 62.34850000000006
+        },
+        {
+          "control": false,
+          "referenceFirst": false,
+          "referenceMs": 305.7384579999998,
+          "secondMs": 61.32695799999965
+        },
+        {
+          "control": true,
+          "referenceFirst": true,
+          "referenceMs": 277.10954200000015,
+          "secondMs": 257.60949999999957
+        },
+        {
+          "control": false,
+          "referenceFirst": false,
+          "referenceMs": 288.74204199999986,
+          "secondMs": 126.49112500000047
+        }
+      ]
+    },
+    {
+      "command": "docs tokens",
+      "referenceMs": 408.33,
+      "vpmMs": 59.35,
+      "pairedChangePct": -86.16,
+      "maxControlPct": 136.22,
+      "clearGain": false,
+      "pairs": [
+        {
+          "control": false,
+          "referenceFirst": true,
+          "referenceMs": 398.59229199999936,
+          "secondMs": 68.3388329999998
+        },
+        {
+          "control": true,
+          "referenceFirst": false,
+          "referenceMs": 375.09179199999926,
+          "secondMs": 328.657416
+        },
+        {
+          "control": false,
+          "referenceFirst": true,
+          "referenceMs": 382.98429099999885,
+          "secondMs": 55.33470800000032
+        },
+        {
+          "control": false,
+          "referenceFirst": false,
+          "referenceMs": 328.1990420000002,
+          "secondMs": 46.4285830000008
+        },
+        {
+          "control": true,
+          "referenceFirst": true,
+          "referenceMs": 394.23612499999945,
+          "secondMs": 390.7994579999995
+        },
+        {
+          "control": false,
+          "referenceFirst": false,
+          "referenceMs": 468.49704199999906,
+          "secondMs": 63.366917000001195
+        },
+        {
+          "control": false,
+          "referenceFirst": true,
+          "referenceMs": 382.25937499999964,
+          "secondMs": 50.228250000000116
+        },
+        {
+          "control": true,
+          "referenceFirst": false,
+          "referenceMs": 264.4688750000005,
+          "secondMs": 313.16029100000014
+        },
+        {
+          "control": false,
+          "referenceFirst": true,
+          "referenceMs": 418.06925000000047,
+          "secondMs": 103.92662500000006
+        },
+        {
+          "control": false,
+          "referenceFirst": false,
+          "referenceMs": 897.0139579999995,
+          "secondMs": 53.84858399999939
+        },
+        {
+          "control": true,
+          "referenceFirst": true,
+          "referenceMs": 428.49391600000126,
+          "secondMs": 1012.1728340000009
+        },
+        {
+          "control": false,
+          "referenceFirst": false,
+          "referenceMs": 840.898333000001,
+          "secondMs": 91.43062499999724
+        }
+      ]
+    },
+    {
+      "command": "template dashboard --skeleton",
+      "referenceMs": 483.44,
+      "vpmMs": 62.04,
+      "pairedChangePct": -86.96,
+      "maxControlPct": 21.81,
+      "clearGain": true,
+      "pairs": [
+        {
+          "control": false,
+          "referenceFirst": true,
+          "referenceMs": 647.6763749999991,
+          "secondMs": 91.49595799999952
+        },
+        {
+          "control": true,
+          "referenceFirst": false,
+          "referenceMs": 664.8097500000003,
+          "secondMs": 695.8342919999996
+        },
+        {
+          "control": false,
+          "referenceFirst": true,
+          "referenceMs": 535.5262500000026,
+          "secondMs": 80.52904099999796
+        },
+        {
+          "control": false,
+          "referenceFirst": false,
+          "referenceMs": 439.6482079999987,
+          "secondMs": 80.6038750000007
+        },
+        {
+          "control": true,
+          "referenceFirst": true,
+          "referenceMs": 450.1254999999983,
+          "secondMs": 407.5921249999992
+        },
+        {
+          "control": false,
+          "referenceFirst": false,
+          "referenceMs": 393.51837499999965,
+          "secondMs": 47.91554199999882
+        },
+        {
+          "control": false,
+          "referenceFirst": true,
+          "referenceMs": 403.93025000000125,
+          "secondMs": 56.1574580000015
+        },
+        {
+          "control": true,
+          "referenceFirst": false,
+          "referenceMs": 587.8899160000001,
+          "secondMs": 459.6454159999994
+        },
+        {
+          "control": false,
+          "referenceFirst": true,
+          "referenceMs": 559.7896250000013,
+          "secondMs": 62.89025000000038
+        },
+        {
+          "control": false,
+          "referenceFirst": false,
+          "referenceMs": 433.4002079999991,
+          "secondMs": 51.04266700000153
+        },
+        {
+          "control": true,
+          "referenceFirst": true,
+          "referenceMs": 464.15991700000086,
+          "secondMs": 546.161666
+        },
+        {
+          "control": false,
+          "referenceFirst": false,
+          "referenceMs": 527.2275420000005,
+          "secondMs": 61.18462500000169
+        }
+      ]
+    }
+  ]
+}

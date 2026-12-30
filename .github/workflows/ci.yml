@@ -630,6 +630,12 @@ jobs:
           node --test packages/vcommander/test/*.test.cjs
           node scripts/astryx-conformance/commander.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vcommander scripts/astryx-conformance/commander.cjs
+      - name: Astryx offline CLI on node
+        run: |
+          npm --prefix scripts/astryx-cli-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vastryxdesign-cli/test/*.test.cjs
+          node scripts/astryx-cli-conformance/cli-contract.cjs
+          node scripts/testing-library-conformance/leaf-archives.cjs vastryxdesign-cli scripts/astryx-cli-conformance/cli-contract.cjs
       - name: Astryx theme and plugin imports on node
         run: |
           npm --prefix scripts/astryx-conformance/themes ci --ignore-scripts --no-audit --no-fund
@@ -3174,6 +3180,11 @@ jobs:
           npm --prefix scripts/astryx-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vcommander/test/*.test.cjs
           bun scripts/astryx-conformance/commander.cjs
+      - name: Astryx offline CLI on bun
+        run: |
+          npm --prefix scripts/astryx-cli-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vastryxdesign-cli/test/*.test.cjs
+          bun scripts/astryx-cli-conformance/cli-contract.cjs
       - name: Astryx theme and plugin imports on bun
         run: |
           npm --prefix scripts/astryx-conformance/themes ci --ignore-scripts --no-audit --no-fund

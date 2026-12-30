@@ -1,10 +1,16 @@
 # Release readiness
 
-As of December 29, 2026 the workspace has **525 package folders**. GitHub has
+As of December 29, 2026 the workspace has **526 package folders**. GitHub has
 **39 release families** with 82 published revisions and archives for **164 distinct
-package folders**. The other 361 folders have no published archive. Each family
+package folders**. The other 362 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
+
+The [Astryx CLI candidate](../packages/vastryxdesign-cli) covers the read-only
+authoring workflow. Its four archives include the CLI, command routing, parser
+and schema validation. Before replacing the upstream installation, retain a
+separate path for project upgrades, template writes and theme generation.
+The candidate has no public URL yet.
 
 The December 16 releases address eight reported problems in VLX, Material,
 Material React Table, translations and Scrumboard drag handling. The

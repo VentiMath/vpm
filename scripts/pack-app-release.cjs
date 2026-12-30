@@ -4,6 +4,10 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {execFileSync}=require('node:child_process');
 const materialPeers={'vmui-material':'https://github.com/VentiMath/vpm/releases/download/vmui-material-9.5.0-r4/vmui-material-9.5.0.tgz'};
 const configs={
+ 'vastryxdesign-cli':{
+  names:['vastryxdesign-cli','vcommander','vbabel-parser','vzod'],
+  direct:['vastryxdesign-cli'],fixture:'astryx-cli',contract:'cli',
+ },
  'vjsdom':{
   names:['vjsdom','vacemir-cssom','vcssstyle','vcss-tree','vcsstools-css-tokenizer','vmdn-data',
     'vcsstools-css-syntax-patches-for-csstree','vasamuzakjp-css-color','vcsstools-css-parser-algorithms',
