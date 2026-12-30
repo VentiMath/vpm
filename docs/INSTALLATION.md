@@ -1,5 +1,27 @@
 # Installing VPM packages
 
+## Astryx design tools
+
+Use [vastryxdesign-cli 0.7.36](https://github.com/VentiMath/vpm/releases/tag/vastryxdesign-cli-0.7.36)
+with Node 24 or Bun 1.5.0. Add the [direct pin](https://github.com/VentiMath/vpm/releases/download/vastryxdesign-cli-0.7.36/consumer-package.json)
+to the development dependencies and regenerate the lockfile.
+
+```json
+{
+  "devDependencies": {
+    "vastryxdesign-cli": "https://github.com/VentiMath/vpm/releases/download/vastryxdesign-cli-0.7.36/vastryxdesign-cli-0.7.36.tgz"
+  }
+}
+```
+
+The CLI pins its own vcommander, vbabel-parser and vzod archives. No overrides
+are needed. Try `bun run vastryxdesign-cli docs tokens`. Use the same executable
+name in scripts. The [command guide](../packages/vastryxdesign-cli) lists the four
+available upgrade rules and the installed Astryx packages for Neutral builds.
+Check the preview before writing changes. Keep upstream available for other
+migrations, project setup and dynamic themes.
+[Public install checks](../scripts/release-verification/2026-12-29-vastryxdesign-cli.json)
+
 ## Test windows
 
 [Install vjsdom 31.3.0](https://github.com/VentiMath/vpm/releases/tag/vjsdom-31.3.0)

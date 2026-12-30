@@ -1,0 +1,44 @@
+{
+  "checkedOn": "2026-12-29",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.5.0"
+  ],
+  "appCommit": "9f247037d1849d53a02f5b4dd45f2c33566aaea3",
+  "publicAssets": "Seven public files matched the staged bytes and GitHub SHA-256 digests.",
+  "verification": [
+    "Fresh and frozen npm and Bun installs use one direct public URL with no overrides. The CLI and three dependencies match the manifest on both installs. Removing node_modules and reinstalling from each lockfile left it unchanged.",
+    "Node and Bun passed 10 tests each and the installed CLI contract. Checks include 809 parsed templates, the four migrations, Neutral registration, generated themes and strict TypeScript consumers.",
+    "The application comparison used copies of the source. The packaged CLI supports the four rules that changed nine files. Other migrations, dynamic theme modules and project initialization remain outside this release."
+  ],
+  "releases": [
+    {
+      "tag": "vastryxdesign-cli-0.7.36",
+      "sourceCommit": "f70f3cbd4f75b28beeaf17f842ca2c2a2650341a",
+      "package": "vastryxdesign-cli",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vastryxdesign-cli-0.7.36/vastryxdesign-cli-0.7.36.tgz",
+      "archiveSha256": "63c3502081a94cb59cd95e7e87ec836a3b6af21cc91a87c39bebdcdb6bb93173",
+      "archives": 4,
+      "assets": 7,
+      "checksumsSha256": "0f4078946d955f35ae4e2d703da2a1be5e24fd113aae11a7eee37070d36f4417",
+      "helpers": [
+        {
+          "package": "vcommander",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vastryxdesign-cli-0.7.36/vcommander-12.1.0.tgz",
+          "archiveSha256": "5954260b27dd74efb5193cfd9477e255164681a28ad9ec1ee540539d53ce622b"
+        },
+        {
+          "package": "vbabel-parser",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vastryxdesign-cli-0.7.36/vbabel-parser-8.1.9.tgz",
+          "archiveSha256": "35a2d30ac533059d1f7883f8379c506d02a21eb2d595f64bcf2ac43dac88826f"
+        },
+        {
+          "package": "vzod",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vastryxdesign-cli-0.7.36/vzod-4.6.7.tgz",
+          "archiveSha256": "d6d0ea6452b774dc19dbce4b1ac7208112fa3d51c439b14ddc8db9ff8657191f"
+        }
+      ]
+    }
+  ]
+}

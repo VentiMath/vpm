@@ -1,18 +1,18 @@
 # Release readiness
 
 As of December 29, 2026 the workspace has **526 package folders**. GitHub has
-**39 release families** with 82 published revisions and archives for **164 distinct
-package folders**. The other 362 folders have no published archive. Each family
+**40 release families** with 83 published revisions and archives for **166 distinct
+package folders**. The other 360 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
-The [Astryx CLI candidate](../packages/vastryxdesign-cli) supports design
+The [Astryx CLI release](INSTALLATION.md#astryx-design-tools) supports design
 lookups, four migrations used in the 0.1.2 upgrade, template writes and
 declarative Neutral theme builds. Its four archives include the executable,
 command routing, parser and schema validation. The project supplies Astryx
 Core and Neutral for theme generation. Keep upstream available for other
-migrations, project setup and integrations. [Verification](../scripts/astryx-cli-conformance)
-covers local installs. The candidate has no public URL yet.
+migrations, project setup and integrations. [Public verification](../scripts/release-verification/2026-12-29-vastryxdesign-cli.json)
+covers fresh and frozen npm and Bun installs.
 
 The December 16 releases address eight reported problems in VLX, Material,
 Material React Table, translations and Scrumboard drag handling. The
@@ -304,7 +304,7 @@ entries blurred those boundaries.
 | `vfast-wrap-ansi` | [Published with vwrap-ansi](INSTALLATION.md#terminal-layout). [Astryx CLI ANSI wrapping](../scripts/cli-width-conformance) | Word and grapheme wrapping for styled Astryx CLI prompts through vfast-string-width. |
 | `vclack-core` | Unpublished. [Astryx CLI input and redraws](../scripts/cli-width-conformance) | Interactive input and terminal redraws for Astryx setup through vfast-wrap-ansi. |
 | `vclack-prompts` | Unpublished. [Astryx CLI questions and progress](../scripts/cli-width-conformance) | Astryx setup questions, command logs and progress indicators through vclack-core. |
-| `vcommander` | Unpublished. [Astryx and Capacitor CLI commands](../scripts/astryx-conformance) | Command routing and options for Astryx and Capacitor. |
+| `vcommander` | [Published with vastryxdesign-cli](INSTALLATION.md#astryx-design-tools). [Astryx and Capacitor CLI commands](../scripts/astryx-conformance) | Command routing and options for Astryx and Capacitor. |
 | `vjiti` | Unpublished. [Astryx theme and plugin imports](../scripts/astryx-conformance) | Project-relative JavaScript and TypeScript imports for theme tooling. |
 | `vslice-ansi` | [Published with vwrap-ansi](INSTALLATION.md#terminal-layout). [CLI checks](../scripts/terminal-layout-conformance) | Visible-column slicing for styled Capacitor CLI output. |
 | `vwrap-ansi` | [Published with vwrap-ansi](INSTALLATION.md#terminal-layout). [CLI checks](../scripts/terminal-layout-conformance) | Terminal word wrapping for Ionic, CLIUI and command prompts. |

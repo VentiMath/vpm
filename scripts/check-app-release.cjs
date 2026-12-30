@@ -46,7 +46,7 @@ async function main(){
   const reactTests=family==='vtesting-library-react' ? require('./testing-library-conformance/release-react.cjs') : null;
   const buildTools=family==='vbabel-core'||family==='vvitejs-plugin-react';
   const terminal=family==='vwrap-ansi'||buildTools?require('./terminal-layout-conformance/release.cjs'):null;
-  const verifyGraph=terminal||family==='vjsdom' ? require('./terminal-layout-conformance/release.cjs').verifyInstall : null;
+  const verifyGraph=terminal||family==='vjsdom'||family==='vastryxdesign-cli' ? require('./terminal-layout-conformance/release.cjs').verifyInstall : null;
   if(verifyGraph && !stagedBun){
    verifyGraph(dir,manifest);
    fs.rmSync(path.join(dir,'node_modules'),{recursive:true,force:true});
