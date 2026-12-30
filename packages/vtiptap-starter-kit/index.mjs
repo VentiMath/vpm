@@ -22,7 +22,7 @@ import { Heading } from "vtiptap-extension-heading";
 import { HorizontalRule } from "vtiptap-extension-horizontal-rule";
 import { Italic } from "vtiptap-extension-italic";
 import { Link } from "vtiptap-extension-link";
-import { Paragraph } from "@tiptap/extension-paragraph";
+import { Paragraph } from "vtiptap-extension-paragraph";
 import { Strike } from "vtiptap-extension-strike";
 import { Text } from "@tiptap/extension-text";
 import { Underline } from "vtiptap-extension-underline";

@@ -22,11 +22,14 @@ and Horizontal Rule are on by default. The published kit pins those two
 archives and reuses eight earlier VPM extension URLs for Bold, Blockquote,
 Code, Code Block, Italic, Link, Strike and Underline.
 
-Six Tiptap 3.35.3 packages supply Document, Hard Break, Paragraph, Text,
+The first release uses six Tiptap 3.35.3 packages for Document, Hard Break, Paragraph, Text,
 lists, cursors, history and the trailing node. Importing list and editor
 tools from their shared packages avoids six forwarding packages. The kit
 does not install upstream StarterKit or its ten corresponding mark and
 block packages. Applications still supply Core, PM and their UI bindings.
+
+The workspace also uses [VPM Paragraph](../vtiptap-extension-paragraph).
+That change awaits a new release.
 
 The tested scope is HTML and JSON editing, including nested lists,
 independent task extensions, keyboard input and silent document replacement.

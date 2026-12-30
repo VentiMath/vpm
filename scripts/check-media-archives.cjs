@@ -32,13 +32,14 @@ try {
     if (metadata.vpm?.platform === 'browser') {
       optionalArchives[name] = 'file:' + packed;
       assert.equal(metadata.engines?.node, '>=24', name + ': packed runtime baseline');
-      // StarterKit shares the editor's six upstream services and base nodes.
+      // Check the exact balance of shared Tiptap modules and VPM nodes.
       // Require precisely the approved set and validate the installed versions.
-      const hostPins = name === 'vtiptap-starter-kit'
-        ? require('./tiptap-marks-conformance/starter-release.cjs').externalPins : {};
-      if (name === 'vtiptap-starter-kit') {
+      const starter = name === 'vtiptap-starter-kit'
+        ? require('./tiptap-marks-conformance/starter-release.cjs') : null;
+      const hostPins = starter?.externalPins ?? {};
+      if (starter) {
         assert.deepEqual(Object.keys(metadata.dependencies).sort(), [
-          ...Object.keys(hostPins), 'vtiptap-extension-heading', 'vtiptap-extension-horizontal-rule',
+          ...Object.keys(hostPins), ...starter.names.filter(pkg => pkg !== name),
         ].sort());
       }
       for (const [dependency, version] of Object.entries(metadata.dependencies || {})) {

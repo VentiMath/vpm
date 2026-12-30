@@ -3304,6 +3304,17 @@
         "@tiptap/pm": "^2.11.7 || ^3.35.3",
       },
     },
+    "packages/vtiptap-extension-paragraph": {
+      "name": "vtiptap-extension-paragraph",
+      "version": "3.35.3",
+      "devDependencies": {
+        "@tiptap/core": "3.35.3",
+        "@tiptap/pm": "3.35.3",
+      },
+      "peerDependencies": {
+        "@tiptap/core": "^3.35.3",
+      },
+    },
     "packages/vtiptap-extension-strike": {
       "name": "vtiptap-extension-strike",
       "version": "3.35.3",
@@ -3400,7 +3411,6 @@
         "@tiptap/extension-document": "3.35.3",
         "@tiptap/extension-hard-break": "3.35.3",
         "@tiptap/extension-list": "3.35.3",
-        "@tiptap/extension-paragraph": "3.35.3",
         "@tiptap/extension-text": "3.35.3",
         "@tiptap/extensions": "3.35.3",
         "vtiptap-extension-blockquote": "3.35.3",
@@ -3411,6 +3421,7 @@
         "vtiptap-extension-horizontal-rule": "3.35.3",
         "vtiptap-extension-italic": "3.35.3",
         "vtiptap-extension-link": "3.35.3",
+        "vtiptap-extension-paragraph": "3.35.3",
         "vtiptap-extension-strike": "3.35.3",
         "vtiptap-extension-underline": "3.35.3",
       },
@@ -3713,8 +3724,6 @@
     "@tiptap/extension-hard-break": ["@tiptap/extension-hard-break@3.35.3", "", { "peerDependencies": { "@tiptap/core": "3.35.3" } }, "sha512-P/v1e305qLrpDjMlT+p3SiapSfC4Kf9cdvytga+du5IE6QNNu1BvpYCjoPzn2+a/nbOIsGMGWLRA9ccTw1FKLQ=="],
 
     "@tiptap/extension-list": ["@tiptap/extension-list@3.35.3", "", { "peerDependencies": { "@tiptap/core": "3.35.3", "@tiptap/pm": "3.35.3" } }, "sha512-+RbNb7rUN6lPBQSudFlTlCjr+uY0aWF37mnCRBQ6hKmHW/k5zUZzXmOBOu/nPnSUSpJyMVR6aHBkBC0tU6E6PA=="],
-
-    "@tiptap/extension-paragraph": ["@tiptap/extension-paragraph@3.35.3", "", { "peerDependencies": { "@tiptap/core": "3.35.3" } }, "sha512-k1WtcSDCNqnSI2ceuIaXdnQqirQ/My4bajCfynVKL1Jpjr4Tm0Wk/C9+ul7yQeolcr1nYJRAXp3Dyh9q3HX8Ew=="],
 
     "@tiptap/extension-text": ["@tiptap/extension-text@3.35.3", "", { "peerDependencies": { "@tiptap/core": "3.35.3" } }, "sha512-WpF8yYta1vI1S7EooFEbfh1A+OMmxfnLBogVOg0oMpvdF7joxikUb0RdMQ7A20tiFTERvzdhPx9irPXMSFvr6g=="],
 
@@ -4811,6 +4820,8 @@
     "vtiptap-extension-italic": ["vtiptap-extension-italic@workspace:packages/vtiptap-extension-italic"],
 
     "vtiptap-extension-link": ["vtiptap-extension-link@workspace:packages/vtiptap-extension-link"],
+
+    "vtiptap-extension-paragraph": ["vtiptap-extension-paragraph@workspace:packages/vtiptap-extension-paragraph"],
 
     "vtiptap-extension-strike": ["vtiptap-extension-strike@workspace:packages/vtiptap-extension-strike"],
 

@@ -7,7 +7,7 @@ const [prior] =
   require("../release-verification/2026-12-29-vtiptap.json").releases;
 const version = "3.35.3";
 const name = "vtiptap-starter-kit";
-const names = [
+const firstArchives = [
   name,
   "vtiptap-extension-heading",
   "vtiptap-extension-horizontal-rule",
@@ -31,18 +31,33 @@ const reused = [
   "strike",
   "underline",
 ].map((x) => "vtiptap-extension-" + x);
-const externalPins = Object.fromEntries(shared.map((pkg) => [pkg, version]));
-for (const pkg of reused) {
-  const old = [prior, ...prior.helpers].find((x) => x.package === pkg);
-  assert.equal(
-    old.url,
-    "https://github.com/VentiMath/vpm/releases/download/vtiptap-extensions-3.35.3/" +
-      pkg +
-      "-3.35.3.tgz",
+// A public tag keeps its original dependency graph even as the local
+// StarterKit replaces more of the editor's shared nodes.
+const replacements = ["paragraph"];
+function forTag(tag) {
+  const added = tag === name + "-" + version ? [] : replacements;
+  const names = [
+    ...firstArchives,
+    ...added.map((slug) => "vtiptap-extension-" + slug),
+  ];
+  const externalPins = Object.fromEntries(
+    shared
+      .filter((pkg) => !names.includes(pkg.replace("@tiptap/", "vtiptap-")))
+      .map((pkg) => [pkg, version]),
   );
-  externalPins[pkg] = old.url;
+  for (const pkg of reused) {
+    const old = [prior, ...prior.helpers].find((x) => x.package === pkg);
+    assert.equal(
+      old.url,
+      "https://github.com/VentiMath/vpm/releases/download/vtiptap-extensions-3.35.3/" +
+        pkg +
+        "-3.35.3.tgz",
+    );
+    externalPins[pkg] = old.url;
+  }
+  return { names, externalPins };
 }
-function check(dir, manager, run) {
+function check(dir, manager, run, { names, externalPins }) {
   const root = createRequire(path.join(dir, "package.json"));
   const load = createRequire(root.resolve(name));
   const modules = path.join(dir, "node_modules");
@@ -105,7 +120,7 @@ function check(dir, manager, run) {
   );
   console.log(
     manager +
-      ": shared runtime, 10 VPM extensions, strict types, ESM and CommonJS passed",
+      `: shared runtime, ${names.length - 1 + reused.length} VPM extensions, strict types, ESM and CommonJS passed`,
   );
 }
-module.exports = { externalPins, host, names, check };
+module.exports = { ...forTag(), host, check, forTag };

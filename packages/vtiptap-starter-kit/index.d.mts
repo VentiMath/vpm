@@ -15,7 +15,7 @@ import type { Heading } from "vtiptap-extension-heading";
 import type { HorizontalRule } from "vtiptap-extension-horizontal-rule";
 import type { Italic } from "vtiptap-extension-italic";
 import type { Link } from "vtiptap-extension-link";
-import type { Paragraph } from "@tiptap/extension-paragraph";
+import type { Paragraph } from "vtiptap-extension-paragraph";
 import type { Strike } from "vtiptap-extension-strike";
 import type { Underline } from "vtiptap-extension-underline";
 type Setting<E extends { options: object }> = false | Partial<E["options"]>;

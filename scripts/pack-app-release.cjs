@@ -45,8 +45,11 @@ const configs={
 };
 // Pin shared contexts at the application root as well as inside the closure.
 configs['vmui-material'].direct=configs['vmui-material'].names;
+function releaseConfig(family,tag) {
+ return family==='vtiptap-starter-kit' ? {...configs[family],...starter.forTag(tag)} : configs[family];
+}
 function build({family,ref,tag,out}) {
- const config=configs[family];assert.ok(config,'Unknown app release family');
+ const config=releaseConfig(family,tag);assert.ok(config,'Unknown app release family');
  const manifest=require('./pack-vlx-release.cjs').build({ref,tag,out,packageName:config.packageName??family,tagPrefix:family,names:config.names,externalPins:config.externalPins});
  const consumer={dependencies:Object.fromEntries(config.direct.map(name=>[name,manifest.packages.find(p=>p.name===name).url]))};
  Object.assign(consumer.dependencies,config.peers);
@@ -77,5 +80,5 @@ function build({family,ref,tag,out}) {
  fs.writeFileSync(path.join(out,'SHA256SUMS'),files.map(name=>createHash('sha256').update(fs.readFileSync(path.join(out,name))).digest('hex')+'  '+name).join('\n')+'\n');
  return manifest;
 }
-module.exports={build,configs};
+module.exports={build,configs,releaseConfig};
 if(require.main===module){const args=process.argv.slice(2),take=k=>args[args.indexOf(k)+1];for(const flag of ['--family','--ref','--tag','--out'])assert.ok(args.includes(flag),'Missing '+flag);build({family:take('--family'),ref:take('--ref'),tag:take('--tag'),out:take('--out')});}

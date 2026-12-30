@@ -7,7 +7,7 @@ const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const manifest=JSON.parse(fs.readFileSync(path.join(directory,'release-manifest.json')));
 const family=Object.keys(require('./pack-app-release.cjs').configs).find(name=>manifest.tag.startsWith(name+'-'));
 assert.ok(family,'Unknown release');
-const config=require('./pack-app-release.cjs').configs[family],fixture=path.join(__dirname,config.fixture+'-conformance');
+const config=require('./pack-app-release.cjs').releaseConfig(family,manifest.tag),fixture=path.join(__dirname,config.fixture+'-conformance');
 const scratch=fs.mkdtempSync(path.join(os.tmpdir(),'vpm-app-release-'));
 const run=(bin,args,cwd,env={})=>execFileSync(bin,args,{cwd,env:{...process.env,npm_config_cache:scratch+'/npm-cache',BUN_INSTALL_CACHE_DIR:scratch+'/bun-cache',...env},encoding:'utf8',timeout:family==='vmui-material'?3600000:300000,maxBuffer:8e6});
 async function main(){
@@ -40,7 +40,7 @@ async function main(){
   const dependencies=config.contract ? standalone??pins : config.leaf ? {...pins,
     ...(config.peers||config.react?{...config.peers,react:'19.3.1','react-dom':'19.3.1','@types/react':'19.2.2',csstype:'3.1.3'}:{}),...(family==='vperfect-scrollbar'?{react:'19.3.1','@types/react':'19.2.2'}:{})} :
     {...(stagedBun?{}:pins),react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0'};
-  if(stagedBun && starter)Object.assign(dependencies,starter.externalPins);
+  if(stagedBun && starter)Object.assign(dependencies,config.externalPins);
   if(config.host) Object.assign(dependencies,config.host);
   if(config.react && config.contract)Object.assign(dependencies,{react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0'});
   fs.writeFileSync(dir+'/package.json',JSON.stringify({private:true,type:'module',dependencies,...(!published&&!stagedBun&&!config.leaf&&!tiptap?{overrides:local}:{})}));
@@ -75,7 +75,7 @@ async function main(){
    assert.equal(sha(fs.readFileSync(pkg+'/package.json')),item.packageJsonSHA256);
    for(const [file,hash] of Object.entries(item.sourceFiles))assert.equal(sha(fs.readFileSync(pkg+'/'+file)),hash,item.name+'/'+file);
   }
-  if(starter){starter.check(dir,manager,run);continue;}
+  if(starter){starter.check(dir,manager,run,config);continue;}
   if(tiptap){tiptap.test(dir,manager,run);continue;}
   if(verifyGraph)verifyGraph(dir,manifest);
   if(terminal){
