@@ -33,7 +33,9 @@ The workspace also uses [VPM Paragraph](../vtiptap-extension-paragraph),
 [VPM Document](../vtiptap-extension-document)
 and [VPM Text](../vtiptap-extension-text). The workspace uses
 [VPM List](../vtiptap-extension-list) for lists and keyboard editing.
-Only `@tiptap/extensions` still provides cursors, history and trailing nodes. These changes await a new release.
+[VPM Extensions](../vtiptap-extensions) provides history, cursors and optional
+trailing nodes. All sixteen kit dependencies now come from VPM. Core and
+PM remain shared host peers. These changes await a new release.
 
 The tested scope is HTML and JSON editing, including nested lists,
 independent task extensions, keyboard input and silent document replacement.

@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 30, 2026 the workspace has **546 package folders**. GitHub has
+As of December 30, 2026 the workspace has **547 package folders**. GitHub has
 **42 release families** with 85 published revisions and archives for **185 distinct
-package folders**. The other 361 folders have no published archive. Each family
+package folders**. The other 362 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -250,7 +250,8 @@ entries blurred those boundaries.
 | `vtiptap-extension-document` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor root structure, nested blocks, empty documents and silent replacement. |
 | `vtiptap-extension-text` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor inline text, Unicode, formatting boundaries, escaping and code whitespace. |
 | `vtiptap-extension-list` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor toolbar, numbered and bulleted lists, nested items and keyboard boundaries, alongside separate task extensions. |
-| `vtiptap-starter-kit` | [Published 3.35.3](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | Published kit includes ten VPM extensions. The workspace replaces five more packages, including list editing. |
+| `vtiptap-extensions` | Unpublished. [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor undo, redo, drop and gap cursors and opt-out for the custom trailing paragraph. |
+| `vtiptap-starter-kit` | [Published 3.35.3](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | Published kit includes ten VPM extensions. All sixteen dependencies in the workspace kit are VPM packages. Core and PM are host peers. |
 | `vtiptap-extension-horizontal-rule` | [Published 3.35.3](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | Keeps surrounding text when inserting a divider. Places the cursor in the following block and reuses an existing heading or paragraph. |
 | `vtiptap-extension-underline` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor toolbar, keyboard and decorated paste. Disable the bundled copy with StarterKit 3. |
 | `vtiptap-extension-highlight` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Color selection, switching, removal, paste and HTML updates. Requires multicolor mode for the editor palette. |

@@ -279,6 +279,12 @@ node scripts/tiptap-marks-conformance/list-browser.cjs
 bun test packages/vtiptap-extension-list/test/*.test.cjs
 bun scripts/tiptap-marks-conformance/list-contract.cjs
 node scripts/tiptap-marks-conformance/archives.cjs list
+node --test packages/vtiptap-extensions/test/*.test.cjs
+node scripts/tiptap-marks-conformance/extensions-contract.cjs
+node scripts/tiptap-marks-conformance/extensions-browser.cjs
+bun test packages/vtiptap-extensions/test/*.test.cjs
+bun scripts/tiptap-marks-conformance/extensions-contract.cjs
+node scripts/tiptap-marks-conformance/archives.cjs extensions
 node --test packages/vtiptap-starter-kit/test/*.test.cjs
 bun test packages/vtiptap-starter-kit/test/*.test.cjs
 node scripts/tiptap-marks-conformance/starter-kit-contract.cjs
@@ -289,14 +295,18 @@ node scripts/check-app-release.cjs "$out"
 node scripts/check-app-release.cjs "$out" --published
 ```
 
-The workspace kit adds four VPM nodes to the published kit.
+The workspace kit adds four VPM nodes, lists and editor services.
 Paragraph and Hard Break cover alignment, nested lists, heading toggles,
 the paragraph after a divider and typed breaks with and without active marks.
 Document covers empty input, invalid roots, mixed blocks and silent HTML and
 JSON imports. Text covers marked ranges, Unicode, HTML escaping and code
 whitespace.
 
-SimpleEditor toolbar, numbered and bulleted lists, nested items and keyboard boundaries, alongside separate task extensions.
+The list comparison checks the toolbar commands, indentation, typed and
+pasted markers, and deletion at nested boundaries. It registers TaskItem
+and TaskList separately. The service comparison checks history grouping
+and depth, undo and redo shortcuts, drop and gap cursors, and the option
+to disable trailing blocks when the application supplies its own plugin.
 
 The node benchmarks use the same Tiptap host on both sides. The Document
 and Text cases include a synthetic sample with 11 paragraphs and 43 text

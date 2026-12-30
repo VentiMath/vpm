@@ -33,13 +33,10 @@ const reused = [
 ].map((x) => "vtiptap-extension-" + x);
 // A public tag keeps its original dependency graph even as the local
 // StarterKit replaces more of the editor's shared nodes.
-const replacements = ["paragraph", "hard-break", "document", "text", "list"];
+const replacements = shared.map((pkg) => pkg.replace("@tiptap/", "vtiptap-"));
 function forTag(tag) {
   const added = tag === name + "-" + version ? [] : replacements;
-  const names = [
-    ...firstArchives,
-    ...added.map((slug) => "vtiptap-extension-" + slug),
-  ];
+  const names = [...firstArchives, ...added];
   const externalPins = Object.fromEntries(
     shared
       .filter((pkg) => !names.includes(pkg.replace("@tiptap/", "vtiptap-")))
@@ -120,7 +117,7 @@ function check(dir, manager, run, { names, externalPins }) {
   );
   console.log(
     manager +
-      `: shared runtime, ${names.length - 1 + reused.length} VPM extensions, strict types, ESM and CommonJS passed`,
+      `: shared runtime, ${names.length - 1 + reused.length} VPM dependencies, strict types, ESM and CommonJS passed`,
   );
 }
 module.exports = { ...forTag(), host, check, forTag };

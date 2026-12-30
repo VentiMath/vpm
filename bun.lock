@@ -3449,11 +3449,22 @@
         "@tiptap/core": "^2.27.2 || ^3.35.3",
       },
     },
+    "packages/vtiptap-extensions": {
+      "name": "vtiptap-extensions",
+      "version": "3.35.3",
+      "devDependencies": {
+        "@tiptap/core": "3.35.3",
+        "@tiptap/pm": "3.35.3",
+      },
+      "peerDependencies": {
+        "@tiptap/core": "^3.35.3",
+        "@tiptap/pm": "^3.35.3",
+      },
+    },
     "packages/vtiptap-starter-kit": {
       "name": "vtiptap-starter-kit",
       "version": "3.35.3",
       "dependencies": {
-        "@tiptap/extensions": "3.35.3",
         "vtiptap-extension-blockquote": "3.35.3",
         "vtiptap-extension-bold": "3.35.3",
         "vtiptap-extension-code": "3.35.3",
@@ -3469,6 +3480,7 @@
         "vtiptap-extension-strike": "3.35.3",
         "vtiptap-extension-text": "3.35.3",
         "vtiptap-extension-underline": "3.35.3",
+        "vtiptap-extensions": "3.35.3",
       },
       "devDependencies": {
         "@tiptap/core": "3.35.3",
@@ -3763,8 +3775,6 @@
     "@tailwindcss/oxide-win32-x64-msvc": ["@tailwindcss/oxide-win32-x64-msvc@4.3.5", "", { "os": "win32", "cpu": "x64" }, "sha512-XiKFfIy1RWe7qK4WqByxNW7Oz1/nkOy8o/BWhHminyV1PmpUd8Eedj5v2A8h2kpqeVlz6xRnwk9Fr/ZXNLcZfg=="],
 
     "@tiptap/core": ["@tiptap/core@3.35.3", "", { "peerDependencies": { "@tiptap/pm": "3.35.3" } }, "sha512-19yPUOZOP9lw3Jyok97qTHFM4mFgan7RoNmT8HXo4aPiH66opOzTSPDMwKhCkUBnDuS5/GEH9kjD8E8AFThXRQ=="],
-
-    "@tiptap/extensions": ["@tiptap/extensions@3.35.3", "", { "peerDependencies": { "@tiptap/core": "3.35.3", "@tiptap/pm": "3.35.3" } }, "sha512-BE1WnssGBAmpRmJjsigauAImV29TQu8Fm9ovZrQv9MFLCg894Tefc7kPanhCvHfKm/gAP1ulHh7erynynCYgsw=="],
 
     "@tiptap/pm": ["@tiptap/pm@3.35.3", "", { "dependencies": { "prosemirror-changeset": "^2.4.4", "prosemirror-commands": "^1.7.2", "prosemirror-dropcursor": "^1.8.4", "prosemirror-gapcursor": "^1.4.1", "prosemirror-history": "^1.5.1", "prosemirror-inputrules": "^1.5.1", "prosemirror-keymap": "^1.2.3", "prosemirror-model": "^1.25.12", "prosemirror-schema-list": "^1.5.1", "prosemirror-state": "^1.4.4", "prosemirror-tables": "^1.8.5", "prosemirror-transform": "^1.12.2", "prosemirror-view": "^1.42.6" } }, "sha512-4zKEl6cjLywBCx0cgoEIswka2DzSFJLdYITWdcuGFJGo+kgIt+FqVaNgN/IUesW9Qbfl669JNEdELKsbzFwaHg=="],
 
@@ -4883,6 +4893,8 @@
     "vtiptap-extension-typography": ["vtiptap-extension-typography@workspace:packages/vtiptap-extension-typography"],
 
     "vtiptap-extension-underline": ["vtiptap-extension-underline@workspace:packages/vtiptap-extension-underline"],
+
+    "vtiptap-extensions": ["vtiptap-extensions@workspace:packages/vtiptap-extensions"],
 
     "vtiptap-starter-kit": ["vtiptap-starter-kit@workspace:packages/vtiptap-starter-kit"],
 

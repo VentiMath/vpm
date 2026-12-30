@@ -16,7 +16,7 @@ import {
   Gapcursor,
   UndoRedo,
   TrailingNode,
-} from "@tiptap/extensions";
+} from "vtiptap-extensions";
 import { HardBreak } from "vtiptap-extension-hard-break";
 import { Heading } from "vtiptap-extension-heading";
 import { HorizontalRule } from "vtiptap-extension-horizontal-rule";

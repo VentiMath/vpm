@@ -9,7 +9,7 @@ import type {
 } from "vtiptap-extension-list";
 import type { Code } from "vtiptap-extension-code";
 import type { CodeBlock } from "vtiptap-extension-code-block";
-import type { Dropcursor, UndoRedo, TrailingNode } from "@tiptap/extensions";
+import type { Dropcursor, UndoRedo, TrailingNode } from "vtiptap-extensions";
 import type { HardBreak } from "vtiptap-extension-hard-break";
 import type { Heading } from "vtiptap-extension-heading";
 import type { HorizontalRule } from "vtiptap-extension-horizontal-rule";

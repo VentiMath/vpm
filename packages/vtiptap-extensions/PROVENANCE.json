@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "@tiptap/extensions",
+    "version": "3.35.3",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-30",
+    "npmIntegrity": "sha512-BE1WnssGBAmpRmJjsigauAImV29TQu8Fm9ovZrQv9MFLCg894Tefc7kPanhCvHfKm/gAP1ulHh7erynynCYgsw=="
+  },
+  "caller": {
+    "revision": "a3e5859d79c817b562d9f8d4af658f3999afafaa",
+    "version": "3.35.3",
+    "npmIntegrity": "sha512-BE1WnssGBAmpRmJjsigauAImV29TQu8Fm9ovZrQv9MFLCg894Tefc7kPanhCvHfKm/gAP1ulHh7erynynCYgsw==",
+    "scope": "SimpleEditor undo, redo, drop and gap cursors and opt-out for the custom trailing paragraph"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "SimpleEditor undo, redo, drop and gap cursors and opt-out for the custom trailing paragraph. HTML and JSON editing on Tiptap 3.35.3."
+  },
+  "changes": [
+    "Bind undo, redo and cursors to the editor’s existing ProseMirror runtime. Keep automatic trailing blocks optional."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/extensions",
+    "https://tiptap.dev/docs/editor/extensions/functionality/undo-redo"
+  ]
+}
