@@ -36,14 +36,21 @@ try {
       // Require precisely the approved set and validate the installed versions.
       const starter = name === 'vtiptap-starter-kit'
         ? require('./tiptap-marks-conformance/starter-release.cjs') : null;
-      const hostPins = starter?.externalPins ?? {};
+      const pm = name === 'vtiptap-pm'
+        ? require('./tiptap-host-conformance/release.cjs').config : null;
+      const hostPins = pm?.externalPins ?? starter?.externalPins ?? {};
+      if (pm) {
+        assert.deepEqual(Object.keys(metadata.dependencies).sort(), [
+          ...Object.keys(hostPins), 'vprosemirror-dropcursor', 'vprosemirror-gapcursor',
+        ].sort());
+      }
       if (starter) {
         assert.deepEqual(Object.keys(metadata.dependencies).sort(), [
           ...Object.keys(hostPins), ...starter.names.filter(pkg => pkg !== name),
         ].sort());
       }
       for (const [dependency, version] of Object.entries(metadata.dependencies || {})) {
-        const external = Object.hasOwn(hostPins, dependency) && dependency.startsWith('@tiptap/');
+        const external = Object.hasOwn(hostPins, dependency) && dependency.startsWith(pm ? 'prosemirror-' : '@tiptap/');
         if (external) assert.equal(version, hostPins[dependency], dependency);
         const base = external ? path.join(root, 'packages', name, 'node_modules') : path.join(root, 'packages');
         assert.equal(version, require(path.join(base, dependency, 'package.json')).version, dependency);
