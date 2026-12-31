@@ -58,6 +58,43 @@ for (const [name, extra] of [
     },
   });
 cases.push({
+  name: "panel close with direction guard",
+  make(file) {
+    let open;
+    const direction = "rtl";
+    const { node } = mount(file, {
+      onSwipedLeft: () => {
+        if (open && direction === "rtl") open = false;
+      },
+      onSwipedRight: () => {
+        if (open && direction === "ltr") open = false;
+      },
+    });
+    const touch = (x, timeStamp) => ({
+      touches: [{ identifier: 1, clientX: x, clientY: 100 }],
+      timeStamp,
+    });
+    const start = touch(160, 1),
+      left = touch(90, 11),
+      right = touch(230, 11),
+      end = { touches: [], timeStamp: 21 };
+    return () => {
+      open = true;
+      node.dispatch("touchstart", start);
+      node.dispatch("touchmove", right);
+      node.dispatch("touchend", end);
+      const stayed = open;
+      node.dispatch("touchstart", start);
+      node.dispatch("touchmove", left);
+      node.dispatch("touchend", end);
+      return stayed && !open;
+    };
+  },
+  validate(closed) {
+    assert.equal(closed, true);
+  },
+});
+cases.push({
   name: "hook callback rerender with unchanged listeners",
   make(file) {
     const callback = () => {};

@@ -45,10 +45,9 @@ try {
       fs.readFileSync(path.join(pkg, file)),
       file,
     );
-  for (const [manager, react] of [
-    ["npm", "19.1.0"],
-    ["bun", "19.2.4"],
-  ]) {
+  const { react, "@types/react": reactTypes } =
+    require("./package.json").dependencies;
+  for (const manager of ["npm", "bun"]) {
     const cwd = path.join(temp, manager);
     fs.mkdirSync(cwd);
     fs.writeFileSync(
@@ -60,7 +59,7 @@ try {
           "vreact-swipeable": "file:" + archive,
           react,
           "react-dom": react,
-          "@types/react": "19.2.14",
+          "@types/react": reactTypes,
         },
       }),
     );
@@ -73,6 +72,7 @@ try {
       ],
       cwd,
     );
+    fs.rmSync(path.join(cwd, "node_modules"), { recursive: true, force: true });
     const lock = path.join(
         cwd,
         manager === "npm" ? "package-lock.json" : "bun.lock",
@@ -86,6 +86,10 @@ try {
       cwd,
     );
     assert.deepEqual(fs.readFileSync(lock), before);
+    assert.equal(
+      require(path.join(cwd, "node_modules/react/package.json")).version,
+      react,
+    );
     const entry = path.join(cwd, "node_modules/vreact-swipeable"),
       env = { VPM_SWIPEABLE_ENTRY: entry, VPM_REACT_ROOT: cwd };
     fs.writeFileSync(
@@ -156,7 +160,7 @@ try {
     );
   }
   console.log(
-    "Exact archives: fresh/frozen npm/Bun, Node/Bun CJS/ESM SSR, TS7 DOM types, upstream/regression cases and Chrome gesture/scroll checks on React19.1/19.2 pass.",
+    "Exact archives: fresh/frozen npm/Bun, Node/Bun CJS/ESM SSR, TS7 DOM types, upstream/regression cases and Chrome gesture/scroll checks on the application React release pass.",
   );
 } finally {
   fs.rmSync(temp, { recursive: true, force: true });

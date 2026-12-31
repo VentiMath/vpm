@@ -85,6 +85,8 @@ The [vky site trial](../scripts/ky-conformance/README.md#site-trial) verified bo
 
 `vqs` covers both settings imports and supplies its own types. The [site trial](../scripts/qs-conformance/#consumer-trial) removed the direct qs and @types/qs pins. Removing the transitive copies also required separating the routing test from the Firebase HTTP handler. The package is unpublished.
 
+The [vreact-swipeable site trial](../scripts/swipeable-conformance/README.md#site-trial) verified both configurator dialogs and messenger in LTR and RTL. Publication is pending. Update the hook imports, handler types and test mock together.
+
 `visexe` and `vwhich` add two independently built, unpublished build-tool
 packages. Their current and app-pinned lookup contracts pass; the unchanged
 cross-spawn resolver uses both through the new PATH lookup implementation.

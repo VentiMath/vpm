@@ -1,54 +1,67 @@
-# Isolated measurements
+# vreact-swipeable measurements
 
-Node 24.22.1 and Bun 1.4.4 on Apple M1 Pro; control is react-swipeable 7.0.2.
-Fresh isolated workers run four balanced AB/BA pairs plus two identical-source
-control pairs. Warmup and validation are outside timing; twelve raw rounds,
-calibration and source hashes are retained. Direction is established only when
-all comparison pairs agree beyond their controls.
+Each timed
+implementation runs alone in a fresh process. Four comparison pairs use
+balanced upstream-first / VPM-first order; two further pairs run identical
+upstream code in separate processes as controls. Warmup lasts at least 150 ms
+per case, followed by recalibration on warmed code, four warmup blocks and 12
+recorded blocks. Both workers in a pair use the same iteration count, targeting
+10 ms blocks with a one-million-operation cap. Results are retained and checked
+outside timing. All samples are kept, including outliers.
 
-| Workload | Node upstream → VPM (ns/op) | Bun upstream → VPM (ns/op) |
-| --- | ---: | ---: |
-| ten-move touch gesture | 1,338 → 860; 34.7% lower time | 1,596 → 537; 66.3% lower time |
-| rotated directional touch gesture | 1,810 → 1,596; 12.5% lower time | 2,385 → 1,491; 37.2% lower time |
-| mouse drag and cleanup | 1,783 → 1,851; 3.5% higher time | 2,014 → 1,184; 42.6% lower time |
-| hook callback rerender with unchanged listeners | 382 → 138; 63.6% lower time | 345 → 125; 63.8% lower time |
-| actual React server hook initialization | 1,683 → 1,269; 24.6% lower time | 1,476 → 1,093; 26.3% lower time |
+The comparison units are per-process medians. The change column is the median
+of four process-pair percentage changes; the two order columns expose order
+sensitivity. The nanosecond columns are medians of the four process medians.
+They need not produce exactly the percentage in the change column.
 
-The final ten-move touch workload takes 34.7% less paired time on Node and 66.3%
-less on Bun. Rotated gestures, callback-only rerenders and real React server
-initialization also improve beyond controls on both. Bun mouse tracking improves.
+A direction is unestablished when it reverses across processes or any pair
+overlaps the largest absolute control difference (with a minimum 2% floor).
+This is a conservative descriptive check, not a confidence interval. Process
+isolation reduces shared JIT feedback; environmental noise and GC remain.
+Negative changes mean less time; these are local workload measurements, not
+application throughput or latency guarantees.
 
-**Node mouse tracking costs 3.5% more paired time**, with a median increase of 68ns
-per complete ten-move gesture (1,783 → 1,851ns). The measured path includes the
-additional window-blur listener and reliable cleanup. Those correctness safeguards
-remain enabled. This is a small processing regression, not an application or
-browser input-latency measurement; no tuning claim hides it.
+## Node 24.22.1
 
-Bun touch controls were noisy (up to 34.4%); the final comparison directions still
-exceed their corresponding controls in every pair. All samples are retained.
-These final reports were rerun after the same-event ref-detachment guard changed
-the runtime; the earlier source revision is not mixed into the results. Paired
-percentages can differ from ratios of overall medians.
+Recorded 2026-12-31T21:10:58.016Z on Apple M1 Pro, darwin/arm64.
 
-Gesture and rerender workloads invoke each public hook through the same deterministic
-hook/host harness, with callback delivery and synthetic event listener dispatch.
-The gesture workloads include start, ten moves and completion; the mouse case
-includes document-listener attachment/removal. They isolate package operations;
-they do not time React DOM scheduling, browser event dispatch or scrolling. The
-last workload is actual production React 19.1 server rendering, separately labeled.
-Setup and library loading are outside timing.
+[Raw samples, processes, controls and source hashes](node-isolated.json).
 
-The implementation keeps scalar gesture state private and emits callback snapshots,
-rather than repeatedly replacing the whole controller state. Listener configuration
-is checked after commit; unchanged flags do not reattach listeners. Cancellation,
-iframe ownership and private internal state remain enabled during these measurements.
-No app latency, touch-device responsiveness or browser rendering speedup is claimed.
+| Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| ten-move touch gesture | 1467 | 935 | -38.2% | -32.3% | -39.7% | 13.4% | lower time in every pair, beyond control spread |
+| rotated directional touch gesture | 2020 | 1690 | -16.4% | -12.1% | -16.4% | 3% | unestablished at this precision |
+| mouse drag and cleanup | 1997 | 2119 | 8.4% | 30.1% | 8.4% | 14.2% | unestablished at this precision |
+| panel close with direction guard | 1321 | 825 | -34.4% | -34% | -34.4% | 4.4% | lower time in every pair, beyond control spread |
+| hook callback rerender with unchanged listeners | 418 | 145 | -65.3% | -72.2% | -64.1% | 5.6% | lower time in every pair, beyond control spread |
+| actual React server hook initialization | 1919 | 1447 | -19.1% | -24.8% | 0.1% | 34.5% | unestablished at this precision |
 
-[Node raw samples](node-isolated.json) · [Bun raw samples](bun-isolated.json)
+## Bun 1.5.0
 
-After installing the [fixture](../../../../scripts/swipeable-conformance/README.md):
+Recorded 2026-12-31T21:11:23.721Z on Apple M1 Pro, darwin/arm64.
+
+[Raw samples, processes, controls and source hashes](bun-isolated.json).
+
+| Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| ten-move touch gesture | 1545 | 483 | -68.7% | -67.9% | -70.3% | 5.1% | lower time in every pair, beyond control spread |
+| rotated directional touch gesture | 2542 | 1542 | -39.4% | -41.5% | -36.6% | 12.3% | lower time in every pair, beyond control spread |
+| mouse drag and cleanup | 2043 | 1058 | -48.1% | -48.1% | -48.1% | 1% | lower time in every pair, beyond control spread |
+| panel close with direction guard | 1261 | 339 | -73.2% | -73.2% | -73.6% | 2.3% | lower time in every pair, beyond control spread |
+| hook callback rerender with unchanged listeners | 352 | 123 | -65.3% | -64.3% | -65.4% | 5.7% | lower time in every pair, beyond control spread |
+| actual React server hook initialization | 1522 | 1164 | -22.8% | -26.5% | -22.8% | 4% | lower time in every pair, beyond control spread |
+
+## Reproduce
+
+Run these commands from the repository root after installing the pinned
+fixtures used by bench/compare.cjs:
 
 ```sh
 OUTPUT=packages/vreact-swipeable/bench/results/node-isolated.json node packages/vreact-swipeable/bench/compare.cjs
 OUTPUT=packages/vreact-swipeable/bench/results/bun-isolated.json bun packages/vreact-swipeable/bench/compare.cjs
+node scripts/render-bench-report.cjs packages/vreact-swipeable results compare.cjs
 ```
+
+The renderer verifies the source hashes and recording structure before writing
+this page. File hashes are SHA-256; directory hashes cover a sorted recursive
+name/hash manifest. Historical reports remain in repository history.
