@@ -1,0 +1,21 @@
+{
+  "upstream": {
+    "name": "@tiptap/core",
+    "version": "3.35.3",
+    "integrity": "sha512-19yPUOZOP9lw3Jyok97qTHFM4mFgan7RoNmT8HXo4aPiH66opOzTSPDMwKhCkUBnDuS5/GEH9kjD8E8AFThXRQ=="
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "targetScope": "SimpleEditor using the VPM StarterKit, React and ProseMirror host. No runtime delegation to the upstream Tiptap core.",
+    "method": "Written from the caller, VPM extension contracts and differential editor observations. Upstream package installed only in the reference fixture.",
+    "replacementStatus": "complete for documented application scope"
+  },
+  "changes": [
+    "Resolve the shared PM module format at each entry and batch chained commands into one transaction.",
+    "Use the existing VPM extension registry and PM peer for the schema and history."
+  ],
+  "caller": {
+    "revision": "d87a152861ba2683a990a6515dad56701d3f9d35",
+    "scope": "SimpleEditor documentation example, including custom Link, TrailingNode, Selection and React upload node"
+  }
+}

@@ -555,6 +555,9 @@ jobs:
           node --test packages/vtiptap-react/test/*.test.cjs
           node scripts/tiptap-host-conformance/react-browser.cjs
           node scripts/tiptap-host-conformance/archives.cjs
+          VPM_EDITABLE=1 node scripts/tiptap-host-conformance/pm-browser.cjs
+          VPM_EDITABLE=1 node scripts/tiptap-host-conformance/react-browser.cjs
+          node_modules/.bin/tsc --ignoreConfig --target es2022 --module nodenext --noEmit --strict packages/vtiptap-core/index.d.cts packages/vtiptap-core/index.d.mts packages/vprosemirror-view/index.d.cts packages/vprosemirror-view/index.d.mts
           node --test packages/vtiptap-extensions/test/*.test.cjs
           node scripts/tiptap-marks-conformance/extensions-contract.cjs
           node scripts/tiptap-marks-conformance/extensions-browser.cjs
@@ -2281,6 +2284,7 @@ jobs:
       - run: node scripts/prosemirror-schema-list-conformance/archives.cjs
       - run: npm --prefix scripts/prosemirror-view-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node --test packages/vprosemirror-view/test/editable.test.cjs
+      - run: node --test packages/vtiptap-core/test/editor.test.cjs
       - run: node scripts/prosemirror-view-conformance/run.cjs
       - run: node scripts/prosemirror-view-conformance/archives.cjs
       - run: npm --prefix scripts/radix-hydrated-conformance ci --ignore-scripts --no-audit --no-fund
@@ -4377,6 +4381,8 @@ jobs:
       - run: node scripts/prosemirror-schema-list-conformance/archives.cjs
       - run: npm --prefix scripts/prosemirror-view-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vprosemirror-view/test/editable.test.cjs
+      - run: npm --prefix scripts/tiptap-host-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun test packages/vtiptap-core/test/editor.test.cjs
       - run: node scripts/prosemirror-view-conformance/run.cjs
       - run: node scripts/prosemirror-view-conformance/archives.cjs
       - run: npm --prefix scripts/radix-hydrated-conformance ci --ignore-scripts --no-audit --no-fund

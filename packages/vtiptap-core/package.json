@@ -1,0 +1,53 @@
+{
+  "name": "vtiptap-core",
+  "version": "3.35.3",
+  "private": true,
+  "description": "Editor and extension host for VentiMath's Tiptap documentation example",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    }
+  },
+  "files": [
+    "index.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "core.cjs",
+    "commands.cjs",
+    "schema.cjs",
+    "rules.cjs",
+    "README.md",
+    "PROVENANCE.json",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "sideEffects": false,
+  "license": "MIT",
+  "peerDependencies": {
+    "@tiptap/pm": "3.35.3"
+  },
+  "vpm": {
+    "platform": "browser"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vtiptap-core"
+  },
+  "main": "index.cjs",
+  "module": "index.mjs",
+  "types": "index.d.cts",
+  "devDependencies": {
+    "@tiptap/pm": "3.35.3"
+  }
+}

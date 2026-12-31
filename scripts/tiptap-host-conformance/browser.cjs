@@ -59,6 +59,20 @@ async function compile(file, own, mode, extra = []) {
   const temp = fs.mkdtempSync(path.join(__dirname, "node_modules/.editor-"));
   try {
     const aliases = {};
+    const editable = process.env.VPM_EDITABLE === "1";
+    if (own && editable) {
+      aliases["prosemirror-view"] = "vprosemirror-view";
+      extra = [
+        ...extra,
+        "vprosemirror-view",
+        "vtiptap-core",
+        "vtiptap-starter-kit",
+        ...Object.keys(
+          require("../../packages/vtiptap-starter-kit/package.json")
+            .dependencies,
+        ),
+      ];
+    }
     if (own) {
       for (const name of [
         "vtiptap-pm",
@@ -90,6 +104,28 @@ async function compile(file, own, mode, extra = []) {
       define: { "process.env.NODE_ENV": JSON.stringify(mode) },
     });
     if (own) {
+      if (editable) {
+        const modules = Object.keys(result.metafile.inputs);
+        for (const dir of [
+          "vtiptap-core",
+          "vprosemirror-view",
+          "prosemirror-model",
+          "prosemirror-state",
+        ]) {
+          assert.equal(
+            modules.filter(
+              (k) => k.includes("/" + dir + "/") && /\/index\.m?js$/.test(k),
+            ).length,
+            1,
+            dir,
+          );
+        }
+        assert.ok(
+          !modules.some((k) =>
+            /node_modules\/(?:@tiptap\/core|prosemirror-view)\//.test(k),
+          ),
+        );
+      }
       for (const key of Object.keys(result.metafile.inputs)) {
         assert.doesNotMatch(
           key,

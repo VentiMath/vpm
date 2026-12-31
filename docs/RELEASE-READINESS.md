@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 30, 2026 the workspace has **553 package folders**. GitHub has
+As of December 30, 2026 the workspace has **554 package folders**. GitHub has
 **44 release families** with 91 published revisions and archives for **195 distinct
-package folders**. The other 358 folders have no published archive. Each family
+package folders**. The other 359 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -389,7 +389,8 @@ entries blurred those boundaries.
 | `vprosemirror-dropcursor` | [Published 1.8.4](INSTALLATION.md#tiptap-editor-hosts). Drag feedback and valid drop positions in the Tiptap editor on the shared PM host. | Pinned by vtiptap-pm. Use the same PM archive for the Core peer. |
 | `vprosemirror-gapcursor` | [Published 1.4.1](INSTALLATION.md#tiptap-editor-hosts). Keyboard and pointer selections between non-text blocks in Tiptap on the shared PM host. | Pinned by vtiptap-pm. Use the same PM archive for the Core peer. |
 | `vprosemirror-model`, `-transform`, `-state`, `-schema-list`, `-commands`, `-history`, `-keymap` and helpers | Documented model/editing units implemented, unreleased; whole editor acceptance still pending. | Preserve the requested feature-complete editor gate. Do not sell these as a complete editor cutover. Some can technically ship separately, but they do not complete View/input behavior. |
-| `vprosemirror-view` | Editable candidate for SimpleEditor, tested against shared ProseMirror and the existing core. | Unreleased. Check real IMEs, mobile, drag moves and broader browser selection before cutover. |
+| `vtiptap-core` | SimpleEditor candidate tested with the published VPM extensions, React and PM adapters, and the new editable view. | Unreleased. Keep one core and PM host throughout the application and verify the complete release graph before adoption. |
+| `vprosemirror-view` | Editable candidate for SimpleEditor, tested with the existing core and vtiptap-core. | Unreleased. Check real IMEs, mobile, drag moves and broader browser selection before cutover. |
 | `vredux` | Store APIs implemented and tested; unreleased. | No present need to add it for the app's VPM drag-and-drop: `vhello-pangea-dnd` has no Redux runtime dependency. A new actual caller would justify a release. |
 | `vtanstack-react-virtual` / `vtanstack-virtual-core` | Finished for documented single-lane table virtualization scope; unreleased. | A paired release and app caller acceptance when virtualization is enabled. Current flat table callers do not explicitly enable it; installing another package alone creates no feature. Masonry/end-anchored feeds and iOS momentum are excluded. |
 | `vobject-hash`, `vordered-map`, `vfunctional-red-black-tree` | Not needed by the current owned caller graph; retained comparison/legacy code, not completed independent replacements. | Their callers eliminated them. Do not publish or rebuild them merely to increase a count. |

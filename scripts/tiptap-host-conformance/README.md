@@ -59,3 +59,20 @@ This checks every public asset byte and installs the public URLs without
 staging. Bun uses the consumer manifest's PM override. npm binds the PM peer
 name directly to the same archive. Both probes check that the host and its
 peer expose the same selection, model, transform, view and gap cursor classes.
+
+## Editable editor candidates
+
+Use the pinned host and DOM fixtures from the repository root.
+
+```sh
+npm --prefix scripts/tiptap-host-conformance ci --ignore-scripts
+npm --prefix scripts/prosemirror-view-conformance ci --ignore-scripts
+node --test packages/vprosemirror-view/test/*.test.cjs packages/vtiptap-core/test/*.test.cjs
+bun test packages/vprosemirror-view/test/ packages/vtiptap-core/test/
+VPM_EDITABLE=1 node scripts/tiptap-host-conformance/pm-browser.cjs
+VPM_EDITABLE=1 node scripts/tiptap-host-conformance/react-browser.cjs
+```
+
+The browser switch replaces the core, view and StarterKit together. The comparison rejects a second ProseMirror model or state and checks for upstream core or view modules in the candidate bundle. Run the checks without the switch to exercise the released React and PM hosts with the original core and view.
+
+The separate core fixture loads the same VPM extensions into both cores using the pinned PM runtime. It tests changes to the core in isolation and provides the workload for its benchmark. The local application trial additionally used a direct file binding and override for the core, an override for the view, and local archives for the view’s three read-only dependencies. Those aliases are for isolated trials only. There is no new public release.

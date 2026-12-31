@@ -1,0 +1,1408 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-31T07:54:26.781Z",
+  "runtime": {
+    "node": "24.22.1",
+    "acorn": "8.18.0",
+    "ada": "4.0.0",
+    "amaro": "1.1.11",
+    "ares": "1.34.9",
+    "brotli": "1.2.0",
+    "cldr": "48.0",
+    "icu": "78.3",
+    "llhttp": "9.4.3",
+    "merve": "1.2.2",
+    "modules": "137",
+    "napi": "10",
+    "nbytes": "0.1.4",
+    "ncrypto": "0.0.1",
+    "nghttp2": "1.70.0",
+    "nghttp3": "",
+    "ngtcp2": "",
+    "openssl": "3.5.9",
+    "simdjson": "4.6.11",
+    "simdutf": "6.4.0",
+    "sqlite": "3.53.4",
+    "tz": "2026e",
+    "undici": "7.30.1",
+    "unicode": "17.0",
+    "uv": "1.52.1",
+    "uvwasi": "0.0.23",
+    "v8": "13.6.233.17-node.58",
+    "zlib": "1.3.2.1-motley-285e94b",
+    "zstd": "1.5.7"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/prosemirror-view-conformance/package-lock.json": "c7d2f5cfd07ba8220f26f50cc6b856953fac7dea88cc61e8f1df9b45de94facf",
+    "../../scripts/tiptap-host-conformance/core-fixture.cjs": "b870ed85b3c53c92c30060e57a32c228b6b049cb28b17873f065fdb8b3f73eee",
+    "../../scripts/tiptap-host-conformance/package-lock.json": "9212dfc21d141848b5b8ce260b39c0a74ec721cde3675dfba4c2ba6f091d755e",
+    "../vtiptap-extension-blockquote/index.cjs": "cd0d93a6357f564ab51ed9d96848ed4e829a535cad293049f04d891041f624bb",
+    "../vtiptap-extension-blockquote/node.cjs": "7d8ee5c49c0b6cd2ef60208a08c58632ce33d0af2019d6034ae9b3bc42bb4105",
+    "../vtiptap-extension-bold/emphasis.cjs": "314c4ab6c8670916ceded3fb1143d47a986fba02e1377e0e95d60db1843fcaa0",
+    "../vtiptap-extension-bold/index.cjs": "7c488ad6fa49a24284c959362fdf1e7d4a6c3d149faebae9eb0a376d893ebbdd",
+    "../vtiptap-extension-bold/mark.cjs": "66b6ab97156cab985aa2756510104db501c4d22748212cbf7958ad712f4b82df",
+    "../vtiptap-extension-code-block/index.cjs": "ddf23b9afec77f43259682f30553f69d9a2427d5551f114e385dcc1a76ad9a19",
+    "../vtiptap-extension-code-block/node.cjs": "86412f5ad27da1b45698c71ff0d4c901b4db8c9ffc911d7651a1bc3985bd7344",
+    "../vtiptap-extension-code/index.cjs": "e7bab1942202341df74f7c588c3033bfbcdd2bdae05489bb0fc2956a1c27ca27",
+    "../vtiptap-extension-code/mark.cjs": "b4de05491a7b039c9428bdb94fcbaa07fe5b3e1113e49d1deaea117a23da1ae3",
+    "../vtiptap-extension-document/index.cjs": "772988cfd9ea03de94695bed2de6be8f175cb70a4eff999507acee94c3782a08",
+    "../vtiptap-extension-document/node.cjs": "d0dfcb54cecbcfa8ca7ee0958d1c84ba66912cdd80eb0938a105127550a0d337",
+    "../vtiptap-extension-hard-break/index.cjs": "c39496b06b5b3dec89f778e3b790061b460b98733de4bb210eec17c13ddf923b",
+    "../vtiptap-extension-hard-break/node.cjs": "f82297ab9e4e3de3d30967549c182760a3443e34d55dfd3fc3d210f1c25a4dbd",
+    "../vtiptap-extension-heading/index.cjs": "7244f7768bb665c8edb27a589bd3a1900766a517e2666784a6095f2229ea7312",
+    "../vtiptap-extension-heading/node.cjs": "2a7feab5ade227cbedfdec0d281733d5992662eb254c3c2db450faf5e570b26f",
+    "../vtiptap-extension-highlight/index.cjs": "68f45d6e16dfb73557cb35285a59e60e165dad7742d003f9047851f8552606bc",
+    "../vtiptap-extension-highlight/mark.cjs": "3c727f6e64687c75b0db53b32bb41e45874384c4edfb21f4143ec4301392cd01",
+    "../vtiptap-extension-horizontal-rule/index.cjs": "47cb2636f4a921e4a945e2fa887f6e4bb65066501ba3f6c767fa95d5df2711e2",
+    "../vtiptap-extension-horizontal-rule/node.cjs": "b6573b42a55264a8154403e7777855bbb60689d81bba03ea22cd59e33c78be69",
+    "../vtiptap-extension-image/image.cjs": "cb917f53b07c53f00880080882c7cc31234902ec3e9e14dfd82bd5aaea8c9ff1",
+    "../vtiptap-extension-image/index.cjs": "899febc6dfbc7c5e68753938df6036ef8d5ef7a8689c9f95cbd4c6a06308f78a",
+    "../vtiptap-extension-italic/emphasis.cjs": "314c4ab6c8670916ceded3fb1143d47a986fba02e1377e0e95d60db1843fcaa0",
+    "../vtiptap-extension-italic/index.cjs": "11002a0c7ea39109d46422b0a33af11a5c4fb9fffed334814a432aeedaddfafa",
+    "../vtiptap-extension-italic/mark.cjs": "31dc0d31c2540cdcf3dda9c96414e97a1eb5347078294cbdddcbbe353be31a95",
+    "../vtiptap-extension-link/index.cjs": "ec0e3def4829509636390d292913bcd8dfb2805b87483186b73b009e9be68aa9",
+    "../vtiptap-extension-link/link.cjs": "856d56d03b5574607c85aa05891c5ce974186be07f1e640c21a856e9770de74d",
+    "../vtiptap-extension-link/urls.cjs": "ec26f07934a6f0b5f9bd70691f38f2a8ee45dbcd22e08f8f27a00cc69a0bfbf4",
+    "../vtiptap-extension-list/index.cjs": "bf37a29a475ab0beb0d9f29d8e31eae1478e840ca9b6ca0517493e7faf0236c5",
+    "../vtiptap-extension-list/keys.cjs": "a6bffb09711a25490277e62fb3b16cc18797fbb96c89f7b52fd20fb1802b5896",
+    "../vtiptap-extension-list/list.cjs": "cf47c65045797420db3ae9e944cf48f177e64c530b5a41aa301195221546853d",
+    "../vtiptap-extension-list/markers.cjs": "e4db5676e0e891102c54a5ab99a808e0024694b7a4d4a392ca5cbcd58cd938ed",
+    "../vtiptap-extension-paragraph/index.cjs": "57437a4cb97dd8aaac15d901f742cf30024ca04be44af7544b3133b7f12eb905",
+    "../vtiptap-extension-paragraph/node.cjs": "883f3f1bafff07fb5c418cf20342415cb84f98cff551be6dba9bf1e7ced066a0",
+    "../vtiptap-extension-strike/index.cjs": "227b4f05ecacddf6ece84cf30b8dcd3a05944e6c55ded728fe4b98bbaa886b0b",
+    "../vtiptap-extension-strike/mark.cjs": "768a17b0d5ce7c21e8f4caa819744308d63bb711aef852f4281a1f88cc051edf",
+    "../vtiptap-extension-subscript/index.cjs": "e12aef8120b1b0aa13391da7b2d23e98ca3bb60a65f26eea0fb323935d8c5ea7",
+    "../vtiptap-extension-subscript/mark.cjs": "e8b9785eb3a76ebc6cb4ba135d8bf97680eb04046c5af77ca947d9864f608bd2",
+    "../vtiptap-extension-superscript/index.cjs": "e66faab8ac72a0978b4ae04b58c40ea81e4f1a46c5ded4a5ccd9925d6e76e70b",
+    "../vtiptap-extension-superscript/mark.cjs": "9b3afefc84d8463f912698e3a3927624c06ff6aacf2c7d57b431cc65aba44521",
+    "../vtiptap-extension-task-item/index.cjs": "75b51f02d25798db84b41ff098534b948b7b1a5017eddd7d8763f90f15d613d3",
+    "../vtiptap-extension-task-item/task-item.cjs": "56dfc76d9a841c822094f027dce5a7ceb947dfc389d00bd0da9b2484428783bc",
+    "../vtiptap-extension-task-list/index.cjs": "f4673a697e91dcc1c0d8b1bdb02289b38e0b1d91ff3e665859936d8989c9f817",
+    "../vtiptap-extension-task-list/task-list.cjs": "9fab44b6dfdbe954807d80734c979125167de9565514f62b5af8e9164823b661",
+    "../vtiptap-extension-text-align/alignment.cjs": "a11154bcc5aa97e01f14b3ed37a68dde91f2fc735e305e266f461b610464a619",
+    "../vtiptap-extension-text-align/index.cjs": "089ea1ff81b5272bd5014a4cdfe0642e5c3521e3cf11289961f275b57d7e7a7e",
+    "../vtiptap-extension-text/index.cjs": "0bbe3a6c5d3a7c3966a711796681829fdc582e0d72244c9e520a3a52ad53b199",
+    "../vtiptap-extension-text/node.cjs": "e68420cf9d848299903da7a7e00fc7749080e54918a05945532a20c2f83d5dad",
+    "../vtiptap-extension-typography/index.cjs": "84a2f26afe14ec6d5c7a52cd71a7ebad39012f3a4e0a4496ccc66053001a16ec",
+    "../vtiptap-extension-typography/typography.cjs": "efb396b2720fa616168f6eb7647b04394674883f8911dde8261e16b6efcf2f42",
+    "../vtiptap-extension-underline/index.cjs": "edeaab3805b436be19b3913aa9c3f39fea9db5ebb0dafb0eb2990cf3135d43db",
+    "../vtiptap-extension-underline/mark.cjs": "07d805b56ac892252eca32a250f7e074474991942d893623f360d94a153bf118",
+    "../vtiptap-extensions/index.cjs": "5e2de010fea6efab80ffc9f0d69f1ab7e1aaed41856fbae8220fd6fbdf71376b",
+    "../vtiptap-extensions/services.cjs": "5bf52548e238fe79f934a03fd6488a695bd328db6f9fd090b8f4b8b042c5707f",
+    "../vtiptap-starter-kit/index.cjs": "5251b4cba5f3d8fb0c5ee8d4028bfae133d778b400a87ed2693b4767daa323ab",
+    "../vtiptap-starter-kit/kit.cjs": "420e31df90b3fde0da4cf1b4a5db756e4e2cdc5c81a9bf298695e73c094a7368",
+    "bench/compare.cjs": "faa58d21140480505a1d58055e46dbbf648b0dfb3c76c28f084b07497e9a7ebe",
+    "commands.cjs": "bc9c4d69fae80714766076d20ed4b073722b0a37e1778c5b45a4692d94432744",
+    "core.cjs": "3e6340ee882548acc079605a7cf898dce6876c618ef8e1d28b9d6f433ef54962",
+    "index.cjs": "f739f03b31410de7250ff1027b9b2a94cd6b5ff2486e9416cccf281eb3d6d2c9",
+    "package.json": "7f7512f96192f0366722b168f164ad2700287237201e551f9d25e0bb1e1c23d7",
+    "rules.cjs": "3cec60871296d12ca9ed248b9292c42217426775f45ff37c3c7f5092271cba52",
+    "schema.cjs": "ec1de86b4ccf00153585257e5bd01b7d09fb34b0ec24dbe454232d6d369ec194"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 64670,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "mount editor with StarterKit and eight extensions, then destroy",
+            "iterations": 3,
+            "samples": [
+              2212277.666666675,
+              2450430.666666686,
+              2360471.9999999967,
+              2370985.999999978,
+              2669610.999999994,
+              3118235.9999999865,
+              2629125.0000000065,
+              4354111.000000027,
+              2513208.3333333335,
+              2606763.9999999986,
+              2524430.666666679,
+              2804916.6666666376
+            ]
+          },
+          {
+            "case": "silently replace saved headings, marks and numbered lists",
+            "iterations": 9,
+            "samples": [
+              700624.9999999959,
+              756393.4444444587,
+              1641046.2222222323,
+              767176.0000000126,
+              750078.666666645,
+              780157.3333333383,
+              1693879.666666665,
+              1280259.22222221,
+              752513.8888888705,
+              1329351.8888888734,
+              1495361.111111126,
+              1085819.4444444457
+            ]
+          },
+          {
+            "case": "toggle bold on the selected text without history",
+            "iterations": 133,
+            "samples": [
+              73589.60150375943,
+              98459.90225563869,
+              273777.87969924824,
+              109387.84962406104,
+              183545.11278195438,
+              110031.95488721854,
+              310172.9323308282,
+              140023.18045112916,
+              273675.43609022535,
+              108067.66917293097,
+              166075.18796992456,
+              100488.72180451136
+            ]
+          }
+        ],
+        "checksum": 3990
+      },
+      "vpm": {
+        "pid": 64672,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "mount editor with StarterKit and eight extensions, then destroy",
+            "iterations": 3,
+            "samples": [
+              1208458.333333321,
+              1204888.6666666477,
+              1323125.0000000044,
+              1379458.333333332,
+              1356721.9999999907,
+              2938097.333333341,
+              1624389.0000000268,
+              4007249.9999999995,
+              3589527.6666666786,
+              4188986,
+              6953819.333333324,
+              5071750.000000027
+            ]
+          },
+          {
+            "case": "silently replace saved headings, marks and numbered lists",
+            "iterations": 9,
+            "samples": [
+              753277.7777777634,
+              976754.6666666679,
+              527115.7777777817,
+              582458.3333333319,
+              570787.1111111066,
+              561976.7777777978,
+              870226.7777777655,
+              617277.777777771,
+              2691675.8888888936,
+              566500.0000000064,
+              1621393.555555566,
+              1509615.6666666553
+            ]
+          },
+          {
+            "case": "toggle bold on the selected text without history",
+            "iterations": 133,
+            "samples": [
+              381172.6165413536,
+              63909.46616541346,
+              58911.96992481189,
+              98408.21052631682,
+              57923.240601504796,
+              57884.398496240545,
+              177653.81954887245,
+              173200.81203007602,
+              95806.07518796911,
+              62714.90977443629,
+              157369.05263157783,
+              187966.16541353308
+            ]
+          }
+        ],
+        "checksum": 4000
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 64673,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "mount editor with StarterKit and eight extensions, then destroy",
+            "iterations": 4,
+            "samples": [
+              1334552.000000002,
+              5400020.999999981,
+              1164301.9999999637,
+              1088833.2499999932,
+              1096416.4999999753,
+              1136489.4999999818,
+              1439999.9999999977,
+              2221666.749999997,
+              1437625.0000000254,
+              1455093.7500000033,
+              1766489.5000000342,
+              1838874.9999999732
+            ]
+          },
+          {
+            "case": "silently replace saved headings, marks and numbered lists",
+            "iterations": 13,
+            "samples": [
+              1045432.6923076957,
+              1141718.0000000126,
+              1000048.0769230867,
+              1036689.0769230744,
+              514685.92307693284,
+              480551.30769232445,
+              540820.538461538,
+              681711.5384615485,
+              723612.2307692418,
+              497955.15384614817,
+              506718.00000000425,
+              485099.38461538346
+            ]
+          },
+          {
+            "case": "toggle bold on the selected text without history",
+            "iterations": 184,
+            "samples": [
+              66842.16304347749,
+              99511.54891304331,
+              99361.4130434784,
+              118138.81521739047,
+              62741.396739130796,
+              102811.59782608686,
+              109949.72826086926,
+              66140.62500000025,
+              119317.25543478275,
+              234345.7880434785,
+              111440.44565217393,
+              192216.03260869504
+            ]
+          }
+        ],
+        "checksum": 4352
+      },
+      "upstream": {
+        "pid": 64690,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "mount editor with StarterKit and eight extensions, then destroy",
+            "iterations": 4,
+            "samples": [
+              5877166.750000015,
+              4424302.249999982,
+              2820885.500000031,
+              2679770.749999989,
+              2742260.499999986,
+              4427500.000000009,
+              3366187.5000000237,
+              3114812.499999971,
+              2429229.2499999916,
+              3365354.249999996,
+              4463156.249999997,
+              2993125.0000000205
+            ]
+          },
+          {
+            "case": "silently replace saved headings, marks and numbered lists",
+            "iterations": 13,
+            "samples": [
+              3651381.3846153812,
+              1539644.2307692268,
+              4787618.615384627,
+              1869842.923076931,
+              684166.6153846185,
+              664249.9999999857,
+              665163.4615384585,
+              642676.230769229,
+              638259.6153846057,
+              951519.2307692359,
+              1263115.3846153805,
+              1354080.0769230826
+            ]
+          },
+          {
+            "case": "toggle bold on the selected text without history",
+            "iterations": 184,
+            "samples": [
+              90048.01086956603,
+              83353.26086956516,
+              223212.6358695649,
+              119823.14130434787,
+              89014.94565217312,
+              95603.26086956465,
+              121680.70652174008,
+              127477.80978260747,
+              121797.78260869387,
+              143348.0489130434,
+              99284.86956521925,
+              111221.46739130239
+            ]
+          }
+        ],
+        "checksum": 2976
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 64691,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "mount editor with StarterKit and eight extensions, then destroy",
+            "iterations": 2,
+            "samples": [
+              4225812.499999961,
+              2846145.9999999763,
+              3166458.4999999763,
+              9056645.50000006,
+              5072228.999999993,
+              30339124.999999966,
+              7061750.0000000745,
+              3349020.5000000517,
+              2066458.500000067,
+              2114333.5000000433,
+              9086541.499999953,
+              4938687.500000015
+            ]
+          },
+          {
+            "case": "silently replace saved headings, marks and numbered lists",
+            "iterations": 7,
+            "samples": [
+              638017.8571428458,
+              668142.8571428439,
+              653452.428571427,
+              1077279.7142857208,
+              1145803.5714285546,
+              702208.2857142778,
+              3211279.714285703,
+              1515434.5714285488,
+              831535.7142856946,
+              3365482.142857153,
+              1249595.2857142843,
+              790738.0000000168
+            ]
+          },
+          {
+            "case": "toggle bold on the selected text without history",
+            "iterations": 104,
+            "samples": [
+              107493.19230769262,
+              151248.00000000087,
+              133623.7980769222,
+              251456.7307692302,
+              76252.40384615277,
+              77943.11538461548,
+              154987.1826923095,
+              269861.3750000006,
+              400134.2211538442,
+              79766.01923076907,
+              80260.01923076803,
+              494184.2884615408
+            ]
+          }
+        ],
+        "checksum": 4552
+      },
+      "vpm": {
+        "pid": 64721,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "mount editor with StarterKit and eight extensions, then destroy",
+            "iterations": 2,
+            "samples": [
+              1195270.4999999923,
+              1219291.4999999402,
+              1242646.000000036,
+              1357521.0000000198,
+              1171791.999999982,
+              5914770.500000032,
+              1466770.4999999388,
+              1421375.0000000119,
+              1376875.000000041,
+              1415104.499999984,
+              13113146.000000028,
+              5444187.499999998
+            ]
+          },
+          {
+            "case": "silently replace saved headings, marks and numbered lists",
+            "iterations": 7,
+            "samples": [
+              494791.5714285825,
+              1267494.0000000075,
+              621803.5714285698,
+              521255.8571428352,
+              502618.99999999773,
+              542916.7142857361,
+              541749.9999999953,
+              540243.9999999972,
+              532041.7142857292,
+              1178952.2857142987,
+              557993.9999999754,
+              1514345.2857143008
+            ]
+          },
+          {
+            "case": "toggle bold on the selected text without history",
+            "iterations": 104,
+            "samples": [
+              96897.02884615443,
+              114098.15384615303,
+              51893.4230769223,
+              56997.192307691716,
+              55580.93269230715,
+              94918.26923077111,
+              54194.71153846172,
+              268639.01923077,
+              68248.79807692241,
+              157241.1826923074,
+              137985.57692307702,
+              226500.79807692254
+            ]
+          }
+        ],
+        "checksum": 4192
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 64727,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "mount editor with StarterKit and eight extensions, then destroy",
+            "iterations": 6,
+            "samples": [
+              1136367.9999999856,
+              1346944.4999999874,
+              1225881.9999999937,
+              1490277.6666666567,
+              1277708.3333333319,
+              3835007.0000000186,
+              1116402.833333306,
+              1827527.8333333442,
+              1505527.8333333414,
+              1342159.6666666649,
+              2006812.4999999858,
+              2346118.000000009
+            ]
+          },
+          {
+            "case": "silently replace saved headings, marks and numbered lists",
+            "iterations": 15,
+            "samples": [
+              508813.8666666661,
+              3507261.1333333347,
+              486569.4666666665,
+              490258.3333333345,
+              498200.0000000122,
+              494836.13333333476,
+              481986.0666666652,
+              1069330.5333333379,
+              487877.7999999935,
+              837622.2666666611,
+              464502.79999999114,
+              1407688.8666666641
+            ]
+          },
+          {
+            "case": "toggle bold on the selected text without history",
+            "iterations": 44,
+            "samples": [
+              361678.97727272636,
+              626750,
+              561324.818181819,
+              52329.545454540494,
+              578700.750000001,
+              51187.50000000009,
+              51488.63636363578,
+              52101.318181815834,
+              52196.02272727157,
+              53229.15909090915,
+              53697.90909091162,
+              52393.95454544716
+            ]
+          }
+        ],
+        "checksum": 7040
+      },
+      "upstream": {
+        "pid": 64728,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "mount editor with StarterKit and eight extensions, then destroy",
+            "iterations": 6,
+            "samples": [
+              4039479.166666676,
+              3126777.8333333354,
+              8654749.999999998,
+              2169243.166666661,
+              2014520.8333333358,
+              2939479.166666653,
+              3494548.6666666362,
+              5949229.166666669,
+              3684235.9999999795,
+              2662132.000000004,
+              2014104.1666666602,
+              4793930.500000025
+            ]
+          },
+          {
+            "case": "silently replace saved headings, marks and numbered lists",
+            "iterations": 15,
+            "samples": [
+              658886.0666666733,
+              1609266.6666666598,
+              643855.5333333322,
+              3563305.5333333234,
+              636458.3333333334,
+              647222.2000000026,
+              703655.5333333277,
+              652163.8666666604,
+              1540091.6666666793,
+              4396441.666666669,
+              1846886.133333343,
+              675388.8666666778
+            ]
+          },
+          {
+            "case": "toggle bold on the selected text without history",
+            "iterations": 44,
+            "samples": [
+              72236.75000000185,
+              71599.43181818562,
+              172998.11363636763,
+              173703.6136363589,
+              342677.0681818115,
+              77898.65909090952,
+              71767.99999999936,
+              74287.86363636226,
+              72917.61363636727,
+              374134.4545454591,
+              74517.9772727211,
+              73762.29545454035
+            ]
+          }
+        ],
+        "checksum": 3164
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 64729,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "mount editor with StarterKit and eight extensions, then destroy",
+            "iterations": 4,
+            "samples": [
+              3074478.9999999967,
+              1997208.2500000284,
+              1978458.5000000447,
+              1962968.749999959,
+              8274728.9999999795,
+              2291895.7499999804,
+              2230510.500000037,
+              8510478.999999976,
+              2263021.0000000373,
+              12224708.249999993,
+              3749687.499999993,
+              2865978.999999982
+            ]
+          },
+          {
+            "case": "silently replace saved headings, marks and numbered lists",
+            "iterations": 4,
+            "samples": [
+              741614.7499999965,
+              729478.9999999694,
+              679385.2499999957,
+              682999.9999999928,
+              3671833.249999963,
+              1076104.2500000144,
+              670781.2500000045,
+              691697.9999999739,
+              629854.249999994,
+              618218.7499999828,
+              681072.7499999985,
+              1073562.49999998
+            ]
+          },
+          {
+            "case": "toggle bold on the selected text without history",
+            "iterations": 29,
+            "samples": [
+              74015.79310344615,
+              80135.06896551509,
+              73620.68965517209,
+              72568.96551724634,
+              79737.06896551636,
+              458228.448275859,
+              73778.7241379355,
+              217564.65517241537,
+              74413.79310345273,
+              76880.7241379285,
+              96284.48275861956,
+              157329.0344827628
+            ]
+          }
+        ],
+        "checksum": 3305
+      },
+      "vpm": {
+        "pid": 64730,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "mount editor with StarterKit and eight extensions, then destroy",
+            "iterations": 4,
+            "samples": [
+              7102573.0000000065,
+              2112177.250000002,
+              2037635.249999994,
+              2126947.7499999995,
+              4724583.2499999665,
+              5917343.749999986,
+              2562281.250000012,
+              9563562.499999989,
+              2089989.5000000014,
+              2049958.2499999746,
+              2054229.0000000207,
+              2373833.4999999893
+            ]
+          },
+          {
+            "case": "silently replace saved headings, marks and numbered lists",
+            "iterations": 4,
+            "samples": [
+              653385.500000013,
+              714989.7500000293,
+              738385.4999999925,
+              9880510.500000013,
+              673375.0000000214,
+              647375.000000011,
+              655479.2500000417,
+              2027552.0000000142,
+              663124.9999999795,
+              5139677.000000006,
+              1455239.5000000047,
+              1022947.9999999853
+            ]
+          },
+          {
+            "case": "toggle bold on the selected text without history",
+            "iterations": 29,
+            "samples": [
+              75158.034482754,
+              71439.65517241605,
+              77443.96551724375,
+              131014.34482758844,
+              73112.06896551524,
+              77679.58620689601,
+              257748.58620689914,
+              77830.4482758609,
+              76593.41379309713,
+              72076.17241379169,
+              975563.2413793106,
+              380701.1379310395
+            ]
+          }
+        ],
+        "checksum": 3968
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 64748,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "mount editor with StarterKit and eight extensions, then destroy",
+            "iterations": 3,
+            "samples": [
+              1983166.6666667238,
+              1933374.9999999935,
+              2056333.3333332895,
+              2122944.3333333316,
+              2271111.000000019,
+              2099360.999999969,
+              2279777.666666708,
+              23902958.333333343,
+              2523319.3333333475,
+              1993055.333333359,
+              1963333.3333332909,
+              4550666.666666681
+            ]
+          },
+          {
+            "case": "silently replace saved headings, marks and numbered lists",
+            "iterations": 4,
+            "samples": [
+              1424125.0000000037,
+              3451739.7500000014,
+              1430239.5000000275,
+              696771.0000000125,
+              644478.9999999898,
+              2119656.249999991,
+              1069343.7499999732,
+              4183270.7500000196,
+              1615822.9999999776,
+              1718103.9999999825,
+              697364.7500000198,
+              663958.4999999783
+            ]
+          },
+          {
+            "case": "toggle bold on the selected text without history",
+            "iterations": 129,
+            "samples": [
+              99256.78294573732,
+              74388.89147286586,
+              395906.00775193865,
+              118513.24031007706,
+              76704.13953488506,
+              298628.55038759724,
+              75261.62790697858,
+              96915.69767441844,
+              79718.34883720696,
+              149081.7131782919,
+              81350.45736434073,
+              138350.45736433772
+            ]
+          }
+        ],
+        "checksum": 4169
+      },
+      "upstream": {
+        "pid": 64765,
+        "runtime": {
+          "node": "24.22.1",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "4.6.11",
+          "simdutf": "6.4.0",
+          "sqlite": "3.53.4",
+          "tz": "2026e",
+          "undici": "7.30.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.58",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "zstd": "1.5.7"
+        },
+        "rows": [
+          {
+            "case": "mount editor with StarterKit and eight extensions, then destroy",
+            "iterations": 3,
+            "samples": [
+              4366527.6666666465,
+              2604430.6666666823,
+              2017944.3333333891,
+              2118152.666666674,
+              2283458.3333333284,
+              2337819.6666666707,
+              2278999.9999999963,
+              2264263.9999999874,
+              2186611.000000009,
+              13493055.666666655,
+              2236944.333333364,
+              2165874.99999999
+            ]
+          },
+          {
+            "case": "silently replace saved headings, marks and numbered lists",
+            "iterations": 4,
+            "samples": [
+              698333.2499999619,
+              709041.749999983,
+              12595312.500000034,
+              691489.7500000165,
+              620354.2500000481,
+              612458.5000000024,
+              615541.5000000062,
+              643531.2500000236,
+              601854.2500000307,
+              608448.0000000099,
+              633499.9999999695,
+              627479.2500000217
+            ]
+          },
+          {
+            "case": "toggle bold on the selected text without history",
+            "iterations": 129,
+            "samples": [
+              184750.00000000026,
+              230888.56589147288,
+              188489.992248061,
+              79672.79844961224,
+              236580.426356589,
+              90235.78294573612,
+              221366.93023255898,
+              115999.67441860502,
+              113014.8527131778,
+              265477.71317829454,
+              237789.4031007772,
+              112317.17829457554
+            ]
+          }
+        ],
+        "checksum": 3744
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "mount editor with StarterKit and eight extensions, then destroy",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 2565597.3333333386,
+          "vpmNs": 2281243.1666666837,
+          "changePct": -11.083351349496818
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 3240083.3749999832,
+          "vpmNs": 1438812.5000000116,
+          "changePct": -55.593349507556454
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 4582249.999999988,
+          "vpmNs": 1395989.7500000126,
+          "changePct": -69.53484096240894
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 3310663.249999986,
+          "vpmNs": 1418611.083333322,
+          "changePct": -57.150245246678956
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 2578937.3749999814,
+          "vpmNs": 2250390.6249999944,
+          "changePct": -12.739617223159183
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 2271631.9999999916,
+          "vpmNs": 2111152.66666665,
+          "changePct": -7.064495188188136
+        }
+      ]
+    },
+    {
+      "case": "silently replace saved headings, marks and numbered lists",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 932988.388888892,
+          "vpmNs": 685277.7777777673,
+          "changePct": -26.550235143454092
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1107317.3076923082,
+          "vpmNs": 611266.0384615433,
+          "changePct": -44.797572094719165
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 954407.7142857078,
+          "vpmNs": 542333.3571428657,
+          "changePct": -43.17592481440119
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 689522.2000000027,
+          "vpmNs": 496518.0666666735,
+          "changePct": -27.990996277324854
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 687348.9999999834,
+          "vpmNs": 726687.625000011,
+          "changePct": 5.723238849555101
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 630489.6249999956,
+          "vpmNs": 1427182.2500000156,
+          "changePct": 126.36094130811837
+        }
+      ]
+    },
+    {
+      "case": "toggle bold on the selected text without history",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 125027.56766917385,
+          "vpmNs": 97107.14285714296,
+          "changePct": -22.33141484917075
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 115522.30434782512,
+          "vpmNs": 106380.66304347807,
+          "changePct": -7.913312806523109
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 142435.89903846153,
+          "vpmNs": 95907.64903846277,
+          "changePct": -32.66609774227977
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 74402.92045454169,
+          "vpmNs": 52811.55681817816,
+          "changePct": -29.019510933788297
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 78308.89655172243,
+          "vpmNs": 77561.77586206989,
+          "changePct": -0.954068723416468
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 186619.99612403061,
+          "vpmNs": 98086.24031007788,
+          "changePct": -47.44065890726511
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "mount editor with StarterKit and eight extensions, then destroy",
+      "upstream_ns": 3275373,
+      "vpm_ns": 1428712,
+      "change_pct": -56.4,
+      "upstream_first_pct": -40.3,
+      "vpm_first_pct": -56.4,
+      "process_range_pct": "-11.1, -55.6, -69.5, -57.2",
+      "control_max_abs_pct": 12.7,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "silently replace saved headings, marks and numbered lists",
+      "upstream_ns": 943698,
+      "vpm_ns": 576800,
+      "change_pct": -35.6,
+      "upstream_first_pct": -34.9,
+      "vpm_first_pct": -36.4,
+      "process_range_pct": "-26.6, -44.8, -43.2, -28.0",
+      "control_max_abs_pct": 126.4,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "toggle bold on the selected text without history",
+      "upstream_ns": 120275,
+      "vpm_ns": 96507,
+      "change_pct": -25.7,
+      "upstream_first_pct": -27.5,
+      "vpm_first_pct": -18.5,
+      "process_range_pct": "-22.3, -7.9, -32.7, -29.0",
+      "control_max_abs_pct": 47.4,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}
