@@ -1,7 +1,7 @@
 'use strict';
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const keycode = require('..');
+const keycode = require('vkeycode');
 
 test('Messenger closes on Escape, including key-only events, except during composition', () => {
   const closes = event => keycode(event) === 'esc';
@@ -30,7 +30,7 @@ test('numeric, textual and event lookups remain distinct', () => {
   assert.equal(keycode({ which: 0, keyCode: 27, charCode: 65 }), 'esc');
 });
 test('inherited properties cannot impersonate keys and tables resist mutation', async () => {
-  const esm = await import('../index.mjs');
+  const esm = await import('vkeycode');
   assert.equal(esm.default, keycode);
   assert.equal(esm.names, keycode.title);
   assert.equal(esm.codes, keycode.code);
@@ -42,4 +42,43 @@ test('inherited properties cannot impersonate keys and tables resist mutation', 
     assert.equal(Object.getPrototypeOf(table), null);
     assert.throws(() => { table.esc = 13; }, TypeError);
   }
+});
+
+test('key-only Escape reads the browser key once and does not override an IME code', () => {
+  for (const key of ['Escape', 'Esc', 'ESCAPE']) {
+    let reads = 0;
+    const event = { which: 0, keyCode: 0, charCode: 0, get key() { reads++; return key; } };
+    assert.equal(keycode(event), 'esc');
+    assert.equal(reads, 1);
+    event.keyCode = 229;
+    assert.equal(keycode(event), undefined);
+    assert.equal(reads, 1);
+    event.keyCode = 0;
+    event.isComposing = true;
+    assert.equal(keycode(event), undefined);
+    assert.equal(keycode.isEventKey(event, 'esc'), false);
+  }
+});
+
+test('Messenger handles a sequence of typing, composition and repeated Escape events', () => {
+  const document = new EventTarget();
+  let closed = 0;
+  function handle(event) {
+    if (keycode(event) === 'esc') {
+      document.removeEventListener('keydown', handle);
+      closed++;
+    }
+  }
+  const press = props => document.dispatchEvent(Object.assign(new Event('keydown'), props));
+  document.addEventListener('keydown', handle);
+  press({ key: 'a', which: 65 });
+  press({ key: 'Escape', which: 27, isComposing: true });
+  press({ key: 'Escape', keyCode: 229 });
+  assert.equal(closed, 0);
+  press({ key: 'Escape', which: 0, keyCode: 0 });
+  press({ key: 'Escape', which: 27, repeat: true });
+  assert.equal(closed, 1);
+  document.addEventListener('keydown', handle);
+  press({ key: 'Escape', keyCode: 27 });
+  assert.equal(closed, 2);
 });

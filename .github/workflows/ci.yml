@@ -33,6 +33,7 @@ jobs:
       - run: npm --prefix scripts/keycode-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/keycode-conformance/check.cjs
       - run: node --test packages/vkeycode/test/*.test.cjs
+      - run: node scripts/testing-library-conformance/leaf-archives.cjs vkeycode scripts/keycode-conformance/check.cjs
       - run: npm --prefix scripts/capacitor-core-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/capacitor-core-conformance/current ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/capacitor-core-conformance/check.cjs

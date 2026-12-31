@@ -1,7 +1,11 @@
 'use strict';
 const assert = require('node:assert/strict');
 const reference = require('keycode');
-const candidate = require(process.argv[2] || '../../packages/vkeycode');
+const {createRequire} = require('node:module');
+const path = require('node:path');
+const candidate = process.env.VPM_LEAF_INSTALL
+  ? createRequire(path.join(process.env.VPM_LEAF_INSTALL, 'package.json'))('vkeycode')
+  : require(process.argv[2] || '../../packages/vkeycode');
 for (const key of ['code', 'codes', 'names', 'title', 'aliases']) {
   assert.deepEqual({ ...candidate[key] }, { ...reference[key] });
 }

@@ -81,7 +81,7 @@ The [vjwt-decode trial](../scripts/jwt-decode-conformance/README.md#site-trial) 
 
 The [vmobile-detect trial](../scripts/perfect-scrollbar-conformance/README.md#site-trial-with-vmobile-detect) verified the packaged default import in FuseScrollbars. Keep the touch and Capacitor checks. The package is unpublished.
 
-`vkeycode` covers the Messenger panel’s Escape handler. It is unpublished and has no runtime dependencies.
+`vkeycode` passed the [Messenger panel checks](../scripts/keycode-conformance) in Chrome and a production application build. It is unpublished and has no runtime dependencies.
 
 The [vky site trial](../scripts/ky-conformance/README.md#site-trial) verified both API clients, including typed JSON and HTTP validation errors. Use `vky/legacy` in source and mocks when the archive is published.
 

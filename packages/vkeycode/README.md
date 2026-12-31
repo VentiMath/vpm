@@ -33,3 +33,6 @@ The checks compare every dictionary entry and 130,048 event predicates per
 runtime. Tests in `test/` cover the additional event behavior. The
 [isolated benchmarks](bench/results/README.md) measure lookup and matching,
 excluding the browser's event dispatch and React work.
+
+[Messenger integration checks](../../scripts/keycode-conformance) cover the
+packed import, listener lifecycle and the two Escape behaviors in Chrome.

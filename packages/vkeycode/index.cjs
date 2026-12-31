@@ -46,7 +46,7 @@ codes.command = 91;
 Object.assign(modern, {
   ArrowUp: 38, ArrowLeft: 37, ArrowRight: 39, ArrowDown: 40,
   PageUp: 33, PageDown: 34, CapsLock: 20, NumLock: 144, ScrollLock: 145,
-  Meta: 91, ' ': 32
+  Meta: 91, Escape: 27, Esc: 27, ' ': 32
 });
 // Keep the hot event lookup dense. The public reverse table contains
 // only assigned numbers, while every legacy byte has a private slot.
@@ -56,8 +56,9 @@ function eventNumber(event) {
   const numeric = event.which || event.keyCode || event.charCode;
   // Do not reinterpret an unknown physical code (notably 229 during IME).
   let number = numeric;
-  if (!numeric && typeof event.key === 'string') {
-    number = modern[event.key] ?? codes[event.key.toLowerCase()];
+  if (!numeric) {
+    const key = event.key;
+    if (typeof key === 'string') number = modern[key] ?? codes[key.toLowerCase()];
   }
   if (typeof number !== 'number' || (number === 27 && event.isComposing)) return;
   return number;

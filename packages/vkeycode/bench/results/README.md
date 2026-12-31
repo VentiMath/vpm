@@ -23,29 +23,31 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-16T12:28:32.635Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T23:00:45.659Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Messenger Escape | 6 | 6 | -3.9% | 3.6% | -10% | 7% | unestablished at this precision |
-| Messenger ordinary key | 10 | 10 | -0.6% | 5.2% | -6.2% | 7.2% | unestablished at this precision |
-| Named key | 39 | 35 | -11.9% | -14% | -11.3% | 4.4% | lower time in every pair, beyond control spread |
-| Event predicate | 24 | 22 | -8.6% | -4.8% | -12.9% | 6.3% | unestablished at this precision |
+| Messenger Escape | 6 | 6 | -2.2% | 5.1% | -9% | 8.2% | unestablished at this precision |
+| Messenger ordinary key | 10 | 10 | 0.8% | 5.6% | -6.4% | 5.9% | unestablished at this precision |
+| Named key | 39 | 36 | -8.7% | -7.4% | -9.6% | 35.1% | unestablished at this precision |
+| Event predicate | 24 | 22 | -7.3% | -6.3% | -8% | 4.4% | unestablished at this precision |
+| Panel sequence (8 events) | 54 | 55 | 1.9% | 2.9% | 0.2% | 4.3% | unestablished at this precision |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-16T12:28:45.912Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T23:01:02.647Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Messenger Escape | 5 | 6 | 6.9% | 6.9% | 7% | 1.1% | higher time in every pair, beyond control spread |
-| Messenger ordinary key | 6 | 6 | 0.2% | 9.2% | 0% | 0.2% | unestablished at this precision |
-| Named key | 35 | 34 | -1.9% | 1.8% | -6.2% | 3.4% | unestablished at this precision |
-| Event predicate | 6 | 6 | 8.6% | 19.8% | -3.2% | 11.1% | unestablished at this precision |
+| Messenger Escape | 5 | 6 | 12.6% | 10.8% | 13.4% | 2.1% | higher time in every pair, beyond control spread |
+| Messenger ordinary key | 6 | 6 | 5.9% | 5.1% | 6.6% | 2.3% | higher time in every pair, beyond control spread |
+| Named key | 35 | 34 | -3% | -1.5% | -3.3% | 5.2% | unestablished at this precision |
+| Event predicate | 5 | 6 | 10.3% | 10% | 10.4% | 1.5% | higher time in every pair, beyond control spread |
+| Panel sequence (8 events) | 59 | 39 | -34.1% | -35.3% | -33.8% | 4.3% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

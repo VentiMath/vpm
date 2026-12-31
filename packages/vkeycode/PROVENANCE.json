@@ -5,7 +5,7 @@
     "repository": "https://github.com/timoxley/keycode",
     "integrity": "sha512-Rdgz9Hl9Iv4QKi8b0OlCRQEzp4AgVxyCtz5S/+VIHezDmrDhkp2N2TqBWOLz0/gbeREXOOiI9/4b8BY9uw2vFg=="
   },
-  "checked": "2026-12-16",
+  "checked": "2026-12-31",
   "license": "MIT",
   "implementation": {
     "kind": "independent",
@@ -17,7 +17,9 @@
     "Read-only lookup tables have no inherited keys."
   ],
   "caller": {
-    "revision": "02a36d12c6847e658519256c0254352021191f02",
-    "path": "MessengerPanel document keydown handler"
+    "revision": "bee68e708390598d9e05ffc746f4d778fc35d8f3",
+    "path": "MessengerPanel document keydown handler",
+    "upstreamVersion": "2.2.1",
+    "scope": "MessengerPanel listens for Escape on the document only while open. Verify legacy key fields, key-only events, composition, repeat opens and cleanup."
   }
 }
