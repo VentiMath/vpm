@@ -2,11 +2,47 @@
 const assert = require("node:assert/strict");
 const { test, after } = require("node:test");
 const fixture = require("../../../scripts/tiptap-host-conformance/core-fixture.cjs");
-const win = fixture.environment();
-const { Editor, extensions, close, load } = fixture.setup(true);
+const dom = fixture.environment();
+const win = dom.window;
+let host;
 after(() => {
-  close();
-  win.close();
+  try {
+    host?.close();
+  } finally {
+    dom.close();
+  }
+});
+host = fixture.setup(true);
+const { Editor, extensions, load } = host;
+test("closing a nested editor environment restores all host descriptors", () => {
+  const before = Object.getOwnPropertyDescriptors(globalThis);
+  const nested = fixture.environment();
+  try {
+    assert.notEqual(globalThis.window, win);
+    assert.equal(globalThis.document, nested.window.document);
+  } finally {
+    nested.close();
+  }
+  for (const key of [
+    "window",
+    "document",
+    "MutationObserver",
+    "Node",
+    "Element",
+    "HTMLElement",
+    "getComputedStyle",
+    "DOMParser",
+    "KeyboardEvent",
+    "requestAnimationFrame",
+    "cancelAnimationFrame",
+    "navigator",
+  ]) {
+    assert.deepEqual(
+      Object.getOwnPropertyDescriptor(globalThis, key),
+      before[key],
+      key,
+    );
+  }
 });
 function edit(t, content = "<p>Proof</p>", options = {}) {
   const editor = new Editor({

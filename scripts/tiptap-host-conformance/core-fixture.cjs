@@ -68,25 +68,47 @@ function environment() {
     JSDOM,
   } = require("../prosemirror-view-conformance/node_modules/jsdom");
   const { window } = new JSDOM("<main></main>", { pretendToBeVisual: true });
-  for (const k of [
-    "window",
-    "document",
-    "MutationObserver",
-    "Node",
-    "Element",
-    "HTMLElement",
-    "getComputedStyle",
-    "DOMParser",
-    "KeyboardEvent",
-    "requestAnimationFrame",
-    "cancelAnimationFrame",
-    "navigator",
-  ])
-    Object.defineProperty(globalThis, k, {
-      value: window[k],
-      configurable: true,
-      writable: true,
-    });
-  return window;
+  // Bun runs later suites in this process. A closed window still makes
+  // browser detection succeed, and some runtimes supply native accessors.
+  const original = new Map();
+  function close() {
+    if (!original.size) return;
+    try {
+      window.close();
+    } finally {
+      for (const [key, descriptor] of original) {
+        if (descriptor) Object.defineProperty(globalThis, key, descriptor);
+        else delete globalThis[key];
+      }
+      original.clear();
+    }
+  }
+  try {
+    for (const k of [
+      "window",
+      "document",
+      "MutationObserver",
+      "Node",
+      "Element",
+      "HTMLElement",
+      "getComputedStyle",
+      "DOMParser",
+      "KeyboardEvent",
+      "requestAnimationFrame",
+      "cancelAnimationFrame",
+      "navigator",
+    ]) {
+      original.set(k, Object.getOwnPropertyDescriptor(globalThis, k));
+      Object.defineProperty(globalThis, k, {
+        value: window[k],
+        configurable: true,
+        writable: true,
+      });
+    }
+    return { window, close };
+  } catch (error) {
+    close();
+    throw error;
+  }
 }
 module.exports = { setup, environment, names };
