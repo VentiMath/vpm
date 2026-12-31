@@ -1,16 +1,23 @@
 {
-  "checkedOn": "2026-12-16",
-  "appSource": "02a36d12c6847e658519256c0254352021191f02",
+  "checkedOn": "2026-12-31",
+  "appSource": "44fc80e85beece1034b481a3acebadfafa5f4391",
   "package": "vlodash",
-  "versionsCompared": ["4.17.21", "4.18.1"],
-  "directCallerFiles": 81,
-  "helpers": 23,
-  "comparisonsPerRuntime": 10752,
-  "runtimes": ["Node 24.22.1", "Bun 1.4.4"],
-  "checks": [
-    "Fresh local archive installs with npm and Bun, comparison suite on both runtimes",
-    "TypeScript 7.1.0-beta baseline and isolated site source with direct imports switched to the packed vlodash and vkeycode declarations",
-    "Chrome browser bundle using the packed package and settings merge, navigation model, and setIn caller bodies, plus debounce, search normalization, and numeric times probes"
+  "versionsCompared": [
+    "4.17.21",
+    "4.18.1"
   ],
-  "scope": "The site check used local dependency fixtures. No app adoption, global Lodash replacement or third-party compatibility is implied."
+  "directCallerFiles": 75,
+  "helpers": 24,
+  "comparisonsPerRuntime": 11776,
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.5.0"
+  ],
+  "checks": [
+    "11 tests per runtime. Fresh and frozen npm and Bun archives exercised on both runtimes. Strict NodeNext and Bundler consumers without Lodash declarations.",
+    "All 75 direct imports switched in a temporary frontend checkout. The site typecheck and Vite production build passed without lodash or @types/lodash.",
+    "The paired settings and search trial passed 272 tests across 11 files on baseline and candidate, including 12 search and 178 theme tests.",
+    "Chrome ran the production search component with repeated labels. Parent titles appeared in both results and Enter navigated to the same child as upstream."
+  ],
+  "scope": "Direct application imports with the vqs settings change. No application deployment or transitive overrides."
 }

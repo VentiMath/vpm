@@ -9,7 +9,12 @@ const custom = { layout: { config: { fold: false } }, palette: { mode: 'dark' } 
 const form = { ...settings, labels: entries.slice(0, 12) };
 const previous = JSON.parse(JSON.stringify(form));
 const title = 'École, São Paulo, Malmö';
+const pages = entries.map(({ id }) => ({ title: id % 4 ? 'page' + (id % 15) : 'Practice & Library' }));
 const cases = [
+  ['Count repeated navigation titles', _ => () => _.countBy(pages, 'title'), value => {
+    assert.equal(value['Practice & Library'], 16);
+    assert.equal(Object.values(value).reduce((a, b) => a + b, 0), 64);
+  }],
   ['Find navigation item', _ => {
     let i = 0;
     return () => _.find(entries, { id: i++ % 64 }).name;

@@ -79,7 +79,7 @@ link handler. Both JavaScript packages are unpublished. Keep the native
 
 `vkeycode` covers the Messenger panel’s Escape handler. It is unpublished and has no runtime dependencies.
 
-`vlodash` covers the site’s direct imports, including `vlodash/isEqual`. It is unpublished. Keep third-party Lodash resolution separate until those callers are verified.
+`vlodash` covers the site’s direct imports, including `vlodash/isEqual` and title counts in navigation search. Both upstream Lodash and its type package left the [frontend trial](../scripts/lodash-conformance/verification.json). The package is unpublished.
 
 `visexe` and `vwhich` add two independently built, unpublished build-tool
 packages. Their current and app-pinned lookup contracts pass; the unchanged

@@ -22,6 +22,7 @@ declare namespace helpers {
   function set<T>(object: T, path: Path, value: unknown): T;
   function setWith<T>(object: T, path: Path, value: unknown,
     customizer?: (current: unknown, key: PropertyKey, parent: object) => unknown): T;
+  function countBy<T>(list: List<T>, field?: Field<T>): Record<PropertyKey, number>;
   function find<T>(list: List<T>, predicate?: Predicate<T>): T | undefined;
   function filter<T>(list: List<T>, predicate?: Predicate<T>): T[];
   function reject<T>(list: List<T>, predicate?: Predicate<T>): T[];

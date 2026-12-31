@@ -19,7 +19,7 @@ update.cancel();
 
 | Use | Operations |
 | --- | --- |
-| Navigation, courses and labels | `find`, `map`, `filter`, `reject`, `some`, `xor` |
+| Navigation, courses and labels | `countBy`, `find`, `map`, `filter`, `reject`, `some`, `xor` |
 | Notifications and galleries | `orderBy` and `sortBy` with stable ties |
 | Models, preferences and forms | `defaults`, `merge`, `set`, `setWith`, `transform`, `uniqueId` |
 | Charts and change detection | `clone`, `cloneDeep`, `isEmpty`, `isObject`, `isEqual` |
@@ -32,10 +32,17 @@ counter within a loaded package instance.
 
 ## Integration
 
-At VentiMath revision `02a36d12`, 81 source files import Lodash. Change those
-imports directly, including the `isEqual` subpath. Four Amplify dependencies
-also resolve Lodash. They are outside the checked scope, so leave their
-dependency resolution alone.
+At the [tested revision](../../scripts/lodash-conformance/verification.json),
+75 site files imported Lodash. Replace the default and named imports with
+`vlodash` and change the deep comparison hook to `vlodash/isEqual`.
+The archive supplies both module systems' declarations. Remove the direct
+`lodash` and `@types/lodash` dependencies together. Keep other packages'
+own Lodash dependencies and standalone utilities such as `lodash.merge` separate.
+
+Navigation search uses `countBy(pages, 'title')` to decide which page
+labels need a parent name. It accepts literal property keys and single-value
+callbacks. Titles such as `constructor` and `__proto__` count like any other
+title. The returned object has the normal object prototype.
 
 ## Scope and differences
 
@@ -59,3 +66,11 @@ Run `npm --prefix scripts/lodash-conformance ci --ignore-scripts`, then run
 `scripts/lodash-conformance/check.cjs` with Node and Bun for app-shaped
 comparisons. The [isolated measurements](bench/results/README.md) use 4.18.1.
 Their inputs are synthetic and measure individual operations.
+
+For the [Chrome comparison](bench/results/chrome.json), also install
+the [browser tools](../../scripts/reader-conformance/). Run
+`OUTPUT=packages/vlodash/bench/results/chrome.json node packages/vlodash/bench/browser.cjs`
+from the repository root. Counting titles across 64 links took 38.8% less
+time than Lodash 4.17.21 in four balanced pairs with identical final counts.
+The two same-source controls varied by up to 4.4%. This measures the title
+count only. It excludes rendering and navigation.

@@ -12,3 +12,6 @@ delayed.cancel();
 delayed('wrong');
 // @ts-expect-error Unimplemented helpers stay outside the public API.
 _.chain(rows);
+const totals: number = _.countBy(rows, 'time')[17];
+// @ts-expect-error Only properties in the row type can be selected.
+_.countBy(rows, 'missing');

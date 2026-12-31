@@ -1,14 +1,14 @@
 'use strict';
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const _ = require('..');
+const _ = require('vlodash');
 
 test('the sidebar wrapper, ESM, CJS and the hook subpath share their helpers', async () => {
-  const api = await import('../index.mjs');
+  const api = await import('vlodash');
   assert.equal(api.default, _);
   for (const key of Object.keys(_)) assert.equal(api[key], _[key], key);
-  assert.equal((await import('../isEqual.mjs')).default, _.isEqual);
-  assert.equal(require('../isEqual.cjs'), _.isEqual);
+  assert.equal((await import('vlodash/isEqual')).default, _.isEqual);
+  assert.equal(require('vlodash/isEqual'), _.isEqual);
   assert.deepEqual(_(30).times(i => ({ key: i })), Array.from({ length: 30 }, (_, key) => ({ key })));
   assert.notEqual(api.uniqueId('label'), _.uniqueId('label'));
 });
@@ -126,4 +126,29 @@ test('clone preserves data properties, shared buffers and symbol fields without 
   assert.notEqual(copy.first.buffer, bytes);
   assert.equal(copy.first.buffer, copy.second.buffer);
   assert.equal(copy.second.byteLength, 3);
+});
+
+test('navigation distinguishes duplicate labels and counts inherited names as data', () => {
+  const titles = ['Practice & Library', 'Home', 'Practice & Library', '__proto__',
+    'toString', 'constructor', '__proto__', 'résumé'];
+  const pages = titles.map(title => Object.freeze({ title }));
+  const totals = _.countBy(Object.freeze(pages), 'title');
+  assert.equal(Object.getPrototypeOf(totals), Object.prototype);
+  assert.deepEqual(totals, {
+    'Practice & Library': 2, Home: 1, ['__proto__']: 2, toString: 1, constructor: 1, résumé: 1
+  });
+  assert.deepEqual(pages.filter(p => totals[p.title] > 1).map(p => p.title),
+    ['Practice & Library', 'Practice & Library', '__proto__', '__proto__']);
+  assert.deepEqual(_.countBy(null), {});
+  assert.deepEqual(_.countBy([{}, null, {title: 'X'}], 'title'), { undefined: 2, X: 1 });
+});
+
+test('countBy accepts one-argument callbacks, preserves symbols and merges equivalent property keys', () => {
+  const item = Symbol('item');
+  const counts = _.countBy({a: 1, b: '1', c: item, d: item}, function (value) {
+    assert.equal(arguments.length, 1);
+    return value;
+  });
+  assert.deepEqual(counts, { 1: 2, [item]: 2 });
+  assert.deepEqual(_.countBy([false, false, true]), { false: 2, true: 1 });
 });

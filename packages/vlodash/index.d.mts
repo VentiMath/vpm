@@ -2,6 +2,7 @@ import helpers = require('./index.cjs');
 export default helpers;
 export const clone: typeof helpers.clone;
 export const cloneDeep: typeof helpers.cloneDeep;
+export const countBy: typeof helpers.countBy;
 export const debounce: typeof helpers.debounce;
 export const deburr: typeof helpers.deburr;
 export const defaults: typeof helpers.defaults;

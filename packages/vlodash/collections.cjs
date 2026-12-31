@@ -74,6 +74,27 @@ function map(collection, fn) {
   each(collection, (value, key, source) => { result.push(project(value, key, source)); });
   return result;
 }
+// Count without inherited keys so even "__proto__" is an ordinary title.
+// Return the same plain-object shape as the other collection helpers.
+function countBy(collection, field) {
+  const counts = Object.create(null);
+  function add(value) {
+    const key = typeof value === 'string' || typeof value === 'symbol' ? value : String(value);
+    counts[key] = (counts[key] ?? 0) + 1;
+  }
+  if (Array.isArray(collection) && typeof field === 'string') {
+    const size = collection.length;
+    for (let i = 0; i < size; i++) {
+      const key = collection[i]?.[field];
+      if (typeof key === 'string') counts[key] = (counts[key] ?? 0) + 1;
+      else add(key);
+    }
+  } else {
+    const project = iteratee(field);
+    each(collection, value => add(project(value)));
+  }
+  return Object.setPrototypeOf(counts, Object.prototype);
+}
 function transform(collection, fn, initial = Array.isArray(collection) ? [] : {}) {
   each(collection, (value, key, source) => fn(initial, value, key, source));
   return initial;
@@ -116,4 +137,4 @@ function orderBy(collection, criteria, directions) {
   return rows.map(row => row.value);
 }
 function sortBy(collection, ...criteria) { return orderBy(collection, criteria.flat()); }
-module.exports = { find, some, map, filter, reject, transform, xor, orderBy, sortBy };
+module.exports = { countBy, find, some, map, filter, reject, transform, xor, orderBy, sortBy };

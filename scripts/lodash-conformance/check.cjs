@@ -1,10 +1,12 @@
 'use strict';
 const assert = require('node:assert/strict');
-const candidate = require(process.argv[2] || '../../packages/vlodash');
+const candidate = process.env.VPM_LEAF_INSTALL
+  ? require('node:module').createRequire(process.env.VPM_LEAF_INSTALL + '/package.json')('vlodash')
+  : require(process.argv[2] || '../../packages/vlodash');
 const app = require('lodash-app'), current = require('lodash');
 assert.equal(app.VERSION, '4.17.21');
 assert.equal(current.VERSION, '4.18.1');
-assert.equal(Object.keys(candidate).length, 23);
+assert.equal(Object.keys(candidate).length, 24);
 let count = 0;
 function compare(name, sample) {
   const actual = sample(candidate);
@@ -18,6 +20,10 @@ for (let i = 0; i < 256; i++) {
   const rows = Array.from({ length: i % 32 }, (_, index) => ({
     id: index, time: (i + index) % 7, slug: 'item' + index, active: index % 2 === 0
   }));
+  const titles = ['Practice & Library', 'Contest', 'Résumé', '__proto__', 'constructor', 'toString'];
+  const pages = rows.map(row => ({ title: titles[(row.id + i) % titles.length] }));
+  compare('countBy title', _ => _.countBy(pages, 'title'));
+  compare('countBy callback', _ => _.countBy(rows, row => row.time));
   compare('find', _ => _.find(rows, { id }));
   compare('filter', _ => _.filter(rows, item => item.time === i % 7));
   compare('reject', _ => _.reject(rows, { active: false }));
@@ -49,4 +55,4 @@ for (let i = 0; i < 256; i++) {
     return emissions;
   });
 }
-console.log(count, 'app and current comparisons across all 23 helpers passed');
+console.log(count, 'app and current comparisons across all 24 helpers passed');
