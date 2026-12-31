@@ -1,10 +1,15 @@
 # Release readiness
 
 As of December 31, 2026 the workspace has **554 package folders**. GitHub has
-**44 release families** with 92 published revisions and archives for **207 distinct
-package folders**. The other 347 folders have no published archive. Each family
+**45 release families** with 93 published revisions and archives for **209 distinct
+package folders**. The other 345 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
+
+[vreact-popper 2.3.0](INSTALLATION.md#react-popper-navigation) ships with
+`vreact-fast-compare` 3.2.2 and shares the Floating UI packages from Material r4.
+The [navigation trial](ADOPTION.md#december-31-navigation-trial) removed
+the upstream Popper engine and the type-only dependency on `history`.
 
 The [Tiptap 3.35.3 release](INSTALLATION.md#tiptap-extensions) includes
 16 extensions. [Public verification](../scripts/release-verification/2026-12-29-vtiptap.json)

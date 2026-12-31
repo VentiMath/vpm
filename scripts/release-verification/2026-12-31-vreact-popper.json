@@ -1,0 +1,39 @@
+{
+  "checkedOn": "2026-12-31",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.5.0",
+    "React 19.3.1",
+    "TypeScript 7"
+  ],
+  "appCommit": "44fc80e85beece1034b481a3acebadfafa5f4391",
+  "publicAssets": "All five GitHub digests and downloaded files matched the staged bytes. Both archives match SHA256SUMS.",
+  "verification": [
+    "Fresh and frozen npm and Bun installs from a single public URL. Checked installed files, shared VPM Floating dependencies from Material 9.5.0 r4 and the absence of upstream Popper, warning and react-fast-compare.",
+    "CommonJS and ESM share one React wrapper. Node and Bun passed eight menu renders per install. TypeScript checked strict NodeNext and Bundler consumers.",
+    "Chrome compared 96 placements in production with npm and again in development with Bun. Checked clipping, scrolling, observer teardown and reopening on a different side.",
+    "Isolated navigation trial on the application commit above. The published wrapper and comparison helper replaced four upstream entries. The lockfile went from 777 to 775 records. All 12 menu observations matched.",
+    "Removing the two type-only history imports reduced the lock to 774 records with all retained records unchanged. Generated JavaScript was identical for both type changes. Typechecking, the production build, eight active-path checks and four navigation test files passed.",
+    "A separate shell test file had the same five missing CSS global failures on the baseline and both trials. With vcss-escape preloaded for diagnosis all 14 tests in that file passed on all three installs. No app adoption or deployment is claimed."
+  ],
+  "releases": [
+    {
+      "tag": "vreact-popper-2.3.0",
+      "sourceCommit": "577a68e26ad54b124afb776a2af218f9b2dad456",
+      "package": "vreact-popper",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vreact-popper-2.3.0/vreact-popper-2.3.0.tgz",
+      "archiveSha256": "6a27ba24482c9034a98e4fd63d0755c752896f7b8d0fc8c6c7d872077b513fe1",
+      "archives": 2,
+      "assets": 5,
+      "checksumsSha256": "da0754bb8059636a8a0f7c37d5a2e86f62f33c1af46a075257f52c9e5db7d84a",
+      "helpers": [
+        {
+          "package": "vreact-fast-compare",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vreact-popper-2.3.0/vreact-fast-compare-3.2.2.tgz",
+          "archiveSha256": "f55b928acb7712f439de82740c5004000dff86b45572ae76183f01bfe78a7304"
+        }
+      ]
+    }
+  ]
+}

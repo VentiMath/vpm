@@ -1,5 +1,22 @@
 # Installing VPM packages
 
+## React Popper navigation
+
+[vreact-popper 2.3.0](https://github.com/VentiMath/vpm/releases/tag/vreact-popper-2.3.0)
+uses a [single dependency pin](https://github.com/VentiMath/vpm/releases/download/vreact-popper-2.3.0/consumer-package.json).
+Keep React 19.3 and the existing Material r4 Floating UI pins. The wrapper
+pins `vreact-fast-compare` 3.2.2 directly. No overrides are needed.
+Verify the [checksums](https://github.com/VentiMath/vpm/releases/download/vreact-popper-2.3.0/SHA256SUMS).
+
+```ts
+import { Manager, Popper, Reference, type Placement } from 'vreact-popper';
+```
+
+Use `Placement` for the group menu. When those two menus are the only
+callers, remove `react-popper` and `@popperjs/core`. The [navigation contract](../packages/vreact-popper)
+covers explicit placements and conditional portals. Callers using `usePopper`,
+custom callbacks or automatic placement need separate evaluation.
+
 ## Tiptap extensions
 
 [vtiptap-extensions 3.35.3](https://github.com/VentiMath/vpm/releases/tag/vtiptap-extensions-3.35.3)

@@ -7,6 +7,19 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## December 31 navigation trial
+
+A clean copy of VentiMath at `44fc80e8` used the [public navigation pin](INSTALLATION.md#react-popper-navigation).
+All 12 Chrome comparisons matched. The Bun lockfile went from 777 to 775
+records. Both remaining imports from `history` were type-only. Using
+`Location<unknown>` from React Router and a string pathname removed one
+more record without changing the emitted JavaScript.
+
+The [verification record](../scripts/release-verification/2026-12-31-vreact-popper.json)
+covers the production build, focused tests and a missing CSS global in a
+separate shell test on both the original and candidate installations.
+The trial does not establish adoption on main.
+
 ## December 31 integrated editor trial
 
 The [r2 editor archives](INSTALLATION.md#tiptap-editor-hosts) passed all 19 editor tests
