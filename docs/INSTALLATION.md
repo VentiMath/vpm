@@ -38,6 +38,27 @@ Regenerate the lockfile and check the [SHA-256 sums](https://github.com/VentiMat
 See [verification](../scripts/release-verification/2026-12-30-vtiptap-starter-kit-r2.json)
 for browser, lockfile and install results.
 
+## Tiptap editor hosts
+
+[vtiptap-react 3.35.3](https://github.com/VentiMath/vpm/releases/tag/vtiptap-react-3.35.3)
+includes the React adapter, `vtiptap-pm`, `vprosemirror-dropcursor` and
+`vprosemirror-gapcursor`. Check the [SHA-256 sums](https://github.com/VentiMath/vpm/releases/download/vtiptap-react-3.35.3/SHA256SUMS)
+and use [StarterKit r2](#tiptap-starterkit) with the same registrations.
+
+1. For Bun, remove direct `@tiptap/react` and `@tiptap/pm` dependencies. Merge both
+   sections of [consumer-package.json](https://github.com/VentiMath/vpm/releases/download/vtiptap-react-3.35.3/consumer-package.json).
+   Core stays at 3.35.3. React and React DOM are shared 19.3 peers.
+2. The `@tiptap/pm` override must match the `vtiptap-pm` URL exactly. With
+   npm, bind that peer name directly to the same URL. This keeps cursor
+   selections and editor state in one registry. PM pins both cursor URLs.
+3. Switch imports and type augmentations to `vtiptap-react` and `vtiptap-pm/*`.
+   Regenerate the lock and check the editor in a clean frozen install.
+
+The [verified scope](../scripts/release-verification/2026-12-30-vtiptap-react.json)
+covers deferred mounting, selection updates and atomic upload controls.
+Nine upstream ProseMirror packages supply the editable engine. The adapter
+does not include bubble or floating menus. PM omits changeset and inputrules.
+
 ## Astryx design tools
 
 Use [vastryxdesign-cli 0.7.36](https://github.com/VentiMath/vpm/releases/tag/vastryxdesign-cli-0.7.36)

@@ -7,6 +7,13 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## December 30 Tiptap host trial
+
+A clean copy of `bfcaf1c0` combined [the React and PM hosts](INSTALLATION.md#tiptap-editor-hosts)
+and both VPM cursors with StarterKit r2. The lock went from 784 to 777 entries.
+Typechecking, 112 editor assertions and the [Chrome trial](../scripts/release-verification/2026-12-30-vtiptap-react.json)
+passed. This records an isolated trial. The app commit still used the upstream hosts.
+
 ## December 30 icon and picker trials
 
 A clean copy at `bb968f17` passed typechecking and 40 focused tests with the
