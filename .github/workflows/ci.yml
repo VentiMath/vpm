@@ -2680,6 +2680,11 @@ jobs:
           node scripts/teeny-conformance/callers.cjs --upstream
       - run: node scripts/google-http-conformance/helpers.cjs
       - run: node scripts/google-http-conformance/uuid.cjs
+      - name: UUID browser subpath and installed server API
+        run: |
+          npm --prefix scripts/uuid-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vuuid/test/*.test.cjs
+          node scripts/uuid-conformance/archives.cjs
       - run: node scripts/google-http-conformance/fetch.cjs
       - run: |
           node scripts/google-http-conformance/current-fetch.cjs
@@ -4758,6 +4763,7 @@ jobs:
           bun scripts/teeny-conformance/callers.cjs --upstream
       - run: bun scripts/google-http-conformance/helpers.cjs
       - run: bun scripts/google-http-conformance/uuid.cjs
+      - run: bun test packages/vuuid/test/*.test.cjs
       - run: bun scripts/google-http-conformance/fetch.cjs
       - run: |
           bun test ./scripts/google-http-conformance/current-fetch.cjs

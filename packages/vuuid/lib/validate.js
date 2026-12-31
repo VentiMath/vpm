@@ -1,17 +1,17 @@
-"use strict";
+'use strict';
 
-Object.defineProperty(exports, "__esModule", {
-  value: true
-});
-exports.default = void 0;
-
-var _regex = _interopRequireDefault(require("./regex.js"));
-
-function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
-
-function validate(uuid) {
-  return typeof uuid === 'string' && _regex.default.test(uuid);
-}
-
-var _default = validate;
-exports.default = _default;
+const nil = '00000000-0000-0000-0000-000000000000';
+const pattern =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+exports.NIL = nil;
+exports.validate = function validate(value) {
+  return (
+    typeof value === 'string' &&
+    value.length === 36 &&
+    (value === nil || pattern.test(value))
+  );
+};
+exports.version = function version(value) {
+  if (!exports.validate(value)) throw new TypeError('Invalid UUID');
+  return Number(value[14]);
+};

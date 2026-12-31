@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-29",
+  "checkedOn": "2026-12-31",
   "upstream": {
     "package": "uuid",
     "version": "9.0.1",
@@ -10,10 +10,20 @@
   },
   "dependencies": {},
   "changes": [
-    "Preserve v1 clock sequencing, parse/stringify layout and secure random pooling from upstream.",
+    "Independent clock state, binary field packing, parsing, validation and formatting. Reject out-of-range 60-bit timestamps before changing the clock.",
     "Use native randomUUID for default v4 and native incremental hashing for v3/v5.",
     "Validate byte inputs, offsets, fixed buffer capacity and explicit v1 clock fields before generation.",
     "Copy custom random bytes before setting UUID version/variant bits; reject trailing line terminators.",
-    "Server-runtime package with self-contained declarations; CLI command renamed vuuid."
-  ]
+    "The vuuid/v4 subpath uses Web Crypto without server imports. The root retains the server exports and CLI."
+  ],
+  "caller": {
+    "revision": "bee68e708390598d9e05ffc746f4d778fc35d8f3",
+    "upstreamVersion": "11.1.0",
+    "scope": "The development mock table helper imports v4 for rows without a truthy ID. The site does not use other UUID 11 APIs."
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "targetScope": "Web Crypto v4 browser entry for the site and the UUID 9 server surface. No UUID 11 root alias.",
+    "replacementStatus": "complete for documented application scope"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "name": "vuuid",
   "version": "0.1.0",
-  "description": "Validated UUID generation and parsing using native cryptography",
+  "description": "Browser-safe UUID v4 and server UUID generation, validation and parsing",
   "license": "MIT",
   "main": "index.js",
   "types": "index.d.ts",
@@ -10,7 +10,11 @@
       "types": "./index.d.ts",
       "default": "./index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./v4": {
+      "types": "./lib/v4.d.ts",
+      "default": "./lib/v4.js"
+    }
   },
   "bin": {
     "vuuid": "bin/vuuid.cjs"
