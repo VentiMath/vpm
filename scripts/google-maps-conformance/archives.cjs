@@ -5,7 +5,7 @@ const fs = require("node:fs"),
   assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
 const kind = process.argv[2];
-assert.equal(kind, "loader");
+assert.ok(["loader", "react"].includes(kind));
 const scratch = fs.realpathSync(
   fs.mkdtempSync(path.join(os.tmpdir(), "maps-pack-")),
 );
@@ -28,6 +28,7 @@ function run(bin, args, cwd = scratch) {
   }
 }
 const packages = ["vgooglemaps-js-api-loader"];
+if (kind === "react") packages.push("vreact-google-maps-api");
 const packagePath = (name) => path.resolve(__dirname, "../../packages", name);
 try {
   const dependencies = {};
@@ -48,12 +49,46 @@ try {
     );
     dependencies[name] = "file:../" + packed.filename;
   }
+  if (kind === "react") {
+    // Pack the pinned fixture's host and types to keep installs fully offline.
+    for (const name of [
+      "react",
+      "react-dom",
+      "scheduler",
+      "@types/react",
+      "csstype",
+    ]) {
+      const [asset] = JSON.parse(
+        run("npm", [
+          "pack",
+          path.join(__dirname, "react/node_modules", name),
+          "--ignore-scripts",
+          "--offline",
+          "--json",
+        ]),
+      );
+      dependencies[name] = "file:../" + asset.filename;
+    }
+  }
   for (const manager of ["npm", "bun"]) {
     const dir = path.join(scratch, "consumer-" + manager);
     fs.mkdirSync(dir);
     fs.writeFileSync(
       dir + "/package.json",
-      JSON.stringify({ private: true, dependencies }),
+      JSON.stringify({
+        private: true,
+        dependencies,
+        // Bun resolves nested semver ranges separately from local file pins.
+        ...(manager === "bun" && kind === "react"
+          ? {
+              overrides: Object.fromEntries(
+                ["csstype", "scheduler", "vgooglemaps-js-api-loader"].map(
+                  (name) => [name, dependencies[name]],
+                ),
+              ),
+            }
+          : {}),
+      }),
     );
     for (const name of packages)
       fs.copyFileSync(

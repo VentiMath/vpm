@@ -617,6 +617,14 @@ jobs:
           node scripts/google-maps-conformance/loader-contract.cjs
           node scripts/google-maps-conformance/loader-browser.cjs
           node scripts/google-maps-conformance/archives.cjs loader
+      - name: Google Maps react on node
+        run: |
+          npm --prefix scripts/google-maps-conformance ci --ignore-scripts --no-audit --no-fund
+          npm --prefix scripts/google-maps-conformance/react ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vreact-google-maps-api/test/*.test.cjs
+          node scripts/google-maps-conformance/react-contract.cjs
+          node scripts/google-maps-conformance/react-browser.cjs
+          node scripts/google-maps-conformance/archives.cjs react
       - name: React ApexCharts for family growth and dashboards on node
         run: |
           npm --prefix scripts/react-apexcharts-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3235,6 +3243,12 @@ jobs:
           npm --prefix scripts/google-maps-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vgooglemaps-js-api-loader/test/*.test.cjs
           bun scripts/google-maps-conformance/loader-contract.cjs
+      - name: Google Maps react on bun
+        run: |
+          npm --prefix scripts/google-maps-conformance ci --ignore-scripts --no-audit --no-fund
+          npm --prefix scripts/google-maps-conformance/react ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vreact-google-maps-api/test/*.test.cjs
+          bun scripts/google-maps-conformance/react-contract.cjs
       - name: React ApexCharts for family growth and dashboards on bun
         run: |
           npm --prefix scripts/react-apexcharts-conformance ci --ignore-scripts --no-audit --no-fund

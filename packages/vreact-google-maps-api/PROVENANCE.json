@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "@react-google-maps/api",
+    "version": "2.20.8",
+    "npmIntegrity": "sha512-wtLYFtCGXK3qbIz1H5to3JxbosPnKsvjDKhqGylXUb859EskhzR7OpuNt0LqdLarXUtZCJTKzPn3BNaekNIahg==",
+    "repository": "https://github.com/JustFly1984/react-google-maps-api",
+    "checked": "2026-12-30"
+  },
+  "caller": {
+    "revision": "e2928be1df620d0d73dd352448c0bcff6e349e3b",
+    "version": "2.20.6",
+    "npmIntegrity": "sha512-frxkSHWbd36ayyxrEVopSCDSgJUT1tVKXvQld2IyzU3UnDuqqNA3AZE4/fCdqQb2/zBQx3nrWnZB1wBXDcrjcw==",
+    "scope": "SimpleMap documentation example via @react-google-maps/api 2.20.6"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "React map and single-marker lifecycle for the VentiMath documentation example. useJsApiLoader, GoogleMap and Marker with a single shared React host."
+  },
+  "changes": [
+    "One loader dependency for the map and marker. Keep the marker attached through parent updates and detach it on unmount."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@react-google-maps/api",
+    "https://developers.google.com/maps/documentation/javascript/load-maps-js-api"
+  ]
+}
