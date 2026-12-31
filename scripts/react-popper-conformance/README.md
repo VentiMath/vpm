@@ -35,3 +35,18 @@ On December 31, a separate copy of VentiMath at `50252a12` installed the packed 
 Chrome rendered the original horizontal group and collapse components with synthetic menu items. The test hovered, closed and reopened a top-level group, nested group and collapse in both directions. In all 12 observations the placement, rounded anchor offsets, width and height matched the control. This isolated check used the actual portals, hover delay and Grow transition. It did not exercise a signed-in session.
 
 The repository browser test also changes the requested side between opens. It checks for stale geometry immediately after mounting the new child and for a single first-update callback after measurement. This failed on the previous VPM implementation.
+
+## Release checks
+
+Pack a committed revision with `scripts/pack-app-release.cjs --family vreact-popper`.
+The wrapper pins the comparison helper to the same release and Floating DOM to
+Material r4. The installed consumer checks the dependency URLs, shared module
+identity, CommonJS and ESM entry points, eight open and closed menu renders per
+runtime and strict TypeScript consumers. Chrome uses the installed files for
+production with npm and development with Bun. It checks the bundle input paths
+so a workspace alias cannot stand in for a missing release file.
+
+Before publication the Bun check extracts the staged archives beside a frozen
+install of the public peers and Floating UI. Run `scripts/check-app-release.cjs`
+with `--published` on the same directory to check all public bytes and
+fresh and frozen installs from the single direct URL with both managers.

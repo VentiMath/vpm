@@ -34,9 +34,17 @@ function build({ref,tag,out,externalPins={},packageName='vlx',tagPrefix='vlx',in
       assert.equal(published[field][dependency],pin);
       continue;
      }
-     assert.equal(published[field][dependency],original.version);
-     assert.ok(pin===original.version && dependency.startsWith('@tiptap/') ||
-       pin.startsWith('https://github.com/VentiMath/vpm/releases/download/') && pin.endsWith('/'+dependency+'-'+original.version+'.tgz'));
+     let version=original.version;
+     if(published[field][dependency]==='workspace:*'){
+      // An existing VPM peer can have a different version than the wrapper.
+      // Validate against the dependency in this exact commit before pinning it.
+      assert.match(dependency,/^v[a-z0-9-]+$/);
+      const peer=JSON.parse(execFileSync('git',['show',commit+':packages/'+dependency+'/package.json'],{cwd:root,encoding:'utf8'}));
+      assert.equal(peer.name,dependency);
+      version=peer.version;
+     }else assert.equal(published[field][dependency],version);
+     assert.ok(pin===version && dependency.startsWith('@tiptap/') ||
+       pin.startsWith('https://github.com/VentiMath/vpm/releases/download/') && pin.endsWith('/'+dependency+'-'+version+'.tgz'));
      published[field][dependency]=pin;
      continue;
     }

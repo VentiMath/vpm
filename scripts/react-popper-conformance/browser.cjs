@@ -4,7 +4,9 @@ const fs = require("node:fs"),
   os = require("node:os"),
   http = require("node:http"),
   assert = require("node:assert/strict");
-const consumer = __dirname + "/node_modules/.vpm-react-popper",
+const consumer =
+    (process.env.VPM_POPPER_INSTALL || __dirname) +
+    "/node_modules/.vpm-react-popper",
   profile = fs.mkdtempSync(path.join(os.tmpdir(), "vpm-react-popper-chrome-"));
 let server,
   child,

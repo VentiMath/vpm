@@ -51,14 +51,14 @@ async function main(){
   const dependencies=config.contract ? standalone??pins : config.leaf ? {...pins,
     ...(config.peers||config.react?{...config.peers,react:'19.3.1','react-dom':'19.3.1','@types/react':'19.2.2',csstype:'3.1.3'}:{}),...(family==='vperfect-scrollbar'?{react:'19.3.1','@types/react':'19.2.2'}:{})} :
     {...(stagedBun?{}:pins),react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0'};
-  if(stagedBun && starter)Object.assign(dependencies,config.externalPins);
+  if(stagedBun && (starter || family==='vreact-popper'))Object.assign(dependencies,config.externalPins);
   if(config.host) Object.assign(dependencies,config.host);
   if(config.react && config.contract)Object.assign(dependencies,{react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0'});
   fs.writeFileSync(dir+'/package.json',JSON.stringify({private:true,type:'module',dependencies,...(!published&&!stagedBun&&!config.leaf&&!tiptap?{overrides:local}:{})}));
   run(manager,manager==='npm'?['install','--ignore-scripts','--no-audit','--no-fund']:['install','--ignore-scripts'],dir);
   const lock=path.join(dir,manager==='npm'?'package-lock.json':'bun.lock');
   const frozen=fs.readFileSync(lock);
-  if(tiptap || starter){
+  if(tiptap || starter || family==='vreact-popper'){
    if(tiptap)tiptap.checkGraph(dir);
    fs.rmSync(path.join(dir,'node_modules'),{recursive:true,force:true});
   }
@@ -85,6 +85,10 @@ async function main(){
    assert.equal(metadata.name,item.name);assert.equal(metadata.version,item.version);
    assert.equal(sha(fs.readFileSync(pkg+'/package.json')),item.packageJsonSHA256);
    for(const [file,hash] of Object.entries(item.sourceFiles))assert.equal(sha(fs.readFileSync(pkg+'/'+file)),hash,item.name+'/'+file);
+  }
+  if(family==='vreact-popper'){
+   require('./react-popper-conformance/release.cjs').check({dir,manager,run,manifest,stagedBun});
+   continue;
   }
   if(starter){starter.check(dir,manager,run,config);continue;}
   if(tiptap){tiptap.test(dir,manager,run);continue;}
