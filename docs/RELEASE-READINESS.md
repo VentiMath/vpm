@@ -81,6 +81,8 @@ link handler. Both JavaScript packages are unpublished. Keep the native
 
 `vlodash` covers the site’s direct imports, including `vlodash/isEqual` and title counts in navigation search. Both upstream Lodash and its type package left the [frontend trial](../scripts/lodash-conformance/verification.json). The package is unpublished.
 
+`vqs` covers both settings imports and supplies its own types. The [site trial](../scripts/qs-conformance/#consumer-trial) removed the direct qs and @types/qs pins. Removing the transitive copies also required separating the routing test from the Firebase HTTP handler. The package is unpublished.
+
 `visexe` and `vwhich` add two independently built, unpublished build-tool
 packages. Their current and app-pinned lookup contracts pass; the unchanged
 cross-spawn resolver uses both through the new PATH lookup implementation.

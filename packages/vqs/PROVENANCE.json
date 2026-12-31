@@ -1,6 +1,6 @@
 {
   "license": "BSD-3-Clause",
-  "checkedOn": "2026-12-15",
+  "checkedOn": "2026-12-31",
   "source": {
     "package": "qs",
     "version": "6.17.2",
@@ -11,10 +11,15 @@
   },
   "implementation": {
     "kind": "independent",
-    "targetScope": "Express query strings and body-parser form handling, including custom codecs, sparse arrays, duplicate keys, nested objects and serialization.",
+    "targetScope": "Browser settings links, Express query strings and body-parser form handling, including custom codecs, sparse arrays, duplicate keys, nested objects and serialization.",
     "remainingWork": "Consumer release and application adoption are separate."
   },
+  "caller": {
+    "revision": "44fc80e85beece1034b481a3acebadfafa5f4391",
+    "scope": "Query import and export in the settings viewer, compared with qs 6.14.0."
+  },
   "notes": [
+    "Nested values serialize without a Buffer polyfill in browsers.",
     "The comparison fixture and its dependency sources are excluded from the archive.",
     "The existing VPM limit validation rejects invalid supplied limits."
   ]

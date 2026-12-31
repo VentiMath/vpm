@@ -52,5 +52,38 @@
       "file": "bench/node24-process.json",
       "sha256": "29e9ab15c7f8946540815f29806638466a425929faff45a10a87c3de1a20123c"
     }
-  ]
+  ],
+  "frontendIntegration": {
+    "checkedOn": "2026-12-31",
+    "scope": "The preceding data records the earlier HTTP suite. This run covers the updated browser serializer, full package tests and the settings integration.",
+    "testedOn": [
+      "Node 24.22.1",
+      "Bun 1.5.0",
+      "Chrome 159.0.8154.113"
+    ],
+    "localTestsPerRuntime": 25,
+    "settingsControl": "qs 6.14.0",
+    "settingsLinks": 256,
+    "settingsParses": 1024,
+    "archives": "npm and Bun, fresh and frozen, with NodeNext and Bundler declarations",
+    "sourceSHA256": {
+      "PROVENANCE.json": "573ede858d912e3290bc4623edd961042a5306cbe55dc322964cb2b40fb00fcb",
+      "index.d.ts": "73a718a517324429d3b9155c0e32607c855a94e8becf6465c5c8ab885247076c",
+      "index.js": "c5e01fa462f01ebb311073ae2837d12d89a808853a6bca57960d67cf6d1cbf48",
+      "lib/formats.js": "7e3816a7dfac3c8cc51c320e1655d7a39a0c98d50472a7b28549620bc96bcee2",
+      "lib/limit.js": "72a6fb7ea5eab18a9579cad0de4c26f250581a5f2a8cc541db58a572e2283961",
+      "lib/parse.js": "7fe02f18e9ba66270d8320b613b61c6e5eb4dac28ff9b1a2bbd76a7d29eb595b",
+      "lib/stringify.js": "a3ee72676e0b9696675c008d6979f544244c5dd7e271ac8da639e53bbaf04b6c",
+      "lib/utils.js": "e3aae3b2ba6665a7298069b3b8adb505819c460597b00afb5937220de0657fd6",
+      "package.json": "44cebd45f55a836577d7be72599d34968beb66b6ff92402528d8a0a9ad86d76d",
+      "test/query.test.cjs": "70189e4226d0993a3344e9146daea3b3c79e8d9c501470430803c1f10d45fb5c",
+      "test/types.ts": "3b8935c0a96307c8be94e43ec225b66b1a3757e039b1a7ec909fe2cee2edee63",
+      "test/upstream.cjs": "1b431ed66e82b4a630eb386a3c1df07cc7d99f203f940689dd3ff55ce843ee5b"
+    },
+    "benchmarks": {
+      "bun-isolated.json": "2b8d7791c24dcc1aedfc688c2c8eaf61693233e5bbfc467749326fabff2e1e95",
+      "node-isolated.json": "5044dd3233028f60b723af37fe668a6494bfa35f548179d02183cb84d70a6cd2",
+      "chrome.json": "5aa31aedda91db3449255729c0f7d5946ec6be9dedcb2f0cffe37e263ee578b8"
+    }
+  }
 }

@@ -275,3 +275,26 @@ test('Latin-1 entities, charset delimiters and filtered cycles match the current
   item.self = item;
   same('stringify', {item}, {filter: (key, value) => key.split('[').length > 2 ? undefined : value});
 });
+
+test('settings links preserve literal plus, percent, Unicode and the viewer’s second field', () => {
+  const settings = { theme: { contrast: '#ffeecc' }, label: 'C++ 100% & π 🌏', groups: [1, 2] };
+  const data = { defaultSettings: JSON.stringify(settings), strictNullHandling: true };
+  const query = qs.stringify(data);
+  assert.equal(query, upstream.stringify(data));
+  const parsed = qs.parse('?' + query, { ignoreQueryPrefix: true });
+  assert.equal(parsed.strictNullHandling, 'true');
+  assert.deepEqual(JSON.parse(parsed.defaultSettings), settings);
+  const duplicate = qs.parse('?' + query + '&defaultSettings=other', { ignoreQueryPrefix: true });
+  assert.ok(Array.isArray(duplicate.defaultSettings));
+});
+
+test('ordinary nested fields do not require a browser Buffer shim', () => {
+  // Load the installed module in a separate realm without Node globals.
+  const file = path.join(entry, 'lib/stringify.js');
+  const sandbox = { module: {}, require: require('node:module').createRequire(file) };
+  require('node:vm').runInNewContext(fs.readFileSync(file, 'utf8'), sandbox, { filename: file });
+  const stringify = sandbox.module.exports;
+  const fields = { layout: { panels: ['tools', 'menu'], open: true } };
+  assert.equal(stringify(fields), upstream.stringify(fields));
+  assert.equal(qs.stringify({ label: Buffer.from('C++') }), 'label=C%2B%2B');
+});

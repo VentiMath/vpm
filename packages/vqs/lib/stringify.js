@@ -61,7 +61,7 @@ module.exports = function stringify(input, options) {
       if (opts.strictNullHandling === true) { output.push(render(prefix, 'key')); return; }
       value = '';
     }
-    if (typeof value !== 'object' || Buffer.isBuffer(value)) {
+    if (typeof value !== 'object' || globalThis.Buffer?.isBuffer?.(value)) {
       output.push(render(prefix, 'key') + '=' + render(value, 'value'));
       return;
     }

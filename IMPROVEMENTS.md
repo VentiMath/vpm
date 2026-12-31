@@ -767,7 +767,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vnanoid](packages/vnanoid) | nanoid 6.0.2; app 3.3.11 | Independent secure and non-secure identifiers, platform cryptography, unbiased custom alphabets, explicit invalid-input rejection and independently owned random bytes. Unchanged PostCSS 8.5.8 caller, browser crypto, types and exact archives verified. [Measurements](packages/vnanoid/bench/results/README.md); non-secure generation preserves one fresh draw per symbol with fixed-length caller optimization. [Before/after](packages/vnanoid/bench/non-secure/README.md). Release/adoption remain separate. |
 | [vmobile-detect](packages/vmobile-detect) | mobile-detect 1.4.5 | Independent, dependency-free `mobile()` for FuseScrollbars. Across 12,720 simulated decisions, three non-handheld agents intentionally keep desktop scrolling. [Measurements](packages/vmobile-detect/bench/README.md) |
 | [vjs-cookie](packages/vjs-cookie) | js-cookie 3.0.8; app 3.0.5 | Independent zero-dependency browser cookie API. Safe prototype-named data, own-only attributes, explicit invalid expiry/control-character rejection, converter/default snapshots and live reads. Unchanged Amplify CookieStorage, native browser path/expiry, types and exact archives verified. [Measurements](packages/vjs-cookie/bench/results/README.md). [Published js-cookie-3.0.8](https://github.com/VentiMath/vpm/releases/tag/js-cookie-3.0.8); public URLs, original-name overrides, source hashes and fresh/frozen installs verified. App adoption remains separate. |
-| [vqs](packages/vqs) | qs 6.17.2 | Independent field and path parser with no runtime dependencies, native percent encoding, validated numeric limits, no parameter-limit wraparound, and wide-array serialization without variadic calls. |
+| [vqs](packages/vqs) | qs 6.17.2 and site 6.14.0 | Independent field and path parser with no runtime dependencies, native percent encoding, validated numeric limits, no parameter-limit wraparound, and wide-array serialization without variadic calls. |
 | [vonce](packages/vonce) | once 1.4.0 | Independent callback wrapper with private state, descriptor-preserving metadata and no wrappy dependency. |
 | [vmerge-descriptors](packages/vmerge-descriptors) | merge-descriptors 2.0.0 | Independent runtime with symbol support, ordered proxy operations and live property descriptors. [Benchmarks](packages/vmerge-descriptors/bench/README.md). |
 | [vcookie-signature](packages/vcookie-signature) | cookie-signature 1.2.2 | Independent HMAC implementation, strict base64 validation and fixed-size digest comparison. |
@@ -4306,6 +4306,10 @@ three documented differences involving legacy emitters and length errors.
 [Compatibility](packages/vraw-body/README.md) · [Tests](packages/vraw-body/test/verification.json) · [Measurements](packages/vraw-body/bench/README.md)
 
 ## vqs
+
+Browser callers can serialize nested settings without a Buffer shim.
+[Frontend checks](scripts/qs-conformance/) cover the site’s query links,
+bundled declarations and the separate dependency through Firebase Functions.
 
 The 6.17.2 implementation uses a separate field pass and path merge, with
 private overflow metadata for sparse and mixed arrays. An encoded bracket

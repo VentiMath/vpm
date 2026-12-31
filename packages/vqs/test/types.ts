@@ -24,3 +24,9 @@ const bad: string = parsed.a;
 // @ts-expect-error a custom decoder may change the value type
 const decodedAsText: qs.ParsedObject = parse('a=1', { decoder: () => 1 });
 void [value, query, numeric, filtered, copied, bad, decodedAsText];
+
+const viewerLink = qs.stringify({ defaultSettings: JSON.stringify({ layout: 'vertical' }), strictNullHandling: true });
+const settings = qs.parse('?' + viewerLink, { ignoreQueryPrefix: true }).defaultSettings;
+if (typeof settings === 'string') JSON.parse(settings);
+// @ts-expect-error repeated query fields can produce an array and must be narrowed
+JSON.parse(settings);
