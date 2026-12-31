@@ -75,7 +75,7 @@ into later native-event and server-rendering tests. The regression lives in
 
 ## Mobile fallback in FuseScrollbars
 
-VentiMath revision `aa110e55` has one caller of mobile-detect 1.4.5. FuseScrollbars reads the truth value of `mobile()` once when the module loads. A positive result, a touch signal, or a native Capacitor shell selects native scrolling. Only a browser that satisfies none of these checks can initialize Perfect Scrollbar.
+VentiMath revision `bee68e70` has one caller of mobile-detect 1.4.5. FuseScrollbars reads the truth value of `mobile()` once when the module loads. A positive result, a touch signal, or a native Capacitor shell selects native scrolling. Only a browser that satisfies none of these checks can initialize Perfect Scrollbar.
 
 | Example input | Other signal | Result | Requires the UA check |
 | --- | --- | --- | --- |
@@ -91,7 +91,40 @@ The pinned upstream corpus contains 1,603 records and 1,590 distinct UA strings.
 
 In a batch containing one touch phone, one native shell, one desktop browser and one UA-only mobile client, checking capabilities first took 55% less time on Node and 54% less on Bun. In the fallback-only batch the difference was within measurement noise. These timings measure the decision after importing the detector. [Node samples](mobile-bench/node24.json) · [Bun samples](mobile-bench/bun.json)
 
-Run `node scripts/perfect-scrollbar-conformance/mobile-check.cjs` for the fixed profiles. For the full comparison, pass the downloaded upstream `user-agents.js`, a VentiMath checkout and its Git revision as three additional arguments. The script verifies the corpus checksum and reads the actual gate from that revision.
+## Site trial with vmobile-detect
+
+A clean source copy used the packaged default import with the app's own
+`vperfect-scrollbar` 1.5.6, Material styles, settings context and router.
+Only the detector dependency and import changed. TypeScript and the Vite
+production build passed. Chrome ran a separate local Vite entry mounting
+the real component. Desktop Windows and Mac created custom scrollbars.
+Touch-only Windows, a simulated native shell, desktop-mode iPad with touch
+points, iPhone, Android tablet and Android phone used the native path.
+The iPhone and tablet supplied only a user agent.
+
+Each of the eight profiles went through mount, content update, disabling
+custom scrollbars, re-enabling them and unmount. The checks compared rail
+counts, scroll callbacks, position styles, scroll resets, element refs and
+listener cleanup. All matched the original. The signals were simulated in
+Chrome, without a physical device or native app.
+
+Run these commands from the repository root. The default comparison reads
+the checked-in, hash-verified fixture. The optional last command evaluates
+the actual decision in the given checkout without writing to it.
+
+```sh
+npm --prefix scripts/perfect-scrollbar-conformance ci --ignore-scripts
+node --test packages/vmobile-detect/test/*.test.cjs
+bun test packages/vmobile-detect/test/*.test.cjs
+node scripts/perfect-scrollbar-conformance/mobile-check.cjs
+bun scripts/perfect-scrollbar-conformance/mobile-check.cjs
+node scripts/perfect-scrollbar-conformance/mobile-archives.cjs
+node scripts/perfect-scrollbar-conformance/mobile-check.cjs bundled "$CHECKOUT" "$REVISION"
+```
+
+The [application measurements](../../packages/vmobile-detect/bench/application/README.md)
+keep the site's current evaluation order for both detectors. The historical
+capability-first experiment above measures a separate caller change.
 
 ## Release checks
 

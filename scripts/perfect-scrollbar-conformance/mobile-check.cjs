@@ -26,6 +26,11 @@ const examples = [
   ['Android tablet', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 Chrome/130.0 Safari/537.36',true],
   ['Opera Mini', 'Opera Mini/7.5',true],
   ['feature phone', 'ALCATEL_3020D/1.0 ObigoInternetBrowser/Q03C',true],
+  ['Chromebook', 'Mozilla/5.0 (X11; CrOS x86_64 14469.0.0) AppleWebKit/537.36 Chrome/142.0.0.0 Safari/537.36',false],
+  ['Windows convertible', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; Touch) AppleWebKit/537.36 Chrome/141.0.0.0 Safari/537.36',false],
+  ['iPad in desktop mode', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1',false],
+  ['Android WebView', 'Mozilla/5.0 (Linux; Android 14; Pixel 8 Pro Build/AP2A.240605.024; wv) AppleWebKit/537.36 Version/4.0 Chrome/129.0.6668.81 Mobile Safari/537.36',true],
+  ['Chrome iOS', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 CriOS/140.0.0.0 Mobile/15E148 Safari/604.1',true],
   ['empty', '',false],
 ];
 function check(ua, expectedMobile, mobile = expectedMobile) {
@@ -42,13 +47,14 @@ function check(ua, expectedMobile, mobile = expectedMobile) {
     if(app) assert.equal(app(browser,()=>native),expected);
     const actual = (app || current)(browser, () => native, VpmDetector);
     assert.equal(actual, Boolean(touchStart || points || native || mobile), ua);
+    assert.equal(capabilityFirst(browser,()=>native,VpmDetector),actual,ua);
   }
 }
 for(const [,ua,mobile] of examples) check(ua,mobile);
 const unexpected = ()=>{ throw Error('Server consulted a browser signal'); };
 for(const gate of [current,capabilityFirst,app].filter(Boolean)) assert.equal(gate(undefined,unexpected),false);
 if (corpus!=='-') {
-  const file=corpus ? fs.readFileSync(corpus) : require('node:zlib').gunzipSync(
+  const file=corpus && corpus!=='bundled' ? fs.readFileSync(corpus) : require('node:zlib').gunzipSync(
     fs.readFileSync(require('node:path').join(__dirname, '../../packages/vmobile-detect/test/user-agents.js.gz')));
   assert.equal(createHash('sha256').update(file).digest('hex'),'5d2a75e99f86bdf7d2484fb42965edf58db82ead713e6ceaacf27abe1b2101b6');
   const text=file.toString('utf8');

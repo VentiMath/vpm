@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-12-16",
+  "checkedOn": "2026-12-31",
   "source": {
     "package": "mobile-detect",
     "version": "1.4.5",
@@ -16,5 +16,10 @@
     "kind": "independent",
     "targetScope": "Boolean result of mobile() for the FuseScrollbars decision. No vendor, model or version database.",
     "remainingWork": "Release and application adoption."
+  },
+  "caller": {
+    "revision": "bee68e708390598d9e05ffc746f4d778fc35d8f3",
+    "upstreamVersion": "1.4.5",
+    "scope": "FuseScrollbars checks mobile() at module load alongside touch support and the native shell. Only its truth value selects the scrolling implementation."
   }
 }

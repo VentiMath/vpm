@@ -5,14 +5,14 @@ FuseScrollbars. It reads a user-agent string and returns a mobile category or
 `null`. The caller combines the result with its own touch and native-shell checks.
 
 ```js
+import { Capacitor } from '@capacitor/core';
 import MobileDetect from 'vmobile-detect';
 
 const browser = typeof window !== 'undefined';
-const useNativeScrolling = browser && (
-  'ontouchstart' in window ||
-  window.navigator.maxTouchPoints > 0 ||
-  Boolean(new MobileDetect(window.navigator.userAgent).mobile())
-);
+const detector = browser ? new MobileDetect(navigator.userAgent) : null;
+const touch = browser && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
+const native = browser && (Capacitor.isNativePlatform?.() ?? false);
+const useNativeScrolling = Boolean(detector?.mobile()) || touch || native;
 ```
 
 The constructor does not access browser globals. Only the truth value of
@@ -30,4 +30,12 @@ all capabilities are absent. These synthetic profiles do not measure real use.
 
 The [pinned corpus](PROVENANCE.json) and its MIT notice live under `test/`.
 No upstream detection code or user-agent data ships in the package.
-[Measurements](bench/README.md) cover construction and a single query.
+The [Chrome trial](../../scripts/perfect-scrollbar-conformance/README.md#site-trial-with-vmobile-detect)
+verified the package in the real scroll component on eight simulated profiles.
+Install it as `vmobile-detect` and change the default import. Keep the
+existing touch and Capacitor checks, particularly on desktop-mode tablets.
+
+[Application measurements](bench/application/README.md) time the complete
+decision using the same inputs and evaluation order. It runs once at module
+initialization. The [earlier detector measurements](bench/README.md) cover
+construction and one query. Neither measures frame rate.

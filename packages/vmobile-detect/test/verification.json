@@ -1,42 +1,45 @@
 {
-  "checkedOn": "2026-12-16",
+  "checkedOn": "2026-12-31",
   "target": "mobile-detect 1.4.5",
   "implementation": "independent",
   "testedOn": [
     "Node 24.22.1",
-    "Bun 1.4.4"
+    "Bun 1.5.0"
   ],
   "localTestsPerRuntime": 2,
   "additionalChecks": {
     "distinctProfiles": 1590,
     "combinations": 12720,
     "matched": 12717,
-    "application": "91895b81",
+    "application": "bee68e70",
     "consumer": "FuseScrollbars",
     "packed": [
-      "Node",
-      "Bun",
-      "TypeScript 7"
-    ]
+      "npm clean and locked",
+      "Bun clean and frozen",
+      "Node and Bun CJS/ESM",
+      "TypeScript 7 NodeNext and bundler"
+    ],
+    "browser": "Chrome, 8 simulated profiles with the actual component"
   },
   "notes": [
     "Only the truth value of mobile() is compared. The Java, HbbTV and Windows toolbar cases are documented exceptions."
   ],
   "sourceSHA256": {
-    "PROVENANCE.json": "4b124eba98659e7779a735dd2b159719aeefcd1f5837fde9f43e6300cd055f98",
+    "PROVENANCE.json": "2204afb0a53003e1a89409fc9b10fbfcd453da406ead36f583799ea8565f447e",
     "index.d.ts": "e99b1eb737974c5932fe49ed4263d6f7e2dbd206476f7f6193acb58c50d1ef07",
     "index.js": "8432a30509af97c95a1dab8b37d51de4ad9b9a45df0a07b36b860934fd9c4659",
     "package.json": "44d3b3c7727d02a337b9e0a21263cdd2312c55c8e1c5375218e18995cb5119cc",
-    "test/gate.test.cjs": "b8653cc034b2909751e3d1ca862a17fd9f27bfe7dc3d66bc8b5c2928bc966d4e"
+    "test/gate.test.cjs": "b8653cc034b2909751e3d1ca862a17fd9f27bfe7dc3d66bc8b5c2928bc966d4e",
+    "bench/application.cjs": "36962fc72b344c157d690bf7bab0058754bf50d9fc746b7db46c4b5f8611ad3e"
   },
   "benchmarks": [
     {
-      "file": "bench/bun-process.json",
-      "sha256": "b31bb4c3e5f659723bc00c2bf38633156a57dd5b95ba6554f699aae2e98c1afb"
+      "file": "bench/application/node-isolated.json",
+      "sha256": "c2d60d6d042ab06ec14513fea0cd401781a8d7a396d9a8e18c11c737d83853d3"
     },
     {
-      "file": "bench/node24-process.json",
-      "sha256": "e087899bef274bb747b958b7f7b3dc2cb8deb6372d63dcb5f20bb2ff72ba3cd7"
+      "file": "bench/application/bun-isolated.json",
+      "sha256": "0f16fdce08d77f9b67753c995c84b2aaea716cf9a14f91a2550ba5f9b038d57e"
     }
   ]
 }
