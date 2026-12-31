@@ -26,6 +26,7 @@ function prepare(file, shape = "text", from = 6, to = from) {
         paragraph: { group: "block", content: "text*" },
         heading: { group: "block", content: "text*" },
         code: { group: "block", content: "text*", code: true },
+        island: { group: "block", content: "block+", isolating: true },
         quote: { group: "block", content: "block+" },
         list: { group: "block", content: "item+" },
         item: { content: "paragraph block*" },
@@ -36,16 +37,22 @@ function prepare(file, shape = "text", from = 6, to = from) {
     n = (name, ...children) => schema.node(name, null, children),
     t = (x) => schema.text(x);
   const doc =
-    shape === "list"
+    shape === "isolated"
       ? n(
           "doc",
-          n(
-            "list",
-            n("item", n("paragraph"), n("code", t("0"))),
-            n("item", n("paragraph")),
-          ),
+          n("island", n("paragraph", t("x"))),
+          n("quote", n("paragraph", t("y"))),
         )
-      : n("doc", n("paragraph", t("alpha beta")), n("paragraph", t("gamma")));
+      : shape === "list"
+        ? n(
+            "doc",
+            n(
+              "list",
+              n("item", n("paragraph"), n("code", t("0"))),
+              n("item", n("paragraph")),
+            ),
+          )
+        : n("doc", n("paragraph", t("alpha beta")), n("paragraph", t("gamma")));
   return {
     c,
     s,
@@ -66,6 +73,18 @@ function edit(x, command) {
   };
 }
 const cases = [
+  {
+    name: "Backspace beside an isolated block",
+    make(file) {
+      const x = prepare(file, "isolated", 7);
+      return edit(x, x.c.joinBackward);
+    },
+    validate(tr) {
+      assert.equal(tr.doc.firstChild.type.name, "island");
+      assert.equal(tr.doc.lastChild.type.name, "paragraph");
+      assert.equal(tr.selection.anchor, 6);
+    },
+  },
   {
     name: "split a paragraph",
     make(file) {

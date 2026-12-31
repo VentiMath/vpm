@@ -133,7 +133,13 @@ function joinDirection(dir, textOnly = false) {
     const cursor = cursorAtEdge(state, view, dir);
     if (!cursor) return false;
     const cut = boundary(cursor, dir);
-    if (!cut) {
+    // Backspace may unwrap the current block without entering its neighbour.
+    // Delete must never remove the enclosing quote to reach an isolated node.
+    const isolated =
+      cut &&
+      (cut.nodeBefore?.type.spec.isolating ||
+        cut.nodeAfter?.type.spec.isolating);
+    if (!cut || (isolated && cursor.depth > cut.depth + 1)) {
       if (dir > 0 || textOnly) return false;
       const range = cursor.blockRange(),
         target = range && liftTarget(range);

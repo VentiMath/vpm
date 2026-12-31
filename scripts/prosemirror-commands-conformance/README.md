@@ -1,13 +1,13 @@
 # Commands conformance
 
-Controls pin `prosemirror-commands` 1.7.2 and the application's 1.7.1, with
+Controls pin `prosemirror-commands` 1.7.3 and the historical 1.7.1, with
 current/app model and transform closures. The 134 upstream tests are unchanged;
 `upstream.json` records the source commit and SHA-256 hashes. The source archive
 comes from the maintainer's repository and its MIT license is retained.
 
 VPM's implementation is independent. Runtime tests compare all upstream contracts,
-six original groups and 500 deterministic command sequences on Node 24 and Bun
-1.4.4. The 1.7.2 cross-list split regression also covers the underlying VPM
+eight original groups and 500 deterministic command sequences on Node 24 and Bun
+1.5.0. The 1.7.2 cross-list split regression also covers the underlying VPM
 transform deletion fix. Current and app Tiptap callers compare thirteen snapshots
 plus application-shaped plugin behavior inherited from the state fixture.
 

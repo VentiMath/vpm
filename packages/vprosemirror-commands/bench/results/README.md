@@ -23,37 +23,39 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-11-07T06:57:17.981Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T08:38:22.506Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| split a paragraph | 1432 | 1166 | -19% | -42.3% | -16.3% | 1.6% | lower time in every pair, beyond control spread |
-| join adjacent paragraphs | 890 | 753 | -15.6% | -17.3% | -15.6% | 1.4% | lower time in every pair, beyond control spread |
-| toggle a stored cursor mark | 245 | 206 | -15.8% | -16.3% | -15.8% | 1.5% | lower time in every pair, beyond control spread |
-| toggle a mark across a text range | 1009 | 1069 | 4.8% | 2.1% | 11.2% | 2.5% | unestablished at this precision |
-| convert a paragraph to a heading | 1150 | 1003 | -13.1% | -14.9% | -11.3% | 3.2% | lower time in every pair, beyond control spread |
-| wrap a paragraph in a quote | 1111 | 699 | -37.2% | -36.8% | -37.6% | 0.4% | lower time in every pair, beyond control spread |
-| split after deleting across list items | 4005 | 2732 | -31.6% | -36% | -30.9% | 13.9% | lower time in every pair, beyond control spread |
-| query the Enter command chain | 1448 | 704 | -51.4% | -51.7% | -51.4% | 2.4% | lower time in every pair, beyond control spread |
+| Backspace beside an isolated block | 979 | 892 | -8.6% | -8.8% | -8.6% | 0.5% | lower time in every pair, beyond control spread |
+| split a paragraph | 1559 | 1218 | -21.6% | -21.1% | -22.8% | 2% | lower time in every pair, beyond control spread |
+| join adjacent paragraphs | 931 | 743 | -20.1% | -19.8% | -20.7% | 0.5% | lower time in every pair, beyond control spread |
+| toggle a stored cursor mark | 245 | 202 | -17.9% | -16.9% | -18.1% | 0.7% | lower time in every pair, beyond control spread |
+| toggle a mark across a text range | 1034 | 1022 | -0.5% | -0.1% | -2% | 6.6% | unestablished at this precision |
+| convert a paragraph to a heading | 1136 | 948 | -17.3% | -16.7% | -17.3% | 3.6% | lower time in every pair, beyond control spread |
+| wrap a paragraph in a quote | 1146 | 675 | -41.2% | -41.1% | -41.8% | 4% | lower time in every pair, beyond control spread |
+| split after deleting across list items | 3926 | 2538 | -36.4% | -34.9% | -40.3% | 8.3% | lower time in every pair, beyond control spread |
+| query the Enter command chain | 1553 | 710 | -54.3% | -53.3% | -55.1% | 0.9% | lower time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-11-07T06:57:50.034Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T08:38:57.320Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| split a paragraph | 823 | 1063 | 29.2% | 30.5% | 25.7% | 5.7% | higher time in every pair, beyond control spread |
-| join adjacent paragraphs | 611 | 759 | 23.2% | 22.7% | 24.7% | 5% | higher time in every pair, beyond control spread |
-| toggle a stored cursor mark | 228 | 146 | -37.8% | -38.9% | -34% | 5.3% | lower time in every pair, beyond control spread |
-| toggle a mark across a text range | 736 | 942 | 27.9% | 27.9% | 30.9% | 44.2% | unestablished at this precision |
-| convert a paragraph to a heading | 743 | 958 | 28.6% | 24.7% | 38.1% | 89.2% | unestablished at this precision |
-| wrap a paragraph in a quote | 675 | 706 | 4.5% | 3.3% | 6% | 9.9% | unestablished at this precision |
-| split after deleting across list items | 2493 | 2075 | -15.9% | -15.7% | -15.9% | 3.9% | lower time in every pair, beyond control spread |
-| query the Enter command chain | 917 | 596 | -35.6% | -37.7% | -33% | 6.7% | lower time in every pair, beyond control spread |
+| Backspace beside an isolated block | 564 | 813 | 42.9% | 85.2% | 42% | 5.2% | higher time in every pair, beyond control spread |
+| split a paragraph | 882 | 1017 | 15.1% | 32.6% | 15.1% | 26.1% | unestablished at this precision |
+| join adjacent paragraphs | 590 | 763 | 29.1% | 34.3% | 28.2% | 6.5% | higher time in every pair, beyond control spread |
+| toggle a stored cursor mark | 219 | 137 | -36.5% | -36.5% | -37.8% | 9% | lower time in every pair, beyond control spread |
+| toggle a mark across a text range | 703 | 980 | 38.9% | 38.4% | 40.3% | 12% | higher time in every pair, beyond control spread |
+| convert a paragraph to a heading | 741 | 916 | 24.4% | 24.2% | 25.4% | 6% | higher time in every pair, beyond control spread |
+| wrap a paragraph in a quote | 649 | 654 | 1.1% | -7.2% | 1.2% | 14.8% | unestablished at this precision |
+| split after deleting across list items | 2547 | 1917 | -24.1% | -36.8% | -24.1% | 16.1% | lower time in every pair, beyond control spread |
+| query the Enter command chain | 940 | 566 | -39.6% | -39.5% | -41.2% | 16.8% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

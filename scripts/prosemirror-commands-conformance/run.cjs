@@ -33,7 +33,7 @@ for (const runtime of ["node", "bun"]) {
     runtime === "node" ? "--test" : "test",
     path.join(root, "packages/vprosemirror-commands/test/contracts.test.cjs"),
   ]);
-  console.log(runtime + ": six original command contract groups pass.");
+  console.log(runtime + ": eight original command contract groups pass.");
   const controls = ["upstream", "app", "vpm"].map((variant) =>
     JSON.parse(run(runtime, [path.join(out, variant + "-callers.cjs")])),
   );
@@ -41,7 +41,7 @@ for (const runtime of ["node", "bun"]) {
   assert.deepEqual(controls[2], controls[1]);
   console.log(
     runtime +
-      ": 13 Tiptap command snapshots match commands 1.7.2 and app 1.7.1 closures (JSON, HTML, selection).",
+      ": 13 Tiptap command snapshots match commands 1.7.3 and legacy 1.7.1 closures (JSON, HTML, selection).",
   );
 }
 

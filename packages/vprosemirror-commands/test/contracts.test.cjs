@@ -294,3 +294,66 @@ test("autoJoin respects transaction metadata and retains command dry-run behavio
         ),
     );
 });
+test("Backspace can lift a quote beside an isolated block without merging into it", () => {
+  for (const empty of [true, false]) {
+    const make = (n, t) =>
+      n(
+        "doc",
+        n("isolate", n("paragraph", t("x"))),
+        n("quote", n("paragraph", ...(empty ? [] : [t("y")]))),
+      );
+    const result = compare(make, 7, 7, (x) => x.c.joinBackward);
+    assert.equal(result.handled, true);
+    assert.deepEqual(
+      result.doc.content.map((node) => node.type),
+      ["isolate", "paragraph"],
+    );
+    assert.equal(result.selection.anchor, 6);
+  }
+});
+test("isolated boundaries select the node on empty-line removal and keep the inner text intact", () => {
+  for (const back of [false, true])
+    for (const empty of [false, true]) {
+      const make = (n, t) => {
+        const block = n("isolate", n("paragraph", t("x")));
+        const text = n("paragraph", ...(empty ? [] : [t("y")]));
+        return back ? n("doc", block, text) : n("doc", text, block);
+      };
+      const pos = back ? 6 : empty ? 1 : 2;
+      const result = compare(make, pos, pos, (x) =>
+        back ? x.c.joinBackward : x.c.joinForward,
+      );
+      assert.equal(result.handled, empty);
+      if (empty)
+        assert.deepEqual(result.selection, { type: "node", anchor: 0 });
+      compare(
+        make,
+        pos,
+        pos,
+        (x) => x.c.pcBaseKeymap[back ? "Backspace" : "Delete"],
+      );
+    }
+  const blocked = compare(
+    (n, t) =>
+      n(
+        "doc",
+        n("quote", n("paragraph")),
+        n("isolate", n("paragraph", t("x"))),
+      ),
+    2,
+    2,
+    (x) => x.c.joinForward,
+  );
+  assert.equal(blocked.handled, false);
+  for (const back of [false, true]) {
+    const pos = back ? 5 : 3;
+    const inside = compare(
+      (n, t) =>
+        n("doc", n("isolate", n("paragraph", t("a")), n("paragraph", t("b")))),
+      pos,
+      pos,
+      (x) => (back ? x.c.joinBackward : x.c.joinForward),
+    );
+    assert.equal(inside.doc.content[0].content[0].content[0].text, "ab");
+  }
+});
