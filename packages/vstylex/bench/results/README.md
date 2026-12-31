@@ -23,27 +23,27 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-21T00:30:16.275Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T23:40:31.623Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Astryx Stack classes | 297 | 388 | 30.8% | 27.1% | 46.2% | 9.5% | higher time in every pair, beyond control spread |
-| Astryx Stack with dynamic color | 405 | 456 | 12.2% | 11.6% | 13.8% | 1% | higher time in every pair, beyond control spread |
-| Astryx Stack, Text and Button static HTML | 10102 | 11102 | 10.5% | 8.7% | 16.4% | 12.1% | unestablished at this precision |
+| Astryx Stack classes | 356 | 390 | 10.8% | 34.8% | -12.4% | 63.9% | unestablished at this precision |
+| Astryx Stack with dynamic color | 445 | 481 | 6.7% | 21.6% | 6.4% | 21.7% | unestablished at this precision |
+| Astryx Stack, Card, nested rows, Text and Button HTML | 30367 | 35699 | 21.5% | 21.5% | 26% | 44.2% | unestablished at this precision |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-21T00:30:29.266Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T23:40:46.319Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Astryx Stack classes | 291 | 191 | -35.4% | -36.7% | -35.4% | 3.6% | lower time in every pair, beyond control spread |
-| Astryx Stack with dynamic color | 398 | 236 | -41% | -40.1% | -41% | 4% | lower time in every pair, beyond control spread |
-| Astryx Stack, Text and Button static HTML | 9677 | 9840 | 3.3% | 3.3% | 1% | 2.9% | unestablished at this precision |
+| Astryx Stack classes | 372 | 201 | -46.3% | -46.3% | -43.7% | 32.4% | unestablished at this precision |
+| Astryx Stack with dynamic color | 578 | 279 | -48.4% | -63.7% | -41.8% | 6.5% | lower time in every pair, beyond control spread |
+| Astryx Stack, Card, nested rows, Text and Button HTML | 33580 | 40365 | 30.6% | -6.3% | 50.5% | 54.8% | unestablished at this precision |
 
 ## Reproduce
 

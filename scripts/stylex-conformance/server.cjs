@@ -26,14 +26,12 @@ function load(line) {
 module.exports = load;
 if (require.main === module) {
   const vpm = load("vpm");
-  for (const name of ["@stylexjs/stylex", "current-stylex"]) {
-    const control = load(name);
-    for (let i = 0; i < 16; i++) {
-      const result = vpm(i);
-      assert.match(result, /panel-class/);
-      assert.match(result, /<button/);
-      assert.equal(result, control(i));
-    }
+  const control = load("@stylexjs/stylex");
+  for (let i = 0; i < 16; i++) {
+    const result = vpm(i);
+    assert.match(result, /panel-class/);
+    assert.match(result, /<button/);
+    assert.equal(result, control(i));
   }
-  console.log("32 Astryx HTML comparisons passed");
+  console.log("16 Astryx HTML comparisons passed");
 }

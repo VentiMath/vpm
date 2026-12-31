@@ -19,6 +19,17 @@ const result = compile({
 });
 clean(result);
 assert.ok(result.files.includes(entry));
+for (const name of ["theme/tokens.stylex", "utils/interactionOverlay.stylex"])
+  assert.ok(
+    result.files.includes(
+      path.join(
+        __dirname,
+        "node_modules/@astryxdesign/core/dist",
+        name + ".d.ts",
+      ),
+    ),
+    name,
+  );
 assert.equal(
   result.files.some((file) => file.includes("/@stylexjs/stylex/")),
   false,

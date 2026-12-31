@@ -7,10 +7,21 @@ export type StyleXClassNameFor<
   Value = unknown,
 > = string & { readonly [slot]: readonly [Name, Value] };
 export type StyleXVar<Value = unknown> = string & { readonly [token]: Value };
-export type VarGroup<T> = {
-  readonly [K in keyof T]: T[K] extends object
-    ? VarGroup<T[K]>
-    : StyleXVar<T[K]>;
+// Published theme declarations carry a group identity. A typed CSS
+// number is a single variable even though its type carries extra metadata.
+declare const group: unique symbol;
+declare const numeric: unique symbol;
+export declare namespace Types {
+  type Num<T extends number = number> = { readonly [numeric]: T };
+}
+export type VarGroup<T, Id extends symbol = symbol> = {
+  readonly [group]?: Id;
+} & {
+  readonly [K in keyof T]: T[K] extends Types.Num
+    ? StyleXVar<T[K]>
+    : T[K] extends object
+      ? VarGroup<T[K], Id>
+      : StyleXVar<T[K]>;
 };
 export type InlineStyles = Readonly<
   Record<string, string | number | null | undefined>

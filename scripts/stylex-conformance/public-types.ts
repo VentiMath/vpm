@@ -14,3 +14,9 @@ const classes: string | undefined = props(...layout, panel).className;
 const html: string | undefined = attrs(composed).class;
 void classes;
 void html;
+
+import { spacingVars } from "./node_modules/@astryxdesign/core/dist/theme/tokens.stylex.js";
+import { pressVars } from "./node_modules/@astryxdesign/core/dist/utils/interactionOverlay.stylex.js";
+const press: string = pressVars["--astryx-press-alpha"];
+const space: string = spacingVars["--spacing-2"];
+props(layout, { "--press": press, "--space": space });

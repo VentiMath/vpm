@@ -1,7 +1,7 @@
 # vstylex
 
 Runtime style composition for components already compiled by StyleX. Targets
-`@stylexjs/stylex` 0.19.2 and checks the 0.18.3 path used by Astryx 0.1.2.
+`@stylexjs/stylex` 0.19.2 with precompiled Astryx 0.7.36 components.
 The only runtime dependency is [vstyleq](../vstyleq).
 
 ```ts
@@ -23,8 +23,11 @@ are not escaped HTML.
 ## Precompiled consumers
 
 Resolve the exact `@stylexjs/stylex` runtime import in the published Astryx
-components to the installed `vstylex/index.mjs` file. Continue loading the
-component and theme stylesheets. Keep the StyleX compiler for source builds.
+components to one installed copy of `vstylex`. When Astryx is the only caller,
+a [Bun peer override](../../scripts/stylex-conformance#using-the-pair-with-bun)
+is sufficient. Keep the component and theme stylesheets and the compiler for
+source builds. The declarations preserve the identity of variable groups and
+support numeric variables in compiled press-state styles.
 This package supplies no Babel transforms, dynamic CSS injector or source-style
 compiler. The `defineMarker` declaration supports Astryx's exported types.
 A runtime call to that macro raises an error.

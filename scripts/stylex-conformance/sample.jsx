@@ -1,4 +1,7 @@
 import React from "react";
+import { Card } from "@astryxdesign/core/Card";
+import { HStack } from "@astryxdesign/core/HStack";
+import { VStack } from "@astryxdesign/core/VStack";
 import { Stack } from "@astryxdesign/core/Stack";
 import { Text } from "@astryxdesign/core/Text";
 import { Button } from "@astryxdesign/core/Button";
@@ -18,22 +21,28 @@ export function panel(index = 0, onClick) {
         [{ $$css: true, custom: "panel-class" }, { "--scaleX": index + 1 }],
       ]}
     >
-      <Text
-        weight={row ? "bold" : "medium"}
-        hasTabularNumbers={Boolean(index & 4)}
-        maxLines={index & 8 ? 1 : 0}
-        hasTruncateTooltip={false}
-      >
-        Round {index + 1}
-      </Text>
-      <Button
-        variant={row ? "primary" : "secondary"}
-        isDisabled={disabled}
-        onClick={onClick}
-        label="Open"
-      >
-        Open
-      </Button>
+      <Card padding={row ? 2 : 4} width={row ? "100%" : "auto"}>
+        <VStack gap={2} align="center">
+          <HStack gap={1} justify="start">
+            <Text
+              weight={row ? "bold" : "medium"}
+              hasTabularNumbers={Boolean(index & 4)}
+              maxLines={index & 8 ? 1 : 0}
+              hasTruncateTooltip={false}
+            >
+              Round {index + 1}
+            </Text>
+          </HStack>
+          <Button
+            variant={row ? "primary" : "secondary"}
+            isDisabled={disabled}
+            onClick={onClick}
+            label="Open"
+          >
+            Open
+          </Button>
+        </VStack>
+      </Card>
     </Stack>
   );
 }

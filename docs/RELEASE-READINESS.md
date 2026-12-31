@@ -41,7 +41,7 @@ and [both PartialDeep paths](../scripts/type-fest-conformance/README.md).
 [verified together](../scripts/release-verification/2026-12-19.json).
 Application adoption is pending.
 
-`vstylex` uses `vstyleq` for precompiled Astryx components. Both packages are unpublished. [Consumer checks](../scripts/stylex-conformance) cover the runtime path. Keep the compiler for source builds.
+`vstylex` and `vstyleq` are unpublished. [Astryx 0.7.36 checks](../scripts/stylex-conformance) verified the Bun peer override, strict theme types, Chrome interactions and the production build. The broader test comparison reproduced 124 existing failures on both sides. Keep the compiler for source builds.
 
 `vcapacitor-core` covers the JavaScript bridge used by sign-in, push and app
 links. The production web build and [simulated shell checks](../scripts/capacitor-core-conformance)

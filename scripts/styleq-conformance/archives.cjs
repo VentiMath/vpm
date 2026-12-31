@@ -6,7 +6,7 @@ const os = require("node:os");
 const { execFileSync } = require("node:child_process");
 const { root, compile, clean } = require("../platform-types.cjs");
 
-function verify(packages) {
+function verify(packages, consumerCheck) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "vpm-style-consumer-"));
   function run(cwd, exe, args, env = {}) {
     return execFileSync(exe, args, {
@@ -129,6 +129,7 @@ function verify(packages) {
         }),
       );
     }
+    consumerCheck?.({ tmp, dependencies, run });
     console.log(
       packages.join(" + "),
       "passed clean and frozen installs, both module formats, comparisons and strict declarations.",

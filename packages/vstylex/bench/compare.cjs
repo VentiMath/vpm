@@ -42,7 +42,7 @@ const cases = [
   layout(false),
   layout(true),
   {
-    name: "Astryx Stack, Text and Button static HTML",
+    name: "Astryx Stack, Card, nested rows, Text and Button HTML",
     make(file) {
       const render = require(path.join(app, "server.cjs"))(
         file === entry ? "vpm" : "@stylexjs/stylex",
@@ -52,6 +52,7 @@ const cases = [
     validate(result) {
       assert.match(result, /panel-class/);
       assert.match(result, /Round 1/);
+      assert.match(result, /astryx-card/);
       assert.match(result, /<button/);
     },
   },
