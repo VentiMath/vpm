@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "@tiptap/react",
+    "version": "3.35.3",
+    "npmIntegrity": "sha512-PQ8bCpfEddvU9rbJG24N9Pr0ijOV8vsh2Qm2qvOSO9Ppn8DxWrmLzCNI5HqYVv/anjPrOQZ5cCbnwHs7XTsbdA==",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-30"
+  },
+  "caller": {
+    "revision": "bfcaf1c0dfd6c7e362c6ca51972e223627438501",
+    "version": "3.35.3",
+    "npmIntegrity": "sha512-PQ8bCpfEddvU9rbJG24N9Pr0ijOV8vsh2Qm2qvOSO9Ppn8DxWrmLzCNI5HqYVv/anjPrOQZ5cCbnwHs7XTsbdA==",
+    "scope": "SimpleEditor and the application’s link, selection, trailing paragraph and image upload extensions"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "React editor lifecycle, toolbar context and upload node views for SimpleEditor. One shared @tiptap/core 3.35.3 peer and React 19.3."
+  },
+  "changes": [
+    "Share the editor through React context, preserve selection and upload views on rerenders and dispose portals when the editor closes."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/react",
+    "https://tiptap.dev/docs/editor/getting-started/install/react"
+  ]
+}

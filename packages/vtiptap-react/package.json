@@ -1,0 +1,56 @@
+{
+  "name": "vtiptap-react",
+  "version": "3.35.3",
+  "description": "React editor lifecycle, toolbar context and upload node views for SimpleEditor",
+  "type": "commonjs",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md",
+    "index.mjs",
+    "index.cjs",
+    "index.d.mts",
+    "index.d.cts",
+    "binding.cjs"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vtiptap-react"
+  },
+  "vpm": {
+    "platform": "browser"
+  },
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.cts",
+  "peerDependencies": {
+    "@tiptap/core": "3.35.3",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@tiptap/core": "3.35.3",
+    "@tiptap/pm": "3.35.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

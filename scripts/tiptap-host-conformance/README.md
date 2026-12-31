@@ -18,3 +18,18 @@ Run the package probes separately under Node and Bun. Checks that register a
 gap selection run in their own process because the upstream control also
 registers that selection. Benchmarks use the pinned 3.35.3 controls in
 `../tiptap-marks-conformance/current` and the repository's process harness.
+
+## React lifecycle
+
+Also run `node react-browser.cjs`. The synthetic editor exercises React
+Strict Mode in both builds. It checks a selection-driven toolbar, replacing a
+callback without resetting the view, undo, React context in an upload node,
+persistent input state, node selection, late completion and teardown. The
+VPM-only first-frame check covers toolbar groups that remove themselves if
+they have no buttons when their first animation frame runs.
+
+The archive checks include both packages and all three hosts (React, React
+DOM and Tiptap core). The consumer exercises command augmentation through
+`vtiptap-react`. The React benchmark uses this folder's lockfile for both
+sides and measures mounted React updates with vjsdom. It holds the editor
+engine constant, including the original PM host, to isolate the React work.

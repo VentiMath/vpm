@@ -13,8 +13,15 @@ const packages = [
   "vprosemirror-dropcursor",
   "vprosemirror-gapcursor",
   "vtiptap-pm",
+  "vtiptap-react",
 ];
 const peers = [
+  "react",
+  "react-dom",
+  "scheduler",
+  "@types/react",
+  "@types/react-dom",
+  "csstype",
   "@tiptap/core",
   "orderedmap",
   "rope-sequence",
@@ -57,6 +64,12 @@ function pack(name) {
 function check(dir) {
   for (const runtime of ["node", "bun"])
     for (const mode of ["esm", "cjs"]) run(runtime, ["probe.cjs", mode], dir);
+  for (const runtime of ["node", "bun"])
+    run(
+      runtime,
+      [runtime === "bun" ? "test" : "--test", "./adapter.test.cjs"],
+      dir,
+    );
   for (const mode of ["NodeNext", "Bundler"]) {
     fs.writeFileSync(
       dir + "/tsconfig.json",
@@ -96,6 +109,15 @@ try {
         dir + "/" + file,
       );
     fs.copyFileSync(dir + "/consumer.mts", dir + "/consumer.cts");
+    fs.copyFileSync(
+      root + "/packages/vtiptap-react/test/adapter.test.cjs",
+      dir + "/adapter.test.cjs",
+    );
+    for (const ext of ["mts", "cts"])
+      fs.copyFileSync(
+        root + "/packages/vtiptap-react/test/consumer.mts",
+        dir + "/react." + ext,
+      );
     let lock;
     for (const frozen of [false, true]) {
       if (frozen) fs.rmSync(dir + "/node_modules", { recursive: true });

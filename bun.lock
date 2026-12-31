@@ -3516,6 +3516,21 @@
         "vprosemirror-gapcursor": "1.4.1",
       },
     },
+    "packages/vtiptap-react": {
+      "name": "vtiptap-react",
+      "version": "3.35.3",
+      "devDependencies": {
+        "@tiptap/core": "3.35.3",
+        "@tiptap/pm": "3.35.3",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+      },
+      "peerDependencies": {
+        "@tiptap/core": "3.35.3",
+        "react": "^19.3.0",
+        "react-dom": "^19.3.0",
+      },
+    },
     "packages/vtiptap-starter-kit": {
       "name": "vtiptap-starter-kit",
       "version": "3.35.3",
@@ -4960,6 +4975,8 @@
     "vtiptap-extensions": ["vtiptap-extensions@workspace:packages/vtiptap-extensions"],
 
     "vtiptap-pm": ["vtiptap-pm@workspace:packages/vtiptap-pm"],
+
+    "vtiptap-react": ["vtiptap-react@workspace:packages/vtiptap-react"],
 
     "vtiptap-starter-kit": ["vtiptap-starter-kit@workspace:packages/vtiptap-starter-kit"],
 
