@@ -62,7 +62,12 @@ try {
       JSON.stringify({
         private: true,
         type: "module",
-        dependencies: { ...deps, "prosemirror-view": "1.42.9" },
+        dependencies: {
+          ...deps,
+          "prosemirror-view": "1.46.0",
+          ...require("../../packages/vprosemirror-view/package.json")
+            .peerDependencies,
+        },
         overrides: deps,
       }),
     );
@@ -84,7 +89,7 @@ try {
     );
     fs.writeFileSync(
       path.join(cwd, "check.cjs"),
-      `const assert=require('node:assert/strict');const {Decoration,DecorationSet}=require('vprosemirror-view/decorations');const {Schema}=require('vprosemirror-model');const {Transform}=require('vprosemirror-transform');const s=new Schema({nodes:{doc:{content:'paragraph+'},paragraph:{content:'text*'},text:{}}});const doc=s.node('doc',null,[s.node('paragraph',null,s.text('abcd'))]);const set=DecorationSet.create(doc,[Decoration.inline(1,3,{class:'selection'})]);const tr=new Transform(doc).insert(1,s.text('!'));assert.equal(set.map(tr.mapping,tr.doc).find()[0].from,2);assert.throws(()=>require('vprosemirror-view'),e=>['ERR_PACKAGE_PATH_NOT_EXPORTED','MODULE_NOT_FOUND'].includes(e.code));import('vprosemirror-view/readonly').then(m=>assert.equal(m.ReadOnlyRenderer,require('vprosemirror-view/readonly').ReadOnlyRenderer));import('vprosemirror-view/decorations').then(m=>{assert.equal(m.Decoration,Decoration);assert.equal(m.DecorationSet,DecorationSet);console.log('module identity, mapping and root export boundary pass');});`,
+      `const assert=require('node:assert/strict');const {Decoration,DecorationSet}=require('vprosemirror-view/decorations');const {Schema}=require('vprosemirror-model');const {Transform}=require('vprosemirror-transform');const s=new Schema({nodes:{doc:{content:'paragraph+'},paragraph:{content:'text*'},text:{}}});const doc=s.node('doc',null,[s.node('paragraph',null,s.text('abcd'))]);const set=DecorationSet.create(doc,[Decoration.inline(1,3,{class:'selection'})]);const tr=new Transform(doc).insert(1,s.text('!'));assert.equal(set.map(tr.mapping,tr.doc).find()[0].from,2);assert.equal(typeof require('vprosemirror-view').EditorView,'function');assert.equal(require('vprosemirror-view').Decoration,Decoration);import('vprosemirror-view/readonly').then(m=>assert.equal(m.ReadOnlyRenderer,require('vprosemirror-view/readonly').ReadOnlyRenderer));import('vprosemirror-view/decorations').then(m=>{assert.equal(m.Decoration,Decoration);assert.equal(m.DecorationSet,DecorationSet);console.log('module identity, mapping and editable view exports pass');});`,
     );
     for (const runtime of ["node", "bun"])
       console.log(manager + ": " + run(runtime, ["check.cjs"], cwd).trim());

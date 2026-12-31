@@ -1,8 +1,8 @@
 import type { Node as DocumentNode, Mark } from "vprosemirror-model";
 import type { Mapping } from "vprosemirror-transform";
-import type { EditorView } from "prosemirror-view" with { "resolution-mode": "require" };
+import type { EditorView } from "./index.cjs";
 
-/** Host type only. This internal milestone does not implement EditorView. */
+
 export type WidgetConstructor =
   | globalThis.Node
   | ((view: EditorView, getPos: () => number | undefined) => globalThis.Node);

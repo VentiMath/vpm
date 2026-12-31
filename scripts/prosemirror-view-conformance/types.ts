@@ -46,8 +46,14 @@ const source: DecorationSource = mapped.forChild(0, doc.firstChild!);
 source.forEachSet((set) => set.find(0, 3, (s) => s.key === "key"));
 // @ts-expect-error EditorView is deliberately not exported by this milestone.
 import { EditorView } from "vprosemirror-view/decorations";
-// @ts-expect-error A full view replacement is deliberately unavailable.
 import * as View from "vprosemirror-view";
+import type { EditorState } from "prosemirror-state";
+declare const state: EditorState;
+const edit = new View.EditorView(null, {
+  state,
+  handleKeyDown: (view, event) => event.key === "Escape" && view.hasFocus(),
+});
+edit.destroy();
 
 import { ReadOnlyRenderer } from "vprosemirror-view/readonly";
 const readonlyView = new ReadOnlyRenderer(document.createElement("div"), {

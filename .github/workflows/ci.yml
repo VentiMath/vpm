@@ -2280,6 +2280,7 @@ jobs:
       - run: node scripts/prosemirror-schema-list-conformance/run.cjs
       - run: node scripts/prosemirror-schema-list-conformance/archives.cjs
       - run: npm --prefix scripts/prosemirror-view-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: node --test packages/vprosemirror-view/test/editable.test.cjs
       - run: node scripts/prosemirror-view-conformance/run.cjs
       - run: node scripts/prosemirror-view-conformance/archives.cjs
       - run: npm --prefix scripts/radix-hydrated-conformance ci --ignore-scripts --no-audit --no-fund
@@ -4375,6 +4376,7 @@ jobs:
       - run: node scripts/prosemirror-schema-list-conformance/run.cjs
       - run: node scripts/prosemirror-schema-list-conformance/archives.cjs
       - run: npm --prefix scripts/prosemirror-view-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: bun test packages/vprosemirror-view/test/editable.test.cjs
       - run: node scripts/prosemirror-view-conformance/run.cjs
       - run: node scripts/prosemirror-view-conformance/archives.cjs
       - run: npm --prefix scripts/radix-hydrated-conformance ci --ignore-scripts --no-audit --no-fund

@@ -2302,17 +2302,21 @@
     },
     "packages/vprosemirror-view": {
       "name": "vprosemirror-view",
-      "version": "1.42.9",
+      "version": "1.46.0",
       "dependencies": {
         "vprosemirror-model": "1.25.12",
         "vprosemirror-transform": "1.12.5",
       },
-      "peerDependencies": {
-        "prosemirror-view": "^1.41.6",
+      "devDependencies": {
+        "prosemirror-model": "1.26.0",
+        "prosemirror-state": "1.4.4",
+        "prosemirror-transform": "1.14.0",
       },
-      "optionalPeers": [
-        "prosemirror-view",
-      ],
+      "peerDependencies": {
+        "prosemirror-model": "^1.26.0",
+        "prosemirror-state": "^1.4.4",
+        "prosemirror-transform": "^1.14.0",
+      },
     },
     "packages/vproto3-json-serializer": {
       "name": "vproto3-json-serializer",

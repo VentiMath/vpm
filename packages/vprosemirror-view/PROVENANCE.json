@@ -1,28 +1,21 @@
 {
   "upstream": {
     "name": "prosemirror-view",
-    "version": "1.42.9",
-    "appVersion": "1.41.6",
-    "repository": "https://code.haverbeke.berlin/prosemirror/prosemirror-view",
-    "commit": "2a07ebc03ccfb526b43e60297465129a2cee8ca6",
-    "checked": "2026-11-07"
-  },
-  "sourceSHA256": {
-    "dist/index.cjs": "5afd065f1d3e3893fb41c566df2a1bbd3a5c55dccfcf307b10478f52c433df9a",
-    "dist/index.d.ts": "cbdc0cc415e2abec3178fe51ae107e511c26e350274b2a2183b68b9fe8bcb06a",
-    "LICENSE": "ef0b452ced6304db2ce78ca66de1fc7b97bab05bc1750c95df359ed3fe1d65c8"
+    "version": "1.46.0",
+    "integrity": "sha512-roml193dTwXi1JHxLjCWSxqrA1WEquhCE3czpXbOYwDOl0GKFXRBOZUq88tB/FxaVodDPukMF5BV62yjjnVisA=="
   },
   "implementation": {
     "kind": "independent implementation",
-    "replacementStatus": "partial; EditorView pending",
-    "targetScope": "Private independent decoration models and read-only schema/decorations DOM renderer. No root export, EditorView, custom node-view lifecycle, input/selection/IME/clipboard, release or application adoption.",
+    "replacementStatus": "application-scoped editable candidate",
+    "targetScope": "Editable documentation editor with shared state and model peers. Historical read-only contracts retained.",
     "independentComponents": {
       "decorations": "Implemented independently from public declarations and test observations.",
       "readonly": "Schema DOM recipes, mark/decorations composition, keyed record reconciliation, owner-document handling and widget cleanup written independently.",
       "positionLookup": "Retained-record DOM/document lookup independently implemented from public API declarations and observed current/app controls; no upstream lookup code copied.",
-      "caretGeometry": "Fresh owner-document Range/element rectangle measurements independently written from public API contracts and native Chrome observations; no upstream geometry implementation copied."
+      "caretGeometry": "Fresh owner-document Range/element rectangle measurements independently written from public API contracts and native Chrome observations; no upstream geometry implementation copied.",
+      "editor": "Selection, event routing, node views and plugin ownership built on retained VPM records."
     },
-    "remainingWork": "Coordinate hit testing (posAtCoords) next; then custom node-view lifecycle, focus/native selection, browser input, IME/clipboard and full editor acceptance. Bulk decoration mapping costs and recorded Bun read-only creation overhead remain open. No application-ready EditorView."
+    "remainingWork": "Native mobile IME, internal drag moves and broader selection validation before release."
   },
   "appContract": {
     "path": "src/components/tiptap/tiptap-extension/selection-extension.ts",
@@ -33,7 +26,7 @@
   "changes": [
     "Independent step-validated subtree retention, absolute mapping of affected ranges, persistent branch merges and indexed range queries.",
     "Input arrays remain intact; no upstream runtime copied.",
-    "Private internal package exposes only ./decorations and ./readonly; no full-view replacement claim.",
+    "Independent input and selection bridge, plugin and node view lifetimes built on VPM's retained renderer.",
     "Cache immutable model-child boundaries for decoration partitioning and mapping; single-item removal copies only its owning branch. Seeded mappings, custom interior maps, duplicate removals and persistent snapshots retain correctness. Bulk mapping remains slower."
   ],
   "rendererContract": {
@@ -41,5 +34,20 @@
     "commit": "f7b9e2f6ae589bd503c8b7ddf1dd86f8d896fc65",
     "sha256": "9b9aad09a8528ff54936a94a9614b4a1b68f68811fbfc9ca1b0e4c33f0367f0d",
     "scope": "Public extension DOM recipes/configuration; React ImageUploadNode and editing plugins excluded. 14 Chrome structural and 120 update snapshots plus layout/identity/focus/iframe/input checks. Static task controls deliberately disabled. Retained-record nodeDOM/domAtPos/posAtDOM: 21 initial full-offset fixtures and 24 updates with current/app parity, round trips, widget affinity and UTF-16 boundaries. Caret geometry: 19 native Chrome scenarios and >15,000 rectangle comparisons, including scroll/reflow/updates, owner iframe coordinates and no DOM/focus/selection changes."
+  },
+  "historicalReference": {
+    "upstream": {
+      "name": "prosemirror-view",
+      "version": "1.42.9",
+      "appVersion": "1.41.6",
+      "repository": "https://code.haverbeke.berlin/prosemirror/prosemirror-view",
+      "commit": "2a07ebc03ccfb526b43e60297465129a2cee8ca6",
+      "checked": "2026-11-07"
+    },
+    "sourceSHA256": {
+      "dist/index.cjs": "5afd065f1d3e3893fb41c566df2a1bbd3a5c55dccfcf307b10478f52c433df9a",
+      "dist/index.d.ts": "cbdc0cc415e2abec3178fe51ae107e511c26e350274b2a2183b68b9fe8bcb06a",
+      "LICENSE": "ef0b452ced6304db2ce78ca66de1fc7b97bab05bc1750c95df359ed3fe1d65c8"
+    }
   }
 }

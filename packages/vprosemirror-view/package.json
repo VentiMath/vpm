@@ -1,8 +1,8 @@
 {
   "name": "vprosemirror-view",
-  "version": "1.42.9",
+  "version": "1.46.0",
   "private": true,
-  "description": "Internal independent decoration model and read-only DOM renderer; EditorView is not implemented",
+  "description": "Editable ProseMirror view for the SimpleEditor workflow, decorations and read-only rendering",
   "exports": {
     "./decorations": {
       "import": {
@@ -23,6 +23,16 @@
         "types": "./readonly.d.ts",
         "default": "./readonly.cjs"
       }
+    },
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "default": "./index.mjs"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      }
     }
   },
   "files": [
@@ -36,7 +46,13 @@
     "readonly.cjs",
     "readonly.mjs",
     "readonly.d.ts",
-    "readonly.d.mts"
+    "readonly.d.mts",
+    "index.cjs",
+    "index.mjs",
+    "index.d.cts",
+    "index.d.mts",
+    "renderer.cjs",
+    "editor.cjs"
   ],
   "engines": {
     "node": ">=24"
@@ -48,12 +64,9 @@
     "vprosemirror-transform": "1.12.5"
   },
   "peerDependencies": {
-    "prosemirror-view": "^1.41.6"
-  },
-  "peerDependenciesMeta": {
-    "prosemirror-view": {
-      "optional": true
-    }
+    "prosemirror-model": "^1.26.0",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-transform": "^1.14.0"
   },
   "vpm": {
     "platform": "browser"
@@ -62,5 +75,13 @@
     "type": "git",
     "url": "git+https://github.com/VentiMath/vpm.git",
     "directory": "packages/vprosemirror-view"
+  },
+  "main": "index.cjs",
+  "module": "index.mjs",
+  "types": "index.d.cts",
+  "devDependencies": {
+    "prosemirror-model": "1.26.0",
+    "prosemirror-state": "1.4.4",
+    "prosemirror-transform": "1.14.0"
   }
 }

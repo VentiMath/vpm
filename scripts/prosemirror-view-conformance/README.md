@@ -1,6 +1,6 @@
 # ProseMirror internal view checks
 
-These are internal decoration and read-only DOM milestones, not an EditorView implementation or a release.
+These fixtures cover decorations and the read-only renderer. The editable root has separate tests in packages/vprosemirror-view/test/editable.test.cjs.
 Current upstream is 1.42.9 (registry checked 2026-11-07), app upstream is 1.41.6.
 Pinned official tests and their licenses are under `upstream/`; hashes and commits
 are in `upstream.json`. No upstream runtime is copied into the VPM package.

@@ -1,6 +1,6 @@
 import type { Node as DocumentNode } from "vprosemirror-model";
 import type { DecorationSet } from "./decorations.d.ts";
-import type { EditorView } from "prosemirror-view" with { "resolution-mode": "require" };
+import type { EditorView } from "./index.cjs";
 export interface ReadOnlyOptions {
   doc: DocumentNode;
   decorations?: DecorationSet;

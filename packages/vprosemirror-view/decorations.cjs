@@ -509,3 +509,4 @@ class Layers {
 
 DecorationSet.empty = new DecorationSet([], [], null);
 module.exports = { Decoration, DecorationSet };
+Object.defineProperty(module.exports, "combine", { value: combine });

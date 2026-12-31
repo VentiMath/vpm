@@ -1,9 +1,12 @@
 # vprosemirror-view
 
-**Private internal milestones, not a complete `prosemirror-view` replacement.**
-The package has explicit decoration and read-only rendering entries, no root
-export and no `EditorView`. Do not repin an application or publish it as a full
-view package. References are View **1.42.9** and VentiMath's **1.41.6** baseline.
+The root exports EditorView, Decoration and DecorationSet for the documentation editor, targeting prosemirror-view 1.46.0. Use one model, state and transform graph across the editor, plugins and view. The separate read-only entry still uses the VPM model.
+
+The editable host uses the same retained records for drawing, coordinate lookup and selection. It routes keyboard and clipboard input through plugin props, commits native composition at its end, and keeps mounted task and upload controls alive across neighboring edits. A view owns its listeners, node views and observer. Destroying an externally mounted view restores the host attributes.
+
+The isolated SimpleEditor trial passed 19 application tests, 93 list import and paste comparisons, keyboard formatting, undo, upload and silent reload in Chrome. [Editable measurements](bench/editable/README.md) use a DOM simulator. The median mount and character-edit times were higher, particularly on Bun. Process variation was too large to establish consistent differences for any of the three cases. These timings include destroying the view and removing its owned root in the mount case.
+
+This candidate is unreleased. Native mobile keyboards, real platform IMEs, internal drag moves, bidirectional cursor boundaries and arbitrary custom views remain outside verified coverage. The historical results below concern the original read-only scope.
 
 ## Decoration model
 
@@ -92,17 +95,3 @@ on Node/Bun. Exact archives, clean installs, CJS/ESM and TS7 are verified.
 [Conformance details](../../scripts/prosemirror-view-conformance/README.md) explain
 these controls; [renderer measurements](bench/results/readonly.md) explain their
 limited performance scope.
-
-## Remaining work
-
-The package remains unfinished and cannot replace VentiMath's Tiptap editor.
-The read-only rendering and lookup foundation is verified. Coordinate hit testing
-(`posAtCoords`), custom component lifecycle, focus and native selection handling,
-and editing behavior still need implementation. Coordinate hit testing is the
-next bounded engineering step; it does not by itself make the editor usable.
-
-Full `EditorView`, custom node views, DOM selection/input/mutation handling,
-IME/composition, clipboard, accessibility and adoption remain unverified.
-The transform [deep-deletion reproduction](../../scripts/prosemirror-schema-list-conformance/deep-deletion-followup.json) now passes separately. Bulk decoration mapping and the recorded Bun create/destroy overhead (about 50 μs for 32 paragraphs) remain optimization work. Read-only rendering does not establish complete editing parity.
-
-Decoration indexing caches immutable model-child boundaries, and single-item removal searches only its owning branch. The follow-up reduces bulk creation and removal costs; mapping still costs substantially more than upstream and remains open optimization work. Caches never replace step-by-step mapping or node-identity validation.
