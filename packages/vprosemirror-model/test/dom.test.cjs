@@ -85,3 +85,96 @@ test("DOM source offsets follow collapsed whitespace and trailing trim", () => {
     window.close();
   }
 });
+
+test("implicit paragraph before a nested list stays in the same list item", () => {
+  const window = new JSDOM("").window;
+  try {
+    const schema = new M.Schema({
+      nodes: {
+        doc: { content: "block+" },
+        paragraph: {
+          group: "block",
+          content: "text*",
+          parseDOM: [{ tag: "p" }],
+        },
+        ordered: {
+          group: "block",
+          content: "item+",
+          parseDOM: [{ tag: "ol" }],
+        },
+        bullet: { group: "block", content: "item+", parseDOM: [{ tag: "ul" }] },
+        item: { content: "paragraph block*", parseDOM: [{ tag: "li" }] },
+        text: {},
+      },
+    });
+    const parse = M.DOMParser.fromSchema(schema);
+    for (const outer of ["ol", "ul"])
+      for (const inner of ["ol", "ul"]) {
+        const body = window.document.body;
+        body.innerHTML =
+          "<" +
+          outer +
+          "><li>A<" +
+          inner +
+          "><li>B</li></" +
+          inner +
+          "></li><li>C</li></" +
+          outer +
+          ">";
+        const doc = parse.parse(body);
+        doc.check();
+        assert.equal(doc.childCount, 1);
+        assert.equal(doc.firstChild.childCount, 2);
+        const first = doc.firstChild.firstChild;
+        assert.equal(first.firstChild.textContent, "A");
+        assert.equal(
+          first.lastChild.type.name,
+          inner === "ul" ? "bullet" : "ordered",
+        );
+        assert.equal(first.lastChild.textContent, "B");
+        assert.equal(doc.firstChild.lastChild.textContent, "C");
+        assert.deepEqual(
+          parse.parseSlice(body).content.toJSON(),
+          doc.content.toJSON(),
+        );
+      }
+  } finally {
+    window.close();
+  }
+});
+test("clipboard indentation around comments does not create a phantom list item", () => {
+  const window = new JSDOM("").window;
+  try {
+    const schema = new M.Schema({
+      nodes: {
+        doc: { content: "block+" },
+        p: { group: "block", content: "text*", parseDOM: [{ tag: "p" }] },
+        ol: { group: "block", content: "li+", parseDOM: [{ tag: "ol" }] },
+        li: { content: "p block*", parseDOM: [{ tag: "li" }] },
+        text: {},
+      },
+    });
+    const parser = M.DOMParser.fromSchema(schema),
+      body = window.document.body;
+    body.innerHTML =
+      "<ol> <!-- items --> <li>One<ol>\n <li>Two</li></ol></li></ol>";
+    const list = parser.parseSlice(body, { preserveWhitespace: true }).content
+      .firstChild;
+    assert.equal(list.childCount, 1);
+    assert.equal(list.firstChild.firstChild.textContent, "One");
+    assert.equal(list.firstChild.lastChild.childCount, 1);
+    assert.equal(list.firstChild.lastChild.textContent, "Two");
+    assert.equal(
+      parser.parseSlice(body, { preserveWhitespace: "full" }).content.firstChild
+        .childCount,
+      2,
+    );
+    body.innerHTML = "<p> </p>  <p> B </p>";
+    assert.equal(
+      parser.parseSlice(body, { preserveWhitespace: true }).toString(),
+      '<p(" "), p(" B ")>(1,1)',
+    );
+  } finally {
+    window.close();
+  }
+});

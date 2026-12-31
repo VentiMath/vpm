@@ -8,7 +8,7 @@ const {
   Slice,
   ReplaceError,
 } = require("./core.cjs");
-const { Schema, NodeType, MarkType } = require("./schema.cjs");
+const { Schema, NodeType, MarkType, ValidationError } = require("./schema.cjs");
 const { ContentMatch } = require("./content.cjs");
 const { DOMParser, DOMSerializer } = require("./dom.cjs");
 module.exports = {
@@ -21,6 +21,7 @@ module.exports = {
   NodeRange,
   Slice,
   ReplaceError,
+  ValidationError,
   Schema,
   NodeType,
   MarkType,

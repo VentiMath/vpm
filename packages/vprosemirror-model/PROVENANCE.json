@@ -1,20 +1,20 @@
 {
   "upstream": {
     "name": "prosemirror-model",
-    "version": "1.25.12",
+    "version": "1.26.0",
     "repository": "https://code.haverbeke.berlin/prosemirror/prosemirror-model",
-    "checked": "2026-11-06",
-    "integrity": "sha512-Ue2gTmXMa7EhpLNhC7J+h4+ykD8ha12K6rrZFFKKJHBForfIStw5gJ6Zrf1mqqAa9NmpmEB4wp9bKmA4eUVjWg=="
+    "checked": "2026-12-31",
+    "integrity": "sha512-nCbqZZj862Szny6XpxDHRObBxENtGAX598t0bOecSJA0HznoeQ3fDRJAWZ2HYzdydexnnYgJBVBk9h9qLPCz1Q=="
   },
   "sourceSHA256": {
-    "dist/index.cjs": "6e6b165d02c5e81e9c96597981904f1768cf13d53b49300d387a43a6ee21bcf5",
-    "dist/index.d.ts": "b11a34cfd6b9d74ce796ea9ffe402a981a0e68845ea2da0d86b3ca65777dd2a7",
+    "dist/index.cjs": "7811cf316022db234737b36ace75c0d6b397786f9ffd62f605f5b6889cb78e5d",
+    "dist/index.d.ts": "4b39b120b273da357891299345b0a3f35a7b9ee5aa91089f8268c944f3cb15c5",
     "LICENSE": "ef0b452ced6304db2ce78ca66de1fc7b97bab05bc1750c95df359ed3fe1d65c8"
   },
   "implementation": {
     "kind": "independent implementation",
     "replacementStatus": "complete for documented application scope",
-    "targetScope": "ProseMirror model 1.25.12 schemas, persistent documents, marks, positions, slices, replacement, content matching and DOM parsing/serialization. Tiptap 2.11.7 application extension and command fixtures; upstream 1.25.12 and app 1.25.4 controls. Editor browser/IME/clipboard deployment acceptance is separate."
+    "targetScope": "ProseMirror model 1.26.0 schemas, persistent documents, marks, positions, slices, replacement, content matching and DOM parsing/serialization. Tiptap 2.11.7 historical extension and command fixtures; upstream 1.26.0 and legacy 1.25.4 controls. Editor browser/IME/clipboard deployment acceptance is separate."
   },
   "changes": [
     "Independent boundary-token replacement preserves untouched subtrees and persistent document history.",
@@ -23,6 +23,8 @@
     "Map DOM source offsets through whitespace normalization and trailing trim, avoiding misplaced or negative cursor positions.",
     "Content-expression NFA/DFA and breadth-first wrapping/filling; bounded repeat counts.",
     "DOM construction uses document APIs, preserves attribute-array injection protection, and shares active mark wrappers.",
-    "One VPM runtime dependency: vorderedmap 2.1.1. No upstream runtime files shipped."
+    "One VPM runtime dependency: vorderedmap 2.1.1. No upstream runtime files shipped.",
+    "Account for an implicit paragraph before resolving the next nested list in a list item.",
+    "Typed attribute validation failures preserve validator exceptions and detached text cuts avoid retaining the original document."
   ]
 }

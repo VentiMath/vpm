@@ -23,37 +23,37 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-11-07T05:00:34.050Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T08:23:44.150Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| construct editor schema | 30167 | 17414 | -37.8% | -26.5% | -49.2% | 73.6% | unestablished at this precision |
-| read 80-paragraph JSON document | 42525 | 15348 | -62.6% | -64.8% | -62.6% | 60.4% | unestablished at this precision |
-| resolve varied document positions | 630 | 230 | -62.4% | -53.7% | -64.9% | 49% | unestablished at this precision |
-| resolve repeated cached position | 26 | 19 | -23.9% | -29.6% | -22.1% | 65.7% | unestablished at this precision |
-| insert text in 80-paragraph document | 741 | 415 | -41.7% | -35.3% | -45.3% | 44.6% | unestablished at this precision |
-| delete across paragraph boundaries | 4281 | 3575 | 2.4% | 2.6% | 2.4% | 58.8% | unestablished at this precision |
-| parse rich HTML (JSDOM) | 41066 | 47000 | 37.9% | -1.4% | 167.9% | 14.1% | unestablished at this precision |
-| serialize rich fragment (JSDOM) | 32675 | 37248 | 27.4% | -14.5% | 281.1% | 97.9% | unestablished at this precision |
+| construct editor schema | 17703 | 16254 | -5.8% | -10.7% | 13.9% | 14.5% | unestablished at this precision |
+| read 80-paragraph JSON document | 32527 | 12806 | -60.5% | -61.9% | -59.7% | 0.5% | lower time in every pair, beyond control spread |
+| resolve varied document positions | 392 | 194 | -50.2% | -52.5% | -48.7% | 12.3% | lower time in every pair, beyond control spread |
+| resolve repeated cached position | 18 | 16 | -10.6% | -8.6% | -11.2% | 5% | lower time in every pair, beyond control spread |
+| insert text in 80-paragraph document | 836 | 400 | -52.1% | -52.6% | -52.1% | 1.4% | lower time in every pair, beyond control spread |
+| delete across paragraph boundaries | 2435 | 2892 | 18.5% | 19.2% | 17.8% | 4% | higher time in every pair, beyond control spread |
+| parse rich HTML (JSDOM) | 25116 | 27390 | 9.4% | 11% | 9.2% | 3.2% | higher time in every pair, beyond control spread |
+| serialize rich fragment (JSDOM) | 26406 | 28273 | 7.4% | 12.4% | 7.3% | 10.6% | unestablished at this precision |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-11-07T05:01:38.264Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T08:24:18.778Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| construct editor schema | 12855 | 8014 | -37.3% | -25.2% | -37.3% | 362% | unestablished at this precision |
-| read 80-paragraph JSON document | 26572 | 20461 | -29.4% | -18.6% | -29.7% | 255.4% | unestablished at this precision |
-| resolve varied document positions | 411 | 452 | 23% | 13% | 24.2% | 52.4% | unestablished at this precision |
-| resolve repeated cached position | 8 | 8 | -4% | -4% | 16.8% | 81.7% | unestablished at this precision |
-| insert text in 80-paragraph document | 615 | 366 | -41.4% | -35.3% | -42.4% | 161.3% | unestablished at this precision |
-| delete across paragraph boundaries | 2231 | 3322 | 48.9% | 48.9% | 69.3% | 49.7% | unestablished at this precision |
-| parse rich HTML (JSDOM) | 15662 | 17648 | 14.6% | 29.9% | 1.2% | 103.9% | unestablished at this precision |
-| serialize rich fragment (JSDOM) | 19751 | 15243 | -21.8% | -15.4% | -31.1% | 533.3% | unestablished at this precision |
+| construct editor schema | 11998 | 6524 | -45.8% | -45.8% | -56.4% | 7.7% | lower time in every pair, beyond control spread |
+| read 80-paragraph JSON document | 24616 | 16060 | -33.8% | -33.1% | -48.6% | 35% | unestablished at this precision |
+| resolve varied document positions | 330 | 413 | 21.9% | 24.2% | 10.2% | 3.2% | unestablished at this precision |
+| resolve repeated cached position | 7 | 7 | -3.7% | -2.6% | -5.3% | 5.8% | unestablished at this precision |
+| insert text in 80-paragraph document | 608 | 485 | -21.3% | -21.2% | -33.2% | 22.5% | unestablished at this precision |
+| delete across paragraph boundaries | 2047 | 3346 | 61.8% | 61.8% | 35.2% | 14.8% | unestablished at this precision |
+| parse rich HTML (JSDOM) | 10645 | 12624 | 19.7% | 19.7% | 63.9% | 49.5% | unestablished at this precision |
+| serialize rich fragment (JSDOM) | 13794 | 14534 | 11.9% | 11.9% | 51.6% | 112.1% | unestablished at this precision |
 
 ## Reproduce
 

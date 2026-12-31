@@ -15,3 +15,7 @@ const selection = TextSelection.create(doc, 1);
 const slice: Slice = selection.content();
 const tr = new Transform(doc).replaceRange(1, 2, slice);
 void [tr, state];
+
+import { ValidationError } from "prosemirror-model";
+const invalid = new ValidationError("Invalid heading", new RangeError("heading"));
+const failure: Error | undefined = invalid.cause;

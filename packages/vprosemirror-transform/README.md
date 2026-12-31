@@ -2,7 +2,7 @@
 
 Independent rich-text edit steps and position mapping targeting
 **prosemirror-transform 1.12.5**. Its runtime dependency is
-`vprosemirror-model` 1.25.12.
+`vprosemirror-model` 1.26.0.
 
 ```js
 const {Transform} = require('vprosemirror-transform');

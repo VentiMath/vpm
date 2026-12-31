@@ -2,6 +2,12 @@
 const OrderedMap = require("vorderedmap");
 const { Node, TextNode, Fragment, Mark, emptyAttrs } = require("./core.cjs");
 const { ContentMatch } = require("./content.cjs");
+class ValidationError extends Error {
+  constructor(message, cause) {
+    super(message);
+    this.cause = cause;
+  }
+}
 function descriptors(spec) {
   const out = Object.create(null);
   for (const name of Object.keys(spec || {})) {
@@ -49,11 +55,19 @@ function check(type, values) {
   }
   for (const [name, attr] of Object.entries(type.attrs)) {
     const validate = attr.validate;
-    if (typeof validate === "function") validate(values[name]);
-    else if (typeof validate === "string") {
+    if (typeof validate === "function") {
+      try {
+        validate(values[name]);
+      } catch (error) {
+        if (error instanceof ValidationError) throw error;
+        if (error instanceof Error)
+          throw new ValidationError(error.message, error);
+        throw new ValidationError(String(error));
+      }
+    } else if (typeof validate === "string") {
       const kind = values[name] === null ? "null" : typeof values[name];
       if (!validate.split("|").includes(kind))
-        throw new RangeError(
+        throw new ValidationError(
           "Expected value of type " +
             validate +
             " for attribute " +
@@ -316,4 +330,4 @@ class Schema {
     return type;
   }
 }
-module.exports = { Schema, NodeType, MarkType };
+module.exports = { Schema, NodeType, MarkType, ValidationError };

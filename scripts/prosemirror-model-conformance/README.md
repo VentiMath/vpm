@@ -1,6 +1,6 @@
 # ProseMirror model compatibility
 
-Development fixtures pin current **prosemirror-model 1.25.12**, the application's
+Development fixtures pin **prosemirror-model 1.26.0**, the historical
 **1.25.4** control and **Tiptap 2.11.7**. Upstream runtime code is installed for
 comparison only. It is not copied into the shipped replacement.
 
@@ -12,7 +12,7 @@ node scripts/prosemirror-model-conformance/run.cjs
 node scripts/prosemirror-model-conformance/archives.cjs
 ```
 
-`upstream/` retains eight unmodified MIT-licensed test files from upstream commit
+`upstream/` retains eight unmodified 1.25.12 MIT-licensed test files from upstream commit
 `4211aeeaa3d738454a5d1428a95c1a210e86d787`. `upstream.json` records their hashes;
 `build.cjs` verifies those bytes before bundling. The runner supplies `node:test`
 globals and redirects model imports in the tests and their helper dependencies.

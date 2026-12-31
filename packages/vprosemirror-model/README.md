@@ -1,6 +1,6 @@
 # vprosemirror-model
 
-Independent rich-text document model targeting **prosemirror-model 1.25.12**.
+Independent rich-text document model targeting **prosemirror-model 1.26.0**.
 Schemas describe valid content and marks; persistent nodes, fragments and slices
 represent documents and edits. DOM parsing and serialization bridge those values
 to an editor. Its only runtime dependency is `vorderedmap` 2.1.1.
@@ -29,9 +29,15 @@ nodes directly and shares adjacent mark wrappers.
 
 The public exports match the model's core and DOM API: `Schema`, `NodeType`,
 `MarkType`, `Node`, `Mark`, `Fragment`, `Slice`, `ResolvedPos`, `NodeRange`,
-`ContentMatch`, `ReplaceError`, `DOMParser` and `DOMSerializer`. CommonJS and ESM
+`ContentMatch`, `ValidationError`, `ReplaceError`, `DOMParser` and `DOMSerializer`. CommonJS and ESM
 share class identity. Types include browser DOM APIs; core operations do not
 require a DOM at runtime. The development baseline is Node 24 and Bun 1.5.0.
+
+Node and mark validators throw `ValidationError`. An error thrown by a custom
+validator is available as `cause`. Missing required attributes still fail early.
+When importing a list item such as `<li>A<ul>…</ul></li>`, the parser counts
+the implicit paragraph around A before placing the nested list.
+Text cuts detach retained ranges from large strings without changing UTF-16 offsets.
 
 Deliberate differences:
 
@@ -57,16 +63,19 @@ They cover content expressions, documents, marks, positions, slices, replacement
 DOM recovery and serialization. Original checks add 2,000 deterministic slice
 edits, persistent subtree identity, strict positions/depths and attribute handling.
 
-The real Tiptap 2.11.7 caller fixture covers the application's StarterKit,
+The historical Tiptap 2.11.7 caller fixture covers StarterKit,
 task lists/items, images, links, highlight, underline, alignment, subscript and
 superscript extensions. Thirteen command snapshots compare document JSON, HTML
-and selections against both current upstream and VentiMath's installed 1.25.4.
+and selections against both 1.26.0 and the legacy 1.25.4 control.
 Tests cover formatting, split/join, lists, undo/redo, cross-block deletion, paste
 and the trailing-paragraph pattern.
 
 This does not mark the complete Tiptap editor or VentiMath adoption finished.
 Native IME, system clipboard, pointer interaction, screen-reader acceptance and
 custom upload/network behavior need application-level verification before cutover.
+With Tiptap 3.35.3, resolve `prosemirror-model` and `vprosemirror-model` to the
+same physical module in the test runner and browser bundle. Installing the same
+tarball under both names can create distinct classes and break document edits.
 A consumer release must pin the internal dependency archive and ensure every
 ProseMirror caller uses this model instance; mixing model copies is unsupported.
 No public release is claimed by this source package.

@@ -9,6 +9,7 @@ export const {
   NodeRange,
   Slice,
   ReplaceError,
+  ValidationError,
   Schema,
   NodeType,
   MarkType,

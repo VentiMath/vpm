@@ -339,6 +339,10 @@ export class Slice {
   static fromJSON(schema: Schema, json: any): Slice;
   static maxOpen(fragment: Fragment, openIsolating?: boolean): Slice;
 }
+export class ValidationError extends Error {
+  readonly cause?: Error;
+  constructor(message: string, cause?: Error);
+}
 export class ReplaceError extends Error {}
 export class ContentMatch {
   readonly validEnd: boolean;

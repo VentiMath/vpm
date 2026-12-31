@@ -30,7 +30,7 @@ The optional `prosemirror-view` peer supplies those **types**; it is never impor
 by this package's runtime. TypeScript browser consumers must provide that peer
 until a VPM view replacement exists.
 
-The two runtime dependencies are `vprosemirror-model` 1.25.12 and
+The two runtime dependencies are `vprosemirror-model` 1.26.0 and
 `vprosemirror-transform` 1.12.5. Tiptap integrations must resolve every model, state
 and transform import to one coherent graph, including imports inside plugins and
 the view. The conformance fixture demonstrates those aliases. Installing this
@@ -60,7 +60,7 @@ contract groups cover 3,000 deterministic editor operations, exhaustive selectio
 boundaries in a nested document, bookmark mapping, multirange edits, multi-plugin
 appending/filtering, partial plugin state, JSON, reconfiguration and invalid input.
 
-The controls compare state 1.4.4 with current model/transform 1.25.12/1.12.5 and
+The controls compare state 1.4.4 with historical model/transform 1.25.12/1.12.5 and
 VentiMath's pinned 1.25.4/1.11.0. Real Tiptap callers run in Node, Bun and Chrome.
 Packed npm/Bun installs, CJS/ESM identity and TypeScript 7 declarations are checked.
 See the [conformance fixture](../../scripts/prosemirror-state-conformance/README.md)

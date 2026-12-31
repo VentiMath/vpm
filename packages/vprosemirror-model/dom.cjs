@@ -376,8 +376,14 @@ class ParseSession {
     for (let depth = this.stack.length - 1; depth >= 0; depth--) {
       const frame = this.stack[depth];
       if (!frame.type) return best || { depth, wrappers: [] };
-      if (frame.match?.matchType(type)) return { depth, wrappers: [] };
-      if (this.open && !frame.children.length) {
+      // A pending child (for example the implicit paragraph around bare
+      // list-item text) will finish before its next sibling is appended.
+      const pending = this.stack[depth + 1];
+      const match = pending
+        ? frame.match?.matchType(pending.type)
+        : frame.match;
+      if (match?.matchType(type)) return { depth, wrappers: [] };
+      if (this.open && !pending && !frame.children.length) {
         const queue = [frame.match],
           seen = new Set();
         for (let i = 0; i < queue.length; i++) {
@@ -391,7 +397,7 @@ class ParseSession {
           for (const edge of state.next) queue.push(edge.next);
         }
       }
-      const wrappers = frame.match?.findWrapping(type);
+      const wrappers = match?.findWrapping(type);
       if (wrappers && (!best || wrappers.length < best.wrappers.length))
         best = { depth, wrappers };
       if (best && frame.solid) return best;
@@ -423,12 +429,21 @@ class ParseSession {
     if (space === 2) value = value.replace(/\r\n?/g, "\n");
     else if (space === 1) value = value.replace(/\r\n?|\n/g, " ");
     else value = value.replace(/[ \t\r\n\f]+/g, " ");
+    // Clipboard preservation applies to inline text. Indentation between
+    // blocks must not synthesize paragraphs or extra list items. Full mode
+    // deliberately keeps this whitespace too.
     if (
-      ((!space && this.top.type && !this.top.type.inlineContent) ||
-        (!this.top.type && this.forceBlock)) &&
-      /^[ \t\n\r]*$/.test(value)
-    )
+      space !== 2 &&
+      /^[ \t\n\r\f]*$/.test(value) &&
+      (this.top.type
+        ? !this.top.type.inlineContent
+        : this.forceBlock ||
+          dom.parentNode?.localName === "body" ||
+          blocks.has(dom.parentNode?.localName))
+    ) {
+      this.ignoredPositions(dom);
       return;
+    }
     if (!this.top.type && this.forceBlock) {
       const paragraph = Object.values(this.schema.nodes).find(
         (t) => t.isTextblock && !t.hasRequiredAttrs(),

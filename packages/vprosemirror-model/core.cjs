@@ -564,7 +564,21 @@ class TextNode extends Node {
       : new TextNode(this.type, this.attrs, this.text, marks);
   }
   cut(from, to = this.text.length) {
-    return this.withText(this.text.slice(from, to));
+    const part = this.text.slice(from, to);
+    // A cut kept by undo history must not pin the discarded text. Rebuild
+    // from UTF-16 units in bounded batches, including split surrogate pairs.
+    if (part.length < 13 || part.length === this.text.length)
+      return this.withText(part);
+    const units = [];
+    let copy = "";
+    for (let i = 0; i < part.length; i++) {
+      units.push(part.charCodeAt(i));
+      if (units.length === 4096) {
+        copy += String.fromCharCode(...units);
+        units.length = 0;
+      }
+    }
+    return this.withText(copy + String.fromCharCode(...units));
   }
   eq(other) {
     return this.sameMarkup(other) && this.text === other.text;

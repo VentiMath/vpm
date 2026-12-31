@@ -57,7 +57,7 @@ test("attribute names are own keys, validators run and prototype names are data"
     s.nodes.item.create(Object.create({ value: 99 })).attrs.value,
     1,
   );
-  assert.throws(() => s.nodes.item.create({ value: "bad" }), RangeError);
+  assert.throws(() => s.nodes.item.create({ value: "bad" }), M.ValidationError);
 });
 test("deterministic open-slice edits agree with the pinned upstream model", () => {
   const U = require("../../../scripts/prosemirror-model-conformance/node_modules/prosemirror-model");
@@ -131,4 +131,69 @@ test("deterministic open-slice edits agree with the pinned upstream model", () =
     }
   }
   assert(successes > 250);
+});
+
+test("validation preserves error identity, including failed mark and JSON imports", async () => {
+  assert.equal(
+    (
+      await import(
+        process.env.VPM_MODEL_ENTRY?.replace(/index\.cjs$/, "index.mjs") ||
+          "../index.mjs"
+      )
+    ).ValidationError,
+    M.ValidationError,
+  );
+  const spec = {
+    attrs: {
+      level: { validate: "number|null" },
+      token: {
+        default: null,
+        validate(value) {
+          if (value !== null) throw value;
+        },
+      },
+    },
+  };
+  const s = new M.Schema({
+    nodes: { doc: { content: "item*" }, item: spec, text: {} },
+    marks: { color: spec },
+  });
+  for (const create of [
+    (a) => s.nodes.item.create(a),
+    (a) => s.nodeFromJSON({ type: "item", attrs: a }),
+    (a) => s.mark("color", a),
+    (a) => s.markFromJSON({ type: "color", attrs: a }),
+  ]) {
+    assert.equal(create({ level: null }).attrs.level, null);
+    assert.throws(() => create({}), RangeError);
+    assert.throws(() => create({ level: "2" }), M.ValidationError);
+    const cause = new TypeError("invalid value"),
+      known = new M.ValidationError("token", cause);
+    assert.throws(
+      () => create({ level: 1, token: cause }),
+      (e) =>
+        e instanceof M.ValidationError &&
+        e.cause === cause &&
+        e.message === cause.message,
+    );
+    assert.throws(
+      () => create({ level: 1, token: known }),
+      (e) => e === known,
+    );
+    assert.throws(
+      () => create({ level: 1, token: "bad value" }),
+      (e) => e instanceof M.ValidationError && e.message === "bad value",
+    );
+  }
+});
+test("cut preserves UTF-16 code units across large strings and split pairs", () => {
+  const s = schema(),
+    text = "a🚀𐍈漢".repeat(12000),
+    node = s.text(text, [s.mark("em")]);
+  assert.equal(node.cut(0), node);
+  for (const len of [1, 12, 13, 15, 4095, 4096, 4097, 65537]) {
+    const cut = node.cut(2, 2 + len);
+    assert.equal(cut.text, text.slice(2, 2 + len));
+    assert.equal(cut.marks, node.marks);
+  }
 });
