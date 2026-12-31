@@ -15,7 +15,22 @@ const row = { $$css: true, direction: "row" };
 const gap = { $$css: true, gap: "g2" };
 const end = { $$css: true, justify: "end" };
 const value = { $$css: "dynamic", color: "theme", padding: "p" };
+// Six compiled layout rules and a nested caller override, in the shape
+// returned by Astryx Stack. The class tokens are local to this workload.
+const stack = [
+  { display: "flex", $$css: true },
+  { direction: "row", $$css: true },
+  { columnGap: "c2", rowGap: "r2", $$css: true },
+  { align: "center", $$css: true },
+  { justify: "start", $$css: true },
+  { wrap: "wrap", $$css: true },
+];
 const cases = [
+  [
+    "nested Stack override",
+    [stack, [[{ rowGap: "r4", $$css: true }, { "--gapScale": 2 }]]],
+    ["flex row c2 center start wrap r4", { "--gapScale": 2 }, ""],
+  ],
   [
     "repeated layout",
     [base, row, gap, false, end, false],

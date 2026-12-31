@@ -79,3 +79,34 @@ test("large sets of slots preserve source order after overrides", () => {
   assert.equal(Object.keys(result).length, 79);
   assert.equal("slot14" in result, false);
 });
+
+test("a cycle in a later traversal branch fails before replaying its fields", () => {
+  let reads = 0;
+  const branch = [];
+  const value = { gap: 2 };
+  const merge = styleq.factory({
+    transform(rule) {
+      if (rule === value) reads++;
+      return rule;
+    },
+  });
+  branch.push(branch, value);
+  assert.throws(
+    () => merge(branch, [[{ color: "navy" }]]),
+    /Circular style list/,
+  );
+  assert.equal(reads, 1);
+});
+
+test("shared layout fragments stay reusable across shallow and deep paths", () => {
+  const row = [{ $$css: true, axis: "row", spacing: "small" }];
+  let nested = row;
+  for (let i = 0; i < 20; i++) nested = [nested];
+  const gap = { $$css: true, spacing: "large" };
+  const variables = { "--gapScale": 0 };
+  const layers = [row, [nested, [gap, variables]]];
+  assert.deepEqual(styleq(layers), ["row large", { "--gapScale": 0 }, ""]);
+  gap.spacing = null;
+  variables["--gapScale"] = 3;
+  assert.deepEqual(styleq(layers), ["row", { "--gapScale": 3 }, ""]);
+});

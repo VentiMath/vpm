@@ -5,7 +5,7 @@
     "repository": "https://github.com/necolas/styleq",
     "integrity": "sha512-L0TR0NQb+X4/ktDEKmjWyp27gla+LUYi/by5k5SjKXf6/pvZP7wbwEB5J+tqxdFVPgzbsuz+d4RTScO/QZquBw=="
   },
-  "checked": "2026-12-20",
+  "checked": "2026-12-31",
   "license": "MIT",
   "implementation": {
     "kind": "independent",
@@ -14,10 +14,11 @@
   "source": "Independent implementation from the public API, consumer behavior and differential tests against pinned packages.",
   "changes": [
     "Use own properties only and preserve own __proto__ as data.",
-    "Re-read mutable style inputs on subsequent calls."
+    "Re-read mutable style inputs on subsequent calls.",
+    "Track active style arrays across sibling branches and reject cycles before replaying transforms."
   ],
   "caller": {
-    "revision": "26bd2561fa4757aaf6fd3e34a03939c6c44dc8e1",
-    "path": "Astryx precompiled styles in layout, text and buttons"
+    "revision": "01ed85014249e1a9386e146df965fe5a855e594d",
+    "path": "Astryx 0.7.36 precompiled layout, text and button styles"
   }
 }

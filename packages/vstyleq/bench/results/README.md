@@ -23,27 +23,29 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-21T00:22:53.546Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T23:34:33.399Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| repeated layout | 183 | 269 | 46.7% | 50% | 44.1% | 0.7% | higher time in every pair, beyond control spread |
-| conditional button | 218 | 245 | 13.1% | 12.1% | 13.1% | 2.9% | higher time in every pair, beyond control spread |
-| fresh dynamic pair | 137 | 154 | 11.3% | 13% | 9.2% | 2.4% | higher time in every pair, beyond control spread |
+| nested Stack override | 352 | 448 | 26.9% | 27% | 26.9% | 15.6% | higher time in every pair, beyond control spread |
+| repeated layout | 191 | 282 | 47% | 48.7% | 47% | 3% | higher time in every pair, beyond control spread |
+| conditional button | 218 | 240 | 9.4% | 11.5% | 8.1% | 2.4% | higher time in every pair, beyond control spread |
+| fresh dynamic pair | 142 | 154 | 6.5% | 9% | 5.9% | 9.1% | unestablished at this precision |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-21T00:23:05.701Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T23:34:49.823Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| repeated layout | 174 | 144 | -17% | -17% | -17.7% | 0.6% | lower time in every pair, beyond control spread |
-| conditional button | 197 | 156 | -20.7% | -20.7% | -22.3% | 1.2% | lower time in every pair, beyond control spread |
-| fresh dynamic pair | 124 | 100 | -20% | -20% | -23.7% | 3.2% | lower time in every pair, beyond control spread |
+| nested Stack override | 393 | 300 | -24.2% | -22.1% | -26.7% | 5.1% | lower time in every pair, beyond control spread |
+| repeated layout | 192 | 188 | -0.2% | 5% | -2.3% | 3.1% | unestablished at this precision |
+| conditional button | 223 | 174 | -21.9% | 18.8% | -21.9% | 2.6% | unestablished at this precision |
+| fresh dynamic pair | 150 | 106 | -30.9% | -30.9% | -21.2% | 2.4% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

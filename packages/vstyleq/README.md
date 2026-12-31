@@ -20,7 +20,10 @@ the third result, even when a later declaration replaces every class.
 values independent of compiled slots. `disableCache` is accepted for compatibility.
 All calls read current values, including edits to a previously used object.
 This can cost more on repeated static layouts. Property lookup uses own keys
-only. Inputs can be nested without recursive calls and cycles raise a TypeError.
+only. Nested lists may reuse the same layout in different branches. A cycle
+raises a TypeError before a transform can revisit the same active branch.
+Short lists use the traversal stack itself for detection. Deep nesting uses
+a set and avoids recursive calls.
 
 See the [comparison cases](../../scripts/styleq-conformance) and
 [measurements](bench/results/README.md).

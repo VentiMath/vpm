@@ -9,6 +9,7 @@ function createMerge({ disableMix = false, transform } = {}) {
       style = null,
       earlier,
       parents,
+      depth = 0,
       deep;
     // Most components resolve a handful of slots. Switch to a set for large lists.
     const slots = [];
@@ -18,17 +19,29 @@ function createMerge({ disableMix = false, transform } = {}) {
       if (!i) {
         if (!parents) break;
         deep?.delete(rules);
+        depth--;
         ({ rules, i, parents } = parents);
         continue;
       }
       let rule = rules[--i];
       if (rule == null || rule === false) continue;
       if (Array.isArray(rule)) {
-        if (parents) {
-          deep ??= new Set([rules]);
+        // Nested component layouts usually need just a few frames.
+        // Promote the active path once for deeply nested style lists.
+        if (!deep && depth === 8) {
+          deep = new Set([rules]);
+          for (let p = parents; p; p = p.parents) deep.add(p.rules);
+        }
+        if (deep) {
           if (deep.has(rule)) throw new TypeError("Circular style list");
           deep.add(rule);
+        } else if (parents) {
+          if (rule === rules) throw new TypeError("Circular style list");
+          for (let p = parents; p; p = p.parents) {
+            if (rule === p.rules) throw new TypeError("Circular style list");
+          }
         }
+        depth++;
         parents = { rules, i, parents };
         rules = rule;
         i = rules.length;

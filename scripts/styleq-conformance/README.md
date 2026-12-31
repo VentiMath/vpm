@@ -19,7 +19,11 @@ names, deeply nested arrays and cycles. The archive check verifies both
 module formats and both TypeScript resolution modes on clean offline installs.
 
 [Benchmark results](../../packages/vstyleq/bench/results/README.md) cover
+a nested six-rule layout with a caller override modeled on Astryx 0.7.36,
 repeated layout rules, a conditional button and a dynamic class/variable pair.
+The nested case took 448 ns against 352 ns on Node and 300 ns against 393 ns
+on Bun. This measures the merge alone. The [StyleX checks](../stylex-conformance)
+measure rendering with the published components.
 The same input objects are reused where specified. The upstream static cache
 can reuse previous results while VPM reads the current properties.
 
