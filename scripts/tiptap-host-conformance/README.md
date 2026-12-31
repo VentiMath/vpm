@@ -75,7 +75,10 @@ VPM_EDITABLE=1 node scripts/tiptap-host-conformance/react-browser.cjs
 
 The browser switch replaces the core, view and StarterKit together. The comparison rejects a second ProseMirror model or state and checks for upstream core or view modules in the candidate bundle. Without the switch, the workspace checks upstream Core with the candidate PM runtime. The published host has its own archive gate.
 
-The separate core fixture loads the same VPM extensions into both cores using the pinned PM runtime. It tests changes to the core in isolation and provides the workload for its benchmark. The integrated candidate uses the VPM engine end to end.
+The [core fixture](core-fixture.cjs) loads the same VPM extensions into
+both cores. The control uses the pinned upstream PM runtime and the
+candidate uses vtiptap-pm with its actual dependencies. The benchmark
+measures each integrated stack with the same DOM fixture.
 
 ## Shared editor state
 
@@ -117,6 +120,15 @@ VPM Core. The source tree and tsconfig stayed unchanged. SimpleEditor has
 no table extension and the VPM declarations have no table imports. The
 trial passed the site typecheck and all 19 editor tests. The original
 release still needs tables for the declarations in upstream Core.
+
+The application uses vtiptap-react, which imports the Core peer. In the Bun
+trial, remove the direct upstream Core dependency, resolve `@tiptap/core`
+to the vtiptap-core archive via an override, and bind both PM names to the
+new vtiptap-pm archive. Installing a second direct Core copy is unnecessary.
+The isolated trial removed 13 distinct upstream names and added 12 VPM
+names. The lockfile went from 777 to 776 records. The archive test checks
+constructor identity through React and Core across both module formats.
+No application or published archive is changed by these tests.
 
 ## Schema and history storage
 

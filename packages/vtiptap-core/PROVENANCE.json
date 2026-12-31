@@ -11,11 +11,12 @@
     "replacementStatus": "complete for documented application scope"
   },
   "changes": [
-    "Resolve the shared PM module format at each entry and batch chained commands into one transaction.",
-    "Use the existing VPM extension registry and PM peer for the schema and history."
+    "Use vtiptap-pm for commands, the editable view and schema types. The editor requires no table selection declarations.",
+    "Expose the same editor and extension constructors through CommonJS and ESM.",
+    "Batch chained commands into one transaction and preserve the caller’s registered extensions."
   ],
   "caller": {
-    "revision": "d87a152861ba2683a990a6515dad56701d3f9d35",
+    "revision": "50252a12b08907af83cfa97c66bcb847a0b12f9d",
     "scope": "SimpleEditor documentation example, including custom Link, TrailingNode, Selection and React upload node"
   }
 }

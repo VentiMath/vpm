@@ -9,6 +9,10 @@ const {
   names,
 } = require("../../../scripts/tiptap-host-conformance/core-fixture.cjs");
 const upstream = path.resolve(root, host, "node_modules/@tiptap/core");
+const {
+  pm,
+  sources,
+} = require("../../../scripts/tiptap-host-conformance/closure.cjs");
 let fixture, window, editor;
 const html =
   "<h2>Geometry</h2><p>Find <strong>AB</strong>.</p><ol><li><p>First</p></li><li><p>Second</p></li></ol><p></p>";
@@ -16,7 +20,8 @@ function prepare(file, kind) {
   editor?.destroy();
   window ??= environment();
   fixture ??= setup(file === root);
-  const { Editor, extensions } = fixture;
+  const { Editor, extensions, load } = fixture;
+  const { EditorState } = load("@tiptap/pm/state");
   const create = () =>
     new Editor({
       element: document.querySelector("main"),
@@ -24,6 +29,17 @@ function prepare(file, kind) {
       content: html,
       injectCSS: false,
     });
+  // Validate the actual editor and undo stack before timing any case.
+  const sample = create();
+  assert.ok(sample.state instanceof EditorState);
+  assert.equal(sample.state.doc.childCount, 4);
+  assert.ok(
+    sample.chain().setTextSelection({ from: 1, to: 6 }).toggleBold().run(),
+  );
+  assert.ok(sample.isActive("bold"));
+  assert.ok(sample.commands.undo());
+  assert.ok(!sample.isActive("bold"));
+  sample.destroy();
   if (kind === "create")
     return () => {
       const ed = create(),
@@ -74,6 +90,8 @@ require("../../../scripts/bench-process.cjs")
       "index.cjs",
       "bench/compare.cjs",
       host + "/core-fixture.cjs",
+      host + "/closure.cjs",
+      ...sources(pm),
       host + "/package-lock.json",
       "../../scripts/prosemirror-view-conformance/package-lock.json",
       ...names.flatMap((n) =>

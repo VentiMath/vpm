@@ -14,6 +14,32 @@ after(() => {
 });
 host = fixture.setup(true);
 const { Editor, extensions, load } = host;
+test("both module formats and the extension peers share the VPM editor", async (t) => {
+  const { pathToFileURL } = require("node:url");
+  const module = await import(
+    pathToFileURL(load.resolve("@tiptap/core")).href.replace(
+      /index\.cjs$/,
+      "index.mjs",
+    )
+  );
+  const editor = edit(t);
+  assert.equal(module.Editor, Editor);
+  assert.equal(module.Node, load("@tiptap/core").Node);
+  for (const [path, key, item] of [
+    ["model", "Node", editor.state.doc],
+    ["state", "Selection", editor.state.selection],
+    ["state", "Transaction", editor.state.tr],
+    ["transform", "Transform", editor.state.tr],
+    ["view", "EditorView", editor.view],
+  ]) {
+    const cls = load("vtiptap-pm/" + path)[key];
+    assert.equal(load("@tiptap/pm/" + path)[key], cls);
+    assert.ok(item instanceof cls, key);
+  }
+  assert.ok(!editor.schema.nodes.table);
+  assert.equal(editor.commands.insertTable, undefined);
+});
+
 test("closing a nested editor environment restores all host descriptors", () => {
   const before = Object.getOwnPropertyDescriptors(globalThis);
   const nested = fixture.environment();

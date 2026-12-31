@@ -1,6 +1,6 @@
 "use strict";
-// Resolve both cores through one peer tree. Install only the listed VPM
-// extension files in a private directory inside the pinned host fixture.
+// Hold the extension set constant and use each core's real PM host.
+const { pm, place } = require("./closure.cjs");
 const fs = require("node:fs"),
   path = require("node:path"),
   { createRequire } = require("node:module");
@@ -29,19 +29,16 @@ function setup(own) {
   const load = createRequire(path.join(root, "app.cjs"));
   const close = () => fs.rmSync(root, { recursive: true, force: true });
   try {
-    for (const name of own ? [...names, "vtiptap-core"] : names) {
-      const target = path.join(
-        root,
-        "node_modules",
-        name === "vtiptap-core" ? "@tiptap/core" : name,
+    for (const name of names) place(root, name);
+    if (own) {
+      for (const name of pm) place(root, name);
+      place(root, "vtiptap-core", "@tiptap/core");
+      // Existing extensions import the PM peer under its original name.
+      fs.symlinkSync(
+        path.join(root, "node_modules/vtiptap-pm"),
+        path.join(root, "node_modules/@tiptap/pm"),
+        "junction",
       );
-      fs.mkdirSync(target, { recursive: true });
-      const dir = path.join(packages, name);
-      for (const f of [
-        "package.json",
-        ...require(path.join(dir, "package.json")).files,
-      ])
-        fs.copyFileSync(path.join(dir, f), path.join(target, f));
     }
     const { Editor } = load("@tiptap/core");
     const extra = (key) => load("vtiptap-extension-" + key).default;

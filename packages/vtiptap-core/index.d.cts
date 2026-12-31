@@ -7,21 +7,21 @@ import type {
   TagParseRule,
   StyleParseRule,
   Attrs,
-} from "@tiptap/pm/model";
+} from "vtiptap-pm/model";
 import type {
   EditorState,
   Plugin,
   Transaction,
   NodeSelection,
   Selection,
-} from "@tiptap/pm/state";
+} from "vtiptap-pm/state";
 import type {
   EditorView,
   NodeView,
   Decoration,
   DecorationSource,
   EditorProps,
-} from "@tiptap/pm/view";
+} from "vtiptap-pm/view";
 export interface JSONContent {
   type?: string;
   attrs?: Record<string, any>;

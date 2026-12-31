@@ -52,13 +52,13 @@ function pack(name) {
 }
 const installed = require("./installed.cjs");
 try {
-  const deps = Object.fromEntries(
+  const { "vtiptap-core": core, ...deps } = Object.fromEntries(
     [...packages, ...peers].map((name) => [name, pack(name)]),
   );
   const pins = {
     ...deps,
     "@tiptap/pm": deps["vtiptap-pm"],
-    "@tiptap/core": deps["vtiptap-core"],
+    "@tiptap/core": core,
   };
   for (const manager of ["npm", "bun"]) {
     const dir = path.join(temp, manager);
@@ -72,6 +72,21 @@ try {
       JSON.stringify({ private: true, ...meta }),
     );
     installed.setup(dir);
+    fs.writeFileSync(
+      dir + "/shared-core.mjs",
+      `import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import * as core from "@tiptap/core";
+import * as adapter from "vtiptap-react";
+const require = createRequire(import.meta.url);
+for (const key of ["Editor", "Node", "Extension", "Mark"]) {
+  assert.equal(typeof core[key], "function");
+  assert.equal(core[key], adapter[key], key);
+  assert.equal(core[key], require("@tiptap/core")[key], key);
+  assert.equal(core[key], require("vtiptap-react")[key], key);
+}
+`,
+    );
     let lock;
     for (const frozen of [false, true]) {
       if (frozen) fs.rmSync(dir + "/node_modules", { recursive: true });
@@ -108,6 +123,10 @@ try {
         /"(?:node_modules\/)?(?:prosemirror-[^"]+|orderedmap|rope-sequence|w3c-keyname)"/,
       );
       assert.doesNotMatch(next, /prosemirror-tables/);
+      // The app reaches Core via its React/extension peers. A second root
+      // binding would install an independent set of extension constructors.
+      assert.ok(!fs.existsSync(dir + "/node_modules/vtiptap-core"));
+      for (const runtime of ["node", "bun"]) run(runtime, ["shared-core.mjs"], dir);
       installed.check(dir, run);
       console.log(
         manager,

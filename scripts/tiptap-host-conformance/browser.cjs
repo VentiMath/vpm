@@ -99,29 +99,25 @@ async function compile(file, own, mode, extra = []) {
       if (editable) {
         const modules = Object.keys(result.metafile.inputs);
         if (editing) editing.verify(modules);
-        assert.equal(
-          modules.filter((k) => k.endsWith("vprosemirror-view/editor.cjs"))
-            .length,
-          1,
-        );
-        for (const dir of [
-          "vtiptap-core",
-          "vprosemirror-model",
-          "vprosemirror-state",
+        // Imports may use either facade. Count the files that define the
+        // constructors, since a renderer using only CJS never loads index.mjs.
+        for (const file of [
+          "vtiptap-core/core.cjs",
+          "vprosemirror-view/editor.cjs",
+          "vprosemirror-model/core.cjs",
+          "vprosemirror-state/state.cjs",
         ]) {
           assert.equal(
-            modules.filter(
-              (k) => k.includes("/" + dir + "/") && /\/index\.m?js$/.test(k),
-            ).length,
+            modules.filter((k) => k.endsWith("/" + file)).length,
             1,
-            dir,
+            file,
           );
         }
-        assert.ok(
-          !modules.some((k) =>
-            /node_modules\/(?:@tiptap\/core|prosemirror-view)\//.test(k),
-          ),
-        );
+        for (const name of modules)
+          assert.doesNotMatch(
+            name,
+            /node_modules\/(?:@tiptap\/core|prosemirror-[^/]+|orderedmap|rope-sequence|w3c-keyname)\//,
+          );
       }
       for (const key of Object.keys(result.metafile.inputs)) {
         assert.doesNotMatch(
