@@ -1,8 +1,8 @@
 # vprosemirror-schema-list
 
 Independent list schemas and editing commands targeting **prosemirror-schema-list
-1.6.0**, with VentiMath's **1.5.1** checked separately. Browser callers pin the
-app's StarterKit/task extensions **2.11.7**, core **2.27.2** and PM **2.11.7**.
+1.6.1**, as used by VentiMath with Tiptap **3.35.3**. Historical controls
+retain Schema List 1.5.1 and Tiptap 2.
 Runtime dependencies are the VPM model, state and transform packages.
 
 ```js
@@ -17,8 +17,11 @@ The public API also includes `orderedList`, `bulletList`, `listItem`,
 Lists support custom starting numbers and schema-defined attributes. The split,
 lift and sink commands accept a type or a readonly array of item types, including
 mixed task/list items. A split retains the item's type; `splitListItemKeepMarks`
-retains active marks. Item attributes supplied for a new empty item follow the
-upstream end-of-textblock behavior.
+retains active marks. A caller can pass `{checked: false}` to start
+an unchecked task at the beginning, middle or end of a checked task. Omit
+the argument to inherit the original item attributes, or supply `{}` for
+schema defaults. A mid-heading split retains the heading level. At the end,
+the new item starts with the schema's default block.
 
 ## Implementation and differences
 
@@ -38,10 +41,10 @@ failure. Undocumented runtime internals are not compatibility contracts.
 
 ## Verification and scope
 
-All **38 unchanged current upstream tests** pass on current upstream, full VPM,
-VPM lists on current foundations and VPM lists on app foundations on Node 24 and
-Bun 1.4.4. App 1.5.1 is retained as a negative control for its eight pre-1.6.0
-differences. Eleven independent groups include **6,000 seeded edits**, schema
+All **38 unchanged upstream tests** pass on current upstream, full VPM,
+VPM lists on current foundations and VPM lists on historical foundations on Node 24 and
+Bun 1.5.0. Legacy 1.5.1 is retained as a negative control for its eight pre-1.6.0
+differences. Thirteen independent groups include **6,000 seeded edits**, schema
 attributes, marks, query-only calls, mapping, inversion and range wrapping.
 Actual Tiptap list/task-list commands and trusted keyboard events are checked in
 Chrome. Exact archives, clean npm/Bun installs, CJS/ESM and TS7 are verified by the
@@ -65,21 +68,13 @@ list in the new deletion case, recorded as an explicit negative control.
 The 6,000 mixed edits permit cross-block text insertion; their 2,000 full-VPM
 iterations still restrict deletion to one textblock. The dedicated matrices
 supply broader deletion and insertion coverage. The saved cursor discrepancies
-and two-list structural discrepancies are fixed and gated. Unrestricted
-exploration still finds different ancestor restructuring in a deeper deletion
-from a textblock boundary. A reduced
+and two-list structural discrepancies are fixed and gated. The saved
 [deep-deletion reproduction](../../scripts/prosemirror-schema-list-conformance/README.md)
-is retained. It remains a full editing acceptance gap, while the independent
-view-decoration model can be developed and tested separately.
+and 64 variants now preserve ancestry, cursor and undo. The shared Tiptap
+3.35.3 browser check includes indentation, outdentation and history.
 
 [Isolated benchmarks](bench/results/README.md) retain every pair and control.
 List-only cases use identical upstream foundations to isolate this implementation;
-explicit full-stack cases measure all VPM foundations together. They are local
-workloads, not application responsiveness guarantees. Lifting 12 items takes
-about 25% less time on both engines. Empty nested splits remain slower: 5.0 →
-8.2 μs on Node and 2.6 → 4.1 μs on Bun. Sink feasibility checks cost 81 → 321 ns
-and 49 → 192 ns respectively. Node sinking also costs 16% more. Other list-only
-directions remain inconclusive under the control criterion. Full-stack wrapping
-takes 21% less time on Node but 57% more on Bun; full-stack lifting is inconclusive
-on Node and 26% higher on Bun. No universal speedup, release or app cutover is
-implied by this package being implemented.
+explicit full-stack cases measure all VPM foundations together. The checked-task
+case measures both configurations. The results describe individual commands.
+Full application adoption still requires one shared editor graph.

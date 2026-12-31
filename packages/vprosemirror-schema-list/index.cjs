@@ -220,9 +220,15 @@ function splitListItem(types, itemAttrs) {
     const tr = state.tr.delete($from.pos, $to.pos);
     const atEnd = $to.parentOffset === $to.parent.content.size;
     const afterType = atEnd ? item.contentMatchAt(0).defaultType : null;
-    const after = afterType
-      ? [{ type: item.type, attrs: itemAttrs }, { type: afterType }]
-      : undefined;
+    // The caller controls the item and the schema controls the next block.
+    // A null entry keeps that level's type and attributes through the split.
+    const after =
+      afterType || itemAttrs
+        ? [
+            itemAttrs ? { type: item.type, attrs: itemAttrs } : null,
+            afterType ? { type: afterType } : null,
+          ]
+        : undefined;
     if (!canSplit(tr.doc, $from.pos, 2, after)) return false;
     if (dispatch) dispatch(tr.split($from.pos, 2, after).scrollIntoView());
     return true;

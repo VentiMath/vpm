@@ -23,39 +23,43 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-11-07T09:29:53.306Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T08:41:57.056Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| wrap 12 paragraphs | 29971 | 34543 | 13.7% | 9.6% | 19.7% | 32.6% | unestablished at this precision |
-| split a list item (type array) | 2419 | 2412 | -0.5% | -0.5% | -0.6% | 2.9% | unestablished at this precision |
-| sink six items under a predecessor | 2137 | 2468 | 16.4% | 12.9% | 18.6% | 4.1% | higher time in every pair, beyond control spread |
-| lift 12 items out of a list | 32457 | 23346 | -25.1% | -33.4% | -13.3% | 2.6% | lower time in every pair, beyond control spread |
-| lift a nested item with a following sibling | 7482 | 7678 | -0.8% | 0.1% | -0.8% | 11.2% | unestablished at this precision |
-| split an empty nested item | 5001 | 8150 | 61.6% | 50.2% | 78.5% | 2.5% | higher time in every pair, beyond control spread |
-| query whether an item can sink | 81 | 321 | 298.8% | 298.8% | 282.5% | 2.7% | higher time in every pair, beyond control spread |
-| full VPM stack: wrap 12 paragraphs | 35618 | 27941 | -21.2% | -24.5% | -14.7% | 2.4% | lower time in every pair, beyond control spread |
-| full VPM stack: lift 12 items | 29226 | 28099 | -1.1% | 0.7% | -9.8% | 4.6% | unestablished at this precision |
+| split a checked task with explicit attrs | 2047 | 2043 | -0.4% | 0.1% | -0.9% | 2.3% | unestablished at this precision |
+| full VPM stack: split a checked task with explicit attrs | 2018 | 2167 | 7.4% | 7.4% | 6.6% | 1.5% | higher time in every pair, beyond control spread |
+| wrap 12 paragraphs | 23030 | 23360 | 4% | 3.3% | 5.1% | 1.6% | unestablished at this precision |
+| split a list item (type array) | 1921 | 1907 | -0.8% | -0.8% | -4.7% | 1.5% | unestablished at this precision |
+| sink six items under a predecessor | 1776 | 2067 | 17% | 17.5% | 15.3% | 2% | higher time in every pair, beyond control spread |
+| lift 12 items out of a list | 21539 | 19299 | -10.4% | -10.4% | -12.2% | 5% | unestablished at this precision |
+| lift a nested item with a following sibling | 5069 | 5124 | 0.5% | 0.5% | -1.5% | 6.7% | unestablished at this precision |
+| split an empty nested item | 3693 | 6162 | 67% | 77.7% | 57.2% | 19.5% | higher time in every pair, beyond control spread |
+| query whether an item can sink | 79 | 292 | 266.8% | 266.8% | 272.4% | 2.1% | higher time in every pair, beyond control spread |
+| full VPM stack: wrap 12 paragraphs | 23906 | 29126 | 23.5% | 18.8% | 27.7% | 10.7% | higher time in every pair, beyond control spread |
+| full VPM stack: lift 12 items | 21029 | 27284 | 31.6% | 49.2% | 28.5% | 5.1% | higher time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-11-07T09:30:28.896Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T08:42:40.760Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| wrap 12 paragraphs | 15084 | 16316 | 6.6% | 8.2% | 4.9% | 9.5% | unestablished at this precision |
-| split a list item (type array) | 1364 | 1298 | -3% | 1.2% | -18.5% | 1.5% | unestablished at this precision |
-| sink six items under a predecessor | 1159 | 1298 | 12% | 12% | 10.1% | 12.2% | unestablished at this precision |
-| lift 12 items out of a list | 16391 | 12386 | -25.7% | -28.4% | -17.6% | 9.7% | lower time in every pair, beyond control spread |
-| lift a nested item with a following sibling | 3308 | 3859 | 13.9% | 10.2% | 13.9% | 3.8% | unestablished at this precision |
-| split an empty nested item | 2588 | 4126 | 52.9% | 52.9% | 108.7% | 2.9% | higher time in every pair, beyond control spread |
-| query whether an item can sink | 49 | 192 | 285.1% | 296.8% | 277.9% | 5% | higher time in every pair, beyond control spread |
-| full VPM stack: wrap 12 paragraphs | 14955 | 23447 | 56.8% | 55.3% | 57.9% | 3.4% | higher time in every pair, beyond control spread |
-| full VPM stack: lift 12 items | 15902 | 19412 | 25.8% | 30.7% | 19.7% | 7.7% | higher time in every pair, beyond control spread |
+| split a checked task with explicit attrs | 1193 | 1175 | -2.1% | 0.1% | -2.5% | 6.1% | unestablished at this precision |
+| full VPM stack: split a checked task with explicit attrs | 1196 | 1548 | 29.6% | 33.5% | 25.2% | 9.9% | higher time in every pair, beyond control spread |
+| wrap 12 paragraphs | 16654 | 17160 | 2.8% | 2.8% | 3.5% | 3.1% | unestablished at this precision |
+| split a list item (type array) | 1258 | 1291 | 1.6% | 2.3% | 1.6% | 6.7% | unestablished at this precision |
+| sink six items under a predecessor | 1175 | 1278 | 8% | 10.4% | 8% | 5.5% | higher time in every pair, beyond control spread |
+| lift 12 items out of a list | 16885 | 13449 | -20% | -20.7% | -16.9% | 5.6% | lower time in every pair, beyond control spread |
+| lift a nested item with a following sibling | 3103 | 2899 | -6.6% | -4.8% | -6.6% | 3.4% | unestablished at this precision |
+| split an empty nested item | 2629 | 3284 | 30.5% | 25.1% | 38.5% | 7.8% | higher time in every pair, beyond control spread |
+| query whether an item can sink | 49 | 174 | 257.9% | 263.8% | 247.6% | 7.3% | higher time in every pair, beyond control spread |
+| full VPM stack: wrap 12 paragraphs | 16676 | 27928 | 63.5% | 57.3% | 83.3% | 2.2% | higher time in every pair, beyond control spread |
+| full VPM stack: lift 12 items | 17453 | 21406 | 30.5% | 30.5% | 27.8% | 4.6% | higher time in every pair, beyond control spread |
 
 ## Reproduce
 

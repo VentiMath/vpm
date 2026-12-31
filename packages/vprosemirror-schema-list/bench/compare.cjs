@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, ".."),
   ),
   out = path.join(fixture, "node_modules/.vpm-schema-list"),
   upstream = path.join(fixture, "node_modules/prosemirror-schema-list");
-function setup(file, whole = false) {
+function setup(file, whole = false, task = false) {
   const A = require(
     path.join(
       out,
@@ -24,9 +24,13 @@ function setup(file, whole = false) {
       text: {},
     },
   });
-  const s = new A.M.Schema({
-    nodes: A.L.addListNodes(base.spec.nodes, "paragraph block*", "block"),
-  });
+  let nodes = A.L.addListNodes(base.spec.nodes, "paragraph block*", "block");
+  if (task)
+    nodes = nodes.update("list_item", {
+      ...nodes.get("list_item"),
+      attrs: { checked: { default: false } },
+    });
+  const s = new A.M.Schema({ nodes });
   const p = (text) => s.node("paragraph", null, text ? s.text(text) : null),
     li = (...children) => s.node("list_item", null, children),
     ul = (...children) => s.node("bullet_list", null, children);
@@ -47,7 +51,7 @@ function setup(file, whole = false) {
   return { A, s, p, li, ul, state, locate };
 }
 function prepare(file, which, whole = false) {
-  const x = setup(file, whole),
+  const x = setup(file, whole, which === "task"),
     { A, s, p, li, ul, state, locate } = x;
   let st, cmd;
   if (which === "wrap") {
@@ -55,6 +59,10 @@ function prepare(file, which, whole = false) {
       doc = s.node("doc", null, nodes);
     st = state(nodes, 1, doc.content.size - 1);
     cmd = A.L.wrapInList(s.nodes.bullet_list);
+  }
+  if (which === "task") {
+    st = state([ul(s.node("list_item", { checked: true }, p("alphabeta")))], 8);
+    cmd = A.L.splitListItem(s.nodes.list_item, { checked: false });
   }
   if (which === "split") {
     st = state([ul(li(p("abcdefghijklmnop")))], 11);
@@ -100,6 +108,17 @@ function prepare(file, which, whole = false) {
   };
 }
 const cases = [
+  ...[false, true].map((whole) => [
+    (whole ? "full VPM stack: " : "") +
+      "split a checked task with explicit attrs",
+    "task",
+    whole,
+    (d) => {
+      assert.equal(d.firstChild.firstChild.attrs.checked, true);
+      assert.equal(d.firstChild.lastChild.attrs.checked, false);
+      assert.equal(d.firstChild.lastChild.textContent, "beta");
+    },
+  ]),
   [
     "wrap 12 paragraphs",
     "wrap",

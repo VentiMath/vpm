@@ -1,26 +1,27 @@
 {
   "upstream": {
     "name": "prosemirror-schema-list",
-    "version": "1.6.0",
-    "appVersion": "1.5.1",
+    "version": "1.6.1",
+    "appVersion": "1.6.1",
     "repository": "https://code.haverbeke.berlin/prosemirror/prosemirror-schema-list",
-    "commit": "1a1c839447b51521637857cdfba0c9b05167f27f",
-    "checked": "2026-11-07",
-    "integrity": "sha512-G1srDtan+VqWn+qpmWFj/6j0YsZ5zMU+ZIlGVIW41a5JF2jAI3jzfMRWmSABmEH2Qoq1PmAG/o2mucMMdLOsLg=="
+    "commit": "a47ac73607482c8d087ed512a2763d847b9625d7",
+    "checked": "2026-12-31",
+    "integrity": "sha512-QiL/QjgCWr+3Mhukm48E5d3XCC8lVEIanixGkXbWKUyxCUGy4ntVffFapmMwQ4vxhZw+8i7117W2N6FSyqyWfA=="
   },
   "sourceSHA256": {
-    "dist/index.cjs": "9e87c6441fc23f66d0f0442c7ef2ce6f5cd7badb6e8f068235e260ab75552b49",
+    "dist/index.cjs": "6582f1ccff55b95c7232980d12aa6184eaed098b7dfb1ce564e11e3f160c208c",
     "dist/index.d.ts": "5a05fa8cd2e945458aae40d302246c2467e9f5d8b1a32fb3f85d7ac21ef97e8e",
     "LICENSE": "ef0b452ced6304db2ce78ca66de1fc7b97bab05bc1750c95df359ed3fe1d65c8"
   },
   "implementation": {
     "kind": "independent implementation",
     "replacementStatus": "complete for documented list API scope",
-    "targetScope": "List schema descriptors and public list commands, including mixed items, current/app Tiptap callers and native keyboard controls. Full editor adoption remains separate; cross-list text replacement document/cursor parity is repaired and gated. Empty-paragraph boundary deletion is also repaired and gated with 96 variants. Nested suffix and cursor regressions are repaired with 192 empty/nonempty-tail deletion and 256 repeated-text replacement variants. Two-list cross-depth structural joining is repaired with 256 variants. A deeper deletion from a textblock boundary remains a documented full-editing acceptance gap; independent view-decoration model work can proceed."
+    "targetScope": "List schema descriptors and public list commands, including mixed items, current/app Tiptap callers and native keyboard controls. Full editor adoption remains separate; cross-list text replacement document/cursor parity is repaired and gated. Empty-paragraph boundary deletion is also repaired and gated with 96 variants. Nested suffix and cursor regressions are repaired with 192 empty/nonempty-tail deletion and 256 repeated-text replacement variants. Two-list cross-depth structural joining is repaired with 256 variants. The saved deep-boundary deletion is covered with 64 variants."
   },
   "changes": [
     "Independent range planning, gap-preserving nesting and right-to-left item lifting.",
     "Current 1.6.0 mixed item types and lists beginning with lists; query-only lift accurately reports infeasibility.",
-    "No copied upstream runtime. Same VPM model/state/transform graph required."
+    "No copied upstream runtime. Same VPM model/state/transform graph required.",
+    "Requested item attributes apply to splits at the start, middle and end. With no override, the new item retains its attributes and a mid-block split preserves heading levels."
   ]
 }

@@ -1,12 +1,12 @@
 # Schema-list conformance
 
-Pins schema-list **1.6.0** and app **1.5.1**, plus the current/app model,
-transform, state, view and command graphs used by StarterKit/task extensions
-**2.11.7**, core **2.27.2** and PM **2.11.7**. Every transitive Tiptap extension is
-pinned to the app's resolved version. The 38 official
-tests from commit `1a1c839447b51521637857cdfba0c9b05167f27f` are unchanged, licensed
-and hash-verified. Current, full VPM, VPM-on-current and VPM-on-app pass all 38;
-app 1.5.1 records exactly eight known pre-1.6.0 failures instead of relabeling them.
+Pins schema-list **1.6.1** and the historical **1.5.1**. The current
+foundations match the Tiptap 3.35.3 application. Historical browser controls
+use StarterKit/task extensions **2.11.7**, core **2.27.2** and PM **2.11.7**.
+The 38 official tests
+from commit `1a1c839447b51521637857cdfba0c9b05167f27f` are unchanged, licensed
+and hash-verified. Current, full VPM, VPM-on-current and VPM-on-app pass all 38.
+Legacy 1.5.1 records exactly eight known pre-1.6.0 failures instead of relabeling them.
 
 ```sh
 npm --prefix scripts/prosemirror-model-conformance ci --ignore-scripts --no-audit --no-fund
@@ -16,7 +16,7 @@ node scripts/prosemirror-schema-list-conformance/run.cjs
 node scripts/prosemirror-schema-list-conformance/archives.cjs
 ```
 
-Use Node 24 and Bun 1.4.4. Eleven independent groups cover 6,000 seeded edits, immutable
+Use Node 24 and Bun 1.5.0. Thirteen independent groups cover 6,000 seeded edits, immutable
 schema descriptors, attributes/marks, exact query results, mapped positions,
 inverse steps and appending a range wrap to an existing transaction. Chrome
 compares 18 actual Tiptap list/task-list snapshots and trusted Tab, Shift-Tab,
@@ -134,3 +134,13 @@ Do not publish a partial decoration implementation as a complete view replacemen
 identical foundations for list-only cases and explicitly label complete VPM-stack
 cases. Rebuild source graphs after archive checks before recording. All process
 pairs, controls, source hashes and inconclusive/regressing results are retained.
+
+## Checked task split
+
+The 1.6.1 tests exercise the start, middle and end of an item, including
+selection replacement, explicit attributes, schema defaults, and no override.
+They compare the resulting selection and invert the steps on flat and nested
+lists. For a browser check, put the caret between “alpha” and “beta” in a
+checked task, press Enter, then undo and redo. The first task retains its check
+and the second starts unchecked when the editor requests that reset. Repeat
+inside a nested task. The two documents must round-trip through history.

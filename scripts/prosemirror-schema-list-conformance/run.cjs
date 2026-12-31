@@ -64,6 +64,6 @@ for (const runtime of ["node", "bun"]) {
   ]);
   console.log(
     runtime +
-      ": all38 current upstream list tests pass on current/fullVPM/current-VPM/app-VPM; app1.5.1 has exactly8 expected pre1.6.0 differences. Twelve independent groups,96 boundary/192 nested/256 repeated-text/256 cross-depth/64 deep-boundary cases and6000 differential list edits pass.",
+      ": 38 historical upstream tests pass on four graphs. Legacy 1.5.1 has eight known differences. 13 independent groups, 96 boundary, 192 nested, 256 repeated-text, 256 cross-depth, 64 deep-boundary cases and 6,000 differential edits pass.",
   );
 }

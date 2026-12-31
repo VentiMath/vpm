@@ -234,7 +234,7 @@ test("split preserves explicit attributes and marks, and remains query-only with
       state.tr.setSelection(A.S.TextSelection.create(doc, 5)),
     );
     A.L.splitListItem(custom.nodes.list_item, { id: "new" })(middle, (tr) => {
-      assert.equal(tr.doc.firstChild.child(1).attrs.id, "old");
+      assert.equal(tr.doc.firstChild.child(1).attrs.id, "new");
     });
   }
 });
@@ -709,4 +709,84 @@ test("deep boundary deletion preserves the surviving ancestor chain", () => {
             cases++;
           }
   assert.equal(cases, 64);
+});
+test("splitting a checked task handles explicit, default and inherited attrs without losing the right block", () => {
+  for (const name of ["upstream", "vpm", "current-vpm", "app-vpm"]) {
+    const A = api(name),
+      base = schema(A);
+    const s = new A.M.Schema({
+      nodes: base.spec.nodes.update("list_item", {
+        ...base.spec.nodes.get("list_item"),
+        content: "(paragraph|heading) block*",
+        attrs: { checked: { default: false }, id: { default: null } },
+      }),
+      marks: base.spec.marks,
+    });
+    const list = (...items) => s.node("bullet_list", null, items);
+    const task = s.node(
+      "list_item",
+      { checked: true, id: "prior" },
+      s.node("heading", { level: 3 }, s.text("text")),
+    );
+    for (const nested of [true, false]) {
+      const doc = s.node(
+        "doc",
+        null,
+        nested
+          ? list(s.node("list_item", null, [s.node("paragraph"), list(task)]))
+          : list(task),
+      );
+      const offset = nested ? 7 : 3;
+      for (const [from, to] of [
+        [0, 0],
+        [2, 2],
+        [1, 3],
+        [4, 4],
+        [1, 4],
+      ])
+        for (const attrs of [undefined, {}, { checked: false, id: "next" }]) {
+          const before = A.S.EditorState.create({
+            doc,
+            selection: A.S.TextSelection.create(
+              doc,
+              offset + from,
+              offset + to,
+            ),
+          });
+          const command = A.L.splitListItem([s.nodes.list_item], attrs);
+          assert.equal(command(before), true);
+          let tr;
+          assert.equal(
+            command(before, (t) => (tr = t)),
+            true,
+          );
+          tr.doc.check();
+          const items = nested
+            ? tr.doc.firstChild.firstChild.lastChild
+            : tr.doc.firstChild;
+          assert.equal(items.childCount, 2);
+          assert.equal(items.firstChild.attrs.checked, true);
+          assert.equal(items.firstChild.textContent, "text".slice(0, from));
+          const next = items.lastChild;
+          assert.equal(next.textContent, "text".slice(to));
+          assert.equal(next.attrs.checked, attrs === undefined);
+          assert.equal(
+            next.attrs.id,
+            attrs === undefined ? "prior" : (attrs.id ?? null),
+          );
+          assert.equal(
+            next.firstChild.type.name,
+            to === 4 ? "paragraph" : "heading",
+          );
+          if (to !== 4) assert.equal(next.firstChild.attrs.level, 3);
+          assert.ok(tr.selection.empty);
+          assert.equal(tr.selection.$from.parentOffset, 0);
+          assert.equal(tr.selection.$from.node(-1), next);
+          let restored = tr.doc;
+          for (let i = tr.steps.length - 1; i >= 0; i--)
+            restored = tr.steps[i].invert(tr.docs[i]).apply(restored).doc;
+          assert.ok(restored.eq(doc));
+        }
+    }
+  }
 });
