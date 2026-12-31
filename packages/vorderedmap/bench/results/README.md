@@ -23,33 +23,37 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-11-06T09:15:48.273Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T17:32:04.897Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| construct 16 entries | 70 | 162 | 130.6% | 130.6% | 130% | 6.4% | higher time in every pair, beyond control spread |
-| update 16-entry map | 29 | 33 | 13.4% | 14.6% | 7.8% | 3.2% | unestablished at this precision |
-| lookup 128-entry map | 186 | 47 | -74.4% | -74.4% | -74.8% | 1.1% | lower time in every pair, beyond control spread |
-| append overlapping 128-entry maps | 18423 | 3539 | -81% | -81.5% | -80.2% | 0.4% | lower time in every pair, beyond control spread |
-| subtract overlapping 128-entry maps | 18280 | 3339 | -82% | -81.9% | -82.1% | 1.6% | lower time in every pair, beyond control spread |
-| ProseMirror 1.25.12 schema construction | 21314 | 21353 | 0.2% | -1.3% | 1.5% | 3.2% | unestablished at this precision |
+| construct 16 entries | 70 | 219 | 214.5% | 209.2% | 214.5% | 1% | higher time in every pair, beyond control spread |
+| update 16-entry map | 28 | 31 | 13.3% | 13.8% | 11.9% | 3.5% | higher time in every pair, beyond control spread |
+| lookup 128-entry map | 182 | 47 | -74.3% | -73.9% | -74.5% | 5.8% | lower time in every pair, beyond control spread |
+| append overlapping 128-entry maps | 18394 | 3571 | -81% | -81% | -80.5% | 4.2% | lower time in every pair, beyond control spread |
+| subtract overlapping 128-entry maps | 18527 | 3276 | -82.3% | -82% | -82.7% | 4.5% | lower time in every pair, beyond control spread |
+| ProseMirror 1.26.0 schema construction | 21807 | 21249 | -0.4% | -0.4% | -1.4% | 16.8% | unestablished at this precision |
+| import SimpleEditor node and mark records | 618 | 821 | 30.4% | 36.1% | 26.7% | 4.4% | higher time in every pair, beyond control spread |
+| compile the SimpleEditor schema shape with Model 1.26.0 | 35209 | 34290 | 0.1% | 2.3% | -4.2% | 27.9% | unestablished at this precision |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-11-06T09:16:18.388Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T17:32:44.758Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| construct 16 entries | 94 | 78 | -16.8% | -16.8% | -17.7% | 1.5% | lower time in every pair, beyond control spread |
-| update 16-entry map | 37 | 39 | 5.3% | 6.6% | 5.3% | 13.3% | unestablished at this precision |
-| lookup 128-entry map | 189 | 39 | -79.3% | -79.4% | -79.3% | 9.7% | lower time in every pair, beyond control spread |
-| append overlapping 128-entry maps | 30468 | 2998 | -90.1% | -89.9% | -90.2% | 6.3% | lower time in every pair, beyond control spread |
-| subtract overlapping 128-entry maps | 30891 | 2996 | -90.2% | -83.9% | -90.2% | 3.6% | lower time in every pair, beyond control spread |
-| ProseMirror 1.25.12 schema construction | 14470 | 14706 | 1.3% | 0.2% | 2.1% | 1.4% | unestablished at this precision |
+| construct 16 entries | 109 | 115 | 6.6% | 2.5% | 56.3% | 6.7% | unestablished at this precision |
+| update 16-entry map | 37 | 43 | 12.8% | 12.8% | 14.7% | 13.4% | unestablished at this precision |
+| lookup 128-entry map | 197 | 41 | -79% | -79.5% | -77.4% | 1% | lower time in every pair, beyond control spread |
+| append overlapping 128-entry maps | 31200 | 2700 | -91.5% | -91.5% | -91.5% | 2.2% | lower time in every pair, beyond control spread |
+| subtract overlapping 128-entry maps | 31322 | 2404 | -92.3% | -88% | -92.3% | 5.3% | lower time in every pair, beyond control spread |
+| ProseMirror 1.26.0 schema construction | 14448 | 14964 | 0.9% | 7.5% | 0.9% | 3.7% | unestablished at this precision |
+| import SimpleEditor node and mark records | 146 | 168 | 14.8% | 16.3% | 13.1% | 15% | unestablished at this precision |
+| compile the SimpleEditor schema shape with Model 1.26.0 | 27420 | 28069 | 0.7% | 0.7% | 4.5% | 2.8% | unestablished at this precision |
 
 ## Reproduce
 

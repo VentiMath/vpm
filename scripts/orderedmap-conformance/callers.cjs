@@ -2,10 +2,10 @@
 const assert = require('node:assert/strict');
 const upstream = require('orderedmap');
 const replacement = process.env.VPM_ORDEREDMAP_ENTRY ? require(process.env.VPM_ORDEREDMAP_ENTRY) : require('../../packages/vorderedmap');
-function run(Map, version) {
+function run(Map) {
   let calls = 0;
   const tracked = new Proxy(Map, {get(target, key) { return key === 'from' ? value => { calls++; return target.from(value); } : Reflect.get(target, key); }});
-  const {Schema} = require('./model.cjs')(version, tracked);
+  const {Schema} = require('./model.cjs')('prosemirror-model', tracked);
   const base = Map.from({doc: {content: 'block+'}, paragraph: {content: 'inline*', group: 'block'}, text: {group: 'inline'}});
   const nodes = base.addBefore('paragraph', 'heading', {content: 'inline*', group: 'block', attrs: {level: {default: 1}}}).append({image: {inline: true, group: 'inline', attrs: {src: {}}, atom: true}});
   const marks = Map.from({em: {}}).addToStart('strong', {}).append({link: {attrs: {href: {}}}});
@@ -19,8 +19,26 @@ function run(Map, version) {
   assert.equal(second.topNodeType.contentMatch.defaultType.name, 'paragraph');
   assert.equal(schema.nodes.heading.name, 'heading');
   assert.equal(base.get('heading'), undefined);
-  assert.equal(calls, 4);
-  return {json, nodes: Object.keys(schema.nodes), marks: Object.keys(schema.marks), defaultType: schema.topNodeType.contentMatch.defaultType.name};
+  const editor = new Schema(require('./editor-spec.cjs')());
+  const example = editor.node('doc', null, [
+    editor.node('heading', {level: 2}, editor.text('Proof')),
+    editor.node('taskList', null, [
+      editor.node('taskItem', {checked: true}, editor.node('paragraph', null, [
+        editor.text('item', [editor.mark('italic'), editor.mark('bold')]),
+        editor.node('hardBreak'),
+      ])),
+    ]),
+    editor.node('imageUpload'),
+  ]);
+  example.check();
+  assert.equal(editor.spec.nodes.size, 15);
+  assert.equal(editor.spec.marks.size, 9);
+  assert.equal(editor.topNodeType.contentMatch.defaultType.name, 'paragraph');
+  assert.equal(editor.marks.link.rank, 0);
+  assert.deepEqual(example.child(1).firstChild.firstChild.firstChild.marks.map(m => m.type.name), ['bold', 'italic']);
+  assert(editor.nodeFromJSON(example.toJSON()).eq(example));
+  assert.equal(calls, 6);
+  return {json, example: example.toJSON(), nodes: Object.keys(editor.nodes), marks: Object.keys(editor.marks)};
 }
-for (const version of ['prosemirror-model-app', 'prosemirror-model']) assert.deepEqual(run(replacement, version), run(upstream, version));
-console.log('Unchanged ProseMirror 1.25.4 and 1.25.12: schema ordering/default types, extension edits, marks, documents and JSON round-trips match upstream (8 instrumented VPM factory calls).');
+assert.deepEqual(run(replacement), run(upstream));
+console.log('Model 1.26.0 matches for schema edits, SimpleEditor order, marked task items and document round trips.');

@@ -24,6 +24,9 @@ compare("pm-entry.js", async (page) => {
   });
   if (process.env.VPM_EDITABLE === "1" && process.env.VPM_EDITING === "1")
     result.shortcuts = await require("./shortcuts.cjs")(page);
+  result.schema = await page.evaluate(require("./schema-order.cjs"));
+  assert.equal(result.schema.defaultType, "paragraph");
+  assert.deepEqual(result.schema.htmlMarks, ["bold", "italic"]);
   result.closed = await page.evaluate(() => {
     editor.destroy();
     return !document.querySelector(".ProseMirror");

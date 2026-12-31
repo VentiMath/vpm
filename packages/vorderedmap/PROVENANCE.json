@@ -3,7 +3,7 @@
     "name": "orderedmap",
     "version": "2.1.1",
     "repository": "https://code.haverbeke.berlin/marijn/orderedmap",
-    "checked": "2026-11-06",
+    "checked": "2026-12-31",
     "integrity": "sha512-TvAWxi0nDe1j/rtMcWcIj94+Ffe6n7zhow33h40SKxmsmozs6dz/e+EajymfoFcHd7sxNn8yHM8839uixMOV6g=="
   },
   "sourceSHA256": {
@@ -14,10 +14,10 @@
   "implementation": {
     "kind": "independent implementation",
     "replacementStatus": "complete for documented application scope",
-    "targetScope": "OrderedMap 2.1.1 public string-key API and ProseMirror schema callers. Private backing sequence, lazy large-map lookup index, linear bulk edits."
+    "targetScope": "OrderedMap 2.1.1 public string-key API and ProseMirror Model 1.26.0 schemas in Tiptap 3.35.3. Private backing sequence, lazy large-map lookup index, linear bulk edits."
   },
   "changes": [
-    "Copy own enumerable input properties only; inherited properties do not become schema entries.",
+    "Check key ownership while reading specs, including when a getter deletes a later entry.",
     "Preserve __proto__ as an own data property in ordinary object output.",
     "Allow explicit empty-string renaming; preserve previous maps through all edits.",
     "Build bulk subtraction and merge in one pass instead of repeated remove/copy operations.",

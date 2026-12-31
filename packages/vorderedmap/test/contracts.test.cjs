@@ -89,3 +89,23 @@ test('large-map index and private storage stay correct after every kind of edit'
   assert.equal(map.get('k127'), 127); assert.equal(map.get('k0'), 0);
   assert.throws(() => new OrderedMap([]), /OrderedMap.from/);
 });
+
+test('schema records keep their own order and never read a deleted inherited spec', () => {
+  const fallback = Object.defineProperty({}, 'image', {
+    enumerable: true,
+    get() { throw new Error('unexpected inherited image'); },
+  });
+  const source = Object.create(fallback);
+  const text = {group: 'inline'};
+  const paragraph = {group: 'block'};
+  Object.defineProperties(source, {
+    paragraph: {enumerable: true, get() { delete source.image; return paragraph; }},
+    image: {enumerable: true, configurable: true, value: {}},
+    text: {enumerable: true, value: text},
+  });
+  assert.deepEqual(entries(OrderedMap.from(source)), [['paragraph', paragraph], ['text', text]]);
+  const plain = Object.assign(Object.create(null), {paragraph, text});
+  const map = OrderedMap.from(plain);
+  plain.text = null;
+  assert.deepEqual(entries(map), [['paragraph', paragraph], ['text', text]]);
+});

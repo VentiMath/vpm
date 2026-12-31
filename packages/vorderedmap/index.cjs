@@ -13,12 +13,11 @@ class OrderedMap {
   }
   static from(value) {
     if (value instanceof OrderedMap) return value;
-    const keys = value == null ? [] : Object.keys(value);
-    const pairs = new Array(keys.length * 2);
-    for (let i = 0; i < keys.length; i++) {
-      pairs[i * 2] = keys[i];
-      pairs[i * 2 + 1] = value[keys[i]];
-    }
+    const pairs = [];
+    // A spec getter can remove a later property and expose an inherited
+    // value with that name. Check ownership just before reading each spec.
+    for (const key in value)
+      if (Object.hasOwn(value, key)) pairs.push(key, value[key]);
     return new OrderedMap(pairs, INTERNAL);
   }
   get size() { return this.#pairs.length / 2; }
