@@ -4367,6 +4367,7 @@ jobs:
       - run: node scripts/section-iterator-conformance/archives.cjs
       - run: npm --prefix scripts/autosuggest-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/autosuggest-conformance/archives.cjs
+      - run: npm --prefix scripts/tiptap-host-conformance ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix scripts/keyname-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/keyname-conformance/run.cjs
       - run: node scripts/keyname-conformance/archives.cjs
@@ -4384,7 +4385,6 @@ jobs:
       - run: node scripts/prosemirror-schema-list-conformance/archives.cjs
       - run: npm --prefix scripts/prosemirror-view-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vprosemirror-view/test/editable.test.cjs
-      - run: npm --prefix scripts/tiptap-host-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun test packages/vtiptap-core/test/editor.test.cjs
       - run: node scripts/prosemirror-view-conformance/run.cjs
       - run: node scripts/prosemirror-view-conformance/archives.cjs

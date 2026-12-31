@@ -21,5 +21,5 @@ for (const runtime of ["node", "bun"])
     console.log(r.stdout.trim() || r.stderr.trim());
   }
 console.log(
-  "Node/Bun: six contract groups, 430,080 differential cases and 138 keymap dispatches each pass.",
+  "Node/Bun: seven contract groups, 430,080 differential cases and 138 keymap dispatches each pass.",
 );

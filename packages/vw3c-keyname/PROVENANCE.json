@@ -3,7 +3,7 @@
     "name": "w3c-keyname",
     "version": "2.2.8",
     "repository": "https://code.haverbeke.berlin/marijn/w3c-keyname",
-    "checked": "2026-11-06",
+    "checked": "2026-12-31",
     "integrity": "sha512-dpojBhNsCNN7T82Tm7k26A6G9ML3NkhDsnw9n/eoxSRlVBB4CEtIQ/KTCLI2Fwf3ataSXRhYFkQi3SlnFwPvPQ=="
   },
   "sourceSHA256": {
@@ -14,11 +14,11 @@
   "implementation": {
     "kind": "independent implementation",
     "replacementStatus": "complete for documented application scope",
-    "targetScope": "KeyboardEvent.key normalization, exported legacy key-code tables, Mac/legacy modifier behavior and current/app ProseMirror keymap 1.2.3 compatibility. Tiptap native Chrome keyboard dispatch is checked; operating-system keyboard layouts and full editor adoption remain separate."
+    "targetScope": "KeyboardEvent.key normalization, exported legacy key-code tables, Mac/legacy modifier behavior and ProseMirror keymap 1.2.3 compatibility. Tiptap 3.35.3 keyboard dispatch is checked in Chrome. Physical keyboard layouts and full editor adoption remain separate."
   },
   "changes": [
     "Independent implementation with zero dependencies. Upstream runtime source is not shipped.",
-    "Reads event.key once and uses tables without Object.prototype inheritance; exported numeric entries remain mutable.",
+    "Reads event.key once and bypasses modifier getters for modern keys outside platform exceptions. Mutable fallback tables exclude inherited properties.",
     "Preserves current key values, legacy aliases, key-code fallbacks and platform modifier behavior. Historical fallback tables remain US-layout based."
   ]
 }

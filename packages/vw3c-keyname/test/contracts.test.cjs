@@ -149,3 +149,20 @@ test("the native key getter is read once without mutating the event", () => {
   assert.equal(v.keyName(event), "Escape");
   assert.equal(reads, 1);
 });
+test("shortcut lookup only reads the event fields needed for a fallback", () => {
+  for (const platform of ["Linux", "MacIntel"]) {
+    const { keyName } = load(entry, { platform, userAgent: "Chrome" });
+    const reads = [];
+    const input = (key, keyCode) => ({
+      key,
+      get shiftKey() { reads.push("shiftKey"); return true; },
+      metaKey: true,
+      get keyCode() { reads.push("keyCode"); return keyCode; },
+    });
+    assert.equal(keyName(input("z", 90)), platform === "MacIntel" ? "Z" : "z");
+    assert.deepEqual(reads, platform === "MacIntel" ? ["shiftKey", "keyCode"] : []);
+    reads.length = 0;
+    assert.equal(keyName(input("Unidentified", 13)), "Enter");
+    assert.deepEqual(reads, ["shiftKey", "keyCode"]);
+  }
+});

@@ -8,6 +8,8 @@ const local = (file) => path.resolve(__dirname, "../../packages", file);
 // transaction classes. The ESM facade imports this same CommonJS runtime.
 function aliases() {
   return {
+    "w3c-keyname": local("vw3c-keyname/index.mjs"),
+    "vw3c-keyname": local("vw3c-keyname/index.cjs"),
     "prosemirror-history": local("vprosemirror-history/index.mjs"),
     "vrope-sequence": local("vrope-sequence/index.cjs"),
     "prosemirror-state": local("vprosemirror-state/index.mjs"),
@@ -26,6 +28,7 @@ function verify(inputs) {
     "vprosemirror-state/plugin.cjs",
     "vprosemirror-state/selection.cjs",
     "vprosemirror-state/transaction.cjs",
+    "vw3c-keyname/index.cjs",
     "vprosemirror-history/index.cjs",
     "vrope-sequence/index.cjs",
     "vprosemirror-schema-list/index.cjs",
@@ -36,7 +39,7 @@ function verify(inputs) {
     assert.equal(inputs.filter((f) => f.endsWith(file)).length, 1, file);
   assert(
     !inputs.some((f) =>
-      /node_modules\/prosemirror-(commands|history|model|state|transform|schema-list)\//.test(
+      /node_modules\/(?:w3c-keyname|prosemirror-(?:commands|history|model|state|transform|schema-list))\//.test(
         f,
       ),
     ),

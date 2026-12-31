@@ -1,9 +1,9 @@
 "use strict";
 const {
   Editor,
-} = require("../prosemirror-model-conformance/node_modules/@tiptap/core");
+} = require("../tiptap-host-conformance/node_modules/@tiptap/core");
 const StarterKit =
-  require("../prosemirror-model-conformance/node_modules/@tiptap/starter-kit").default;
+  require("../tiptap-host-conformance/node_modules/@tiptap/starter-kit").default;
 const { keyName, base, shift } = require("w3c-keyname");
 module.exports = function setup(name) {
   const host = document.createElement("div");
@@ -11,7 +11,7 @@ module.exports = function setup(name) {
   document.body.append(host);
   const editor = new Editor({
     element: host,
-    extensions: [StarterKit],
+    extensions: [StarterKit.configure({ trailingNode: false })],
     content: "<p>alpha beta</p>",
   });
   let events = [];

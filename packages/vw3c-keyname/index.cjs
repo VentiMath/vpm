@@ -74,15 +74,18 @@ const legacyShift =
   /MSIE \d|Trident\/(?:[7-9]|\d{2,})\..*rv:(\d+)/.test(environment.userAgent);
 function keyName(event) {
   let key = event.key;
-  let fallback = !key || key === "Unidentified";
-  if (event.shiftKey && !fallback) {
-    if (legacyShift && key.length === 1) fallback = true;
-    else if (commandShift && event.metaKey && !event.ctrlKey && !event.altKey)
-      fallback = true;
+  // In the editor each plugin can inspect the same native event. Most
+  // modern keys need no modifier or legacy-code reads at all.
+  if (!key || key === "Unidentified") {
+    key = (event.shiftKey ? shift : base)[event.keyCode] || "Unidentified";
+  } else if (
+    (commandShift || legacyShift) &&
+    event.shiftKey &&
+    ((legacyShift && key.length === 1) ||
+      (commandShift && event.metaKey && !event.ctrlKey && !event.altKey))
+  ) {
+    key = shift[event.keyCode] || key;
   }
-  if (fallback)
-    key =
-      (event.shiftKey ? shift : base)[event.keyCode] || key || "Unidentified";
   switch (key) {
     case "Esc":
       return "Escape";

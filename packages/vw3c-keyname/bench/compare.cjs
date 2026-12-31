@@ -117,6 +117,18 @@ const cases = [
     validate: (x) => assert.equal(x, "Unidentified"),
   },
   {
+    name: "editor undo, task indentation and paragraph keys",
+    make: (file) =>
+      rotate(file, [
+        { key: "z", keyCode: 90, ctrlKey: true },
+        { key: "Z", keyCode: 90, shiftKey: true, ctrlKey: true },
+        { key: "Tab", keyCode: 9, shiftKey: true },
+        { key: "Enter", keyCode: 13, shiftKey: true },
+        { key: "Enter", keyCode: 13 },
+      ]),
+    validate: (key) => assert.ok(["z", "Z", "Tab", "Enter"].includes(key)),
+  },
+  {
     name: "ProseMirror keymap shortcut dispatch",
     make(file) {
       const { keymap } = load(path.join(file, "index.cjs"), {

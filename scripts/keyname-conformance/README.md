@@ -7,12 +7,12 @@ runtime into VPM. Package provenance records the upstream source hashes.
 
 ```sh
 npm --prefix scripts/keyname-conformance ci --ignore-scripts --no-audit --no-fund
-npm --prefix scripts/prosemirror-model-conformance ci --ignore-scripts --no-audit --no-fund
+npm --prefix scripts/tiptap-host-conformance ci --ignore-scripts --no-audit --no-fund
 node scripts/keyname-conformance/run.cjs
 node scripts/keyname-conformance/archives.cjs
 ```
 
-Node 24 and Bun 1.4.4 each run six groups with 430,080 platform/key/code/modifier
+Node 24 and Bun 1.5.0 each run seven groups with 430,080 platform/key/code/modifier
 comparisons, mutable table parity, composition/international keys, missing and
 unknown codes, Mac exclusions, prototype-name inputs and getter-read behavior.
 The 138 real keymap plugin cases cover six platform environments, modifier
@@ -23,10 +23,10 @@ Archive checks verify exact packed bytes and exclude tests, benchmarks and fixtu
 dependencies. Fresh and frozen npm/Bun consumers run the contracts and keymap
 callers, verify CJS/ESM identity and compile public declarations under TS7 NodeNext
 and Bundler modes. Chrome builds the installed package into the same real Tiptap
-2.11.7 control editor with only key-name resolution changed: twelve native event
-cases and trusted Enter/Backspace/Mod-b dispatches must agree. Keymaps, editor view,
-IME and physical operating-system keyboard layouts are separate implementation
-and application-acceptance work.
+3.35.3 control editor with only key-name resolution changed: twelve native event
+cases and trusted Enter/Backspace/Mod-b dispatches must agree. The [editable host](../tiptap-host-conformance) also checks that the
+VPM editor resolves a single set of key tables. Physical keyboard layouts and
+IME acceptance require device testing.
 
 [Measurements](../../packages/vw3c-keyname/bench/results/README.md) use isolated
 processes and retain raw samples, source hashes and inconclusive comparisons.
