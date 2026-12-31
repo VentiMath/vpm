@@ -7,6 +7,15 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## December 31 integrated editor trial
+
+The [r2 editor archives](INSTALLATION.md#tiptap-editor-hosts) passed all 19 editor tests
+and typechecking in an isolated copy of VentiMath at `50252a12`. The
+[trial](../scripts/release-verification/2026-12-31-vtiptap-react-r2.json)
+replaced 13 upstream records with 12 VPM records. The lockfile went from 777
+to 776 entries, with one shared editor model and no ProseMirror tables.
+Adoption on main remains a separate step.
+
 ## December 30 Tiptap host trial
 
 A clean copy of `bfcaf1c0` combined [the React and PM hosts](INSTALLATION.md#tiptap-editor-hosts)

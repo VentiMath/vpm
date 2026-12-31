@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 30, 2026 the workspace has **554 package folders**. GitHub has
-**44 release families** with 91 published revisions and archives for **195 distinct
-package folders**. The other 359 folders have no published archive. Each family
+As of December 31, 2026 the workspace has **554 package folders**. GitHub has
+**44 release families** with 92 published revisions and archives for **207 distinct
+package folders**. The other 347 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -11,7 +11,7 @@ The [Tiptap 3.35.3 release](INSTALLATION.md#tiptap-extensions) includes
 covers both package managers and the combined editor. The separate
 [StarterKit release](INSTALLATION.md#tiptap-starterkit) now supplies nine archives, including
 the kit and its six remaining replacements for shared Tiptap packages. The [editor hosts](INSTALLATION.md#tiptap-editor-hosts)
-supply the React and PM adapters with both cursor plugins. Core stays shared.
+supply the integrated React, Core and PM stack in 16 archives.
 Use the [List override](INSTALLATION.md#tiptap-list-correction) with the kit for
 ordered list import and paste.
 
@@ -253,8 +253,8 @@ entries blurred those boundaries.
 | `vtiptap-extension-document` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor root structure, nested blocks, empty documents and silent replacement. |
 | `vtiptap-extension-text` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor inline text, Unicode, formatting boundaries, escaping and code whitespace. |
 | `vtiptap-extension-list` | [Published 3.35.3 correction](INSTALLATION.md#tiptap-list-correction). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor toolbar, numbered and bulleted lists, nested items and keyboard boundaries, alongside separate task extensions. |
-| `vtiptap-pm` | [Published 3.35.3](INSTALLATION.md#tiptap-editor-hosts). Shared ProseMirror modules and VPM cursor plugins for Tiptap. | [Checks](../scripts/tiptap-host-conformance). Bind core and all extensions to one PM host. Keep the editable ProseMirror view. |
-| `vtiptap-react` | [Published 3.35.3](INSTALLATION.md#tiptap-editor-hosts). React editor lifecycle, toolbar context and upload node views for SimpleEditor. | [Checks](../scripts/tiptap-host-conformance). Requires the shared core. Covers deferred rendering and atomic uploads. |
+| `vtiptap-pm` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-editor-hosts). Shared ProseMirror modules and VPM cursor plugins for Tiptap. | [Checks](../scripts/tiptap-host-conformance). Bind core and all extensions to one PM host. Keep the editable ProseMirror view. |
+| `vtiptap-react` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-editor-hosts). React editor lifecycle, toolbar context and upload node views for SimpleEditor. | [Checks](../scripts/tiptap-host-conformance). Requires the shared core. Covers deferred rendering and atomic uploads. |
 | `vtiptap-extensions` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor undo, redo, drop and gap cursors and opt-out for the custom trailing paragraph. |
 | `vtiptap-starter-kit` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | All sixteen direct kit dependencies are VPM packages. Core and PM are host peers. |
 | `vtiptap-extension-horizontal-rule` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | Keeps surrounding text when inserting a divider. Places the cursor in the following block and reuses an existing heading or paragraph. |
@@ -388,10 +388,10 @@ entries blurred those boundaries.
 | `vuuid` | UUID 9 backend contract implemented; not a general replacement for the app's UUID 11 browser dependency. | Verify the current browser caller and remove Node-only crypto assumptions or use the caller's native UUID facility. Do not repin it globally just because v4 exists. |
 | `vprosemirror-dropcursor` | [Published 1.8.4](INSTALLATION.md#tiptap-editor-hosts). Drag feedback and valid drop positions in the Tiptap editor on the shared PM host. | Pinned by vtiptap-pm. Use the same PM archive for the Core peer. |
 | `vprosemirror-gapcursor` | [Published 1.4.1](INSTALLATION.md#tiptap-editor-hosts). Keyboard and pointer selections between non-text blocks in Tiptap on the shared PM host. | Pinned by vtiptap-pm. Use the same PM archive for the Core peer. |
-| `vprosemirror-model` 1.26.0 and `vprosemirror-transform` 1.14.0 | Unreleased. SimpleEditor, nested lists, history and horizontal rules tested against Tiptap 3.35.3. | Resolve both model names to one module in Bun and the browser. Verify that identity again in the release bundle. |
-| `vprosemirror-state`, `-schema-list`, `-commands`, `-history`, `-keymap` and helpers | Documented model/editing units implemented, unreleased; whole editor acceptance still pending. | Preserve the requested feature-complete editor gate. Do not sell these as a complete editor cutover. Some can technically ship separately, but they do not complete View/input behavior. |
-| `vtiptap-core` | SimpleEditor candidate tested with the published VPM extensions, React and PM adapters, and the new editable view. | Unreleased. Keep one core and PM host throughout the application and verify the complete release graph before adoption. |
-| `vprosemirror-view` | Editable candidate for SimpleEditor, tested with the existing core and vtiptap-core. | Unreleased. Check real IMEs, mobile, drag moves and broader browser selection before cutover. |
+| `vprosemirror-model` 1.26.0 and `vprosemirror-transform` 1.14.0 | [Published with editor r2](INSTALLATION.md#tiptap-editor-hosts). Shared nodes, steps and selections. | Use one model instance across the kit and extensions. |
+| `vprosemirror-state`, `-schema-list`, `-commands`, `-history`, `-keymap`, `vorderedmap`, `vrope-sequence` and `vw3c-keyname` | [Published with editor r2](INSTALLATION.md#tiptap-editor-hosts). | [Verified](../scripts/release-verification/2026-12-31-vtiptap-react-r2.json) nested lists, shortcuts, selection and history. |
+| `vtiptap-core` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-editor-hosts). | Bind the original peer names to the shared Core and PM archives. The integrated host omits tables. |
+| `vprosemirror-view` | [Published with editor r2](INSTALLATION.md#tiptap-editor-hosts). Editable SimpleEditor view. | Real IMEs, mobile keyboards, drag moves and broader browser selection still need verification. |
 | `vredux` | Store APIs implemented and tested; unreleased. | No present need to add it for the app's VPM drag-and-drop: `vhello-pangea-dnd` has no Redux runtime dependency. A new actual caller would justify a release. |
 | `vtanstack-react-virtual` / `vtanstack-virtual-core` | Finished for documented single-lane table virtualization scope; unreleased. | A paired release and app caller acceptance when virtualization is enabled. Current flat table callers do not explicitly enable it; installing another package alone creates no feature. Masonry/end-anchored feeds and iOS momentum are excluded. |
 | `vobject-hash`, `vordered-map`, `vfunctional-red-black-tree` | Not needed by the current owned caller graph; retained comparison/legacy code, not completed independent replacements. | Their callers eliminated them. Do not publish or rebuild them merely to increase a count. |

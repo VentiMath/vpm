@@ -61,24 +61,15 @@ and [editor probes](../scripts/release-verification/2026-12-30-vtiptap-starter-l
 
 ## Tiptap editor hosts
 
-[vtiptap-react 3.35.3](https://github.com/VentiMath/vpm/releases/tag/vtiptap-react-3.35.3)
-includes the React adapter, `vtiptap-pm`, `vprosemirror-dropcursor` and
-`vprosemirror-gapcursor`. Check the [SHA-256 sums](https://github.com/VentiMath/vpm/releases/download/vtiptap-react-3.35.3/SHA256SUMS)
-and use [StarterKit r2](#tiptap-starterkit) with the same registrations.
+The [integrated editor release](https://github.com/VentiMath/vpm/releases/tag/vtiptap-react-3.35.3-r2)
+contains the React host, Core, PM and their shared editing dependencies.
+See the [verification record](../scripts/release-verification/2026-12-31-vtiptap-react-r2.json).
 
-1. For Bun, remove direct `@tiptap/react` and `@tiptap/pm` dependencies. Merge both
-   sections of [consumer-package.json](https://github.com/VentiMath/vpm/releases/download/vtiptap-react-3.35.3/consumer-package.json).
-   Core stays at 3.35.3. React and React DOM are shared 19.3 peers.
-2. The `@tiptap/pm` override must match the `vtiptap-pm` URL exactly. With
-   npm, bind that peer name directly to the same URL. This keeps cursor
-   selections and editor state in one registry. PM pins both cursor URLs.
-3. Switch imports and type augmentations to `vtiptap-react` and `vtiptap-pm/*`.
-   Regenerate the lock and check the editor in a clean frozen install.
+For Bun 1.5.0, merge the dependencies and overrides from [consumer-package.json](https://github.com/VentiMath/vpm/releases/download/vtiptap-react-3.35.3-r2/consumer-package.json). Remove the direct upstream Core dependency. Keep the existing VPM StarterKit r2, extension list correction, extension registrations and React host. The two original peer names resolve to the VPM archives. Use the identical PM URL for both names. No per-module aliases are needed.
 
-The [verified scope](../scripts/release-verification/2026-12-30-vtiptap-react.json)
-covers deferred mounting, selection updates and atomic upload controls.
-Nine upstream ProseMirror packages supply the editable engine. The adapter
-does not include bubble or floating menus. PM omits changeset and inputrules.
+For npm, bind the two peer names directly to the same URLs listed in the overrides. Verify downloads against [SHA256SUMS](https://github.com/VentiMath/vpm/releases/download/vtiptap-react-3.35.3-r2/SHA256SUMS).
+
+The release checks cover saved document loads, nested tasks and lists, shortcuts, selections, undo and redo, React uploads and teardown. The integrated PM host omits the tables subpath. Retain a table-capable host for editors with table extensions. Real mobile keyboards, platform IMEs, collaborative editing and internal drag moves remain outside the verified scope.
 
 ## Astryx design tools
 
