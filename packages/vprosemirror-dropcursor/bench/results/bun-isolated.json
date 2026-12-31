@@ -1,0 +1,1002 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-31T00:14:04.701Z",
+  "runtime": {
+    "node": "26.12.1",
+    "bun": "1.5.0",
+    "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.4",
+    "mimalloc": "3.6.0",
+    "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+    "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "1.3.2.1-motley",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "1.34.9",
+    "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+    "zstd": "1.5.7",
+    "v8": "14.6.202.34-node.40",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.1.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/tiptap-marks-conformance/current/package-lock.json": "8dc094617d6d586217c9facae32e4b3e505109bea751d3cf76ec951dd82f0a59",
+    "../../scripts/tiptap-marks-conformance/cursor-host.cjs": "5507d2fa359b410d3474629f7ffa2164a22eae2ac25f4a73581d599fabc18727",
+    "PROVENANCE.json": "a40eb8cf7187675814757535cd50321ef4d717ba52389103cf58f2d07e1b0efd",
+    "bench/compare.cjs": "47f113b089877cfcb9d4a054014583e5466b665f3b75fccf12f9f231dc042731",
+    "dropcursor.cjs": "292cd4e6a144af98c9cd713c89711329c5d37694209250575579def9cd5832e4",
+    "index.cjs": "51a0ad9f733d485c7b4454d5208a20563dc57394e399d0b5f8cbf430cda2ab7f",
+    "package.json": "65d918c3097cf6afc18e4eef24ed327bd1d94ceacd7d7474ad85b296f2e5d196"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 27179,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create the drop plugin",
+            "iterations": 134898,
+            "samples": [
+              54.002216489495865,
+              53.94507702115676,
+              50.70868359797767,
+              57.99783540156264,
+              54.07851117140362,
+              50.8186407507895,
+              51.42650743524734,
+              53.05582736586167,
+              52.1100461089123,
+              50.55517502112712,
+              52.27591958368505,
+              49.23379887025766
+            ]
+          },
+          {
+            "case": "Attach and remove drag handlers",
+            "iterations": 77342,
+            "samples": [
+              186.66119314214737,
+              193.69272840112777,
+              200.02660908691277,
+              174.1437382017544,
+              184.441079878979,
+              178.8226319464202,
+              180.9447001629133,
+              187.2424814460437,
+              191.8082413177834,
+              176.22324222285434,
+              186.1671795402242,
+              188.13407980140127
+            ]
+          }
+        ],
+        "checksum": 33408
+      },
+      "vpm": {
+        "pid": 27209,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create the drop plugin",
+            "iterations": 134898,
+            "samples": [
+              53.20408753280248,
+              55.096880606087524,
+              51.92194102210558,
+              51.42187430503054,
+              53.96793132589074,
+              53.205629438538566,
+              57.02147548518137,
+              51.67978769144067,
+              51.73260537591382,
+              53.9673160461978,
+              54.657348515174604,
+              53.37984254770261
+            ]
+          },
+          {
+            "case": "Attach and remove drag handlers",
+            "iterations": 77342,
+            "samples": [
+              194.93774404592628,
+              181.06376871557475,
+              186.13538568953447,
+              188.9222544025239,
+              183.9244265728846,
+              178.41266065010018,
+              181.62134415970647,
+              198.0219802953106,
+              182.5630575883732,
+              192.71062294742842,
+              189.19755113651084,
+              191.3761733598823
+            ]
+          }
+        ],
+        "checksum": 4160
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 27210,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create the drop plugin",
+            "iterations": 230755,
+            "samples": [
+              57.31710688825804,
+              59.091711988905956,
+              55.65191653485301,
+              57.51933869255295,
+              57.63490281900706,
+              55.085662282507236,
+              58.90934107603316,
+              54.17343936209396,
+              55.71529977681956,
+              58.97922038525717,
+              55.39678013477511,
+              57.06846222183704
+            ]
+          },
+          {
+            "case": "Attach and remove drag handlers",
+            "iterations": 69015,
+            "samples": [
+              191.49702238643832,
+              180.9105411866987,
+              189.2933854959081,
+              182.08301093965093,
+              183.23975947257867,
+              176.7061508367748,
+              176.17244077374502,
+              183.23009490690424,
+              182.06368180830205,
+              188.78866912989997,
+              182.51829312468294,
+              177.15532855176522
+            ]
+          }
+        ],
+        "checksum": 27776
+      },
+      "upstream": {
+        "pid": 27221,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create the drop plugin",
+            "iterations": 230755,
+            "samples": [
+              53.63517150224267,
+              53.68554527529194,
+              50.478862863209855,
+              50.16648393317587,
+              50.72299191783498,
+              49.66432363329065,
+              50.718294294814925,
+              50.762531689454164,
+              53.59255487421735,
+              48.83642824640853,
+              53.232146649043436,
+              50.939125912764624
+            ]
+          },
+          {
+            "case": "Attach and remove drag handlers",
+            "iterations": 69015,
+            "samples": [
+              193.38488734333094,
+              197.58808954575204,
+              180.36780410055778,
+              197.01937260015995,
+              179.39820328914013,
+              175.67498369919514,
+              195.6621748895176,
+              183.27598348185114,
+              182.38788669129866,
+              187.34514236035625,
+              181.34946026226245,
+              191.8314859088616
+            ]
+          }
+        ],
+        "checksum": 3712
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 27222,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create the drop plugin",
+            "iterations": 279538,
+            "samples": [
+              62.754734597800606,
+              67.06512173657967,
+              62.99560703732589,
+              56.44089533444471,
+              57.06066795927567,
+              107.66201732859233,
+              151.13433951734652,
+              316.4763502636492,
+              129.25911325115013,
+              57.47384970916277,
+              218.0860312372559,
+              91.19541171504399
+            ]
+          },
+          {
+            "case": "Attach and remove drag handlers",
+            "iterations": 74244,
+            "samples": [
+              285.2239507569646,
+              238.77293788050153,
+              449.0996982921188,
+              269.3926916653189,
+              240.84269435914007,
+              217.69379343785377,
+              216.61627875653366,
+              220.3982813426,
+              209.42657992565086,
+              229.45400301707696,
+              242.63240127148183,
+              235.82938688648085
+            ]
+          }
+        ],
+        "checksum": 20096
+      },
+      "vpm": {
+        "pid": 27240,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create the drop plugin",
+            "iterations": 279538,
+            "samples": [
+              58.26637881075202,
+              56.081073056257246,
+              57.481154619407796,
+              56.572512502772426,
+              58.50814558306925,
+              56.004013765570214,
+              55.79682905365277,
+              56.923237627800226,
+              55.05557383969248,
+              53.34650387424965,
+              59.19126558822049,
+              58.735306112227995
+            ]
+          },
+          {
+            "case": "Attach and remove drag handlers",
+            "iterations": 74244,
+            "samples": [
+              175.8666154840799,
+              183.513145843436,
+              183.9003825224935,
+              188.460239211249,
+              176.22917676849374,
+              200.01504498680035,
+              194.7884677549696,
+              184.87015785787418,
+              195.17513873174957,
+              193.8770540380374,
+              194.11669629869127,
+              177.7831609288296
+            ]
+          }
+        ],
+        "checksum": 3328
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 27242,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create the drop plugin",
+            "iterations": 209294,
+            "samples": [
+              55.573141131613895,
+              56.67744894741363,
+              65.00783586724909,
+              68.37789425401587,
+              60.91351400422368,
+              59.824142115875176,
+              56.88748363546012,
+              66.75855972937597,
+              64.58916643573154,
+              59.95214865213546,
+              68.10296042887032,
+              56.347372595487606
+            ]
+          },
+          {
+            "case": "Attach and remove drag handlers",
+            "iterations": 81440,
+            "samples": [
+              183.30928290766244,
+              180.2625613948914,
+              188.0049729862469,
+              179.45471512770237,
+              206.49506385068761,
+              185.9160117878188,
+              196.49690569744578,
+              188.83023084479365,
+              181.43111493123791,
+              187.6181851669942,
+              176.34710216110048,
+              192.52466846758367
+            ]
+          }
+        ],
+        "checksum": 28352
+      },
+      "upstream": {
+        "pid": 27243,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create the drop plugin",
+            "iterations": 209294,
+            "samples": [
+              50.25008839240496,
+              51.81347769166826,
+              57.25100576222922,
+              55.48972736915532,
+              51.485589649010436,
+              54.95379705103835,
+              56.151872485594446,
+              53.50587212246895,
+              53.723671008246676,
+              52.597857559222966,
+              51.1174902290557,
+              60.470959511500524
+            ]
+          },
+          {
+            "case": "Attach and remove drag handlers",
+            "iterations": 81440,
+            "samples": [
+              186.2767067779965,
+              191.52955550098218,
+              182.2579076620822,
+              187.68009577603019,
+              182.87030943025567,
+              188.98627210216074,
+              177.88657907662065,
+              187.24265717092237,
+              180.9225564833005,
+              188.53910854616825,
+              183.98053781925373,
+              185.33788064833047
+            ]
+          }
+        ],
+        "checksum": 3648
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 27244,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create the drop plugin",
+            "iterations": 264817,
+            "samples": [
+              50.77547136324335,
+              51.94703512236756,
+              49.64607634706227,
+              52.51267856670833,
+              49.008530419119445,
+              54.40140549889181,
+              50.75265560745735,
+              52.38948028261027,
+              49.92094918377601,
+              51.27267131641853,
+              54.933376633675216,
+              50.838091965395115
+            ]
+          },
+          {
+            "case": "Attach and remove drag handlers",
+            "iterations": 78940,
+            "samples": [
+              186.58263237902216,
+              193.63177096529043,
+              185.27837598175768,
+              191.68408918165798,
+              187.36487205472474,
+              184.0701798834553,
+              198.20381302254876,
+              186.61694958196085,
+              201.3559918925765,
+              192.14118317709708,
+              198.43393716746976,
+              196.30205219153783
+            ]
+          }
+        ],
+        "checksum": 32128
+      },
+      "vpm": {
+        "pid": 27245,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create the drop plugin",
+            "iterations": 264817,
+            "samples": [
+              52.04395865824327,
+              51.06057768194635,
+              52.70495096613898,
+              51.795201969662074,
+              56.57161360486683,
+              52.37122994369691,
+              48.744038335907476,
+              54.09820744136513,
+              48.77676659731065,
+              51.2142951547672,
+              49.92976281734191,
+              51.480675334287355
+            ]
+          },
+          {
+            "case": "Attach and remove drag handlers",
+            "iterations": 78940,
+            "samples": [
+              179.3382062325821,
+              196.68840891816663,
+              183.94403344312107,
+              185.70856346592407,
+              177.61167975677594,
+              190.42838864960743,
+              186.61535343298667,
+              184.83921966050087,
+              189.10300228021228,
+              189.03069419812425,
+              179.12180136812864,
+              173.99395743602776
+            ]
+          }
+        ],
+        "checksum": 3456
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 27246,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create the drop plugin",
+            "iterations": 248049,
+            "samples": [
+              52.80996093513781,
+              54.492257578139814,
+              51.50275953541434,
+              53.80220440316241,
+              48.64815016387881,
+              55.685231546992874,
+              50.767017806965626,
+              51.185620583029824,
+              50.96304762365513,
+              53.0296796197525,
+              55.06657152417457,
+              53.0162387270259
+            ]
+          },
+          {
+            "case": "Attach and remove drag handlers",
+            "iterations": 21850,
+            "samples": [
+              180.72082379862783,
+              206.18421052631152,
+              172.2330434782651,
+              191.7791762013738,
+              181.84018306636153,
+              219.7292448512561,
+              180.44050343249523,
+              180.0381693363866,
+              188.87684210526572,
+              217.23491990847143,
+              197.91382151029927,
+              197.87377574371115
+            ]
+          }
+        ],
+        "checksum": 26880
+      },
+      "upstream": {
+        "pid": 27247,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Create the drop plugin",
+            "iterations": 248049,
+            "samples": [
+              66.44167886183781,
+              55.28427044656503,
+              60.67013775504015,
+              53.403593644804104,
+              60.81224274236129,
+              57.33208358026028,
+              51.90590568798901,
+              54.12455200383776,
+              51.812178238976834,
+              51.307402972799885,
+              50.97799628299244,
+              50.25905768618289
+            ]
+          },
+          {
+            "case": "Attach and remove drag handlers",
+            "iterations": 21850,
+            "samples": [
+              418.5087871853536,
+              207.9424256292907,
+              206.58654462242538,
+              238.48778032036634,
+              250.6006864988575,
+              224.9370709382123,
+              205.7208237986272,
+              258.7719450800877,
+              211.5980320366141,
+              217.6544622425645,
+              225.41762013729598,
+              281.01258581235754
+            ]
+          }
+        ],
+        "checksum": 4864
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Create the drop plugin",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 52.192982846298676,
+          "vpmNs": 53.29273599312059,
+          "changePct": 2.107090047067306
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 50.74276180364457,
+          "vpmNs": 57.19278455504754,
+          "changePct": 12.711217368030026
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 79.13026672581182,
+          "vpmNs": 56.74787506528632,
+          "changePct": -28.28550008314896
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 53.61477156535781,
+          "vpmNs": 60.432831328179574,
+          "changePct": 12.716756154617514
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 51.05538164090682,
+          "vpmNs": 51.637938651974714,
+          "changePct": 1.1410295885461164
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 53.764072824320934,
+          "vpmNs": 52.91309983108185,
+          "changePct": -1.5827911624547442
+        }
+      ]
+    },
+    {
+      "case": "Attach and remove drag handlers",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 186.41418634118577,
+          "vpmNs": 187.52882004602918,
+          "changePct": 0.5979339484406765
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 185.3105629211037,
+          "vpmNs": 182.30065203216694,
+          "changePct": -1.6242521966857493
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 237.3011623834912,
+          "vpmNs": 186.66519853456157,
+          "changePct": -21.33827046624376
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 185.8072937131635,
+          "vpmNs": 186.7670984774065,
+          "changePct": 0.516559250749693
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 191.91263617937753,
+          "vpmNs": 185.2738915632125,
+          "changePct": -3.4592535167720317
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 225.17734553775415,
+          "vpmNs": 190.32800915331975,
+          "changePct": -15.47639541678113
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Create the drop plugin",
+      "upstream_ns": 53,
+      "vpm_ns": 57,
+      "change_pct": 7.4,
+      "upstream_first_pct": -13.1,
+      "vpm_first_pct": 12.7,
+      "process_range_pct": "2.1, 12.7, -28.3, 12.7",
+      "control_max_abs_pct": 1.6,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "Attach and remove drag handlers",
+      "upstream_ns": 186,
+      "vpm_ns": 187,
+      "change_pct": -0.6,
+      "upstream_first_pct": -10.4,
+      "vpm_first_pct": -0.6,
+      "process_range_pct": "0.6, -1.6, -21.3, 0.5",
+      "control_max_abs_pct": 15.5,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}

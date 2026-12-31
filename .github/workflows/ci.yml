@@ -541,6 +541,10 @@ jobs:
           node --test packages/vtiptap-extension-list/test/*.test.cjs
           node scripts/tiptap-marks-conformance/list-contract.cjs
           node scripts/tiptap-marks-conformance/list-browser.cjs
+          node --test packages/vprosemirror-dropcursor/test/*.test.cjs
+          node scripts/tiptap-marks-conformance/dropcursor-contract.cjs
+          node scripts/tiptap-marks-conformance/dropcursor-browser.cjs
+          node scripts/tiptap-marks-conformance/archives.cjs dropcursor
           node --test packages/vtiptap-extensions/test/*.test.cjs
           node scripts/tiptap-marks-conformance/extensions-contract.cjs
           node scripts/tiptap-marks-conformance/extensions-browser.cjs
@@ -3168,6 +3172,8 @@ jobs:
           bun scripts/tiptap-marks-conformance/text-contract.cjs
           bun test packages/vtiptap-extension-list/test/*.test.cjs
           bun scripts/tiptap-marks-conformance/list-contract.cjs
+          bun test packages/vprosemirror-dropcursor/test/*.test.cjs
+          bun scripts/tiptap-marks-conformance/dropcursor-contract.cjs
           bun test packages/vtiptap-extensions/test/*.test.cjs
           bun scripts/tiptap-marks-conformance/extensions-contract.cjs
           bun test packages/vtiptap-starter-kit/test/*.test.cjs

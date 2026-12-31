@@ -2222,6 +2222,16 @@
         "vprosemirror-transform": "1.12.5",
       },
     },
+    "packages/vprosemirror-dropcursor": {
+      "name": "vprosemirror-dropcursor",
+      "version": "1.8.4",
+      "devDependencies": {
+        "@tiptap/pm": "3.35.3",
+      },
+      "peerDependencies": {
+        "@tiptap/pm": "^3.35.3",
+      },
+    },
     "packages/vprosemirror-history": {
       "name": "vprosemirror-history",
       "version": "1.5.1",
@@ -4587,6 +4597,8 @@
     "vprop-types": ["vprop-types@workspace:packages/vprop-types"],
 
     "vprosemirror-commands": ["vprosemirror-commands@workspace:packages/vprosemirror-commands"],
+
+    "vprosemirror-dropcursor": ["vprosemirror-dropcursor@workspace:packages/vprosemirror-dropcursor"],
 
     "vprosemirror-history": ["vprosemirror-history@workspace:packages/vprosemirror-history"],
 

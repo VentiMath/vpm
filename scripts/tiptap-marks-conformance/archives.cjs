@@ -4,7 +4,12 @@ const fs = require("node:fs"),
   path = require("node:path");
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
-const { pkg, source, pinned } = require("./host.cjs");
+const marks = require("./host.cjs"),
+  cursors = require("./cursor-host.cjs");
+const { pinned } = marks;
+const isCursor = (name) => name === "dropcursor";
+const pkg = (name) => (isCursor(name) ? cursors : marks).pkg(name);
+const source = (name) => (isCursor(name) ? cursors : marks).source(name);
 const work = fs.realpathSync(
   fs.mkdtempSync(path.join(os.tmpdir(), "vpm-mark-pack-")),
 );
@@ -12,13 +17,14 @@ const names = process.argv.slice(2);
 assert.ok(
   names.length &&
     names.every((n) =>
-      /^(?:(?:sub|super)script|underline|highlight|text-align|link|typography|image|task-item|task-list|bold|italic|strike|code|code-block|blockquote|heading|horizontal-rule|paragraph|hard-break|document|list|extensions|text)$/.test(
+      /^(?:(?:sub|super)script|underline|highlight|text-align|link|typography|image|task-item|task-list|bold|italic|strike|code|code-block|blockquote|heading|horizontal-rule|paragraph|hard-break|document|list|extensions|dropcursor|text)$/.test(
         n,
       ),
     ),
 );
 const tiers = names.some((n) =>
   [
+    "dropcursor",
     "code-block",
     "blockquote",
     "heading",
@@ -66,16 +72,18 @@ try {
     );
     assert.deepEqual(
       Object.keys(meta.peerDependencies),
-      [
-        "extensions",
-        "list",
-        "task-item",
-        "link",
-        "code-block",
-        "horizontal-rule",
-      ].includes(name)
-        ? ["@tiptap/core", "@tiptap/pm"]
-        : ["@tiptap/core"],
+      isCursor(name)
+        ? ["@tiptap/pm"]
+        : [
+              "extensions",
+              "list",
+              "task-item",
+              "link",
+              "code-block",
+              "horizontal-rule",
+            ].includes(name)
+          ? ["@tiptap/core", "@tiptap/pm"]
+          : ["@tiptap/core"],
     );
     assert.deepEqual(meta.dependencies || {}, {});
     packages[pkg(name)] = "file:../" + archive.filename;
@@ -103,7 +111,8 @@ try {
           ...(!npm
             ? {
                 "@tiptap/core": "link:../editor/core",
-                ...(names.includes("extensions") ||
+                ...(names.some(isCursor) ||
+                names.includes("extensions") ||
                 names.includes("list") ||
                 names.includes("link") ||
                 names.includes("task-item") ||
