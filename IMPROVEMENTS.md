@@ -781,12 +781,9 @@ version-scoped integration aliases remain limited to their tested baselines.
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
 recorded by the tests. All 404 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **553 packages**, including fourteen declaration-only packages and
-packages with browser types `vtiptap-react`, `vtiptap-pm`, `vreact-google-maps-api`, `vgooglemaps-js-api-loader`, `vprosemirror-gapcursor`, `vprosemirror-dropcursor`, `vtiptap-extensions`, `vtiptap-extension-list`, `vtiptap-extension-text`, `vtiptap-extension-document`, `vtiptap-extension-hard-break`, `vtiptap-extension-paragraph`, `vtiptap-starter-kit`, `vtiptap-extension-horizontal-rule`, `vtiptap-extension-heading`, `vtiptap-extension-blockquote`, `vtiptap-extension-code-block`, `vtiptap-extension-code`, `vtiptap-extension-strike`, `vtiptap-extension-italic`, `vtiptap-extension-bold`, `vtiptap-extension-task-list`, `vtiptap-extension-task-item`, `vtiptap-extension-image`, `vtiptap-extension-typography`, `vtiptap-extension-link`, `vtiptap-extension-text-align`, `vtiptap-extension-highlight`, `vtiptap-extension-underline`, `vtiptap-extension-superscript`, `vtiptap-extension-subscript`, `vjsdom`, `vtesting-library-react`, `vtesting-library-dom`, `vdom-accessibility-api`, `vlucide-react`, `vmui-icons-material`, `vmui-x-date-pickers`, `vmui-lab`, `vmobile-detect`, `vcss-box-model`, `vuse-sync-external-store`, `vfullcalendar-react`, `vtanstack-react-query`,
-`vemotion-sheet`, `vemotion-utils`, `vemotion-serialize`,
-`vemotion-use-insertion-effect-with-fallbacks`, `vemotion-cache`,
-`vemotion-react`, `vemotion-styled`, `vfloating-ui-utils`, `vfloating-ui-core`, `vfloating-ui-dom`, `vfloating-ui-react-dom`, `vfloating-ui-react`, `vtabbable`, `vuse-callback-ref`, `vuse-sidecar`, `vget-nonce`, `vreact-style-singleton`, `vreact-remove-scroll-bar`, `vreact-remove-scroll` and `varia-hidden`, whose declarations are checked with DOM
-(and React where needed) types in their fixtures.
+compiler in NodeNext and bundler resolution modes. The catalog covers **554 packages**.
+Of these, 14 contain declarations only and 136 use browser types. Browser
+fixtures check declarations with DOM and, where needed, React types.
 
 All runtime packages declare Node.js 24+; CI and performance work target Node.js
 24 and Bun. Earlier Node versions are outside the current support contract. Packages
