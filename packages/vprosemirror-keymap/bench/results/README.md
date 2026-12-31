@@ -23,37 +23,39 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-11-07T07:45:16.508Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T17:19:22.871Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| compile eight shortcut bindings | 1209 | 770 | -36.3% | -34.4% | -37.9% | 4.1% | lower time in every pair, beyond control spread |
-| compile 48 function-key bindings | 8842 | 7045 | -21.1% | -19.3% | -21.8% | 1.2% | lower time in every pair, beyond control spread |
-| create an eight-binding plugin | 1321 | 1035 | -21.3% | -21.1% | -22.8% | 2.1% | lower time in every pair, beyond control spread |
-| dispatch unmodified keys | 24 | 22 | -7.4% | -6.6% | -7.5% | 1.2% | lower time in every pair, beyond control spread |
-| dispatch modifier shortcuts | 70 | 30 | -57.4% | -56.1% | -57.9% | 3% | lower time in every pair, beyond control spread |
-| dispatch shifted literal characters | 92 | 27 | -70.7% | -70.4% | -70.7% | 1.5% | lower time in every pair, beyond control spread |
-| dispatch non-US modifier fallback | 146 | 38 | -74.4% | -74% | -74.9% | 3.1% | lower time in every pair, beyond control spread |
-| leave Windows AltGraph input unhandled | 67 | 23 | -65.6% | -65.5% | -66.5% | 0.4% | lower time in every pair, beyond control spread |
+| compile eight shortcut bindings | 1188 | 785 | -34% | -33.7% | -34.8% | 5% | lower time in every pair, beyond control spread |
+| compile 48 function-key bindings | 8721 | 6991 | -20.2% | -21.3% | -20.2% | 4.2% | lower time in every pair, beyond control spread |
+| create an eight-binding plugin | 1326 | 1018 | -23.5% | -24.3% | -23.5% | 0.8% | lower time in every pair, beyond control spread |
+| dispatch unmodified keys | 23 | 22 | -4.6% | -6.8% | -4.4% | 1.4% | lower time in every pair, beyond control spread |
+| dispatch modifier shortcuts | 68 | 29 | -58.9% | -62.1% | -56.1% | 10.3% | lower time in every pair, beyond control spread |
+| walk editor plugins for shortcuts and ordinary typing | 704 | 146 | -79.2% | -79.2% | -79% | 2.7% | lower time in every pair, beyond control spread |
+| dispatch shifted literal characters | 92 | 27 | -70.2% | -70.7% | -69.9% | 2.2% | lower time in every pair, beyond control spread |
+| dispatch non-US modifier fallback | 146 | 35 | -75.9% | -76.8% | -74.7% | 3.5% | lower time in every pair, beyond control spread |
+| leave Windows AltGraph input unhandled | 67 | 23 | -65.4% | -66.6% | -64.7% | 3.7% | lower time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-11-07T07:45:55.826Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T17:20:09.468Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| compile eight shortcut bindings | 411 | 454 | 10.4% | 10.9% | 9.5% | 2.7% | higher time in every pair, beyond control spread |
-| compile 48 function-key bindings | 3308 | 4251 | 29.4% | -18.2% | 29.6% | 7.2% | unestablished at this precision |
-| create an eight-binding plugin | 500 | 627 | 26.4% | 22.4% | 27.5% | 3% | higher time in every pair, beyond control spread |
-| dispatch unmodified keys | 41 | 12 | -71.8% | -68.4% | -74.6% | 0.6% | lower time in every pair, beyond control spread |
-| dispatch modifier shortcuts | 83 | 13 | -84% | -84.1% | -83.5% | 1.3% | lower time in every pair, beyond control spread |
-| dispatch shifted literal characters | 113 | 14 | -87.9% | -88% | -87.8% | 1% | lower time in every pair, beyond control spread |
-| dispatch non-US modifier fallback | 133 | 17 | -87% | -87% | -87.1% | 0.9% | lower time in every pair, beyond control spread |
-| leave Windows AltGraph input unhandled | 100 | 14 | -86.4% | -86.5% | -86.4% | 1.2% | lower time in every pair, beyond control spread |
+| compile eight shortcut bindings | 421 | 459 | 9.5% | 29.9% | 9% | 7.5% | higher time in every pair, beyond control spread |
+| compile 48 function-key bindings | 3135 | 4224 | 34.1% | 35% | 30.3% | 9.5% | higher time in every pair, beyond control spread |
+| create an eight-binding plugin | 523 | 624 | 19.3% | 17.1% | 21.2% | 4.4% | higher time in every pair, beyond control spread |
+| dispatch unmodified keys | 41 | 10 | -75.6% | -75.8% | -75.6% | 8% | lower time in every pair, beyond control spread |
+| dispatch modifier shortcuts | 85 | 10 | -87.7% | -87.9% | -87.7% | 10.7% | lower time in every pair, beyond control spread |
+| walk editor plugins for shortcuts and ordinary typing | 762 | 71 | -90.6% | -90.5% | -90.8% | 8.7% | lower time in every pair, beyond control spread |
+| dispatch shifted literal characters | 110 | 15 | -86.6% | -86.2% | -86.6% | 12.5% | lower time in every pair, beyond control spread |
+| dispatch non-US modifier fallback | 130 | 16 | -87.3% | -87.5% | -87.3% | 6% | lower time in every pair, beyond control spread |
+| leave Windows AltGraph input unhandled | 99 | 13 | -86.4% | -86.8% | -86.3% | 6.1% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

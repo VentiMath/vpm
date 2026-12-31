@@ -38,6 +38,6 @@ for (const runtime of ["node", "bun"]) {
   ]);
   console.log(
     runtime +
-      ": five unchanged upstream tests pass; the same stale Shift-only assertion fails both implementations. Six independent current-contract groups pass.",
+      ": five unchanged upstream tests pass; the same stale Shift-only assertion fails both implementations. Seven independent current-contract groups pass.",
   );
 }

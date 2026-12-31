@@ -251,3 +251,22 @@ test("invalid modifier errors and unmatched-key return values match upstream", (
     );
   }
 });
+test("unrelated extension keymaps skip normalization but still try shifted literal keys", () => {
+  const { keymap } = load("vpm", { platform: "Linux" });
+  let reads = 0;
+  const key = {
+    get key() {
+      reads++;
+      return "?";
+    },
+    shiftKey: true,
+    keyCode: 191,
+  };
+  const view = { state: {} };
+  const mark = keymap.keydownHandler({ "Mod-b": () => true });
+  const literal = keymap.keydownHandler({ "?": () => true });
+  assert.equal(mark(view, key), false);
+  assert.equal(reads, 0);
+  assert.equal(literal(view, key), true);
+  assert.equal(reads, 1);
+});

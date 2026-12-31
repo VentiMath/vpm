@@ -108,7 +108,7 @@ const pending = new Map(),
     };
     const modifier = await evaluate("window.modifier"),
       snapshots = [];
-    for (const variant of ["upstream", "app", "vpm"]) {
+    for (const variant of ["upstream", "shortcuts", "vpm"]) {
       await evaluate(
         `window.keymapVariants[${JSON.stringify(variant)}].reset()`,
       );
@@ -150,7 +150,7 @@ const pending = new Map(),
     assert(snapshots[1].events.every((e) => e.trusted && e.prevented));
     assert.deepEqual(exceptions, []);
     console.log(
-      "Chrome: current/app/VPM Tiptap graphs match native normalization and five trusted keyboard events, including plugin precedence and non-US Alt fallback.",
+      "Chrome: Tiptap 3.35.3 upstream, shortcuts-only and VPM graphs match native normalization and five trusted keyboard events, including plugin precedence and non-US Alt fallback.",
     );
   } finally {
     for (const p of pending.values()) clearTimeout(p.timer);

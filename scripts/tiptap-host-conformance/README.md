@@ -92,3 +92,31 @@ CommonJS and ESM imports. The bundle must contain each state module exactly
 once. Gap cursor deserialization uses the same selection registry as the view.
 After a silent load the undo stack starts empty. A range survives undo and
 redo, while a later cursor move makes redo return to the edited text.
+
+## Editor shortcuts
+
+The shared editing graph also resolves keymap 1.2.3 and keyname 2.2.8 to
+one VPM runtime each. The PM browser check compares document HTML and
+selection after each of nine real key presses covering bold, undo, redo,
+italic, a hard break, paragraph splitting, Backspace and list indentation
+in both directions. The React host and StarterKit checks use the same graph.
+
+For an isolated Bun trial with the current PM host, pin the VPM archives for
+both sets of package names. Bun can install separate copies under those
+names even with identical archives. With the shared packages installed at
+the PM host's existing paths, add the following to `compilerOptions.paths`
+and use equivalent aliases in the browser bundler.
+
+```json
+{
+  "vprosemirror-model": ["./node_modules/prosemirror-model"],
+  "vprosemirror-transform": ["./node_modules/prosemirror-transform"],
+  "vprosemirror-state": ["./node_modules/prosemirror-state"]
+}
+```
+
+These paths assume the target directories contain the VPM builds. Plain
+overrides produced duplicate plugin keys and incompatible document fragments
+in the application trial. The [packed Bun check](../prosemirror-keymap-conformance/shared-editor.cjs)
+verifies class identity and that a handled Enter stops propagation while
+an unhandled Enter falls through to paragraph splitting.

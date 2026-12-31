@@ -66,7 +66,8 @@ try {
         type: "module",
         dependencies: {
           ...deps,
-          "prosemirror-view": "1.42.9",
+          "prosemirror-keymap": deps["vprosemirror-keymap"],
+          "prosemirror-view": "1.46.0",
           "prosemirror-state": deps["vprosemirror-state"],
           "prosemirror-model": deps["vprosemirror-model"],
           "prosemirror-transform": deps["vprosemirror-transform"],
@@ -201,6 +202,26 @@ try {
         ],
         cwd,
       );
+    }
+    if (manager === "bun") {
+      // The PM host still uses upstream specifiers. Point the VPM imports
+      // to those same package directories, including their declarations.
+      const paths = Object.fromEntries(
+        ["model", "state", "transform"].map((part) => [
+          "vprosemirror-" + part,
+          ["./node_modules/prosemirror-" + part],
+        ]),
+      );
+      fs.writeFileSync(
+        path.join(cwd, "tsconfig.json"),
+        JSON.stringify({ compilerOptions: { paths } }),
+      );
+      fs.copyFileSync(
+        path.join(__dirname, "shared-editor.cjs"),
+        path.join(cwd, "shared-editor.cjs"),
+      );
+      run("bun", ["shared-editor.cjs"], cwd);
+      console.log("Bun: mixed-name PM host, shared plugin registry and Enter precedence pass.");
     }
     run("bun", [path.join(__dirname, "build.cjs"), "vpm"], root, {
       VPM_KEYMAP_ENTRY: entry,

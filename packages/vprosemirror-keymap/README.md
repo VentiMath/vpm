@@ -20,8 +20,9 @@ handles a key; returning `false` permits the next binding fallback or plugin.
 
 ## Implementation and compatibility
 
-Bindings compile into key/modifier lookup tables. Dispatch computes a modifier
-mask rather than repeatedly constructing modified key-name strings. Aliases,
+Each keymap compiles its bindings into a table indexed by the modifier mask.
+An extension with no matching modifier combination skips reading the key name.
+Shift can also select an unshifted binding for a literal character. Aliases,
 modifier order, literal dash/Space keys, duplicate-binding precedence, Apple
 `Mod`, shifted literal characters, non-US modifier fallbacks and Windows AltGraph
 behavior match the published 1.2.3 runtime. Bindings are snapshotted at construction.
@@ -35,35 +36,39 @@ All editor imports must resolve one coherent model/state/transform graph. State'
 optional `prosemirror-view` peer supplies TypeScript view declarations; this
 package does not import the view runtime. Browser consumers use DOM declarations.
 
+## SimpleEditor integration
+
+Keep one copy each of State, Model and Transform. Bun may install each
+archive under both the original name used by the PM host and the VPM name
+used by the keymap. Separate copies produce duplicate plugin keys or
+incompatible fragments. See the [tested directory aliases](../../scripts/tiptap-host-conformance/README.md).
+
+An isolated VentiMath trial with the editable VPM graph passed typechecking
+and all 19 SimpleEditor tests. Chrome exercised mark toggles, undo and redo,
+hard breaks, paragraph splitting, list indentation, checked tasks and the
+selected upload node's Enter handler. On a paragraph the upload handler
+declines Enter so a later command can split the paragraph.
+
 ## Verification
 
-Six independent contract groups include 15,552 alias/modifier comparisons and
-2,592 fallback-order/platform comparisons, real plugin/state dispatch, plugin
-precedence, binding snapshots, own properties and invalid modifiers. Chrome
-checks current, app and VPM dependency graphs through real Tiptap 2.11.7, with
-trusted Enter, Backspace, Mod-b, Escape and non-US Alt-key events.
+Seven independent groups include 15,552 alias and modifier comparisons and
+2,592 fallback-order and platform comparisons. They also cover live plugin
+dispatch, plugin precedence, binding snapshots, own properties, invalid
+modifiers and skipping unrelated key reads.
 
-The upstream source tests are retained unchanged. **Five pass; one stale assertion
-fails both upstream and VPM**: it expects a Shift-only key-code fallback that the
-published 1.2.3 change removed. The gate explicitly checks that shared failure,
-and independent tests assert the current behavior. The original suite assumes
-non-Apple `Mod`, so its environment is fixed; the independent tests cover six
-platforms. See the [fixture](../../scripts/prosemirror-keymap-conformance/README.md).
+Five of six unchanged upstream tests pass. The sixth expects a Shift-only
+key-code fallback that 1.2.3 removed. It fails on both implementations.
+The [conformance fixture](../../scripts/prosemirror-keymap-conformance)
+requires that exact outcome, compares Tiptap 3.35.3 controls in Chrome and
+checks fresh and frozen npm and Bun installs with TypeScript 7.
 
-Packed npm/Bun consumers verify exact files, fresh/frozen installs, Node/Bun
-contracts, CJS/ESM identity and TS7 NodeNext/Bundler declarations. [Benchmarks](bench/results/README.md)
-use isolated processes, balanced order, identical-source controls and proper
-CommonJS module scope. They compare complete dependency graphs, not keymap alone
-or application typing latency. All samples and inconclusive cases are retained.
+## Measurements
 
-The recorded Node 24 run shows lower time beyond control spread in all eight
-cases: eight-binding setup is 1,209 → 770 ns, plugin creation 1,321 → 1,035 ns,
-and modifier dispatch 70 → 30 ns. Bun's five dispatch cases are 72–88% lower,
-but eight-binding setup is 411 → 454 ns and plugin creation 500 → 627 ns.
-Bun's 48-binding compilation has a slower median (3,308 → 4,251 ns), with a
-large upstream outlier reversing one pair; its direction is unestablished by
-the report's conservative rule. These are setup/dispatch microbenchmarks, not
-measured editor latency. The setup cost is paid when building a handler/plugin.
+In the [isolated benchmark](bench/results/README.md), a mix of ordinary
+typing and shortcuts passing through eight extension handlers took 79.2%
+less time on Node 24.22.1 and 90.6% less on Bun 1.5.0. This measures dispatch
+to a handler and excludes document edits and browser rendering.
 
-This completes the source-package scope. Public release, VentiMath cutover, editor
-view implementation and full native input acceptance remain separate.
+On Bun, creating an eight-binding plugin took 19.3% longer. Compiling eight
+bindings took 9.5% longer and compiling 48 took 34.1% longer. These costs
+occur during setup. All three cases took less time on Node.

@@ -90,6 +90,39 @@ const cases = [
     validate: (x) => assert.equal(x, true),
   },
   {
+    name: "walk editor plugins for shortcuts and ordinary typing",
+    make(file) {
+      const k = api(file);
+      const handlers = [
+        { "Mod-b": handled, "Mod-B": handled },
+        { "Mod-i": handled, "Mod-I": handled },
+        { "Mod-e": handled },
+        { "Mod-Alt-1": handled, "Mod-Alt-2": handled },
+        { "Shift-Enter": handled, "Mod-Enter": handled },
+        { "Mod-Shift-7": handled, "Mod-Shift-8": handled },
+        { "Mod-z": handled, "Shift-Mod-z": handled, "Mod-y": handled },
+        { Enter: handled, Tab: handled, "Shift-Tab": handled },
+      ].map((bindings) => k.keydownHandler(bindings));
+      const events = [
+        { key: "a", keyCode: 65 },
+        { key: "Tab", keyCode: 9, shiftKey: true },
+        { key: "z", keyCode: 90, ctrlKey: true },
+        { key: "Z", keyCode: 90, ctrlKey: true, shiftKey: true },
+        { key: "&", keyCode: 55, ctrlKey: true, shiftKey: true },
+        { key: "Enter", keyCode: 13 },
+      ];
+      const expected = [-1, 7, 6, 6, 5, 7];
+      let i = 0;
+      return () => {
+        const index = i++ % events.length;
+        for (let j = 0; j < handlers.length; j++)
+          if (handlers[j](view, events[index])) return j === expected[index];
+        return expected[index] === -1;
+      };
+    },
+    validate: (x) => assert.equal(x, true),
+  },
+  {
     name: "dispatch shifted literal characters",
     make: (file) =>
       dispatch(file, { "%": handled, "Ctrl-?": handled }, [

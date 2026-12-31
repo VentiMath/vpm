@@ -11,7 +11,6 @@ compare("pm-entry.js", async (page) => {
     const count = edits.length;
     const active = window.roundTrip(false);
     const moved = window.roundTrip(true);
-    editor.destroy();
     return {
       ...initial,
       before,
@@ -21,8 +20,13 @@ compare("pm-entry.js", async (page) => {
       count,
       active,
       moved,
-      closed: !document.querySelector(".ProseMirror"),
     };
+  });
+  if (process.env.VPM_EDITABLE === "1" && process.env.VPM_EDITING === "1")
+    result.shortcuts = await require("./shortcuts.cjs")(page);
+  result.closed = await page.evaluate(() => {
+    editor.destroy();
+    return !document.querySelector(".ProseMirror");
   });
   for (const k of [
     "doc",

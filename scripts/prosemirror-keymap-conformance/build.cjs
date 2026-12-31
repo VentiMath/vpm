@@ -25,7 +25,9 @@ function resolver(variant) {
         },
         ({ path: name }) => {
           const plain = name.replace(/^v(?=prosemirror|w3c)/, "");
-          if (variant === "vpm" && plain !== "prosemirror-commands") {
+          const shortcut = plain === "prosemirror-keymap" || plain === "w3c-keyname";
+          if ((variant === "shortcuts" && shortcut) ||
+              (variant === "vpm" && plain !== "prosemirror-commands")) {
             const key =
               plain === "w3c-keyname"
                 ? "KEYNAME"
@@ -37,24 +39,7 @@ function resolver(variant) {
             };
           }
           if (plain === "prosemirror-commands")
-            return {
-              path: require.resolve(
-                "../prosemirror-commands-conformance/node_modules/" +
-                  (variant === "app" ? "prosemirror-commands-app" : plain),
-              ),
-            };
-          if (variant === "app" && plain === "prosemirror-model")
-            return {
-              path: require.resolve(
-                "../prosemirror-model-conformance/node_modules/prosemirror-model-app",
-              ),
-            };
-          if (variant === "app" && plain === "prosemirror-transform")
-            return {
-              path: require.resolve(
-                "../prosemirror-transform-conformance/node_modules/prosemirror-transform-app",
-              ),
-            };
+            return { path: require.resolve("../tiptap-host-conformance/node_modules/prosemirror-commands") };
           return { path: require.resolve(plain) };
         },
       );
@@ -63,9 +48,9 @@ function resolver(variant) {
 }
 (async () => {
   const bundles = [];
-  for (const variant of ["upstream", "app", "vpm"]) {
+  for (const variant of ["upstream", "shortcuts", "vpm"]) {
     const plugins = [resolver(variant)];
-    if (variant !== "app") {
+    if (variant !== "shortcuts") {
       const r = await Bun.build({
         entrypoints: [path.join(__dirname, "upstream/test-keymap.ts")],
         target: "node",
@@ -99,7 +84,7 @@ function resolver(variant) {
     bundles.join("\n") +
       `\nwindow.runChecks=()=>{const variants=Object.values(window.keymapVariants);if(variants.some(v=>JSON.stringify(v.names)!==JSON.stringify(variants[0].names)||JSON.stringify(v.tables)!==JSON.stringify(variants[0].tables)))throw Error('Browser key mismatch');return {variants:3,normalizations:12}};window.modifier=/Mac|iPhone|iPad|iPod/.test(navigator.platform)?4:2;`,
   );
-  console.log("Built current/app/VPM keymap controls.");
+  console.log("Built upstream, shortcuts-only and VPM keymap controls.");
 })().catch((e) => {
   console.error(e);
   process.exitCode = 1;

@@ -72,13 +72,16 @@ function compile(bindings) {
 function keydownHandler(bindings) {
   const table = compile(bindings);
   return function handleKeyDown(view, event) {
-    const name = keyName(event),
-      mask =
+    const mask =
         (event.shiftKey ? SHIFT : 0) |
         (event.altKey ? ALT : 0) |
         (event.ctrlKey ? CTRL : 0) |
         (event.metaKey ? META : 0),
       row = table[mask];
+    // The editor visits many extension plugins before the matching one.
+    // Only Shift can fall through to another row, for literal characters.
+    if (!row && (!(mask & SHIFT) || !table[mask & ~SHIFT])) return false;
+    const name = keyName(event);
     let command = row?.[name];
     if (command && command(view.state, view.dispatch, view)) return true;
     if (name.length !== 1 || name === " ") return false;
@@ -87,12 +90,13 @@ function keydownHandler(bindings) {
       if (command && command(view.state, view.dispatch, view)) return true;
     }
     if (
+      row &&
       mask & (ALT | CTRL | META) &&
       !(windows && (mask & (CTRL | ALT)) === (CTRL | ALT))
     ) {
       const plain = base[event.keyCode];
       if (plain && plain !== name) {
-        command = row?.[plain];
+        command = row[plain];
         if (command && command(view.state, view.dispatch, view)) return true;
       }
     }

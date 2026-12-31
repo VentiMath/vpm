@@ -16,9 +16,10 @@ subpaths expose the shared ProseMirror modules directly. They are `commands`,
 `view`. Core declarations use the table selection type. The editor has its
 own input rules and never imports the optional changeset or inputrules paths.
 
-The editable view still comes from prosemirror-view 1.46.0. The in-house
-[view](../vprosemirror-view) currently covers read-only rendering. Loading
-a second model or state implementation in an editor breaks identity checks.
+The released host resolves prosemirror-view 1.46.0 and prosemirror-keymap
+1.2.3. The [editable integration](../../scripts/tiptap-host-conformance/README.md)
+tests the VPM [view](../vprosemirror-view) and [keymap](../vprosemirror-keymap)
+together. They must share the host's model, transform and state instances.
 
 ## Integration
 

@@ -3,7 +3,7 @@
     "name": "prosemirror-keymap",
     "version": "1.2.3",
     "repository": "https://code.haverbeke.berlin/prosemirror/prosemirror-keymap",
-    "checked": "2026-11-06",
+    "checked": "2026-12-31",
     "integrity": "sha512-4HucRlpiLd1IPQQXNqeo81BGtkY8Ai5smHhKW9jjPKRc2wQIxksg7Hl1tTI2IfT2B/LgX6bfYvXxEpJl7aKYKw=="
   },
   "sourceSHA256": {
@@ -14,10 +14,10 @@
   "implementation": {
     "kind": "independent implementation",
     "replacementStatus": "complete for documented application scope",
-    "targetScope": "Keymap 1.2.3 binding aliases, modifier precedence, platform Mod/AltGraph behavior and Plugin integration with current/app Tiptap keyboard controls. Browser view and full app adoption remain separate."
+    "targetScope": "Keymap 1.2.3 binding aliases, modifier precedence, platform Mod/AltGraph behavior and Plugin integration with Tiptap 3.35.3 including the editable VPM view and shared State 1.4.4. Application adoption remains separate."
   },
   "changes": [
-    "Independent compiled key/modifier tables avoid modifier-string assembly per keyboard event.",
+    "Independent compiled key/modifier tables avoid modifier-string assembly and skip key-name reads for unmatched modifier combinations.",
     "Only own enumerable binding properties are registered; inherited definitions are ignored.",
     "Runtime dependencies are vw3c-keyname 2.2.8 and vprosemirror-state 1.4.4. No upstream runtime source shipped.",
     "Matches the published 1.2.3 Shift-only behavior; one stale upstream source assertion fails both controls and is explicitly checked/documented."
