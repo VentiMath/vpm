@@ -7,7 +7,7 @@ const { execFileSync } = require("node:child_process");
 const marks = require("./host.cjs"),
   cursors = require("./cursor-host.cjs");
 const { pinned } = marks;
-const isCursor = (name) => name === "dropcursor";
+const isCursor = (name) => name === "dropcursor" || name === "gapcursor";
 const pkg = (name) => (isCursor(name) ? cursors : marks).pkg(name);
 const source = (name) => (isCursor(name) ? cursors : marks).source(name);
 const work = fs.realpathSync(
@@ -17,13 +17,14 @@ const names = process.argv.slice(2);
 assert.ok(
   names.length &&
     names.every((n) =>
-      /^(?:(?:sub|super)script|underline|highlight|text-align|link|typography|image|task-item|task-list|bold|italic|strike|code|code-block|blockquote|heading|horizontal-rule|paragraph|hard-break|document|list|extensions|dropcursor|text)$/.test(
+      /^(?:(?:sub|super)script|underline|highlight|text-align|link|typography|image|task-item|task-list|bold|italic|strike|code|code-block|blockquote|heading|horizontal-rule|paragraph|hard-break|document|list|extensions|dropcursor|gapcursor|text)$/.test(
         n,
       ),
     ),
 );
 const tiers = names.some((n) =>
   [
+    "gapcursor",
     "dropcursor",
     "code-block",
     "blockquote",

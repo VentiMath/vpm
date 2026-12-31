@@ -2232,6 +2232,16 @@
         "@tiptap/pm": "^3.35.3",
       },
     },
+    "packages/vprosemirror-gapcursor": {
+      "name": "vprosemirror-gapcursor",
+      "version": "1.4.1",
+      "devDependencies": {
+        "@tiptap/pm": "3.35.3",
+      },
+      "peerDependencies": {
+        "@tiptap/pm": "^3.35.3",
+      },
+    },
     "packages/vprosemirror-history": {
       "name": "vprosemirror-history",
       "version": "1.5.1",
@@ -4599,6 +4609,8 @@
     "vprosemirror-commands": ["vprosemirror-commands@workspace:packages/vprosemirror-commands"],
 
     "vprosemirror-dropcursor": ["vprosemirror-dropcursor@workspace:packages/vprosemirror-dropcursor"],
+
+    "vprosemirror-gapcursor": ["vprosemirror-gapcursor@workspace:packages/vprosemirror-gapcursor"],
 
     "vprosemirror-history": ["vprosemirror-history@workspace:packages/vprosemirror-history"],
 

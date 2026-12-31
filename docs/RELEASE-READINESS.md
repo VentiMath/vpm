@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 30, 2026 the workspace has **548 package folders**. GitHub has
+As of December 30, 2026 the workspace has **549 package folders**. GitHub has
 **42 release families** with 89 published revisions and archives for **191 distinct
-package folders**. The other 357 folders have no published archive. Each family
+package folders**. The other 358 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -380,6 +380,7 @@ entries blurred those boundaries.
 | `vstripe` | Checkout and signed snapshot webhook APIs finished for the documented app scope; unreleased. | Publish the dependency-free archive; validate the SDK API-version transition (target 23.1.0 versus app 17.7.0), raw-body verification and existing fulfillment caller. Other Stripe resources are not implemented. |
 | `vuuid` | UUID 9 backend contract implemented; not a general replacement for the app's UUID 11 browser dependency. | Verify the current browser caller and remove Node-only crypto assumptions or use the caller's native UUID facility. Do not repin it globally just because v4 exists. |
 | `vprosemirror-dropcursor` | Unpublished. Drag feedback and valid drop positions in the Tiptap editor on the shared PM host. | Verify the combined editor before switching the published extension. |
+| `vprosemirror-gapcursor` | Unpublished. Keyboard and pointer selections between non-text blocks in Tiptap on the shared PM host. | Verify the combined editor before switching the published extension. |
 | `vprosemirror-model`, `-transform`, `-state`, `-schema-list`, `-commands`, `-history`, `-keymap` and helpers | Documented model/editing units implemented, unreleased; whole editor acceptance still pending. | Preserve the requested feature-complete editor gate. Do not sell these as a complete editor cutover. Some can technically ship separately, but they do not complete View/input behavior. |
 | `vprosemirror-view` | Partial, parked: decorations/read-only rendering; no public EditorView. | Hit testing, node views, native selection/input, IME, clipboard and full editor/browser acceptance. This is real implementation work, not a missing release tag. |
 | `vredux` | Store APIs implemented and tested; unreleased. | No present need to add it for the app's VPM drag-and-drop: `vhello-pangea-dnd` has no Redux runtime dependency. A new actual caller would justify a release. |

@@ -11,10 +11,12 @@ module.exports = (name, inspect) =>
     ["starter-kit"],
     async (instance, root, _, candidate) => {
       const alias = {};
-      if (candidate) {
-        const dir = place(root, name);
-        alias["@tiptap/pm/" + name] = path.join(dir, "index.mjs");
-      }
+      const targets = name === "gapcursor" ? ["dropcursor", name] : [name];
+      if (candidate)
+        for (const target of targets) {
+          const dir = place(root, target);
+          alias["@tiptap/pm/" + target] = path.join(dir, "index.mjs");
+        }
       const result = await build({
         alias,
         stdin: {
@@ -40,14 +42,16 @@ module.exports = (name, inspect) =>
         platform: "browser",
       });
       const inputs = Object.keys(result.metafile.inputs);
-      assert.equal(
-        inputs.some((x) => x.includes("/vprosemirror-" + name + "/")),
-        candidate,
-      );
-      assert.equal(
-        inputs.some((x) => x.includes("/prosemirror-" + name + "/dist/")),
-        !candidate,
-      );
+      for (const target of targets) {
+        assert.equal(
+          inputs.some((x) => x.includes("/vprosemirror-" + target + "/")),
+          candidate,
+        );
+        assert.equal(
+          inputs.some((x) => x.includes("/prosemirror-" + target + "/dist/")),
+          !candidate,
+        );
+      }
       const page = await instance.newPage();
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
