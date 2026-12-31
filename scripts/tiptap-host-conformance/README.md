@@ -34,10 +34,10 @@ DOM and Tiptap core). The consumer exercises command augmentation through
 sides and measures mounted React updates with vjsdom. It holds the editor
 engine constant, including the original PM host, to isolate the React work.
 
-## Coordinated release
+## Published vtiptap-react-3.35.3 host
 
-From the repository root, with an empty output directory and a committed
-source revision, run the following checks.
+Use the tagged checkout for these original release checks. Its manifest
+preserves the original upstream Core and PM pins.
 
 ```sh
 node scripts/pack-app-release.cjs --family vtiptap-react --ref HEAD --tag vtiptap-react-3.35.3 --out "$OUT"
@@ -73,9 +73,9 @@ VPM_EDITABLE=1 node scripts/tiptap-host-conformance/pm-browser.cjs
 VPM_EDITABLE=1 node scripts/tiptap-host-conformance/react-browser.cjs
 ```
 
-The browser switch replaces the core, view and StarterKit together. The comparison rejects a second ProseMirror model or state and checks for upstream core or view modules in the candidate bundle. Run the checks without the switch to exercise the released React and PM hosts with the original core and view.
+The browser switch replaces the core, view and StarterKit together. The comparison rejects a second ProseMirror model or state and checks for upstream core or view modules in the candidate bundle. Without the switch, the workspace checks upstream Core with the candidate PM runtime. The published host has its own archive gate.
 
-The separate core fixture loads the same VPM extensions into both cores using the pinned PM runtime. It tests changes to the core in isolation and provides the workload for its benchmark. The local application trial additionally used a direct file binding and override for the core, an override for the view, and local archives for the view’s three read-only dependencies. Those aliases are for isolated trials only. There is no new public release.
+The separate core fixture loads the same VPM extensions into both cores using the pinned PM runtime. It tests changes to the core in isolation and provides the workload for its benchmark. The integrated candidate uses the VPM engine end to end.
 
 ## Shared editor state
 
@@ -101,25 +101,22 @@ selection after each of nine real key presses covering bold, undo, redo,
 italic, a hard break, paragraph splitting, Backspace and list indentation
 in both directions. The React host and StarterKit checks use the same graph.
 
-For an isolated Bun trial with the current PM host, pin the VPM archives for
-both sets of package names. Bun can install separate copies under those
-names even with identical archives. With the shared packages installed at
-the PM host's existing paths, add the following to `compilerOptions.paths`
-and use equivalent aliases in the browser bundler.
+## VPM editor integration
 
-```json
-{
-  "vprosemirror-model": ["./node_modules/prosemirror-model"],
-  "vprosemirror-transform": ["./node_modules/prosemirror-transform"],
-  "vprosemirror-state": ["./node_modules/prosemirror-state"]
-}
-```
+The PM candidate has ten entry points backed by 13 VPM dependency packages.
+Use the same VPM host for the application and the existing `@tiptap/pm`
+peer. The model, transform and state modules use their own VPM names
+throughout. No per-module aliases or TypeScript paths are required.
+The [archive gate](archives.cjs) checks the published file lists, selection
+identity, fresh and frozen npm and Bun installs, and rejects upstream
+ProseMirror records including tables. The [keyboard test](../prosemirror-keymap-conformance/shared-editor.cjs)
+checks handled Enter and paragraph splitting.
 
-These paths assume the target directories contain the VPM builds. Plain
-overrides produced duplicate plugin keys and incompatible document fragments
-in the application trial. The [packed Bun check](../prosemirror-keymap-conformance/shared-editor.cjs)
-verifies class identity and that a handled Enter stops propagation while
-an unhandled Enter falls through to paragraph splitting.
+An isolated VentiMath trial on Bun 1.5.0 paired this PM candidate with
+VPM Core. The source tree and tsconfig stayed unchanged. SimpleEditor has
+no table extension and the VPM declarations have no table imports. The
+trial passed the site typecheck and all 19 editor tests. The original
+release still needs tables for the declarations in upstream Core.
 
 ## Schema and history storage
 

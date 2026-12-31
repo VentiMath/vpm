@@ -47,7 +47,7 @@ source.forEachSet((set) => set.find(0, 3, (s) => s.key === "key"));
 // @ts-expect-error EditorView is deliberately not exported by this milestone.
 import { EditorView } from "vprosemirror-view/decorations";
 import * as View from "vprosemirror-view";
-import type { EditorState } from "prosemirror-state";
+import type { EditorState } from "vprosemirror-state";
 declare const state: EditorState;
 const edit = new View.EditorView(null, {
   state,

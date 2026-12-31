@@ -1,1 +1,1 @@
-export * from "prosemirror-view";
+export * from "vprosemirror-view";

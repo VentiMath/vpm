@@ -41,11 +41,17 @@ function marker(view) {
   el.className = "ProseMirror-gapcursor";
   return el;
 }
+// npm may install the PM facade twice, under its VPM and peer names.
+// Selection.jsonID is global to each Selection constructor. Share only the
+// binding created here and leave collisions with other providers visible.
+const bindings = new WeakMap();
 module.exports = (
   { Selection, NodeSelection, TextSelection, Plugin },
   { Fragment, Slice },
   { Decoration, DecorationSet },
 ) => {
+  const existing = bindings.get(Selection);
+  if (existing) return existing;
   function restore(doc, pos) {
     const at = doc.resolve(pos);
     return valid(at) ? new GapCursor(at) : Selection.near(at);
@@ -173,7 +179,7 @@ module.exports = (
       Decoration.widget(selection.head, marker, { key: "gapcursor" }),
     ]);
   }
-  return {
+  const binding = {
     GapCursor,
     gapCursor: () =>
       new Plugin({
@@ -190,4 +196,6 @@ module.exports = (
         },
       }),
   };
+  bindings.set(Selection, binding);
+  return binding;
 };

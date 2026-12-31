@@ -1,2 +1,2 @@
 "use strict";
-module.exports = require("prosemirror-view");
+module.exports = require("vprosemirror-view");

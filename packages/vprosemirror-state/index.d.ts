@@ -11,7 +11,7 @@ import type { Mappable } from "vprosemirror-transform";
 import type {
   EditorView,
   EditorProps,
-} from "prosemirror-view" with { "resolution-mode": "require" };
+} from "vprosemirror-view" with { "resolution-mode": "require" };
 
 export interface EditorStateConfig {
   schema?: Schema;

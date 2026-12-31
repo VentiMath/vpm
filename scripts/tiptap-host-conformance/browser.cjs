@@ -1,4 +1,5 @@
 "use strict";
+const { pm, place } = require("./closure.cjs");
 const { chromium } = require("playwright-core");
 const { build } = require("esbuild");
 const fs = require("node:fs"),
@@ -60,14 +61,14 @@ async function compile(file, own, mode, extra = []) {
   try {
     const aliases = {};
     const editable = process.env.VPM_EDITABLE === "1";
-    const editing = own && editable && process.env.VPM_EDITING === "1"
-      ? require("./editing.cjs") : null;
-    if (editing) Object.assign(aliases, editing.aliases());
+    const editing =
+      own && editable && process.env.VPM_EDITING === "1"
+        ? require("./editing.cjs")
+        : null;
+
     if (own && editable) {
-      aliases["prosemirror-view"] = "vprosemirror-view";
       extra = [
         ...extra,
-        "vprosemirror-view",
         "vtiptap-core",
         "vtiptap-starter-kit",
         ...Object.keys(
@@ -77,20 +78,8 @@ async function compile(file, own, mode, extra = []) {
       ];
     }
     if (own) {
-      for (const name of [
-        "vtiptap-pm",
-        "vprosemirror-gapcursor",
-        "vprosemirror-dropcursor",
-        ...extra,
-      ]) {
-        const dir = path.resolve(__dirname, "../../packages", name);
-        const dest = path.join(temp, "node_modules", name);
-        fs.mkdirSync(dest, { recursive: true });
-        for (const file of [
-          "package.json",
-          ...require(dir + "/package.json").files,
-        ])
-          fs.copyFileSync(path.join(dir, file), path.join(dest, file));
+      for (const name of [...pm, ...extra]) {
+        place(temp, name);
         if (name.startsWith("vtiptap-"))
           aliases["@tiptap/" + name.slice(8)] = name;
       }
@@ -110,11 +99,15 @@ async function compile(file, own, mode, extra = []) {
       if (editable) {
         const modules = Object.keys(result.metafile.inputs);
         if (editing) editing.verify(modules);
+        assert.equal(
+          modules.filter((k) => k.endsWith("vprosemirror-view/editor.cjs"))
+            .length,
+          1,
+        );
         for (const dir of [
           "vtiptap-core",
-          "vprosemirror-view",
-          editing ? "vprosemirror-model" : "prosemirror-model",
-          editing ? "vprosemirror-state" : "prosemirror-state",
+          "vprosemirror-model",
+          "vprosemirror-state",
         ]) {
           assert.equal(
             modules.filter(

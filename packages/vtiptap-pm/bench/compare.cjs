@@ -6,6 +6,7 @@ const { run } = require("../../../scripts/bench-process.cjs");
 require("../../../scripts/check-bun.cjs");
 const root = path.resolve(__dirname, "..");
 const controls = "../../scripts/tiptap-marks-conformance/current/";
+const { pm, sources } = require("../../../scripts/tiptap-host-conformance/closure.cjs");
 const upstream = "@tiptap/pm",
   vpm = "vtiptap-pm";
 function host(line) {
@@ -41,6 +42,10 @@ function host(line) {
     selection: TextSelection.create(doc, 3, 6),
     plugins: plugins(),
   });
+  const { Selection, Plugin } = api("state");
+  const { GapCursor } = api("gapcursor");
+  assert.ok(GapCursor.prototype instanceof Selection);
+  assert.ok(state.plugins.every((plugin) => plugin instanceof Plugin));
   const command = toggleMark(schema.marks.bold);
   const pos = doc.resolve(1);
   const select = state.plugins[2].props.createSelectionBetween;
@@ -69,8 +74,8 @@ run({
     "PROVENANCE.json",
     "bench/compare.cjs",
     controls + "package-lock.json",
-    "../vprosemirror-gapcursor/gapcursor.cjs",
-    "../vprosemirror-dropcursor/dropcursor.cjs",
+    "../../scripts/tiptap-host-conformance/closure.cjs",
+    ...sources(pm.filter((name) => name !== vpm)),
     ...Object.keys(require("../package.json").exports)
       .filter((k) => k !== "./package.json")
       .map((k) => k.slice(2) + ".cjs"),

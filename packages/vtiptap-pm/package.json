@@ -1,7 +1,7 @@
 {
   "name": "vtiptap-pm",
   "version": "3.35.3",
-  "description": "Shared ProseMirror modules and VPM cursor plugins for Tiptap",
+  "description": "Shared VPM editor modules for Tiptap and its extensions",
   "type": "commonjs",
   "exports": {
     "./commands": {
@@ -84,16 +84,6 @@
         "default": "./state.cjs"
       }
     },
-    "./tables": {
-      "import": {
-        "types": "./tables.d.mts",
-        "default": "./tables.mjs"
-      },
-      "require": {
-        "types": "./tables.d.cts",
-        "default": "./tables.cjs"
-      }
-    },
     "./transform": {
       "import": {
         "types": "./transform.d.mts",
@@ -156,10 +146,6 @@
     "state.cjs",
     "state.d.mts",
     "state.d.cts",
-    "tables.mjs",
-    "tables.cjs",
-    "tables.d.mts",
-    "tables.d.cts",
     "transform.mjs",
     "transform.cjs",
     "transform.d.mts",
@@ -182,16 +168,15 @@
     "platform": "browser"
   },
   "dependencies": {
-    "prosemirror-commands": "1.7.3",
+    "vprosemirror-commands": "1.7.3",
     "vprosemirror-dropcursor": "1.8.4",
     "vprosemirror-gapcursor": "1.4.1",
-    "prosemirror-history": "1.5.3",
-    "prosemirror-keymap": "1.2.3",
-    "prosemirror-model": "1.26.0",
-    "prosemirror-schema-list": "1.6.1",
-    "prosemirror-state": "1.4.4",
-    "prosemirror-tables": "1.8.5",
-    "prosemirror-transform": "1.14.0",
-    "prosemirror-view": "1.46.0"
+    "vprosemirror-history": "1.5.3",
+    "vprosemirror-keymap": "1.2.3",
+    "vprosemirror-model": "1.26.0",
+    "vprosemirror-schema-list": "1.6.1",
+    "vprosemirror-state": "1.4.4",
+    "vprosemirror-transform": "1.14.0",
+    "vprosemirror-view": "1.46.0"
   }
 }

@@ -1,2 +1,2 @@
 "use strict";
-module.exports = require("prosemirror-keymap");
+module.exports = require("vprosemirror-keymap");

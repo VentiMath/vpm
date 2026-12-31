@@ -1,1 +1,1 @@
-export * from "prosemirror-state";
+export * from "vprosemirror-state";

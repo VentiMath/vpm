@@ -1,5 +1,5 @@
-import type { Node as DocumentNode, Mark } from "prosemirror-model";
-import type { Mapping } from "prosemirror-transform";
+import type { Node as DocumentNode, Mark } from "vprosemirror-model";
+import type { Mapping } from "vprosemirror-transform";
 
 export type WidgetConstructor =
   | globalThis.Node
@@ -81,13 +81,13 @@ import type {
   Plugin,
   Selection,
   Transaction,
-} from "prosemirror-state";
+} from "vprosemirror-state";
 import type {
   ResolvedPos,
   Slice,
   DOMParser,
   DOMSerializer,
-} from "prosemirror-model";
+} from "vprosemirror-model";
 export type ViewMutationRecord =
   | MutationRecord
   | { type: "selection"; target: globalThis.Node };

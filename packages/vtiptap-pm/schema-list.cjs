@@ -1,2 +1,2 @@
 "use strict";
-module.exports = require("prosemirror-schema-list");
+module.exports = require("vprosemirror-schema-list");

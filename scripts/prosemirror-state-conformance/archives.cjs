@@ -29,6 +29,7 @@ try {
     "vorderedmap",
     "vprosemirror-model",
     "vprosemirror-transform",
+    "vprosemirror-view",
     "vprosemirror-state",
   ]) {
     const source = path.join(root, "packages", name),
@@ -64,13 +65,13 @@ try {
         type: "module",
         dependencies: {
           ...deps,
-          "prosemirror-view": "1.46.0",
           "prosemirror-state": deps["vprosemirror-state"],
           "prosemirror-model": deps["vprosemirror-model"],
           "prosemirror-transform": deps["vprosemirror-transform"],
         },
         overrides: {
           vorderedmap: deps.vorderedmap,
+          "vprosemirror-state": deps["vprosemirror-state"],
           "vprosemirror-model": deps["vprosemirror-model"],
           "vprosemirror-transform": deps["vprosemirror-transform"],
           "prosemirror-state": deps["vprosemirror-state"],

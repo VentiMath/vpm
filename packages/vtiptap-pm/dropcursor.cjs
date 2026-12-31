@@ -1,2 +1,5 @@
 "use strict";
-module.exports = require("vprosemirror-dropcursor");
+exports.dropCursor = require("vprosemirror-dropcursor/bind")(
+  require("./state.cjs").Plugin,
+  require("./transform.cjs").dropPoint,
+);

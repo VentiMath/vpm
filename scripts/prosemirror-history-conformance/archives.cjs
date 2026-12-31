@@ -29,6 +29,7 @@ try {
     "vorderedmap",
     "vprosemirror-model",
     "vprosemirror-transform",
+    "vprosemirror-view",
     "vprosemirror-state",
     "vrope-sequence",
     "vprosemirror-history",
@@ -66,7 +67,6 @@ try {
         type: "module",
         dependencies: {
           ...deps,
-          "prosemirror-view": "1.46.0",
           "prosemirror-state": deps["vprosemirror-state"],
           "prosemirror-model": deps["vprosemirror-model"],
           "prosemirror-transform": deps["vprosemirror-transform"],

@@ -1,1 +1,1 @@
-export * from "prosemirror-schema-list";
+export * from "vprosemirror-schema-list";

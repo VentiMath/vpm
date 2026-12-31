@@ -13,7 +13,7 @@ import {
   type PluginView,
 } from "vprosemirror-state";
 import { Schema } from "vprosemirror-model";
-import type { EditorView, EditorProps } from "prosemirror-view";
+import type { EditorView, EditorProps } from "vprosemirror-view";
 const key = new PluginKey<number>("count");
 const field: StateField<number> = { init: () => 0, apply: (_tr, n) => n + 1 };
 const plugin = new Plugin({

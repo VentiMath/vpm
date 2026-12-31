@@ -1,2 +1,2 @@
 "use strict";
-module.exports = require("prosemirror-history");
+module.exports = require("vprosemirror-history");

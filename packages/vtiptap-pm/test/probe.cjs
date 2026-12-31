@@ -13,10 +13,36 @@ async function verify() {
   const { keymap } = await host("keymap");
   const { toggleMark } = await host("commands");
   const { splitListItem } = await host("schema-list");
-  const { CellSelection } = await host("tables");
   assert.equal(typeof splitListItem, "function");
   assert.equal(typeof EditorView, "function");
-  assert.ok(CellSelection.prototype instanceof Selection);
+  if (process.env.VPM_RELEASED_PM) {
+    const { CellSelection } = await host("tables");
+    assert.ok(CellSelection.prototype instanceof Selection);
+  } else {
+    assert.equal(
+      require("vtiptap-pm/package.json").exports["./tables"],
+      undefined,
+    );
+    await assert.rejects(
+      async () => host("tables"),
+      (e) =>
+        [
+          "ERR_PACKAGE_PATH_NOT_EXPORTED",
+          "MODULE_NOT_FOUND",
+          "ERR_MODULE_NOT_FOUND",
+        ].includes(e.code),
+    );
+    for (const [part, cls] of [
+      ["state", Selection],
+      ["view", EditorView],
+      ["model", Schema],
+      ["gapcursor", GapCursor],
+      ["transform", Transform],
+    ]) {
+      assert.equal((await import("vtiptap-pm/" + part))[cls.name], cls);
+      assert.equal(require("vtiptap-pm/" + part)[cls.name], cls);
+    }
+  }
   if (process.env.VPM_TIPTAP_PACKED) {
     for (const [sub, klass] of [
       ["state", Selection],
@@ -28,8 +54,8 @@ async function verify() {
       assert.equal((await read("@tiptap/pm/" + sub))[klass.name], klass);
     }
   } else {
-    assert.equal((await read("prosemirror-state")).Selection, Selection);
-    assert.equal((await read("prosemirror-model")).Schema, Schema);
+    assert.equal((await read("vprosemirror-state")).Selection, Selection);
+    assert.equal((await read("vprosemirror-model")).Schema, Schema);
   }
   const schema = new Schema({
     nodes: {

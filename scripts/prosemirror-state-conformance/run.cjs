@@ -66,8 +66,8 @@ const config = {
       "vprosemirror-state": [
         path.join(root, "packages/vprosemirror-state/index.d.ts"),
       ],
-      "prosemirror-view": [
-        path.join(__dirname, "node_modules/prosemirror-view/dist/index.d.ts"),
+      "vprosemirror-view": [
+        path.join(root, "packages/vprosemirror-view/index.d.cts"),
       ],
       "prosemirror-state": [
         path.join(root, "packages/vprosemirror-state/index.d.ts"),

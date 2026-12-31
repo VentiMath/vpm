@@ -1,1 +1,1 @@
-export * from "prosemirror-commands";
+export * from "vprosemirror-commands";

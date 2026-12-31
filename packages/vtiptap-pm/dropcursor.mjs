@@ -1,1 +1,2 @@
-export * from "vprosemirror-dropcursor";
+import api from "./dropcursor.cjs";
+export const { dropCursor } = api;

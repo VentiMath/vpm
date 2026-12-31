@@ -9,12 +9,8 @@ const temp = fs.realpathSync(
   fs.mkdtempSync(path.join(os.tmpdir(), "vpm-editor-")),
 );
 const modules = path.join(__dirname, "node_modules");
-const packages = [
-  "vprosemirror-dropcursor",
-  "vprosemirror-gapcursor",
-  "vtiptap-pm",
-  "vtiptap-react",
-];
+const { pm, files } = require("./closure.cjs");
+const packages = [...pm, "vtiptap-react", "vtiptap-core"];
 const peers = [
   "react",
   "react-dom",
@@ -22,13 +18,6 @@ const peers = [
   "@types/react",
   "@types/react-dom",
   "csstype",
-  "@tiptap/core",
-  "orderedmap",
-  "rope-sequence",
-  "w3c-keyname",
-  ...Object.keys(
-    require("../../packages/vtiptap-pm/package.json").dependencies,
-  ).filter((n) => n.startsWith("prosemirror-")),
 ];
 function run(bin, args, cwd = temp) {
   try {
@@ -57,7 +46,7 @@ function pack(name) {
   if (own)
     assert.deepEqual(
       asset.files.map((f) => f.path).sort(),
-      ["package.json", ...require(folder + "/package.json").files].sort(),
+      ["package.json", ...files(name)].sort(),
     );
   return "file:../" + asset.filename;
 }
@@ -66,7 +55,11 @@ try {
   const deps = Object.fromEntries(
     [...packages, ...peers].map((name) => [name, pack(name)]),
   );
-  const pins = { ...deps, "@tiptap/pm": deps["vtiptap-pm"] };
+  const pins = {
+    ...deps,
+    "@tiptap/pm": deps["vtiptap-pm"],
+    "@tiptap/core": deps["vtiptap-core"],
+  };
   for (const manager of ["npm", "bun"]) {
     const dir = path.join(temp, manager);
     fs.mkdirSync(dir);
@@ -106,13 +99,15 @@ try {
         require(dir + "/node_modules/@tiptap/pm/package.json").name,
         "vtiptap-pm",
       );
-      for (const omitted of [
-        "changeset",
-        "inputrules",
-        "dropcursor",
-        "gapcursor",
-      ])
-        assert.ok(!fs.existsSync(dir + "/node_modules/prosemirror-" + omitted));
+      assert.equal(
+        require(dir + "/node_modules/@tiptap/core/package.json").name,
+        "vtiptap-core",
+      );
+      assert.doesNotMatch(
+        next,
+        /"(?:node_modules\/)?(?:prosemirror-[^"]+|orderedmap|rope-sequence|w3c-keyname)"/,
+      );
+      assert.doesNotMatch(next, /prosemirror-tables/);
       installed.check(dir, run);
       console.log(
         manager,

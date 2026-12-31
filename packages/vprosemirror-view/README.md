@@ -1,6 +1,6 @@
 # vprosemirror-view
 
-The root exports EditorView, Decoration and DecorationSet for the documentation editor, targeting prosemirror-view 1.46.0. Use one model, state and transform graph across the editor, plugins and view. The separate read-only entry still uses the VPM model.
+The root exports EditorView, Decoration and DecorationSet for the documentation editor, targeting prosemirror-view 1.46.0. The editable view imports the VPM model and state directly. CommonJS and ESM share one EditorView class. The read-only entry uses the same VPM model.
 
 The editable host uses the same retained records for drawing, coordinate lookup and selection. It routes keyboard and clipboard input through plugin props, commits native composition at its end, and keeps mounted task and upload controls alive across neighboring edits. A view owns its listeners, node views and observer. Destroying an externally mounted view restores the host attributes.
 

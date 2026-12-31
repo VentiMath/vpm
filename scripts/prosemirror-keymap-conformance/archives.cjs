@@ -29,6 +29,7 @@ try {
     "vorderedmap",
     "vprosemirror-model",
     "vprosemirror-transform",
+    "vprosemirror-view",
     "vprosemirror-state",
     "vw3c-keyname",
     "vprosemirror-keymap",
@@ -67,7 +68,6 @@ try {
         dependencies: {
           ...deps,
           "prosemirror-keymap": deps["vprosemirror-keymap"],
-          "prosemirror-view": "1.46.0",
           "prosemirror-state": deps["vprosemirror-state"],
           "prosemirror-model": deps["vprosemirror-model"],
           "prosemirror-transform": deps["vprosemirror-transform"],

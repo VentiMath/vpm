@@ -1,2 +1,2 @@
 "use strict";
-module.exports = require("prosemirror-transform");
+module.exports = require("vprosemirror-transform");

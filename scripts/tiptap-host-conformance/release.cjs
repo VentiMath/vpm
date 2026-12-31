@@ -133,7 +133,7 @@ function check({ dir, manager, manifest, consumer, local, published, run }) {
   );
   assert.deepEqual(fs.readFileSync(lock), original);
   inspect(dir, manifest, staged);
-  const env = { VPM_TIPTAP_PACKED: "1" };
+  const env = { VPM_TIPTAP_PACKED: "1", VPM_RELEASED_PM: "1" };
   const installed = require("./installed.cjs");
   installed.setup(dir);
   installed.check(dir, (cmd, args, cwd) => run(cmd, args, cwd, env));

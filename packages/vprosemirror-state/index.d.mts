@@ -8,7 +8,7 @@ import type {
 } from "vprosemirror-model";
 import { Transform } from "vprosemirror-transform";
 import type { Mappable } from "vprosemirror-transform";
-import type { EditorView, EditorProps } from "prosemirror-view";
+import type { EditorView, EditorProps } from "vprosemirror-view";
 
 export interface EditorStateConfig {
   schema?: Schema;

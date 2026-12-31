@@ -33,7 +33,7 @@ No upstream runtime source is shipped. The helper does not replace the editor
 view, prevent default itself or implement native keyboard layouts/IME.
 
 All editor imports must resolve one coherent model/state/transform graph. State's
-optional `prosemirror-view` peer supplies TypeScript view declarations; this
+optional `vprosemirror-view` peer supplies TypeScript view declarations; this
 package does not import the view runtime. Browser consumers use DOM declarations.
 
 ## SimpleEditor integration

@@ -4,8 +4,8 @@ const { test } = require("node:test"),
 const {
   JSDOM,
 } = require("../../../scripts/prosemirror-view-conformance/node_modules/jsdom");
-const { Schema } = require("prosemirror-model");
-const { EditorState, Plugin, TextSelection } = require("prosemirror-state");
+const { Schema } = require("vprosemirror-model");
+const { EditorState, Plugin, TextSelection } = require("vprosemirror-state");
 const { EditorView, Decoration, DecorationSet } = require("../index.cjs");
 function fixture(props = {}, plugins = []) {
   const { window } = new JSDOM("<body><main class='host'></main>", {

@@ -23,27 +23,27 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-31T05:16:57.440Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T17:47:38.458Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Start history and both cursor plugins | 1521 | 1522 | -0.3% | 7.3% | -2.5% | 7.5% | unestablished at this precision |
-| Select between adjacent rules | 143 | 78 | -45.2% | -39% | -48.1% | 1.8% | lower time in every pair, beyond control spread |
-| Bold text and undo | 6459 | 6073 | -3.8% | -5.4% | -3.8% | 18.1% | unestablished at this precision |
+| Start history and both cursor plugins | 1427 | 2500 | 72.5% | 63% | 84.8% | 9.6% | higher time in every pair, beyond control spread |
+| Select between adjacent rules | 144 | 106 | -26.2% | -27.3% | -23.8% | 0.9% | lower time in every pair, beyond control spread |
+| Bold text and undo | 5871 | 4541 | -26.2% | -12.9% | -34% | 13.4% | unestablished at this precision |
 
 ## Bun 1.5.0
 
-Recorded 2026-12-31T05:17:09.899Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T17:47:51.308Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Start history and both cursor plugins | 1293 | 1301 | 3.1% | 3.1% | 7.6% | 13% | unestablished at this precision |
-| Select between adjacent rules | 120 | 67 | -44% | -45.1% | -42.1% | 5.3% | lower time in every pair, beyond control spread |
-| Bold text and undo | 3729 | 3826 | 5.9% | -3.8% | 6.5% | 2.6% | unestablished at this precision |
+| Start history and both cursor plugins | 1323 | 1372 | 4.8% | 7.3% | 3.8% | 3.2% | unestablished at this precision |
+| Select between adjacent rules | 121 | 77 | -36.2% | -35.9% | -36.3% | 6.8% | lower time in every pair, beyond control spread |
+| Bold text and undo | 3413 | 4058 | 17.1% | 17.1% | 17% | 4.4% | higher time in every pair, beyond control spread |
 
 ## Reproduce
 

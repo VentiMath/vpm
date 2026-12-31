@@ -1,1 +1,1 @@
-export * from "prosemirror-transform";
+export * from "vprosemirror-transform";

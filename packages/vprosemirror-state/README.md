@@ -24,7 +24,7 @@ inserted text ends at that selection’s mapped end, matching upstream.
 Text, node and all-document selections, selection search and JSON, stored marks,
 transaction metadata, plugin keys, reconfiguration and ordered append/filter hooks
 are implemented. Public declarations retain typed plugin props and view callbacks.
-The optional `prosemirror-view` peer supplies view declarations. The package
+The optional `vprosemirror-view` peer supplies view declarations. The package
 does not import a view at runtime.
 
 ### One state instance per editor
