@@ -23,37 +23,41 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-11-07T08:31:35.048Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T09:16:09.745Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| create state without plugins | 247 | 77 | -68.8% | -69% | -68.4% | 1.5% | lower time in every pair, beyond control spread |
-| create state with eight plugin fields | 807 | 434 | -46.2% | -46.8% | -45.7% | 3.7% | lower time in every pair, beyond control spread |
-| apply metadata with eight plugin fields | 430 | 247 | -42.6% | -41.9% | -43.2% | 1.3% | lower time in every pair, beyond control spread |
-| type into a text selection | 1726 | 1295 | -23.9% | -33.3% | -16.6% | 5.8% | lower time in every pair, beyond control spread |
-| replace a marked selection | 2169 | 1754 | -23.8% | -19.1% | -33.7% | 6.9% | lower time in every pair, beyond control spread |
-| append a plugin transaction | 3703 | 3408 | -9.9% | 3.1% | -22.8% | 4.9% | unestablished at this precision |
-| serialize and restore plugin state | 2343 | 1632 | -28.2% | -52.1% | -18.8% | 2.8% | lower time in every pair, beyond control spread |
-| reconfigure retained plugin fields | 482 | 277 | -41.8% | -42.8% | -41.3% | 0.9% | lower time in every pair, beyond control spread |
+| move a toolbar selection with eight plugin fields | 571 | 278 | -51.6% | -50.7% | -52.3% | 4.2% | lower time in every pair, beyond control spread |
+| append a trailing paragraph after a document change | 3882 | 3031 | -21.5% | -10.7% | -27.5% | 2% | lower time in every pair, beyond control spread |
+| create state without plugins | 253 | 82 | -67.1% | -68.3% | -66.5% | 2.5% | lower time in every pair, beyond control spread |
+| create state with eight plugin fields | 796 | 441 | -44.6% | -46.6% | -43.2% | 1% | lower time in every pair, beyond control spread |
+| apply metadata with eight plugin fields | 435 | 253 | -41.9% | -42.3% | -41.9% | 2.1% | lower time in every pair, beyond control spread |
+| type into a text selection | 1684 | 1392 | -19.8% | -16.4% | -26.9% | 7.1% | lower time in every pair, beyond control spread |
+| replace a marked selection | 2547 | 1641 | -36.3% | -43.6% | -30.6% | 21.2% | lower time in every pair, beyond control spread |
+| append a plugin transaction | 4184 | 3188 | -29.3% | -29.6% | -22.7% | 10.5% | lower time in every pair, beyond control spread |
+| serialize and restore plugin state | 1978 | 1633 | -17.3% | -21.2% | -17.3% | 19.4% | unestablished at this precision |
+| reconfigure retained plugin fields | 456 | 272 | -39.8% | -38.2% | -39.8% | 3.3% | lower time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-11-07T08:32:08.166Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T09:16:49.409Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| create state without plugins | 128 | 89 | -30.6% | -29.5% | -30.6% | 3.7% | lower time in every pair, beyond control spread |
-| create state with eight plugin fields | 654 | 240 | -63% | -65.6% | -61.2% | 5% | lower time in every pair, beyond control spread |
-| apply metadata with eight plugin fields | 331 | 184 | -44.2% | -47.6% | -13.5% | 0.2% | unestablished at this precision |
-| type into a text selection | 951 | 961 | -1.9% | -2.9% | 0.4% | 12.7% | unestablished at this precision |
-| replace a marked selection | 1302 | 1150 | -9.8% | -16.1% | -6.6% | 2.3% | lower time in every pair, beyond control spread |
-| append a plugin transaction | 2332 | 2254 | -4.3% | -5.8% | -1.2% | 3.7% | unestablished at this precision |
-| serialize and restore plugin state | 968 | 739 | -24.4% | -29.5% | -16.4% | 10.8% | unestablished at this precision |
-| reconfigure retained plugin fields | 333 | 120 | -64% | -63.4% | -64.2% | 6.7% | lower time in every pair, beyond control spread |
+| move a toolbar selection with eight plugin fields | 381 | 183 | -51.9% | -53.1% | -51.5% | 1.6% | lower time in every pair, beyond control spread |
+| append a trailing paragraph after a document change | 1866 | 2045 | 9.5% | 6.7% | 11.2% | 3.4% | unestablished at this precision |
+| create state without plugins | 136 | 108 | -20.7% | -20.7% | -20.7% | 0.6% | lower time in every pair, beyond control spread |
+| create state with eight plugin fields | 664 | 249 | -62.5% | -63% | -62.1% | 1.5% | lower time in every pair, beyond control spread |
+| apply metadata with eight plugin fields | 349 | 196 | -43.9% | -45% | -37.9% | 2.1% | lower time in every pair, beyond control spread |
+| type into a text selection | 999 | 1054 | 5.5% | 5.5% | 6.5% | 10.3% | unestablished at this precision |
+| replace a marked selection | 1433 | 1123 | -21.7% | -17.6% | -23.5% | 9.3% | lower time in every pair, beyond control spread |
+| append a plugin transaction | 2348 | 2611 | 9.8% | 9.6% | 12.9% | 2% | higher time in every pair, beyond control spread |
+| serialize and restore plugin state | 998 | 708 | -29.1% | -27.6% | -29.9% | 3.2% | lower time in every pair, beyond control spread |
+| reconfigure retained plugin fields | 314 | 133 | -57.5% | -57.8% | -57.5% | 2.6% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

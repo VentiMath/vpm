@@ -53,6 +53,49 @@ function prepare(file, n = 0) {
 }
 const cases = [
   {
+    name: "move a toolbar selection with eight plugin fields",
+    make(file) {
+      const { state, lib, doc } = prepare(file, 8);
+      return () =>
+        state.apply(
+          state.tr.setSelection(lib.TextSelection.create(doc, 10, 5)),
+        );
+    },
+    validate(state) {
+      assert.equal(state.selection.anchor, 10);
+      assert.equal(state.selection.head, 5);
+      for (const plugin of state.plugins)
+        assert.equal(plugin.getState(state), 1);
+    },
+  },
+  {
+    name: "append a trailing paragraph after a document change",
+    make(file) {
+      const { lib, doc, schema } = prepare(file);
+      const trailing = new lib.Plugin({
+        appendTransaction(transactions, _old, next) {
+          if (
+            !transactions.some((tr) => tr.docChanged) ||
+            !next.doc.lastChild.content.size
+          )
+            return null;
+          return next.tr.insert(
+            next.doc.content.size,
+            schema.nodes.paragraph.create(),
+          );
+        },
+      });
+      const state = lib.EditorState.create({ doc, plugins: [trailing] });
+      return () => state.applyTransaction(state.tr.insertText("!"));
+    },
+    validate(result) {
+      assert.equal(result.transactions.length, 2);
+      assert.equal(result.state.doc.childCount, 3);
+      assert.equal(result.state.doc.lastChild.content.size, 0);
+      assert.equal(result.state.selection.head, 2);
+    },
+  },
+  {
     name: "create state without plugins",
     make(file) {
       const { lib, doc } = prepare(file);

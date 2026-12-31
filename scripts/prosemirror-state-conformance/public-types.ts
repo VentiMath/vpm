@@ -55,6 +55,16 @@ const schema = new Schema({
 });
 const state = EditorState.create({ schema, plugins: [plugin] });
 const transaction: Transaction = state.tr.insertText("hello");
+// The trailing paragraph extension calls the inherited transform API.
+const trailing = new Plugin({
+  appendTransaction(transactions, _oldState, current) {
+    if (!transactions.some((tr) => tr.docChanged)) return null;
+    const tr = current.tr;
+    const paragraph = current.schema.nodes.paragraph.create();
+    return tr.insert(tr.doc.content.size, paragraph);
+  },
+});
+void trailing;
 const command: Command = (s, dispatch) => {
   dispatch?.(s.tr);
   return true;

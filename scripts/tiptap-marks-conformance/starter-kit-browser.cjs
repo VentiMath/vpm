@@ -35,7 +35,7 @@ async function exercise(browser, root, names, candidate) {
  `;
   const local = candidate && process.env.VPM_EDITING === "1";
   const result = await build({
-    alias: local ? editing.aliases(require("./host.cjs").pinned("current")) : undefined,
+    alias: local ? editing.aliases() : undefined,
     stdin: {
       contents,
       resolveDir: (candidate && process.env.VPM_INSTALL) || root,

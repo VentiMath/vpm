@@ -1,9 +1,7 @@
 # vprosemirror-state
 
 Independent editor state, transactions, selections and plugins targeting
-`prosemirror-state` **1.4.4**, the version used by VentiMath and the current release
-checked on 2026-11-06. Runtime code is written for VPM; upstream runtime files are
-not included.
+`prosemirror-state` **1.4.4**, as used by VentiMath with Tiptap 3.35.3.
 
 ```js
 import { EditorState, TextSelection } from 'vprosemirror-state';
@@ -26,20 +24,22 @@ inserted text ends at that selection’s mapped end, matching upstream.
 Text, node and all-document selections, selection search and JSON, stored marks,
 transaction metadata, plugin keys, reconfiguration and ordered append/filter hooks
 are implemented. Public declarations retain typed plugin props and view callbacks.
-The optional `prosemirror-view` peer supplies those **types**; it is never imported
-by this package's runtime. TypeScript browser consumers must provide that peer
-until a VPM view replacement exists.
+The optional `prosemirror-view` peer supplies view declarations. The package
+does not import a view at runtime.
 
-The two runtime dependencies are `vprosemirror-model` 1.26.0 and
-`vprosemirror-transform` 1.14.0. Tiptap integrations must resolve every model, state
-and transform import to one coherent graph, including imports inside plugins and
-the view. The conformance fixture demonstrates those aliases. Installing this
-package alongside separate upstream class instances is not an editor migration.
+### One state instance per editor
 
-Verified scope includes VentiMath's Tiptap 2.11.7 commands, history, link selection,
-blurred-selection decorations, trailing-paragraph plugin state and view lifecycle.
-The browser view implementation, complete app adoption, IME and collaborative
-transport acceptance remain separate. No consumer release is claimed here.
+Resolve the PM host, plugins, view and history to one copy each of
+`vprosemirror-state` 1.4.4, `vprosemirror-model` 1.26.0 and
+`vprosemirror-transform` 1.14.0. The ESM entry re-exports the CommonJS classes.
+Duplicate runtimes split the selection registry and plugin keys.
+
+For an app using dependency overrides, point TypeScript path aliases at
+the installed package directories. Pointing directly to `index.cjs` can
+hide the Transform declarations inherited by `Transaction`, including
+`doc`, `docChanged` and `insert`. The [shared editor fixture](../../scripts/tiptap-host-conformance/README.md)
+checks the editable view, toolbar selection, history and silent content loads.
+Mobile IME and collaborative transport remain outside this check.
 
 ## Differences from upstream
 
@@ -55,13 +55,13 @@ Application validation still belongs at the application's input boundary.
 
 ## Verification
 
-All **35 unchanged upstream tests** pass on Node 24 and Bun 1.4.4. Eight original
+All **35 unchanged upstream tests** pass on Node 24 and Bun 1.5.0. Eight original
 contract groups cover 3,000 deterministic editor operations, exhaustive selection
 boundaries in a nested document, bookmark mapping, multirange edits, multi-plugin
 appending/filtering, partial plugin state, JSON, reconfiguration and invalid input.
 
-The controls compare state 1.4.4 with historical model/transform 1.25.12/1.12.5 and
-VentiMath's pinned 1.25.4/1.11.0. Real Tiptap callers run in Node, Bun and Chrome.
+The controls compare state 1.4.4 with model/transform 1.26.0/1.14.0 and
+historical 1.25.4/1.11.0. Real Tiptap callers run in Node, Bun and Chrome.
 Packed npm/Bun installs, CJS/ESM identity and TypeScript 7 declarations are checked.
 See the [conformance fixture](../../scripts/prosemirror-state-conformance/README.md)
 and [measurements](bench/results/README.md) for reproduction and limits.

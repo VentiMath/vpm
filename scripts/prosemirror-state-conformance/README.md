@@ -14,17 +14,17 @@ node scripts/prosemirror-state-conformance/run.cjs
 node scripts/prosemirror-state-conformance/archives.cjs
 ```
 
-Use Node 24 and Bun 1.4.4. The run script checks 35 unchanged upstream tests and six
+Use Node 24 and Bun 1.5.0. The run script checks 35 unchanged upstream tests and eight
 original contract groups on both runtimes, then compares 13 real Tiptap command
 snapshots and four application-shaped plugin behaviors. These cover link range
 selection, blurred selection decorations, trailing-paragraph state and editor-view
 lifecycle. The custom plugin contracts are based on VentiMath's link, selection
 and trailing-node extensions, not a claim of running its entire application.
 
-Three graphs run separately: upstream state 1.4.4 with current model/transform
-1.25.12/1.12.5; the same state version with app model/transform 1.25.4/1.11.0; and
-VPM replacements of all three. Upstream view and the Tiptap callers are test
-consumers. This work does not replace the view implementation.
+The controls cover state 1.4.4 with model/transform 1.26.0/1.14.0 and
+historical 1.25.4/1.11.0 alongside the VPM implementations. The Bundler
+consumer uses package directory aliases and compiles a trailing paragraph
+plugin that calls the inherited Transform methods on a Transaction.
 
 The archive check packs the VPM closure, compares bytes to source, excludes
 fixtures, installs with npm/Bun, repeats frozen installs, checks CJS/ESM identity,

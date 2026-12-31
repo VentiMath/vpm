@@ -62,7 +62,7 @@ async function compile(file, own, mode, extra = []) {
     const editable = process.env.VPM_EDITABLE === "1";
     const editing = own && editable && process.env.VPM_EDITING === "1"
       ? require("./editing.cjs") : null;
-    if (editing) Object.assign(aliases, editing.aliases(__dirname));
+    if (editing) Object.assign(aliases, editing.aliases());
     if (own && editable) {
       aliases["prosemirror-view"] = "vprosemirror-view";
       extra = [
@@ -114,7 +114,7 @@ async function compile(file, own, mode, extra = []) {
           "vtiptap-core",
           "vprosemirror-view",
           editing ? "vprosemirror-model" : "prosemirror-model",
-          "prosemirror-state",
+          editing ? "vprosemirror-state" : "prosemirror-state",
         ]) {
           assert.equal(
             modules.filter(

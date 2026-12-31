@@ -64,7 +64,7 @@ try {
         type: "module",
         dependencies: {
           ...deps,
-          "prosemirror-view": "1.42.9",
+          "prosemirror-view": "1.46.0",
           "prosemirror-state": deps["vprosemirror-state"],
           "prosemirror-model": deps["vprosemirror-model"],
           "prosemirror-transform": deps["vprosemirror-transform"],
@@ -173,6 +173,18 @@ try {
             target: "ES2022",
             module: resolution === "Bundler" ? "Preserve" : resolution,
             moduleResolution: resolution,
+            // Match the app's directory aliases, retaining the declarations
+            // that TypeScript needs for Transaction's Transform base class.
+            ...(resolution === "Bundler"
+              ? {
+                  paths: Object.fromEntries(
+                    ["model", "transform"].map((part) => [
+                      "vprosemirror-" + part,
+                      ["./node_modules/prosemirror-" + part],
+                    ]),
+                  ),
+                }
+              : {}),
             lib: ["ES2022", "DOM"],
             types: [],
           },

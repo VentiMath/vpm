@@ -3,7 +3,7 @@
     "name": "prosemirror-state",
     "version": "1.4.4",
     "repository": "https://github.com/ProseMirror/prosemirror-state",
-    "checked": "2026-11-06",
+    "checked": "2026-12-31",
     "integrity": "sha512-6jiYHH2CIGbCfnxdHbXZ12gySFY/fz/ulZE333G6bPqIZ4F+TXo9ifiR86nAHpWnfoNjOb3o5ESi7J8Uz1jXHw=="
   },
   "sourceSHA256": {
@@ -14,12 +14,13 @@
   "implementation": {
     "kind": "independent implementation",
     "replacementStatus": "complete for documented application scope",
-    "targetScope": "State 1.4.4 editor state, transactions, text/node/all selections, bookmarks and plugin lifecycle; real Tiptap 2.11.7 commands and application-shaped link, trailing-node and selection plugins with current/app model and transform controls. Browser view implementation, IME, full application integration and collaborative transport acceptance are separate."
+    "targetScope": "State 1.4.4 with Model 1.26.0, Transform 1.14.0 and History 1.5.3. Includes Tiptap 3.35.3 toolbar selections, undo/redo, silent document loads, plugin and view lifecycle. Legacy Tiptap 2 contracts are retained."
   },
   "changes": [
     "Independent state and transaction implementation, with precomputed plugin field and append-hook lists.",
     "Selection JSON positions require nonnegative safe integers; selection registration and transaction metadata do not inherit object prototype names. Plugin props use own keys.",
     "Two VPM runtime dependencies: vprosemirror-model 1.26.0 and vprosemirror-transform 1.14.0. No upstream runtime source shipped.",
-    "Optional prosemirror-view peer supplies consumer view types only. EditorView remains outside this implementation."
+    "Optional prosemirror-view peer supplies consumer view types only. EditorView remains outside this implementation.",
+    "Tiptap 3.35.3, StarterKit, History and the editable view share state, plugin and selection instances. The browser bundle check rejects duplicate state modules."
   ]
 }
