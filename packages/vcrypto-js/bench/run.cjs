@@ -12,7 +12,29 @@ const paper = JSON.stringify(
   payload = "eyJhbGciOiJIUzI1NiJ9.eyJpZCI6ImZpeHR1cmUtdXNlciJ9",
   key = "public-fixture-key";
 const hash = (s) => crypto.createHash("sha256").update(s).digest("hex");
+const entries = Array.from({ length: 50 }, (_, i) => ({
+  label: String(i + 1),
+  problem: { id: "fixture-α-" + i },
+}));
 const cases = [
+  {
+    name: "50-entry reader version including serialization",
+    make(file) {
+      const { SHA256 } = require(file);
+      return () =>
+        SHA256(
+          JSON.stringify(
+            entries.map(({ label, problem }) => [label, problem.id]),
+          ),
+        ).toString();
+    },
+    validate(v) {
+      assert.equal(
+        v,
+        hash(JSON.stringify(entries.map((e) => [e.label, e.problem.id]))),
+      );
+    },
+  },
   ...[
     [short, "short SHA256 digest"],
     [paper, "contest paper version SHA256"],

@@ -1,3 +1,2 @@
-import { type Encoder, SHA256, HmacSHA256 } from "./index.cjs";
-declare const value: typeof SHA256;
-export default value;
+import { SHA256 as value } from "./index.cjs";
+export = value;

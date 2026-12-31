@@ -22,4 +22,18 @@ node scripts/crypto-js-conformance/archives.cjs
 
 [Isolated measurements](../../packages/vcrypto-js/bench/results/README.md) retain and validate the consumed result, use separate balanced workers and identical-source controls. These measure synchronous hashing/encoding, not whole-page or authentication throughput.
 
-The Node/Bun benchmark selects `index.native.cjs`, the entry their package conditions resolve. The synchronous browser kernel has correctness checks but no browser timing claim; timings from a JavaScript engine running the fallback would not describe the native package entry.
+The Node/Bun benchmark selects `index.native.cjs`, the entry their package conditions resolve. The browser has a separate benchmark because it uses a different implementation.
+
+## Frontend substitution
+
+Replace the three callers’ package prefixes, import `WordArray` from `vcrypto-js` in the mock encoder, and keep the input string separate from the HMAC result. Remove `@types/crypto-js` alongside `crypto-js`. There is no alias or ambient namespace. See the [ESM consumer](consumer.mts) and [CommonJS consumer](consumer.cts).
+
+In an isolated installation of the recorded application revision, the packed archive replaced both dependency records. A second installation from the frozen Bun lock passed the frontend typecheck and Vite build. The compiler listed only the VPM declarations for these imports. The application’s nine related files had 113 passing tests and five failures in an archive dialog. The unmodified control reproduced all five failures. Providing the test environment with `CSS.escape` from `vcss-escape` brought the affected file to 46 of 46 on both installations.
+
+The [archive check](archives.cjs) removes the installed tree before reinstalling from each lock. Both installs check the exact declaration files for each module system. For browser checks, `VPM_CRYPTO_PACKAGE` may name an absolute installed package directory. The browser bundle resolves through the package export map and uses the same four subpaths as the callers.
+
+## Browser measurement
+
+After installing both this fixture and the [browser tools](../reader-conformance), run `OUTPUT=packages/vcrypto-js/bench/results/chrome.json node packages/vcrypto-js/bench/browser.cjs`. Set `CHROME_BIN` for a nonstandard Chrome location.
+
+[Chrome samples](../../packages/vcrypto-js/bench/results/chrome.json) cover the 50-entry reader version including serialization and hexadecimal output. Four balanced comparisons used fresh browsers for each side. Each browser warmed up for at least 200 ms and ran 12 blocks of 750 calls. Two additional same-source pairs measured noise. All returned digests agreed. The median paired change was −9.6%, beyond the 2.7% control spread in each pair. These measurements cover synchronous work inside the page and exclude the browser startup and page load.

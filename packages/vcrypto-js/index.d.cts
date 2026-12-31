@@ -21,10 +21,3 @@ export function SHA256(message: Message): WordArray;
 export function HmacSHA256(message: Message, key: Message): WordArray;
 export const enc: { Hex: Encoder; Utf8: Encoder; Base64: Encoder };
 export const lib: { WordArray: typeof WordArray };
-declare const api: {
-  SHA256: typeof SHA256;
-  HmacSHA256: typeof HmacSHA256;
-  enc: typeof enc;
-  lib: typeof lib;
-};
-export default api;

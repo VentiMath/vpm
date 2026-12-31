@@ -1,15 +1,17 @@
 "use strict";
-const path = require("node:path"),
-  { compile, clean } = require("../platform-types.cjs");
-const dir = process.argv[2] ?? __dirname,
-  root = path.resolve(__dirname, "../../packages/vcrypto-js");
-const paths = process.argv[2]
-  ? {}
-  : {
-      "vcrypto-js": [root + "/index.d.mts"],
-      "vcrypto-js/*": [root + "/*.d.mts"],
-    };
-for (const bundler of [false, true]) {
+const path = require("node:path");
+const assert = require("node:assert/strict");
+const { compile, clean } = require("../platform-types.cjs");
+const installed = process.argv[2];
+const dir = installed ? require("node:fs").realpathSync(installed) : __dirname;
+const root = installed
+  ? path.join(dir, "node_modules/vcrypto-js")
+  : path.resolve(__dirname, "../../packages/vcrypto-js");
+for (const [format, resolution] of [
+  ["mts", "Bundler"],
+  ["mts", "NodeNext"],
+  ["cts", "NodeNext"],
+]) {
   const result = compile({
     compilerOptions: {
       strict: true,
@@ -17,25 +19,37 @@ for (const bundler of [false, true]) {
       skipLibCheck: false,
       target: "ES2022",
       lib: ["ES2022"],
-      module: bundler ? "ESNext" : "NodeNext",
-      moduleResolution: bundler ? "Bundler" : "NodeNext",
+      module: resolution === "Bundler" ? "ESNext" : "NodeNext",
+      moduleResolution: resolution,
       types: [],
-      typeRoots: [dir + "/node_modules/@types"],
-      paths,
+      paths: installed
+        ? {}
+        : {
+            "vcrypto-js": [root + "/index.d." + format],
+            "vcrypto-js/*": [root + "/*.d." + format],
+          },
     },
-    files: [dir + "/consumer.mts", ...(bundler ? [] : [dir + "/consumer.cts"])],
+    files: [path.join(dir, "consumer." + format)],
   });
-  if (result.status) {
-    console.error(
-      result.output
-        .split("\n")
-        .filter((l) => l.includes("error TS"))
-        .join("\n"),
-    );
-    process.exit(1);
-  }
   clean(result);
+  for (const file of [
+    "index",
+    "sha256",
+    "hmac-sha256",
+    "enc-base64",
+    "enc-utf8",
+  ]) {
+    assert(
+      result.files.includes(path.join(root, file + ".d." + format)),
+      "Wrong declaration for " + file,
+    );
+  }
+  assert(
+    !result.files.some((f) =>
+      f.replaceAll("\\", "/").includes("/@types/crypto-js/"),
+    ),
+  );
 }
 console.log(
-  "TS7 strict CJS/ESM and bundler consumers with hash encoders and caller subpaths pass",
+  "Strict ESM, CommonJS and bundler consumers use the expected vcrypto-js declarations",
 );

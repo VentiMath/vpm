@@ -3,7 +3,7 @@
     "name": "crypto-js",
     "version": "4.2.0",
     "repository": "https://github.com/brix/crypto-js",
-    "checked": "2026-11-12"
+    "checked": "2026-12-31"
   },
   "implementation": {
     "kind": "independent implementation",
@@ -13,10 +13,11 @@
   "changes": [
     "Native Node/Bun SHA-256 and HMAC with an independent FIPS-standard synchronous browser implementation; native UTF-8/Base64 codecs and no upstream runtime copied.",
     "Typed-array input and bounded WordArray lengths; malformed hexadecimal/Base64 inputs reject rather than silently changing bytes.",
-    "Caller message/key words remain unmodified; standard vectors and independent native Node/Web Crypto oracles verify the byte contract."
+    "Caller message/key words remain unmodified; standard vectors and independent native Node/Web Crypto oracles verify the byte contract.",
+    "Direct typed subpaths and the exported WordArray type replace the global CryptoJS type dependency. CommonJS declarations reflect callable require exports."
   ],
   "caller": {
-    "revision": "664673678be2699602121ff2ceee0189c12a7e12",
+    "revision": "44fc80e85beece1034b481a3acebadfafa5f4391",
     "scope": "examAttemptAdapters and paperReaderAttemptState synchronously hash long paper version IDs; mock authApi uses HMAC and UTF-8/Base64. No production authentication or unused encryption-suite adoption is implied."
   },
   "references": [

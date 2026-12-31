@@ -10,15 +10,22 @@ const pending = new Map();
 let sequence = 0;
 (async () => {
   try {
+    // Resolve the real browser export conditions, including the default subpaths.
+    const modules = path.join(scratch, "node_modules");
+    fs.mkdirSync(modules);
+    fs.symlinkSync(
+      process.env.VPM_CRYPTO_PACKAGE ||
+        path.resolve(__dirname, "../../packages/vcrypto-js"),
+      path.join(modules, "vcrypto-js"),
+      "junction",
+    );
     require("esbuild").buildSync({
       entryPoints: [__dirname + "/browser-entry.mjs"],
       outfile: scratch + "/bundle.js",
       bundle: true,
       format: "iife",
       platform: "browser",
-      alias: {
-        "vcrypto-js": path.resolve(__dirname, "../../packages/vcrypto-js"),
-      },
+      nodePaths: [modules],
       logLevel: "silent",
     });
     server = http.createServer((req, res) => {

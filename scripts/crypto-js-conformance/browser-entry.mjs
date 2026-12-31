@@ -1,4 +1,8 @@
 import api from "vcrypto-js";
+import SHA256 from "vcrypto-js/sha256";
+import HmacSHA256 from "vcrypto-js/hmac-sha256";
+import Utf8 from "vcrypto-js/enc-utf8";
+import Base64 from "vcrypto-js/enc-base64";
 import upstream from "crypto-js";
 const hex = (bytes) =>
   Array.from(new Uint8Array(bytes), (n) =>
@@ -38,7 +42,7 @@ window.runChecks = async () => {
   }
   const ids = Array.from({ length: 150 }, (_, n) => "contest-problem-" + n);
   const version = JSON.stringify(ids);
-  if (api.SHA256(version).toString() !== upstream.SHA256(version).toString())
+  if (SHA256(version).toString() !== upstream.SHA256(version).toString())
     throw Error("Contest version changed");
   const b64 = (lib, s) =>
     lib.enc.Base64.stringify(lib.enc.Utf8.parse(s))
@@ -59,6 +63,7 @@ window.runChecks = async () => {
         .replace(/\//g, "_")
     );
   };
-  if (token(api) !== token(upstream)) throw Error("Mock token mismatch");
+  if (token({ HmacSHA256, enc: { Utf8, Base64 } }) !== token(upstream))
+    throw Error("Mock token mismatch");
   return checks + 2;
 };

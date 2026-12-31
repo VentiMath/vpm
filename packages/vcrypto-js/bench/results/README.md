@@ -23,29 +23,31 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-11-12T23:13:22.405Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T20:29:24.848Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| short SHA256 digest | 2648 | 1269 | -51.7% | -51.7% | -52.7% | 2.9% | lower time in every pair, beyond control spread |
-| contest paper version SHA256 | 67344 | 2540 | -96.2% | -96.4% | -96.1% | 1% | lower time in every pair, beyond control spread |
-| mock HMAC token signing | 12755 | 2927 | -77% | -76.9% | -77% | 81.5% | unestablished at this precision |
-| UTF8 and Base64 encoding | 92033 | 75104 | -18% | -18% | -18.4% | 2% | lower time in every pair, beyond control spread |
+| 50-entry reader version including serialization | 32976 | 7517 | -77% | -77.8% | -76.5% | 3.8% | lower time in every pair, beyond control spread |
+| short SHA256 digest | 2698 | 1222 | -55.7% | -54.4% | -56.8% | 5% | lower time in every pair, beyond control spread |
+| contest paper version SHA256 | 68695 | 2635 | -96.1% | -96.3% | -96.1% | 0.3% | lower time in every pair, beyond control spread |
+| mock HMAC token signing | 12548 | 2823 | -77.1% | -77.8% | -77% | 4.9% | lower time in every pair, beyond control spread |
+| UTF8 and Base64 encoding | 92107 | 75187 | -18.8% | -18.8% | -17.8% | 3.7% | lower time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-11-12T23:13:45.404Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T20:29:56.666Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| short SHA256 digest | 1435 | 1047 | -27.6% | -27.6% | -26.1% | 4.2% | lower time in every pair, beyond control spread |
-| contest paper version SHA256 | 47649 | 2299 | -95.1% | -95.5% | -94.9% | 1.6% | lower time in every pair, beyond control spread |
-| mock HMAC token signing | 5714 | 1306 | -77.4% | -76.5% | -78.3% | 5.7% | lower time in every pair, beyond control spread |
-| UTF8 and Base64 encoding | 56961 | 48021 | -15.9% | -14% | -15.9% | 4.3% | lower time in every pair, beyond control spread |
+| 50-entry reader version including serialization | 21178 | 2975 | -86% | -86.3% | -85.9% | 1.3% | lower time in every pair, beyond control spread |
+| short SHA256 digest | 1378 | 775 | -44.2% | -51.9% | -35.9% | 1.6% | lower time in every pair, beyond control spread |
+| contest paper version SHA256 | 46989 | 1964 | -95.8% | -95.9% | -95.8% | 4.5% | lower time in every pair, beyond control spread |
+| mock HMAC token signing | 5568 | 613 | -89% | -90.1% | -88.1% | 1.4% | lower time in every pair, beyond control spread |
+| UTF8 and Base64 encoding | 48545 | 13793 | -71.5% | -71.1% | -71.7% | 2.5% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

@@ -21,3 +21,18 @@ void [output, version, HmacSHA256(input, "key"), api.lib.WordArray.create([1])];
 SHA256();
 // @ts-expect-error unsupported cipher is not advertised
 api.AES;
+
+// The mock caller can use explicit types from its installed dependency.
+function encode(data: WordArray): string {
+  return Base64.stringify(data)
+    .replace(/=+$/, "")
+    .replaceAll("+", "-")
+    .replaceAll("/", "_");
+}
+const body = encode(Utf8.parse(JSON.stringify({ id: "fixture" })));
+const signature: string = encode(hmac(body, "fixture-key"));
+const clone: WordArray = new api.WordArray().concat(signature);
+// @ts-expect-error raw text must be encoded first
+encode("not bytes");
+// @ts-expect-error no implicit ambient namespace
+type Legacy = CryptoJS.lib.WordArray;
