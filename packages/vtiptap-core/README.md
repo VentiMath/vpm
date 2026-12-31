@@ -1,6 +1,6 @@
 # vtiptap-core
 
-VPM’s in-house editor for the SimpleEditor documentation example. The API target is Tiptap 3.35.3. This is an unreleased candidate.
+VPM’s in-house editor for the SimpleEditor documentation example. The API target is Tiptap 3.35.3.
 
 The extension host builds the document schema, resolves inherited options and hooks, supplies toolbar commands, and connects editor transactions to the React adapter. The editor and declarations use a single [vtiptap-pm](../vtiptap-pm) 3.35.3 host. Both module formats expose the same Editor, Extension, Mark and Node constructors.
 
@@ -29,7 +29,7 @@ The [host fixture](../../scripts/tiptap-host-conformance/README.md) checks the A
 
 ## Existing extension peers
 
-The current React adapter and extensions import `@tiptap/core`. In the application trial, Bun resolved that peer to the VPM Core archive via an override. The application imports the editor from `vtiptap-react`, so it needs no second direct Core installation. Pin `vtiptap-pm` and the legacy PM peer to the same new PM archive. This configuration requires both candidates. SimpleEditor has no table extension and needs no `prosemirror-tables`. Table selections are outside this package's scope.
+The current React adapter and extensions import `@tiptap/core`. In the application trial, Bun resolved that peer to the VPM Core archive via an override. The application imports the editor from `vtiptap-react`, so it needs no second direct Core installation. Pin `vtiptap-pm` and the legacy PM peer to the same new PM archive. Use matching archives from the same release. SimpleEditor has no table extension and needs no `prosemirror-tables`. Table selections are outside this package's scope.
 
 ## Performance
 

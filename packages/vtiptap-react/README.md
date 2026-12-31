@@ -38,19 +38,21 @@ export function Paper() {
   context and input state. Recheck `getPos()` and node identity when an upload
   completes. A detached view returns no position.
 
-Use one `@tiptap/core` 3.35.3 peer and bind all PM imports to the same
+Bind the shared `@tiptap/core` peer to [vtiptap-core](../vtiptap-core) 3.35.3
+and all PM imports to the same
 [vtiptap-pm](../vtiptap-pm) archive. The React host requires `react` and
 `react-dom`. This scope excludes immediate creation during render, editable
 content inside a React node view, floating and bubble menus, and React mark
-views. The in-house adapter still relies on the shared editor engine.
+views. See the [installation guide](../../docs/INSTALLATION.md#tiptap-editor-hosts)
+for the two direct pins and the extension peer overrides.
 
 ## Evidence
 
-The two-package application trial passed the site typecheck and 11 editor
-tests with 112 assertions. An isolated Chrome check exercised the actual
-toolbar, bold shortcut, undo, Enter on the upload node, the demo file upload
-and silent document replacement. The application lockfile had seven fewer
-records with both replacements. This was a local trial.
+The integrated editor trial passed the site typecheck and 19 editor tests
+with 135 assertions. Chrome exercised the toolbar, bold shortcut, history,
+nested tasks, a synthetic upload and silent replacement. The isolated
+installation removed 13 upstream package names and added 12 VPM names.
+It excluded tables. Consumers with a table extension need a different host.
 
 The [isolated benchmark](bench/results) measured 25% less Node time for
 parent rerenders. Toolbar selection and edit/undo times on both runtimes

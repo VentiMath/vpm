@@ -33,18 +33,36 @@ async function compile(file, own, mode, extra = []) {
         /node_modules\/(?:@tiptap\/(?:react|starter-kit)|prosemirror-(?:gapcursor|dropcursor|changeset|inputrules))\//,
       );
     }
-    for (const name of [
-      "prosemirror-state",
-      "prosemirror-model",
-      "prosemirror-view",
-      "@tiptap/core",
-    ]) {
-      assert.equal(
-        inputs.filter((k) => k.includes("/" + name + "/dist/index.")).length,
-        1,
-        name,
-      );
-    }
+    if (process.env.VPM_EDITING === "1") {
+      require("./editing.cjs").verify(inputs);
+      for (const file of [
+        "@tiptap/core/core.cjs",
+        "vprosemirror-view/editor.cjs",
+      ]) {
+        assert.equal(
+          inputs.filter((name) => name.endsWith("/" + file)).length,
+          1,
+          file,
+        );
+      }
+      for (const name of inputs)
+        assert.doesNotMatch(
+          name,
+          /node_modules\/(?:prosemirror-[^/]+|@tiptap\/core\/dist)\//,
+        );
+    } else
+      for (const name of [
+        "prosemirror-state",
+        "prosemirror-model",
+        "prosemirror-view",
+        "@tiptap/core",
+      ]) {
+        assert.equal(
+          inputs.filter((k) => k.includes("/" + name + "/dist/index.")).length,
+          1,
+          name,
+        );
+      }
     for (const name of [
       "vprosemirror-gapcursor",
       "vprosemirror-dropcursor",

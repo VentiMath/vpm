@@ -34,6 +34,25 @@ DOM and Tiptap core). The consumer exercises command augmentation through
 sides and measures mounted React updates with vjsdom. It holds the editor
 engine constant, including the original PM host, to isolate the React work.
 
+## Integrated release
+
+Pack a committed source revision and run both stages from the repository root.
+
+```sh
+node scripts/pack-app-release.cjs --family vtiptap-react --ref HEAD --tag vtiptap-react-3.35.3-r2 --out "$OUT"
+node scripts/check-app-release.cjs "$OUT"
+# After publication
+node scripts/check-app-release.cjs "$OUT" --published
+```
+
+The 16 archives include the two direct packages, Core and the PM dependencies.
+The release gate checks npm with local overrides. For unpublished Bun installs,
+it substitutes local dependency locations for nested URLs, validates all other
+files against the manifest and checks the staged package metadata. The public
+gate compares every download byte and installs the unmodified public URLs.
+Both stages exercise fresh installs, locked reinstalls, Node, Bun, strict
+declarations and Chrome. Keep StarterKit r2 and the existing list correction.
+
 ## Published vtiptap-react-3.35.3 host
 
 Use the tagged checkout for these original release checks. Its manifest
@@ -106,7 +125,7 @@ in both directions. The React host and StarterKit checks use the same graph.
 
 ## VPM editor integration
 
-The PM candidate has ten entry points backed by 13 VPM dependency packages.
+The integrated PM host has ten entry points backed by 13 VPM dependency packages.
 Use the same VPM host for the application and the existing `@tiptap/pm`
 peer. The model, transform and state modules use their own VPM names
 throughout. No per-module aliases or TypeScript paths are required.
@@ -115,7 +134,7 @@ identity, fresh and frozen npm and Bun installs, and rejects upstream
 ProseMirror records including tables. The [keyboard test](../prosemirror-keymap-conformance/shared-editor.cjs)
 checks handled Enter and paragraph splitting.
 
-An isolated VentiMath trial on Bun 1.5.0 paired this PM candidate with
+An isolated VentiMath trial on Bun 1.5.0 paired this PM host with
 VPM Core. The source tree and tsconfig stayed unchanged. SimpleEditor has
 no table extension and the VPM declarations have no table imports. The
 trial passed the site typecheck and all 19 editor tests. The original

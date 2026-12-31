@@ -1,7 +1,7 @@
 # vtiptap-pm
 
 The shared ProseMirror host for VentiMath's SimpleEditor on Tiptap 3.35.3.
-The workspace candidate uses VPM for all ten subpaths. The published
+The integrated host uses VPM for all ten subpaths. The published
 [original host](https://github.com/VentiMath/vpm/releases/tag/vtiptap-react-3.35.3)
 still uses the upstream engine with VPM cursors.
 
@@ -13,7 +13,7 @@ import type { Node, NodeType } from "vtiptap-pm/model";
 
 ## Integration
 
-Use this candidate together with [vtiptap-core](../vtiptap-core). Existing
+Use this host together with [vtiptap-core](../vtiptap-core). Existing
 extensions request the peer names `@tiptap/pm` and `@tiptap/core`. Bind those
 to the same VPM builds. Model, state, transform, view and history resolve
 directly by VPM name, without individual TypeScript or bundler aliases.
@@ -24,7 +24,7 @@ The available paths are `commands`, `dropcursor`, `gapcursor`, `history`,
 `keymap`, `model`, `schema-list`, `state`, `transform` and `view`.
 SimpleEditor registers no table nodes or commands. Upstream Core's types
 reference `@tiptap/pm/tables`. VPM Core has no such reference, so the
-candidate omits that path and the prosemirror-tables dependency.
+integrated host omits that path and the prosemirror-tables dependency.
 Consumers needing table selections must retain a table-capable host.
 
 ## Evidence

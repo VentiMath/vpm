@@ -6,7 +6,7 @@ The editable host uses the same retained records for drawing, coordinate lookup 
 
 The isolated SimpleEditor trial passed 19 application tests, 93 list import and paste comparisons, keyboard formatting, undo, upload and silent reload in Chrome. [Editable measurements](bench/editable/README.md) use a DOM simulator. The median mount and character-edit times were higher, particularly on Bun. Process variation was too large to establish consistent differences for any of the three cases. These timings include destroying the view and removing its owned root in the mount case.
 
-This candidate is unreleased. Native mobile keyboards, real platform IMEs, internal drag moves, bidirectional cursor boundaries and arbitrary custom views remain outside verified coverage. The historical results below concern the original read-only scope.
+Native mobile keyboards, real platform IMEs, internal drag moves, bidirectional cursor boundaries and arbitrary custom views remain outside verified coverage. The historical results below concern the original read-only scope.
 
 ## Decoration model
 

@@ -48,6 +48,7 @@ const configs={
 // Pin shared contexts at the application root as well as inside the closure.
 configs['vmui-material'].direct=configs['vmui-material'].names;
 function releaseConfig(family,tag) {
+ if(family==='vtiptap-react' && tag==='vtiptap-react-3.35.3-r2')return require('./tiptap-host-conformance/integrated-release.cjs').config;
  return family==='vtiptap-starter-kit' ? {...configs[family],...starter.forTag(tag)} : configs[family];
 }
 function build({family,ref,tag,out}) {

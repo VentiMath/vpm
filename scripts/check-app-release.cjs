@@ -14,7 +14,7 @@ async function main(){
  assert.deepEqual(manifest.packages.map(p=>p.name),config.names);
  const consumer=JSON.parse(fs.readFileSync(path.join(directory,'consumer-package.json')));
  const expected={dependencies:{...Object.fromEntries(config.direct.map(n=>[n,manifest.packages.find(p=>p.name===n).url])),...config.peers}};
- if(family==='vtiptap-react')expected.overrides={'@tiptap/pm':expected.dependencies['vtiptap-pm']};
+ if(family==='vtiptap-react')expected.overrides=Object.fromEntries(Object.entries(config.overrides).map(([key,name])=>[key,manifest.packages.find(p=>p.name===name).url]));
  if(family==='vtiptap-extension-list')expected.overrides={[family]:manifest.packages[0].url};
  assert.deepEqual(consumer,expected);
  const files=[...manifest.packages.map(p=>p.asset),'consumer-package.json','release-manifest.json'];
@@ -38,7 +38,7 @@ async function main(){
    continue;
   }
   if(family==='vtiptap-react'){
-   require('./tiptap-host-conformance/release.cjs').check({dir,manager,manifest,consumer,local,published,run});
+   require(config.names.includes('vtiptap-core')?'./tiptap-host-conformance/integrated-release.cjs':'./tiptap-host-conformance/release.cjs').check({dir,manager,manifest,consumer,local,published,run});
    continue;
   }
   // A standalone leaf installs directly from its tarball with either manager.

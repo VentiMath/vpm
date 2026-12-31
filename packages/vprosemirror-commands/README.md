@@ -59,5 +59,4 @@ identical-source controls. They measure command operations with their complete
 model/transform/state dependencies, not this package in isolation or end-to-end
 editor latency. All samples and inconclusive cases are retained.
 
-This is source-package completion. Public release, VentiMath adoption, native
-keyboard/IME acceptance and collaborative editing remain separate work.
+Native keyboard and IME acceptance and collaborative editing remain outside the verified scope.
