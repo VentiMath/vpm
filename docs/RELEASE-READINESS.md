@@ -1,7 +1,7 @@
 # Release readiness
 
 As of December 30, 2026 the workspace has **553 package folders**. GitHub has
-**43 release families** with 90 published revisions and archives for **195 distinct
+**44 release families** with 91 published revisions and archives for **195 distinct
 package folders**. The other 358 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
@@ -12,6 +12,8 @@ covers both package managers and the combined editor. The separate
 [StarterKit release](INSTALLATION.md#tiptap-starterkit) now supplies nine archives, including
 the kit and its six remaining replacements for shared Tiptap packages. The [editor hosts](INSTALLATION.md#tiptap-editor-hosts)
 supply the React and PM adapters with both cursor plugins. Core stays shared.
+Use the [List override](INSTALLATION.md#tiptap-list-correction) with the kit for
+ordered list import and paste.
 
 The [Astryx CLI release](INSTALLATION.md#astryx-design-tools) supports design
 lookups, four migrations used in the 0.1.2 upgrade, template writes and
@@ -250,7 +252,7 @@ entries blurred those boundaries.
 | `vtiptap-extension-hard-break` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor soft line breaks, continued marks, nested items and exiting code blocks. |
 | `vtiptap-extension-document` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor root structure, nested blocks, empty documents and silent replacement. |
 | `vtiptap-extension-text` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor inline text, Unicode, formatting boundaries, escaping and code whitespace. |
-| `vtiptap-extension-list` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor toolbar, numbered and bulleted lists, nested items and keyboard boundaries, alongside separate task extensions. |
+| `vtiptap-extension-list` | [Published 3.35.3 correction](INSTALLATION.md#tiptap-list-correction). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor toolbar, numbered and bulleted lists, nested items and keyboard boundaries, alongside separate task extensions. |
 | `vtiptap-pm` | [Published 3.35.3](INSTALLATION.md#tiptap-editor-hosts). Shared ProseMirror modules and VPM cursor plugins for Tiptap. | [Checks](../scripts/tiptap-host-conformance). Bind core and all extensions to one PM host. Keep the editable ProseMirror view. |
 | `vtiptap-react` | [Published 3.35.3](INSTALLATION.md#tiptap-editor-hosts). React editor lifecycle, toolbar context and upload node views for SimpleEditor. | [Checks](../scripts/tiptap-host-conformance). Requires the shared core. Covers deferred rendering and atomic uploads. |
 | `vtiptap-extensions` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor undo, redo, drop and gap cursors and opt-out for the custom trailing paragraph. |

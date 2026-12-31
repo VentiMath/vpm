@@ -33,10 +33,31 @@ import { StarterKit } from "vtiptap-starter-kit"
 
 Keep the previous 16 pins, disabled entries and custom extensions. The kit
 pins eight extensions from r2 and reuses eight of the previous URLs.
-No overrides or separate Heading and Horizontal Rule registrations are needed.
+The base kit needs no separate Heading or Horizontal Rule registration.
+Apply the [List correction](#tiptap-list-correction) for ordered HTML and clipboard content.
 Regenerate the lockfile and check the [SHA-256 sums](https://github.com/VentiMath/vpm/releases/download/vtiptap-starter-kit-3.35.3-r2/SHA256SUMS).
 See [verification](../scripts/release-verification/2026-12-30-vtiptap-starter-kit-r2.json)
 for browser, lockfile and install results.
+
+## Tiptap List correction
+
+Keep StarterKit r2 and merge the **overrides** entry from the
+[List manifest](https://github.com/VentiMath/vpm/releases/download/vtiptap-extension-list-3.35.3/consumer-package.json).
+Preserve the existing PM override. No direct List import or extra registration
+is needed. The [standalone archive](https://github.com/VentiMath/vpm/releases/tag/vtiptap-extension-list-3.35.3)
+preserves item-level marker styles and consecutive letters across `z` to `aa`.
+
+Bun 1.5.0 can retain the older List URL when the override is added to an
+existing lock. Check the **resolved List record** under `packages` in
+`bun.lock`. Its URL must contain `/vtiptap-extension-list-3.35.3/`. The kit's
+own dependency metadata still names the original archive.
+
+If the record is stale, work in a temporary copy of the manifest and lock
+with any local vendor paths available. Remove the direct StarterKit pin, run
+`bun install --lockfile-only --ignore-scripts`, restore the manifest with both
+overrides, and repeat that command. Review the lockfile diff before using it.
+Verify a clean frozen install against the [checksums](https://github.com/VentiMath/vpm/releases/download/vtiptap-extension-list-3.35.3/SHA256SUMS)
+and [editor probes](../scripts/release-verification/2026-12-30-vtiptap-starter-list.json).
 
 ## Tiptap editor hosts
 
