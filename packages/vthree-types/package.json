@@ -1,0 +1,27 @@
+{
+  "name": "vthree-types",
+  "version": "0.184.1",
+  "description": "Three.js scene, geometry and renderer types for the VentiMath frontend",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.d.ts",
+    "PROVENANCE.json"
+  ],
+  "license": "MIT",
+  "vpm": {
+    "kind": "types",
+    "upstream": "@types/three@0.184.1",
+    "typescript": ">=7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vthree-types"
+  }
+}

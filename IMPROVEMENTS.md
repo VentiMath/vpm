@@ -427,6 +427,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vestree-types](packages/vestree-types) | @types/estree 1.0.11 | Keep the extension point open for syntax tools and discriminate the supported binding patterns. Exercise real Rollup scope and name extraction on parser output. | [Caller checks](scripts/build-types-conformance#vestree-types), [measurements](packages/vestree-types/bench) |
 | [vwebxr-types](packages/vwebxr-types) | @types/webxr 0.5.24 | Keep browser XR declarations opt-in. Type the Three.js renderer and session boundary without adding a runtime dependency. | [Caller checks](scripts/build-types-conformance#vwebxr-types), [measurements](packages/vwebxr-types/bench) |
 | [vbun-types](packages/vbun-types) | bun-types 1.5.0 | Expose the test module without global server and runtime declarations. Check calls, results and replacement functions against the mocked signature. | [Caller checks](scripts/build-types-conformance#vbun-types), [measurements](packages/vbun-types/bench) |
+| [vthree-types](packages/vthree-types) | @types/three 0.184.1 | Keep the existing Three.js runtime and example imports. Require a null check when merging geometries. Three.js r184 returns null for mixed indexed and non-indexed inputs. | [Caller checks](scripts/build-types-conformance#vthree-types), [measurements](packages/vthree-types/bench) |
 | [vjsdom](packages/vjsdom) | jsdom 31.3.0 and app 27.4.0 | Build isolated test windows with VPM HTML, CSS and selectors. Exercise controlled fields, accessibility queries and print previews without a browser or a runtime dependency on jsdom. | [Caller checks](scripts/testing-library-conformance#test-windows), [measurements](packages/vjsdom/bench/results) |
 | [vparse5](packages/vparse5) | parse5 8.1.1 | Use ventities for text and attribute processing. Build directly through the caller’s tree adapter and serialize iteratively. | [Caller checks](scripts/testing-library-conformance/parse5-contract.cjs), [measurements](packages/vparse5/bench/results) |
 | [vws](packages/vws) | ws 8.23.4 | Client-only transport using Node HTTP and HTTPS upgrades. Bound message assembly and distinguish text and binary deliveries. | [Caller checks](scripts/testing-library-conformance/ws-contract.cjs), [measurements](packages/vws/bench/results) |
@@ -782,7 +783,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
 recorded by the tests. All 404 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **555 packages**.
+compiler in NodeNext and bundler resolution modes. The catalog covers **556 packages**.
 Of these, 14 contain declarations only and 136 use browser types. Browser
 fixtures check declarations with DOM and, where needed, React types.
 

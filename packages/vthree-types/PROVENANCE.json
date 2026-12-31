@@ -1,0 +1,23 @@
+{
+  "upstream": {
+    "name": "@types/three",
+    "version": "0.184.1",
+    "integrity": "sha512-6q4VdiqVsrTRqmk62/BnlcAvIrnDM0zf2ZDVKI5kZiniWrSaOHaQzmbp+BNzoggc/8tgW412pL//wZIxu2PPTA==",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/three"
+  },
+  "checked": "2026-12-31",
+  "caller": {
+    "revision": "44fc80e85beece1034b481a3acebadfafa5f4391",
+    "version": "0.184.1",
+    "scope": "Three.js r184 scenes, meshes, materials, cameras, picking and example helpers."
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Three.js scene, geometry and renderer types for the VentiMath frontend. See README for limits."
+  },
+  "source": "Original declarations written against VentiMath call sites. Registry declarations are comparison fixtures only.",
+  "changes": [
+    "Keep the existing Three.js runtime and example imports.",
+    "Require a null check when merging geometries. Three.js r184 returns null for mixed indexed and non-indexed inputs."
+  ]
+}

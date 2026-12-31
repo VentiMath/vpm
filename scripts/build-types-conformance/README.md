@@ -59,3 +59,17 @@ The [consumer](../../packages/vwebxr-types/test/consumer.mts) loads the actual T
 Install the separate reference with `npm --prefix scripts/build-types-conformance/bun ci --ignore-scripts`. Run `node scripts/build-types-conformance/check.cjs vbun-types` and `node scripts/build-types-conformance/measure.cjs vbun-types`.
 
 The [test consumer](../../packages/vbun-types/test/consumer.mts) checks typed mock results, spies, case tables, clock setup and promise assertions. It also requires diagnostics for invalid mock arguments, results, spy keys and matchers. Bun 1.5.0 declarations use Node 26 types in both compiler trials because the upstream TLS augmentations fail strict checking against the separate Node 24 fixture. Only the reference loads bun-types. Byte counts cover all declaration files shipped by each package.
+
+## vthree-types
+
+Run `node scripts/build-types-conformance/check.cjs vthree-types` and `node scripts/build-types-conformance/measure.cjs vthree-types`.
+
+The [scene consumer](../../packages/vthree-types/test/consumer.mts) compiles against @types/three 0.184.1 and the independent declarations, then runs on Node and Bun with Three.js 0.184.0. It checks bounding boxes, instance matrices, ray hits, geometry merging, disposal and the three example imports. The candidate resolves the runtime without the registry declarations. The compiler measurement counts the bytes of all declaration files in each package.
+
+On that runtime, merging indexed and non-indexed geometry returns null. The reference declares an unconditional geometry. A [packed consumer](../../packages/vthree-types/test/trees.cjs) requires a diagnostic for dereferencing that result without a guard. The runtime test also asserts the null return. The WebGL setup is typechecked only.
+
+### Combined frontend check
+
+An isolated Bun 1.5.0 install replaced the Bun forwarding package and Three.js declarations with both local archives. The project’s type list named `node`, `vbun-types` and `vthree-types`. No runtime import changed. A second install from the frozen lockfile passed TypeScript 7.1.2 checking. The file list shrank from 5,056 to 4,591, and the root lockfile from 777 to 770 package records. Neither upstream declaration set appeared in the new compiler file list.
+
+All 181 tests in the 25 files directly importing Three.js passed. Of three additional test files covering Bun mocks and parameterized tests, two passed. The third had two accessible link name assertions that also failed in the unmodified control.

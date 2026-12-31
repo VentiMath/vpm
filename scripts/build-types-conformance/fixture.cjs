@@ -41,19 +41,31 @@ function fixture(pkg, action) {
     path.join(base, "test", "consumer.mts"),
     "utf8",
   );
-  const ambient = pkg === "vbun-types";
+  const ambient = pkg === "vbun-types" || pkg === "vthree-types";
   function prepare(id, dir, extra = false, repeat = 1) {
     const cwd = path.join(tmp, id),
       file = path.resolve(
         dir,
-        pkg === "vbun-types" &&
-          dir === reference &&
-          Number(tsc.version.split(".")[1]) >= 1
-          ? "ts7.1/index.d.ts"
-          : require(path.join(dir, "package.json")).types,
+        pkg === "vthree-types" && dir === reference
+          ? meta.exports["."].import.replace(/\.js$/, ".d.ts")
+          : pkg === "vbun-types" &&
+              dir === reference &&
+              Number(tsc.version.split(".")[1]) >= 1
+            ? "ts7.1/index.d.ts"
+            : require(path.join(dir, "package.json")).types,
       );
     fs.mkdirSync(cwd);
-    fs.symlinkSync(modules, path.join(cwd, "node_modules"), "junction");
+    const local = path.join(cwd, "node_modules");
+    if (pkg === "vthree-types" && dir !== reference) {
+      // Keep runtime resolution while excluding the automatic @types fallback.
+      fs.mkdirSync(path.join(local, "@types"), { recursive: true });
+      for (const dep of ["three", "@types/node"])
+        fs.symlinkSync(
+          path.join(modules, dep),
+          path.join(local, dep),
+          "junction",
+        );
+    } else fs.symlinkSync(modules, local, "junction");
     // Three uses a triple-slash type reference. The temporary type root
     // intentionally has the name it requests even for a packed VPM install.
     let typeRoots;
@@ -64,7 +76,8 @@ function fixture(pkg, action) {
       typeRoots = [root, path.join(modules, "@types")];
     }
     const files = [];
-    if (ambient && !extra) files.push(file);
+    if (ambient && !extra && (pkg === "vbun-types" || dir !== reference))
+      files.push(file);
     for (let i = 0; i < repeat; i++) {
       const name = "consumer-" + i + ".mts";
       fs.writeFileSync(path.join(cwd, name), workload);

@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 31, 2026 the workspace has **555 package folders**. GitHub has
+As of December 31, 2026 the workspace has **556 package folders**. GitHub has
 **45 release families** with 93 published revisions and archives for **209 distinct
-package folders**. The other 346 folders have no published archive. Each family
+package folders**. The other 347 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -274,6 +274,7 @@ entries blurred those boundaries.
 | `vestree-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vestree-types) | BaseNode through @rollup/pluginutils 5.3.0 and vite-plugin-svgr 5.2.0. |
 | `vwebxr-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vwebxr-types) | Three.js 0.184.1 renderer, controller and session types in the immersive frontend. |
 | `vbun-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vbun-types) | Frontend test suites on Bun 1.5.0 with the bun:test module and DOM matcher augmentation. |
+| `vthree-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vthree-types) | Three.js r184 scenes, meshes, materials, cameras, picking and example helpers. |
 | `vjsdom` | [Published](INSTALLATION.md#test-windows). [Test windows](../scripts/testing-library-conformance#test-windows) | Isolated test windows, controlled forms, article checks, print previews and trusted scripts. Consumer CI timing is pending. |
 | `vparse5` | [Published with vjsdom](INSTALLATION.md#test-windows). [Caller checks](../scripts/testing-library-conformance/parse5-contract.cjs) | HTML documents, fragments and serialization for the [window tree adapter](../packages/vparse5). |
 | `vws` | Unpublished. [Caller checks](../scripts/testing-library-conformance/ws-contract.cjs) | WebSocket client connections for jsdom test windows. See the [scope](../packages/vws). |

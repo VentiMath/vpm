@@ -23,6 +23,12 @@ fixture(pkg, ({ base, reference, tmp, prepare, tsc }) => {
       console.log(pkg, id, mode, "strict consumer passed");
     }
   }
+  if (pkg === "vthree-types") {
+    for (const runtime of [process.execPath, "bun"]) {
+      run(runtime, ["consumer-0.mts"], path.join(tmp, "candidate"));
+      console.log(pkg, runtime, "Three.js geometry and picking passed");
+    }
+  }
   for (const client of ["npm", "bun"]) {
     const out = path.join(tmp, client);
     fs.mkdirSync(out);

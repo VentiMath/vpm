@@ -53,7 +53,7 @@ function measure(pkg, setup = fixture, directory = __dirname) {
         ["candidate", base, "index.d.ts"],
       ]) {
         const declarations =
-          pkg === "vbun-types" && name === "reference"
+          ["vbun-types", "vthree-types"].includes(pkg) && name === "reference"
             ? fs
                 .readdirSync(dir, { recursive: true })
                 .filter(

@@ -83,6 +83,7 @@ jobs:
       - run: node scripts/build-types-conformance/check.cjs vcsstype
       - run: node scripts/build-types-conformance/check.cjs vestree-types
       - run: node scripts/build-types-conformance/check.cjs vwebxr-types
+      - run: node scripts/build-types-conformance/check.cjs vthree-types
       - run: npm --prefix scripts/build-types-conformance/bun ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/build-types-conformance/check.cjs vbun-types
       - run: npm --prefix scripts/react-types-conformance ci --ignore-scripts --no-audit --no-fund
