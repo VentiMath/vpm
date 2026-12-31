@@ -1,8 +1,8 @@
 # vrope-sequence
 
 Independent persistent sequences targeting **rope-sequence 1.3.4**, with zero
-runtime dependencies. Verified with ProseMirror history **1.5.1** and VentiMath's
-pinned **1.5.0** caller.
+runtime dependencies. Verified with ProseMirror History **1.5.3** and
+vprosemirror-history **1.5.3** in the Tiptap 3.35.3 editor stack.
 
 ```js
 import RopeSequence from "vrope-sequence";
@@ -21,7 +21,8 @@ empty appends/prepends preserve identity. Out-of-range `get` returns `undefined`
 A private AVL tree shares unchanged branches and uses leaves of at most 128
 entries. Appends and slices copy bounded leaf data and the affected tree path.
 `flatten()` writes one output array, avoiding intermediate concatenated arrays.
-No upstream implementation is shipped.
+Short array appends that fit in a leaf copy directly into private storage
+without constructing a temporary sequence. No upstream implementation is shipped.
 
 Input arrays and flattened results are detached from storage. Upstream shares
 these arrays, so mutating one can change an existing sequence. Element objects
@@ -38,31 +39,30 @@ rejected rather than exposing undefined values or shape-dependent behavior.
 
 ## Verification
 
-The [fixture](../../scripts/rope-sequence-conformance/README.md) runs upstream's
-unchanged test program with a reproducible seed. Five independent groups cover
-6,000 persistent edits against array/upstream oracles, detached storage, reverse
-iteration, stopping, identity and invalid bounds; a 30,000-item alternating build
-checks repeated concatenation and slicing.
+The [conformance suite](../../scripts/rope-sequence-conformance/README.md)
+runs the upstream tests with a fixed seed, compares 6,000 persistent edits
+against array and upstream results, and checks a 30,000-item alternating
+build. Additional tests cover branching around the 128-entry leaf boundary
+and mutation of the caller's arrays.
 
-Both history versions retain their upstream implementation and use the same pinned
-model/state/transform controls. Each produces 433 matching snapshots covering
-undo/redo, grouping, depth limits, untracked mappings and redo invalidation.
-A runtime assertion verifies that history actually holds VPM sequences. Node,
-Bun and executed browser bundles run these comparisons. Packed npm/Bun consumers
-also check exact archive bytes, frozen installs, CJS/ESM identity and TS7 types.
-This verifies the history data structure, not full editor/IME acceptance.
+For each History implementation, swapping only the sequence produced 433
+matching snapshots of the document, selection and undo/redo depths. The
+checks cover grouping, depth limits, untracked changes and redo invalidation
+on Node, Bun and in a browser. Packed consumers check fresh and frozen
+installs, CJS and ESM identity and TypeScript 7 declarations. The
+[editable host](../../scripts/tiptap-host-conformance/README.md) also
+exercises both history stacks with the other VPM editor packages.
 
-[Isolated benchmarks](bench/results/README.md) compare construction, sequence
-operations and a real history edit/undo cycle. Defensive snapshots have an
-allocation cost; speed is workload-dependent. All samples and controls are retained.
-Recorded middle slicing is 31% faster on Node and 34% faster on Bun; flattening
-16,384 entries is 61% and 76% faster. Creating a 32-entry sequence costs 7 → 34 ns
-on Node and 4 → 41 ns on Bun because VPM copies storage instead of retaining the
-input array. Appending 16 entries to a 4,096-item sequence costs 110 → 170 ns and
-100 → 155 ns. Joining, reverse scans and random lookup regress on Node; Bun's
-lookup improves, while its join/scan directions are inconclusive. The full
-32-edit/undo history workload is inconclusive on both engines, with opposing
-process-pair directions. The report retains that noise and every regression.
-These are local microbenchmarks, not evidence of an overall editor speedup.
+## Performance
 
-Public release, VentiMath adoption and the history implementation are separate.
+The [measurements](bench/results/README.md) isolate each implementation
+in its own process. Flattening 16,384 entries took 66% less time on Node
+and 77% less on Bun. Copying a 32-entry input to protect saved versions
+took 35 ns versus 6 ns on Node and 42 ns versus 3 ns on Bun. Appending a
+single record to 99 entries took 163 ns versus 112 ns on Node and 164 ns
+versus 97 ns on Bun.
+
+Neither the 32-edit undo scenario nor the grouped typing scenario showed
+a consistent difference beyond control variation for either History
+implementation. The report includes all pairs, including the 24.6% higher
+median paired time for grouped typing in vprosemirror-history on Node.

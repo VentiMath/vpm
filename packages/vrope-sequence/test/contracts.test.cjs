@@ -172,3 +172,28 @@ test("boundaries are stable across shapes and invalid iteration is rejected", ()
   assert.throws(() => R.from({ length: 1, 0: "x" }), TypeError);
   assert.equal(R.from(), R.empty);
 });
+
+test("history appends detach short records across leaf boundaries and redo branches", () => {
+  let edits = R.empty;
+  const saved = [];
+  for (let i = 0; i < 260; i++) {
+    const record = [i, { step: i }];
+    // A transaction record can itself be an array. Keep it as one item.
+    const batch = [record];
+    batch[Symbol.isConcatSpreadable] = false;
+    batch.constructor = { get [Symbol.species]() { throw Error("species"); } };
+    edits = edits.append(batch);
+    batch[0] = null;
+    assert.equal(edits.get(i), record);
+    if ([1, 100, 127, 128, 129, 256].includes(edits.length)) saved.push(edits);
+  }
+  for (const version of saved) {
+    const keep = version.length - 1;
+    const fork = version.slice(0, keep).append(["replacement"]);
+    assert.equal(fork.get(keep), "replacement");
+    assert.equal(fork.length, version.length);
+    assert.equal(version.get(keep), edits.get(keep));
+    assert.equal(version.get(keep)[0], keep);
+    assert.equal(version.append([]), version);
+  }
+});

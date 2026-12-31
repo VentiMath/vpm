@@ -6,7 +6,7 @@ const assert = require("node:assert/strict"),
   run = require("./scenario.cjs");
 const U = require("rope-sequence"),
   V = require(process.env.VPM_ROPE_ENTRY || "../../packages/vrope-sequence");
-for (const version of ["prosemirror-history", "prosemirror-history-app"]) {
+for (const version of ["prosemirror-history", "vprosemirror-history"]) {
   const expected = run(load(version, U), Schema, EditorState, U),
     actual = run(load(version, V), Schema, EditorState, V);
   assert.deepEqual(actual, expected);

@@ -88,40 +88,48 @@ const cases = [
     },
   },
   {
-    name: "ProseMirror history 32 edits and undo",
+    name: "append a single record to 99 history entries",
     make(file) {
-      const R = require(file),
-        H = require(path.join(fixture, "history.cjs"))(
-          "prosemirror-history",
-          R,
-        ),
-        { Schema } = require(
-          path.join(fixture, "node_modules/prosemirror-model"),
-        ),
-        { EditorState } = require(
-          path.join(fixture, "node_modules/prosemirror-state"),
-        );
-      const schema = new Schema({
+      const R = require(file);
+      const initial = R.from(Array.from({ length: 99 }, (_, index) => ({ index })));
+      return () => initial.append([{ index: 99 }]);
+    },
+    validate(r) {
+      assert.equal(r.length, 100);
+      assert.equal(r.get(99).index, 99);
+    },
+  },
+  ...["prosemirror-history", "vprosemirror-history"].flatMap((caller) =>
+    [false, true].map((grouped) => ({
+      name: caller + (grouped ? " 16 grouped edits and undo" : " 32 edits and undo"),
+      make(file) {
+        const H = require(path.join(fixture, "history.cjs"))(caller, require(file));
+        const { Schema } = require(path.join(fixture, "node_modules/prosemirror-model"));
+        const { EditorState } = require(path.join(fixture, "node_modules/prosemirror-state"));
+        const schema = new Schema({
           nodes: {
             doc: { content: "paragraph+" },
             paragraph: { content: "text*" },
             text: {},
           },
-        }),
-        initial = EditorState.create({ schema, plugins: [H.history()] });
-      return () => {
-        let state = initial;
-        const dispatch = (tr) => {
-          state = state.apply(tr);
+        });
+        const initial = EditorState.create({ schema, plugins: [H.history()] });
+        const count = grouped ? 16 : 32;
+        return () => {
+          let state = initial;
+          const dispatch = (tr) => {
+            state = state.apply(tr);
+          };
+          for (let i = 0; i < count; i++)
+            dispatch(state.tr.insertText("a").setTime(1000 + i * (grouped ? 20 : 1000)));
+          const edits = H.undoDepth(state);
+          for (let i = 0; i < edits; i++) H.undo(state, dispatch);
+          return state.doc.textContent === "" && edits === (grouped ? 1 : count);
         };
-        for (let i = 0; i < 32; i++)
-          dispatch(H.closeHistory(state.tr.insertText("a", 1)));
-        for (let i = 0; i < 32; i++) H.undo(state, dispatch);
-        return state.doc.textContent;
-      };
-    },
-    validate: (x) => assert.equal(x, ""),
-  },
+      },
+      validate: (x) => assert.equal(x, true),
+    })),
+  ),
 ];
 require("../../../scripts/bench-process.cjs")
   .run({
@@ -136,6 +144,7 @@ require("../../../scripts/bench-process.cjs")
       "package.json",
       "PROVENANCE.json",
       "bench/compare.cjs",
+      "../vprosemirror-history/index.cjs",
       "../../scripts/rope-sequence-conformance/history.cjs",
       "../../scripts/rope-sequence-conformance/package-lock.json",
       ...[

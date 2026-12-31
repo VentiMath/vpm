@@ -148,7 +148,7 @@ try {
       ),
       context,
     );
-    for (const version of ["prosemirror-history", "prosemirror-history-app"])
+    for (const version of ["prosemirror-history", "vprosemirror-history"])
       assert.equal(
         JSON.stringify(context.window.ropeResults[version + "-upstream"]),
         JSON.stringify(context.window.ropeResults[version + "-vpm"]),

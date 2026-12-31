@@ -23,37 +23,45 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-11-07T08:01:19.895Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T17:35:56.378Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| snapshot 32 array entries | 7 | 34 | 427.6% | 430.8% | 421% | 3.5% | higher time in every pair, beyond control spread |
-| append 16 entries to 4096-item sequence | 110 | 170 | 55.1% | 59.5% | 50.3% | 2.9% | higher time in every pair, beyond control spread |
-| concatenate two 8192-item sequences | 11 | 19 | 79.1% | 93.9% | 65.3% | 8.8% | higher time in every pair, beyond control spread |
-| slice middle 4096 of 16384 entries | 359 | 248 | -30.6% | -30% | -31.4% | 3.3% | lower time in every pair, beyond control spread |
-| random lookup in 16384 entries | 20 | 34 | 67.3% | 67.4% | 67.3% | 3.7% | higher time in every pair, beyond control spread |
-| reverse scan 4096 entries | 10094 | 11468 | 13.7% | 14.2% | 12.8% | 1.7% | higher time in every pair, beyond control spread |
-| flatten 16384 entries to array | 106820 | 42003 | -60.6% | -49% | -60.6% | 1.4% | lower time in every pair, beyond control spread |
-| ProseMirror history 32 edits and undo | 132203 | 141029 | 11.6% | 11.6% | 5.6% | 19.4% | unestablished at this precision |
+| snapshot 32 array entries | 6 | 35 | 434.6% | 434.3% | 566.4% | 4.7% | higher time in every pair, beyond control spread |
+| append 16 entries to 4096-item sequence | 107 | 166 | 55.8% | 53.5% | 81.3% | 0.9% | higher time in every pair, beyond control spread |
+| concatenate two 8192-item sequences | 11 | 23 | 113.5% | 127% | 102.4% | 9.2% | higher time in every pair, beyond control spread |
+| slice middle 4096 of 16384 entries | 355 | 265 | -25.3% | -22.5% | -29.3% | 6% | lower time in every pair, beyond control spread |
+| random lookup in 16384 entries | 20 | 28 | 39% | 54.4% | 35.7% | 4.5% | higher time in every pair, beyond control spread |
+| reverse scan 4096 entries | 9976 | 11353 | 13.8% | 16.6% | 13.8% | 1.4% | higher time in every pair, beyond control spread |
+| flatten 16384 entries to array | 104348 | 35248 | -65.7% | -66.8% | -61.8% | 5.7% | lower time in every pair, beyond control spread |
+| append a single record to 99 history entries | 112 | 163 | 45.1% | 47.9% | 45.1% | 2.6% | higher time in every pair, beyond control spread |
+| prosemirror-history 32 edits and undo | 126524 | 143872 | 6.3% | 13.8% | 6.3% | 27.7% | unestablished at this precision |
+| prosemirror-history 16 grouped edits and undo | 31494 | 36893 | 15.4% | 16.3% | 11.9% | 13.5% | unestablished at this precision |
+| vprosemirror-history 32 edits and undo | 137576 | 139357 | 4.1% | 6.4% | -8.7% | 9.4% | unestablished at this precision |
+| vprosemirror-history 16 grouped edits and undo | 32955 | 40558 | 24.6% | 31.7% | 13.5% | 2.6% | unestablished at this precision |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-11-07T08:01:52.982Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T17:36:44.314Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| snapshot 32 array entries | 4 | 41 | 973.7% | 975.9% | 973.7% | 0.9% | higher time in every pair, beyond control spread |
-| append 16 entries to 4096-item sequence | 100 | 155 | 55.9% | 55.9% | 55.9% | 1.4% | higher time in every pair, beyond control spread |
-| concatenate two 8192-item sequences | 21 | 22 | 8.1% | 8.6% | 6% | 1.3% | unestablished at this precision |
-| slice middle 4096 of 16384 entries | 530 | 357 | -33.6% | -32.2% | -36.5% | 10.1% | lower time in every pair, beyond control spread |
-| random lookup in 16384 entries | 47 | 21 | -56.3% | -52.5% | -70.1% | 17% | lower time in every pair, beyond control spread |
-| reverse scan 4096 entries | 3664 | 3884 | 6.1% | 6.7% | 3.6% | 0.4% | unestablished at this precision |
-| flatten 16384 entries to array | 78770 | 18709 | -76.2% | -76.5% | -75.8% | 3.9% | lower time in every pair, beyond control spread |
-| ProseMirror history 32 edits and undo | 80654 | 79002 | -1.4% | 18.6% | -12.8% | 2.4% | unestablished at this precision |
+| snapshot 32 array entries | 3 | 42 | 1168.5% | 1168.5% | 1142.4% | 4.5% | higher time in every pair, beyond control spread |
+| append 16 entries to 4096-item sequence | 101 | 161 | 57.5% | 57.5% | 61.3% | 5.9% | higher time in every pair, beyond control spread |
+| concatenate two 8192-item sequences | 20 | 19 | -7.4% | -7.4% | -7.9% | 2% | lower time in every pair, beyond control spread |
+| slice middle 4096 of 16384 entries | 555 | 357 | -36% | -38.8% | -32.3% | 2.4% | lower time in every pair, beyond control spread |
+| random lookup in 16384 entries | 59 | 19 | -67.5% | -65.4% | -67.9% | 4.5% | lower time in every pair, beyond control spread |
+| reverse scan 4096 entries | 3710 | 3902 | 5% | 4.8% | 5% | 0.3% | higher time in every pair, beyond control spread |
+| flatten 16384 entries to array | 84117 | 19283 | -76.8% | -76.8% | -76.9% | 2.2% | lower time in every pair, beyond control spread |
+| append a single record to 99 history entries | 97 | 164 | 78.9% | 66.8% | 79.6% | 13.4% | higher time in every pair, beyond control spread |
+| prosemirror-history 32 edits and undo | 76544 | 69135 | -1.6% | -11.8% | 2.5% | 42.4% | unestablished at this precision |
+| prosemirror-history 16 grouped edits and undo | 19385 | 18338 | 2.9% | -7.2% | 5.1% | 50.4% | unestablished at this precision |
+| vprosemirror-history 32 edits and undo | 92308 | 88311 | 5.3% | -6.8% | 7% | 37.2% | unestablished at this precision |
+| vprosemirror-history 16 grouped edits and undo | 22372 | 22153 | 7.3% | -3.9% | 7.9% | 37.1% | unestablished at this precision |
 
 ## Reproduce
 

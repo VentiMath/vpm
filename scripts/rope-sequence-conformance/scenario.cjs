@@ -16,8 +16,13 @@ module.exports = function run(H, Schema, EditorState, Rope) {
     state = state.apply(tr);
   };
   const record = () => {
-    if (!(plugin.getState(state).done.items instanceof Rope))
-      throw Error("History did not use expected sequence");
+    const { done, undone, maps } = plugin.getState(state);
+    for (const branch of [done, undone]) {
+      const entries = branch.events ?? branch.items;
+      if (!(entries instanceof Rope))
+        throw Error("History did not use expected sequence");
+    }
+    if (maps && !(maps instanceof Rope)) throw Error("Mixed position-map runtime");
     snapshots.push([
       state.doc.toJSON(),
       state.selection.toJSON(),

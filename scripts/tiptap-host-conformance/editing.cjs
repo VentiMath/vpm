@@ -13,6 +13,7 @@ function aliases() {
     "w3c-keyname": local("vw3c-keyname/index.mjs"),
     "vw3c-keyname": local("vw3c-keyname/index.cjs"),
     "prosemirror-history": local("vprosemirror-history/index.mjs"),
+    "rope-sequence": local("vrope-sequence/index.mjs"),
     "vrope-sequence": local("vrope-sequence/index.cjs"),
     "prosemirror-state": local("vprosemirror-state/index.mjs"),
     "prosemirror-schema-list": local("vprosemirror-schema-list/index.mjs"),
@@ -45,7 +46,7 @@ function verify(inputs) {
     assert.equal(inputs.filter((f) => f.endsWith(file)).length, 1, file);
   assert(
     !inputs.some((f) =>
-      /node_modules\/(?:orderedmap|w3c-keyname|prosemirror-(?:commands|history|keymap|model|state|transform|schema-list))\//.test(
+      /node_modules\/(?:orderedmap|rope-sequence|w3c-keyname|prosemirror-(?:commands|history|keymap|model|state|transform|schema-list))\//.test(
         f,
       ),
     ),

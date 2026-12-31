@@ -22,8 +22,11 @@ compare("pm-entry.js", async (page) => {
       moved,
     };
   });
-  if (process.env.VPM_EDITABLE === "1" && process.env.VPM_EDITING === "1")
+  if (process.env.VPM_EDITABLE === "1" && process.env.VPM_EDITING === "1") {
     result.shortcuts = await require("./shortcuts.cjs")(page);
+    result.history = await page.evaluate(require("./history-stack.cjs"));
+    assert.equal(result.history.length, 352);
+  }
   result.schema = await page.evaluate(require("./schema-order.cjs"));
   assert.equal(result.schema.defaultType, "paragraph");
   assert.deepEqual(result.schema.htmlMarks, ["bold", "italic"]);

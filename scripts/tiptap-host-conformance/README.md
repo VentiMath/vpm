@@ -120,3 +120,19 @@ overrides produced duplicate plugin keys and incompatible document fragments
 in the application trial. The [packed Bun check](../prosemirror-keymap-conformance/shared-editor.cjs)
 verifies class identity and that a handled Enter stops propagation while
 an unhandled Enter falls through to paragraph splitting.
+
+## Schema and history storage
+
+The editable comparison requires one copy each of vorderedmap 2.1.1 and
+vrope-sequence 1.3.4 in the bundle. [Schema order](schema-order.cjs)
+compares the node and mark names, their compiled specs, the default block
+and the ordering of marks after a JSON round trip. [History](history-stack.cjs)
+compares 352 document text and selection snapshots with explicit transaction
+times. It covers grouped typing, 145 separate edits, 100 undos and redos,
+and a new edit that discards the pending redo.
+
+The isolated SimpleEditor trial also ran these checks with the application's
+actual extensions. The candidate preserved the order of 15 nodes and nine
+marks. Its Bun lockfile contained only the VPM versions of both helpers.
+Use the VPM archives through Model and History in that trial. No additional
+aliases for the two helpers were needed.

@@ -1,9 +1,8 @@
 # Rope sequence conformance
 
-Pins rope-sequence **1.3.4**, history **1.5.1** and app history **1.5.0**. Both
-history callers use the same model 1.25.12, state 1.4.4 and transform 1.12.5 controls
-to isolate the sequence substitution. Upstream test source and license are retained
-unchanged and verified by hash. Seed 42 makes its random slices reproducible.
+The comparisons use rope-sequence 1.3.4, History 1.5.3, Model 1.26.0,
+State 1.4.4 and Transform 1.14.0. Upstream test source and license are
+verified by hash. Seed 42 makes its random slices reproducible.
 
 ```sh
 npm --prefix scripts/rope-sequence-conformance ci --ignore-scripts --no-audit --no-fund
@@ -11,23 +10,24 @@ node scripts/rope-sequence-conformance/run.cjs
 node scripts/rope-sequence-conformance/archives.cjs
 ```
 
-Use Node 24 and Bun 1.4.4. The custom caller loader executes the unchanged CommonJS
-module in function scope and substitutes only its rope dependency. It does not
-mutate require caches. Every history snapshot asserts its items are instances of
-the expected sequence, catching loaders that silently ignore the substitution.
-Browser bundles use build-time substitution and run the same caller scenarios.
+On Node 24 and Bun 1.5.0, the [caller loader](history.cjs) runs both
+prosemirror-history and vprosemirror-history in separate module scopes.
+Each uses the same pinned state and transform packages. For each history
+implementation, [the scenario](scenario.cjs) swaps only the sequence and
+compares 433 snapshots of the document, selection and undo/redo depths.
+It checks both stacks and the VPM position maps for the expected sequence
+class. Browser bundles repeat the same scenarios.
 
-Five original test groups include 6,000 deterministic persistent edits. The
-random oracle bounds sequence length to 8,192, so repeated self-concatenation
-cannot make the test allocate exponentially. A separate 30,000-item build covers
-long alternating prepend/append sequences. Storage detachment and strict invalid
-bounds are intentional differences from upstream.
+Six additional test groups cover 6,000 deterministic persistent edits,
+detached input and output, strict iteration bounds, reverse scans and a
+30,000-item alternating build. The history-specific tests extend and branch
+snapshots on both sides of the 128-entry leaf boundary.
 
-Exact one-package npm/Bun consumers repeat contracts and both history callers,
-check fresh/frozen installs, module identity, TS7 NodeNext/Bundler declarations
-without ambient platform types, and execute browser bundles from installed files.
-Browser DOM/IME and application adoption belong to later editor work.
+The archive checks exercise fresh and frozen installs with npm and Bun,
+CJS and ESM identity, TypeScript 7 NodeNext and Bundler consumers without
+ambient types, and browser bundles using the installed files.
 
-[Measurements](../../packages/vrope-sequence/bench/results/README.md) retain all
-isolated process samples, control noise and source hashes; they include a current
-history edit/undo workload. History itself remains upstream in these comparisons.
+The [editable host](../tiptap-host-conformance) checks the combined VPM
+stack in Chrome. [Benchmarks](../../packages/vrope-sequence/bench/results/README.md)
+isolate the sequence change within each history implementation and retain
+all pairs, source hashes and controls.

@@ -38,6 +38,7 @@ function join(left, right) {
   return branch(left, right);
 }
 function build(values, from, to) {
+  if (to === from + 1) return leaf([values[from]]);
   if (to - from <= CHUNK) {
     const items = new Array(to - from);
     for (let i = 0; i < items.length; i++) items[i] = values[from + i];
@@ -112,6 +113,21 @@ class RopeSequence {
     return this.#root?.length || 0;
   }
   append(values) {
+    if (Array.isArray(values)) {
+      const count = values.length;
+      if (!count) return this;
+      const root = this.#root;
+      // Typing appends a single inverse step and position map at a time.
+      // Copy straight into the next short leaf, with no temporary sequence
+      // or concatenation of caller-owned arrays.
+      if (root?.items && root.length + count <= CHUNK) {
+        const items = new Array(root.length + count);
+        for (let i = 0; i < root.length; i++) items[i] = root.items[i];
+        for (let i = 0; i < count; i++) items[root.length + i] = values[i];
+        return RopeSequence.#wrap(leaf(items));
+      }
+      return RopeSequence.#wrap(join(root, build(values, 0, count)));
+    }
     const other = RopeSequence.from(values);
     return !other.length
       ? this

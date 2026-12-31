@@ -44,7 +44,7 @@ for (const [file, hash] of Object.entries(require("./upstream.json").sha256))
     );
   }
   const bundles = [];
-  for (const version of ["prosemirror-history", "prosemirror-history-app"])
+  for (const version of ["prosemirror-history", "vprosemirror-history"])
     for (const variant of ["upstream", "vpm"]) {
       const entry = path.join(out, version + "-" + variant + ".mjs");
       fs.writeFileSync(
@@ -59,7 +59,14 @@ for (const [file, hash] of Object.entries(require("./upstream.json").sha256))
           {
             name: "rope-browser",
             setup(b) {
-              b.onResolve({ filter: /^rope-sequence$/ }, () => ({
+              b.onResolve({ filter: /^vprosemirror-history$/ }, () => ({
+                path: path.resolve(__dirname, "../../packages/vprosemirror-history/index.cjs"),
+              }));
+              // Keep a single model/state/transform graph for both histories.
+              b.onResolve({ filter: /^v?prosemirror-(state|transform)$/ }, ({ path: name }) => ({
+                path: require.resolve(name.replace(/^v/, "")),
+              }));
+              b.onResolve({ filter: /^v?rope-sequence$/ }, () => ({
                 path:
                   variant === "vpm"
                     ? process.env.VPM_ROPE_ENTRY ||

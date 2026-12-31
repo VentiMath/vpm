@@ -26,7 +26,7 @@ for (const runtime of ["node", "bun"]) {
   ]);
   console.log(run(runtime, [path.join(__dirname, "callers.cjs")]).trim());
   console.log(
-    runtime + ": unchanged upstream tests and five independent groups pass.",
+    runtime + ": unchanged upstream tests and six independent groups pass.",
   );
 }
 
@@ -38,9 +38,9 @@ require("node:vm").runInNewContext(
   ),
   context,
 );
-for (const version of ["prosemirror-history", "prosemirror-history-app"])
+for (const version of ["prosemirror-history", "vprosemirror-history"])
   assert.equal(
     JSON.stringify(context.window.ropeResults[version + "-upstream"]),
     JSON.stringify(context.window.ropeResults[version + "-vpm"]),
   );
-console.log("Executed browser history bundles match for both caller versions.");
+console.log("Executed browser history bundles match for both History 1.5.3 implementations.");
