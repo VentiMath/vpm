@@ -15,6 +15,7 @@ async function main(){
  const consumer=JSON.parse(fs.readFileSync(path.join(directory,'consumer-package.json')));
  const expected={dependencies:{...Object.fromEntries(config.direct.map(n=>[n,manifest.packages.find(p=>p.name===n).url])),...config.peers}};
  if(family==='vtiptap-react')expected.overrides={'@tiptap/pm':expected.dependencies['vtiptap-pm']};
+ if(family==='vtiptap-extension-list')expected.overrides={[family]:manifest.packages[0].url};
  assert.deepEqual(consumer,expected);
  const files=[...manifest.packages.map(p=>p.asset),'consumer-package.json','release-manifest.json'];
  if(family==='vmui-material')files.push('vite-aliases.json','tsconfig-paths.json');
@@ -32,6 +33,10 @@ async function main(){
  for(const manager of ['npm','bun']){
   const dir=path.join(scratch,manager);fs.mkdirSync(dir);
   const local=Object.fromEntries(manifest.packages.map(p=>[p.name,'file:'+path.join(directory,p.asset)]));
+  if(family==='vtiptap-extension-list'){
+   require('./tiptap-marks-conformance/list-release.cjs').check({dir,manager,manifest,consumer,local,published,run});
+   continue;
+  }
   if(family==='vtiptap-react'){
    require('./tiptap-host-conformance/release.cjs').check({dir,manager,manifest,consumer,local,published,run});
    continue;

@@ -322,3 +322,18 @@ archives, then extracts the exact kit archive. After publication the consumer
 installs only the kit URL and the two host peers from a clean directory.
 The release check requires one shared Core and PM and verifies that each
 upstream package replaced in the tested revision cannot resolve.
+
+### Ordered list correction
+
+Use a separate archive for the List correction. Keep StarterKit r2 and both
+editor host pins. The consumer override replaces the List request inside the
+kit. The release check resolves List from StarterKit, verifies every installed
+file against the manifest after fresh and locked installs, and checks the
+shared PM classes. The Chrome trial covers both loading and pasting HTML and
+pasting text through an actual clipboard event.
+
+```sh
+node scripts/pack-app-release.cjs --family vtiptap-extension-list --tag vtiptap-extension-list-3.35.3 --ref HEAD --out "$out"
+node scripts/check-app-release.cjs "$out"
+node scripts/check-app-release.cjs "$out" --published
+```
