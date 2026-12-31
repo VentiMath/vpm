@@ -549,6 +549,10 @@ jobs:
           node scripts/tiptap-marks-conformance/gapcursor-contract.cjs
           node scripts/tiptap-marks-conformance/gapcursor-browser.cjs
           node scripts/tiptap-marks-conformance/archives.cjs gapcursor
+          node --test packages/vtiptap-pm/test/*.test.cjs
+          npm --prefix scripts/tiptap-host-conformance ci --ignore-scripts --no-audit --no-fund
+          node scripts/tiptap-host-conformance/pm-browser.cjs
+          node scripts/tiptap-host-conformance/archives.cjs
           node --test packages/vtiptap-extensions/test/*.test.cjs
           node scripts/tiptap-marks-conformance/extensions-contract.cjs
           node scripts/tiptap-marks-conformance/extensions-browser.cjs
@@ -3195,6 +3199,7 @@ jobs:
           bun scripts/tiptap-marks-conformance/dropcursor-contract.cjs
           bun test packages/vprosemirror-gapcursor/test/*.test.cjs
           bun scripts/tiptap-marks-conformance/gapcursor-contract.cjs
+          bun test packages/vtiptap-pm/test/*.test.cjs
           bun test packages/vtiptap-extensions/test/*.test.cjs
           bun scripts/tiptap-marks-conformance/extensions-contract.cjs
           bun test packages/vtiptap-starter-kit/test/*.test.cjs

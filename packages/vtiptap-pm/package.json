@@ -1,0 +1,197 @@
+{
+  "name": "vtiptap-pm",
+  "version": "3.35.3",
+  "description": "Shared ProseMirror modules and VPM cursor plugins for Tiptap",
+  "type": "commonjs",
+  "exports": {
+    "./commands": {
+      "import": {
+        "types": "./commands.d.mts",
+        "default": "./commands.mjs"
+      },
+      "require": {
+        "types": "./commands.d.cts",
+        "default": "./commands.cjs"
+      }
+    },
+    "./dropcursor": {
+      "import": {
+        "types": "./dropcursor.d.mts",
+        "default": "./dropcursor.mjs"
+      },
+      "require": {
+        "types": "./dropcursor.d.cts",
+        "default": "./dropcursor.cjs"
+      }
+    },
+    "./gapcursor": {
+      "import": {
+        "types": "./gapcursor.d.mts",
+        "default": "./gapcursor.mjs"
+      },
+      "require": {
+        "types": "./gapcursor.d.cts",
+        "default": "./gapcursor.cjs"
+      }
+    },
+    "./history": {
+      "import": {
+        "types": "./history.d.mts",
+        "default": "./history.mjs"
+      },
+      "require": {
+        "types": "./history.d.cts",
+        "default": "./history.cjs"
+      }
+    },
+    "./keymap": {
+      "import": {
+        "types": "./keymap.d.mts",
+        "default": "./keymap.mjs"
+      },
+      "require": {
+        "types": "./keymap.d.cts",
+        "default": "./keymap.cjs"
+      }
+    },
+    "./model": {
+      "import": {
+        "types": "./model.d.mts",
+        "default": "./model.mjs"
+      },
+      "require": {
+        "types": "./model.d.cts",
+        "default": "./model.cjs"
+      }
+    },
+    "./schema-list": {
+      "import": {
+        "types": "./schema-list.d.mts",
+        "default": "./schema-list.mjs"
+      },
+      "require": {
+        "types": "./schema-list.d.cts",
+        "default": "./schema-list.cjs"
+      }
+    },
+    "./state": {
+      "import": {
+        "types": "./state.d.mts",
+        "default": "./state.mjs"
+      },
+      "require": {
+        "types": "./state.d.cts",
+        "default": "./state.cjs"
+      }
+    },
+    "./tables": {
+      "import": {
+        "types": "./tables.d.mts",
+        "default": "./tables.mjs"
+      },
+      "require": {
+        "types": "./tables.d.cts",
+        "default": "./tables.cjs"
+      }
+    },
+    "./transform": {
+      "import": {
+        "types": "./transform.d.mts",
+        "default": "./transform.mjs"
+      },
+      "require": {
+        "types": "./transform.d.cts",
+        "default": "./transform.cjs"
+      }
+    },
+    "./view": {
+      "import": {
+        "types": "./view.d.mts",
+        "default": "./view.mjs"
+      },
+      "require": {
+        "types": "./view.d.cts",
+        "default": "./view.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "./gapcursor.mjs",
+    "./gapcursor.cjs"
+  ],
+  "files": [
+    "LICENSE",
+    "PROVENANCE.json",
+    "README.md",
+    "commands.mjs",
+    "commands.cjs",
+    "commands.d.mts",
+    "commands.d.cts",
+    "dropcursor.mjs",
+    "dropcursor.cjs",
+    "dropcursor.d.mts",
+    "dropcursor.d.cts",
+    "gapcursor.mjs",
+    "gapcursor.cjs",
+    "gapcursor.d.mts",
+    "gapcursor.d.cts",
+    "history.mjs",
+    "history.cjs",
+    "history.d.mts",
+    "history.d.cts",
+    "keymap.mjs",
+    "keymap.cjs",
+    "keymap.d.mts",
+    "keymap.d.cts",
+    "model.mjs",
+    "model.cjs",
+    "model.d.mts",
+    "model.d.cts",
+    "schema-list.mjs",
+    "schema-list.cjs",
+    "schema-list.d.mts",
+    "schema-list.d.cts",
+    "state.mjs",
+    "state.cjs",
+    "state.d.mts",
+    "state.d.cts",
+    "tables.mjs",
+    "tables.cjs",
+    "tables.d.mts",
+    "tables.d.cts",
+    "transform.mjs",
+    "transform.cjs",
+    "transform.d.mts",
+    "transform.d.cts",
+    "view.mjs",
+    "view.cjs",
+    "view.d.mts",
+    "view.d.cts"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vtiptap-pm"
+  },
+  "vpm": {
+    "platform": "browser"
+  },
+  "dependencies": {
+    "prosemirror-commands": "1.7.3",
+    "vprosemirror-dropcursor": "1.8.4",
+    "vprosemirror-gapcursor": "1.4.1",
+    "prosemirror-history": "1.5.3",
+    "prosemirror-keymap": "1.2.3",
+    "prosemirror-model": "1.26.0",
+    "prosemirror-schema-list": "1.6.1",
+    "prosemirror-state": "1.4.4",
+    "prosemirror-tables": "1.8.5",
+    "prosemirror-transform": "1.14.0",
+    "prosemirror-view": "1.46.0"
+  }
+}

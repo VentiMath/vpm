@@ -1,0 +1,27 @@
+{
+  "upstream": {
+    "name": "@tiptap/pm",
+    "version": "3.35.3",
+    "npmIntegrity": "sha512-4zKEl6cjLywBCx0cgoEIswka2DzSFJLdYITWdcuGFJGo+kgIt+FqVaNgN/IUesW9Qbfl669JNEdELKsbzFwaHg==",
+    "repository": "https://github.com/ueberdosis/tiptap",
+    "checked": "2026-12-30"
+  },
+  "caller": {
+    "revision": "bfcaf1c0dfd6c7e362c6ca51972e223627438501",
+    "version": "3.35.3",
+    "npmIntegrity": "sha512-4zKEl6cjLywBCx0cgoEIswka2DzSFJLdYITWdcuGFJGo+kgIt+FqVaNgN/IUesW9Qbfl669JNEdELKsbzFwaHg==",
+    "scope": "SimpleEditor and the application’s link, selection, trailing paragraph and image upload extensions"
+  },
+  "implementation": {
+    "kind": "independent implementation",
+    "replacementStatus": "complete for documented application scope",
+    "targetScope": "Shared ProseMirror modules and VPM cursor plugins for Tiptap. ProseMirror packages supply the underlying models, commands, history, lists, keymap, table types, transforms and editable view."
+  },
+  "changes": [
+    "Use VPM’s gap and drop cursors on the editor’s existing selection registry. Omit the unused changeset and inputrules packages."
+  ],
+  "references": [
+    "https://www.npmjs.com/package/@tiptap/pm",
+    "https://tiptap.dev/docs/editor/getting-started/install/react"
+  ]
+}

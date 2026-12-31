@@ -1,8 +1,8 @@
 # Release readiness
 
-As of December 30, 2026 the workspace has **551 package folders**. GitHub has
+As of December 30, 2026 the workspace has **552 package folders**. GitHub has
 **42 release families** with 89 published revisions and archives for **191 distinct
-package folders**. The other 360 folders have no published archive. Each family
+package folders**. The other 361 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -250,6 +250,7 @@ entries blurred those boundaries.
 | `vtiptap-extension-document` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor root structure, nested blocks, empty documents and silent replacement. |
 | `vtiptap-extension-text` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor inline text, Unicode, formatting boundaries, escaping and code whitespace. |
 | `vtiptap-extension-list` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor toolbar, numbered and bulleted lists, nested items and keyboard boundaries, alongside separate task extensions. |
+| `vtiptap-pm` | Unpublished. Shared ProseMirror modules and VPM cursor plugins for Tiptap. | [Checks](../scripts/tiptap-host-conformance). Bind core and all extensions to one PM host. Keep the editable ProseMirror view. |
 | `vtiptap-extensions` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | SimpleEditor undo, redo, drop and gap cursors and opt-out for the custom trailing paragraph. |
 | `vtiptap-starter-kit` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | All sixteen direct kit dependencies are VPM packages. Core and PM are host peers. |
 | `vtiptap-extension-horizontal-rule` | [Published 3.35.3 r2](INSTALLATION.md#tiptap-starterkit). [Editor checks](../scripts/tiptap-marks-conformance) | Keeps surrounding text when inserting a divider. Places the cursor in the following block and reuses an existing heading or paragraph. |
