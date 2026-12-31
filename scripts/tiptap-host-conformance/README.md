@@ -33,3 +33,29 @@ DOM and Tiptap core). The consumer exercises command augmentation through
 `vtiptap-react`. The React benchmark uses this folder's lockfile for both
 sides and measures mounted React updates with vjsdom. It holds the editor
 engine constant, including the original PM host, to isolate the React work.
+
+## Coordinated release
+
+From the repository root, with an empty output directory and a committed
+source revision, run the following checks.
+
+```sh
+node scripts/pack-app-release.cjs --family vtiptap-react --ref HEAD --tag vtiptap-react-3.35.3 --out "$OUT"
+node scripts/check-app-release.cjs "$OUT"
+```
+
+The host archives pin the two cursor plugins to their URLs in this release.
+The PM host keeps nine exact ProseMirror versions. React 19.3.1 and Tiptap
+Core 3.35.3 stay shared. The fixture pairs them with StarterKit 3.35.3 r2.
+
+Before publication Bun follows nested URLs even with local overrides.
+The staging check substitutes only the two cursor locations in PM metadata,
+uses the local cursor archives and verifies the remaining file hashes. npm
+installs the original archives with local overrides. Both run fresh and locked
+installs, strict type checks, runtime identity checks and Chrome comparisons.
+
+After publication run `node scripts/check-app-release.cjs "$OUT" --published`.
+This checks every public asset byte and installs the public URLs without
+staging. Bun uses the consumer manifest's PM override. npm binds the PM peer
+name directly to the same archive. Both probes check that the host and its
+peer expose the same selection, model, transform, view and gap cursor classes.

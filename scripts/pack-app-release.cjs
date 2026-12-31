@@ -6,6 +6,7 @@ const materialPeers={'vmui-material':'https://github.com/VentiMath/vpm/releases/
 const tiptap=require('./tiptap-marks-conformance/release.cjs');
 const starter=require('./tiptap-marks-conformance/starter-release.cjs');
 const configs={
+ 'vtiptap-react':require('./tiptap-host-conformance/release.cjs').config,
  'vtiptap-starter-kit':{names:starter.names,direct:['vtiptap-starter-kit'],fixture:'tiptap-marks',contract:'starter-kit',host:starter.host,externalPins:starter.externalPins},
  'vtiptap-extensions':{names:tiptap.names,direct:tiptap.names,fixture:'tiptap-marks',contract:'editor',host:tiptap.host,packageName:tiptap.names[0]},
  'vastryxdesign-cli':{
@@ -53,6 +54,7 @@ function build({family,ref,tag,out}) {
  const manifest=require('./pack-vlx-release.cjs').build({ref,tag,out,packageName:config.packageName??family,tagPrefix:family,names:config.names,externalPins:config.externalPins});
  const consumer={dependencies:Object.fromEntries(config.direct.map(name=>[name,manifest.packages.find(p=>p.name===name).url]))};
  Object.assign(consumer.dependencies,config.peers);
+ if(config.overrides)consumer.overrides=Object.fromEntries(Object.entries(config.overrides).map(([peer,name])=>[peer,consumer.dependencies[name]]));
  fs.writeFileSync(path.join(out,'consumer-package.json'),JSON.stringify(consumer,null,2)+'\n');
  const files=[...manifest.packages.map(p=>p.asset),'consumer-package.json','release-manifest.json'];
  if(family==='vmui-material'){

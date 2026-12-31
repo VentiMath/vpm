@@ -61,32 +61,7 @@ function pack(name) {
     );
   return "file:../" + asset.filename;
 }
-function check(dir) {
-  for (const runtime of ["node", "bun"])
-    for (const mode of ["esm", "cjs"]) run(runtime, ["probe.cjs", mode], dir);
-  for (const runtime of ["node", "bun"])
-    run(
-      runtime,
-      [runtime === "bun" ? "test" : "--test", "./adapter.test.cjs"],
-      dir,
-    );
-  for (const mode of ["NodeNext", "Bundler"]) {
-    fs.writeFileSync(
-      dir + "/tsconfig.json",
-      JSON.stringify({
-        compilerOptions: {
-          module: mode === "NodeNext" ? mode : "ESNext",
-          moduleResolution: mode,
-          noEmit: true,
-          strict: true,
-          target: "ES2022",
-          types: [],
-        },
-      }),
-    );
-    run(root + "/node_modules/.bin/tsc", ["-p", "."], dir);
-  }
-}
+const installed = require("./installed.cjs");
 try {
   const deps = Object.fromEntries(
     [...packages, ...peers].map((name) => [name, pack(name)]),
@@ -103,21 +78,7 @@ try {
       dir + "/package.json",
       JSON.stringify({ private: true, ...meta }),
     );
-    for (const file of ["consumer.mts", "probe.cjs"])
-      fs.copyFileSync(
-        root + "/packages/vtiptap-pm/test/" + file,
-        dir + "/" + file,
-      );
-    fs.copyFileSync(dir + "/consumer.mts", dir + "/consumer.cts");
-    fs.copyFileSync(
-      root + "/packages/vtiptap-react/test/adapter.test.cjs",
-      dir + "/adapter.test.cjs",
-    );
-    for (const ext of ["mts", "cts"])
-      fs.copyFileSync(
-        root + "/packages/vtiptap-react/test/consumer.mts",
-        dir + "/react." + ext,
-      );
+    installed.setup(dir);
     let lock;
     for (const frozen of [false, true]) {
       if (frozen) fs.rmSync(dir + "/node_modules", { recursive: true });
@@ -152,7 +113,7 @@ try {
         "gapcursor",
       ])
         assert.ok(!fs.existsSync(dir + "/node_modules/prosemirror-" + omitted));
-      check(dir);
+      installed.check(dir, run);
       console.log(
         manager,
         frozen ? "locked" : "fresh",

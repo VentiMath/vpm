@@ -29,6 +29,11 @@ function build({ref,tag,out,externalPins={},packageName='vlx',tagPrefix='vlx',in
     if (Object.hasOwn(externalPins,dependency)) {
      const pin=externalPins[dependency];
      assert.ok(!assets[dependency]);
+     if(name==='vtiptap-pm' && dependency.startsWith('prosemirror-')){
+      assert.match(pin,/^\d+\.\d+\.\d+$/);
+      assert.equal(published[field][dependency],pin);
+      continue;
+     }
      assert.equal(published[field][dependency],original.version);
      assert.ok(pin===original.version && dependency.startsWith('@tiptap/') ||
        pin.startsWith('https://github.com/VentiMath/vpm/releases/download/') && pin.endsWith('/'+dependency+'-'+original.version+'.tgz'));

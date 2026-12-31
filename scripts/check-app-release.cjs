@@ -13,7 +13,9 @@ const run=(bin,args,cwd,env={})=>execFileSync(bin,args,{cwd,env:{...process.env,
 async function main(){
  assert.deepEqual(manifest.packages.map(p=>p.name),config.names);
  const consumer=JSON.parse(fs.readFileSync(path.join(directory,'consumer-package.json')));
- assert.deepEqual(consumer,{dependencies:{...Object.fromEntries(config.direct.map(n=>[n,manifest.packages.find(p=>p.name===n).url])),...config.peers}});
+ const expected={dependencies:{...Object.fromEntries(config.direct.map(n=>[n,manifest.packages.find(p=>p.name===n).url])),...config.peers}};
+ if(family==='vtiptap-react')expected.overrides={'@tiptap/pm':expected.dependencies['vtiptap-pm']};
+ assert.deepEqual(consumer,expected);
  const files=[...manifest.packages.map(p=>p.asset),'consumer-package.json','release-manifest.json'];
  if(family==='vmui-material')files.push('vite-aliases.json','tsconfig-paths.json');
  const sums=new Map(fs.readFileSync(path.join(directory,'SHA256SUMS'),'utf8').trim().split('\n').map(line=>{const [sum,name]=line.split('  ');return[name,sum]}));
@@ -30,6 +32,10 @@ async function main(){
  for(const manager of ['npm','bun']){
   const dir=path.join(scratch,manager);fs.mkdirSync(dir);
   const local=Object.fromEntries(manifest.packages.map(p=>[p.name,'file:'+path.join(directory,p.asset)]));
+  if(family==='vtiptap-react'){
+   require('./tiptap-host-conformance/release.cjs').check({dir,manager,manifest,consumer,local,published,run});
+   continue;
+  }
   // A standalone leaf installs directly from its tarball with either manager.
   const stagedBun=manager==='bun'&&!published&&!config.leaf&&!tiptap;
   const pins=published?consumer.dependencies:local;
