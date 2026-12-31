@@ -76,3 +76,19 @@ VPM_EDITABLE=1 node scripts/tiptap-host-conformance/react-browser.cjs
 The browser switch replaces the core, view and StarterKit together. The comparison rejects a second ProseMirror model or state and checks for upstream core or view modules in the candidate bundle. Run the checks without the switch to exercise the released React and PM hosts with the original core and view.
 
 The separate core fixture loads the same VPM extensions into both cores using the pinned PM runtime. It tests changes to the core in isolation and provides the workload for its benchmark. The local application trial additionally used a direct file binding and override for the core, an override for the view, and local archives for the view’s three read-only dependencies. Those aliases are for isolated trials only. There is no new public release.
+
+## Shared editor state
+
+With the host and StarterKit fixtures installed, run these checks from the repository root.
+
+```sh
+VPM_EDITING=1 node scripts/tiptap-marks-conformance/starter-kit-browser.cjs
+VPM_EDITING=1 VPM_EDITABLE=1 node scripts/tiptap-host-conformance/pm-browser.cjs
+VPM_EDITING=1 VPM_EDITABLE=1 node scripts/tiptap-host-conformance/react-browser.cjs
+```
+
+The shared editing graph uses VPM State 1.4.4 and History 1.5.3 for both
+CommonJS and ESM imports. The bundle must contain each state module exactly
+once. Gap cursor deserialization uses the same selection registry as the view.
+After a silent load the undo stack starts empty. A range survives undo and
+redo, while a later cursor move makes redo return to the edited text.

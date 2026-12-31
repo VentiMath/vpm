@@ -206,3 +206,46 @@ test("tasks retain their checkbox while toggling and undoing", (t) => {
   assert.equal(editor.commands.undo(), true);
   assert.ok(!box.checked);
 });
+
+test("split task items honor keepOnSplit through nested edits and undo", (t) => {
+  const item =
+    '<li data-type="taskItem" data-checked="true"><p>alphabeta</p></li>';
+  const inner = '<ul data-type="taskList">' + item + "</ul>";
+  const ed = edit(t, inner);
+  for (const nested of [false, true]) {
+    const html = nested
+      ? '<ul data-type="taskList"><li data-type="taskItem"><p>Outer</p>' +
+        inner +
+        "</li></ul>"
+      : inner;
+    ed.chain()
+      .setContent(html, { emitUpdate: false })
+      .setMeta("addToHistory", false)
+      .run();
+    let start;
+    ed.state.doc.descendants((node, pos) => {
+      if (node.text === "alphabeta") start = pos;
+    });
+    ed.commands.setTextSelection(start + 5);
+    const before = ed.getJSON();
+    const state = ed.state;
+    assert.ok(ed.can().splitListItem("taskItem"));
+    assert.equal(ed.state, state);
+    assert.ok(ed.commands.splitListItem("taskItem"));
+    const after = ed.getJSON();
+    const list = nested
+      ? after.content[0].content[0].content[1]
+      : after.content[0];
+    assert.deepEqual(
+      list.content.map((i) => [i.attrs.checked, i.content[0].content[0].text]),
+      [
+        [true, "alpha"],
+        [false, "beta"],
+      ],
+    );
+    assert.ok(ed.commands.undo());
+    assert.deepEqual(ed.getJSON(), before);
+    assert.ok(ed.commands.redo());
+    assert.deepEqual(ed.getJSON(), after);
+  }
+});

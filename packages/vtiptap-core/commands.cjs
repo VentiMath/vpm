@@ -87,20 +87,22 @@ function session(editor, pm, probe = false) {
   let tr = base.tr,
     focus = false,
     ok = true;
-  // Expose the in-flight document to commands without applying history or
-  // plugin reducers until the outer chain commits.
-  const state = Object.create(base, {
-    doc: { get: () => tr.doc },
-    tr: { get: () => tr },
-    selection: { get: () => tr.selection },
-    storedMarks: { get: () => tr.storedMarks },
-  });
+  // Each command sees the results of preceding commands. Its input must
+  // stay stable as it writes the next steps (history reads the old range
+  // after applying the inverse). Only the outer chain runs plugin reducers.
+  const currentState = () =>
+    Object.create(base, {
+      doc: { value: tr.doc },
+      tr: { value: tr },
+      selection: { value: tr.selection },
+      storedMarks: { value: tr.storedMarks },
+    });
   const dispatch = probe
     ? undefined
     : (next) => {
         if (next) tr = next;
       };
-  const run = (fn) => fn(state, dispatch, editor.view);
+  const run = (fn) => fn(currentState(), dispatch, editor.view);
   const node = (x) => (typeof x === "string" ? schema.nodes[x] : x);
   const mark = (x) => (typeof x === "string" ? schema.marks[x] : x);
   const textSelection = (range) => {
@@ -252,8 +254,11 @@ function session(editor, pm, probe = false) {
     setMark: (name, attrs) => {
       const type = mark(name),
         s = tr.selection;
-      if (!type || !cmd.toggleMark(type, attrs)(state)) return false;
-      const m = type.create({ ...getAttributes(state, type.name), ...attrs });
+      if (!type || !cmd.toggleMark(type, attrs)(currentState())) return false;
+      const m = type.create({
+        ...getAttributes(currentState(), type.name),
+        ...attrs,
+      });
       if (s.empty) tr.addStoredMark(m);
       else tr.addMark(s.from, s.to, m);
       return true;
@@ -269,13 +274,13 @@ function session(editor, pm, probe = false) {
       return true;
     },
     toggleMark: (name, attrs, opts) =>
-      isActive(state, mark(name)?.name, attrs)
+      isActive(currentState(), mark(name)?.name, attrs)
         ? actions.unsetMark(name, opts)
         : actions.setMark(name, attrs),
     setNode: (name, attrs) =>
       !!node(name) && run(cmd.setBlockType(node(name), attrs)),
     toggleNode: (name, off, attrs) =>
-      isActive(state, node(name).name, attrs)
+      isActive(currentState(), node(name).name, attrs)
         ? actions.setNode(off)
         : actions.setNode(name, attrs),
     updateAttributes: changeAttrs,
@@ -296,7 +301,19 @@ function session(editor, pm, probe = false) {
         : actions.wrapIn(name, attrs),
     clearNodes: () => actions.setNode("paragraph") || run(cmd.lift),
     toggleList,
-    splitListItem: (name, attrs) => run(list.splitListItem(node(name), attrs)),
+    splitListItem: (name, attrs) => {
+      const type = node(name);
+      const { $from } = tr.selection;
+      if ($from.depth < 2 || $from.node(-1).type !== type) return false;
+      // ProseMirror carries the item attributes by default. Let the schema
+      // initialize attributes the extension opts out of carrying (e.g. checked).
+      const next = { ...$from.node(-1).attrs };
+      for (const field of editor.extensionManager.attributes) {
+        if (field.type === type.name && field.attribute.keepOnSplit === false)
+          delete next[field.name];
+      }
+      return run(list.splitListItem(type, { ...next, ...attrs }));
+    },
     sinkListItem: (name) => run(list.sinkListItem(node(name))),
     liftListItem: (name) => run(list.liftListItem(node(name))),
     joinItemForward: () => {
@@ -384,7 +401,9 @@ function session(editor, pm, probe = false) {
   }
   const props = {
     editor,
-    state,
+    get state() {
+      return currentState();
+    },
     get tr() {
       return tr;
     },

@@ -23,27 +23,27 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-31T07:54:26.781Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T09:17:35.095Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| mount editor with StarterKit and eight extensions, then destroy | 3275373 | 1428712 | -56.4% | -40.3% | -56.4% | 12.7% | unestablished at this precision |
-| silently replace saved headings, marks and numbered lists | 943698 | 576800 | -35.6% | -34.9% | -36.4% | 126.4% | unestablished at this precision |
-| toggle bold on the selected text without history | 120275 | 96507 | -25.7% | -27.5% | -18.5% | 47.4% | unestablished at this precision |
+| mount editor with StarterKit and eight extensions, then destroy | 2113160 | 1157247 | -43.3% | -40.6% | -43.3% | 4.4% | lower time in every pair, beyond control spread |
+| silently replace saved headings, marks and numbered lists | 713394 | 469632 | -33.5% | -37.3% | -30.1% | 3% | lower time in every pair, beyond control spread |
+| toggle bold on the selected text without history | 87300 | 71271 | -20% | -21.2% | -14.9% | 4.7% | lower time in every pair, beyond control spread |
 
 ## Bun 1.5.0
 
-Recorded 2026-12-31T07:55:10.073Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T09:17:53.251Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| mount editor with StarterKit and eight extensions, then destroy | 2542263 | 835877 | -67.5% | -67.5% | -72.5% | 30.2% | lower time in every pair, beyond control spread |
-| silently replace saved headings, marks and numbered lists | 641397 | 328046 | -45.1% | -51.2% | -44.2% | 73.4% | unestablished at this precision |
-| toggle bold on the selected text without history | 306419 | 404986 | 55.8% | 55.8% | 50.8% | 174.4% | unestablished at this precision |
+| mount editor with StarterKit and eight extensions, then destroy | 1491844 | 711627 | -52.7% | -52.7% | -51.5% | 26.9% | lower time in every pair, beyond control spread |
+| silently replace saved headings, marks and numbered lists | 575651 | 256411 | -55.2% | -53.5% | -56.5% | 3.6% | lower time in every pair, beyond control spread |
+| toggle bold on the selected text without history | 136634 | 124050 | -8.5% | -11.1% | -5.7% | 19% | unestablished at this precision |
 
 ## Reproduce
 

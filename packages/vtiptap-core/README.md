@@ -19,6 +19,12 @@ Content is trusted editor input. Validate untrusted HTML and URLs before storing
 
 ## Verification
 
+Commands see a stable document and selection for each step of a chain.
+This keeps a reverse selection intact when redo restores a formatting edit.
+Splitting a task respects the extension's `keepOnSplit` setting. Enter
+leaves the original task checked and starts the new task unchecked unless
+a caller explicitly overrides the new attributes.
+
 The [host fixture](../../scripts/tiptap-host-conformance/README.md) checks the API alongside the editable VPM view and the React adapter. A clean application trial on Bun 1.5.0 loaded the local archives through the existing peer names. The app typecheck, all 19 SimpleEditor tests, 93 list cases and 53 StarterKit comparisons passed. A separate Chrome interaction used the real toolbar, keyboard shortcut, undo, file chooser and silent replacement. The trial used a synthetic image and a local upload callback.
 
-[Isolated core benchmarks](bench/results/README.md) hold the upstream ProseMirror view and VPM extensions constant. Bun took 67.5% less time to mount and destroy the test editor. The other five comparisons had too much process variation for a reliable conclusion. This does not measure end-to-end performance with the [editable view](../vprosemirror-view/README.md).
+[Isolated core benchmarks](bench/results/README.md) hold the upstream ProseMirror view and VPM extensions constant. The results cover mount, content replacement and formatting with that shared host.

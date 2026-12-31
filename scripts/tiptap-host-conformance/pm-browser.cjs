@@ -9,6 +9,8 @@ compare("pm-entry.js", async (page) => {
     const undo = editor.commands.undo() && editor.getHTML() === before;
     const redo = editor.commands.redo() && editor.getHTML() === bold;
     const count = edits.length;
+    const active = window.roundTrip(false);
+    const moved = window.roundTrip(true);
     editor.destroy();
     return {
       ...initial,
@@ -17,12 +19,15 @@ compare("pm-entry.js", async (page) => {
       undo,
       redo,
       count,
+      active,
+      moved,
       closed: !document.querySelector(".ProseMirror"),
     };
   });
   for (const k of [
     "doc",
     "state",
+    "noLoadHistory",
     "view",
     "text",
     "selection",
@@ -36,6 +41,9 @@ compare("pm-entry.js", async (page) => {
   assert.match(result.bold, /<strong>abc<\/strong>/);
   assert.match(result.bold, /nested/);
   assert.equal(result.count, 3);
+  const common = { undo: true, queued: 1, redo: true, anchor: 7 };
+  assert.deepEqual(result.active, { ...common, depth: 2, head: 3 });
+  assert.deepEqual(result.moved, { ...common, depth: 3, head: 7 });
   return result;
 }).catch((e) => {
   console.error(e);
