@@ -1,6 +1,6 @@
 "use strict";
 const Rope = require("vrope-sequence");
-const { Plugin, PluginKey } = require("vprosemirror-state");
+const { Plugin, PluginKey, Selection } = require("vprosemirror-state");
 const { Mapping } = require("vprosemirror-transform");
 const key = new PluginKey("history"),
   boundaryKey = new PluginKey("closeHistory");
@@ -22,6 +22,7 @@ function initial() {
     maps: Rope.empty,
     base: 0,
     generation: 0,
+    navigated: false,
     collectAt: 256,
     ranges: null,
     time: 0,
@@ -283,7 +284,10 @@ function apply(h, state, tr, options) {
   const generated = tr.getMeta(key);
   if (generated) return generated.state;
   if (tr.getMeta(boundaryKey)) h = resetGrouping(h);
-  if (!tr.steps.length) return h;
+  // Only explicit selection changes between edits invalidate the live
+  // selection. A focus update or a mapped background edit leaves it usable.
+  if (!tr.steps.length)
+    return tr.selectionSet && !h.navigated ? { ...h, navigated: true } : h;
   const parent = tr.getMeta("appendedTransaction"),
     parentHistory = parent?.getMeta(key),
     preserve = state.plugins.some((p) => p.spec.historyPreserveItems);
@@ -324,6 +328,7 @@ function apply(h, state, tr, options) {
     );
     return compact({
       ...next,
+      navigated: false,
       ranges: parent ? moveRanges(h.ranges, tr.mapping) : ranges(tr.mapping),
       time: tr.time,
       composition: composition == null ? h.composition : composition,
@@ -345,12 +350,15 @@ function buildCommand(redo, scroll) {
       target = redo ? "done" : "undone";
     if (!h || !h[source].eventCount) return false;
     if (!dispatch) return true;
-    const event = h[source].events.get(h[source].eventCount - 1),
+    // A command host can expose a transaction-backed state. Read the
+    // original selection before any inverse step changes that transaction.
+    const active = state.selection,
+      original = state.doc,
+      event = h[source].events.get(h[source].eventCount - 1),
       tr = state.tr,
       extra = [],
       records = [],
       start = h.base + h.maps.length,
-      selection = state.selection.getBookmark(),
       clean = event.generation === h.generation;
     event.records.forEach(
       (record) => {
@@ -377,6 +385,13 @@ function buildCommand(redo, scroll) {
     const bookmark = clean
       ? event.selection
       : event.selection.map(mappingFrom(h, event.start, extra));
+    // The first inverse step is in the current document's coordinates.
+    // Use its end to remember where the opposite command should return.
+    const end = tr.steps[0]?.to;
+    const selection =
+      h.navigated && end != null
+        ? Selection.near(original.resolve(end)).getBookmark()
+        : active.getBookmark();
     const other = records.length
       ? new Stack(
           h[target].events.append([
@@ -392,6 +407,7 @@ function buildCommand(redo, scroll) {
     const next = compact(
       resetGrouping({
         ...h,
+        navigated: true,
         [source]: new Stack(
           h[source].events.slice(0, h[source].eventCount - 1),
         ),

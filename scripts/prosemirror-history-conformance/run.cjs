@@ -36,6 +36,6 @@ for (const runtime of ["node", "bun"]) {
   ]);
   console.log(
     runtime +
-      ": 28 unchanged upstream tests pass on four graphs; five independent contract groups pass, including 4000 differential edits and bounded partial cycles.",
+      ": 28 unchanged upstream tests pass on four graphs; eight independent contract groups pass, including 4000 differential edits and bounded partial cycles.",
   );
 }

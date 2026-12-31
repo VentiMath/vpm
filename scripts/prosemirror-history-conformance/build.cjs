@@ -46,7 +46,7 @@ function resolver(variant) {
             ["prosemirror-view", "prosemirror-commands"].includes(plain)
           )
             return { path: require.resolve(plain + "-app") };
-          if (app && plain === "prosemirror-history")
+          if (variant === "app" && plain === "prosemirror-history")
             return { path: require.resolve("prosemirror-history-app") };
           if (app && plain === "prosemirror-model")
             return {
@@ -84,7 +84,13 @@ if (require.main === module)
           "\nconsole.log(JSON.stringify(results));",
       );
     }
-    for (const variant of ["upstream", "app", "vpm", "app-vpm"]) {
+    for (const variant of [
+      "upstream",
+      "app",
+      "vpm",
+      "app-vpm",
+      "app-current",
+    ]) {
       const entry = path.join(out, "api-" + variant + ".mjs");
       fs.writeFileSync(
         entry,

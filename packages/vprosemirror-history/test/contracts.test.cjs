@@ -51,10 +51,10 @@ function setup(A, options = {}) {
     },
   };
 }
-test("4000 deterministic edits match current and app history graphs", () => {
+test("4000 deterministic edits match History 1.5.3 on current and legacy foundations", () => {
   for (const [control, replacement] of [
     ["upstream", "vpm"],
-    ["app", "app-vpm"],
+    ["app-current", "app-vpm"],
   ]) {
     const u = setup(api(control), { depth: 30 }),
       v = setup(api(replacement), { depth: 30 });
@@ -283,4 +283,113 @@ test("rebasing more unconfirmed steps than retained history preserves trimmed ev
         x.name + " at " + i,
       );
   }
+});
+
+test("undo and redo distinguish a saved selection from later cursor navigation", () => {
+  for (const name of ["upstream", "vpm", "app-vpm"]) {
+    for (const action of [
+      "untouched",
+      "move",
+      "reselect",
+      "mark",
+      "remote",
+      "remote-move",
+      "move-remote",
+      "multiple",
+    ]) {
+      const A = api(name),
+        x = setup(A);
+      x.apply(
+        x.state.tr.insertText("abcdefghijklmn").setMeta("addToHistory", false),
+      );
+      const select = (a, b = a) =>
+        x.apply(
+          x.state.tr.setSelection(A.S.TextSelection.create(x.state.doc, a, b)),
+        );
+      select(5, 3);
+      const step = x.state.tr;
+      if (action === "mark") step.addMark(3, 5, x.schema.marks.em.create());
+      else if (action === "multiple")
+        step.insertText("XX", 2).insertText("QQQ", 10);
+      else step.insertText("X", 8);
+      x.apply(step);
+      if (action === "untouched") x.apply(x.state.tr.setMeta("focus", true));
+      if (action === "reselect") select(5, 3);
+      if (["move", "mark", "move-remote", "multiple"].includes(action))
+        select(12);
+      if (action.includes("remote"))
+        x.apply(x.state.tr.insertText("Y", 1).setMeta("addToHistory", false));
+      if (action === "remote-move") select(12);
+      const before = x.state.doc;
+      assert.ok(x.command("undo"));
+      assert.deepEqual(
+        [x.state.selection.anchor, x.state.selection.head],
+        action.includes("remote") ? [6, 4] : [5, 3],
+        action,
+      );
+      assert.ok(x.command("redo"));
+      assert.ok(x.state.doc.eq(before));
+      const wanted =
+        action === "untouched"
+          ? [5, 3]
+          : action === "remote"
+            ? [6, 4]
+            : action === "mark"
+              ? [5, 5]
+              : action === "multiple"
+                ? [13, 13]
+                : action.includes("remote")
+                  ? [10, 10]
+                  : [9, 9];
+      assert.deepEqual(
+        [x.state.selection.anchor, x.state.selection.head],
+        wanted,
+        name + " " + action,
+      );
+    }
+  }
+});
+test("redo chooses a valid selection next to inserted image blocks after navigation", () => {
+  for (const name of ["upstream", "vpm", "app-vpm"]) {
+    const { M, H, S } = api(name);
+    const schema = new M.Schema({
+      nodes: {
+        doc: { content: "block+" },
+        paragraph: { group: "block", content: "text*" },
+        image: { group: "block", atom: true },
+        text: {},
+      },
+    });
+    const p = schema.node("paragraph", null, schema.text("abc"));
+    const image = schema.node("image");
+    const doc = schema.node("doc", null, [p, image, p]);
+    let state = S.EditorState.create({ doc, plugins: [H.history()] });
+    const apply = (tr) => {
+      state = state.apply(tr);
+    };
+    apply(state.tr.insert(5, image));
+    apply(state.tr.setSelection(S.TextSelection.create(state.doc, 9)));
+    assert.ok(H.undo(state, apply));
+    assert.ok(state.doc.eq(doc));
+    assert.ok(H.redo(state, apply));
+    assert.ok(state.selection instanceof S.NodeSelection);
+    assert.equal(state.selection.from, 6);
+    assert.equal(state.doc.childCount, 4);
+  }
+});
+test("undo snapshots the selection before updating a host's in-flight transaction", () => {
+  const x = setup(api("vpm"));
+  const tr = x.state.tr.insertText("example");
+  x.apply(tr.setSelection(x.A.S.TextSelection.create(tr.doc, 6, 2)));
+  const input = x.state,
+    pending = input.tr;
+  const state = Object.create(input, {
+    tr: { value: pending },
+    selection: { get: () => pending.selection },
+    doc: { get: () => pending.doc },
+  });
+  assert.ok(x.A.H.undo(state, (next) => x.apply(next)));
+  assert.ok(x.command("redo"));
+  assert.ok(x.state.selection.eq(input.selection));
+  assert.equal(x.state.doc.textContent, "example");
 });

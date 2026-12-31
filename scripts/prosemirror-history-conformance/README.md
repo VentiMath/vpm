@@ -1,8 +1,8 @@
 # History conformance
 
-Pins history **1.5.1**, app history **1.5.0**, state **1.4.4**, current model/transform
-and the existing app-pinned model/transform fixtures. Native callers use view
-**1.42.9** / app **1.41.6** and commands **1.7.2** / app **1.7.1**. The official history test
+Pins history **1.5.3**, historical control **1.5.0**, state **1.4.4**, current model/transform
+and the legacy model/transform fixtures. Native callers use view
+**1.46.0** / legacy **1.41.6** and commands **1.7.3** / legacy **1.7.1**. The official history test
 source from commit `44956b6a1929d7bc99aca9a8ec01c790260fa45f` and its license are
 retained unchanged and verified by hash.
 
@@ -14,14 +14,17 @@ node scripts/prosemirror-history-conformance/run.cjs
 node scripts/prosemirror-history-conformance/archives.cjs
 ```
 
-Use Node 24 and Bun 1.4.4. Four coherent graphs run all 28 original tests: current,
+Use Node 24 and Bun 1.5.0. Four coherent graphs run all 28 original tests: current,
 app, full VPM, and VPM history/rope on app model/state/transform. No failures are
 skipped or relabeled. Independent contracts cover 4,000 seeded edits, state
 branching, 1,000 partial cycles with map reclamation, flags, beforeinput, and a
-trimmed-history rebase. The last test explicitly records upstream 1.5.0's wrong
+trimmed-history rebase. The rebase test explicitly records upstream 1.5.0's wrong
 text deletion and requires the VPM graphs to match the corrected 1.5.1 result.
 
-Chrome loads actual Tiptap 2.11.7 with current/app/VPM graphs, compares 13 API
+Both sets of seeded edits use 1.5.3 as the selection reference. The legacy
+1.5.0 control retains its original upstream tests and rebase regression.
+
+Chrome loads historical Tiptap 2.11.7 with current/app/VPM graphs, compares 13 API
 snapshots and trusted typing/undo/redo through an untracked edit. The complete
 six-package archive closure is byte-checked and installed fresh/frozen with npm
 and Bun. Installed contracts, native browser controls, CJS/ESM and TS7

@@ -14,6 +14,8 @@ function aliases(root) {
     "index.js",
   );
   return {
+    "prosemirror-history": local("vprosemirror-history/index.mjs"),
+    "vrope-sequence": local("vrope-sequence/index.cjs"),
     "prosemirror-state": state,
     "prosemirror-schema-list": local("vprosemirror-schema-list/index.mjs"),
     "prosemirror-commands": local("vprosemirror-commands/index.mjs"),
@@ -31,6 +33,8 @@ function verify(inputs) {
     "single editor state",
   );
   for (const file of [
+    "vprosemirror-history/index.cjs",
+    "vrope-sequence/index.cjs",
     "vprosemirror-schema-list/index.cjs",
     "vprosemirror-commands/join.cjs",
     "vprosemirror-model/core.cjs",
@@ -39,7 +43,7 @@ function verify(inputs) {
     assert.equal(inputs.filter((f) => f.endsWith(file)).length, 1, file);
   assert(
     !inputs.some((f) =>
-      /node_modules\/prosemirror-(commands|model|transform|schema-list)\//.test(
+      /node_modules\/prosemirror-(commands|history|model|transform|schema-list)\//.test(
         f,
       ),
     ),

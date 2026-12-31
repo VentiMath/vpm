@@ -40,6 +40,31 @@ function command(A, state, which, n) {
   return state;
 }
 const cases = [
+  ...[false, true].map((moved) => ({
+    name: moved
+      ? "undo and redo after moving the cursor"
+      : "undo and redo with an active range",
+    make(file) {
+      const { A, initial } = setup(file);
+      let state = initial.apply(
+        initial.tr.insertText("a short note").setMeta("addToHistory", false),
+      );
+      const tr = state.tr.insertText("new ", 3);
+      state = state.apply(
+        tr.setSelection(A.S.TextSelection.create(tr.doc, 3, 7)),
+      );
+      if (moved)
+        state = state.apply(
+          state.tr.setSelection(A.S.TextSelection.create(state.doc, 1)),
+        );
+      return () => command(A, command(A, state, "undo", 1), "redo", 1);
+    },
+    validate(state) {
+      assert.equal(state.doc.textContent, "a new short note");
+      assert.equal(state.selection.from, moved ? 7 : 3);
+      assert.equal(state.selection.to, 7);
+    },
+  })),
   {
     name: "record 16 grouped typing edits",
     make(file) {

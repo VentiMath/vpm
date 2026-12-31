@@ -1,7 +1,7 @@
 # vprosemirror-history
 
-Independent undo/redo history targeting **prosemirror-history 1.5.1**, verified
-against current and VentiMath's pinned **1.5.0** dependency graphs. Runtime
+Independent undo/redo history targeting **prosemirror-history 1.5.3**, verified
+against VentiMath’s 1.5.3 graph and legacy 1.5.0 controls. Runtime
 foundations are `vrope-sequence`, `vprosemirror-state` and `vprosemirror-transform`.
 
 ```js
@@ -23,6 +23,13 @@ state. Selections and bookmarks are restored through untracked changes; setting
 Time, adjacency, composition and appended transactions determine event grouping.
 Native `beforeinput` history requests respect the editor's editable state.
 
+## Selection after undo and redo
+
+When an edit leaves text selected, undo and redo it immediately. The selection
+recorded with the edit returns, including its direction. If you move the
+cursor elsewhere first, redo returns to the edit. Untracked document changes
+map the selection without treating the remapping as cursor navigation.
+
 ## Implementation
 
 Inverse edits live in persistent event stacks. A separate shared map timeline
@@ -34,16 +41,16 @@ state snapshots. Records contain no map-only filler; the legacy branch-local
 layout differs from upstream and is not a public serialization format.
 
 No upstream runtime is shipped. Keep one coherent model/state/transform graph in
-an editor. Its browser view remains an upstream consumer until separately rebuilt.
+an editor. The editable view and the Tiptap host exercise the same history plugin.
 
 ## Compatibility and verification
 
-All **28 unchanged upstream tests** pass on current, app, complete VPM and
-VPM-history-on-app graphs on Node 24 and Bun. Five independent groups cover 4,000
+All **28 unchanged upstream tests** pass on current, legacy, full VPM and
+VPM-history-on-legacy graphs on Node 24 and Bun 1.5.0. Eight groups cover 4,000
 seeded edits, persistent state branching, 1,000 partial undo/redo cycles, bounded
 map retention, command/scroll flags, beforeinput and rebasing after history trims.
 The latter reproduces incorrect text removal in upstream **1.5.0**; both VPM
-graphs match **1.5.1** instead of preserving that bug. End-to-end collaborative
+graphs retain the fix introduced in **1.5.1**. End-to-end collaborative
 network sessions remain outside the verified application scope.
 
 Depth and delay must be valid numbers. Positive integral depth and nonnegative
@@ -51,7 +58,8 @@ delay are accepted, including `Infinity`; zero/falsy values retain upstream's
 100/500 defaults. Malformed truthy values are rejected rather than corrupting
 history counts. `historyPreserveItems` prevents merging individual edits.
 
-Real Tiptap 2.11.7 checks grouping, split/undo, appended transactions, depth,
+The current Tiptap 3.35.3 browser gate checks StarterKit and the editable view.
+Historical Tiptap 2.11.7 checks grouping, split/undo, appended transactions, depth,
 redo invalidation and untracked edits across three graphs. Chrome exercises
 trusted typing and undo/redo shortcuts plus editable/read-only beforeinput.
 Exact six-package archives, fresh/frozen npm/Bun installs, module identity and
@@ -59,12 +67,7 @@ TS7 browser declarations are checked by the
 [fixture](../../scripts/prosemirror-history-conformance/README.md).
 
 [Benchmarks](bench/results/README.md) compare complete bundled editor graphs in
-isolated processes, retaining every sample/control. They are local history
-workloads, not application typing-latency guarantees. The recorded Node 24 runs
-establish lower time in five of eight cases (19–49%); three remain inconclusive.
-Bun 1.4.4 establishes higher time in five cases (30–41%); the other three remain
-inconclusive. For example, recording 16 grouped edits takes 22.8 → 32.2 μs on Bun,
-and 160 undo/redo cycles take 389 → 553 μs. These compare the complete VPM
-model/state/transform/rope/history stack, so they do not isolate history's cost.
-Public release, VentiMath
-cutover, the browser view and full native input/IME acceptance are separate.
+isolated processes, retaining every sample/control. They measure the model, state,
+transform, rope and history stack together. The selection cases time an
+undo/redo round trip with an active range and after a cursor move.
+Application cutover, native IME coverage and collaborative editing are separate.

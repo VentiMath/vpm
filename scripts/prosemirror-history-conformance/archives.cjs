@@ -66,7 +66,7 @@ try {
         type: "module",
         dependencies: {
           ...deps,
-          "prosemirror-view": "1.42.9",
+          "prosemirror-view": "1.46.0",
           "prosemirror-state": deps["vprosemirror-state"],
           "prosemirror-model": deps["vprosemirror-model"],
           "prosemirror-transform": deps["vprosemirror-transform"],

@@ -1,15 +1,15 @@
 {
   "upstream": {
     "name": "prosemirror-history",
-    "version": "1.5.1",
-    "appVersion": "1.5.0",
+    "version": "1.5.3",
+    "appVersion": "1.5.3",
     "repository": "https://code.haverbeke.berlin/prosemirror/prosemirror-history",
-    "commit": "44956b6a1929d7bc99aca9a8ec01c790260fa45f",
-    "checked": "2026-11-07",
-    "integrity": "sha512-onlwnqKvgtFg6srZOmDOAhlAy1FIHQpOExORybX0S+DvJepE5tPALrB9iGet/2sqqqrelSnB10OoiOJqAvu2DA=="
+    "commit": "89ddb9d2f283f7fc99401be46185f06e70710371",
+    "checked": "2026-12-31",
+    "integrity": "sha512-eVxyydMxDLDud1kfuLjv6TgNeu0gsjoSSZC88gRlZezUblmfhOjPPBI2Xe26619EwlO/0vdeeyio7DQTXj8GrA=="
   },
   "sourceSHA256": {
-    "dist/index.cjs": "41d06e3bce9f9cad3dbba2bfea7545b33cb4dbd14e1c752f65f0638df55dcbd8",
+    "dist/index.cjs": "902ba54f94e020fbbf81d41e480bced17f7970a8af929f4616acd828ce3d2805",
     "dist/index.d.ts": "6bc145cfcbe48644fb57e116fb2d41affe804a4e3fb14e1199a44f744a7130fb",
     "LICENSE": "ef0b452ced6304db2ce78ca66de1fc7b97bab05bc1750c95df359ed3fe1d65c8"
   },
@@ -21,8 +21,9 @@
   "changes": [
     "Independent inverse-event stacks and shared position-map timeline with persistent VPM sequences.",
     "Prefix pruning and cancellation-aware compaction avoid map growth during repeated partial undo/redo.",
-    "Current 1.5.1 rebase behavior after depth trimming; app upstream 1.5.0 fails the additional regression.",
+    "Rebase behavior after depth trimming follows the 1.5.1 fix. Legacy 1.5.0 fails the additional regression.",
     "Numeric depth/delay validation rejects malformed truthy configuration. Zero/falsy defaults retain upstream behavior.",
-    "State prerequisite preserves selections on explicit-position text inserts. No upstream runtime shipped."
+    "State prerequisite preserves selections on explicit-position text inserts. No upstream runtime shipped.",
+    "Restore the saved range when the selection stays active and place the returning cursor near the edited range after navigation."
   ]
 }
