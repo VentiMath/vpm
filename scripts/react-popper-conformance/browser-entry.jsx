@@ -225,7 +225,8 @@ window.runForms = async (strict = true) => {
   // Actual app pattern: Reference persists while the portalled Popper child is closed.
   const host = document.body.appendChild(document.createElement("main")),
     root = createRoot(host);
-  let toggle;
+  let toggle,
+    firstOpen = 0;
   function Toggle() {
     const [open, set] = React.useState(false);
     toggle = set;
@@ -233,11 +234,15 @@ window.runForms = async (strict = true) => {
       <Manager>
         <Reference>{({ ref }) => <button ref={ref}>Menu</button>}</Reference>
         {createPortal(
-          <Popper placement="bottom-start">
-            {({ ref, style }) =>
+          <Popper
+            placement={open === 2 ? "right" : "bottom-start"}
+            onFirstUpdate={() => firstOpen++}
+          >
+            {({ ref, style, placement }) =>
               open && (
                 <div
                   data-toggle=""
+                  data-side={placement}
                   ref={ref}
                   style={{ ...style, width: 100, height: 60 }}
                 >
@@ -253,10 +258,28 @@ window.runForms = async (strict = true) => {
   }
   flushSync(() => root.render(<Toggle />));
   for (let n = 0; n < 3; n++) {
-    flushSync(() => toggle(true));
+    // Reopen the same portalled child on a different side, before measurement.
+    const side = n === 1 ? "right" : "bottom-start";
+    flushSync(() => toggle(n === 1 ? 2 : 1));
+    if (VPM_VARIANT.startsWith("vpm") && n) {
+      const menu = document.querySelector("[data-toggle]");
+      if (menu.dataset.side !== side || menu.style.transform)
+        throw Error("Reopened menu inherited the previous portal position");
+    }
     await wait();
     if (!document.querySelector("[data-toggle]"))
       throw Error("Reopened menu missing");
+    if (VPM_VARIANT.startsWith("vpm")) {
+      const menu = document.querySelector("[data-toggle]");
+      if (
+        menu.dataset.side !== side ||
+        !menu.style.transform ||
+        firstOpen !== n + 1
+      )
+        throw Error(
+          "Reopened menu did not measure the new portal exactly once",
+        );
+    }
     flushSync(() => toggle(false));
     await wait();
     if (document.querySelector("[data-toggle]"))

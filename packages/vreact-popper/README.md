@@ -17,7 +17,13 @@ import { Manager, Reference, Popper } from 'vreact-popper';
 
 The audited callers are the horizontal navigation's group and collapse components. They use render props, root portals, conditional menu children and explicit placements that switch with the app's direction. All twelve explicit side/alignment placements, absolute/fixed positioning, inner refs, virtual references, asynchronous `update`, arrows, offsets, flipping and clipping options are included. Standard modifier options are declared explicitly.
 
-This package does not implement the general `usePopper` hook, custom Popper modifier callbacks, automatic placement or synchronous `forceUpdate`. These APIs have no audited app caller. Custom callbacks and unsupported modifier names fail explicitly. Other MUI callers of `@popperjs/core` remain separate work; removing that package from the entire app is not implied.
+This package does not implement the general `usePopper` hook, custom Popper modifier callbacks, automatic placement or synchronous `forceUpdate`. These APIs have no audited app caller. Custom callbacks and unsupported modifier names fail explicitly.
+
+### Moving the navigation callers
+
+Import `Manager`, `Reference` and `Popper` from `vreact-popper` in both menus. The group can use `import type { Placement } from 'vreact-popper'` for its placement variable. With no remaining engine callers, remove both `react-popper` and `@popperjs/core`. No alias is required. The [isolated trial](../../scripts/react-popper-conformance/README.md#application-trial) also removed `warning` and the upstream comparison helper.
+
+The render props provide callback refs for the anchor, floating element and arrow. The optional `innerRef` input accepts a callback or an object ref. Closing a portal discards its coordinates even if the parent stays mounted. A reopened menu starts on the requested side and measures the new child.
 
 VPM Floating owns geometry, scrolling and resize observation. Stable refs/state preserve menu DOM, keyboard focus and selection on parent renders. Only the newest active measurement may publish; observers and React 19 callback refs clean up on unmount. Reference/floating size changes trigger positioning without requiring a window resize.
 

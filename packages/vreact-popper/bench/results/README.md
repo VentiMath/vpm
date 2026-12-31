@@ -23,25 +23,25 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-11-12T22:21:43.976Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T18:27:20.651Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| closed navigation SSR | 2147 | 2075 | -3.4% | -0.2% | -6.4% | 1.6% | unestablished at this precision |
-| navigation menu SSR | 2598 | 2455 | -5.3% | -3.3% | -6.6% | 0.6% | unestablished at this precision |
+| closed navigation SSR | 2202 | 2030 | -8.4% | -9.4% | -5.9% | 0.9% | lower time in every pair, beyond control spread |
+| navigation menu SSR | 2613 | 2437 | -6.8% | -6.8% | -6.4% | 3.8% | unestablished at this precision |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-11-12T22:22:46.827Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T18:27:29.410Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| closed navigation SSR | 1761 | 1581 | -9.9% | -7.8% | -12.2% | 0.7% | lower time in every pair, beyond control spread |
-| navigation menu SSR | 2314 | 2177 | -6.5% | -9.4% | -1.8% | 0.6% | unestablished at this precision |
+| closed navigation SSR | 1652 | 1542 | -7.1% | -3.1% | -11.1% | 15.6% | unestablished at this precision |
+| navigation menu SSR | 2322 | 2124 | -8.2% | -6.5% | -11.7% | 20.4% | unestablished at this precision |
 
 ## Reproduce
 

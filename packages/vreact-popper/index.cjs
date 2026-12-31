@@ -7,6 +7,7 @@ const ReferenceContext = React.createContext(null),
 const commit =
   typeof document === "undefined" ? React.useEffect : React.useLayoutEffect;
 const empty = [];
+const defaults = new Map();
 function Manager({ children }) {
   const [reference, setReference] = React.useState(null);
   return React.createElement(
@@ -45,6 +46,7 @@ function Reference({ children, innerRef }) {
   return children({ ref });
 }
 function modifierOptions(modifiers) {
+  if (modifiers === empty) return defaults;
   const map = new Map();
   for (const m of modifiers || empty) {
     if (!m || typeof m.name !== "string")
@@ -167,7 +169,8 @@ function usePosition(reference, popper, options, arrowElement) {
     pair = React.useRef();
   // Keep callbacks current without tearing down observers on every render-prop call.
   const previous = React.useRef(modifiers);
-  if (!compare(previous.current, modifiers)) previous.current = modifiers;
+  if (previous.current !== modifiers && !compare(previous.current, modifiers))
+    previous.current = modifiers;
   const update = React.useCallback(() => {
     const c = config.current;
     if (!active.current || !c?.reference || !c?.popper)
@@ -264,13 +267,19 @@ function usePosition(reference, popper, options, arrowElement) {
     };
   }, []);
   commit(() => {
+    // A closed portal can leave the Manager and Popper mounted. Drop both
+    // the detached nodes and their measurement before a new child opens.
+    if (pair.current?.[0] !== reference || pair.current?.[1] !== popper) {
+      first.current = false;
+      pair.current = reference && popper ? [reference, popper] : null;
+      if (published.current) {
+        published.current = null;
+        setResult(null);
+      }
+    }
     if (!reference || !popper) {
       sequence.current++;
       return;
-    }
-    if (pair.current?.[0] !== reference || pair.current?.[1] !== popper) {
-      first.current = false;
-      pair.current = [reference, popper];
     }
     const events = map.get("eventListeners"),
       enabled = events?.enabled !== false;
@@ -304,7 +313,7 @@ function usePosition(reference, popper, options, arrowElement) {
     isReferenceHidden: false,
     hasPopperEscaped: false,
   };
-  return { ...(result || fallback), update };
+  return { ...(reference && popper && result ? result : fallback), update };
 }
 function Popper({
   children,

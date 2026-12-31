@@ -38,3 +38,13 @@ void tree;
 const bad: Modifier = { name: "custom", fn() {} };
 // @ts-expect-error automatic placement is outside the explicit navigation contract
 const unsupported: Placement = "auto";
+
+// JSX assigns these refs to specific intrinsic elements. createElement's
+// generic props inference alone can mask an incompatible object ref.
+type DivRef = import("react").Ref<HTMLDivElement>;
+const portalRef = (props: PopperChildrenProps): DivRef => props.ref;
+const arrowRef = (props: PopperChildrenProps): DivRef => props.arrowProps.ref;
+const anchorRef = (
+  props: Parameters<Parameters<typeof Reference>[0]["children"]>[0],
+): DivRef => props.ref;
+void [portalRef, arrowRef, anchorRef];

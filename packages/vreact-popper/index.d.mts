@@ -1,4 +1,4 @@
-import type { ReactNode, Ref, CSSProperties } from "react";
+import type { ReactNode, Ref, RefCallback, CSSProperties } from "react";
 export type Placement =
   `${"top" | "bottom" | "left" | "right"}${"" | "-start" | "-end"}`;
 export type Strategy = "absolute" | "fixed";
@@ -25,10 +25,10 @@ export interface PositionResult {
   hasPopperEscaped: boolean;
 }
 export interface PopperChildrenProps {
-  ref: Ref<HTMLElement>;
+  ref: RefCallback<HTMLElement>;
   style: CSSProperties;
   placement: Placement;
-  arrowProps: { ref: Ref<HTMLElement>; style: CSSProperties };
+  arrowProps: { ref: RefCallback<HTMLElement>; style: CSSProperties };
   update(): Promise<PositionResult | null>;
   isReferenceHidden: boolean;
   hasPopperEscaped: boolean;
@@ -104,7 +104,7 @@ export interface PopperProps {
 }
 export declare function Manager(props: { children?: ReactNode }): ReactNode;
 export declare function Reference(props: {
-  children: (props: { ref: Ref<HTMLElement> }) => ReactNode;
+  children: (props: { ref: RefCallback<HTMLElement> }) => ReactNode;
   innerRef?: Ref<HTMLElement>;
 }): ReactNode;
 export declare function Popper(props: PopperProps): ReactNode;
