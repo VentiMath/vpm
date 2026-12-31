@@ -341,7 +341,7 @@ entries blurred those boundaries.
 | `vinquirer-core` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance) | Inquirer prompt engine for MSW setup. |
 | `vinquirer-confirm` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance) | Worker directory confirmation for MSW setup. |
 | `vyargs-parser` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance#msw-commands) | MSW command arguments under yargs. |
-| `vmarked` | Unpublished. [Caller checks](../scripts/markdown-conformance) | Documentation Markdown and Prism rendering. |
+| `vmarked` | Unpublished. [Tested in Chrome](../scripts/markdown-conformance#application-trial) | No active reader. Prefer removing the unused component and both upstream dependencies. If retained, vmarked supplies its own types. |
 | `vmswjs-interceptors` | Unpublished. [Caller checks](../scripts/msw-conformance#request-matching) | Browser mock request matching and Fetch fallback. |
 | `vxmldom` | Unpublished. [Caller checks](../scripts/plist-conformance#xml-reader) | Property list document reading. |
 | `vxmlbuilder` | Unpublished. [Caller checks](../scripts/plist-conformance#xml-writer) | Property list and Capacitor XML output. |

@@ -27,6 +27,13 @@ pedantic mode or smart punctuation. This is a documentation subset, with
 no general extension API, full token ABI, email mangling, exhaustive delimiter
 rules or compatibility claim for modern Marked 18.x.
 
-The reader is defined and re-exported in the checked application revision.
-No active page import was found. The [measurements](bench/results) are
-synthetic render calls with the reader's hook pattern, not page-load timings.
+## Application use
+
+No active page imports the documentation reader. Removing that unused
+component, `marked` and `@types/marked` in a disposable checkout preserved
+all 494 production files. If the reader is kept, import `marked` from
+`vmarked` and drop `@types/marked`. The [browser comparison](../../scripts/markdown-conformance#application-trial)
+covers both the original highlighting hooks and the VPM alternative.
+
+The [measurements](bench/results) time synthetic render calls with the reader's
+hooks. The current app does no such work on page load.

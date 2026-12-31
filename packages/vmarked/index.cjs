@@ -181,7 +181,7 @@ function render(nodes, options) {
             html +=
               "<li>" +
               (box && body.startsWith("<p>")
-                ? "<p>" + box + body.slice(3)
+                ? "<p>" + box + (b.loose ? "\n" : "") + body.slice(3)
                 : box + body) +
               "</li>\n";
           }

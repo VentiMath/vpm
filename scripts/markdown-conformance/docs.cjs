@@ -6,9 +6,10 @@ function setup(marked, prism) {
       source.replace(/\r\n?|\u2424/g, "\n").replace(/\t/g, "    "),
       this.tokens,
     );
-    for (const work of this.inlineQueue)
-      this.inlineTokens(work.src, work.tokens);
-    this.inlineQueue.length = 0;
+    while (this.inlineQueue.length) {
+      const { src, tokens } = this.inlineQueue.shift();
+      this.inlineTokens(src, tokens);
+    }
     return this.tokens;
   };
   const renderer = new marked.Renderer();
@@ -60,6 +61,7 @@ const grid =
   ).join("\n");
 const example =
   "### Typed example\n\n```ts\nconst title: string = 'Ready';\nif (title.length > 0) console.log(title);\n```";
+const page = [guide, grid, example].join("\n\n");
 function cases() {
   const trials = [
     guide,
@@ -145,6 +147,38 @@ function cases() {
     ])
       trials.push(prefix + part + "\n\n[ref]: /ref");
   }
+  trials.push(
+    page,
+    "## Tab `api`\n\n[Name][key]\n\n- [key][]\n\n[key]: /key",
+    "## Settings\nUse [**this**](./api) link.",
+    "Choice | Note\n---|---\nA | `b\\|c`",
+    "> **Settings**\n> - run\n> - test",
+    "> first\ncontinued",
+    "- [x] **one**\n- [ ] _two_",
+    "- [x] enable\n\n  details\n\n- [ ] disable",
+    "1. A\n   - B\n   - C\n2. D",
+    "1. A\n2. B\n   ~~~ts\n   const x = 1;\n   ~~~",
+    "~old~ and ~~removed~~",
+    "See **[nested](./doc)**.",
+    '[doc](./file.md#my-id "API")',
+    "__under__ _value_",
+    "## *Options* & `units` ##",
+    "## Current ##\r\n\r\n~~~ts\r\ntype X = 1;\r\n~~~",
+    "Use <kbd>Ctrl</kbd>+<kbd>S</kbd>",
+    "[x]: /first\n[x]: /next\n\n[x]",
+    '[Label][doc]\n\n[doc]: /guide\n  "Hello"',
+    "- a\n  continued\n- b",
+    "## Table\n\n| a | b |\n| --- | --- |\n| a | b |\n## Next",
+    "### `Table`\n\nKey | Value\n--- | ---\nA | `a`\n\nSee **details**",
+    "See https://example.org/abc_(xy).",
+    "**one _two_ three**",
+    "<details>\n<summary>hi</summary>\n\nExpanded.\n\n</details>",
+    '~~~ts\nconst t = "`";\n~~~\n## Code',
+    "- **First**\n- second\n\n---\n\nnext",
+    "<https://example.org?q=a&b=c>",
+    "the ***quick*** fox",
+    "[link \\[text\\]](/abc)",
+  );
   return trials;
 }
-module.exports = { setup, originalPrism, cases, guide, grid, example };
+module.exports = { setup, originalPrism, cases, guide, grid, example, page };

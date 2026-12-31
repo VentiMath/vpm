@@ -8,6 +8,21 @@ const quote = /^ {0,3}> ?/;
 const html =
   /^ {0,3}<(?:!--|\/?(?:address|article|aside|blockquote|details|div|dl|dt|dd|footer|h[1-6]|header|hr|li|main|nav|ol|p|pre|script|section|style|summary|table|tbody|td|th|tr|ul)(?:[\s/>]|$))/i;
 const blank = (s) => !s.trim();
+// A reference title may occupy the next physical line. Only consume it
+// if a single delimited title accounts for the entire line.
+function continuedTitle(line) {
+  const text = line.trim();
+  const opener = text[0];
+  if (opener !== '"' && opener !== "'" && opener !== "(") return;
+  const end = opener === "(" ? ")" : opener;
+  for (let i = 1; i < text.length; i++) {
+    if (text[i] === "\\") i++;
+    else if (text[i] === end) {
+      if (i !== text.length - 1) return;
+      return text.slice(1, i).replace(/\\([!-/:-@[-`{-~])/g, "$1");
+    }
+  }
+}
 function cells(line) {
   const parts = [];
   let from = 0;
@@ -233,6 +248,13 @@ class Lexer {
       if (def) {
         const value = address(def[2]);
         if (value) {
+          if (value.title === undefined && row < lines.length) {
+            const title = continuedTitle(lines[row]);
+            if (title !== undefined) {
+              value.title = title;
+              row++;
+            }
+          }
           this.tokens.links[reference(def[1])] ??= value;
           continue;
         }

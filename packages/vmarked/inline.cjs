@@ -209,7 +209,9 @@ function inline(text, out, links, options, depth = 0, inLink = false) {
       const auto =
         !inLink && /^<((?:https?:\/\/|mailto:)[^<>\s]+)>/i.exec(tail);
       if (auto) {
-        emit(offset + auto[0].length, "link", auto[1], { href: auto[1] });
+        emit(offset + auto[0].length, "link", auto[1], {
+          href: escape(auto[1]),
+        });
         continue;
       }
       const tag =

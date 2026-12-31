@@ -8,7 +8,8 @@ const root = path.resolve(__dirname, ".."),
 const fixture = require("node:module").createRequire(
   path.resolve(root, dir, "package.json"),
 );
-const { guide, grid, example, setup, originalPrism } = fixture("./docs.cjs");
+const { guide, grid, example, page, setup, originalPrism } =
+  fixture("./docs.cjs");
 const upstream = "marked",
   vpm = "vmarked";
 function render(name, input, digest) {
@@ -44,6 +45,11 @@ require("../../../scripts/bench-process.cjs")
         "TypeScript fence with Prism",
         example,
         "38b3b5c1ca9480e733d4fd2919c28325dd5b77e043c0efc34376f0154181ae50",
+      ),
+      render(
+        "Complete guide, table and highlighted example",
+        page,
+        "5508e5104f1bd5b818460860bab6b7f3c879c3feff762f7a3773b6e34f203b4f",
       ),
     ],
     files: [

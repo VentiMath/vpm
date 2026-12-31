@@ -2,8 +2,10 @@ import render, { marked, Renderer, Lexer } from "vmarked";
 const lexer: marked.Lexer = new Lexer();
 marked.Lexer.prototype.lex = function (text: string): marked.TokensList {
   this.blockTokens(text, this.tokens);
-  for (const { src, tokens } of this.inlineQueue)
-    this.inlineTokens(src, tokens);
+  while (this.inlineQueue.length) {
+    const job = this.inlineQueue.shift()!;
+    this.inlineTokens(job.src, job.tokens);
+  }
   return this.tokens;
 };
 const r: marked.Renderer = new Renderer();

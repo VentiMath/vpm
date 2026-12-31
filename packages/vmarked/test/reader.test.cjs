@@ -94,3 +94,50 @@ test("a long run of literal characters and unclosed code stays intact", () => {
   const text = "*".repeat(4096) + " x " + "`".repeat(2048);
   assert.equal(marked(text), "<p>" + text + "</p>\n");
 });
+test("consume only a complete reference title on the adjacent line", () => {
+  const source = "[Open][ref]\n\n[ref]: /settings\n";
+  for (const title of ['"Details"', "'Details'", "(Details)"]) {
+    assert.equal(
+      parse(source + "  " + title),
+      '<p><a href="/settings" title="Details">Open</a></p>\n',
+    );
+  }
+  assert.equal(
+    parse(source + ' "A \\"title\\""'),
+    '<p><a href="/settings" title="A &quot;title&quot;">Open</a></p>\n',
+  );
+  for (const extra of [
+    '"one" "two"',
+    '("unfinished"',
+    '"Title" text',
+    '\n"Separate"',
+  ]) {
+    assert.equal(
+      parse(source + extra),
+      '<p><a href="/settings">Open</a></p>\n' + parse(extra.trim()),
+    );
+  }
+  assert.equal(
+    parse(source.trimEnd() + ' "First"\n"Next"'),
+    '<p><a href="/settings" title="First">Open</a></p>\n<p>&quot;Next&quot;</p>\n',
+  );
+});
+test("angle autolinks escape query separators exactly once", () => {
+  const url = "https://example.org/?q=1&x=2";
+  const escaped = url.replace("&", "&amp;");
+  for (const link of [url, escaped])
+    assert.equal(
+      parse("<" + link + ">"),
+      '<p><a href="' + escaped + '">' + escaped + "</a></p>\n",
+    );
+  assert.equal(
+    parse(url),
+    '<p><a href="' + url + '">' + escaped + "</a></p>\n",
+  );
+});
+test("loose checklist paragraphs separate the checkbox from their text", () => {
+  const html = parse("- [x] done\n\n  note\n\n- [ ] pending");
+  assert.match(html, /type="checkbox"> \ndone<\/p>\n<p>note<\/p>/);
+  assert.match(html, /type="checkbox"> \npending<\/p>/);
+  assert.match(parse("- [x] done"), /type="checkbox"> done<\/li>/);
+});
