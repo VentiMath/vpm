@@ -256,14 +256,11 @@ nested-header/data, resizing and virtualization APIs are documented in its
 
 ## Ky HTTP client
 
-Checked November 9, 2026 against application main `d8b5ccfa`: the shared API
-factories and their problem/contest callers still use upstream Ky 1.8.1.
-`vky` 2.2.0 is independently built and verified, but is not released or adopted.
-Its root follows the current URL, hook and HTTP-error-data contracts. The explicit
-`vky/legacy` entry preserves `prefixUrl`, positional hooks and readable error
-responses for the existing callers. Publishing an archive and selecting that
-entry are separate migration steps; changing the dependency URL alone would not
-preserve those APIs. See [vky coverage](../packages/vky/README.md).
+The site still uses Ky 1.8.1. An [isolated application trial](../scripts/ky-conformance/README.md#site-trial)
+verified both API factories on `vky/legacy`. Import the client, errors and
+types from this entry and update the module mocks as well. It preserves
+`prefixUrl`, positional hooks and readable error responses. The root entry
+uses the Ky 2 contract. The package remains unpublished.
 
 ## Handwritten-page renderer release
 

@@ -79,6 +79,8 @@ link handler. Both JavaScript packages are unpublished. Keep the native
 
 `vkeycode` covers the Messenger panel’s Escape handler. It is unpublished and has no runtime dependencies.
 
+The [vky site trial](../scripts/ky-conformance/README.md#site-trial) verified both API clients, including typed JSON and HTTP validation errors. Use `vky/legacy` in source and mocks when the archive is published.
+
 `vlodash` covers the site’s direct imports, including `vlodash/isEqual` and title counts in navigation search. Both upstream Lodash and its type package left the [frontend trial](../scripts/lodash-conformance/verification.json). The package is unpublished.
 
 `vqs` covers both settings imports and supplies its own types. The [site trial](../scripts/qs-conformance/#consumer-trial) removed the direct qs and @types/qs pins. Removing the transitive copies also required separating the routing test from the Firebase HTTP handler. The package is unpublished.

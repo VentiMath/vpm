@@ -1,17 +1,19 @@
 import type {
   Input,
+  KyResponse,
+  NormalizedOptions as CurrentNormalized,
+  BeforeRetryState,
   Options as CurrentOptions,
   ResponsePromise,
   BeforeRetryHook,
 } from "./index.mjs";
+import { KyError } from "./index.mjs";
+export { KyError };
 export {
-  KyError,
-  HTTPError,
   TimeoutError,
   NetworkError,
   ResponseSizeError,
   isKyError,
-  isHTTPError,
   isTimeoutError,
   isNetworkError,
   isResponseSizeError,
@@ -28,21 +30,37 @@ export interface Options extends Omit<CurrentOptions, "hooks" | "prefix"> {
   hooks?: {
     beforeRequest?: ((
       request: Request,
-      options: Options,
+      options: NormalizedOptions,
       state: { retryCount: number },
     ) => void | Request | Response | Promise<void | Request | Response>)[];
-    beforeRetry?: BeforeRetryHook[];
+    beforeRetry?: ((
+      state: Omit<BeforeRetryState, "options"> & { options: NormalizedOptions },
+    ) => ReturnType<BeforeRetryHook>)[];
     afterResponse?: ((
       request: Request,
-      options: Options,
+      options: NormalizedOptions,
       response: Response,
       state: { retryCount: number },
     ) => void | Response | Promise<void | Response>)[];
-    beforeError?: ((
-      error: import("./index.mjs").HTTPError,
-    ) => Error | Promise<Error>)[];
+    beforeError?: ((error: HTTPError) => Error | Promise<Error>)[];
   };
 }
+export interface NormalizedOptions
+  extends Omit<CurrentNormalized, "prefix" | "hooks"> {
+  prefixUrl?: string | URL;
+  hooks: Required<NonNullable<Options["hooks"]>>;
+}
+// The legacy entry shares the runtime constructor but uses positional hooks.
+export declare class HTTPError<T = unknown> extends KyError {
+  constructor(response: Response, request: Request, options: NormalizedOptions);
+  response: KyResponse<T>;
+  request: Request;
+  options: NormalizedOptions;
+  data: T | string | undefined;
+}
+export declare function isHTTPError<T = unknown>(
+  value: unknown,
+): value is HTTPError<T>;
 export interface KyInstance {
   <T = unknown>(input: Input, options?: Options): ResponsePromise<T>;
   get<T = unknown>(input: Input, options?: Options): ResponsePromise<T>;

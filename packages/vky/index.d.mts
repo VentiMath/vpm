@@ -7,7 +7,7 @@ export type SearchParamsOption =
 export type KyHeadersInit = HeadersInit | Record<string, string | undefined>;
 export type KyRequest = Request;
 export type KyResponse<T = unknown> = Omit<Response, "json"> & {
-  json(): Promise<T>;
+  json<U = T>(): Promise<U>;
 };
 export interface RetryOptions {
   limit?: number;

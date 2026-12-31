@@ -657,3 +657,108 @@ test("hook-produced bodies preserve byte limits, deadlines and response identity
     ky.ResponseSizeError,
   );
 });
+
+test("legacy JSON reads preserve request context and the original validation response", async () => {
+  let header = "first";
+  const seen = [];
+  const api = legacy.create({
+    prefixUrl: endpoint,
+    retry: { limit: 2, methods: ["get", "put", "delete"] },
+    hooks: {
+      beforeRequest: [
+        (request, options) => {
+          assert.equal(options.method, request.method);
+          assert.ok(options.headers instanceof Headers);
+          assert.equal(options.prefixUrl, endpoint);
+          assert.equal(options.retry.limit, 2);
+          assert.equal(options.hooks.beforeRequest.length, 2);
+          if (header) request.headers.set("x-session", header);
+        },
+        async (request) => {
+          seen.push([request.method, request.headers.get("x-session")]);
+        },
+      ],
+    },
+    fetch: async (request) => {
+      if (request.method === "GET") {
+        return Response.json({
+          id: new URL(request.url).searchParams.get("id"),
+        });
+      }
+      return Response.json({ fields: await request.json() }, { status: 400 });
+    },
+  });
+  const query = await api.get("items", { searchParams: { id: "a+b & c" } });
+  assert.deepEqual(await query.json(), { id: "a+b & c" });
+  header = undefined;
+  try {
+    await api.post("signup", { json: { name: "required" } });
+    assert.fail("expected a validation error");
+  } catch (failure) {
+    assert.ok(legacy.isHTTPError(failure));
+    assert.equal(failure.options.method, "POST");
+    assert.equal(failure.options.prefixUrl, endpoint);
+    assert.equal(failure.response.bodyUsed, false);
+    assert.deepEqual(await failure.response.json(), {
+      fields: { name: "required" },
+    });
+  }
+  assert.deepEqual(seen, [
+    ["GET", "first"],
+    ["POST", null],
+  ]);
+});
+
+test("serialized JSON is stable across retries but never overrides a hook's replacement", async () => {
+  let encoded = 0;
+  const seen = [];
+  await legacy.put(endpoint, {
+    json: { id: 1 },
+    stringifyJson(value) {
+      encoded++;
+      return JSON.stringify(value);
+    },
+    retry: { limit: 2, delay: () => 0 },
+    hooks: {
+      beforeRequest: [
+        (request, options, { retryCount }) => {
+          options.json = { id: 2 };
+          if (retryCount === 1) request.headers.delete("content-type");
+          if (retryCount === 2)
+            return new Request(request.url, { method: "PUT", body: "other" });
+        },
+      ],
+    },
+    fetch: async (request) => {
+      seen.push([await request.text(), request.headers.get("content-type")]);
+      return new Response(null, { status: seen.length === 3 ? 200 : 503 });
+    },
+  });
+  assert.equal(encoded, 1);
+  assert.deepEqual(seen.slice(0, 2), [
+    ['{"id":1}', "application/json"],
+    ['{"id":1}', null],
+  ]);
+  assert.equal(seen[2][0], "other");
+});
+test("a hook cannot replay a consumed JSON request", async () => {
+  let attempts = 0;
+  await assert.rejects(
+    legacy.post(endpoint, {
+      json: { id: 1 },
+      retry: 0,
+      hooks: {
+        beforeRequest: [
+          async (request) => {
+            await request.text();
+          },
+        ],
+      },
+      fetch: async () => {
+        attempts++;
+        return new Response("unexpected");
+      },
+    }),
+  );
+  assert.equal(attempts, 0);
+});

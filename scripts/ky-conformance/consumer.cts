@@ -1,5 +1,10 @@
 import ky, { HTTPError, isHTTPError, replaceOption, type Options } from "vky";
-import old, { HTTPError as LegacyError } from "vky/legacy";
+import old, {
+  HTTPError as LegacyError,
+  isHTTPError as isLegacyError,
+  type Options as LegacyOptions,
+  type NormalizedOptions as LegacyNormalized,
+} from "vky/legacy";
 const client = ky.create({
   baseUrl: "https://example.test",
   hooks: {
@@ -52,3 +57,49 @@ ky.create({ prefixUrl: "https://example.test" });
 ky("https://example.test", { onDownloadProgress() {} });
 // @ts-expect-error Standard Schema validation is not advertised
 client.get("x").json({});
+
+// Both the shortcut and the awaited response support an explicit body type.
+async function reader(options?: LegacyOptions) {
+  type Item = { id: string };
+  const item: Item = await (await app.get<Item>("item")).json();
+  const response = await app.get("other", options);
+  const other: Item = await response.json<Item>();
+  const raw = await response.json();
+  // @ts-expect-error untyped JSON must be narrowed by the caller
+  const unchecked: Item = raw;
+  const failure = new LegacyError(
+    new Response(),
+    new Request("https://example.test"),
+    options as LegacyNormalized,
+  );
+  if (isLegacyError(failure)) {
+    const details = await failure.response.json<{ message: string }>();
+    failure.options.headers.set("x-error", details.message);
+  }
+  return [item, other, unchecked];
+}
+void reader;
+old.extend({
+  hooks: {
+    beforeRequest: [
+      (request, options) => {
+        const body: LegacyNormalized = options;
+        body.headers.set("x-path", request.url);
+        // @ts-expect-error modern hook state is not a legacy Request
+        request.request.headers.set("x-path", "");
+      },
+    ],
+    beforeRetry: [
+      ({ options }) => {
+        const limit: number = options.retry.limit;
+        void limit;
+      },
+    ],
+    beforeError: [
+      (error) => {
+        void error.options.prefixUrl;
+        return error;
+      },
+    ],
+  },
+});

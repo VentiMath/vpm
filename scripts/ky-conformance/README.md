@@ -15,7 +15,8 @@ No upstream runtime is packaged in vky.
 - `browser.cjs`: bundles the same public API and native HTTP cases and compares
   upstream/VPM in real Chrome. No live app account or backend is used.
 - `types.cjs`: strict TypeScript 7 ESM/CJS NodeNext and Bundler consumers, including
-  negative checks for APIs not advertised.
+  awaited JSON, typed HTTP error bodies, positional normalized hook options
+  and negative checks for APIs outside the supported scope.
 - `archives.cjs`: exact local tarball, isolated npm/Bun installs, frozen reinstall,
   CJS/ESM class identity, both public entry points, unit tests and installed types.
 - Package unit tests separately cover timeout/abort ownership, infinite backoff,
@@ -46,14 +47,28 @@ node scripts/ky-conformance/types.cjs
 node scripts/ky-conformance/archives.cjs
 ```
 
-[Measurements](../../packages/vky/bench/results/README.md) use the process-isolated
-AB/BA harness and identical-source controls. React is unrelated to this package;
-VPM's current React integration baseline remains 19.3.
+## Site trial
 
-Use the Bun version pinned in the workspace for new performance recordings. The
-initial Bun 1.4.0 recording exercised a substantially more expensive stream
-reader path. Its numbers remain in repository history, not relabeled as current
-runtime evidence. The benchmark driver rejects older Bun versions. The
-[previous-implementation comparison](../../packages/vky/bench/previous/README.md)
-runs both VPM versions on the same Bun version and reconstructs the old source
-from commit `552f1a3`; no old runtime copy is committed.
+The [recorded revision](../../packages/vky/PROVENANCE.json) used Ky 1.8.1.
+An isolated copy replaced Ky with the packed `vky` dependency, targeting
+`vky/legacy` in imports, dynamic imports and test mocks. The same trial
+substituted the packed swipe hook. Nothing changed in the request logic.
+Both control and candidate passed the production build, typecheck and 209
+tests across 13 selected files on Bun 1.5.0. The lockfile retained 777
+records and changed only those two package names. One results-page selection
+test timed out once during concurrent checks. It mocks the API method, passed
+twice in isolation on each version and passed on the complete targeted rerun.
+
+The site test setup mocks Ky. A separate production-mode Chrome fixture
+loaded both actual API factories with an injected Fetch transport. Query
+encoding, header addition and removal, JSON mutation, readable 400 and 403
+bodies, and a raw 409 with `throwHttpErrors: false` matched the control.
+The trial used no credentials, live backend or application deployment.
+
+## Measurements
+
+[Application calls](../../packages/vky/bench/application/README.md) compare the
+legacy entry to Ky 1.8.1. [Root measurements](../../packages/vky/bench/results/README.md)
+use Ky 2.2.0. Run each suite separately in the process-isolated harness with
+the workspace runtimes. The [previous implementation](../../packages/vky/bench/previous/README.md)
+comparison reconstructs the older VPM source from commit `552f1a3`.

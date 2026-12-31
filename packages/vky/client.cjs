@@ -348,7 +348,15 @@ function prepare(input, o, legacy, accept) {
   const request = new Request(target, init);
   o.method = request.method;
   o.headers = headers;
-  return request;
+  // A serialized JSON string can be replayed without teeing a request stream.
+  // Keep this snapshot private even when a hook mutates the normalized options.
+  return {
+    request,
+    jsonText:
+      o.json !== undefined && typeof init.body === "string"
+        ? init.body
+        : undefined,
+  };
 }
 function cancel(response) {
   try {
@@ -683,7 +691,8 @@ async function retryDelay(error, job) {
   duration(ms, "retry jitter result", true);
   return ms;
 }
-async function dispatch(job, template, shortcut) {
+async function dispatch(job, original, jsonText) {
+  let template = original;
   checkSignal(job.signal);
   const o = job.options;
   let cached;
@@ -722,10 +731,18 @@ async function dispatch(job, template, shortcut) {
           job,
           o.timeout,
           (signal) => {
-            job.request = new Request(
-              template.body ? template.clone() : template,
-              { signal },
-            );
+            // A hook can replace the request, consume its body or remove
+            // Content-Type. In those cases let native Request enforce ownership.
+            job.request =
+              jsonText !== undefined &&
+              template === original &&
+              !template.bodyUsed &&
+              !template.body?.locked &&
+              template.headers.has("content-type")
+                ? new Request(template, { signal, body: jsonText })
+                : new Request(template.body ? template.clone() : template, {
+                    signal,
+                  });
             const extra = {};
             for (const k of ["dispatcher", "next"])
               if (o[k] !== undefined) extra[k] = o[k];
@@ -827,7 +844,7 @@ function makeClient(defaults = {}, legacy = false) {
     let shortcut, job;
     const task = Promise.resolve().then(async () => {
       const o = normalize(merge(defaults, options, legacy), legacy);
-      const request = prepare(
+      const { request, jsonText } = prepare(
         input,
         o,
         legacy,
@@ -860,7 +877,7 @@ function makeClient(defaults = {}, legacy = false) {
           o.totalTimeout,
         );
       try {
-        return await dispatch(job, request, shortcut);
+        return await dispatch(job, request, jsonText);
       } catch (e) {
         throw await decorateError(e, job);
       } finally {

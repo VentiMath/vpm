@@ -23,31 +23,31 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-11-09T10:27:51.838Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T21:14:08.638Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| create client | 1571 | 695 | -56.1% | -56.4% | -56.1% | 1% | lower time in every pair, beyond control spread |
-| GET JSON | 37212 | 20485 | -45.3% | -47.7% | -42.2% | 5.7% | lower time in every pair, beyond control spread |
-| POST JSON | 48938 | 38464 | -21.2% | -25.5% | -19.3% | 14% | lower time in every pair, beyond control spread |
-| HTTP error JSON | 38175 | 27410 | -28.2% | -32.7% | -25.4% | 2.4% | lower time in every pair, beyond control spread |
-| retry 503 | 1642918 | 43531 | -97.3% | -97.2% | -97.5% | 17.4% | lower time in every pair, beyond control spread |
+| create client | 1637 | 741 | -56% | -56% | -54.4% | 5.4% | lower time in every pair, beyond control spread |
+| GET JSON | 38993 | 23222 | -37.1% | -36.1% | -37.1% | 12.9% | lower time in every pair, beyond control spread |
+| POST JSON | 58283 | 27413 | -50.2% | -51.4% | -50.2% | 13.2% | lower time in every pair, beyond control spread |
+| HTTP error JSON | 51730 | 28636 | -41.4% | -41.4% | -48.2% | 11.9% | lower time in every pair, beyond control spread |
+| retry 503 | 1329192 | 45413 | -96.5% | -96.5% | -96.6% | 14.9% | lower time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-11-09T10:28:39.503Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T21:14:50.856Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| create client | 913 | 353 | -61.6% | -62.3% | -61.1% | 40.4% | lower time in every pair, beyond control spread |
-| GET JSON | 14445 | 10365 | -27.2% | -26.3% | -28.5% | 1.8% | lower time in every pair, beyond control spread |
-| POST JSON | 14925 | 11485 | -23.5% | -23.5% | -23% | 2.7% | lower time in every pair, beyond control spread |
-| HTTP error JSON | 22489 | 13958 | -37.8% | -47.7% | -36.5% | 7.7% | lower time in every pair, beyond control spread |
-| retry 503 | 1648926 | 18667 | -98.8% | -98.9% | -98.8% | 18.5% | lower time in every pair, beyond control spread |
+| create client | 852 | 377 | -58.2% | -58.2% | -55.9% | 19.3% | lower time in every pair, beyond control spread |
+| GET JSON | 13049 | 9995 | -27.3% | -28.5% | -15.5% | 2.7% | lower time in every pair, beyond control spread |
+| POST JSON | 14251 | 10201 | -30.1% | -42% | -25.1% | 8% | lower time in every pair, beyond control spread |
+| HTTP error JSON | 21596 | 14140 | -39% | -39% | -37.9% | 6.6% | lower time in every pair, beyond control spread |
+| retry 503 | 1233226 | 18085 | -98.6% | -98.6% | -98.5% | 4% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

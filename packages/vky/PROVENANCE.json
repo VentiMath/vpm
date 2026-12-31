@@ -3,7 +3,7 @@
     "name": "ky",
     "version": "2.2.0",
     "repository": "https://github.com/sindresorhus/ky",
-    "checked": "2026-11-09"
+    "checked": "2026-12-31"
   },
   "implementation": {
     "kind": "independent implementation",
@@ -15,10 +15,12 @@
     "Cancellation remains effective during hooks, backoff, ignored-signal custom fetches and shortcut body reads.",
     "Finite size limits count actual bytes; invalid configuration rejects before transport.",
     "App migration explicitly selects the legacy entry rather than silently changing hook arguments or consuming error.response.",
-    "A single per-attempt cancellation scope spans transport and shortcut body reads; no unused total-timeout controller is allocated. Body timeouts now abort the transport as well as its stream reader, and every retry starts with a fresh scope."
+    "A single per-attempt cancellation scope spans transport and shortcut body reads; no unused total-timeout controller is allocated. Body timeouts now abort the transport as well as its stream reader, and every retry starts with a fresh scope.",
+    "Awaited responses and HTTP error bodies support typed JSON readers. Legacy normalized options describe the positional hooks on both request and error paths.",
+    "Reuses serialized JSON across attempts while honoring request replacement, consumed streams and edits to headers."
   ],
   "caller": {
-    "revision": "d8b5ccfa284121ba092869a6aa8993c844033cd4",
+    "revision": "44fc80e85beece1034b481a3acebadfafa5f4391",
     "upstreamVersion": "1.8.1",
     "paths": [
       "src/utils/api.ts",

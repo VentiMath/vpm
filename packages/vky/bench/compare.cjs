@@ -8,10 +8,10 @@ require(path.join(fixture, "check-controls.cjs")).check();
 // The supported benchmark baseline matches CI. Old Bun measurements stay in
 // repository history; a runtime upgrade is not a package-code improvement.
 if (process.versions.bun) {
-  const [major, minor, patch] = process.versions.bun.split(".").map(Number);
-  if (major < 1 || (major === 1 && (minor < 4 || (minor === 4 && patch < 4))))
+  const [major, minor] = process.versions.bun.split(".").map(Number);
+  if (major < 1 || (major === 1 && minor < 5))
     throw Error(
-      "Record vky measurements on Bun >=1.4.4, matching the CI baseline.",
+      "Record vky measurements on Bun >=1.5.0, matching the CI baseline.",
     );
 }
 const previous =
