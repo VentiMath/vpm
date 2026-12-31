@@ -23,35 +23,37 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-11-13T09:04:00.629Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T08:18:29.753Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| map a position through 32 edits | 145 | 137 | -5.7% | -3.8% | -6% | 3.4% | unestablished at this precision |
-| recover a mirrored deletion | 53 | 23 | -52.2% | -51.6% | -52.3% | 8.7% | lower time in every pair, beyond control spread |
-| insert text and map selection | 1031 | 673 | -29.9% | -34% | -29.9% | 1.1% | lower time in every pair, beyond control spread |
-| apply and invert overlapping marks | 3220 | 2524 | -17.8% | -9% | -17.8% | 46.4% | unestablished at this precision |
-| split and join a paragraph | 2412 | 2343 | -10.1% | -1.7% | -23.6% | 22.6% | unestablished at this precision |
-| wrap and lift two paragraphs | 2362 | 2338 | 0.1% | 5.6% | -9.7% | 23.9% | unestablished at this precision |
-| fit an open cross-block paste | 2156 | 1323 | -41.7% | -41.7% | -42% | 6.2% | lower time in every pair, beyond control spread |
+| compose formatting and replacement ranges | 117 | 50 | -57.3% | -56.3% | -59.3% | 2.7% | lower time in every pair, beyond control spread |
+| map a position through 32 edits | 154 | 152 | -1% | -1% | 17.5% | 1.9% | unestablished at this precision |
+| recover a mirrored deletion | 49 | 24 | -52.3% | -50.3% | -52.3% | 3.2% | lower time in every pair, beyond control spread |
+| insert text and map selection | 1183 | 698 | -41.3% | -39.2% | -43% | 3.3% | lower time in every pair, beyond control spread |
+| apply and invert overlapping marks | 3541 | 2595 | -22.3% | -16.1% | -31.2% | 29.3% | unestablished at this precision |
+| split and join a paragraph | 3324 | 2817 | -16.8% | -24.5% | -16.1% | 16.9% | unestablished at this precision |
+| wrap and lift two paragraphs | 2907 | 2911 | 1% | 7.4% | -7.7% | 6.7% | unestablished at this precision |
+| fit an open cross-block paste | 2483 | 1326 | -46.7% | -47.1% | -46.2% | 4.9% | lower time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-11-13T09:04:28.367Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T08:19:02.494Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| map a position through 32 edits | 231 | 242 | 5.3% | 5.1% | 7.7% | 1% | higher time in every pair, beyond control spread |
-| recover a mirrored deletion | 37 | 32 | -12.6% | -13.9% | -10% | 3.7% | lower time in every pair, beyond control spread |
-| insert text and map selection | 557 | 474 | -15.8% | -19.8% | -15.8% | 12.6% | unestablished at this precision |
-| apply and invert overlapping marks | 1316 | 1260 | -3.8% | -22.8% | 1.2% | 2.6% | unestablished at this precision |
-| split and join a paragraph | 1316 | 1365 | 3% | -9.3% | 4.3% | 3.8% | unestablished at this precision |
-| wrap and lift two paragraphs | 1189 | 1601 | 33.4% | 27.6% | 33.4% | 3.6% | higher time in every pair, beyond control spread |
-| fit an open cross-block paste | 1522 | 999 | -36.9% | -37.5% | -36.9% | 7.7% | lower time in every pair, beyond control spread |
+| compose formatting and replacement ranges | 76 | 50 | -35.1% | -40.2% | -30.4% | 5.2% | lower time in every pair, beyond control spread |
+| map a position through 32 edits | 232 | 249 | 6.5% | 7.1% | 6.5% | 1.3% | higher time in every pair, beyond control spread |
+| recover a mirrored deletion | 36 | 34 | -5.9% | -4.5% | -7.6% | 1% | unestablished at this precision |
+| insert text and map selection | 709 | 533 | -25.2% | -25.7% | -24.7% | 5.5% | lower time in every pair, beyond control spread |
+| apply and invert overlapping marks | 1577 | 1356 | -13.3% | -14.8% | -13.3% | 11% | unestablished at this precision |
+| split and join a paragraph | 1519 | 1438 | -4.7% | -7.1% | -1.9% | 4.5% | unestablished at this precision |
+| wrap and lift two paragraphs | 1208 | 1752 | 43.6% | 32.6% | 53.5% | 3.2% | higher time in every pair, beyond control spread |
+| fit an open cross-block paste | 1784 | 1217 | -31.5% | -34.7% | -30.2% | 8.5% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

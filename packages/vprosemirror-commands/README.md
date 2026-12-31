@@ -25,7 +25,7 @@ atom content. Commands accept an optional view for directional textblock-boundar
 checks; the browser view itself is a separate package.
 
 The runtime dependencies are `vprosemirror-model` 1.26.0,
-`vprosemirror-transform` 1.12.5 and `vprosemirror-state` 1.4.4. An editor must use one
+`vprosemirror-transform` 1.14.0 and `vprosemirror-state` 1.4.4. An editor must use one
 coherent graph for these classes, including imports inside the view and plugins.
 Installing the VPM packages alongside unmodified upstream class instances is not
 a migration. State's optional `prosemirror-view` peer supplies view types for

@@ -45,3 +45,6 @@ transform.setBlockType(1, 2, schema.nodes.p, () => ({}));
 mapping.map("1");
 // @ts-expect-error steps require slices
 new ReplaceStep(1, 2, {});
+
+const touched: StepMap = step.touchedMap().compose(StepMap.offset(1));
+touched.forEach((before, end, after, next) => [before, end, after, next]);

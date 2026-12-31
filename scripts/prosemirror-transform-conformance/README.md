@@ -1,7 +1,8 @@
 # ProseMirror transform compatibility checks
 
-The baseline is prosemirror-transform **1.12.5**, commit
-`240982c95fb03caf28452b5b27dd38f8a1a0cdd5`. The application control is **1.11.0**.
+The runtime controls use prosemirror-transform **1.14.0** and prosemirror-model
+**1.26.0**. The historical suite is from 1.12.5, commit
+`240982c95fb03caf28452b5b27dd38f8a1a0cdd5`. The legacy control is **1.11.0**.
 `upstream/` contains its unchanged MIT-licensed tests; `upstream.json` verifies
 all source hashes before bundling. The randomized upstream inversion tests use
 one reproducible seed in both implementations. No upstream runtime is shipped.
@@ -11,6 +12,13 @@ npm --prefix scripts/prosemirror-model-conformance ci --ignore-scripts
 npm --prefix scripts/prosemirror-transform-conformance ci --ignore-scripts
 node scripts/prosemirror-transform-conformance/run.cjs
 node scripts/prosemirror-transform-conformance/archives.cjs
+# With the 3.35.3 controls
+npm --prefix scripts/tiptap-marks-conformance ci --ignore-scripts
+npm --prefix scripts/tiptap-marks-conformance/current ci --ignore-scripts
+npm --prefix scripts/tiptap-host-conformance ci --ignore-scripts
+VPM_EDITABLE=1 VPM_EDITING=1 node scripts/tiptap-host-conformance/pm-browser.cjs
+VPM_EDITABLE=1 VPM_EDITING=1 node scripts/tiptap-host-conformance/react-browser.cjs
+VPM_EDITING=1 node scripts/tiptap-marks-conformance/starter-kit-browser.cjs
 ```
 
 Use Node 24 and Bun 1.4.4. The first fixture supplies the shared real Tiptap 2.11.7

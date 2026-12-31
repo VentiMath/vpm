@@ -33,6 +33,17 @@ function prepare(file) {
 }
 const cases = [
   {
+    name: "compose formatting and replacement ranges",
+    make(file) {
+      const { StepMap } = require(file);
+      const first = new StepMap([2, 4, 3, 13, 0, 4, 23, 1, 0]);
+      const second = new StepMap([3, 2, 0, 10, 4, 2, 26, 0, 2]);
+      return () => first.compose(second);
+    },
+    validate: (map) =>
+      assert.equal(map.toString(), "[2,4,1,11,2,4,23,0,2,23,1,0]"),
+  },
+  {
     name: "map a position through 32 edits",
     make(file) {
       const { Mapping, StepMap } = require(file),

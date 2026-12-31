@@ -1,5 +1,6 @@
 "use strict";
 const assert = require("node:assert/strict");
+const editing = require("../tiptap-host-conformance/editing.cjs");
 const { build } = require("esbuild");
 const { compare } = require("./browser.cjs");
 async function exercise(browser, root, names, candidate) {
@@ -32,7 +33,9 @@ async function exercise(browser, root, names, candidate) {
  editor.chain().setTextSelection({from:1,to:8}).setLink({href:"https://example.org"}).run();take();
  reset('<p></p>');editor.commands.focus();
  `;
+  const local = candidate && process.env.VPM_EDITING === "1";
   const result = await build({
+    alias: local ? editing.aliases : undefined,
     stdin: {
       contents,
       resolveDir: (candidate && process.env.VPM_INSTALL) || root,
@@ -42,6 +45,7 @@ async function exercise(browser, root, names, candidate) {
     platform: "browser",
     metafile: true,
   });
+  if (local) editing.verify(Object.keys(result.metafile.inputs));
   if (candidate)
     assert.ok(
       !Object.keys(result.metafile.inputs).some((n) =>

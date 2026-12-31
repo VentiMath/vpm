@@ -557,6 +557,8 @@ jobs:
           node scripts/tiptap-host-conformance/archives.cjs
           VPM_EDITABLE=1 node scripts/tiptap-host-conformance/pm-browser.cjs
           VPM_EDITABLE=1 node scripts/tiptap-host-conformance/react-browser.cjs
+          VPM_EDITABLE=1 VPM_EDITING=1 node scripts/tiptap-host-conformance/pm-browser.cjs
+          VPM_EDITABLE=1 VPM_EDITING=1 node scripts/tiptap-host-conformance/react-browser.cjs
           node_modules/.bin/tsc --ignoreConfig --target es2022 --module nodenext --noEmit --strict packages/vtiptap-core/index.d.cts packages/vtiptap-core/index.d.mts packages/vprosemirror-view/index.d.cts packages/vprosemirror-view/index.d.mts
           node --test packages/vtiptap-extensions/test/*.test.cjs
           node scripts/tiptap-marks-conformance/extensions-contract.cjs
@@ -564,6 +566,7 @@ jobs:
           node --test packages/vtiptap-starter-kit/test/*.test.cjs
           node scripts/tiptap-marks-conformance/starter-kit-contract.cjs
           node scripts/tiptap-marks-conformance/starter-kit-browser.cjs
+          VPM_EDITING=1 node scripts/tiptap-marks-conformance/starter-kit-browser.cjs
           node_modules/.bin/tsc --ignoreConfig --target es2022 --module nodenext --noEmit --strict packages/vtiptap-starter-kit/test/consumer.mts packages/vtiptap-starter-kit/index.d.cts
           node scripts/tiptap-marks-conformance/horizontal-rule-browser.cjs
           node scripts/tiptap-marks-conformance/archives.cjs code-block blockquote heading paragraph hard-break document list extensions text horizontal-rule

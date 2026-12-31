@@ -483,3 +483,226 @@ test("structural suffixes join at their original depth", () => {
   });
   assert.deepEqual(results[0], results[1]);
 });
+
+test("1.13 composition and inverse coordinates match 10,000 pairs of maps", () => {
+  let seed = 1234;
+  function pick(limit) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return (seed >>> 12) % limit;
+  }
+  function generate() {
+    const triples = [];
+    let at = 0;
+    for (let count = 1 + pick(5); count > 0; count--) {
+      at += 1 + pick(4);
+      const before = pick(5);
+      triples.push(at, before, pick(5));
+      at += before;
+    }
+    return [triples, Boolean(pick(2))];
+  }
+  for (let i = 0; i < 10000; i++) {
+    const a = generate(),
+      b = generate();
+    const combine = (t) =>
+      new t.StepMap(...a).compose(new t.StepMap(...b)).toString();
+    assert.equal(combine(v), combine(u));
+  }
+  const change = new v.StepMap([1, 2, 3, 7, 1, 3, 10, 0, 2]),
+    spans = [];
+  change.invert().forEach((a, b, c, d) => spans.push([a, b, c, d]));
+  assert.deepEqual(spans, [
+    [1, 4, 1, 3],
+    [8, 11, 7, 8],
+    [13, 15, 10, 10],
+  ]);
+  assert.equal(change.compose(v.StepMap.empty), change);
+  assert.equal(v.StepMap.empty.compose(change), change);
+});
+test("sliced mappings rebase mirrors only within the retained history window", () => {
+  function capture(t, from, to, reverse) {
+    const source = new t.Mapping();
+    const del = new t.StepMap([4, 5, 0]);
+    source.appendMap(t.StepMap.offset(1));
+    source.appendMap(del);
+    source.appendMap(t.StepMap.offset(2));
+    source.appendMap(new t.StepMap([6, 0, 5]), 1);
+    source.appendMap(t.StepMap.offset(-1), 0);
+    const edit = new t.Mapping([t.StepMap.offset(3)]),
+      slice = source.slice(from, to);
+    if (reverse) edit.appendMappingInverted(slice);
+    else edit.appendMapping(slice);
+    return [
+      edit.maps.map((m, i) => [m.toString(), edit.getMirror(i)]),
+      Array.from({ length: 16 }, (_, i) => edit.map(i)),
+      slice
+        .invert()
+        .maps.map((m, i) => [m.toString(), slice.invert().getMirror(i)]),
+    ];
+  }
+  for (const [from, to] of [
+    [1, 4],
+    [1, 3],
+    [2, 4],
+    [2, 5],
+    [1, 1],
+    [0, 5],
+  ])
+    for (const inverse of [true, false])
+      assert.deepEqual(
+        capture(v, from, to, inverse),
+        capture(u, from, to, inverse),
+      );
+  const self = new v.Mapping([v.StepMap.offset(1)]);
+  self.appendMapping(self);
+  assert.equal(self.map(1), 3);
+});
+test("touched ranges include formatting and node attributes without moving the cursor", () => {
+  const schema = make(model),
+    mark = schema.mark("em");
+  const doc = schema.node(
+    "doc",
+    null,
+    schema.node("paragraph", null, [
+      schema.text("a"),
+      schema.text("bc", [mark]),
+      schema.text("de"),
+    ]),
+  );
+  const add = new v.AddMarkStep(1, 6, mark);
+  const edits = [
+    [add, [1, 5, 5]],
+    [new v.RemoveMarkStep(2, 4, mark), [2, 2, 2]],
+    [new v.AddNodeMarkStep(3, mark), [3, 1, 1]],
+    [new v.RemoveNodeMarkStep(3, mark), [3, 1, 1]],
+    [new v.AttrStep(0, "level", 2), [0, 1, 1]],
+    [new v.DocAttrStep("title", "doc"), []],
+    [
+      v.Step.fromJSON(
+        schema,
+        JSON.parse(JSON.stringify(add.invert(doc).toJSON())),
+      ),
+      [1, 1, 1, 4, 2, 2],
+    ],
+  ];
+  for (const [edit, ranges] of edits) {
+    assert.equal(edit.touchedMap().toString(), JSON.stringify(ranges));
+    assert.equal(edit.getMap().map(4), 4);
+  }
+  assert.equal(
+    new v.ReplaceStep(1, 3, model.Slice.empty).touchedMap().toString(),
+    "[1,2,0]",
+  );
+});
+test("invalid document and heading attributes fail atomically and leave history unchanged", () => {
+  const attrs = {
+    level: { default: 1, validate: "number" },
+    scope: {
+      default: null,
+      validate(value) {
+        if (value !== null) throw new TypeError("invalid scope");
+      },
+    },
+  };
+  const s = new model.Schema({
+    nodes: {
+      doc: { content: "title+", attrs },
+      title: { content: "text*", attrs },
+      text: {},
+    },
+  });
+  const doc = s.node("doc", null, s.node("title")),
+    edit = new v.Transform(doc);
+  for (const [key, value, message] of [
+    ["scope", false, /invalid scope/],
+    ["level", "3", /number/],
+  ]) {
+    for (const step of [
+      new v.AttrStep(0, key, value),
+      new v.DocAttrStep(key, value),
+    ]) {
+      const result = edit.maybeStep(step);
+      assert.equal(result.doc, null);
+      assert.match(result.failed, message);
+      assert.equal(edit.doc, doc);
+      assert.equal(edit.steps.length, 0);
+    }
+  }
+  assert.throws(() => new v.AttrStep(100, "level", 2).apply(doc), RangeError);
+  edit.step(new v.AttrStep(0, "level", 2));
+  assert.equal(edit.doc.firstChild.attrs.level, 2);
+});
+test("a drop near the beginning of a required heading can land after it", () => {
+  const s = new model.Schema({
+    nodes: {
+      doc: { content: "title p*" },
+      title: { content: "text*" },
+      p: { content: "text*" },
+      text: {},
+    },
+  });
+  const d = s.node("doc", null, s.node("title", null, s.text("abcdefgh")));
+  assert.equal(
+    v.dropPoint(d, 2, new model.Slice(model.Fragment.from(s.node("p")), 0, 0)),
+    10,
+  );
+});
+test("fitting an open paragraph paste keeps an isolated textblock intact", () => {
+  function run(m, t) {
+    const s = new m.Schema({
+      nodes: {
+        doc: { content: "block+" },
+        p: { content: "text*", group: "block" },
+        box: { content: "text*", group: "block", isolating: true },
+        text: {},
+      },
+    });
+    const doc = s.node("doc", null, s.node("box", null, s.text("abcd")));
+    const fragment = m.Fragment.from(
+      ["A", "B"].map((ch) => s.node("p", null, s.text(ch))),
+    );
+    const results = [];
+    for (const openLeft of [0, 1])
+      for (const openRight of [0, 1]) {
+        const step = t.replaceStep(
+          doc,
+          2,
+          2,
+          new m.Slice(fragment, openLeft, openRight),
+        );
+        const after = step.apply(doc).doc;
+        after.check();
+        assert.equal(after.childCount, 1);
+        assert.equal(after.textContent, "aABbcd");
+        assert(step.invert(doc).apply(after).doc.eq(doc));
+        results.push(after.toString());
+      }
+    return results;
+  }
+  assert.deepEqual(run(model, v), run(um, u));
+});
+test("horizontal rules before a heading keep paragraph boundaries and undo exactly", () => {
+  function capture(m, t) {
+    const s = new m.Schema({
+      nodes: {
+        doc: { content: "block+" },
+        paragraph: { group: "block", content: "text*" },
+        heading: { group: "block", content: "text*" },
+        rule: { group: "block" },
+        text: {},
+      },
+    });
+    const doc = s.node("doc", null, [
+      s.node("paragraph", null, s.text("Proof")),
+      s.node("heading", null, s.text("Second")),
+    ]);
+    const rule = new m.Slice(m.Fragment.from(s.node("rule")), 0, 0);
+    return [1, 3, 6].map((pos) => {
+      const edit = new t.Transform(doc).replaceRange(pos, pos, rule);
+      const step = edit.steps[0];
+      assert(step.invert(doc).apply(edit.doc).doc.eq(doc));
+      return [edit.doc.toString(), step.getMap().toString()];
+    });
+  }
+  assert.deepEqual(capture(model, v), capture(um, u));
+});

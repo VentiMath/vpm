@@ -33,6 +33,7 @@ export class StepMap implements Mappable {
       newEnd: number,
     ) => void,
   ): void;
+  compose(other: StepMap): StepMap;
   invert(): StepMap;
   static offset(n: number): StepMap;
   static empty: StepMap;
@@ -57,6 +58,8 @@ export class Mapping implements Mappable {
   mapResult(pos: number, assoc?: number): MapResult;
 }
 export abstract class Step {
+  /** Regions affected by this operation, including formatting-only changes. */
+  touchedMap(): StepMap;
   abstract apply(doc: Node): StepResult;
   getMap(): StepMap;
   abstract invert(doc: Node): Step;

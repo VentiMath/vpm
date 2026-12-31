@@ -82,8 +82,17 @@ function fitDocument(doc, from, to, slice) {
     f.match = m;
     return true;
   }
+  // A pasted closing boundary may finish an ordinary paragraph, but it
+  // cannot close an isolating ancestor around the insertion point.
+  let boundary = 0;
+  for (let d = a.sharedDepth(to); d > 0; d--) {
+    if (a.node(d).type.spec.isolating) {
+      boundary = d;
+      break;
+    }
+  }
   function close() {
-    if (stack.length === 1) return false;
+    if (stack.length <= boundary + 1) return false;
     const f = stack.at(-1),
       fill = endFill(f.match);
     if (!fill) return false;
@@ -124,6 +133,7 @@ function fitDocument(doc, from, to, slice) {
       }
     }
     if (!path) {
+      if (opened) return false; // The event stream still visits its children.
       if (!n.isLeaf && !n.content.size) {
         while (stack.length > 1) if (!close()) break;
         return false;
@@ -224,10 +234,11 @@ function fitDocument(doc, from, to, slice) {
         Array.from({ length: b.depth }, (_, j) => b.node(j + 1)).includes(
           stack[d].node,
         );
-      if (d > 0 && !(i === input.length - 1 && original))
+      if (d > boundary && !(i === input.length - 1 && original && !boundary))
         while (stack.length - 1 >= d) if (!close()) break;
     }
   }
+  boundary = 0;
   // Once textblocks join, later right-hand wrappers remain structural suffixes.
   // A carried textblock may instead fill a shallower parent when no textblock
   // was open on the left (for example, deleting from before a paragraph).
@@ -309,6 +320,20 @@ function fitDocument(doc, from, to, slice) {
     fill = endFill(root.match);
   return fill ? doc.copy(root.content.append(fill)) : null;
 }
+// An open slice can be schema-valid and still split one containing
+// isolating node into siblings. Route those through fitting instead.
+function splitsIsolation(left, to, slice) {
+  if (!slice.openStart) return false;
+  const shared = left.sharedDepth(to);
+  let part = slice.content;
+  for (let d = left.depth - slice.openStart + 1; d <= shared; d++) {
+    if (d > 0 && left.node(d).type.spec.isolating && part.childCount > 1)
+      return true;
+    part = part.firstChild?.content;
+    if (!part) break;
+  }
+  return false;
+}
 function replaceStep(doc, from, to = from, slice = Slice.empty) {
   if (from === to && !slice.size) return null;
   const direct = new ReplaceStep(from, to, slice),
@@ -331,6 +356,14 @@ function replaceStep(doc, from, to = from, slice = Slice.empty) {
       !left.parent.type.spec.isolating
     ) {
       const shell = left.parent.copy(Fragment.empty);
+      if (right.parentOffset === right.parent.content.size) {
+        const atEnd = new ReplaceStep(
+          from,
+          right.after(),
+          new Slice(slice.content.addToStart(shell), 1, 0),
+        );
+        if (!atEnd.apply(doc).failed) return atEnd;
+      }
       const split = new ReplaceStep(
         from,
         to,
@@ -347,6 +380,7 @@ function replaceStep(doc, from, to = from, slice = Slice.empty) {
   // impossible shapes before asking the model to construct a replacement/error;
   // candidates that satisfy this necessary condition still undergo validation.
   if (
+    !splitsIsolation(leftBoundary, to, slice) &&
     slice.openStart <= leftBoundary.depth &&
     leftBoundary.depth - slice.openStart ===
       rightBoundary.depth - slice.openEnd &&
@@ -356,7 +390,10 @@ function replaceStep(doc, from, to = from, slice = Slice.empty) {
   const result = fitDocument(doc, from, to, slice);
   if (!result) return null;
   if (result.eq(doc))
-    return slice.size ? new ReplaceStep(from, to, doc.slice(from, to)) : null;
+    return slice.size &&
+      !(from === to && leftBoundary.parent.type.spec.isolating)
+      ? new ReplaceStep(from, to, doc.slice(from, to))
+      : null;
   // Keep the edit's specified boundaries where possible so positions outside
   // the replaced range retain their identity, including identical inserted text.
   let start = from,

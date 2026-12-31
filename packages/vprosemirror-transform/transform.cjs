@@ -311,6 +311,23 @@ class Transform {
       );
       if (!step.apply(this.doc).failed) return this.step(step);
     }
+    if (
+      !slice.openStart &&
+      !slice.openEnd &&
+      a.sameParent(b) &&
+      a.parentOffset === 0 &&
+      a.parent.isTextblock &&
+      !a.parent.type.spec.isolating &&
+      b.parentOffset < b.parent.content.size &&
+      slice.content.content.every((child) => child.isBlock)
+    ) {
+      const atStart = new S.ReplaceStep(
+        a.before(),
+        to,
+        new Slice(slice.content.addToEnd(a.parent.copy(Fragment.empty)), 0, 1),
+      );
+      if (!atStart.apply(this.doc).failed) return this.step(atStart);
+    }
     if (a.depth && a.parentOffset === 0 && slice.openStart) {
       let n = first,
         defining = false;

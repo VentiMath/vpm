@@ -23,25 +23,25 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-11-13T09:03:22.469Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T08:19:11.572Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| delete from a block boundary into a deep list | 5565 | 7311 | 31% | 31% | 31.8% | 1.4% | higher time in every pair, beyond control spread |
-| fit a closed blockquote inside paragraph text | 1522 | 1032 | -32.1% | -32.5% | -31.9% | 8.5% | lower time in every pair, beyond control spread |
+| delete from a block boundary into a deep list | 5963 | 8004 | 32.3% | 32.3% | 47.1% | 32.3% | unestablished at this precision |
+| fit a closed blockquote inside paragraph text | 1730 | 1101 | -37% | -36.8% | -37% | 17.1% | lower time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-11-13T09:03:30.637Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T08:19:19.705Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| delete from a block boundary into a deep list | 4195 | 8072 | 94.1% | 94.1% | 92.9% | 5.5% | higher time in every pair, beyond control spread |
-| fit a closed blockquote inside paragraph text | 1169 | 1060 | -9% | -8.2% | -10.7% | 7.5% | unestablished at this precision |
+| delete from a block boundary into a deep list | 6772 | 13589 | 108.7% | 85.3% | 133.1% | 8.2% | higher time in every pair, beyond control spread |
+| fit a closed blockquote inside paragraph text | 1905 | 1303 | -30.2% | -28.7% | -30.2% | 5.2% | unestablished at this precision |
 
 ## Reproduce
 

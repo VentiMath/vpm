@@ -36,7 +36,7 @@ for (const runtime of ["node", "bun"]) {
   assert.deepEqual(controls[2], controls[1]);
   console.log(
     runtime +
-      ": 13 Tiptap command snapshots match 1.12.5 and app 1.11.0 (JSON, HTML, selection).",
+      ": 13 Tiptap command snapshots match 1.14.0 and legacy 1.11.0 (JSON, HTML, selection).",
   );
 }
 

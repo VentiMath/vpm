@@ -1,5 +1,10 @@
 "use strict";
-const { Fragment, Slice, ReplaceError } = require("vprosemirror-model");
+const {
+  Fragment,
+  Slice,
+  ReplaceError,
+  ValidationError,
+} = require("vprosemirror-model");
 const { StepMap } = require("./mapping.cjs");
 const registry = new Map();
 const position = (value) => {
@@ -8,6 +13,9 @@ const position = (value) => {
   return value;
 };
 class Step {
+  touchedMap() {
+    return this.getMap();
+  }
   getMap() {
     return StepMap.empty;
   }
@@ -242,6 +250,12 @@ function appendMark(steps, step) {
   steps.push(step);
 }
 class MarkSetStep extends Step {
+  touchedMap() {
+    return this.steps.reduce(
+      (all, step) => all.compose(step.touchedMap()),
+      StepMap.empty,
+    );
+  }
   constructor(steps) {
     super();
     this.steps = steps;
@@ -287,6 +301,10 @@ function mapMarks(fragment, fn, parent) {
   return Fragment.from(out);
 }
 class MarkStep extends Step {
+  touchedMap() {
+    const width = this.to - this.from;
+    return new StepMap([this.from, width, width]);
+  }
   constructor(from, to, mark) {
     super();
     Object.assign(this, { from, to, mark });
@@ -387,6 +405,9 @@ function changeNode(doc, pos, fn) {
   );
 }
 class NodeMarkStep extends Step {
+  touchedMap() {
+    return new StepMap([this.pos, 1, 1]);
+  }
   constructor(pos, mark) {
     super();
     this.pos = pos;
@@ -440,12 +461,26 @@ class RemoveNodeMarkStep extends NodeMarkStep {
     return false;
   }
 }
-class AttrStep extends Step {
+class AttributeChange extends Step {
+  apply(doc) {
+    try {
+      return this.update(doc);
+    } catch (error) {
+      if (error instanceof ValidationError)
+        return StepResult.fail(error.message);
+      throw error;
+    }
+  }
+}
+class AttrStep extends AttributeChange {
+  touchedMap() {
+    return new StepMap([this.pos, 1, 1]);
+  }
   constructor(pos, attr, value) {
     super();
     Object.assign(this, { pos, attr, value });
   }
-  apply(doc) {
+  update(doc) {
     return changeNode(doc, this.pos, (n) =>
       n.type.create({ ...n.attrs, [this.attr]: this.value }, null, n.marks),
     );
@@ -474,13 +509,13 @@ class AttrStep extends Step {
     return new AttrStep(position(j.pos), j.attr, j.value);
   }
 }
-class DocAttrStep extends Step {
+class DocAttrStep extends AttributeChange {
   constructor(attr, value) {
     super();
     this.attr = attr;
     this.value = value;
   }
-  apply(doc) {
+  update(doc) {
     return StepResult.ok(
       doc.type.create(
         { ...doc.attrs, [this.attr]: this.value },

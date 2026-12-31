@@ -1,7 +1,7 @@
 # vprosemirror-transform
 
 Independent rich-text edit steps and position mapping targeting
-**prosemirror-transform 1.12.5**. Its runtime dependency is
+**prosemirror-transform 1.14.0**. Its runtime dependency is
 `vprosemirror-model` 1.26.0.
 
 ```js
@@ -25,13 +25,25 @@ lift, wrapping, insertion, drop and replacement helpers. CommonJS and ESM share
 class identity. JSON steps include current upstream's composite mark inverses:
 undo restores formatting that existed before a potentially overlapping edit.
 
+Use `step.touchedMap()` to inspect formatting and attribute changes, and
+`getMap()` to move a selection. `StepMap.compose` merges overlapping edits in
+their intermediate coordinates. Keep the original mapping for precise cursor
+recovery. Sliced history only retains mirror pairs inside its active window.
+Invalid attributes now return a failed step result without updating history.
+
+The Tiptap 3.35.3 SimpleEditor check uses one physical copy of the model.
+Resolve both model names to that module in TypeScript, Bun and the bundler.
+Installing the same archive twice under different names can split class identity.
+The editor checks include nested list edits and horizontal rules before headings.
+Arbitrary open slices in custom isolating schemas remain outside this coverage.
+
 Deliberate differences: serialized step positions must be nonnegative safe
 integers, and step registration uses a `Map` rather than inherited object keys.
 Join discovery rejects an incompatible empty textblock after a container;
 upstream can report that boundary as joinable even though its own join throws.
 Error-message wording is not guaranteed. Objects follow ProseMirror's immutable
 contract; callers must not mutate document content, map ranges or schema specs.
-The supported development runtimes are Node 24 and Bun 1.4.4.
+The supported development runtimes are Node 24 and Bun 1.5.0.
 
 ## Verification and scope
 
@@ -42,8 +54,8 @@ selection mapping, undo, mirrored rebasing, composite mark JSON and 18 cross-lis
 deletion cases against the current baseline. Another 64 mixed-depth list cases
 check compatible list joins, preserved nesting, insertion positions and undo,
 including empty text tails and UTF-16 surrogate pairs. Real Tiptap extension/command
-fixtures compare thirteen JSON, HTML and selection snapshots against current upstream and VentiMath's installed
-transform 1.11.0. Packed npm/Bun installs, TypeScript 7 consumers and Chrome run
+fixtures compare thirteen JSON, HTML and selection snapshots against 1.14.0 and the legacy
+1.11.0 control. Packed npm/Bun installs, TypeScript 7 consumers and Chrome run
 against the complete VPM transform/model/ordered-map closure.
 
 [Core measurements](bench/results/README.md) and a separate

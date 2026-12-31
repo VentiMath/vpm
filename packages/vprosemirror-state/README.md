@@ -31,7 +31,7 @@ by this package's runtime. TypeScript browser consumers must provide that peer
 until a VPM view replacement exists.
 
 The two runtime dependencies are `vprosemirror-model` 1.26.0 and
-`vprosemirror-transform` 1.12.5. Tiptap integrations must resolve every model, state
+`vprosemirror-transform` 1.14.0. Tiptap integrations must resolve every model, state
 and transform import to one coherent graph, including imports inside plugins and
 the view. The conformance fixture demonstrates those aliases. Installing this
 package alongside separate upstream class instances is not an editor migration.

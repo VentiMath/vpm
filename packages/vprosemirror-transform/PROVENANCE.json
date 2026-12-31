@@ -1,20 +1,20 @@
 {
   "upstream": {
     "name": "prosemirror-transform",
-    "version": "1.12.5",
+    "version": "1.14.0",
     "repository": "https://code.haverbeke.berlin/prosemirror/prosemirror-transform",
-    "checked": "2026-11-06",
-    "integrity": "sha512-3EBXZBM4h3MKuWvs9sQ7IA0/v6jCqCZ4wC08PIvzY1VSQWDL90KEyfg5C0Ex52UJesf/QVogxvuBsZdKmLc3NQ=="
+    "checked": "2026-12-31",
+    "integrity": "sha512-jlK8a3GCPkk7KsFPR6I5FhSXL7PuwcIskvXXEFYf6GirCaXh7DIfkEO+fVgHSBRLVIIjuEOP7aZjeu/REJNYOA=="
   },
   "sourceSHA256": {
-    "dist/index.cjs": "0869fed208f25f443e57a290fc3dac51240933bee07cb34de41cf70b0ec927f1",
-    "dist/index.d.ts": "4a8856c20fea8d80de4363468b7bea4c231efe5c0a62e7e6497504613ad56256",
+    "dist/index.cjs": "291e82d4d1eb966b1429c48eb5b043142e5b548dbd9a24b88cc1418d3e26f4f5",
+    "dist/index.d.ts": "55389bda75d1059477ff3a388bf655625dc84fb87719afd57ec46ec9a5c0ecca",
     "LICENSE": "ef0b452ced6304db2ce78ca66de1fc7b97bab05bc1750c95df359ed3fe1d65c8"
   },
   "implementation": {
     "kind": "independent implementation",
     "replacementStatus": "complete for documented application scope",
-    "targetScope": "ProseMirror transform 1.12.5 position mapping, reversible steps, mark restoration, schema-aware edits and range fitting; Tiptap 2.11.7 application command controls against transform 1.12.5 and app 1.11.0. Complete editor integration, IME and collaborative server acceptance are separate. Empty-paragraph range deletion is repaired and checked with 96 caller variants. Nested-list suffix and cursor regressions are repaired, with 192 empty/nonempty-tail deletion and 256 repeated-text replacement variants. Two-list cross-depth structural joining is repaired with 256 variants. The saved deep-boundary deletion and 64 variants now retain the ancestor chain, cursor and undo. Arbitrary mixed deletion and complete editor acceptance remain separate."
+    "targetScope": "ProseMirror transform 1.14.0 position mapping, reversible steps, mark restoration, schema-aware edits and range fitting; Tiptap 2.11.7 historical command controls against transform 1.14.0 and legacy 1.11.0. Complete editor integration, IME and collaborative server acceptance are separate. Empty-paragraph range deletion is repaired and checked with 96 caller variants. Nested-list suffix and cursor regressions are repaired, with 192 empty/nonempty-tail deletion and 256 repeated-text replacement variants. Two-list cross-depth structural joining is repaired with 256 variants. The saved deep-boundary deletion and 64 variants now retain the ancestor chain, cursor and undo. Arbitrary mixed deletion and complete editor acceptance remain separate."
   },
   "changes": [
     "Independent schema-automaton fitting over persistent subtrees and boundary events, preserving untouched content.",
@@ -25,9 +25,10 @@
     "Structural suffixes attach at their original nesting depth instead of deeper lookalike containers; document/cursor/undo parity checked across 256 cross-depth cases.",
     "Mirrored mapping supports undo and rebasing; mark inverses restore prior formatting rather than blindly toggling it.",
     "Serialized step positions must be nonnegative safe integers; step registration uses a Map, so inherited names cannot select constructors.",
-    "One VPM runtime dependency: vprosemirror-model 1.25.12. No upstream runtime files shipped.",
+    "One VPM runtime dependency: vprosemirror-model 1.26.0. No upstream runtime files shipped.",
     "Preserve unselected deep empty endpoints and their right-hand structural ancestry when deleting from a block boundary; partial-text joins retain existing behavior. Saved 3..42 and 64 list/Unicode/empty/nested/direction variants match document, cursor and undo.",
     "Replacement fitting filters impossible open-depth combinations before model validation, avoiding expected error construction while retaining schema/content checks for viable candidates.",
-    "Fitting copies already-validated immutable nodes and shares completed filler fragments by content automaton. Viable replacements still pass the model schema and mark checks; no document result is cached."
+    "Fitting copies already-validated immutable nodes and shares completed filler fragments by content automaton. Viable replacements still pass the model schema and mark checks; no document result is cached.",
+    "Compose sequential changes and expose touched ranges for formatting, attributes and composite undo. Respect sliced mirror windows, invalid attribute results, isolating boundaries and both drop sides."
   ]
 }

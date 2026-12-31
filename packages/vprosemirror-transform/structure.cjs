@@ -155,28 +155,26 @@ function dropPoint(doc, pos, slice) {
   for (let d = 0; d < slice.openStart; d++)
     content = content.firstChild.content;
   if (!content.size) return pos;
-  for (let wrap = 0; wrap < 2; wrap++)
+  const allowWrapping = !slice.openStart && slice.size > 0;
+  for (let wrap = 0; wrap <= Number(allowWrapping); wrap++) {
     for (let d = p.depth; d >= 0; d--) {
       const parent = p.node(d),
-        bias =
-          d === p.depth
-            ? 0
-            : p.pos - (p.start(d + 1) + p.end(d + 1)) / 2 <= 0
-              ? -1
-              : 1,
-        index = p.index(d) + (bias > 0 ? 1 : 0);
-      let fits = parent.canReplace(index, index, content);
-      if (wrap && !fits) {
-        const wrappers = parent
-          .contentMatchAt(index)
-          .findWrapping(content.firstChild.type);
-        fits = !!(
-          wrappers?.length && parent.canReplaceWith(index, index, wrappers[0])
-        );
+        inside = d === p.depth;
+      const after = !inside && pos * 2 > p.start(d + 1) + p.end(d + 1);
+      for (let attempt = 0; attempt < (inside ? 1 : 2); attempt++) {
+        const right = attempt ? !after : after;
+        const index = p.index(d) + Number(right);
+        if (wrap) {
+          const path = parent
+            .contentMatchAt(index)
+            .findWrapping(content.firstChild.type);
+          if (!path?.length || !parent.canReplaceWith(index, index, path[0]))
+            continue;
+        } else if (!parent.canReplace(index, index, content)) continue;
+        return inside ? pos : right ? p.after(d + 1) : p.before(d + 1);
       }
-      if (fits)
-        return bias === 0 ? pos : bias < 0 ? p.before(d + 1) : p.after(d + 1);
     }
+  }
   return null;
 }
 module.exports = {
