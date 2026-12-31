@@ -1,7 +1,9 @@
 # React chart checks
 
 From this directory, run `npm ci --ignore-scripts` and then
-`npm --prefix current ci --ignore-scripts`. The VPM workspace supplies
+`npm --prefix current ci --ignore-scripts`. For the installed Vite check, also run
+`npm --prefix ../tailwind-build-conformance/vite ci --ignore-scripts`
+from this directory. The VPM workspace supplies
 vprop-types and vreact-fast-compare. Both controls use React 19.3.1.
 
 | Pair | Wrapper | ApexCharts |
@@ -35,15 +37,37 @@ React update, the adapter's change detection, data preparation and a common
 mock engine. They exclude SVG drawing, network loading and browser paint.
 The browser tests above use the actual engines.
 
-In the recorded run, an unchanged parent rerender took 7.7% less time on
-Node and cloned series took 69.2% less time on Bun. The Node learner-change
-case measured 8.04 µs against 4.77 µs for the control. The wrapper detaches
-incoming points from the chart's mutable data. The change overlapped the
-control spread, so its size is uncertain. The recording does not establish
-a general speedup.
+The [isolated results](../../packages/vreact-apexcharts/bench/results)
+separate object points from the family page's timestamp pairs. For a learner
+change with 28 level points and 25 targets, the wrapper took 13.9% more
+time on Node (5.12 versus 4.46 microseconds) and 30.8% less on Bun.
+The object-point change took 77.8% more time on Node and 15.1% less on Bun.
+The adapter protects React data by copying each point before an engine
+update. Passing an equal clone took less time on both runtimes.
 
-A temporary consumer install passed the application type check and
-production build along with 14 focused family growth, analytics and reminder
-tests. The family and analytics tests mock the adapter. The separate browser
-checks exercise the rendered charts, including type-only changes in Strict
-Mode and the final state after rapid unmount.
+## Vite application trial
+
+The Vite 8.4.6 production fixture checks the application peer combination
+after a frozen Bun install. It imports the packed wrapper by name, with
+no workspace alias. The 1.7.0 CommonJS control yielded an object with a
+default property. Rendering that object as a component failed with React
+error 130 in a local build of the family page. Only the comparison uses the
+inner component to obtain reference output. The VPM import must itself be
+a function.
+
+The [Vite check](vite.cjs) compares SVG paths and colors for level, strand
+and skill data. Its single mounted chart changes height from 320 to 360
+to 300 and back to 320 pixels. The control stayed at 300 on the last
+change. The packed version restores the original height and paths. The
+real page uses separate chart hosts, so the resize example is a component
+regression test.
+
+A disposable application install changed the 20 default imports and three
+test mocks, retaining React 19.3.1 and ApexCharts 4.5.0. The frozen install,
+type check, production build and 20 family and dashboard tests passed.
+Those tests stub the chart. A separate Chrome run mounted the family
+page with synthetic learners and the real engine. Across six states
+(math, science, language arts, social studies, a return to math and a
+second learner), line paths, strokes, series labels, tick text and heights
+matched the working control. Unmount removed the chart canvases.
+These are local checks. They make no claim about a deployed site.

@@ -14,8 +14,8 @@
     "npmIntegrity": "sha512-03oScKJyNLRf0Oe+ihJxFZliBQM9vW3UWwomVn4YVRTN1jsIR58dLWt0v1sb8RwJVHDMbeHiKQueM0KGpn7nOA=="
   },
   "caller": {
-    "revision": "3fd5d6f1f9f7df85a679052cfa588d332295a2df",
-    "scope": "Client-side charts for family growth, analytics and project dashboards"
+    "revision": "bee68e708390598d9e05ffc746f4d778fc35d8f3",
+    "scope": "20 application chart imports. Family growth uses timestamp tuples and separate level, strand, ratio and skills plots. Vite 8.4.6 with React 19.3.1 and ApexCharts 4.5.0."
   },
   "implementation": {
     "kind": "independent implementation",
@@ -24,7 +24,8 @@
   },
   "changes": [
     "Coalesces updates during an outstanding render and cleans up chart refs.",
-    "Loads ApexCharts on mount and supports the installed 4.5.0 engine separately from the current comparison pair."
+    "Loads ApexCharts on mount and supports the installed 4.5.0 engine separately from the current comparison pair.",
+    "Expose a callable default under Vite 8 and restore the original height after intervening chart updates."
   ],
   "references": [
     "https://github.com/apexcharts/react-apexcharts"

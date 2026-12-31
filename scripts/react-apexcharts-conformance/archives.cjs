@@ -98,6 +98,12 @@ try {
         app,
       );
       a.deepEqual(fs.readFileSync(lock), snapshot);
+      // Exercise the application peer on the frozen install. No workspace aliases.
+      if (!current && manager === "bun") {
+        process.stdout.write(
+          run("node", [path.resolve(__dirname, "vite.cjs")], app),
+        );
+      }
       for (const runtime of ["node", "bun"])
         run(runtime, [path.resolve(__dirname, "contract.cjs")], app);
       fs.copyFileSync(

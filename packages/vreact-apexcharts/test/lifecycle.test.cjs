@@ -2,7 +2,7 @@
 const a = require("node:assert/strict"),
   test = require("node:test"),
   session = require("../lifecycle.cjs");
-const { config, change } = require("../config.cjs");
+const { config, change, copy } = require("../config.cjs");
 const make = (extra = {}) => ({
   series: [{ data: [1, 2] }],
   options: { chart: { id: "growth" }, xaxis: { type: "datetime" } },
@@ -167,4 +167,51 @@ test("style updates preserve data and combined changes include isolated point va
   a.deepEqual(h.calls[3][1].series, more);
   a.notEqual(h.calls[3][1].series[0].data[0], more[0].data[0]);
   h.s.dispose();
+});
+test("growth tuples and sparse targets survive a round trip through the skills view", async () => {
+  const h = harness();
+  const level = [
+    {
+      name: "Level",
+      data: [
+        [0, 21],
+        [100, 34],
+      ],
+    },
+    { name: "Target", data: [[100, 40]] },
+  ];
+  h.update({ series: level, height: 320 });
+  await tick();
+  h.calls[1][1][1].data[0][1] = 0;
+  a.equal(level[1].data[0][1], 40);
+  h.update({ height: 300, series: [{ name: "Skill", data: [[0, 68]] }] });
+  await tick();
+  h.update({ height: 320, series: level });
+  await tick();
+  const changes = h.calls
+    .filter(([kind]) => kind === "options")
+    .map(([, opts]) => opts);
+  a.deepEqual(
+    changes.map((opts) => opts.chart.height),
+    [300, 320],
+  );
+  a.deepEqual(changes.at(-1).series, level);
+  a.notEqual(changes.at(-1).series[0].data[0], level[0].data[0]);
+  h.s.dispose();
+});
+
+test("copy detaches timestamp pairs without filling gaps or sharing ranges", () => {
+  const values = [
+    [Date.UTC(2026, 0, 1), 0],
+    [2, null],
+    [3, [5, 8]],
+    [, 4],
+  ];
+  const detached = copy(values);
+  a.deepEqual(detached, values);
+  a.equal(0 in detached[3], false);
+  detached[0][1] = 90;
+  detached[2][1][1] = 100;
+  a.equal(values[0][1], 0);
+  a.equal(values[2][1][1], 8);
 });

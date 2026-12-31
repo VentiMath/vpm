@@ -45,14 +45,28 @@ function workload(own, kind) {
     x: i * 86400000,
     y: (i * 3) % 100,
   }));
-  const left = [
+  let left = [
     { name: "Score", data },
     { name: "Target", data: data.map((d) => ({ ...d, y: 70 })) },
   ];
-  const right = [
+  let right = [
     { name: "Score", data: data.map((d) => ({ ...d, y: d.y + 1 })) },
     left[1],
   ];
+  // The family page uses timestamp tuples and skips missing targets.
+  const family = kind === "family";
+  if (family) {
+    const target = {
+      name: "Target",
+      data: data.slice(3).map(({ x }) => [x, 70]),
+    };
+    const learner = (delta) => [
+      { name: "Level", data: data.map(({ x, y }) => [x, y + delta]) },
+      target,
+    ];
+    left = learner(0);
+    right = learner(2);
+  }
   const make = (color) => ({
     chart: { toolbar: { show: false }, foreColor: color },
     xaxis: { type: "datetime" },
@@ -83,7 +97,7 @@ function workload(own, kind) {
     turn = !turn;
     const options = kind === "theme" && turn ? dark : light;
     const series =
-      kind === "data" && turn
+      (family || kind === "data") && turn
         ? right
         : kind === "clone"
           ? left.map((s) => ({ ...s, data: s.data.map((d) => ({ ...d })) }))
@@ -92,7 +106,11 @@ function workload(own, kind) {
     await Promise.resolve();
     const config = parent.firstChild.engine.w.config;
     return (
-      config.series[0].data[0].y === series[0].data[0].y &&
+      (family
+        ? config.series[0].data[27][1] === series[0].data[27][1] &&
+          config.series[1].data.length === 25 &&
+          config.series[1].data[0][0] === data[3].x
+        : config.series[0].data[0].y === series[0].data[0].y) &&
       config.chart.foreColor === options.chart.foreColor &&
       config.chart.height === 320
     );

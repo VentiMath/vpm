@@ -4,7 +4,17 @@ const equal = require("vreact-fast-compare");
 // annotates individual data points or adjusts a nested axis configuration.
 function copy(value) {
   if (value == null || typeof value !== "object") return value;
-  if (Array.isArray(value)) return value.map(copy);
+  if (Array.isArray(value)) {
+    // Family charts store dense [timestamp, score] pairs. Allocate one
+    // detached pair directly and retain map's hole handling elsewhere.
+    if (value.length === 2 && 0 in value && 1 in value) {
+      const x = value[0],
+        y = value[1];
+      if (typeof x === "number" && typeof y === "number") return [x, y];
+      return [copy(x), copy(y)];
+    }
+    return value.map(copy);
+  }
   const proto = Object.getPrototypeOf(value);
   if (proto !== Object.prototype && proto !== null)
     return value instanceof Date ? new Date(value.getTime()) : value;

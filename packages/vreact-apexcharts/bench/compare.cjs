@@ -13,6 +13,7 @@ const cases = [
   ["Cloned series", "clone"],
   ["Learner change", "data"],
   ["Theme update", "theme"],
+  ["Family learner with sparse targets", "family"],
 ].map(([name, kind]) => ({
   name,
   async: true,

@@ -23,29 +23,31 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-24T06:59:09.874Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T23:19:44.331Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Parent rerender | 3188 | 2943 | -7.7% | -6.5% | -18.1% | 3.1% | lower time in every pair, beyond control spread |
-| Cloned series | 18371 | 9668 | -47.8% | -46.7% | -48.2% | 49.6% | unestablished at this precision |
-| Learner change | 4767 | 8040 | 67.4% | 72.5% | 39.4% | 18.3% | unestablished at this precision |
-| Theme update | 5569 | 4658 | -14.6% | -2.4% | -35.5% | 23.2% | unestablished at this precision |
+| Parent rerender | 3066 | 2844 | -7.6% | -7.6% | -7.3% | 1.9% | lower time in every pair, beyond control spread |
+| Cloned series | 17785 | 9589 | -45.9% | -45.7% | -46.7% | 1.2% | lower time in every pair, beyond control spread |
+| Learner change | 4398 | 7798 | 77.8% | 77.8% | 73.1% | 2.1% | higher time in every pair, beyond control spread |
+| Theme update | 4805 | 4458 | -8.1% | -7% | -8.1% | 1.5% | lower time in every pair, beyond control spread |
+| Family learner with sparse targets | 4457 | 5116 | 13.9% | 15.9% | 12.5% | 0.5% | higher time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-24T06:59:35.079Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T23:20:09.208Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Parent rerender | 1950 | 1960 | -2.4% | -8.3% | 126.4% | 4.3% | unestablished at this precision |
-| Cloned series | 15685 | 5082 | -69.2% | -69.2% | -74.6% | 6.3% | lower time in every pair, beyond control spread |
-| Learner change | 4710 | 4161 | -6.5% | -2.9% | -13.3% | 19.2% | unestablished at this precision |
-| Theme update | 4048 | 3640 | -5.8% | -7.8% | 12.2% | 13.1% | unestablished at this precision |
+| Parent rerender | 1770 | 1697 | -4.5% | -3.7% | -5.2% | 1.5% | lower time in every pair, beyond control spread |
+| Cloned series | 14686 | 4646 | -68.4% | -68.7% | -67.4% | 2.5% | lower time in every pair, beyond control spread |
+| Learner change | 4586 | 3897 | -15.1% | -17.3% | -10.4% | 4.1% | lower time in every pair, beyond control spread |
+| Theme update | 3417 | 2913 | -13.4% | -15.1% | -11.6% | 5.3% | lower time in every pair, beyond control spread |
+| Family learner with sparse targets | 4971 | 3414 | -30.8% | -31.9% | -28.4% | 0.2% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

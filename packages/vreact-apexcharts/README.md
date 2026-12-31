@@ -17,6 +17,11 @@ import Chart from "vreact-apexcharts"
 />
 ~~~
 
+Use the default import directly with Vite 8. The
+[application trial](../../scripts/react-apexcharts-conformance#vite-application-trial)
+covers the frozen package, real chart rendering and the original CommonJS
+wrapper's nested default. Change test mocks to the same package name.
+
 Pass immutable options and series. The wrapper copies ordinary chart data,
 arrays and dates before handing them to the engine. Formatters retain their
 identity. Width defaults to `100%`, height to `auto`, and type to `line`.
