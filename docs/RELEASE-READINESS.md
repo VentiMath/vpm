@@ -1,7 +1,7 @@
 # Release readiness
 
 As of December 30, 2026 the workspace has **547 package folders**. GitHub has
-**42 release families** with 86 published revisions and archives for **191 distinct
+**42 release families** with 89 published revisions and archives for **191 distinct
 package folders**. The other 356 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
@@ -362,9 +362,9 @@ entries blurred those boundaries.
 | `vtailwindcss-typography` | Unpublished. [Verified](../scripts/tailwindcss-typography-conformance) regular and compact prose, dark inversion and excluded widgets with the site stylesheet. | Publish the standalone plugin, switch the CSS directive and check the production build. No parser override is needed. |
 | `vpostcss-selector-parser` | Unpublished. The [Typography checks](../scripts/postcss-selector-parser-conformance) cover the Help Center and documentation stylesheet. | VPM Typography emits its own selectors. Check other tooling separately before replacing its parser. |
 | `vutil-deprecate` | Unpublished. [Verified](../scripts/util-deprecate-conformance) legacy selector warnings and browser behavior. | The VPM selector parser eliminates this dependency. Check remaining stream callers separately. |
-| `vlucide-react` | [Published 1.94.0](INSTALLATION.md#line-icons-and-the-astryx-neutral-theme). That archive covers the earlier 64 direct names and 26 Astryx slots. | Publish the expanded build for 79 direct names and all 30 theme slots before switching the app. |
-| `vmui-icons-material` | [Published 9.6.0](INSTALLATION.md#material-icons). That archive includes 30 icons. | Publish the [31-icon build](../scripts/mui-icons-material-conformance) with the Apple subpath for iOS sign-in and sign-up. |
-| `vmui-x-date-pickers` | [Published 9.20.0](INSTALLATION.md#material-lab-and-date-pickers) for event date and time fields, note reminders and the local en-US adapter. | Publish the desktop section and invalidation fix before switching calendar forms. The first archive can retain a stale end date. |
+| `vlucide-react` | [Published 1.94.0 r2](INSTALLATION.md#line-icons-and-the-astryx-neutral-theme) for 79 direct names and all 30 neutral theme slots. | Switch direct imports and map the theme's bare import in Vite. |
+| `vmui-icons-material` | [Published 9.6.0 r2](INSTALLATION.md#material-icons) for all 31 icons, including Apple. | Use the existing Material host. Confirm both native authentication actions on iOS. |
+| `vmui-x-date-pickers` | [Published 9.20.0 r2](INSTALLATION.md#material-lab-and-date-pickers) for calendar events and note reminders. Incomplete edits invalidate the previous timestamp. | Switch the adapter, provider and fields together. Use r2 for partial edits and keyboard repair. |
 | `vmui-lab` | [Published 9.0.0-beta.11](INSTALLATION.md#material-lab-and-date-pickers) for responsive Masonry and activity timelines. | Switch the four Lab imports and check notes, notifications and activity layouts. |
 | `vmui-material` | Published as `vmui-material-9.5.0-r4`: 100 app-scoped components, public colors and theme factories; exact archive, app build, focused caller and Chrome gates pass, including the unchanged npm date pickers. | Merge the VPM-name consumer pins and third-party resolver mappings, then review signed-in routes and adopt in the app. Unobserved unused families remain outside scope. |
 | `vmui-system`, `vmui-utils`, `vmui-styled-engine`, `vmui-private-theming` | Published with Material, with a single verified theme/styling dependency graph. | Adopt the matching closure together; do not retain conflicting old VPM Emotion pins or override URLs. App acceptance remains separate. |

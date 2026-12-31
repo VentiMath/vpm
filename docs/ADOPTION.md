@@ -7,6 +7,12 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## December 30 icon and picker trials
+
+A clean copy at `bb968f17` passed typechecking and 40 focused tests with the
+[three r2 archives](../scripts/release-verification/2026-12-30-icons-pickers-r2.json).
+These releases are available for adoption. The Apple checks used simulated iOS controls.
+
 ## December 30 StarterKit revision 2
 
 The [r2 trial](../scripts/release-verification/2026-12-30-vtiptap-starter-kit-r2.json)

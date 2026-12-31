@@ -228,19 +228,19 @@ See the [verification record](../scripts/release-verification/2026-12-21-dom.jso
 
 ## Line icons and the Astryx neutral theme
 
-[vlucide-react 1.94.0](https://github.com/VentiMath/vpm/releases/tag/vlucide-react-1.94.0)
-uses the application's React 19.3 instance. Its 77 original drawings cover
-the 82 names used by the site and the theme, including aliases.
+[vlucide-react 1.94.0 r2](https://github.com/VentiMath/vpm/releases/tag/vlucide-react-1.94.0-r2)
+uses the application's React 19.3 instance. Its 94 original drawings cover
+100 import names, including aliases.
 
 ```json
 {
   "dependencies": {
-    "vlucide-react": "https://github.com/VentiMath/vpm/releases/download/vlucide-react-1.94.0/vlucide-react-1.94.0.tgz"
+    "vlucide-react": "https://github.com/VentiMath/vpm/releases/download/vlucide-react-1.94.0-r2/vlucide-react-1.94.0.tgz"
   }
 }
 ```
 
-Use named imports from `vlucide-react`. For Astryx neutral 0.1.2, add
+Use named imports from `vlucide-react`. For Astryx neutral 0.7.36, add
 `lineIconAlias` to Vite's `resolve.alias` array. The absolute path also
 works when the theme has its own nested copy.
 
@@ -256,32 +256,32 @@ const lineIconAlias = {
 This changes module resolution in Vite. The lockfile can still contain
 the theme's transitive dependency. Check other bare imports before applying
 the mapping because this [package](../packages/vlucide-react) covers a subset
-of the catalog. [Verification results](../scripts/release-verification/2026-12-20-lucide.json)
+of the catalog. [Verification results](../scripts/release-verification/2026-12-30-icons-pickers-r2.json)
 include the unchanged theme registry.
 
 ## Material icons
 
-[vmui-icons-material 9.6.0](https://github.com/VentiMath/vpm/releases/tag/vmui-icons-material-9.6.0)
-provides the [30 application icons](../packages/vmui-icons-material). Use the
+[vmui-icons-material 9.6.0 r2](https://github.com/VentiMath/vpm/releases/tag/vmui-icons-material-9.6.0-r2)
+provides the [31 application icons](../packages/vmui-icons-material). Use the
 existing React 19.3 and Material r4 installations. Keep one Material instance.
 
 ```json
 {
   "dependencies": {
-    "vmui-icons-material": "https://github.com/VentiMath/vpm/releases/download/vmui-icons-material-9.6.0/vmui-icons-material-9.6.0.tgz",
+    "vmui-icons-material": "https://github.com/VentiMath/vpm/releases/download/vmui-icons-material-9.6.0-r2/vmui-icons-material-9.6.0.tgz",
     "vmui-material": "https://github.com/VentiMath/vpm/releases/download/vmui-material-9.5.0-r4/vmui-material-9.5.0.tgz"
   }
 }
 ```
 
 ```tsx
-import ChevronLeft from "vmui-icons-material/ChevronLeft";
+import Apple from "vmui-icons-material/Apple";
 import { Share } from "vmui-icons-material";
 ```
 
 Change the package prefix on direct imports and keep each icon suffix.
 The drawings are original. Inspect the controls on light and dark backgrounds
-during adoption. See the [verification record](../scripts/release-verification/2026-12-20-icons.json).
+during adoption. See the [verification record](../scripts/release-verification/2026-12-30-icons-pickers-r2.json).
 
 ## Material Lab and date pickers
 
@@ -295,7 +295,7 @@ merge these entries with the application's dependencies.
   "dependencies": {
     "vmui-lab": "https://github.com/VentiMath/vpm/releases/download/vmui-lab-9.0.0-beta.11/vmui-lab-9.0.0-beta.11.tgz",
     "vmui-material": "https://github.com/VentiMath/vpm/releases/download/vmui-material-9.5.0-r4/vmui-material-9.5.0.tgz",
-    "vmui-x-date-pickers": "https://github.com/VentiMath/vpm/releases/download/vmui-x-date-pickers-9.20.0/vmui-x-date-pickers-9.20.0.tgz",
+    "vmui-x-date-pickers": "https://github.com/VentiMath/vpm/releases/download/vmui-x-date-pickers-9.20.0-r2/vmui-x-date-pickers-9.20.0.tgz",
     "vdate-fns": "https://github.com/VentiMath/vpm/releases/download/vdate-fns-4.4.0/vdate-fns-4.4.0.tgz"
   }
 }
@@ -309,10 +309,12 @@ import { AdapterDateFns, LocalizationProvider, DateTimePicker } from 'vmui-x-dat
 
 Switch the picker provider, adapter, fields and test imports together. This
 release supports local JavaScript dates with the en-US adapter, the event
-start and end controls and the reminder bell. It uses a single editable input.
+start and end controls and the reminder bell. Revision 2 clears the form value
+when a section is incomplete, retaining the draft until it is repaired.
 Lab covers responsive Masonry and the Timeline components. Keep an existing
 Material install shared across components to preserve theme context.
-See the [archive checks](../scripts/release-verification/2026-12-20-material.json).
+See the [Lab checks](../scripts/release-verification/2026-12-20-material.json)
+and [picker r2 checks](../scripts/release-verification/2026-12-30-icons-pickers-r2.json).
 
 ## Modular Auth
 
