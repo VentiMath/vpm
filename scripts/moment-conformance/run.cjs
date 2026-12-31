@@ -7,6 +7,7 @@ for (const name of ["moment", "moment-app"]) {
   control.suppressDeprecationWarnings = true;
   for (const value of [
     "2071-07-28",
+    "2071-10-29",
     "2026-11-01",
     "2026-03-08T01:30:00",
     "2026-03-08T02:30:00",
@@ -97,18 +98,20 @@ for (const name of ["moment", "moment-app"]) {
           );
           count++;
         }
-  for (const remaining of [
-    -1001,
-    -999,
-    0,
-    999,
-    1000,
-    90061000,
-    86400000 * 16 - 1,
+  // The component retains its initial end and creates a new current instant
+  // on each tick. Its display rounds days but takes the other fields modulo.
+  for (const input of [
+    "2071-07-28",
+    "2071-10-29",
+    new Date(2026, 2, 9),
+    new Date(2026, 10, 2),
+    "2026-11-01T01:30:00-08:00",
+    1793521800000,
   ]) {
-    const tick = (m) => {
-      const end = m(1793521800000 + remaining),
-        diff = end.diff(m(), "seconds");
+    const target = +control(input);
+    const ends = [control(input), vpm(input)];
+    function frame(m, end) {
+      const diff = end.diff(m(), "seconds");
       if (diff < 0) return "complete";
       const d = m.duration(diff, "seconds");
       return [
@@ -117,9 +120,42 @@ for (const name of ["moment", "moment-app"]) {
         d.minutes(),
         d.seconds(),
       ];
-    };
-    vpm.now = control.now = () => 1793521800000;
-    assert.deepEqual(tick(vpm), tick(control));
+    }
+    for (const remaining of [
+      86400000 * 16 - 1,
+      129601000,
+      129599999,
+      90061000,
+      86400000,
+      86399999,
+      43200000,
+      43199999,
+      1000,
+      999,
+      0,
+      -1,
+      -999,
+      -1000,
+      -1001,
+    ]) {
+      vpm.now = control.now = () => target - remaining;
+      assert.deepEqual(
+        frame(vpm, ends[1]),
+        frame(control, ends[0]),
+        String(input) + " " + remaining,
+      );
+      assert.equal(+ends[1], target);
+      count++;
+    }
+  }
+  for (const now of [+new Date(2026, 1, 28, 12), +new Date(2026, 9, 22, 12)]) {
+    vpm.now = control.now = () => now;
+    const deadline = (m) => m().add(15, "days");
+    assert.equal(+deadline(vpm), +deadline(control));
+    assert.equal(
+      deadline(vpm).diff(vpm(), "seconds"),
+      deadline(control).diff(control(), "seconds"),
+    );
     count++;
   }
   vpm.now = control.now = () => 1793521800123;

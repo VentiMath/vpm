@@ -105,3 +105,37 @@ test("calendar duration components do not turn fractional days into hours", () =
     assert.equal(d.milliseconds(), 0);
   }
 });
+
+test("both supplied dates expire at local midnight with whole-second truncation", () => {
+  for (const [input, month, day] of [
+    ["2071-07-28", 6, 28],
+    ["2071-10-29", 9, 29],
+  ]) {
+    const end = moment(input);
+    const local = +new Date(2071, month, day);
+    assert.equal(+end, local);
+    for (const [offset, expected] of [
+      [-1000, 1],
+      [-999, 0],
+      [0, 0],
+      [999, 0],
+      [1000, -1],
+    ]) {
+      const now = moment(local + offset);
+      assert.equal(end.diff(now, "seconds"), expected);
+      assert.equal(+now, local + offset);
+      assert.equal(+end, local);
+    }
+  }
+});
+test("elapsed comparisons read current values and preserve invalid and clipped dates", () => {
+  const now = moment(0),
+    end = moment(2000);
+  assert.equal(end.diff(now, "seconds"), 2);
+  now.add(1, "seconds");
+  assert.equal(end.diff(now, "seconds"), 1);
+  assert.equal(end.diff(0.9, "seconds", true), 2);
+  for (const value of [moment(NaN), new Date(NaN), 8640000000000001]) {
+    assert.ok(Number.isNaN(end.diff(value, "seconds")));
+  }
+});

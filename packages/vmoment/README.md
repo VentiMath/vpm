@@ -2,12 +2,14 @@
 
 Independent date and duration implementation for VentiMath's `FuseCountdown`,
 matching Moment 2.31.0 and the caller's 2.30.1 within the scope below. Zero runtime
-dependencies. The caller is used on five coming-soon template pages; contest
-paper timers do not use it. Built and tested; release and app adoption are pending.
+dependencies. Seven coming-soon templates and a documentation example use this
+component. Contest paper timers use a separate path. Built and tested; release and app adoption are pending.
 
-```js
+```ts
 import moment from "vmoment";
-const end = moment().add(15, "days");
+import type { Moment } from "vmoment/moment";
+
+const end: Moment = moment().add(15, "days");
 const remaining = moment.duration(end.diff(moment(), "seconds"), "seconds");
 console.log(remaining.hours(), remaining.minutes(), remaining.seconds());
 ```
@@ -33,11 +35,21 @@ UTC/timezone modes, arrays/object inputs, duration objects and plugins are not
 implemented. Unsupported units throw. This is an application-scoped replacement,
 not a claim to the entire Moment API.
 
-Both ESM and CommonJS are supported on Node 24 and Bun 1.4.4. Types include the
+Both ESM and CommonJS are supported on Node 24 and Bun 1.5.0. Types include the
 `vmoment/moment` subpath used by the caller's `Moment` type import.
 
-[Provenance](PROVENANCE.json), [checks](../../scripts/moment-conformance/README.md)
-and [isolated measurements](bench/results/README.md).
+## Countdown integration
+
+Use both imports above. When the deadline and current time are already
+`vmoment` instances, `diff` reads their stored dates directly. A whole-second
+difference truncates toward zero, so a callback testing `diff < 0` fires
+on the first tick at least one full second after the deadline.
+
+The [site trial](../../scripts/moment-conformance/README.md#site-trial)
+covers the two local dates, default deadline and cleanup. Compare
+[app 2.30.1 timings](bench/application/README.md) and
+[2.31.0 timings](bench/results/README.md) separately.
+See [provenance](PROVENANCE.json) for the scope and revision.
 
 ## Timezone changes
 

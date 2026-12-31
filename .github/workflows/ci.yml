@@ -2067,7 +2067,7 @@ jobs:
       - name: Moment countdown dates, durations, DST and exact archives
         run: |
           node --test packages/vmoment/test/countdown.test.cjs
-          for tz in UTC America/Los_Angeles Europe/Berlin; do
+          for tz in UTC America/Los_Angeles America/Vancouver Europe/Berlin Asia/Kathmandu; do
             TZ="$tz" node scripts/moment-conformance/run.cjs || exit
           done
           node scripts/moment-conformance/types.cjs
@@ -4233,7 +4233,7 @@ jobs:
       - name: Moment countdown dates, durations and DST on Bun
         run: |
           bun test packages/vmoment/test/countdown.test.cjs
-          for tz in UTC America/Los_Angeles Europe/Berlin; do
+          for tz in UTC America/Los_Angeles America/Vancouver Europe/Berlin Asia/Kathmandu; do
             TZ="$tz" bun scripts/moment-conformance/run.cjs || exit
           done
       - run: npm --prefix scripts/perfect-scrollbar-conformance ci --ignore-scripts --no-audit --no-fund

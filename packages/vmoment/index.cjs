@@ -18,6 +18,9 @@ const aliases = {
 function unit(value = "millisecond") {
   if (typeof value !== "string")
     throw new TypeError("A duration unit is required");
+  // Both diff and duration receive the plural spelling on every timer tick.
+  if (value === "seconds") return "second";
+  if (value === "days") return "day";
   const key = aliases[value] ?? value.toLowerCase().replace(/s$/, "");
   if (!Object.hasOwn(factors, key))
     throw new RangeError("Unsupported countdown unit: " + value);
@@ -133,7 +136,10 @@ class MomentValue {
   }
   diff(input, inputUnit, asFloat = false) {
     const name = unit(inputUnit),
-      other = new Date(timestamp(input));
+      // Read the other instant directly. Other inputs still pass through
+      // Date construction for clipping and invalid-date propagation.
+      other =
+        input instanceof MomentValue ? input.#date : new Date(timestamp(input));
     let difference = this.valueOf() - other.getTime();
     if (name === "day" || name === "week")
       difference -=

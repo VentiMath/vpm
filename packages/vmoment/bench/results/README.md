@@ -23,29 +23,29 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-11-13T07:42:30.147Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T22:36:36.675Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| parse local countdown end date | 1953 | 575 | -70.6% | -71.2% | -70.1% | 1% | lower time in every pair, beyond control spread |
-| create default fifteen-day deadline | 666 | 274 | -58.8% | -58.4% | -58.8% | 4.3% | lower time in every pair, beyond control spread |
-| FuseCountdown tick and fields | 1179 | 325 | -72.4% | -71.9% | -72.4% | 3.8% | lower time in every pair, beyond control spread |
-| duration construction and fields | 242 | 97 | -59.6% | -57.4% | -60.7% | 2.1% | lower time in every pair, beyond control spread |
+| parse local countdown end date | 1981 | 600 | -69.7% | -70.2% | -69% | 1.6% | lower time in every pair, beyond control spread |
+| create default fifteen-day deadline | 678 | 202 | -70.3% | -70.9% | -70.3% | 5.2% | lower time in every pair, beyond control spread |
+| FuseCountdown tick and fields | 1191 | 112 | -90.6% | -90.5% | -90.6% | 2.4% | lower time in every pair, beyond control spread |
+| duration construction and fields | 244 | 14 | -94.2% | -94.2% | -94.1% | 0.5% | lower time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-11-13T07:42:52.587Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T22:37:02.398Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| parse local countdown end date | 1197 | 300 | -74.6% | -74.6% | -74.8% | 18.4% | lower time in every pair, beyond control spread |
-| create default fifteen-day deadline | 333 | 40 | -87.8% | -88.1% | -87.5% | 17.5% | lower time in every pair, beyond control spread |
-| FuseCountdown tick and fields | 632 | 186 | -70.6% | -70.6% | -71% | 52.5% | lower time in every pair, beyond control spread |
-| duration construction and fields | 133 | 14 | -89.6% | -89.9% | -89.3% | 276.8% | unestablished at this precision |
+| parse local countdown end date | 1183 | 273 | -76.2% | -71.7% | -76.2% | 10.7% | lower time in every pair, beyond control spread |
+| create default fifteen-day deadline | 362 | 34 | -90.9% | -92.5% | -90.3% | 23.5% | lower time in every pair, beyond control spread |
+| FuseCountdown tick and fields | 629 | 85 | -86.4% | -86.5% | -86.2% | 7.3% | lower time in every pair, beyond control spread |
+| duration construction and fields | 127 | 7 | -94.9% | -94.8% | -95.1% | 45.5% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

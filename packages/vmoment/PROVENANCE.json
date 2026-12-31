@@ -17,9 +17,12 @@
     "Day/week durations preserve a separate calendar bucket, so fractional days do not become elapsed-hour component fields; signed zero and large finite component arithmetic match current and app controls."
   ],
   "caller": {
-    "revision": "47b9d38c77ad02722131d564ba497d16feda38a9",
+    "revision": "bee68e708390598d9e05ffc746f4d778fc35d8f3",
     "upstreamVersion": "2.30.1",
-    "paths": ["src/@fuse/core/FuseCountdown/FuseCountdown.tsx"],
-    "scope": "Five coming-soon template pages use the date 2071-07-28. This is not the contest timer. The representative countdown tick preserves the caller rounding of asDays(). Release and adoption are separate."
+    "paths": [
+      "src/@fuse/core/FuseCountdown/FuseCountdown.tsx"
+    ],
+    "scope": "Seven coming-soon templates supply 2071-07-28 and the component documentation supplies 2071-10-29. The countdown uses local midnight, integer seconds and a rounded day display. It is separate from contest timers.",
+    "checkedOn": "2026-12-31"
   }
 }
