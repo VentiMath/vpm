@@ -610,6 +610,13 @@ jobs:
           node --test packages/vprop-types/test/*.test.cjs
           node scripts/prop-types-conformance/contract.cjs
           node scripts/testing-library-conformance/leaf-archives.cjs vprop-types scripts/prop-types-conformance/contract.cjs
+      - name: Google Maps loader on node
+        run: |
+          npm --prefix scripts/google-maps-conformance ci --ignore-scripts --no-audit --no-fund
+          node --test packages/vgooglemaps-js-api-loader/test/*.test.cjs
+          node scripts/google-maps-conformance/loader-contract.cjs
+          node scripts/google-maps-conformance/loader-browser.cjs
+          node scripts/google-maps-conformance/archives.cjs loader
       - name: React ApexCharts for family growth and dashboards on node
         run: |
           npm --prefix scripts/react-apexcharts-conformance ci --ignore-scripts --no-audit --no-fund
@@ -3223,6 +3230,11 @@ jobs:
           npm --prefix scripts/prop-types-conformance ci --ignore-scripts --no-audit --no-fund
           bun test packages/vprop-types/test/*.test.cjs
           bun scripts/prop-types-conformance/contract.cjs
+      - name: Google Maps loader on bun
+        run: |
+          npm --prefix scripts/google-maps-conformance ci --ignore-scripts --no-audit --no-fund
+          bun test packages/vgooglemaps-js-api-loader/test/*.test.cjs
+          bun scripts/google-maps-conformance/loader-contract.cjs
       - name: React ApexCharts for family growth and dashboards on bun
         run: |
           npm --prefix scripts/react-apexcharts-conformance ci --ignore-scripts --no-audit --no-fund
