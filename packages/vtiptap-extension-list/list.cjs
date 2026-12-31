@@ -4,6 +4,7 @@ const { bindKeys } = require("./keys.cjs");
 const bulletListInputRegex = /^\s*([*+-])\s$/;
 const orderedListInputRegex = /^([0-9]+)\.\s$/;
 const markers = {
+  __proto__: null,
   "lower-roman": "i",
   "upper-roman": "I",
   "lower-alpha": "a",
@@ -20,8 +21,18 @@ function numbering() {
     },
     type: {
       default: null,
-      parseHTML: (el) =>
-        el.getAttribute("type") || markers[el.style.listStyleType] || null,
+      parseHTML(el) {
+        const explicit =
+          el.getAttribute("type") || markers[el.style.listStyleType];
+        if (explicit) return explicit;
+        // A nested list has its own markers. Only the first direct item can
+        // supply the outer list's numbering, even if a later item is styled.
+        for (const child of el.children) {
+          if (child.localName === "li")
+            return markers[child.style.listStyleType] || null;
+        }
+        return null;
+      },
       renderHTML: ({ type }) => (type && type !== "1" ? { type } : {}),
     },
   };

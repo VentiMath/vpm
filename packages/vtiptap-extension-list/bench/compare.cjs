@@ -100,6 +100,17 @@ run({
       "orderedList",
     ),
     {
+      name: "Paste a lettered list across z to aa",
+      make(line) {
+        const parse = load(line).parsePlainTextOrderedListPaste;
+        return () => parse("z) First\naa) Second\nab) Third");
+      },
+      validate(row) {
+        assert.deepEqual(row.attrs, { type: "a", start: 26 });
+        assert.equal(row.content.length, 3);
+      },
+    },
+    {
       name: "Parse a numbered clipboard list",
       make(line) {
         const parse = load(line).parsePlainTextOrderedListPaste;

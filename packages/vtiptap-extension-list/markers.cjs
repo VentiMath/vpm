@@ -22,7 +22,7 @@ function parsePlainTextOrderedListPaste(text) {
   let start, type;
   for (const line of text.split(/\r\n?|\n/)) {
     if (!line.trim()) continue;
-    const part = /^([0-9]+|[a-z]+|[A-Z]+)[.)]\s+(.+)$/.exec(line.trim());
+    const part = /^([1-9][0-9]*|[a-z]+|[A-Z]+)[.)]\s+(.+)$/.exec(line.trim());
     if (!part) return null;
     const [, label, body] = part;
     if (!items.length) {
@@ -42,7 +42,13 @@ function parsePlainTextOrderedListPaste(text) {
         return null;
       const upper = label.toUpperCase();
       if (type.toUpperCase() === "I") n = roman(upper);
-      else if (label.length === 1) n = upper.charCodeAt(0) - 64;
+      else {
+        // Once the first label chooses letters, even C and I are letters.
+        // Both positions are one-based, so Z is followed by AA (26 + 1).
+        if (upper.length > 2) return null;
+        n = upper.charCodeAt(0) - 64;
+        if (upper.length === 2) n = n * 26 + upper.charCodeAt(1) - 64;
+      }
     }
     if (!Number.isSafeInteger(n) || n < 1) return null;
     start ??= n;

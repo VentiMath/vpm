@@ -68,6 +68,7 @@ async function exercise(browser, root, names, candidate) {
     await page.keyboard.press("Shift+Enter");
     await page.keyboard.type("B");
     await page.evaluate(() => window.take());
+    const markers = await require("./list-paste.cjs")(page);
     const rows = await page.evaluate(() => {
       editor.destroy();
       return window.rows;
@@ -81,7 +82,7 @@ async function exercise(browser, root, names, candidate) {
     assert.equal(rows[10][0], "<h2>Title</h2>");
     assert.match(rows[11][0], /<hr>/);
     assert.match(rows[12][0], /A<br>B/);
-    return rows;
+    return rows.concat(markers);
   } finally {
     await page.close();
   }

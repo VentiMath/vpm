@@ -17,8 +17,14 @@ Register [TaskItem](../vtiptap-extension-task-item) and
 [TaskList](../vtiptap-extension-task-list) separately for checkboxes.
 
 Ordered lists retain the starting number and marker style in HTML and JSON.
-Plain-text paste recognizes consecutive positive numbers, single letters
-or Roman numerals. Other text stays with the normal paste handler.
+An explicit `ol` type takes precedence over its inline CSS, followed by
+the first direct item's Roman, alpha or Latin style. Each nested list
+resolves its own marker.
+
+Plain-text paste recognizes consecutive positive numbers, one or two
+same-case letters (including `z` to `aa`), or Roman numerals. A Roman first
+marker selects Roman numbering for the whole run. Mixed prose, skipped
+values and invalid sequences stay with the normal paste handler.
 The tested scope is SimpleEditor. It excludes Markdown conversion,
 the aggregate ListKit, and the upstream helper namespace.
 

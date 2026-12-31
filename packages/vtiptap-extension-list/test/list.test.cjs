@@ -95,3 +95,54 @@ test("toolbar probes are side-effect free and list switches preserve selection a
     editor.destroy();
   }
 });
+test("use the first direct list item's marker only when the list supplies none", () => {
+  const read = OrderedList.config.addAttributes().type.parseHTML;
+  const li = (listStyleType) => ({ localName: "li", style: { listStyleType } });
+  const el = {
+    getAttribute: () => null,
+    style: {},
+    children: [li("lower-alpha"), li("upper-roman")],
+  };
+  assert.equal(read(el), "a");
+  el.children[0].style.listStyleType = "";
+  assert.equal(read(el), null);
+  el.children[0] = li("lower-roman");
+  el.style.listStyleType = "upper-latin";
+  assert.equal(read(el), "A");
+  el.getAttribute = (key) => (key === "type" ? "1" : null);
+  assert.equal(read(el), "1");
+});
+test("lettered paste carries across Z without switching a Roman sequence to letters", () => {
+  for (const [labels, attrs] of [
+    ["z aa ab", { type: "a", start: 26 }],
+    ["AA AB", { type: "A", start: 27 }],
+    ["az ba", { type: "a", start: 52 }],
+    ["ZY ZZ", { type: "A", start: 701 }],
+    ["b c d", { type: "a", start: 2 }],
+    ["cc cci", { type: "i", start: 200 }],
+    ["IX X", { type: "I", start: 9 }],
+  ]) {
+    const lines = labels
+      .split(" ")
+      .map((marker, i) => marker + (i % 2 ? ". " : ") ") + i);
+    const result = parse(lines.join("\r\n"));
+    assert.deepEqual(result.attrs, attrs);
+    assert.equal(result.content.length, lines.length);
+    s.nodeFromJSON(result).check();
+  }
+  for (const text of [
+    "z) One\nab) Two",
+    "aa. A\nAB. B",
+    "aa. A\n3. B",
+    "zz. A\naaa. B",
+    "aa. A\nab. B\nordinary text",
+    "No. prose",
+    "c) One\nd) Two",
+    "i) One\nj) Two",
+    "01. One\n02. Two",
+    "iv. One\niw. Two",
+    "aa) One\naA) Two",
+  ]) {
+    assert.equal(parse(text), null, text);
+  }
+});

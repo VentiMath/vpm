@@ -23,29 +23,31 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-30T09:54:28.235Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T07:19:56.290Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Build list schema | 164884 | 156682 | -6.2% | -15.6% | -3.5% | 6% | unestablished at this precision |
-| Wrap three paragraphs in bullets | 76635 | 75628 | 0.2% | 3.1% | -2.9% | 4% | unestablished at this precision |
-| Wrap three paragraphs in numbers | 74158 | 73110 | -0.2% | -0.2% | -0.3% | 4.7% | unestablished at this precision |
-| Parse a numbered clipboard list | 357 | 329 | -8.1% | -7.9% | -11.1% | 4.8% | lower time in every pair, beyond control spread |
+| Build list schema | 162037 | 154993 | -4.6% | -5.6% | -2.6% | 3.2% | unestablished at this precision |
+| Wrap three paragraphs in bullets | 78941 | 78362 | 0.1% | -1.2% | 0.1% | 4% | unestablished at this precision |
+| Wrap three paragraphs in numbers | 77126 | 75761 | -0.3% | -16.7% | -0.3% | 4.3% | unestablished at this precision |
+| Paste a lettered list across z to aa | 507 | 626 | 25.7% | 24.6% | 25.7% | 1.4% | higher time in every pair, beyond control spread |
+| Parse a numbered clipboard list | 374 | 355 | -4.2% | -4.2% | -3.3% | 1.3% | unestablished at this precision |
 
 ## Bun 1.5.0
 
-Recorded 2026-12-30T09:54:44.509Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T07:20:16.348Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Build list schema | 164849 | 170586 | -0.6% | -0.6% | 6.2% | 2.3% | unestablished at this precision |
-| Wrap three paragraphs in bullets | 66174 | 64870 | -0.1% | 18.7% | -17.4% | 22% | unestablished at this precision |
-| Wrap three paragraphs in numbers | 64018 | 65534 | 4.4% | 10.4% | -1% | 17.2% | unestablished at this precision |
-| Parse a numbered clipboard list | 341 | 296 | -5.3% | -3.8% | -5.3% | 15.7% | unestablished at this precision |
+| Build list schema | 170180 | 170747 | 0.2% | 3% | -1.8% | 5.1% | unestablished at this precision |
+| Wrap three paragraphs in bullets | 65829 | 73949 | 18.9% | 21.9% | 9.9% | 17.9% | unestablished at this precision |
+| Wrap three paragraphs in numbers | 71506 | 66335 | -6.5% | -17.3% | 12% | 12% | unestablished at this precision |
+| Paste a lettered list across z to aa | 489 | 542 | 10.8% | 21.7% | -0.5% | 9.7% | unestablished at this precision |
+| Parse a numbered clipboard list | 386 | 344 | -9.4% | -8.3% | -9.4% | 13.9% | unestablished at this precision |
 
 ## Reproduce
 

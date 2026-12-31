@@ -18,7 +18,8 @@
     "targetScope": "SimpleEditor toolbar, numbered and bulleted lists, nested items and keyboard boundaries, alongside separate task extensions. HTML and JSON editing on Tiptap 3.35.3."
   },
   "changes": [
-    "Use the shared editor schema for toggles and indentation. Keep list typing and paste rules separate from task checkboxes."
+    "Use the shared editor schema for toggles and indentation. Keep list typing and paste rules separate from task checkboxes.",
+    "Honor first-item list markers on HTML import and paste. Read one- and two-letter sequences while preserving Roman precedence and rejecting unsafe numeric starts."
   ],
   "references": [
     "https://www.npmjs.com/package/@tiptap/extension-list",

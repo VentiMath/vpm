@@ -43,6 +43,25 @@ function inspect(load, api) {
       api.parsePlainTextOrderedListPaste(str),
     ]);
   }
+  // Include every transition between the supported letter labels, with
+  // potential Roman starts interpreted by the upstream control.
+  for (const alphabet of [
+    "abcdefghijklmnopqrstuvwxyz",
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  ]) {
+    const letters = Array.from(alphabet);
+    const labels = [
+      ...letters,
+      ...letters.flatMap((a) => letters.map((b) => a + b)),
+    ];
+    for (let i = 1; i < labels.length; i++) {
+      rows.push(
+        api.parsePlainTextOrderedListPaste(
+          labels[i - 1] + ") One\n" + labels[i] + ") Two",
+        ),
+      );
+    }
+  }
   const doc = {
     type: "doc",
     content: ["abc", "def", "ghi"].map((text) => ({
