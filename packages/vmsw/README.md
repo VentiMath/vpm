@@ -19,7 +19,9 @@ await worker.start({
 });
 ```
 
-Start only in development and await startup before requesting a mock URL.
+Use the same package for both entry points. Mixing an upstream handler
+with the VPM worker is unsupported. Start only in development and await
+startup before requesting a mock URL.
 The page can use an existing MSW 2.7.5 worker. To replace it, serve
 `vmsw/mockServiceWorker.js` at the same URL as JavaScript on the development
 origin. No postinstall step writes to the consumer. When service workers are
@@ -40,3 +42,22 @@ installation, wildcard routes and the wider MSW 3.x surface.
 [Verification](../../scripts/msw-conformance#worker-lifecycle) covers both
 worker scripts and the fallback. [Measurements](bench/results) time synthetic
 handlers and responses without browser startup, worker messaging or network I/O.
+
+## Vite integration
+
+Place the build-time condition on the import itself. A runtime flag in
+the worker lifecycle alone can still cause Vite to emit a chunk containing
+the adapter and the mock records.
+
+```ts
+const loadWorker = import.meta.env.DEV
+  ? () => import("./mock-adapter")
+  : async () => { throw new Error("Mocks require development mode") }
+```
+
+Keep the separate runtime check before calling the loader. In the
+[application trial](../../scripts/msw-conformance#application-trial)
+this removed the 611 KiB uncompressed adapter chunk from production
+output while retaining the development flow. The chunk was lazy, so this
+does not represent initial download savings. A worker file under Vite's
+public directory still gets copied separately.

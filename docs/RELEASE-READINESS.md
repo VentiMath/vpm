@@ -347,7 +347,7 @@ entries blurred those boundaries.
 | `vxmlbuilder` | Unpublished. [Caller checks](../scripts/plist-conformance#xml-writer) | Property list and Capacitor XML output. |
 | `vplist` | Unpublished. [Caller checks](../scripts/plist-conformance#apple-property-lists) | Apple XML settings and native device messages. |
 | `vsax` | Unpublished. [Caller checks](../scripts/sax-conformance) | Strict XML callbacks for Capacitor and Android SDK metadata. |
-| `vmsw` | Unpublished. [Caller checks](../scripts/msw-conformance#worker-lifecycle) | Development mock API and service worker. |
+| `vmsw` | Unpublished. [Application trial](../scripts/msw-conformance#application-trial) | Replace the handler and browser imports together. Serve the worker from the development origin and keep its adapter import behind a build-time development check. |
 | `vcliui` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance#msw-commands) | MSW help layout under yargs. |
 | `vy18n` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance#command-locales) | MSW locale messages in yargs. |
 | `vescalade` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance#project-discovery) | Project discovery for yargs and Browserslist. |

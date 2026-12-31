@@ -23,27 +23,29 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-27T08:53:00.706Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T23:21:54.449Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Read a named record with query | 32203 | 9128 | -72.3% | -73% | -70.1% | 4.4% | lower time in every pair, beyond control spread |
-| Update a named record with JSON | 35951 | 10204 | -69.6% | -75.4% | -65.6% | 36% | lower time in every pair, beyond control spread |
-| Create JSON response with custom header | 5191 | 3304 | -34.5% | -38.6% | -27.1% | 17.8% | unestablished at this precision |
+| Read a named record with query | 25234 | 7359 | -71.1% | -73.7% | -68.8% | 2.5% | lower time in every pair, beyond control spread |
+| Update a named record with JSON | 30976 | 9774 | -69.8% | -69.8% | -68.3% | 4.4% | lower time in every pair, beyond control spread |
+| Dispatch across 100 registered handlers | 514439 | 7737 | -98.5% | -98.6% | -98.4% | 1.3% | lower time in every pair, beyond control spread |
+| Create JSON response with custom header | 4556 | 2997 | -34.2% | -35.5% | -32.2% | 4.9% | lower time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-27T08:53:15.373Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T23:23:12.696Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Read a named record with query | 11031 | 2098 | -81% | -83.3% | -81% | 5.5% | lower time in every pair, beyond control spread |
-| Update a named record with JSON | 12355 | 2418 | -80.3% | -77.4% | -80.3% | 13.3% | lower time in every pair, beyond control spread |
-| Create JSON response with custom header | 995 | 729 | -26.7% | -21.3% | -30% | 4.6% | lower time in every pair, beyond control spread |
+| Read a named record with query | 9654 | 1679 | -82.7% | -65% | -82.7% | 4.5% | lower time in every pair, beyond control spread |
+| Update a named record with JSON | 9870 | 2136 | -78.3% | -78.3% | -79.4% | 10% | lower time in every pair, beyond control spread |
+| Dispatch across 100 registered handlers | 416192 | 2391 | -99.4% | -99.4% | -99.5% | 1.9% | lower time in every pair, beyond control spread |
+| Create JSON response with custom header | 771 | 553 | -27.5% | -27.1% | -28.5% | 3.5% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

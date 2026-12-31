@@ -70,6 +70,26 @@ require("../../../scripts/bench-process.cjs")
       dispatch("GET"),
       dispatch("PUT"),
       {
+        name: "Dispatch across 100 registered handlers",
+        async: true,
+        make(line) {
+          const { register } = fixture("./dispatch.cjs");
+          const { probes, check } = register(
+            load(line),
+            line === upstream
+              ? undefined
+              : require(path.join(root, "routes.cjs")).router,
+          );
+          // Sample the beginning, middle and end of each verb group equally.
+          const selection = probes.filter((item) => item.sample);
+          let cursor = 0;
+          return () => check(selection[cursor++ % selection.length]);
+        },
+        validate(value) {
+          assert.equal(value, true);
+        },
+      },
+      {
         name: "Create JSON response with custom header",
         make(line) {
           const { HttpResponse } = load(line);
@@ -103,6 +123,7 @@ require("../../../scripts/bench-process.cjs")
       "PROVENANCE.json",
       "bench/compare.cjs",
       dir + "package-lock.json",
+      dir + "dispatch.cjs",
       "../vmswjs-interceptors/index.cjs",
       "../vstatuses/index.js",
       "../vstatuses/codes.json",

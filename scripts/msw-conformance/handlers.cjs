@@ -100,6 +100,19 @@ async function exercise({ http, HttpResponse, matchRequestUrl }) {
 }
 async function main() {
   if (process.argv.includes("--chrome")) return require("./browser.cjs").main();
+  const { register } = require("./dispatch.cjs");
+  for (const [api, router] of [
+    [baseline, undefined],
+    [candidate, require(directory("vmsw") + "/routes.cjs").router],
+  ]) {
+    const { probes, check } = register(api, router);
+    assert.equal(probes.length, 100);
+    for (const probe of probes)
+      assert.ok(await check(probe), probe.method + " " + probe.url);
+  }
+  console.log(
+    "All 100 registrations selected the expected handler through the complete registry",
+  );
   const reference = await exercise(baseline);
   assert.equal(reference.length, 178);
   assert.deepEqual(await exercise(candidate), reference);

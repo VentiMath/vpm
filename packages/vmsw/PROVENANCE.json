@@ -7,8 +7,8 @@
     "npmIntegrity": "sha512-00MyTlY3TJutBa5kiU+jWiz2z5pNJDYHn2TgPkGkh92kMmNH43RqvMXd8y/7HxNn8RjzUbvZWYZjcS36fdb6sw=="
   },
   "caller": {
-    "revision": "3a31373b361e5f1a22a2eb36c22157ae02380dec",
-    "scope": "Development-only mock worker and 100 HTTP handlers across 19 modules"
+    "revision": "bee68e708390598d9e05ffc746f4d778fc35d8f3",
+    "scope": "Development-only adapter, 100 HTTP handlers across 19 modules. First-request startup, preview origin rebasing, reload and JSON operations."
   },
   "implementation": {
     "kind": "independent implementation",
@@ -16,7 +16,7 @@
     "targetScope": "Development mock routes, JSON responses and service worker startup for the browser. See README for limits."
   },
   "changes": [
-    "Handle the application’s literal and named segment routes using browser APIs.",
+    "Handle the application\u2019s literal and named segment routes using browser APIs.",
     "Support the existing worker protocol and a standalone development worker without runtime code generation."
   ],
   "references": [

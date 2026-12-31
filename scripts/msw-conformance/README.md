@@ -26,3 +26,52 @@ service workers. The flow covers create, read, update, delete, encoded IDs,
 query strings, concurrent responses, custom headers, missing records and
 passthrough bodies. The VPM scenes also check duplicate starts, stop and
 restart. A second tab checks that an inactive window still reaches the server.
+
+## Application trial
+
+A frozen Bun 1.5.0 checkout replaced the MSW imports in 19 handler modules
+and the worker adapter. The 100 handlers comprise 55 GET, 13 POST, 18 PUT
+and 14 DELETE registrations. Type checking, the production build, six
+worker lifecycle tests and 20 related chart and dashboard tests passed.
+
+We exercised the application adapter in Chrome on loopback with synthetic
+records. For the 93 non-auth routes, the response status, status text,
+content type and body matched MSW 2.7.5 with both worker scripts. The
+matrix included 66 OK responses, 10 created records and 17 expected
+not-found responses. The seven authentication handlers loaded but were
+outside the request comparison. A separate flow covered simultaneous first
+requests, preview URL rewriting, an encoded slash in a note ID, Unicode JSON,
+update, deletion, the deleted record's 404 and a reload with a pre-existing
+registration. These results are from a disposable checkout.
+
+With the chart replacement held constant, replacing MSW removed 35 lock
+records and added three (`vmsw`, `vmswjs-interceptors` and `vstatuses`).
+The two integrations together took the root lockfile from 777 to 747
+records. This is an install comparison, not an adoption count.
+
+## Dispatch benchmark
+
+[Measurements](../../packages/vmsw/bench/results) include both single
+handler calls and a complete registration set. The latter uses
+[synthetic routes](dispatch.cjs) and selects early, middle and late matches
+for each method. Every registration is checked against the expected
+response before relying on this workload. MSW uses its public
+`getResponse` entry point. VPM uses the worker's dispatcher, which
+indexes handlers by method and path depth once at setup and splits the
+incoming path once per request. The application only needs a subset of
+MSW's matching and response features.
+
+With this distribution the full dispatch case took 7.74 versus 514.44
+microseconds on Node and 2.39 versus 416.19 on Bun. This includes request
+construction, handler selection, JSON creation and decoding. It excludes
+initial registration, service worker messaging, network and UI work.
+
+## Development boundary
+
+We tested a second build with the [development guard](../../packages/vmsw#vite-integration)
+around the adapter import. The production build went from 494 to 493
+files. Neither the adapter nor VPM mock modules appeared in the generated
+JavaScript. The previous lazy adapter chunk was 625,937 bytes before
+compression. Vite still copied the standalone worker from the public
+directory. The development startup, request and reload checks continued
+to pass, as did type checking and all 26 focused tests.

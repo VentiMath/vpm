@@ -145,6 +145,62 @@ async function flow() {
   );
   return out;
 }
+// On a fresh document the app retires a prior development registration,
+// then restarts the worker on the preview origin.
+async function reloadWorker(page, local, standalone) {
+  await page.reload();
+  const retired = await page.evaluate(async () => {
+    const regs = await navigator.serviceWorker.getRegistrations();
+    const matches = regs.filter(
+      (r) =>
+        r.active?.scriptURL ===
+        new URL("/mockServiceWorker.js", location.href).href,
+    );
+    return Promise.all(matches.map((r) => r.unregister()));
+  });
+  // The original script can unregister itself when the last client
+  // closes. Our worker leaves the registration for the next tab.
+  if (standalone) assert.deepEqual(retired, [true]);
+  assert.ok(retired.length <= 1);
+  assert.equal(
+    await page.evaluate(
+      async () => (await navigator.serviceWorker.getRegistrations()).length,
+    ),
+    0,
+  );
+  await page.addScriptTag({ content: build(local) });
+  assert.equal(await page.evaluate(prepare, { local, fallback: false }), true);
+  const rows = await page.evaluate(async () => {
+    // Preserve method, body and query while moving the mock URL to this
+    // tab's port. No request is ever sent to the example origin.
+    const original = new Request("https://app.example/api/mock/rows", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: "preview", title: "New" }),
+    });
+    const path = new URL(original.url).pathname;
+    const write = await fetch(
+      new Request(new URL(path, location.href), original),
+    );
+    const [read, filtered] = await Promise.all([
+      fetch(path + "/preview"),
+      fetch(path + "?q=a%2Bb"),
+    ]);
+    return [
+      write.status,
+      await read.json(),
+      await filtered.json(),
+      (await navigator.serviceWorker.getRegistrations()).length,
+    ];
+  });
+  assert.deepEqual(rows, [
+    201,
+    { id: "preview", title: "New" },
+    { query: "a+b" },
+    1,
+  ]);
+}
+
 async function main() {
   const browser = await chrome();
   const legacy = path.resolve(
@@ -207,6 +263,7 @@ async function main() {
         });
         assert.deepEqual(await page.evaluate(flow), baseline);
       }
+      if (!fallback) await reloadWorker(page, local, script === own);
       assert.deepEqual(errors, []);
       console.log(label, "browser flow passed");
       await context.close();
