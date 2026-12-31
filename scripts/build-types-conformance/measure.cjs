@@ -21,6 +21,7 @@ function measure(pkg, setup = fixture, directory = __dirname) {
       tsc,
       prepare,
       workload,
+      controlDir = directory,
       consumer = "consumer.mts",
       entries,
       note,
@@ -42,7 +43,7 @@ function measure(pkg, setup = fixture, directory = __dirname) {
           workload: digest(workload),
           fixture: digest(fs.readFileSync(path.join(directory, "fixture.cjs"))),
           dependencies: digest(
-            fs.readFileSync(path.join(directory, "package-lock.json")),
+            fs.readFileSync(path.join(controlDir, "package-lock.json")),
           ),
         },
         cases: {},
@@ -51,8 +52,17 @@ function measure(pkg, setup = fixture, directory = __dirname) {
         ["reference", reference, meta.types],
         ["candidate", base, "index.d.ts"],
       ]) {
+        const declarations =
+          pkg === "vbun-types" && name === "reference"
+            ? fs
+                .readdirSync(dir, { recursive: true })
+                .filter(
+                  (f) => f.endsWith(".d.ts") && !f.includes("node_modules"),
+                )
+                .sort()
+            : (entries ?? [file]);
         const content = Buffer.concat(
-          (entries ?? [file]).map((f) => fs.readFileSync(path.resolve(dir, f))),
+          declarations.map((f) => fs.readFileSync(path.resolve(dir, f))),
         );
         result.hashes[name] = digest(content);
         result[name + "Bytes"] = content.length;

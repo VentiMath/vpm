@@ -5,7 +5,7 @@ const fs = require("node:fs"),
   os = require("node:os");
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
-const modules = path.join(__dirname, "node_modules");
+
 function run(command, args, cwd) {
   try {
     return execFileSync(command, args, {
@@ -25,6 +25,9 @@ function run(command, args, cwd) {
   }
 }
 function fixture(pkg, action) {
+  const controlDir =
+    pkg === "vbun-types" ? path.join(__dirname, "bun") : __dirname;
+  const modules = path.join(controlDir, "node_modules");
   const base = path.join(root, "packages", pkg);
   const { upstream } = require(path.join(base, "PROVENANCE.json"));
   const reference = path.join(modules, upstream.name);
@@ -38,9 +41,17 @@ function fixture(pkg, action) {
     path.join(base, "test", "consumer.mts"),
     "utf8",
   );
+  const ambient = pkg === "vbun-types";
   function prepare(id, dir, extra = false, repeat = 1) {
     const cwd = path.join(tmp, id),
-      file = path.resolve(dir, require(path.join(dir, "package.json")).types);
+      file = path.resolve(
+        dir,
+        pkg === "vbun-types" &&
+          dir === reference &&
+          Number(tsc.version.split(".")[1]) >= 1
+          ? "ts7.1/index.d.ts"
+          : require(path.join(dir, "package.json")).types,
+      );
     fs.mkdirSync(cwd);
     fs.symlinkSync(modules, path.join(cwd, "node_modules"), "junction");
     // Three uses a triple-slash type reference. The temporary type root
@@ -53,6 +64,7 @@ function fixture(pkg, action) {
       typeRoots = [root, path.join(modules, "@types")];
     }
     const files = [];
+    if (ambient && !extra) files.push(file);
     for (let i = 0; i < repeat; i++) {
       const name = "consumer-" + i + ".mts";
       fs.writeFileSync(path.join(cwd, name), workload);
@@ -89,7 +101,12 @@ function fixture(pkg, action) {
     if (extra) {
       // Exercise the archive's own name through package exports as well.
       const probe = path.join(path.dirname(path.dirname(dir)), id + ".mts");
-      fs.writeFileSync(probe, 'import type * as Public from "' + pkg + '"\n');
+      fs.writeFileSync(
+        probe,
+        ambient
+          ? '/// <reference types="' + pkg + '" />\n'
+          : 'import type * as Public from "' + pkg + '"\n',
+      );
       files.push(probe);
       const check = path.join(base, "test", "trees.cjs");
       if (fs.existsSync(check)) {
@@ -144,8 +161,8 @@ function fixture(pkg, action) {
       );
       const unwanted = listed.filter(
         (line) =>
-          line.includes("/node_modules/" + upstream.name + "/") &&
-          line !== file.replaceAll("\\", "/"),
+          dir !== reference &&
+          line.includes("/node_modules/" + upstream.name + "/"),
       );
       assert.deepEqual(unwanted, [], "a second copy resolved");
       function metric(name) {
@@ -170,6 +187,7 @@ function fixture(pkg, action) {
       reference,
       meta,
       upstream,
+      controlDir,
       tsc,
       prepare,
       workload,

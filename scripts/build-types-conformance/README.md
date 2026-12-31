@@ -53,3 +53,9 @@ The [consumer](../../packages/vestree-types/test/consumer.mts) loads Rollup plug
 Run `node scripts/build-types-conformance/check.cjs vwebxr-types` and `node scripts/build-types-conformance/measure.cjs vwebxr-types`.
 
 The [consumer](../../packages/vwebxr-types/test/consumer.mts) loads the actual Three.js 0.184.1 declarations. An isolated type root switches Three's WebXR reference between the registry package and the candidate. The file list check rejects duplicate declarations. The tests check browser renderer types and require errors for invalid session modes, spaces, frame callbacks and hand joints. They require no display, GPU or headset.
+
+## vbun-types
+
+Install the separate reference with `npm --prefix scripts/build-types-conformance/bun ci --ignore-scripts`. Run `node scripts/build-types-conformance/check.cjs vbun-types` and `node scripts/build-types-conformance/measure.cjs vbun-types`.
+
+The [test consumer](../../packages/vbun-types/test/consumer.mts) checks typed mock results, spies, case tables, clock setup and promise assertions. It also requires diagnostics for invalid mock arguments, results, spy keys and matchers. Bun 1.5.0 declarations use Node 26 types in both compiler trials because the upstream TLS augmentations fail strict checking against the separate Node 24 fixture. Only the reference loads bun-types. Byte counts cover all declaration files shipped by each package.

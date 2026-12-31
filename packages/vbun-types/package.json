@@ -1,0 +1,27 @@
+{
+  "name": "vbun-types",
+  "version": "1.5.0",
+  "description": "Bun test declarations for frontend suites, spies and asynchronous mocks",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.d.ts",
+    "PROVENANCE.json"
+  ],
+  "license": "MIT",
+  "vpm": {
+    "kind": "types",
+    "upstream": "bun-types@1.5.0",
+    "typescript": ">=7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vbun-types"
+  }
+}
