@@ -117,6 +117,16 @@
         "types": "./index.d.cts",
         "default": "./index.cjs"
       }
+    },
+    "./themes": {
+      "import": {
+        "types": "./themes.d.mts",
+        "default": "./themes.mjs"
+      },
+      "require": {
+        "types": "./themes.d.cts",
+        "default": "./themes.cjs"
+      }
     }
   },
   "sideEffects": false,
@@ -128,7 +138,11 @@
     "LICENSE",
     "PROVENANCE.json",
     "README.md",
-    "scan.cjs"
+    "scan.cjs",
+    "themes.cjs",
+    "themes.d.cts",
+    "themes.mjs",
+    "themes.d.mts"
   ],
   "license": "MIT",
   "repository": {

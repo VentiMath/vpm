@@ -1,5 +1,31 @@
+// Only objects from this registry are accepted by tokenize and highlight.
+declare const registered: unique symbol;
+type Language =
+  | "javascript"
+  | "typescript"
+  | "jsx"
+  | "tsx"
+  | "markup"
+  | "css"
+  | "json"
+  | "bash"
+  | "diff"
+  | "plain";
+type Alias =
+  | "js"
+  | "ts"
+  | "html"
+  | "xml"
+  | "svg"
+  | "webmanifest"
+  | "sh"
+  | "shell"
+  | "text"
+  | "plaintext"
+  | "txt";
 export interface Grammar {
-  readonly name: string;
+  readonly [registered]: true;
+  readonly name: Language;
 }
 export class Token {
   constructor(type: string, content: string | TokenStream);
@@ -8,7 +34,9 @@ export class Token {
   alias: string | string[] | undefined;
 }
 export type TokenStream = (string | Token)[];
-export const languages: Readonly<Record<string, Grammar>>;
+export const languages: Readonly<
+  Record<Language | Alias, Grammar> & Record<string, Grammar | undefined>
+>;
 export function tokenize(source: string, grammar: Grammar): TokenStream;
 export function highlight(
   source: string,

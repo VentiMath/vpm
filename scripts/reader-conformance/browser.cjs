@@ -77,6 +77,59 @@ async function exercise(browser, entry, cases) {
     await page.close();
   }
 }
+async function verifyThemes(browser, css) {
+  const page = await browser.newPage();
+  try {
+    await page.addStyleTag({ content: css });
+    await page.addScriptTag({
+      content: bundle(
+        'import * as prism from "../../packages/vprismjs/index.mjs"; import * as themes from "../../packages/vprismjs/themes.mjs"; window.reader={prism,themes}',
+      ),
+    });
+    const result = await page.evaluate(() => {
+      const { prism, themes } = window.reader;
+      const host = document.createElement("pre");
+      host.className = "language-js";
+      const code = document.createElement("code");
+      code.textContent = "const count = 12";
+      host.append(code);
+      document.body.append(host);
+      prism.highlightElement(code);
+      const token = code.querySelector(".keyword");
+      const literal = code.querySelector(".number");
+      const style = document.createElement("style");
+      document.head.append(style);
+      return [themes.lightTheme, themes.darkTheme].map((text) => {
+        style.textContent = text;
+        return [
+          getComputedStyle(code).backgroundColor,
+          getComputedStyle(token).color,
+          getComputedStyle(literal).color,
+          code.textContent,
+        ];
+      });
+    });
+    assert.deepEqual(result, [
+      [
+        "rgb(251, 252, 255)",
+        "rgb(134, 55, 148)",
+        "rgb(156, 61, 21)",
+        "const count = 12",
+      ],
+      [
+        "rgb(21, 29, 43)",
+        "rgb(226, 171, 255)",
+        "rgb(255, 188, 135)",
+        "const count = 12",
+      ],
+    ]);
+    console.log(
+      "Both reader themes applied to registered tokens without changing the text",
+    );
+  } finally {
+    await page.close();
+  }
+}
 async function main() {
   const executablePath = [
     process.env.CHROME_BIN,
@@ -106,12 +159,20 @@ async function main() {
     const baseline = await exercise(browser, control, cases);
     const actual = await exercise(browser, candidate, cases);
     assert.deepEqual(actual, baseline);
+    let css =
+      'code[class*="language-"] {background:#222} .token.number {color: white}';
     if (process.argv[2]) {
       const { samples } = require("./samples.cjs")(...process.argv.slice(2));
+      css = require("node:child_process").execFileSync(
+        "git",
+        ["show", process.argv[3] + ":public/assets/styles/prism.css"],
+        { cwd: process.argv[2], encoding: "utf8" },
+      );
       const results = await exercise(browser, candidate, samples);
       assert.equal(results.length, 2 * samples.length);
       console.log(samples.length, "checkout examples preserved in Chrome");
     }
+    await verifyThemes(browser, css);
     console.log(
       cases.length,
       "inherited-language, iframe and update comparisons",

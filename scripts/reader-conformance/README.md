@@ -18,3 +18,38 @@ and one TSX example. With the corresponding grammars enabled in Prism
 highlighting for embedded tags in component expressions. Five dynamic
 uses were excluded. The settings viewer's live JSON path is covered
 separately with generated settings.
+
+## Frontend substitution
+
+The [recorded revision](../../packages/vprismjs/PROVENANCE.json) used
+Prism 1.30.0 and @types/prismjs 1.26.5. An isolated checkout switched both
+the namespace import and documentation helper to the [packaged entries](../../packages/vprismjs#ventimath-integration).
+The old registration list and ambient CSS declarations were removed.
+The helper compiles with the site but has no active route.
+
+A fresh Bun 1.5.0 install and a second install from the frozen lock
+removed both upstream packages. Together with [vcrypto-js](../crypto-js-conformance#frontend-substitution),
+the change replaced four direct entries with two and left every other
+resolved version intact. The site typecheck and Vite build passed. In
+Chrome, the actual FuseHighlight component rendered and updated settings
+JSON. The helper switched from light to dark and back under the app's
+existing stylesheet. The test checked both background and property colors.
+These are opt-in VPM palettes. They do not replicate Prism's stylesheet.
+
+## Browser measurement
+
+After installing this fixture, run from the repository root
+
+~~~sh
+OUTPUT=packages/vprismjs/bench/results/chrome.json node packages/vprismjs/bench/browser.cjs
+~~~
+
+The [recorded samples](../../packages/vprismjs/bench/results/chrome.json)
+measure setting the text and rebuilding a formatted JSON block's token DOM.
+Four pairs balanced run order. Two additional pairs compared identical
+upstream bundles. Each side used a fresh Chrome instance, at least 200 ms
+of warmup and 12 blocks of 60 updates. Final markup matched across all
+instances. Median paired time fell 11.6% with a 2% control threshold.
+This measures synchronous updates only. Browser startup, React rendering
+and painting are outside the timed region. The [Node and Bun comparison](../../packages/vprismjs/bench/results)
+measures highlighting to HTML separately.

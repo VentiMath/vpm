@@ -23,29 +23,29 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-24T05:43:10.563Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T20:35:53.277Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Role configuration | 16167 | 8253 | -48.9% | -49.3% | -48.3% | 1.2% | lower time in every pair, beyond control spread |
-| Settings JSON | 143558 | 90788 | -35.6% | -32.9% | -37.1% | 2.4% | lower time in every pair, beyond control spread |
-| JSX example | 18154 | 3788 | -79.1% | -79.4% | -78.8% | 0.5% | lower time in every pair, beyond control spread |
-| Setup commands | 4917 | 2190 | -55.6% | -55.8% | -55.3% | 5.2% | lower time in every pair, beyond control spread |
+| Role configuration | 17113 | 9208 | -49.3% | -49.3% | -46.3% | 1% | lower time in every pair, beyond control spread |
+| Settings JSON | 150954 | 94028 | -36.8% | -47.3% | -23.4% | 1.3% | lower time in every pair, beyond control spread |
+| JSX example | 19026 | 4572 | -78.8% | -78.8% | -63% | 4% | lower time in every pair, beyond control spread |
+| Setup commands | 4936 | 2407 | -54.6% | -56.4% | -49.1% | 5.4% | lower time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-24T05:43:29.959Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T20:36:12.562Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Role configuration | 14686 | 4829 | -67.1% | -66.5% | -67.4% | 131.2% | unestablished at this precision |
-| Settings JSON | 110349 | 53992 | -51.1% | -50% | -52.5% | 37.4% | lower time in every pair, beyond control spread |
-| JSX example | 19458 | 2655 | -86.4% | -87.6% | -86.3% | 4.5% | lower time in every pair, beyond control spread |
-| Setup commands | 4608 | 1546 | -66.5% | -66.3% | -66.5% | 32.2% | lower time in every pair, beyond control spread |
+| Role configuration | 14285 | 4654 | -67.7% | -68.7% | -67.3% | 3.5% | lower time in every pair, beyond control spread |
+| Settings JSON | 107414 | 51532 | -52.3% | -53.4% | -51.7% | 1.3% | lower time in every pair, beyond control spread |
+| JSX example | 18699 | 2428 | -86.9% | -86.8% | -87% | 2.2% | lower time in every pair, beyond control spread |
+| Setup commands | 5031 | 1254 | -75.6% | -73% | -75.8% | 4.7% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

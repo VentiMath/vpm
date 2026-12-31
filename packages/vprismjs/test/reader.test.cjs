@@ -73,3 +73,24 @@ test("seeded punctuation, whitespace and non-ASCII round trips", () => {
       assert.equal(flat(p.tokenize(s, g)), s);
   }
 });
+
+test("the reader can import themes without inserting or registering styles", async () => {
+  const esm = await import("vprismjs/themes"),
+    common = require("vprismjs/themes");
+  for (const key of ["darkTheme", "lightTheme"]) {
+    assert.equal(esm[key], common[key]);
+    assert.match(esm[key], /\.token/);
+    assert.match(esm[key], /forced-colors/);
+  }
+  assert.notEqual(esm.darkTheme, esm.lightTheme);
+  assert.equal(p.languages.python, undefined);
+  assert.throws(() => p.highlight("true", { name: "json" }, "json"), /grammar/);
+});
+test("JSX components with embedded render expressions retain tag highlighting", () => {
+  const code =
+    "<Panel action={enabled ? <Control value={2}/> : null}>Start</Panel>";
+  const out = p.highlight(code, p.languages.jsx, "jsx");
+  for (const tag of ["Panel", "Control"])
+    assert(out.includes('class="token class-name">' + tag + "</span>"));
+  assert.equal(flat(p.tokenize(code, p.languages.jsx)), code);
+});
