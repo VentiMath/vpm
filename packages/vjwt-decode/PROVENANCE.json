@@ -3,7 +3,7 @@
     "name": "jwt-decode",
     "version": "4.0.0",
     "repository": "https://github.com/auth0/jwt-decode",
-    "checked": "2026-11-12"
+    "checked": "2026-12-31"
   },
   "implementation": {
     "kind": "independent implementation",
@@ -14,10 +14,11 @@
     "Independent zero-dependency implementation using native base64 and UTF-8 facilities; no upstream runtime copied.",
     "Finds only the requested token segment without allocating a split array for the signature.",
     "ASCII JSON skips UTF-8 conversion; Unicode uses TextDecoder rather than a percent-escaped intermediate string.",
-    "Fresh JSON results, prototype-looking keys as ordinary data, and current/app malformed-input comparisons."
+    "Fresh JSON results, prototype-looking keys as ordinary data, and current/app malformed-input comparisons.",
+    "ASCII mock refreshes require no UTF-8 decoder allocation. The first non-ASCII payload initializes a reusable strict decoder."
   ],
   "caller": {
-    "revision": "664673678be2699602121ff2ceee0189c12a7e12",
+    "revision": "bee68e708390598d9e05ffc746f4d778fc35d8f3",
     "upstreamVersion": "3.1.2",
     "scope": "One default-import caller in src/@mock-utils/api/authApi.ts reads the mock-user id after its separate mock signature check. No production authentication adoption is claimed."
   },

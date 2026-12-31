@@ -77,6 +77,8 @@ link handler. Both JavaScript packages are unpublished. Keep the native
 
 `vfirebase-logger` covers logging for Firebase clients. App and compat callbacks pass in Chrome. A signed-out smoke test with Firebase 12.10.0 also initialized Auth and constructed a Firestore document reference. Verify the signed-in site with one shared logger before broad adoption.
 
+The [vjwt-decode trial](../scripts/jwt-decode-conformance/README.md#site-trial) verified the development mock sign-in and refresh handlers with a packed default import. The package is unpublished.
+
 `vkeycode` covers the Messenger panel’s Escape handler. It is unpublished and has no runtime dependencies.
 
 The [vky site trial](../scripts/ky-conformance/README.md#site-trial) verified both API clients, including typed JSON and HTTP validation errors. Use `vky/legacy` in source and mocks when the archive is published.

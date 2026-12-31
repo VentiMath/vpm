@@ -18,14 +18,17 @@ for (const variant of [
     format: "iife",
     alias: {
       "jwt-decode": variant.startsWith("vpm")
-        ? path.resolve(__dirname, "../../packages/vjwt-decode")
+        ? path.resolve(__dirname, "../../packages/vjwt-decode/index.mjs")
         : path.join(
             __dirname,
             "node_modules",
             variant.endsWith("app") ? "jwt-decode-app" : "jwt-decode",
           ),
     },
-    define: { VPM_VARIANT: JSON.stringify(variant) },
+    define: {
+      VPM_VARIANT: JSON.stringify(variant),
+      APP_IMPORT: String(variant.endsWith("app")),
+    },
     logLevel: "silent",
   });
 }

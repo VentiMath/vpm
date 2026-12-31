@@ -67,3 +67,20 @@ test("prototype-looking keys remain JSON data", () => {
   assert.equal(Object.hasOwn(value, "__proto__"), true);
   assert.equal({}.polluted, undefined);
 });
+
+test("successive mock refreshes preserve lookup keys across decoding paths", () => {
+  const users = new Map([
+    ["23b21924-b075-4629-9d4f-8b77a918f5fe", 1],
+    ["élève-証明-🧮", 2],
+  ]);
+  const claims = { iss: "Fuse", iat: 1794500000, exp: 1795104800 };
+  const read = (key) => {
+    const { id } = decode.default(token({ ...claims, id: key }));
+    return users.get(id);
+  };
+  for (const [id, expected] of users) {
+    assert.equal(read(id), expected);
+    users.delete(id);
+    assert.equal(read(id), undefined);
+  }
+});

@@ -23,27 +23,27 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-11-12T22:09:38.312Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T22:12:10.898Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| mock user payload | 6738 | 514 | -92.3% | -92.4% | -92.3% | 0.4% | lower time in every pair, beyond control spread |
-| Unicode payload | 8371 | 941 | -88.6% | -88.5% | -88.8% | 1.8% | lower time in every pair, beyond control spread |
-| larger claim set | 127860 | 3700 | -97.1% | -97.2% | -97% | 4.1% | lower time in every pair, beyond control spread |
+| mock user payload | 6984 | 525 | -92.5% | -92.8% | -92.3% | 2.9% | lower time in every pair, beyond control spread |
+| Unicode payload | 8739 | 963 | -89.1% | -89.3% | -89% | 6.5% | lower time in every pair, beyond control spread |
+| larger claim set | 132668 | 3748 | -97.2% | -97.4% | -97% | 4.7% | lower time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-11-12T22:10:25.998Z on Apple M1 Pro, darwin/arm64.
+Recorded 2026-12-31T22:12:42.980Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| mock user payload | 5690 | 275 | -95.2% | -95.3% | -95.2% | 2.8% | lower time in every pair, beyond control spread |
-| Unicode payload | 7413 | 402 | -94.5% | -95% | -93.8% | 2.9% | lower time in every pair, beyond control spread |
-| larger claim set | 127522 | 5758 | -95.5% | -95.6% | -95.5% | 1.2% | lower time in every pair, beyond control spread |
+| mock user payload | 6668 | 280 | -95.8% | -95.7% | -95.9% | 3.9% | lower time in every pair, beyond control spread |
+| Unicode payload | 8906 | 422 | -95.3% | -95.4% | -95.1% | 2.8% | lower time in every pair, beyond control spread |
+| larger claim set | 149859 | 5943 | -96.1% | -95.9% | -96.2% | 8.9% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

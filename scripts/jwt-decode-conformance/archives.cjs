@@ -47,6 +47,12 @@ try {
         : ["install", "--ignore-scripts"],
       dir,
     );
+    const lock = path.join(
+      dir,
+      manager === "npm" ? "package-lock.json" : "bun.lock",
+    );
+    const original = fs.readFileSync(lock);
+    fs.rmSync(path.join(dir, "node_modules"), { recursive: true, force: true });
     run(
       manager,
       manager === "npm"
@@ -54,6 +60,7 @@ try {
         : ["install", "--ignore-scripts", "--frozen-lockfile"],
       dir,
     );
+    assert.deepEqual(fs.readFileSync(lock), original);
     const check = `import assert from'node:assert/strict';import{createRequire}from'node:module';import decode,{jwtDecode,InvalidTokenError}from'vjwt-decode';const require=createRequire(import.meta.url);assert.equal(decode,jwtDecode);assert.equal(decode,require('vjwt-decode'));const{id}=decode('e30.eyJpZCI6Im1vY2stdXNlciJ9.signature');assert.equal(id,'mock-user');assert.throws(()=>decode('bad'),InvalidTokenError);assert.equal(require('vjwt-decode/package.json').dependencies,undefined);console.log('packed current/app decoder exports pass');`;
     fs.writeFileSync(dir + "/check.mjs", check);
     for (const runtime of ["node", "bun"])

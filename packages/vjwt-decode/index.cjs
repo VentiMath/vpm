@@ -5,7 +5,7 @@ class InvalidTokenError extends Error {
     this.name = "InvalidTokenError";
   }
 }
-const utf8 = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
+let utf8;
 function jwtDecode(token, options) {
   if (typeof token !== "string")
     throw new InvalidTokenError("must be a string");
@@ -38,6 +38,7 @@ function jwtDecode(token, options) {
     for (let n = 0; n < text.length; n++) bytes[n] = text.charCodeAt(n);
     // Legacy upstream accepts Latin-1 JSON if the byte sequence is not UTF-8.
     // Preserve that decoding contract; this API never authenticates a token.
+    utf8 ??= new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
     try {
       text = utf8.decode(bytes);
     } catch {}
