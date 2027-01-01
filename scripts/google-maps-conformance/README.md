@@ -27,3 +27,16 @@ versions on each side. The server case measures the pending hook. Mounted
 cases use vjsdom, recording constructors and synchronous updates. They verify
 the attached marker, map identity and final coordinates outside timing.
 The results exclude map tiles, browser layout and network requests.
+
+## Dependency removal trial
+
+The only map importer was a documentation example missing from the route
+table. Its one marker used neither InfoBox nor clustering. An isolated
+checkout retired the example, its navigation entry, the unused key type
+and the React Maps dependency. All 82 routes remained. A fresh Bun 1.5.0
+install dropped nine lock records, including both clusterers and InfoBox.
+The type check passed and all 974 production files matched by SHA-256.
+
+This is a dependency cleanup option. Keeping a routed map in the future
+would require a fresh caller check and an authorized browser key for
+live verification.
