@@ -34,7 +34,12 @@ early draining, subclass construction and large queues. All seven retained upstr
 runtime cases also pass on both runtimes. A separate 24-task caller check runs
 unmodified p-limit 3.1.0 with only its old queue dependency replaced. The [conformance fixture](../../scripts/queue-limit-conformance/README.md)
 records source hashes, controls and adaptations. See the
-[paired benchmarks](bench/results/README.md) for measurements and uncertainty.
+[isolated benchmarks](bench/isolated/README.md) for measurements and uncertainty.
 
 MIT; upstream attribution and origins are in [LICENSE](LICENSE) and
 [PROVENANCE.json](PROVENANCE.json).
+
+For Storage, VPM uses this release inside vp-limit. The isolated 3.1.0
+caller check also exercises the historical CommonJS constructor. A started
+iterator can finish the original batch after it drains. It cannot observe
+a newly enqueued batch on the same empty queue.

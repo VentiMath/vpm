@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-30",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "yocto-queue",
     "version": "1.2.2",
@@ -24,5 +24,10 @@
     "Widen the 600ms serial test upper bound from 650ms to 3000ms for host scheduler jitter; keep its lower bound and independent barrier-based concurrency checks.",
     "Observe cleared pending promises immediately while preserving the original later rejection assertions.",
     "Run both clearQueue rejection cases unconditionally on the supported Node 24 and Bun runtimes."
-  ]
+  ],
+  "implementation": {
+    "kind": "independent",
+    "scope": "FIFO pending work in Cloud Storage batch operations, including live iteration and partial drains."
+  },
+  "runtimeCodeSource": "VPM linked FIFO with independent head and tail handling. Public queue methods and retained upstream fixtures establish the contract."
 }

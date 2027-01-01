@@ -300,7 +300,7 @@ try {
       assert.deepEqual(entries.sort(),['LICENSE','README.md','PROVENANCE.json','index.js','index.d.ts','package.json',...(name === 'vretry' ? ['retry-operation.js','retry-operation.d.ts'] : [])].sort());
     }
     if (name === 'vp-limit') {
-      assert.deepEqual(metadata.dependencies, {'vyocto-queue':'0.1.0'});
+      assert.deepEqual(metadata.dependencies, {'vyocto-queue':'1.2.2'});
       const entries=run('tar',['-tzf',packed]).trim().split('\n').filter(f=>!f.endsWith('/')).map(f=>f.replace(/^package\//,''));
       assert.deepEqual(entries.sort(),['LICENSE','README.md','PROVENANCE.json','index.js','index.d.ts','package.json'].sort());
     }

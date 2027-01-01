@@ -52,3 +52,14 @@ test('large queue drains without recursion and read-only size cannot drift', () 
   let i = 0; for (const value of q.drain()) assert.equal(value, i++);
   assert.equal(i, 100000); assert.equal(q.size, 0);
 });
+test('a new transfer batch cannot leak into an iterator from a drained batch', () => {
+  const pending = new Queue();
+  const batch = Array.from({length:1000}, (_,n) => ({n}));
+  for (const job of batch) pending.enqueue(job);
+  const old = pending[Symbol.iterator]();
+  assert.equal(old.next().value,batch[0]);
+  for (const job of batch) assert.equal(pending.dequeue(),job);
+  pending.enqueue({n:'next'});
+  assert.deepEqual([...old],batch.slice(1));
+  assert.deepEqual([...pending.drain()],[{n:'next'}]);
+});
