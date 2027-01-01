@@ -53,3 +53,18 @@ instances. Median paired time fell 11.6% with a 2% control threshold.
 This measures synchronous updates only. Browser startup, React rendering
 and painting are outside the timed region. The [Node and Bun comparison](../../packages/vprismjs/bench/results)
 measures highlighting to HTML separately.
+
+## Settings viewer check
+
+Run `node settings.cjs <control-site> <candidate-site>` from this directory
+with two installed copies of the same application revision. Keep the
+original Prism import in the control. In the candidate, install the
+vprismjs archive, change the viewer import and remove the old language
+registrations and separate Prism types. Each bundle must resolve its own
+package. The candidate fails the check if it still pulls in Prism.
+
+The check renders the viewer in development and production Chrome with
+network requests blocked. It compares token markup after three settings
+updates, checks that HTML-like text stays literal, verifies the exact text
+copied by the button and unmounts the viewer. No account or stored settings
+are required.
