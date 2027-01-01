@@ -9,13 +9,14 @@ const scratch = fs.realpathSync(
   fs.mkdtempSync(path.join(os.tmpdir(), "vpm-charts-")),
 );
 const packages = path.resolve(__dirname, "../../packages");
-function run(cmd, args, cwd = scratch) {
+function run(cmd, args, cwd = scratch, env = {}) {
   return execFileSync(cmd, args, {
     cwd,
     encoding: "utf8",
     timeout: 120000,
     env: {
       ...process.env,
+      ...env,
       VPM_CHART_INSTALL: cwd,
       npm_config_cache: path.join(scratch, ".npm"),
       BUN_INSTALL_CACHE_DIR: path.join(scratch, ".bun"),
@@ -104,8 +105,16 @@ try {
           run("node", [path.resolve(__dirname, "vite.cjs")], app),
         );
       }
-      for (const runtime of ["node", "bun"])
+      for (const runtime of ["node", "bun"]) {
         run(runtime, [path.resolve(__dirname, "contract.cjs")], app);
+        for (const mode of ["development", "production"])
+          run(
+            runtime,
+            [path.resolve(__dirname, "../prop-types-conformance/chart.cjs")],
+            app,
+            { NODE_ENV: mode },
+          );
+      }
       fs.copyFileSync(
         packages + "/vreact-apexcharts/test/dom.ts",
         app + "/consumer.cts",

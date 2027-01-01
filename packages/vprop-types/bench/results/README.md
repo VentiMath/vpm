@@ -23,29 +23,29 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-24T06:48:50.607Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T06:07:52.194Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Chart declarations | 775 | 96 | -87.2% | -88.3% | -87.2% | 1.1% | lower time in every pair, beyond control spread |
-| Chart props | 633 | 199 | -68.7% | -69.9% | -67.8% | 2.5% | lower time in every pair, beyond control spread |
-| Picker fields | 463 | 182 | -60.7% | -60.9% | -59.9% | 5.2% | lower time in every pair, beyond control spread |
-| Nested values | 2546 | 1410 | -44.7% | -44.3% | -44.7% | 5.8% | lower time in every pair, beyond control spread |
+| Chart declarations | 694 | 84 | -87.9% | -87.9% | -88.1% | 10.5% | lower time in every pair, beyond control spread |
+| Chart props | 610 | 191 | -68.8% | -68.9% | -68.2% | 2.4% | lower time in every pair, beyond control spread |
+| Picker fields | 435 | 175 | -59.7% | -59.7% | -59.9% | 5.7% | lower time in every pair, beyond control spread |
+| Nested values | 2435 | 1347 | -44.8% | -44.2% | -52% | 2.5% | lower time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-24T06:49:09.790Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T06:08:10.108Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Chart declarations | 147 | 113 | -23.4% | -25.1% | -22.1% | 1.4% | lower time in every pair, beyond control spread |
-| Chart props | 410 | 59 | -85.7% | -85.5% | -86.1% | 1.9% | lower time in every pair, beyond control spread |
-| Picker fields | 322 | 80 | -74.9% | -74.9% | -76% | 2.6% | lower time in every pair, beyond control spread |
-| Nested values | 1228 | 488 | -60.2% | -60.3% | -60.2% | 3.9% | lower time in every pair, beyond control spread |
+| Chart declarations | 115 | 89 | -22.6% | -19.2% | -30.8% | 3.1% | lower time in every pair, beyond control spread |
+| Chart props | 262 | 57 | -78.1% | -78.1% | -78.3% | 6.1% | lower time in every pair, beyond control spread |
+| Picker fields | 157 | 82 | -47.5% | -47.5% | -46.5% | 2.2% | lower time in every pair, beyond control spread |
+| Nested values | 1191 | 458 | -61.6% | -60.4% | -61.6% | 63.3% | unestablished at this precision |
 
 ## Reproduce
 

@@ -15,3 +15,9 @@ The package tests cover development warning caching, custom validators,
 recursive input, production behavior and entry points. The [benchmarks](../../packages/vprop-types/bench/results/)
 time schema creation and explicit development checks. React 19 does not
 automatically run these checks for function components.
+
+The [chart install check](chart.cjs) runs in the [chart archive suite](../react-apexcharts-conformance/archives.cjs)
+on Node and Bun. It resolves vprop-types from the actual installed wrapper.
+Development accepts both numeric and percentage sizes, flags malformed width
+and series once each, and retains the caller's validator identities.
+Production must load no validators when importing the wrapper.
