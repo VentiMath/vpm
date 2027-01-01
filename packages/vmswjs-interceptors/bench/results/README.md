@@ -23,27 +23,27 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-27T08:46:27.931Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T06:38:43.496Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Clean a route URL | 106 | 39 | -63.2% | -55% | -65.1% | 8.1% | lower time in every pair, beyond control spread |
-| Mock GET and read JSON | 15781 | 6114 | -58.9% | -63.6% | -54.7% | 36.3% | lower time in every pair, beyond control spread |
-| Mock POST and read JSON | 16510 | 17651 | -2.8% | -17.6% | 9.2% | 24.9% | unestablished at this precision |
+| Clean a route URL | 103 | 37 | -63.6% | -60.9% | -63.6% | 11.2% | lower time in every pair, beyond control spread |
+| Mock GET and read JSON | 13132 | 6034 | -55.2% | -58.3% | -53.6% | 5.7% | lower time in every pair, beyond control spread |
+| Mock POST and read JSON | 16525 | 15567 | -1.3% | -1.1% | -13% | 5.5% | unestablished at this precision |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-27T08:46:42.055Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T06:38:57.262Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Clean a route URL | 77 | 46 | -45.3% | -39.6% | -57.7% | 43.3% | unestablished at this precision |
-| Mock GET and read JSON | 7668 | 1856 | -76.9% | -76.9% | -78.5% | 14.2% | lower time in every pair, beyond control spread |
-| Mock POST and read JSON | 7833 | 3058 | -59.4% | -60.9% | -57.7% | 3.4% | lower time in every pair, beyond control spread |
+| Clean a route URL | 85 | 48 | -44.7% | -43.8% | -50.1% | 9.2% | lower time in every pair, beyond control spread |
+| Mock GET and read JSON | 6936 | 1475 | -78.6% | -77.8% | -79.2% | 1.1% | lower time in every pair, beyond control spread |
+| Mock POST and read JSON | 7829 | 2485 | -68.8% | -68.1% | -68.8% | 7.4% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

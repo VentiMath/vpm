@@ -21,7 +21,9 @@ adapter.apply();
 The matching key excludes query and fragment. Encoded slashes stay in their
 segment. A listener may decline after reading the body. The native request
 still has its payload. An abort cancels the caller's wait. The last active
-adapter restores Fetch only if it still owns the wrapper.
+adapter restores Fetch only if it still owns the wrapper. After disposal,
+reusing the same adapter starts a fresh set of listeners. A request from the
+old session cannot reach the new request or response listeners.
 
 Only the URL helper and the Fetch entry point are included. This scope
 excludes XHR, WebSockets, Node socket transports, redirects from mock

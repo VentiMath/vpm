@@ -121,3 +121,27 @@ test("errors and listener removal never leak to a later request", () =>
     adapter.off("request", fail);
     assert.equal(await (await fetch(url)).text(), "native");
   }));
+
+test("reapplying an interceptor cannot take over a pending request", () =>
+  fixture(async (adapter) => {
+    let resume;
+    const wait = new Promise((resolve) => {
+      resume = resolve;
+    });
+    adapter.on("request", () => wait);
+    const pending = fetch(url);
+    adapter.dispose();
+    const observed = [];
+    adapter.on("request", ({ controller }) =>
+      controller.respondWith(new Response("new session")),
+    );
+    adapter.on("response", ({ request }) => {
+      observed.push(request.url);
+    });
+    adapter.apply();
+    resume();
+    assert.equal(await (await pending).text(), "native");
+    assert.deepEqual(observed, []);
+    assert.equal(await (await fetch(url)).text(), "new session");
+    assert.equal(observed.length, 1);
+  }));

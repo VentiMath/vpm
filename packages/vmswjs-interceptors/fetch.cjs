@@ -36,7 +36,7 @@ function install() {
     };
     async function resolve() {
       for (const layer of observers) {
-        for (const listener of layer.listeners.request) {
+        for (const listener of layer.request) {
           await listener({ requestId, request, controller });
           if (decision || signal.aborted) break;
         }
@@ -56,7 +56,7 @@ function install() {
           configurable: true,
         });
       for (const layer of observers) {
-        for (const listener of layer.listeners.response) {
+        for (const listener of layer.response) {
           await listener({
             requestId,
             request,
@@ -111,13 +111,15 @@ class FetchInterceptor {
     if (this.readyState === "APPLIED") return;
     if (!current || current.dispatch !== globalThis.fetch) current = install();
     this.host = current;
-    current.layers.add(this);
+    // Pending dispatches keep this session's sets. Reusing the adapter
+    // after dispose must not subscribe the next session to older requests.
+    current.layers.add(this.listeners);
     this.readyState = "APPLIED";
   }
   dispose() {
     const host = this.host;
     if (!host) return;
-    host.layers.delete(this);
+    host.layers.delete(this.listeners);
     if (!host.layers.size) {
       if (globalThis.fetch === host.dispatch) globalThis.fetch = host.base;
       if (current === host) current = undefined;
@@ -125,6 +127,7 @@ class FetchInterceptor {
     this.host = undefined;
     this.readyState = "DISPOSED";
     this.removeAllListeners();
+    this.listeners = { request: new Set(), response: new Set() };
   }
 }
 module.exports = { FetchInterceptor };
