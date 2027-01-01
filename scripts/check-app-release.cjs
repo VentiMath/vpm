@@ -14,8 +14,8 @@ async function main(){
  assert.deepEqual(manifest.packages.map(p=>p.name),config.names);
  const consumer=JSON.parse(fs.readFileSync(path.join(directory,'consumer-package.json')));
  const expected={dependencies:{...Object.fromEntries(config.direct.map(n=>[n,manifest.packages.find(p=>p.name===n).url])),...config.peers}};
- if(family==='vtiptap-react')expected.overrides=Object.fromEntries(Object.entries(config.overrides).map(([key,name])=>[key,manifest.packages.find(p=>p.name===name).url]));
- if(family==='vtiptap-extension-list')expected.overrides={[family]:manifest.packages[0].url};
+ if(config.overrides)expected.overrides=Object.fromEntries(Object.entries(config.overrides).map(([key,name])=>[key,manifest.packages.find(p=>p.name===name).url]));
+
  assert.deepEqual(consumer,expected);
  const files=[...manifest.packages.map(p=>p.asset),'consumer-package.json','release-manifest.json'];
  if(family==='vmui-material')files.push('vite-aliases.json','tsconfig-paths.json');
@@ -42,28 +42,34 @@ async function main(){
    continue;
   }
   // A standalone leaf installs directly from its tarball with either manager.
-  const stagedBun=manager==='bun'&&!published&&!config.leaf&&!tiptap;
+  const scheduler=family==='vscheduler';
+  const stagedBun=!scheduler&&manager==='bun'&&!published&&!config.leaf&&!tiptap;
   const pins=published?consumer.dependencies:local;
   // Bun resolves nested tarball URLs even with local overrides. Install the
   // standalone helpers first and extract the remaining staged archives below.
   const standalone=stagedBun&&config.contract ? Object.fromEntries(manifest.packages
     .filter(item=>!Object.keys(item.dependencies).length).map(item=>[item.name,local[item.name]])) : null;
-  const dependencies=config.contract ? standalone??pins : config.leaf ? {...pins,
+  const dependencies=scheduler ? {...config.host} : config.contract ? standalone??pins : config.leaf ? {...pins,
     ...(config.peers||config.react?{...config.peers,react:'19.3.1','react-dom':'19.3.1','@types/react':'19.2.2',csstype:'3.1.3'}:{}),...(family==='vperfect-scrollbar'?{react:'19.3.1','@types/react':'19.2.2'}:{})} :
     {...(stagedBun?{}:pins),react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0'};
   if(stagedBun && (starter || family==='vreact-popper'))Object.assign(dependencies,config.externalPins);
   if(config.host) Object.assign(dependencies,config.host);
+  const packageOverrides=scheduler
+   ? {overrides:published?consumer.overrides:{scheduler:local.vscheduler}}
+   : !published&&!stagedBun&&!config.leaf&&!tiptap?{overrides:local}:{};
   if(config.react && config.contract)Object.assign(dependencies,{react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0'});
-  fs.writeFileSync(dir+'/package.json',JSON.stringify({private:true,type:'module',dependencies,...(!published&&!stagedBun&&!config.leaf&&!tiptap?{overrides:local}:{})}));
+  fs.writeFileSync(dir+'/package.json',JSON.stringify({private:true,type:'module',dependencies,...packageOverrides}));
   run(manager,manager==='npm'?['install','--ignore-scripts','--no-audit','--no-fund']:['install','--ignore-scripts'],dir);
   const lock=path.join(dir,manager==='npm'?'package-lock.json':'bun.lock');
   const frozen=fs.readFileSync(lock);
+  const checkScheduler=scheduler&&require('./scheduler-conformance/installed.cjs');
+  if(scheduler)checkScheduler(dir,manager,run,manifest.packages[0],true,installOnly);
   const siteHelper=config.fixture==='site-helpers';
   if(siteHelper)require(fixture+'/installed.cjs')(fs.realpathSync(dir),manager,run,family,true);
   if(family==='vprismjs'){
    require('./testing-library-conformance/installed.cjs')(family,dir,fixture+'/contract.cjs',manager);
   }
-  if(tiptap || starter || family==='vreact-popper' || siteHelper || family==='vprismjs'){
+  if(scheduler || tiptap || starter || family==='vreact-popper' || siteHelper || family==='vprismjs'){
    if(tiptap)tiptap.checkGraph(dir);
    fs.rmSync(path.join(dir,'node_modules'),{recursive:true,force:true});
   }
@@ -82,6 +88,10 @@ async function main(){
   }
   run(manager,manager==='npm'?['ci','--ignore-scripts','--no-audit','--no-fund']:['install','--ignore-scripts','--frozen-lockfile'],dir);
   assert.deepEqual(fs.readFileSync(lock),frozen,'locked installation changed its lockfile');
+  if(scheduler){
+   checkScheduler(dir,manager,run,manifest.packages[0],false,installOnly);
+   continue;
+  }
   const modules=dir+'/node_modules';
   if(stagedBun)for(const item of manifest.packages){if(standalone?.[item.name])continue;const target=modules+'/'+item.name;fs.mkdirSync(target,{recursive:true});run('tar',['-xzf',path.join(directory,item.asset),'-C',target,'--strip-components=1'],dir);}
   if(stagedBun)console.log('Before publication: Bun frozen install plus exact closure extraction; public URL resolution is checked after publication.');
