@@ -1,10 +1,14 @@
 # Release readiness
 
 As of December 31, 2026 the workspace has **556 package folders**. GitHub has
-**45 release families** with 93 published revisions and archives for **209 distinct
-package folders**. The other 347 folders have no published archive. Each family
+**47 release families** with 95 published revisions and archives for **211 distinct
+package folders**. The other 345 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
+
+[vlodash 4.18.1 and vqs 6.17.2](INSTALLATION.md#site-helpers) are available
+as independent releases. The [site trial](ADOPTION.md#december-31-site-helper-trial)
+verified direct imports and removal of the upstream type pins.
 
 [vreact-popper 2.3.0](INSTALLATION.md#react-popper-navigation) ships with
 `vreact-fast-compare` 3.2.2 and shares the Floating UI packages from Material r4.
@@ -84,10 +88,6 @@ The [vmobile-detect trial](../scripts/perfect-scrollbar-conformance/README.md#si
 `vkeycode` passed the [Messenger panel checks](../scripts/keycode-conformance) in Chrome and a production application build. It is unpublished and has no runtime dependencies.
 
 The [vky site trial](../scripts/ky-conformance/README.md#site-trial) verified both API clients, including typed JSON and HTTP validation errors. Use `vky/legacy` in source and mocks when the archive is published.
-
-`vlodash` covers the site’s direct imports, including `vlodash/isEqual` and title counts in navigation search. Both upstream Lodash and its type package left the [frontend trial](../scripts/lodash-conformance/verification.json). The package is unpublished.
-
-`vqs` covers both settings imports and supplies its own types. The [site trial](../scripts/qs-conformance/#consumer-trial) removed the direct qs and @types/qs pins. Removing the transitive copies also required separating the routing test from the Firebase HTTP handler. The package is unpublished.
 
 The [vreact-swipeable site trial](../scripts/swipeable-conformance/README.md#site-trial) verified both configurator dialogs and messenger in LTR and RTL. Publication is pending. Update the hook imports, handler types and test mock together.
 

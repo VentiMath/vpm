@@ -1,0 +1,39 @@
+{
+  "checkedOn": "2026-12-31",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.5.0",
+    "TypeScript 7"
+  ],
+  "appCommit": "d4a643feedba917989e928e4d1aadfdae5b7026a",
+  "verification": [
+    "All eight published files matched their GitHub digests and staged bytes. Both source tags point to the same tested commit.",
+    "Each dependency installed alone via its public URL under npm and Bun. Fresh import checks preceded removal of node_modules and a frozen reinstall. Strict CJS, ESM and Bundler consumers used only the installed declarations.",
+    "Node and Bun each passed 36 unit tests, 11,776 helper comparisons, 256 settings links and 1,024 query parses.",
+    "An isolated site trial switched 73 Lodash importers, the Vite optimizer entry and both settings imports. Removed direct upstream dependencies and their declaration packages. No overrides. Root lock records fell from 776 to 770 and local macOS install count from 653 to 650. Express retained transitive qs and its declarations.",
+    "Site typecheck and production build passed. Total uncompressed JavaScript across 421 files fell by 101,703 bytes. The same five cases failed in the control and candidate across 570 focused tests in 53 files. Two calendar cases depended on the year and three dialogs needed a global CSS namespace. No app change or deployment is implied."
+  ],
+  "releases": [
+    {
+      "tag": "vlodash-4.18.1",
+      "sourceCommit": "a9ae5b3d1179bc7045ea188fab01a53da4a37429",
+      "package": "vlodash",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vlodash-4.18.1/vlodash-4.18.1.tgz",
+      "archiveSha256": "290d0868da50b62bdf50909ee619a4ba47039c631307d9d06c3acb47f136ba58",
+      "archives": 1,
+      "assets": 4,
+      "checksumsSha256": "79b53b599e223577f76b123fbe538489ca773eb2c567543d3113e028a358d2a9"
+    },
+    {
+      "tag": "vqs-6.17.2",
+      "sourceCommit": "a9ae5b3d1179bc7045ea188fab01a53da4a37429",
+      "package": "vqs",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vqs-6.17.2/vqs-6.17.2.tgz",
+      "archiveSha256": "9814ecf27bdc4939f681e20990e23008ecf3f2d2599836e88b927bb362df5434",
+      "archives": 1,
+      "assets": 4,
+      "checksumsSha256": "d0bb882bf6ce0348106a609e44b8f83017f1f03a374ffb7221a729051b7efc91"
+    }
+  ]
+}

@@ -1,5 +1,32 @@
 # Installing VPM packages
 
+## Site helpers
+
+Install either package directly. Both include their types and have no dependencies.
+
+```json
+{
+  "dependencies": {
+    "vlodash": "https://github.com/VentiMath/vpm/releases/download/vlodash-4.18.1/vlodash-4.18.1.tgz",
+    "vqs": "https://github.com/VentiMath/vpm/releases/download/vqs-6.17.2/vqs-6.17.2.tgz"
+  }
+}
+```
+
+- [vlodash](../packages/vlodash) covers 24 helpers. Switch direct imports,
+  including `vlodash/isEqual`, and update any explicit Vite optimizer entry.
+  Keep standalone `lodash.*` utilities separate.
+  [Manifest](https://github.com/VentiMath/vpm/releases/download/vlodash-4.18.1/consumer-package.json)
+  · [Checksums](https://github.com/VentiMath/vpm/releases/download/vlodash-4.18.1/SHA256SUMS)
+- [vqs](../packages/vqs) parses and serializes nested query strings.
+  Change settings imports to `vqs`. Check for a string before decoding JSON
+  from a field that could repeat.
+  [Manifest](https://github.com/VentiMath/vpm/releases/download/vqs-6.17.2/consumer-package.json)
+  · [Checksums](https://github.com/VentiMath/vpm/releases/download/vqs-6.17.2/SHA256SUMS)
+
+Remove direct upstream and `@types` pins after migrating their callers.
+Leave dependencies required by third parties alone. No overrides are needed.
+
 ## React Popper navigation
 
 [vreact-popper 2.3.0](https://github.com/VentiMath/vpm/releases/tag/vreact-popper-2.3.0)

@@ -7,6 +7,19 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## December 31 site helper trial
+
+The [published helper pins](INSTALLATION.md#site-helpers) passed a production
+build and typecheck in an isolated VentiMath checkout. The site switched 73
+Lodash importers and two settings imports. The root lock went from 776 to
+770 records. Express still installed qs and its types transitively.
+
+Across 421 emitted JavaScript files, the total before compression fell by
+101,703 bytes. The same five of 570 focused tests failed on both builds.
+Two calendar cases relied on the year and three dialogs expected a global
+CSS namespace. See the [verification record](../scripts/release-verification/2026-12-31-site-helpers.json)
+for the installation checks and measured scope.
+
 ## December 31 navigation trial
 
 A clean copy of VentiMath at `44fc80e8` used the [public navigation pin](INSTALLATION.md#react-popper-navigation).
