@@ -35,7 +35,7 @@ retry-request fixture, with each selected library substituted before module
 initialization. They verify **36 wrapper invocations** across bucket/file
 metadata, existence and error paths in promise and callback modes. The transport
 boundary returns asynchronous fixture responses; these tests do not contact
-Google. The actual SDK request decorator also performs **seven instrumented
+Google. The actual SDK request decorator also performs **nine instrumented
 project substitutions**, covering query records, URLs, JSON, multipart data,
 opaque stream/Buffer bodies and the missing-project error class. The root
 integration suite repeats this with VPM substitutions installed.

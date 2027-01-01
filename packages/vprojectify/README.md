@@ -36,3 +36,11 @@ if a later field fails.
 All **five upstream cases** run with original controls on Node and Bun, plus
 **14 focused cases** in the root suite. See [Storage caller checks and independent bug controls](../../scripts/cloud-utils-conformance/README.md),
 [provenance](PROVENANCE.json), and [paired benchmarks](bench/results/README.md).
+
+## Application checks
+
+Storage 8.4.0 preserves the user prefix, pagination token and escaped object
+name while substituting the billing project in a list request.
+
+[Isolated Node and Bun measurements](bench/isolated/README.md) include controls,
+process order and source hashes. These cases use local inputs.

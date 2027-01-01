@@ -2762,6 +2762,9 @@ are retained with controls rather than claimed as wins.
 
 ## vpromisify and vprojectify
 
+Storage 8.4.0 preserves the user prefix, pagination token and escaped object
+name while substituting the billing project in a list request. See the [vprojectify measurements](packages/vprojectify/bench/isolated/README.md).
+
 Both target the current **6.2.1** packages without runtime dependencies.
 `vpromisify` preserves callback delegation and promise tuples while snapshotting
 options, skipping prototype accessors, preflighting immutable methods and
@@ -2776,7 +2779,7 @@ streams, byte views and class instances are opaque. Mutations are not
 transactional if a later field fails.
 
 All 32 upstream cases and 36 focused cases pass on Node 24 and Bun. Actual
-Storage **8.4.0** checks verify 36 callback/promise wrapper invocations and seven
+Storage **8.4.0** checks verify 36 callback/promise wrapper invocations and nine
 project substitutions across metadata, existence, error, query, JSON, URL and
 multipart paths. See [vpromisify measurements](packages/vpromisify/bench/results/README.md)
 and [vprojectify measurements](packages/vprojectify/bench/results/README.md) for

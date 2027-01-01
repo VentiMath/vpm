@@ -1,6 +1,6 @@
 {
   "license": "Apache-2.0",
-  "checkedOn": "2026-10-29",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "@google-cloud/projectify",
     "version": "6.2.1",
@@ -25,5 +25,10 @@
     "Use CommonJS import assignments for callable assert and mutable util exports.",
     "Await three asynchronous promisify tests explicitly, preserving original assertions for both implementations.",
     "Normalize trailing source whitespace before hashing."
-  ]
+  ],
+  "implementation": {
+    "kind": "independent",
+    "scope": "Project substitution in Cloud Storage query, JSON, multipart and URL fields"
+  },
+  "runtimeCodeSource": "VPM implementation. The upstream package is an external comparison fixture. See the source and license records for test provenance."
 }

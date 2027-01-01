@@ -29,6 +29,16 @@ module.exports=async function checkCallers(promiseLib=require('../../packages/vp
   assert.equal(util.decorateRequest(req,'vpm-project'),req);assert.equal(req.uri,'https://example.test/projects/vpm-project/items');assert.deepEqual(req.qs,{project:'vpm-project'});assert.equal(req.json.nested.project,'vpm-project');assert.equal(req.multipart[0].body,'project=vpm-project');assert.equal(req.multipart[1].body,buffer);assert.equal(req.multipart[2].body,stream);assert.equal(req.headers['Content-Type'],'application/json');stream.destroy();
   assert.throws(()=>util.decorateRequest({uri:'https://example.test/{{projectId}}'},undefined),e=>e instanceof projectLib.MissingProjectIdError);
   assert.equal(projectCalls,7);
+  // Pagination tokens and encoded object names are opaque to the project substitution.
+  const listing = {
+    uri:'https://example.invalid/b/bucket/o/users%2F42%2Fpage%201.png',
+    qs:{prefix:'users/42/', pageToken:'a+b/==', userProject:'{{projectId}}', autoPaginate:true},
+  };
+  const uri = listing.uri;
+  util.decorateRequest(listing, 'billing');
+  assert.equal(listing.uri, uri);
+  assert.deepEqual(listing.qs, {prefix:'users/42/', pageToken:'a+b/==', userProject:'billing'});
+  assert.equal(projectCalls,9);
   console.log(`Storage 8.4.0: ${wrappedCalls} promise/callback wrapper calls, metadata/exists/errors and ${projectCalls} project substitutions through the actual request decorator passed.`);
  }finally{
   promiseLib.promisify=original;entries.forEach((entry,i)=>require.cache[entry].exports=previous[i]);
