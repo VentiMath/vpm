@@ -1,14 +1,18 @@
 {
   "upstream": {
     "name": "is-unsafe",
-    "version": "2.0.2",
+    "version": "2.0.3",
     "repository": "https://github.com/NaturalIntelligence/is-unsafe",
-    "commit": "fcc5f3010c1c8e04dbe8baa1f47fee4f2078625f",
+    "commit": "ed7a8d05b52cdc7e622354de28eb019229cef4b7",
     "license": "MIT",
-    "npmIntegrity": "sha512-HgbIHPBH0KHHCcjLfGsCvhtPTVxjaAZlXjwdz7/GQC40SjSe4sfQsar8J5VFo8JOSbarkpV0OLG95bbaNd9aAQ=="
+    "npmIntegrity": "sha512-ZBllczCCO267vgdFb6Tq3pv+LhHaCiGMdr+ZsuL+OopruAg7S+3ZDs1vD0RPC0uSrkjzbraxaGjtX1YBxjPeFQ=="
   },
-  "reviewed": "2026-10-30",
+  "reviewed": "2027-01-01",
   "retainedEvidence": "../../scripts/xml-helpers-conformance/upstream",
-  "implementation": "Rewritten matching engine retaining upstream contextual patterns and metadata",
+  "implementation": {
+    "kind": "independent",
+    "scope": "Single-pass character-reference matching for markup contexts and diagnostics used by the XML parser.",
+    "origin": "Rewritten matching engine retaining upstream contextual patterns and metadata"
+  },
   "packaging": "Literal context imports support browser bundlers; verified through vfast-xml-parser"
 }

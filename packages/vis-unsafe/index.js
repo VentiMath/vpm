@@ -10,6 +10,9 @@ function expose(rules, label) {
     get pattern() { return new RegExp(rule.pattern.source, rule.pattern.flags); },
   }));
   Object.defineProperty(list, 'label', {value: label, enumerable: true});
+  if (['HTML', 'XML', 'SVG'].includes(label)) {
+    Object.defineProperty(list, 'decodeEntities', {value:true, enumerable:true});
+  }
   // The parser uses HTML and XML. Group their alternatives by exact flags,
   // scanning the input once per group for the boolean API. Diagnostic APIs
   // retain individual rules and their order. Backreferences cannot be joined.
@@ -68,14 +71,29 @@ function result(rule, label, builtin) {
   return {context: label, id: rule.id, description: rule.description,
     pattern: builtin ? new RegExp(rule.pattern.source, rule.pattern.flags) : rule.pattern};
 }
-function match(value, list, mode, results) {
+// Decode one layer only. The original text remains a candidate for each
+// rule, and a rule matching both representations contributes a single result.
+const entities = /&(?:#(?:[xX][\da-fA-F]+|\d+);?|(?:colon|Tab|NewLine);)/g;
+function character(token) {
+  if (token === '&colon;') return ':';
+  if (token === '&Tab;') return '\t';
+  if (token === '&NewLine;') return '\n';
+  const hex = token[2] === 'x' || token[2] === 'X';
+  const point = Number.parseInt(token.slice(hex ? 3 : 2), hex ? 16 : 10);
+  return point <= 0x10ffff ? String.fromCodePoint(point) : token;
+}
+function match(value, list, mode, results, decoded) {
+  const alternate = decoded !== undefined && decoded !== value;
   const builtin = builtins.get(list), rules = builtin ? builtin.rules : list;
   if (mode === 0 && builtin?.scans) {
-    for (const pattern of builtin.scans) if (pattern.test(value)) return true;
+    for (const pattern of builtin.scans) if (pattern.test(value) || (alternate && pattern.test(decoded))) return true;
     return false;
   }
   for (const rule of rules) {
-    if (builtin ? rule.pattern.test(value) : test(rule.pattern, value)) {
+    const hit = builtin
+      ? rule.pattern.test(value) || (alternate && rule.pattern.test(decoded))
+      : test(rule.pattern, value) || (alternate && test(rule.pattern, decoded));
+    if (hit) {
       if (mode === 0) return true;
       const found = result(rule, list.label ?? 'CUSTOM', !!builtin);
       if (mode === 1) return found;
@@ -92,9 +110,12 @@ function check(value, context, mode) {
     const item = found ? {context: 'CUSTOM', id: 'custom-regex', description: 'Matched caller-supplied pattern', pattern: context} : null;
     return mode === 1 ? item : item ? [item] : [];
   }
-  if (kind === 1) { const found = match(value, context, mode, results); return mode === 2 ? results : found; }
-  for (const list of context) {
-    const found = match(value, list, mode, results);
+  let decoded;
+  const encoded = value.includes('&');
+  for (const list of kind === 1 ? [context] : context) {
+    const decode = encoded && Object.hasOwn(list, 'decodeEntities') && list.decodeEntities === true;
+    if (decode) decoded ??= value.replace(entities, character);
+    const found = match(value, list, mode, results, decode ? decoded : undefined);
     if (mode !== 2 && found) return found;
   }
   return mode === 0 ? false : mode === 1 ? null : results;

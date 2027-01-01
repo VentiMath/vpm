@@ -33,3 +33,35 @@ test('ordering, duplicates and built-in sources match all result APIs',()=>{
  assert.equal(v.default,v.isUnsafe);
 });
 test('retained XML helper suites',async()=>{await require('../../../scripts/xml-helpers-conformance/run.cjs')();});
+
+test('2.0.3 reference handling keeps raw matches and preserves rule order', async()=>{
+  const control=await import('../../../scripts/xml-helpers-conformance/node_modules/is-unsafe-current/src/index.js');
+  const rules=Object.assign(['A','B',':','\n','\t','😀','&'].map(id=>({
+    id,description:'literal',pattern:new RegExp(id),
+  })),{decodeEntities:true});
+  const ids=(lib,value,list)=>lib.allUnsafe(value,list).map(match=>match.id);
+  for(const value of ['B&#65;', 'A&#65;', '&#65', '&#x41;', '&#X41', '&colon;', '&Tab;', '&NewLine;',
+    '&#0000065;', '&#128512;', '&#38;#65;', '&#x110000;', 'no match']) {
+    const expected=ids(control,value,rules);
+    assert.deepEqual(ids(v,value,rules),expected);
+    assert.equal(v.whyUnsafe(value,rules)?.id,expected[0]);
+    assert.equal(v.isUnsafe(value,rules),expected.length>0);
+  }
+  assert.deepEqual(ids(v,'B&#65;',rules),['A','B','&']);
+  assert.deepEqual(ids(v,'&#65;',rules.slice()),['&']);
+  assert.equal(v.isUnsafe('&#65;',/A/),false);
+  assert.deepEqual(ids(v,'&#65;',[rules.slice(),rules]),['&','A','&']);
+});
+
+test('markup contexts opt in, all other builtins remain raw', async()=>{
+  const ref=await import('../../../scripts/xml-helpers-conformance/node_modules/is-unsafe-current/src/index.js');
+  for (const [name,list] of Object.entries(v.VALID_CONTEXTS)) {
+    const original=ref.VALID_CONTEXTS[name];
+    assert.equal(list.decodeEntities, original.decodeEntities);
+    for(const value of ['Part &#65;','&#60;!-- comment --&#62;', 'a&colon;b','plain &amp; text']) {
+      const matches=ref.allUnsafe(value,original).map(x=>x.id);
+      assert.deepEqual(v.allUnsafe(value,list).map(x=>x.id),matches);
+      assert.equal(v.isUnsafe(value,list),matches.length>0);
+    }
+  }
+});

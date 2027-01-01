@@ -1,7 +1,7 @@
 # vis-unsafe
 
 Repeatable string checks against contextual pattern lists. The compatibility
-baseline is **is-unsafe 2.0.2**, checked October 30, 2026. Zero runtime dependencies;
+baseline is **is-unsafe 2.0.3**, checked January 1, 2027. Zero runtime dependencies;
 CommonJS and ESM, tested on Node 24 and Bun.
 
 ```js
@@ -15,6 +15,11 @@ ESM supports a default predicate and named exports:
 `import isUnsafe, { HTML, XML } from 'vis-unsafe'`.
 
 ## API
+
+HTML, XML and SVG lists check both the original input and one decoded layer
+of decimal, hexadecimal, `&colon;`, `&Tab;` and `&NewLine;` references.
+A custom list can set `decodeEntities: true`. A match in both representations
+appears once per rule. The first diagnostic still follows rule order.
 
 - `isUnsafe(value, context)` returns a boolean.
 - `whyUnsafe(value, context)` returns the first match or `null`.
@@ -66,12 +71,12 @@ frozen patterns and malformed contexts, and compare optimized HTML/XML scanning
 against individual upstream rules on 20,000 seeded cases.
 
 The [shared conformance fixture](../../scripts/xml-helpers-conformance) exercises
-actual fast-xml-parser **5.11.2** entity handling and the combined XML stack through
+fast-xml-parser **5.11.2**, **5.12.0** and **5.12.2** entity handling and the combined XML stack through
 Storage **8.4.0** multipart uploads. Ordinary Storage responses in this fixture do
 not contain input entities and therefore do not call the predicate. Dedicated
 DTD cases verify that entity checks execute and preserve blocked/allowed results.
 
-[Paired benchmarks](bench/results/README.md) retain raw samples, controls and
+[Isolated benchmarks](bench/isolated/README.md) retain raw samples, controls and
 regressions. They measure utility calls, not production application throughput.
 
 MIT; [LICENSE](LICENSE) retains upstream attribution and

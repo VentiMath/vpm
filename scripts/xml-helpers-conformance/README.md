@@ -65,3 +65,21 @@ Known upstream caller limits are asserted: the pinned parser's independent
 `sanitizeName: false` bypasses name checks. The separate
 [vfast-xml-parser](../../packages/vfast-xml-parser) replacement now corrects the
 validator's supplementary-name limitation. No application dependencies are automatically migrated.
+
+The original 2.0.2 controls retain all 294 cases. The exact 2.0.3
+`is-unsafe-current` fixture exercises character references in the package
+tests and supplies the new timing baseline. Rule tables are unchanged.
+
+## Functions installs
+
+Set `VPM_STORAGE_HOST` to a Functions directory with Storage 8.4.0 and
+parser/builder 5.12.0/1.3.1 or 5.12.2/1.3.4. Run `node callers.cjs`
+and `bun callers.cjs`. The fixture compares the ESM parser sources against
+the installed originals and substitutes that parser into the multipart test.
+
+For a combined install, set `VPM_XML_PACKED` to a second Functions directory
+with the same parser and builder and four local archive overrides for
+`xml-naming`, `is-unsafe`, `@nodable/entities` and `path-expression-matcher`.
+The test checks the installed package names and versions before using their
+implementations. The ordinary CommonJS parser bundles its own code, so a
+successful Functions suite alone cannot establish that the four helpers ran.

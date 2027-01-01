@@ -23,7 +23,7 @@ export interface Rule {
  * whyUnsafe('danger', MY_RULES); // → { context: 'MY_CONTEXT', ... }
  * ```
  */
-export type PatternList = ReadonlyArray<Rule> & { readonly label?: string };
+export type PatternList = ReadonlyArray<Rule> & { readonly label?: string; readonly decodeEntities?: boolean };
 
 /**
  * Valid context argument:
