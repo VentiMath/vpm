@@ -1,7 +1,7 @@
 # vtailwindcss-typography
 
 Prose utilities for VentiMath's Help Center guides and documentation.
-This independent plugin targets the typography used with Tailwind CSS 4.1.4
+This independent plugin targets the typography used with Tailwind CSS 4.3.5
 and the behavior of `@tailwindcss/typography` 0.5.20.
 
 In the application stylesheet, keep the existing theme, utilities, dark
@@ -22,7 +22,8 @@ with this one.
 
 - `prose` sets a 65ch reading measure. The Help Center uses Tailwind's
   `max-w-none` to remove that limit. The site's 13px root prose override
-  still applies.
+  still applies. A documentation layout can instead set `max-w-6xl` on the
+  same element to use the theme’s 72rem container.
 - `prose-sm` adjusts heading, text, list, media, code and table metrics.
   `prose-invert` switches the color roles. Tailwind handles the site's
   class-based `dark:` variant.

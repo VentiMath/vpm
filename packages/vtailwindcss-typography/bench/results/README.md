@@ -23,25 +23,25 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-21T04:22:59.367Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T05:00:14.935Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Help Center prose build | 14121401 | 8365526 | -40.7% | -44.3% | -32.1% | 9.7% | lower time in every pair, beyond control spread |
-| All site prose classes | 13126677 | 8532047 | -34.9% | -40.4% | -27% | 57.5% | unestablished at this precision |
+| Help Center prose build | 13877469 | 13588938 | -1.1% | -1.1% | 4.1% | 60.4% | unestablished at this precision |
+| All site prose classes | 27184886 | 13201865 | -41.3% | -31% | -44.1% | 72.6% | unestablished at this precision |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-21T04:23:23.476Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T05:00:59.715Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Help Center prose build | 9629063 | 6759104 | -33.6% | -22.9% | -34.7% | 13.6% | unestablished at this precision |
-| All site prose classes | 9396713 | 6424881 | -33.1% | -31.5% | -33.1% | 5.8% | lower time in every pair, beyond control spread |
+| Help Center prose build | 15104896 | 8468729 | -44.3% | -50.2% | -29.9% | 42.1% | unestablished at this precision |
+| All site prose classes | 10415208 | 12340479 | -6.9% | -6.9% | 95.1% | 61% | unestablished at this precision |
 
 ## Reproduce
 

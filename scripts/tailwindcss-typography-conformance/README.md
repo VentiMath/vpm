@@ -1,11 +1,11 @@
 # VentiMath typography checks
 
-The controls run Tailwind CSS 4.1.4 with `@tailwindcss/typography` 0.5.16
+The controls run Tailwind CSS 4.3.5 with `@tailwindcss/typography` 0.5.16
 (the application pin) or 0.5.20 (the compatibility target). The VPM
 plugin uses the same Tailwind host. Only this test directory installs
 the two upstream plugins.
 
-From the repository root, use Node 24, Bun 1.4.4 and Chrome. Set `CHROME_BIN`
+From the repository root, use Node 24, Bun 1.5.0 and Chrome. Set `CHROME_BIN`
 when Chrome is outside its standard location.
 
 ```sh
@@ -30,15 +30,16 @@ absolute path to the site with dependencies installed when running
 Tailwind plugins into the isolated consumer and changes only the plugin
 specifier in memory. It does not write to the application.
 
-At app revision `70f97bab` the scanner found 28,015 candidates. The output
-sizes before minification were 171,745 bytes for 0.5.16, 171,829 bytes
-for 0.5.20 and 162,021 bytes for VPM. The site's 13px override and the
+The application trial used revision `d4a643fe` with the legacy aspect-ratio
+plugin removed and the editor styles expressed as plain CSS. The scanner
+found 30,737 candidates. Output before minification measured 171,801 bytes
+for 0.5.16, 171,885 bytes for 0.5.20 and 161,858 bytes for VPM. The site's 13px override and the
 Help Center's `max-w-none` still apply.
 
-Both the public fixture and the site stylesheet run 16 synthetic scenes
-covering the guide wrapper, regular, compact and nested documentation,
+Both the public fixture and the site stylesheet run 20 synthetic scenes
+covering the guide wrapper, the 72rem flex column, regular, compact and nested documentation,
 light and dark themes, wide LTR and narrow RTL layouts. Each set checks
-1,064 elements, including their geometry, pseudo-elements and excluded
+1,328 elements, including their geometry, pseudo-elements and excluded
 widgets. Computed styles and full-page Chrome screenshots matched 0.5.20.
 The only observed computed difference from 0.5.16 was the restored keyboard
 shadow. That version emits `NaN` shadow components with the site's colors
@@ -51,6 +52,11 @@ The [benchmark](../../packages/vtailwindcss-typography/bench/results/README.md)
 times registration, compilation and CSS generation using the same in-memory
 theme, preflight and utility sheets. The baseline is 0.5.16. Module loading,
 filesystem reads, the scanner and Vite are outside the measurement.
+
+The current Tailwind 4.3.5 runs have large differences between identical
+controls. Neither workload establishes a speed improvement on Node or Bun.
+
+### Historical Tailwind 4.1.4 controls
 
 The original Node all-class and Bun guide results overlap control noise.
 We preserved those runs and repeated both suites starting with VPM

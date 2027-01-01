@@ -8,6 +8,9 @@ const fields = [
   "prose-sm",
   "dark:prose-invert",
   "max-w-none",
+  "max-w-6xl",
+  "flex",
+  "flex-col",
   "not-prose",
 ];
 const css =

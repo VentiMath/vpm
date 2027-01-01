@@ -16,6 +16,7 @@ async function build() {
     assert.match(full, /\.prose-sm\b/);
     assert.ok(full.includes(".dark\\:prose-invert"));
     assert.match(full, /\.max-w-none\b/);
+    assert.match(full, /\.max-w-6xl\b/);
     assert.match(full, /--tw-prose-invert-pre-bg:/);
     assert.doesNotMatch(full, /undefined|Infinity/);
     if (line !== "@tailwindcss/typography") {

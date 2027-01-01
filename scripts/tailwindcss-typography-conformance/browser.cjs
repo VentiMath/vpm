@@ -35,7 +35,13 @@ async function view(page, css, { dark, dir, mode }) {
           "</section>"
         : article;
   const extra =
-    mode === "guide" ? "max-w-none" : mode === "compact" ? "prose-sm" : "";
+    mode === "guide"
+      ? "max-w-none"
+      : mode === "compact"
+        ? "prose-sm"
+        : mode === "wide"
+          ? "flex flex-col max-w-6xl"
+          : "";
   await page.setContent(`<!doctype html><html class="${dark ? "dark" : ""}" dir="${dir}">
     <style>${css}</style><style>body{background:${dark ? "#202024" : "#fff"}}main{padding:12px}</style>
     <main><div class="prose dark:prose-invert ${extra}">${content}</div></main></html>`);
@@ -85,7 +91,7 @@ async function check(sheets, app = false) {
   const differences = new Set();
   try {
     const page = await browser.newPage({ offline: true });
-    for (const mode of ["guide", "docs", "compact", "nested"]) {
+    for (const mode of ["guide", "docs", "compact", "nested", "wide"]) {
       for (const dark of [false, true])
         for (const dir of ["ltr", "rtl"]) {
           const config = { mode, dark, dir };
@@ -121,6 +127,13 @@ async function check(sheets, app = false) {
           }
           if (mode === "guide") assert.equal(ours[0].maxWidth, "none");
           else assert.notEqual(ours[0].maxWidth, "none");
+          if (mode === "wide") {
+            const rem = await page.evaluate(() =>
+              parseFloat(getComputedStyle(document.documentElement).fontSize),
+            );
+            assert.equal(ours[0].maxWidth, 72 * rem + "px");
+            assert.equal(ours[0].display, "flex");
+          }
           if (app) assert.equal(ours[0].fontSize, "13px");
           assert.notEqual(
             ours.find((row) => row.tag.startsWith("kbd")).boxShadow,
