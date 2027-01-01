@@ -2823,6 +2823,10 @@ claim is made.
 
 ## vduplexify
 
+The Storage 8.4.0 File.save check sends a sliced binary page through a
+non-resumable multipart upload to a loopback server. It checks the bytes,
+content type, CRC32C response and a rejected upload with retry disabled. See the [vduplexify measurements](packages/vduplexify/bench/isolated/README.md).
+
 Targets duplexify **4.1.3**. Native Node 24/Bun streams replace all four runtime
 dependencies: readable-stream, inherits, end-of-stream and stream-shift. The
 adapter retains independent attachment, replacement, nested corking, drain

@@ -2677,6 +2677,8 @@ jobs:
           node scripts/duplexify-conformance/run.cjs
           node scripts/duplexify-conformance/run.cjs --upstream
           node scripts/duplexify-conformance/callers.cjs --upstream
+          node scripts/duplexify-conformance/writeup.cjs
+          node scripts/duplexify-conformance/writeup.cjs --upstream
           node scripts/teeny-conformance/run.cjs
           node scripts/teeny-conformance/run.cjs --upstream
           node scripts/teeny-conformance/callers.cjs --upstream
@@ -4763,6 +4765,8 @@ jobs:
           bun scripts/duplexify-conformance/run.cjs
           bun scripts/duplexify-conformance/run.cjs --upstream
           bun scripts/duplexify-conformance/callers.cjs --upstream
+          bun scripts/duplexify-conformance/writeup.cjs
+          bun scripts/duplexify-conformance/writeup.cjs --upstream
           bun scripts/teeny-conformance/run.cjs
           bun scripts/teeny-conformance/run.cjs --upstream
           bun scripts/teeny-conformance/callers.cjs --upstream

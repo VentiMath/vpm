@@ -98,3 +98,12 @@ node scripts/duplexify-conformance/callers.cjs
 ```
 
 See [PROVENANCE.json](PROVENANCE.json) and [LICENSE](LICENSE).
+
+## Application checks
+
+The Storage 8.4.0 File.save check sends a sliced binary page through a
+non-resumable multipart upload to a loopback server. It checks the bytes,
+content type, CRC32C response and a rejected upload with retry disabled.
+
+[Isolated Node and Bun measurements](bench/isolated/README.md) include controls,
+process order and source hashes. These cases use local inputs.
