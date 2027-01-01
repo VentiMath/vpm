@@ -3418,10 +3418,12 @@ identities and nine rejections on each runtime. The certificate lookup is
 local and the revoked and disabled account checks use synthetic records.
 
 In [isolated measurements](packages/vjsonwebtoken/bench/firebase-results/README.md)
-with a cached public key, Admin ID token verification took 39.6% less time on
-Node 24.22.1 and 25.4% less on Bun 1.5.0. Rejecting expired tokens took 24.2%
-and 26.7% less time respectively. The Bun two-identity comparison fell inside
-the control variation. These timings exclude networking and application work.
+with a cached public key, Admin ID token verification took 37.1% less time on
+Node 24.22.1 and 23.3% less on Bun 1.5.0. Rejecting expired tokens took 24.2%
+and 22.1% less time respectively. The Node two-identity comparison was
+inconclusive. These timings exclude networking and application work.
+The [published package trial](docs/ADOPTION.md#jwt-stack-trial) checks the
+actual Firebase and Google call paths with both package managers.
 
 The [earlier three-way measurements](packages/vjsonwebtoken/bench/results/README.md)
 predate the new JWT implementation.
@@ -3462,7 +3464,9 @@ A reentrant payload serializer now runs once, even if it calls `.sign()`.
 Cancellation during serialization discards the result. The current parser
 detaches cached header keys from incoming tokens and checks large payloads in
 bounded blocks. [Isolated measurements](packages/vjws/bench/isolated/README.md)
-cover signing, verification, decoding and large payloads. The
+cover signing, verification, decoding and large payloads. With a 64 KiB
+payload, HS256 verification took 25.3% longer on Bun with canonical
+validation enabled. The Node comparison was inconclusive. The
 [previous stream comparison](packages/vjws/bench/results/followup/README.md)
 covers the earlier implementation.
 

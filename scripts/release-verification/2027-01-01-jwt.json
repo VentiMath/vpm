@@ -1,0 +1,44 @@
+{
+  "checkedOn": "2027-01-01",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.5.0",
+    "TypeScript 7"
+  ],
+  "appCommit": "5570ebcb6e1e522cdaecb845ffbf1ea5d7f5b7e5",
+  "verification": [
+    "All seven public files matched the staged files and GitHub digests. Fresh and frozen npm and Bun installs verified each archive against its manifest through the actual host imports. Offline Firebase Admin 14.5.0, JWTAccess, Google Auth Library 11.3.2 bundled signing and standalone gtoken 8.0.0 passed on both runtimes.",
+    "In a disposable app checkout the two overrides reduced Bun lock entries from 683 to 677 for the site (lockfile resolution only) and from 326 to 320 for Functions. The frozen Functions install passed type checking, build and all 209 test files. The unchanged control also passed all 209.",
+    "A separate npm production install with development dependencies omitted resolved Firebase Admin 14.7.0 and Google Auth Library 11.4.1. It used the bundled Google signer without standalone gtoken. The installed graph and offline host calls passed. No live credentials or deployment were used."
+  ],
+  "releases": [
+    {
+      "tag": "vjsonwebtoken-9.0.3",
+      "sourceCommit": "a2e124e79a6411a371eaf9f52f05982f07b3a83a",
+      "package": "vjsonwebtoken",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vjsonwebtoken-9.0.3/vjsonwebtoken-9.0.3.tgz",
+      "archiveSha256": "23c4dd6d0f76350fa49cc87728d24bfe1506a80f97afa0723f7be5158e7a8aea",
+      "archives": 4,
+      "assets": 7,
+      "checksumsSha256": "636f5e9092a6e8b1bfb1f6fd5b9ffd410804fd0b7140c09e89de3e03821b03b6",
+      "helpers": [
+        {
+          "package": "vjws",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsonwebtoken-9.0.3/vjws-4.0.1.tgz",
+          "archiveSha256": "f6a286c14be584eec906dfaf591f09fca03e8ec028c3c268aa363511c15664d9"
+        },
+        {
+          "package": "vjwa",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsonwebtoken-9.0.3/vjwa-2.0.1.tgz",
+          "archiveSha256": "ec7e93a3eda26aa54a94f256f53c53e2c6971b81f9f889e2ad61eac7097d099f"
+        },
+        {
+          "package": "vms",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsonwebtoken-9.0.3/vms-2.1.3.tgz",
+          "archiveSha256": "42667ae270872a17edfc4f41bca807406146c59696095cb93d8753721f653a32"
+        }
+      ]
+    }
+  ]
+}

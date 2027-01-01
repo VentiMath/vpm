@@ -23,29 +23,29 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2027-01-01T10:59:42.392Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T11:07:39.381Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Decode a Google token | 2352 | 1519 | -35.7% | -35.7% | -36.2% | 11.4% | lower time in every pair, beyond control spread |
-| RS256 verify public key | 21992 | 20238 | -7.3% | -13.7% | 15% | 18.6% | unestablished at this precision |
-| RS256 sign service claims | 653669 | 608139 | -8.4% | -8.4% | -13% | 397.2% | unestablished at this precision |
-| HS256 verify 64 KiB | 53856 | 66327 | 24.2% | 21.8% | 24.8% | 7.9% | higher time in every pair, beyond control spread |
+| Decode a Google token | 2056 | 1471 | -28.5% | -15.3% | -28.5% | 6% | unestablished at this precision |
+| RS256 verify public key | 18980 | 19445 | 2.4% | 1.3% | 4.5% | 0.7% | unestablished at this precision |
+| RS256 sign service claims | 609995 | 596031 | -3.1% | -3.6% | -2.9% | 4.2% | unestablished at this precision |
+| HS256 verify 64 KiB | 55766 | 64499 | 13.3% | 14.7% | 4.8% | 0.7% | unestablished at this precision |
 
 ## Bun 1.5.0
 
-Recorded 2027-01-01T11:00:00.812Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T11:07:56.272Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Decode a Google token | 1383 | 829 | -42.3% | -42.3% | -28.3% | 13.5% | unestablished at this precision |
-| RS256 verify public key | 14835 | 13816 | -7.3% | -4.1% | -11% | 3.1% | unestablished at this precision |
-| RS256 sign service claims | 529726 | 529922 | 1.1% | 1.1% | 33.8% | 31.9% | unestablished at this precision |
-| HS256 verify 64 KiB | 50885 | 65265 | 28.2% | 26.6% | 75.5% | 26.5% | unestablished at this precision |
+| Decode a Google token | 1316 | 824 | -39.8% | -36.9% | -43.7% | 15% | lower time in every pair, beyond control spread |
+| RS256 verify public key | 14003 | 13464 | -2.6% | -3.5% | 10.2% | 29.9% | unestablished at this precision |
+| RS256 sign service claims | 511747 | 510845 | 0% | -0.2% | 2.8% | 22.3% | unestablished at this precision |
+| HS256 verify 64 KiB | 48653 | 60267 | 25.3% | 23% | 28.9% | 6% | higher time in every pair, beyond control spread |
 
 ## Reproduce
 

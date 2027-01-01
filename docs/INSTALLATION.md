@@ -1,5 +1,23 @@
 # Installing VPM packages
 
+## JWT stack
+
+The [JWT release](https://github.com/VentiMath/vpm/releases/tag/vjsonwebtoken-9.0.3)
+provides vjsonwebtoken 9.0.3, vjws 4.0.1, vjwa 2.0.1 and vms 2.1.3 for Node 24+
+and Bun 1.5.0. Merge the two overrides from
+[consumer-package.json](https://github.com/VentiMath/vpm/releases/download/vjsonwebtoken-9.0.3/consumer-package.json)
+into each independently installed application that uses these callers. Preserve
+the other overrides and direct dependencies. Regenerate that application's lock
+and verify a frozen install.
+
+Firebase Admin imports `jsonwebtoken`. Google Auth Library and standalone
+gtoken import `jws` directly. The archives pin their internal VPM dependencies,
+so leave other consumers of `ms` and `jwa` alone. Keep `@types/jsonwebtoken`
+where upstream jwks-rsa still needs it. Review the
+[verification differences](../packages/vjsonwebtoken) before applying these
+overrides to additional callers. See the [consumer trial](ADOPTION.md#jwt-stack-trial)
+and [published checksums](../scripts/release-verification/2027-01-01-jwt.json).
+
 ## Vite 8 build group
 
 The [release](https://github.com/VentiMath/vpm/releases/tag/vpostcss-8.5.35)

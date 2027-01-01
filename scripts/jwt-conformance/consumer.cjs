@@ -45,7 +45,13 @@ async function google() {
   const bearer = access.getRequestHeaders(audience).get('authorization');
   assert.equal(inspect(bearer.slice('Bearer '.length)).aud, audience);
 
-  const {GoogleToken} = installed('gtoken');
+  // Auth 11 ships its own signer. Older Firestore clients additionally
+  // resolve standalone gtoken, so test both when checking a mixed graph.
+  const auth = createRequire(installed.resolve('google-auth-library'));
+  await exerciseToken(auth('./gtoken/googleToken').GoogleToken);
+  if (!process.argv.includes('--bundled-only')) await exerciseToken(installed('gtoken').GoogleToken);
+}
+async function exerciseToken(GoogleToken) {
   let requests = 0;
   const client = new GoogleToken({iss:email, key, scope:'fixture', transporter:{
     async request({data}) {

@@ -6,7 +6,7 @@ const {createHash} = require('node:crypto');
 const {createRequire} = require('node:module');
 const config = require('./release.cjs');
 
-function graph(dir, manifest) {
+function graph(dir, manifest, {bundledOnly = false} = {}) {
   const load = createRequire(path.resolve(dir, 'package.json'));
   const visited = new Set();
   const digest = file => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
@@ -24,7 +24,11 @@ function graph(dir, manifest) {
     visited.add(file);
     for (const dep of Object.keys(item.dependencies)) visit(createRequire(file), dep, dep);
   }
-  for (const [host, spec] of [['firebase-admin/auth', 'jsonwebtoken'], ['google-auth-library', 'jws'], ['gtoken', 'jws']]) {
+  const google = createRequire(load.resolve('google-auth-library'));
+  visit(createRequire(google.resolve('./gtoken/jwsSign')), 'jws', 'vjws');
+  const hosts = [['firebase-admin/auth', 'jsonwebtoken'], ['google-auth-library', 'jws']];
+  if (!bundledOnly) hosts.push(['gtoken', 'jws']);
+  for (const [host, spec] of hosts) {
     visit(createRequire(load.resolve(host)), spec, config.overrides[spec]);
   }
   const names = [...visited].map(file => JSON.parse(fs.readFileSync(file)).name);

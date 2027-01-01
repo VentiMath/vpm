@@ -23,31 +23,31 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2027-01-01T09:04:36.242Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T11:08:18.689Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Decode complete ID token | 2387 | 1630 | -32.2% | -33.5% | -30.6% | 1.4% | lower time in every pair, beyond control spread |
-| RS256 verify with reused public PEM | 44302 | 23576 | -46.7% | -46.5% | -47.7% | 1.1% | lower time in every pair, beyond control spread |
-| Admin verifyIdToken with cached certificate | 48976 | 29063 | -39.6% | -46.4% | -39.6% | 0.3% | lower time in every pair, beyond control spread |
-| Admin verify caller and second identity | 95121 | 56574 | -40.4% | -40.1% | -41.2% | 3.4% | lower time in every pair, beyond control spread |
-| Admin reject expired token | 60975 | 46552 | -24.2% | -24.6% | -21.8% | 1.6% | lower time in every pair, beyond control spread |
+| Decode complete ID token | 2325 | 1725 | -26.5% | -26.8% | -24.8% | 3.5% | lower time in every pair, beyond control spread |
+| RS256 verify with reused public PEM | 42939 | 23721 | -44.7% | -41.3% | -44.7% | 9.4% | lower time in every pair, beyond control spread |
+| Admin verifyIdToken with cached certificate | 45781 | 28987 | -37.1% | -38.1% | -36.5% | 3.7% | lower time in every pair, beyond control spread |
+| Admin verify caller and second identity | 93409 | 55475 | -39.6% | -12.4% | -40.4% | 1.1% | unestablished at this precision |
+| Admin reject expired token | 59408 | 44843 | -24.2% | -16.8% | -24.2% | 0.6% | lower time in every pair, beyond control spread |
 
 ## Bun 1.5.0
 
-Recorded 2027-01-01T09:04:57.041Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T11:08:39.903Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Decode complete ID token | 1558 | 1003 | -35.7% | -35.4% | -35.7% | 6.4% | lower time in every pair, beyond control spread |
-| RS256 verify with reused public PEM | 20810 | 15403 | -25.4% | -24.7% | -25.7% | 2.6% | lower time in every pair, beyond control spread |
-| Admin verifyIdToken with cached certificate | 23862 | 17914 | -25.4% | -24.7% | -25.5% | 3.9% | lower time in every pair, beyond control spread |
-| Admin verify caller and second identity | 47641 | 35538 | -25.4% | -24.5% | -26.3% | 29.8% | unestablished at this precision |
-| Admin reject expired token | 27643 | 20205 | -26.7% | -27.4% | -26.1% | 2.7% | lower time in every pair, beyond control spread |
+| Decode complete ID token | 1570 | 974 | -37.9% | -38.8% | -37.2% | 0.9% | lower time in every pair, beyond control spread |
+| RS256 verify with reused public PEM | 20247 | 15375 | -24.3% | -24.8% | -23.6% | 2.9% | lower time in every pair, beyond control spread |
+| Admin verifyIdToken with cached certificate | 23320 | 17908 | -23.3% | -24.5% | -21.9% | 2.8% | lower time in every pair, beyond control spread |
+| Admin verify caller and second identity | 46217 | 36155 | -21.8% | -24.9% | -19.8% | 5.2% | lower time in every pair, beyond control spread |
+| Admin reject expired token | 26622 | 20746 | -22.1% | -20.6% | -22.1% | 2.4% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

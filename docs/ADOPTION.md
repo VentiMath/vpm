@@ -7,17 +7,34 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## JWT stack trial
+
+An isolated copy of VentiMath main at `5570ebcb` used the two
+[JWT overrides](INSTALLATION.md#jwt-stack). The site lock resolved from
+683 to 677 entries. That check covered dependency resolution only.
+Functions went from 326 to 320, passed a frozen install, type checking and
+build, and passed all 209 test files with and without the overrides.
+
+The Bun lock includes both standalone gtoken and Google's bundled signer.
+An npm production install resolved Firebase Admin 14.7.0 and Google Auth
+Library 11.4.1 with only the bundled signer. Both installations passed offline
+verification and signing checks. The [verification record](../scripts/release-verification/2027-01-01-jwt.json)
+includes public hashes. Adoption and deployment are still separate steps.
+
 ## Vite 8 build trial
+
+VentiMath main at `5570ebcb` has adopted all five public Vite overrides
+and converted the editor stylesheets from Sass to CSS.
 
 VentiMath main at `4e4f649e` uses the published Tailwind adapters and
 typography plugin. The following checks used the [public Vite group](INSTALLATION.md#vite-8-build-group)
 in an isolated copy of that revision. The results cover a trial before adoption.
 
 * [vpostcss](../scripts/postcss-conformance) handled CSS processing, URL
-  rewriting and source maps. The site can drop its stale PostCSS peer and
-  picocolors override at cutover. Functions still needs vpicocolors.
+  rewriting and source maps. The site dropped its stale PostCSS peer
+  and picocolors override. Functions still needs vpicocolors.
 * [vpicomatch, vfdir and vtinyglobby](../scripts/vite-files-conformance)
-  handled Vite file exclusions and development discovery. Remove the
+  handled Vite file exclusions and development discovery. The trial removed the
   editor Sass dependency first. Parcel watcher glob filters and custom
   string-valued Vite assetsInclude rules can request an unsupported
   picomatch method, `makeRe`.
