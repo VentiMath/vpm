@@ -6,6 +6,7 @@ const materialPeers={'vmui-material':'https://github.com/VentiMath/vpm/releases/
 const tiptap=require('./tiptap-marks-conformance/release.cjs');
 const starter=require('./tiptap-marks-conformance/starter-release.cjs');
 const configs={
+ 'vreact-swipeable':{names:['vreact-swipeable'],direct:['vreact-swipeable'],fixture:'swipeable',leaf:true,consumerCheck:true,host:{react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0'}},
  'vky':{names:['vky'],direct:['vky'],fixture:'ky',leaf:true,consumerCheck:true},
  'vreact-apexcharts':{names:['vreact-apexcharts','vprop-types','vreact-fast-compare'],direct:['vreact-apexcharts'],fixture:'react-apexcharts',consumerCheck:true,host:{react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0',apexcharts:'4.5.0'}},
  'vscheduler':{names:['vscheduler'],direct:[],fixture:'scheduler',overrides:{scheduler:'vscheduler'},host:{react:'19.3.1','react-dom':'19.3.1'}},
