@@ -4,7 +4,7 @@ const { execFileSync } = require("node:child_process");
 const fs = require("node:fs"),
   os = require("node:os"),
   path = require("node:path");
-const { compile, clean, root } = require("../platform-types.cjs");
+const { root } = require("../platform-types.cjs");
 const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "vpm-capacitor-pack-"));
 const packages = ["vcapacitor-core", "vcapacitor-app"];
 function run(cwd, bin, args, extra = {}) {
@@ -65,104 +65,25 @@ try {
     );
     const flags = ["--ignore-scripts", "--offline"];
     run(dir, tool, ["install", ...flags]);
+    const lock = path.join(dir, tool === "npm" ? "package-lock.json" : "bun.lock");
+    const fresh = fs.readFileSync(lock);
     fs.rmSync(path.join(dir, "node_modules"), { recursive: true, force: true });
     run(dir, tool, [
       ...(tool === "bun" ? ["install", "--frozen-lockfile"] : ["ci"]),
       ...flags,
     ]);
-    const pkg = path.join(dir, "node_modules/vcapacitor-core");
-    assert.equal(
-      require(path.join(pkg, "package.json")).dependencies,
-      undefined,
-    );
+    assert.deepEqual(fs.readFileSync(lock), fresh);
     const app = path.join(dir, "node_modules/vcapacitor-app");
+    const pkg = path.join(dir, "node_modules/vcapacitor-core");
     assert.equal(
       require(path.join(app, "package.json")).dependencies["vcapacitor-core"],
       require(path.join(pkg, "package.json")).version,
     );
-
-    const smoke = path.join(dir, "smoke.mjs");
-    fs.writeFileSync(
-      smoke,
-      `import {createRequire} from "node:module";
-     import {Capacitor,registerPlugin} from "vcapacitor-core";
-     import {App} from "vcapacitor-app";
-     const require=createRequire(import.meta.url);
-     const cjs=require("vcapacitor-core");
-     if (App!==require("vcapacitor-app").App || App!==Capacitor.Plugins.App) throw Error("split App plugin");
-     if (Capacitor!==cjs.Capacitor || registerPlugin("Push")!==cjs.registerPlugin("Push")) throw Error("split plugin registry");`,
+    require("./installed.cjs")(
+      fs.realpathSync(dir), tool,
+      (command, args, cwd, env) => run(cwd, command, args, env),
+      tool !== "npm",
     );
-    for (const runtime of ["node", "bun"]) {
-      run(dir, runtime, [smoke]);
-    }
-    for (const name of packages) {
-      const isApp = name === "vcapacitor-app";
-      const source = path.join(root, "packages", name);
-      const checks = path.join(__dirname, "..", name.slice(1) + "-conformance");
-      const installed = path.join(dir, "node_modules", name);
-      const env = {
-        [isApp ? "VCAP_APP_ENTRY" : "VCAP_ENTRY"]: path.join(
-          installed,
-          "index.cjs",
-        ),
-      };
-      for (const runtime of ["node", "bun"]) {
-        run(dir, runtime, [path.join(checks, "check.cjs")], env);
-        run(
-          dir,
-          runtime,
-          [
-            runtime === "bun" ? "test" : "--test",
-            path.join(
-              source,
-              "test",
-              isApp ? "app.test.cjs" : "bridge.test.cjs",
-            ),
-          ],
-          env,
-        );
-      }
-      const files = ["mts", "cts"].map((ext) => {
-        const file = path.join(dir, "consumer." + ext);
-        fs.copyFileSync(path.join(source, "test/types.ts"), file);
-        return file;
-      });
-      const options = {
-        strict: true,
-        noEmit: true,
-        target: "ES2022",
-        lib: ["ES2022"],
-        types: [],
-        skipLibCheck: false,
-      };
-      clean(
-        compile({
-          files,
-          compilerOptions: {
-            ...options,
-            module: "NodeNext",
-            moduleResolution: "NodeNext",
-          },
-        }),
-      );
-      clean(
-        compile({
-          files: [files[0]],
-          compilerOptions: {
-            ...options,
-            module: "ESNext",
-            moduleResolution: "Bundler",
-          },
-        }),
-      );
-      if (tool === "npm")
-        console.log(
-          run(dir, "node", [
-            path.join(checks, "browser.cjs"),
-            path.join(installed, "index.mjs"),
-          ]).trim(),
-        );
-    }
   }
   console.log(
     "Packed vcapacitor-core and vcapacitor-app passed fresh and frozen installs, shared CJS/ESM state, runtime comparisons and strict TypeScript consumers.",

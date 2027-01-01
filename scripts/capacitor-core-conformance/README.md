@@ -64,3 +64,8 @@ node scripts/render-bench-report.cjs packages/vcapacitor-core results compare.cj
 The [recordings](../../packages/vcapacitor-core/bench/results/README.md)
 compare JavaScript dispatch to core 9.2.0 in isolated workers. The simulated
 iOS host returns a constant token and retains a callback until removal.
+
+The clean and frozen lockfiles must match byte for byte. After reinstall,
+the App plugin and the host must resolve the same Core file before testing
+shared plugin identity in CommonJS and ES modules. This catches nested
+bridge copies even when a global registry makes the web calls look correct.
