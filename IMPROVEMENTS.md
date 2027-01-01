@@ -3192,6 +3192,13 @@ also refreshed with this implementation; application-wide gains are not claimed.
 
 ## vnode-fetch and vgaxios
 
+The client accepts form-encoded OAuth requests with charset parameters. It
+bounds pending retry decisions and redacts OAuth fields on the final error
+without changing the caller's form. [Regression cases](packages/vgaxios/test/callers.test.cjs)
+and a [Storage upload](scripts/firebase-admin-conformance/storage-upload.cjs)
+cover the Google client paths. [Isolated timings](packages/vgaxios/bench/isolated/README.md)
+exclude network latency.
+
 The Google HTTP client targets Gaxios 8.3.2. `vgaxios` uses native fetch by
 default and lazily selects `vnode-fetch` for Node agents, proxies, client
 certificates and `compress: false`. It has three direct VPM dependencies and

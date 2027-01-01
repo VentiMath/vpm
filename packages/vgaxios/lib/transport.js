@@ -41,14 +41,14 @@ function boundedBody(body, size, signal) {
   });
 }
 async function normalizeResponse(response, options) {
+  const bodyless = options.method === 'HEAD' || [204, 205, 304].includes(response.status);
+  if (response instanceof Response && !options.size && options.responseType !== 'stream' && !(bodyless && response.body)) return response;
   const headers = headersFrom(response.headers);
   const length = headers.get('content-length');
   if (options.method !== 'HEAD' && !headers.has('content-encoding') && options.size > 0 && length !== null && /^\d+$/.test(length) && Number(length) > options.size) {
     if (response.body?.cancel) await response.body.cancel(); else response.body?.destroy?.();
     throw transportError('Response body exceeds configured size limit', 'max-size');
   }
-  const bodyless = options.method === 'HEAD' || [204, 205, 304].includes(response.status);
-  if (response instanceof Response && !options.size && options.responseType !== 'stream' && !(bodyless && response.body)) return response;
   let body = bodyless ? null : toWeb(response.body);
   if (bodyless && response.body) {if (response.body.cancel) await response.body.cancel(); else response.body.destroy?.();}
   if (body && (options.size > 0 || options.responseType === 'stream')) body = boundedBody(body, options.size, options.signal);

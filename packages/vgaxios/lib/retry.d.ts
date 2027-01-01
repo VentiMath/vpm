@@ -1,8 +1,4 @@
-import { GaxiosError } from './common';
-export declare function getRetryConfig(err: GaxiosError): Promise<{
-    shouldRetry: boolean;
-    config?: undefined;
-} | {
-    shouldRetry: boolean;
-    config: import("./common").GaxiosOptions;
-}>;
+import type {GaxiosError, GaxiosOptions, RetryConfig} from './common';
+export declare function validateRetryConfig(policy: RetryConfig): void;
+export declare function getRetryConfig(error: GaxiosError, signal?: GaxiosOptions['signal']):
+  Promise<{shouldRetry:boolean; config:GaxiosOptions}>;

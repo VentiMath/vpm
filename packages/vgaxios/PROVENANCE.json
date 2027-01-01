@@ -1,6 +1,6 @@
 {
   "license": "Apache-2.0",
-  "checkedOn": "2026-10-29",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "gaxios",
     "version": "8.3.2",
@@ -31,5 +31,10 @@
     "Enforce redirect counts, cross-origin credential stripping, decompressed response limits and whole-attempt deadlines around native fetch.",
     "Keep the original caller signal separate from per-attempt timeout signals and redact copied errors only after final retry.",
     "Keep Node-readable data for default streamed responses; explicit custom fetch implementations retain their Web Stream data."
-  ]
+  ],
+  "implementation": {
+    "kind": "independent",
+    "scope": "Google Storage, OAuth and metadata HTTP requests with native fetch and VPM agent fallback, error snapshots, stream lifecycle and bounded retry policies."
+  },
+  "runtimeCodeSource": "VPM-authored runtime. API names, shared error conventions and compatible diagnostics follow the Google client contract. Original Google LLC notices and Apache-2.0 license retained."
 }

@@ -1,15 +1,8 @@
-import { GaxiosOptions } from './common';
-import { Gaxios } from './gaxios';
+import type {GaxiosOptions, GaxiosPromise} from './common';
+import {Gaxios} from './gaxios';
+
+export {Gaxios};
 export * from './common';
-export { Gaxios, GaxiosOptions };
 export * from './interceptor';
-/**
- * The default instance used when the `request` method is directly
- * invoked.
- */
 export declare const instance: Gaxios;
-/**
- * Make an HTTP request using the given options.
- * @param opts Options for the request
- */
-export declare function request<T = any>(opts: GaxiosOptions): Promise<import("./common").GaxiosResponse<T>>;
+export declare function request<T = any>(options: GaxiosOptions): GaxiosPromise<T>;

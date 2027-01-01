@@ -1,4 +1,1 @@
-export declare const pkg: {
-    name: string;
-    version: string;
-};
+export declare const pkg: Readonly<{name:'gaxios'; version:string}>;

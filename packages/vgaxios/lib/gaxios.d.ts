@@ -1,18 +1,20 @@
-type Agent = {destroy(): void};
-import type {URLLike as URL} from 'vnode-fetch';
-import { GaxiosOptions, GaxiosPromise, GaxiosResponse } from './common';
-import { GaxiosInterceptorManager } from './interceptor';
+import type {
+  FetchRequestInfo, GaxiosOptions, GaxiosOptionsPrepared, GaxiosPromise,
+  GaxiosResponse, Headers, HeadersInit
+} from './common';
+import type {GaxiosInterceptorManager} from './interceptor';
+
 export declare class Gaxios {
-    protected agentCache: Map<string, Agent>;
-    defaults: GaxiosOptions;
-    interceptors: {
-        request: GaxiosInterceptorManager<import('./common').GaxiosOptionsPrepared>;
-        response: GaxiosInterceptorManager<GaxiosResponse>;
-    };
-    constructor(defaults?: GaxiosOptions);
-    destroy(): void;
-    request<T = any>(opts?: GaxiosOptions): GaxiosPromise<T>;
-    fetch<T = any>(input: import('./common').FetchRequestInfo | GaxiosOptions, init?: GaxiosOptions): GaxiosPromise<T>;
-    static mergeHeaders(base?: import('./common').HeadersInit, ...append: (import('./common').HeadersInit | undefined)[]): import('./common').Headers;
-    protected _request<T = any>(opts: import('./common').GaxiosOptionsPrepared): GaxiosPromise<T>;
+  constructor(options?: GaxiosOptions);
+  defaults: GaxiosOptions;
+  protected agentCache: Map<string, {destroy(): void}>;
+  interceptors: {
+    request: GaxiosInterceptorManager<GaxiosOptionsPrepared>;
+    response: GaxiosInterceptorManager<GaxiosResponse>;
+  };
+  static mergeHeaders(base?: HeadersInit, ...layers: (HeadersInit | undefined)[]): Headers;
+  fetch<T = any>(input: FetchRequestInfo | GaxiosOptions, init?: GaxiosOptions): GaxiosPromise<T>;
+  request<T = any>(input?: GaxiosOptions): GaxiosPromise<T>;
+  protected _request<T = any>(request: GaxiosOptionsPrepared): GaxiosPromise<T>;
+  destroy(): void;
 }

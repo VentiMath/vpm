@@ -1,93 +1,116 @@
 'use strict';
-// Adapted from gaxios 8.3.2. Copyright Google LLC; Apache-2.0.
+
 const extend = require('vextend');
-const {headersFrom} = require('./transport');
 const {pkg} = require('./util');
-const GAXIOS_ERROR_SYMBOL = Symbol.for('gaxios-gaxios-error');
-function snapshotValue(value) {
-  if (value instanceof Headers) return headersFrom(value);
-  if (value instanceof URL) return new URL(value);
-  if (value instanceof URLSearchParams) return new URLSearchParams(value);
-  if (value instanceof FormData) {const result = new FormData(); for (const [key, entry] of value) result.append(key, entry); return result;}
-  if (Array.isArray(value)) return extend(true, [], value);
-  if (value && (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null)) return extend(true, {}, value);
-  return value;
-}
-function snapshotOptions(options = {}) {
-  const result = extend(true, {}, options);
-  // extend already copies arrays and plain objects; copy only the mutable Web values again.
-  for (const key of ['headers','url','data','body']) {
-    const value = options[key];
-    if (value !== undefined && (value instanceof Headers || value instanceof URL || value instanceof URLSearchParams || value instanceof FormData)) result[key] = snapshotValue(value);
+const {headersFrom} = require('./transport');
+const brand = Symbol.for('gaxios-gaxios-error');
+
+function copy(item) {
+  if (!item || typeof item !== 'object') return item;
+  if (item instanceof URL) return new URL(item.href);
+  if (item instanceof Headers) return headersFrom(item);
+  if (item instanceof URLSearchParams) return new URLSearchParams(item);
+  if (item instanceof FormData) {
+    const form = new FormData();
+    item.forEach((field, key) => form.append(key, field));
+    return form;
   }
+  if (Array.isArray(item)) return extend(true, [], item);
+  if (Object.getPrototypeOf(item) === Object.prototype || Object.getPrototypeOf(item) === null) return extend(true, {}, item);
+  return item;
+}
+
+function snapshotOptions(source = {}) {
+  const output = extend(true, {}, source);
+  for (const key of ['url','headers','params','data','body']) {
+    if (source[key] !== undefined && source[key] === output[key]) output[key] = copy(source[key]);
+  }
+  return output;
+}
+
+function responseSnapshot(source) {
+  // Never tee a response just to describe an error. The client already read data.
+  let result;
+  if (source instanceof Response) {
+    result = new Response(null, {headers:headersFrom(source.headers), status:source.status, statusText:source.statusText});
+    for (const key of ['type','url','bodyUsed','redirected']) {
+      Object.defineProperty(result, key, {configurable:true, value:source[key]});
+    }
+  } else result = {...copy(source), headers:copy(source.headers)};
+  result.config = snapshotOptions(source.config);
+  if (source.data instanceof ArrayBuffer) {
+    const text = new TextDecoder().decode(source.data);
+    try { result.data = JSON.parse(text); } catch { result.data = text; }
+  } else if (Object.hasOwn(source, 'data')) result.data = copy(source.data);
   return result;
 }
-function snapshotResponse(response) {
-  let copy;
-  if (response instanceof Response) {
-    copy = new Response(null, {status: response.status, statusText: response.statusText, headers: headersFrom(response.headers)});
-    for (const key of ['url','redirected','type','bodyUsed']) Object.defineProperty(copy, key, {value: response[key], configurable: true});
-  } else copy = extend(true, {}, response);
-  copy.config = snapshotOptions(response.config);
-  if (!(copy instanceof Response)) copy.headers = snapshotValue(response.headers);
-  if (Object.hasOwn(response, 'data')) copy.data = snapshotValue(response.data);
-  return copy;
-}
+
 class GaxiosError extends Error {
-  static [Symbol.hasInstance](instance) {
-    return !!instance && typeof instance === 'object' && instance[GAXIOS_ERROR_SYMBOL] === pkg.version || Function.prototype[Symbol.hasInstance].call(this, instance);
+  static [Symbol.hasInstance](value) {
+    return value?.[brand] === pkg.version || super[Symbol.hasInstance](value);
   }
-  constructor(message, config = {}, response, cause) {
+  constructor(message, config, response, cause) {
     super(message, {cause});
-    this[GAXIOS_ERROR_SYMBOL] = pkg.version;
+    this[brand] = pkg.version;
     this.config = snapshotOptions(config);
-    this.response = response ? snapshotResponse(response) : undefined;
-    if (this.response?.data instanceof ArrayBuffer) {
-      const text = new TextDecoder().decode(this.response.data);
-      try {this.response.data = JSON.parse(text);} catch {this.response.data = text;}
-    }
-    this.error = cause instanceof Error ? cause : undefined;
+    this.response = response ? responseSnapshot(response) : undefined;
     if (response) this.status = response.status;
-    if (cause instanceof DOMException) this.code = cause.name;
-    else if (cause && (typeof cause.code === 'string' || typeof cause.code === 'number')) this.code = cause.code;
-    else if (typeof cause?.cause?.code === 'string') this.code = cause.cause.code;
+    this.error = cause instanceof Error ? cause : undefined;
+    const code = cause instanceof DOMException ? cause.name : cause?.code ?? cause?.cause?.code;
+    if (typeof code === 'string' || typeof code === 'number') this.code = code;
   }
-  static extractAPIErrorFromResponse(response, fallback = 'The request failed') {
-    const data = response.data, error = data && typeof data === 'object' && Object.hasOwn(data, 'error') ? data.error : undefined;
-    let message = typeof data === 'string' ? data : fallback;
-    if (typeof error === 'string') return {message: error, code: response.status, status: response.statusText};
-    if (error && typeof error === 'object') {
-      if (typeof error.message === 'string') message = error.message;
-      const messages = Array.isArray(error.errors) ? error.errors.filter(e => e && typeof e.message === 'string').map(e => e.message) : [];
-      return {...snapshotValue(error), message: messages.join('\n') || message, code: typeof error.code === 'number' ? error.code : response.status, status: typeof error.status === 'string' ? error.status : response.statusText};
+  static extractAPIErrorFromResponse({data, status, statusText}, fallback = 'The request failed') {
+    const result = {message: typeof data === 'string' ? data : fallback, code:status, status:statusText};
+    const fault = data && Object.hasOwn(data, 'error') && data.error;
+    if (typeof fault === 'string') result.message = fault;
+    if (!fault || typeof fault !== 'object') return result;
+    if (typeof fault.message === 'string') result.message = fault.message;
+    if (typeof fault.status === 'string') result.status = fault.status;
+    if (typeof fault.code === 'number') result.code = fault.code;
+    if (Array.isArray(fault.errors)) {
+      const reasons = fault.errors.flatMap(row => typeof row?.message === 'string' ? [row.message] : []);
+      result.message = reasons.join('\n') || result.message;
     }
-    return {message, code: response.status, status: response.statusText};
+    return {...copy(fault), ...result};
   }
 }
-const REDACT = '<<REDACTED> - See `errorRedactor` option in `gaxios` for configuration>.';
-function defaultErrorRedactor(value) {
-  const sensitive = key => /^(?:authentication|authorization|proxy-authorization|cookie|set-cookie)$/i.test(key) || /secret/i.test(key);
-  function redactHeaders(headers) {
-    if (!headers) return;
-    if (typeof headers.forEach === 'function' && typeof headers.set === 'function') headers.forEach((_, key) => {if (sensitive(key)) headers.set(key, REDACT);});
-    else for (const key of Object.keys(headers)) if (sensitive(key)) headers[key] = REDACT;
+
+const marker = '<<REDACTED> - See `errorRedactor` option in `gaxios` for configuration>.';
+const credentials = /secret|^(?:(?:access_|refresh_|id_)?token|grant_type|assertion|password)$/i;
+const privateHeader = /secret|^(?:cookie|set-cookie|authentication|(?:proxy-)?authorization|x-goog-api-key)$/i;
+function mask(fields, pattern) {
+  if (!fields || typeof fields !== 'object') return;
+  if (fields instanceof Headers || fields instanceof FormData || fields instanceof URLSearchParams) {
+    for (const key of new Set(fields.keys())) if (pattern.test(key)) fields.set(key, marker);
+  } else if (Array.isArray(fields)) {
+    for (const pair of fields) if (Array.isArray(pair) && pattern.test(pair[0])) pair[1] = marker;
+  } else {
+    for (const key of Object.keys(fields)) if (pattern.test(key)) fields[key] = marker;
   }
-  function redactBody(owner, key) {
-    const body = owner[key];
-    if (typeof body === 'string') {if (/grant_type=|assertion=|secret/i.test(body)) owner[key] = REDACT;}
-    else if (body instanceof URLSearchParams || body instanceof FormData) {
-      for (const name of new Set(body.keys())) if (['grant_type','assertion'].includes(name) || /secret/i.test(name)) body.set(name, REDACT);
-    } else if (body && typeof body === 'object') for (const name of ['grant_type','assertion','client_secret']) if (Object.hasOwn(body, name)) body[name] = REDACT;
-  }
-  if (value.config) {
-    const config = value.config;
-    redactHeaders(config.headers); redactBody(config, 'data'); redactBody(config, 'body');
-    try {const url = new URL(config.url); for (const name of ['token','client_secret']) if (url.searchParams.has(name)) url.searchParams.set(name, REDACT); config.url = config.url instanceof URL ? url : url.toString();} catch {}
-  }
-  if (value.response) {defaultErrorRedactor({config: value.response.config}); redactHeaders(value.response.headers); redactBody(value.response, 'data');}
-  return value;
 }
-exports.GAXIOS_ERROR_SYMBOL = GAXIOS_ERROR_SYMBOL;
-exports.GaxiosError = GaxiosError;
-exports.defaultErrorRedactor = defaultErrorRedactor;
-exports.snapshotOptions = snapshotOptions;
+function scrub(owner, isResponse = false) {
+  if (!owner) return;
+  mask(owner.headers, privateHeader);
+  mask(owner.params, credentials);
+  for (const field of isResponse ? ['data'] : ['body','data']) {
+    const value = owner[field];
+    if (typeof value === 'string') {
+      if (/secret|(?:grant_type|assertion|access_token|refresh_token|id_token|password)["']?\s*[:=]/i.test(value)) owner[field] = marker;
+    } else mask(value, credentials);
+  }
+  if (!isResponse && owner.url) {
+    try {
+      const url = new URL(owner.url);
+      mask(url.searchParams, credentials);
+      owner.url = owner.url instanceof URL ? url : url.href;
+    } catch { /* An adapter may supply a relative path. */ }
+  }
+}
+function defaultErrorRedactor(error) {
+  scrub(error.config);
+  scrub(error.response?.config);
+  scrub(error.response, true);
+  return error;
+}
+
+module.exports = {GaxiosError, GAXIOS_ERROR_SYMBOL:brand, defaultErrorRedactor, snapshotOptions};

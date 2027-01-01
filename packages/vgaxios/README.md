@@ -43,7 +43,7 @@ VPM dependencies remain: `vextend`, `vnode-fetch` and `vhttps-proxy-agent`.
 Stream detection is inline and multipart boundaries use `crypto.randomUUID()`.
 Browser bundling is outside this server package's scope.
 
-The integration aliases cover Gaxios 7.1.3 and 8.3.2. The old 6.x plain-object
+The integration aliases cover Gaxios 7.1.3, 7.3.1 and 8.3.2. The old 6.x plain-object
 headers/response API is not a drop-in target. Existing VPM token and metadata
 callers have been verified separately, and metadata now reads native Headers.
 These fixture aliases do not upgrade or deploy the application.
@@ -76,7 +76,7 @@ the VPM package's own version remains in `package.json`.
 
 ## Verification and performance
 
-33 focused tests include real Google Auth 10.6.1 and 11.3.2 refresh/authenticated
+36 focused tests include real Google Auth 10.6.1 and 11.3.2 refresh/authenticated
 request flows. The upstream suite passes 133 applicable tests on Node and Bun;
 three upstream-specific internals/packaging checks are excluded, with VPM
 transport and archive coverage in their place. The published control passes all
@@ -85,14 +85,17 @@ records adaptations, including TypeScript 7 coverage for the upstream type test.
 Existing token/metadata suites, backend HTTP/proxy integration, self-contained
 public types and installed npm/Bun archives are also checked.
 
-[Benchmarks](bench/results/README.md) compare Gaxios 8.3.2 with VPM's native
-default and explicit Node-agent paths. Three fresh processes and an identical
-upstream control are retained per runtime. These local measurements do not imply
-production throughput gains. Node JSON GET/POST take about 22%/11% less paired
-time, while multipart uploads take 8% more. Constructor snapshotting adds
-0.51 microseconds on Node and 0.26 on Bun. Bun's ordinary HTTP differences are
-mostly within process/control variation; its agent JSON/gzip paths take 16%/18%
-less time against the pinned agent-capable upstream transport. Run `node packages/vgaxios/bench/compare.cjs` (or
-`bun`) and `node packages/vgaxios/bench/summarize.cjs --verify-current`.
+[Isolated measurements](bench/isolated/README.md) exercise authenticated JSON,
+OAuth refresh forms and 8 KiB downloads with a fixed in-memory response. The
+Node OAuth case used 9% less time. Bun JSON took about 0.35 µs more per call,
+within the harness's uncertainty threshold. The [prior transport runs](bench/results/README.md)
+measure an earlier implementation. The separate [Storage integration](../../scripts/firebase-admin-conformance/storage-upload.cjs)
+checks the resumable session URL and exact uploaded bytes on a loopback server.
+
+The retry budget includes asynchronous retry decisions. A form content type can
+include a charset. Refresh and access tokens are masked on copies of URL, query
+and form fields after the last attempt. Treat error causes and arbitrary payloads
+as sensitive. Compatibility conventions and declarations retain Google LLC's
+Apache-2.0 notices.
 
 See [provenance](PROVENANCE.json) and [license](LICENSE).
