@@ -1,0 +1,1002 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2027-01-01T07:34:32.631Z",
+  "runtime": {
+    "node": "26.12.1",
+    "bun": "1.5.0",
+    "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.4",
+    "mimalloc": "3.6.0",
+    "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+    "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "1.3.2.1-motley",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "1.34.9",
+    "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+    "zstd": "1.5.7",
+    "v8": "14.6.202.34-node.40",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.1.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/tailwindcss-typography-conformance/compile.cjs": "cfc6d184c35894d0edd7bd17aa9c4baa07d879cfeda65765e47bfdf5b87b3485",
+    "../../scripts/tailwindcss-typography-conformance/package-lock.json": "eb443265ed4ef2ec248a9615b56d5d21329620ae470c897e6ac557ff2d54649b",
+    "PROVENANCE.json": "3fa51831c940cacb90ff18f008c137270e0b0227ba826164a3852d950fbf1d39",
+    "bench/compare.cjs": "887509c056e6a5249d9e82adc1fe395c6f09b1caa4e54bef2f4e507af726e302",
+    "index.cjs": "ae702b8f11e91159d24037e92b5a0118e218ebf84a3c57223f5dc5ed28325c5d",
+    "layout.cjs": "63f23f84a429b7ad03869dcb511fc9e69782d1db72f35b841584b7e197d73cc0",
+    "package.json": "013741c1c0f21f97d90c54c8cec212deb38d4b88296f168005ec82bd259ac0c9"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 99204,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Help Center prose build",
+            "iterations": 2,
+            "samples": [
+              9534833.000000048,
+              9305499.999999994,
+              9359020.500000043,
+              8742812.500000013,
+              9077083.499999957,
+              10435312.50000001,
+              8225541.499999963,
+              8763083.499999993,
+              8710645.999999996,
+              9400020.499999983,
+              8871187.500000019,
+              9356937.500000073
+            ]
+          },
+          {
+            "case": "All site prose classes",
+            "iterations": 2,
+            "samples": [
+              8415978.999999993,
+              10039541.499999927,
+              8629125.000000158,
+              8995895.49999996,
+              8808854.00000011,
+              8812395.499999866,
+              8743916.500000069,
+              9192853.999999898,
+              8930708.000000095,
+              9270416.500000011,
+              9393103.999999994,
+              9409187.499999916
+            ]
+          }
+        ],
+        "checksum": 47678112
+      },
+      "vpm": {
+        "pid": 99206,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Help Center prose build",
+            "iterations": 2,
+            "samples": [
+              6860874.999999965,
+              7135999.999999967,
+              6480124.999999987,
+              6602187.500000014,
+              6897104.500000012,
+              7528874.999999971,
+              5679645.999999991,
+              6282646,
+              6581895.50000003,
+              7450958.000000014,
+              5748271.000000046,
+              6937145.999999984
+            ]
+          },
+          {
+            "case": "All site prose classes",
+            "iterations": 2,
+            "samples": [
+              7398478.9999999525,
+              6006708.499999945,
+              6699124.99999998,
+              6789791.499999979,
+              6666999.999999916,
+              6718979.499999932,
+              6022395.999999958,
+              6408687.500000042,
+              7120083.000000022,
+              6829187.499999989,
+              6530250.000000023,
+              6590625.000000046
+            ]
+          }
+        ],
+        "checksum": 35977216
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 99207,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Help Center prose build",
+            "iterations": 2,
+            "samples": [
+              6555520.999999999,
+              6046458.499999971,
+              6661062.500000014,
+              6697499.999999991,
+              6718583.499999966,
+              6354667.0000000065,
+              6369728.99999995,
+              6569854.0000000205,
+              6867250.000000013,
+              6965979.499999946,
+              6064437.499999997,
+              6811374.999999998
+            ]
+          },
+          {
+            "case": "All site prose classes",
+            "iterations": 2,
+            "samples": [
+              6786187.500000097,
+              6486958.500000014,
+              6293103.999999971,
+              7773270.999999909,
+              7089916.499999958,
+              7696874.999999978,
+              6655708.499999946,
+              6933853.999999996,
+              6677062.5000000335,
+              5921062.499999948,
+              7386499.999999955,
+              7185166.999999979
+            ]
+          }
+        ],
+        "checksum": 38014656
+      },
+      "upstream": {
+        "pid": 99244,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Help Center prose build",
+            "iterations": 2,
+            "samples": [
+              9213416.499999994,
+              9459062.500000017,
+              8931791.999999974,
+              8714292,
+              9707083.000000011,
+              9046604.000000002,
+              8763541.500000032,
+              8994250.000000022,
+              8730499.99999995,
+              7950499.999999977,
+              8848166.49999999,
+              9277625
+            ]
+          },
+          {
+            "case": "All site prose classes",
+            "iterations": 2,
+            "samples": [
+              9310583.500000007,
+              8590645.499999937,
+              8882020.499999953,
+              8372583.500000019,
+              9136958.00000005,
+              8764249.999999948,
+              9483541.500000002,
+              8703645.999999935,
+              9375875.000000065,
+              8792604.499999925,
+              8957208.49999998,
+              8334062.499999959
+            ]
+          }
+        ],
+        "checksum": 41254784
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 99245,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Help Center prose build",
+            "iterations": 2,
+            "samples": [
+              8695708.000000024,
+              8641187.5,
+              9572770.999999989,
+              8932333.49999997,
+              8367562.500000076,
+              9716062.50000002,
+              9383020.999999985,
+              9930770.499999994,
+              9772958.500000073,
+              9347291.499999983,
+              8209145.999999919,
+              9640416.500000015
+            ]
+          },
+          {
+            "case": "All site prose classes",
+            "iterations": 2,
+            "samples": [
+              8228124.999999978,
+              10005458.499999918,
+              8218604.499999856,
+              8842333.000000054,
+              7789416.500000016,
+              8989291.499999808,
+              9156604.000000015,
+              8951249.999999845,
+              8146228.999999949,
+              8894354.00000002,
+              9415624.999999864,
+              9076958.500000047
+            ]
+          }
+        ],
+        "checksum": 47678112
+      },
+      "vpm": {
+        "pid": 99257,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Help Center prose build",
+            "iterations": 2,
+            "samples": [
+              6581312.500000024,
+              6936270.499999978,
+              5982312.499999978,
+              6819187.499999998,
+              6997312.5000000205,
+              6825208.499999974,
+              5961979.499999984,
+              7135708.500000021,
+              7494479.500000011,
+              7081250.000000011,
+              6092083.500000001,
+              7025687.500000004
+            ]
+          },
+          {
+            "case": "All site prose classes",
+            "iterations": 2,
+            "samples": [
+              7501645.499999995,
+              7342416.500000013,
+              10373937.499999898,
+              7053416.500000026,
+              8861208.000000034,
+              27546916.49999995,
+              16347416.50000001,
+              62558479.49999998,
+              22251166.500000067,
+              19779999.999999974,
+              8015229.500000033,
+              11071603.99999998
+            ]
+          }
+        ],
+        "checksum": 35977216
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 99258,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Help Center prose build",
+            "iterations": 2,
+            "samples": [
+              6711583.500000018,
+              6765207.999999973,
+              6075395.500000013,
+              7070187.500000032,
+              6399728.9999999795,
+              6940562.499999999,
+              6174687.500000005,
+              6863957.999999968,
+              6703395.999999998,
+              7141707.999999994,
+              6560062.500000015,
+              6853250.000000003
+            ]
+          },
+          {
+            "case": "All site prose classes",
+            "iterations": 2,
+            "samples": [
+              6358708.000000092,
+              6608208.500000047,
+              6524957.999999969,
+              6147583.499999996,
+              6430395.999999973,
+              8529812.500000048,
+              6759874.999999966,
+              6049499.9999999665,
+              7489791.499999911,
+              6879791.50000001,
+              6543812.499999944,
+              6596750.000000043
+            ]
+          }
+        ],
+        "checksum": 38014656
+      },
+      "upstream": {
+        "pid": 99259,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Help Center prose build",
+            "iterations": 2,
+            "samples": [
+              13560000.000000002,
+              9496771.000000024,
+              8894020.499999953,
+              9017270.499999994,
+              9317958.000000034,
+              8344708.500000024,
+              9158062.500000028,
+              9512833.5,
+              9676500.000000034,
+              10533312.500000022,
+              8888771.00000002,
+              8713187.499999946
+            ]
+          },
+          {
+            "case": "All site prose classes",
+            "iterations": 2,
+            "samples": [
+              9838646.00000004,
+              9189646.00000004,
+              9240020.999999955,
+              9248770.500000091,
+              8599271.000000045,
+              12223729.000000048,
+              9426729.000000022,
+              8023750.000000063,
+              9687166.499999989,
+              9293166.500000097,
+              9226750.00000004,
+              9137146.00000003
+            ]
+          }
+        ],
+        "checksum": 39880448
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 99280,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Help Center prose build",
+            "iterations": 2,
+            "samples": [
+              9264145.999999983,
+              9001729.000000011,
+              8804395.999999996,
+              7993625.000000065,
+              8856583.500000056,
+              8826749.999999948,
+              9355770.500000061,
+              9147582.99999994,
+              8983958.499999972,
+              8784208.499999978,
+              8448958.500000004,
+              9358562.500000061
+            ]
+          },
+          {
+            "case": "All site prose classes",
+            "iterations": 2,
+            "samples": [
+              9467603.999999937,
+              8922333.000000095,
+              8484124.99999995,
+              8707729.500000142,
+              8992333.500000086,
+              8834895.499999903,
+              9297708.000000058,
+              9219729.499999858,
+              8822729.499999924,
+              8362458.000000061,
+              9329937.499999914,
+              9047103.99999999
+            ]
+          }
+        ],
+        "checksum": 47678112
+      },
+      "vpm": {
+        "pid": 99281,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Help Center prose build",
+            "iterations": 2,
+            "samples": [
+              9306771.000000026,
+              8712520.50000004,
+              9468541.499999957,
+              9790062.499999976,
+              9597146.00000001,
+              8245083.500000021,
+              9483916.999999963,
+              9050416.50000004,
+              9308208.500000035,
+              9990458.499999989,
+              8708624.999999983,
+              9137333.500000011
+            ]
+          },
+          {
+            "case": "All site prose classes",
+            "iterations": 2,
+            "samples": [
+              9696083.499999987,
+              9047229.499999957,
+              9276728.999999933,
+              9200291.500000048,
+              10187458.500000048,
+              8263417.000000004,
+              8934416.499999998,
+              8773749.99999995,
+              8219208.500000036,
+              8786583.500000006,
+              7856979.499999966,
+              9078041.999999981
+            ]
+          }
+        ],
+        "checksum": 41254784
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 99282,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Help Center prose build",
+            "iterations": 2,
+            "samples": [
+              8974666.500000011,
+              9071499.999999957,
+              9638958.000000002,
+              9202895.499999953,
+              9582083.000000011,
+              9963020.49999997,
+              9356853.999999998,
+              9317520.5,
+              9164479.000000028,
+              8638624.999999933,
+              9520437.499999957,
+              9254354.000000035
+            ]
+          },
+          {
+            "case": "All site prose classes",
+            "iterations": 2,
+            "samples": [
+              8545417.000000043,
+              9301625.000000058,
+              9287187.500000073,
+              8493375.000000015,
+              9662791.499999912,
+              9750770.999999987,
+              10582729.499999914,
+              9000999.999999976,
+              9413166.499999989,
+              8751917.000000048,
+              9785958.500000106,
+              10749312.49999986
+            ]
+          }
+        ],
+        "checksum": 46064960
+      },
+      "upstream": {
+        "pid": 99302,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Help Center prose build",
+            "iterations": 2,
+            "samples": [
+              9124374.999999987,
+              9864312.499999983,
+              9191082.999999993,
+              9248270.999999989,
+              9595624.999999983,
+              9205937.500000004,
+              8561083.499999994,
+              8946416.499999998,
+              10465187.500000013,
+              9291145.999999968,
+              8162229.500000023,
+              9230645.500000037
+            ]
+          },
+          {
+            "case": "All site prose classes",
+            "iterations": 2,
+            "samples": [
+              9665770.99999995,
+              9666229.499999985,
+              8756187.50000001,
+              8673646.000000076,
+              8407270.500000095,
+              8551062.499999944,
+              8653521.000000069,
+              9330645.499999946,
+              9411062.50000007,
+              8954250.000000002,
+              8663083.49999997,
+              9253750.000000082
+            ]
+          }
+        ],
+        "checksum": 39880448
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Help Center prose build",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 9191291.749999976,
+          "vpmNs": 6731531.249999989,
+          "changePct": -26.761858582064846
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 8963020.999999998,
+          "vpmNs": 6615458.250000017,
+          "changePct": -26.191646209464214
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 9365156.249999985,
+          "vpmNs": 6880739.499999976,
+          "changePct": -26.528300048384278
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 9238010.25000003,
+          "vpmNs": 6738395.749999995,
+          "changePct": -27.057931657956612
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 8920271.000000015,
+          "vpmNs": 9307489.75000003,
+          "changePct": 4.340885495519298
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 9218291.50000002,
+          "vpmNs": 9285937.250000019,
+          "changePct": 0.7338209037976107
+        }
+      ]
+    },
+    {
+      "case": "All site prose classes",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 8963301.750000028,
+          "vpmNs": 6683062.499999948,
+          "changePct": -25.439724262324127
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 8837312.49999994,
+          "vpmNs": 6860020.750000047,
+          "changePct": -22.374355891566665
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 8922801.999999933,
+          "vpmNs": 10722770.749999939,
+          "changePct": 20.17268510497061
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 9244395.750000022,
+          "vpmNs": 6570281.2499999935,
+          "changePct": -28.926871721172496
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 8957333.25000009,
+          "vpmNs": 8990822.999999978,
+          "changePct": 0.3738808087762946
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 8855218.750000006,
+          "vpmNs": 9357395.750000022,
+          "changePct": 5.670972272706609
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Help Center prose build",
+      "upstream_ns": 9214651,
+      "vpm_ns": 6734963,
+      "change_pct": -26.6,
+      "upstream_first_pct": -26.6,
+      "vpm_first_pct": -26.6,
+      "process_range_pct": "-26.8, -26.2, -26.5, -27.1",
+      "control_max_abs_pct": 4.3,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "All site prose classes",
+      "upstream_ns": 8943052,
+      "vpm_ns": 6771542,
+      "change_pct": -23.9,
+      "upstream_first_pct": -2.6,
+      "vpm_first_pct": -25.7,
+      "process_range_pct": "-25.4, -22.4, 20.2, -28.9",
+      "control_max_abs_pct": 5.7,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ const path = require("node:path");
 const os = require("node:os");
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
-const { compile, clean } = require("../platform-types.cjs");
+const installed = require("./installed.cjs");
 
 const root = path.resolve(__dirname, "../../packages/vtailwindcss-typography");
 const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "vpm-typography-"));
@@ -63,88 +63,7 @@ async function verify() {
       dir,
     );
     assert.deepEqual(fs.readFileSync(lock), before);
-    const modules = path.join(dir, "node_modules");
-    const meta = JSON.parse(
-      fs.readFileSync(path.join(modules, archive.name, "package.json")),
-    );
-    assert.deepEqual(
-      {
-        ...meta.dependencies,
-        ...meta.optionalDependencies,
-        ...meta.peerDependencies,
-      },
-      {},
-    );
-    fs.copyFileSync(root + "/test/layout.test.cjs", dir + "/layout.test.cjs");
-    for (const runtime of ["node", "bun"]) {
-      run(
-        runtime,
-        [runtime === "node" ? "--test" : "test", "./layout.test.cjs"],
-        dir,
-      );
-      process.stdout.write(
-        run(runtime, [__dirname + "/contract.cjs"], dir, {
-          VPM_TYPOGRAPHY_INSTALL: dir,
-        }),
-      );
-    }
-
-    // First check a standalone consumer, then add the actual Tailwind host.
-    fs.copyFileSync(root + "/test/types.ts", dir + "/consumer.cts");
-    clean(
-      compile({
-        compilerOptions: {
-          strict: true,
-          noEmit: true,
-          types: [],
-          target: "ES2022",
-          lib: ["ES2022"],
-          module: "NodeNext",
-        },
-        files: [dir + "/consumer.cts"],
-      }),
-    );
-    fs.symlinkSync(
-      path.join(__dirname, "node_modules/tailwindcss"),
-      modules + "/tailwindcss",
-      "dir",
-    );
-    fs.writeFileSync(
-      dir + "/consumer.mts",
-      'import typography from "vtailwindcss-typography"; import type {Config} from "tailwindcss"; const site: Config = {plugins:[typography]};',
-    );
-    for (const mode of ["NodeNext", "Bundler"]) {
-      clean(
-        compile({
-          compilerOptions: {
-            strict: true,
-            noEmit: true,
-            types: [],
-            target: "ES2022",
-            lib: ["ES2022", "DOM"],
-            module: mode === "Bundler" ? "ESNext" : "NodeNext",
-            moduleResolution: mode,
-          },
-          files: [dir + "/consumer.mts"],
-        }),
-      );
-    }
-    console.log(
-      manager,
-      archive.size,
-      "bytes, fresh and locked installs, both runtimes and strict types passed",
-    );
-    if (manager === "npm") {
-      process.stdout.write(
-        run("node", [__dirname + "/browser.cjs"], dir, {
-          VPM_TYPOGRAPHY_INSTALL: dir,
-        }),
-      );
-      if (process.env.VPM_STYLES_ROOT) {
-        fs.unlinkSync(modules + "/tailwindcss");
-        await require("./application.cjs")(process.env.VPM_STYLES_ROOT, dir);
-      }
-    }
+    await installed(dir, manager, run);
   }
 }
 verify()
