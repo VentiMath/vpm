@@ -61,3 +61,10 @@ do not establish application-wide speedups.
 Run `node packages/vextend/bench/compare.cjs` (or `bun`), and
 `node packages/vextend/bench/summarize.cjs --verify-current` to verify the saved
 source hashes. See [provenance](PROVENANCE.json) and [license](LICENSE).
+
+## Application checks
+
+Storage listing parameters and Google HTTP retry ranges are merged into fresh request objects. A page cursor or an attempt counter must stay local to one request.
+
+[Isolated Node and Bun measurements](bench/isolated/README.md) include controls,
+process order and source hashes. These cases use local inputs.

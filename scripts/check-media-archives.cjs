@@ -305,7 +305,7 @@ try {
       assert.deepEqual(entries.sort(),['LICENSE','README.md','PROVENANCE.json','index.js','index.d.ts','package.json'].sort());
     }
     if (name === 'vpaginator') {
-      assert.deepEqual(metadata.dependencies,{vextend:'0.1.0'});
+      assert.deepEqual(metadata.dependencies,{vextend:require('../packages/vextend/package.json').version});
       const entries=run('tar',['-tzf',packed]).trim().split('\n').filter(f=>!f.endsWith('/')).map(f=>f.replace(/^package\//,''));
       assert.deepEqual(entries.sort(),['LICENSE','README.md','PROVENANCE.json','index.js','resource-stream.js','index.d.ts','package.json'].sort());
     }

@@ -3177,6 +3177,8 @@ transport change.
 
 ## vextend performance follow-up
 
+Storage listing parameters and Google HTTP retry ranges are merged into fresh request objects. A page cursor or an attempt counter must stay local to one request. See the [vextend measurements](packages/vextend/bench/isolated/README.md).
+
 The merger now allocates cycle bookkeeping only when a nested record needs it.
 Up to eight identities use a bounded list; larger graphs promote to a Map.
 Finished parents need no traversal frame, and primitive values avoid object

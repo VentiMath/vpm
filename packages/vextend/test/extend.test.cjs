@@ -61,3 +61,16 @@ test('reused nested proxy targets retain the slow assignment contract',()=>{
   const log=[],child=new Proxy({value:0},{getOwnPropertyDescriptor(object,key){log.push('own:'+key);return Reflect.getOwnPropertyDescriptor(object,key);},has(){throw Error('own assignment must not query has');},set(object,key,value){log.push('set:'+key);object[key]=value;return true;}});
   const result=extend(true,{child},{child:{value:1}});assert.equal(result.child,child);assert.deepEqual(log,['own:value','set:value']);assert.equal(child.value,1);
 });
+
+test('HTTP retry ranges and listing cursors stay isolated across requests', () => {
+  const headers = new Headers({'x-user-project':'demo'});
+  const defaults = {headers, params:{prefix:'uploads/'}, retryConfig:{statusCodesToRetry:[[429,429],[500,599]]}};
+  const first = extend(true, {}, defaults, {params:{pageToken:'cursor'},retryConfig:{retry:1}});
+  first.retryConfig.statusCodesToRetry[0][0] = 400;
+  first.params.prefix = 'alternate/';
+  const second = extend(true, {}, defaults);
+  assert.deepEqual(second.params,{prefix:'uploads/'});
+  assert.deepEqual(second.retryConfig,{statusCodesToRetry:[[429,429],[500,599]]});
+  assert.equal(first.headers,headers);
+  assert.equal(second.headers.get('x-user-project'),'demo');
+});
