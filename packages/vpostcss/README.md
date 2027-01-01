@@ -1,7 +1,7 @@
 # vpostcss
 
-CSS processing for Vite 6.4.1. The package targets the Vite calls to
-PostCSS 8.5.8 and checks those same calls against 8.5.35.
+CSS processing for Vite 8.4.6 against PostCSS 8.5.35. Both the production
+build and the development server use this adapter for asset URLs.
 
 ```js
 import postcss from "vpostcss"

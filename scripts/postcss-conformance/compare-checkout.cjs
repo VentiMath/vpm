@@ -13,7 +13,6 @@ const sources = git("ls-tree", "-rz", "--name-only", ref, "--", "src")
 assert.ok(sources.length);
 const versions = [
   require("postcss"),
-  require("postcss-current"),
   require("../../packages/vpostcss"),
 ];
 let declarations = 0,

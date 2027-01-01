@@ -28,11 +28,10 @@ async function run(label, target) {
     filter: (p) => path.basename(p) !== "node_modules",
   });
   for (const dep of [
-    "rollup",
-    "esbuild",
+    "rolldown",
+    "lightningcss",
     "tinyglobby",
     "picomatch",
-    "fdir",
     "fsevents",
   ]) {
     const from = path.join(__dirname, "node_modules", dep);
@@ -64,7 +63,7 @@ async function run(label, target) {
         minify: false,
         cssMinify: false,
         assetsInlineLimit: 0,
-        rollupOptions: { input: path.join(project, "entry.js") },
+        rolldownOptions: { input: path.join(project, "entry.js") },
       },
     });
     const css = out.output.find((f) => f.fileName.endsWith(".css")).source;
@@ -75,6 +74,35 @@ async function run(label, target) {
     a.match(css, /url\(data:/);
     a.equal((css.match(/\.nested/g) || []).length, 1);
     a.ok(!css.includes("@import"));
+    // Vite rewrites public URLs relative to its base in development.
+    // The application mixes these with data URLs and fragment references.
+    const productionCalls = calls.length;
+    const server = await vite.createServer({
+      root: project,
+      base: "/app/",
+      configFile: false,
+      envFile: false,
+      logLevel: "silent",
+      css: { devSourcemap: true },
+      server: { middlewareMode: true, watch: null, hmr: false },
+      optimizeDeps: { noDiscovery: true },
+    });
+    const development = [];
+    try {
+      for (const file of ["screen.css", "top.css"]) {
+        const result = await server.transformRequest("/" + file + "?direct");
+        a.ok(result.code.includes("/app/"), result.code);
+        a.ok(result.map?.mappings);
+        development.push({ code: result.code, map: result.map });
+      }
+      a.match(development[0].code, /\/app\/assets\/room\.png/);
+      a.match(development[1].code, /\/app\/styles\/star\.svg#c/);
+    } finally {
+      await server.close();
+    }
+    a.ok(calls.slice(productionCalls).some(
+      (call) => call.file === "screen.css" && call.plugins.includes("vite-url-rewrite"),
+    ));
     // Independent stylesheets start concurrently. Keep every invocation
     // and the exact plugin order for each file, including repeated calls.
     calls.sort((left, right) => left.file.localeCompare(right.file));
@@ -92,6 +120,7 @@ async function run(label, target) {
         .map((f) => f.fileName)
         .sort(),
       calls,
+      development,
     };
   } finally {
     proto.process = original;
@@ -100,6 +129,9 @@ async function run(label, target) {
 async function main() {
   try {
     fixture({
+      "public/assets/room.png": "fixture",
+      "screen.css":
+        '.page{background:var(--surface) url("/assets/room.png"); mask:url(#local)}',
       "entry.js": 'import "./top.css";import "./plain.css";',
       "top.css":
         '@import "./styles/child.css" layer(controls);\n@import "./layer.css" screen;\n.main { background-image: url("./moon.svg"); }',
@@ -118,26 +150,19 @@ async function main() {
       "site",
       path.join(__dirname, "node_modules/postcss"),
     );
-    for (const [name, folder] of [
-      ["current", path.join(__dirname, "node_modules/postcss-current")],
-      ["candidate", pkg],
-    ]) {
-      const result = await run(name, folder);
-      a.deepEqual(
-        result,
-        baseline,
-        name + " changed Vite output\n" + result.css + "\nvs\n" + baseline.css,
-      );
-    }
+    const result = await run("candidate", pkg);
+    a.deepEqual(result, baseline);
     console.log(
-      "Vite build matched both controls for nested imports, layer and media, duplicate imports, data URLs, image-set and two emitted SVGs",
+      "Vite 8.4.6 matched PostCSS 8.5.35 for nested imports, layer and media, duplicate imports, data URLs, image-set and two emitted SVGs",
       baseline.calls.length,
     );
   } finally {
     fs.rmSync(base, { force: true, recursive: true });
   }
 }
-main().catch((e) => {
-  console.error(e);
-  process.exitCode = 1;
-});
+module.exports = main;
+if (require.main === module)
+  main().catch((e) => {
+    console.error(e);
+    process.exitCode = 1;
+  });

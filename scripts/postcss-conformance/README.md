@@ -1,8 +1,7 @@
 # PostCSS in Vite
 
-Vite 6.4.1 uses PostCSS for CSS imports and asset URL rewrites. The
-controls pin the application lockfile version 8.5.8 and a second version,
-8.5.35. Both are test dependencies.
+The fixture pins Vite 8.4.6 and PostCSS 8.5.35, the versions resolved by
+the site. Both are test dependencies.
 
 ```sh
 npm --prefix scripts/postcss-conformance ci --ignore-scripts --no-audit --no-fund
@@ -18,10 +17,13 @@ node scripts/testing-library-conformance/leaf-archives.cjs vpostcss scripts/post
 The contract checks declaration text, locations, CSS output and maps on
 20 synthetic stylesheets, plus malformed inputs, warnings, mutations and
 source map composition. The Vite check loads the same Vite distribution
-from three isolated dependency trees. It verifies that the import and URL
+from two isolated dependency trees. It verifies that the import and URL
 plugins actually execute, compares CSS and checks emitted asset names.
 Cases include nested imports, repeated imports, layers, media conditions,
-a fragment reference, a data URL and image-set.
+a fragment reference, a data URL and image-set. The development server
+also processes public and imported assets under a non-root base. The test
+checks the returned CSS, source maps and actual plugin invocations. Run
+the archive check to repeat both modes from fresh and locked installs.
 
 ## Application comparison
 
@@ -33,21 +35,21 @@ node scripts/postcss-conformance/compare-checkout.cjs /path/to/checkout FULL_COM
 bun scripts/postcss-conformance/compare-checkout.cjs /path/to/checkout FULL_COMMIT
 ```
 
-Across the 50 stylesheets in the recorded [caller revision](../../packages/vpostcss/PROVENANCE.json),
-both runtimes matched both controls on 3,992 declarations, including four
-with URL values, rewritten CSS and source maps. The consumer build loads
-PostCSS 8.5.8 despite an 8.5.3 peer entry. Only two sheets reached Vite's
-URL pass in that production build. The import cases above therefore have
-a separate fixture.
+At the recorded [caller revision](../../packages/vpostcss/PROVENANCE.json),
+Node and Bun compared all 64 source stylesheets (268,520 bytes), including
+5,401 declarations and four URL values. Rewritten CSS, declaration spans
+and map data matched. Two pages exercised Vite's URL pass in a separate
+development server check.
 
-A local production comparison first removed an unused SVG plugin and
-confirmed identical output. The next run redirected Vite’s PostCSS
-resolution to the packed VPM build with its packed source map helper.
-All three runs transformed 7,208 modules. Each of the 921 output files had
-the same SHA-256 digest in all three runs. This is a consumer observation,
-separate from the reproducible fixtures above.
+In a local site trial, the app's unused PostCSS 8.5.3 peer entry was
+removed. Vite resolved the packed vpostcss under its existing PostCSS
+import and used the published vsource-map-js from the Tailwind build.
+Type checking passed and all 975 production files matched by SHA-256.
+Root lock entries fell from 739 to 738. The site no longer needs the
+picocolors override. The dependency check should require vpicocolors
+only on the Functions side, which still uses it.
 
 The [isolated benchmarks](../../packages/vpostcss/bench/results) time CSS
 parsing and printing, URL rewrites with four and 96 assets and a 16-asset
-rewrite with a source map. The comparison baseline is PostCSS 8.5.8.
+rewrite with a source map. The comparison baseline is PostCSS 8.5.35.
 These measurements cannot predict total application build time.

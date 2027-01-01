@@ -2,8 +2,7 @@
 const a = require("node:assert/strict"),
   path = require("node:path"),
   { createRequire } = require("node:module");
-const site = require("postcss"),
-  current = require("postcss-current");
+const compare = require("postcss");
 const pkg = process.env.VPM_LEAF_INSTALL;
 const candidate = pkg
   ? createRequire(path.join(pkg, "package.json"))("vpostcss")
@@ -120,34 +119,32 @@ async function features(post) {
 async function main() {
   for (const css of sheets) {
     const actual = await exercise(candidate, css);
-    for (const compare of [site, current])
-      a.deepEqual(actual, await exercise(compare, css), css);
+    a.deepEqual(actual, await exercise(compare, css), css);
   }
-  for (const compare of [site, current]) {
-    a.deepEqual(await features(candidate), await features(compare));
-    for (const s of [
-      "}a",
-      "div{",
-      "div { bad }",
-      "/* missing",
-      'a{color:"broken}',
-      "a{width:calc(2 + 1;}",
-      "a { x: foo color: blue }",
-    ]) {
-      const failing = (p) => {
-        try {
-          p.parse(s, config);
-        } catch (e) {
-          return [e.name, e.line, e.column, e.file];
-        }
-        throw Error("Expected parse failure");
-      };
-      a.deepEqual(failing(candidate), failing(compare), s);
-    }
+  a.deepEqual(await features(candidate), await features(compare));
+  for (const s of [
+    "}a",
+    "div{",
+    "div { bad }",
+    "/* missing",
+    'a{color:"broken}',
+    "a{width:calc(2 + 1;}",
+    "a { x: foo color: blue }",
+  ]) {
+    const failing = (p) => {
+      try {
+        p.parse(s, config);
+      } catch (e) {
+        return [e.name, e.line, e.column, e.file];
+      }
+      throw Error("Expected parse failure");
+    };
+    a.deepEqual(failing(candidate), failing(compare), s);
   }
+  if (pkg) await require("./vite.cjs")();
   console.log(
     sheets.length,
-    "stylesheets, URL rewriting, warnings, locations, mutations, source maps and chained maps matched PostCSS 8.5.8 and 8.5.35",
+    "stylesheets, URL rewriting, warnings, locations, mutations, source maps and chained maps matched PostCSS 8.5.35",
   );
 }
 main().catch((e) => {

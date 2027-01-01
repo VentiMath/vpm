@@ -23,29 +23,29 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-24T04:33:01.215Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T08:12:00.881Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Parse and print | 74060 | 38170 | -47.9% | -47.6% | -47.9% | 6.6% | lower time in every pair, beyond control spread |
-| Four asset URLs | 16167 | 12846 | -20.1% | -18.7% | -23.1% | 8.6% | lower time in every pair, beyond control spread |
-| Nested styles and 96 URLs | 386966 | 168578 | -54.6% | -54.6% | -51.5% | 15.7% | lower time in every pair, beyond control spread |
-| Source map with URLs | 101708 | 50882 | -44.4% | -51.5% | -43.4% | 17.6% | lower time in every pair, beyond control spread |
+| Parse and print | 81366 | 34385 | -58% | -57.8% | -58.2% | 2% | lower time in every pair, beyond control spread |
+| Four asset URLs | 14781 | 11871 | -18.4% | -21.9% | -15.1% | 1.4% | lower time in every pair, beyond control spread |
+| Nested styles and 96 URLs | 355122 | 182410 | -53.1% | -53.6% | -48.4% | 5.5% | lower time in every pair, beyond control spread |
+| Source map with URLs | 86589 | 42550 | -50.7% | -49.9% | -51.1% | 3.7% | lower time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-24T04:33:18.432Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T08:12:17.956Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Parse and print | 90297 | 54117 | -41.8% | -42% | -40.6% | 12.4% | lower time in every pair, beyond control spread |
-| Four asset URLs | 19212 | 13920 | -27.1% | -26.9% | -27.1% | 18.3% | unestablished at this precision |
-| Nested styles and 96 URLs | 416407 | 249740 | -39.7% | -39.7% | -40.3% | 11.5% | lower time in every pair, beyond control spread |
-| Source map with URLs | 99614 | 61936 | -38.2% | -38.2% | -39% | 49.2% | unestablished at this precision |
+| Parse and print | 86912 | 42633 | -50.9% | -51.3% | -50.9% | 2.7% | lower time in every pair, beyond control spread |
+| Four asset URLs | 18743 | 11651 | -38.8% | -39.1% | -37.7% | 18.7% | lower time in every pair, beyond control spread |
+| Nested styles and 96 URLs | 417126 | 208603 | -50.6% | -50.9% | -48.4% | 3.9% | lower time in every pair, beyond control spread |
+| Source map with URLs | 84982 | 52985 | -37.2% | -41% | -34.6% | 27.7% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 
