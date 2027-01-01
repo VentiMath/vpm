@@ -75,3 +75,28 @@ test('invalid work fails before it can acquire a host callback',()=>{
 test('all available host fallbacks run and release ordinary work',()=>{
  for(const mode of ['immediate','channel','timeout']){const h=host(mode);let n=0;h.api.unstable_scheduleCallback(3,()=>{n++});h.flush();assert.equal(n,1);assert.deepEqual(h.pending,{messages:0,timers:0});}
 });
+test('nested urgent work preempts a continuation without losing its FIFO position',()=>{
+ const h=host(),s=h.api,out=[];
+ s.unstable_scheduleCallback(3,()=>{
+  out.push('start');
+  s.unstable_scheduleCallback(1,()=>out.push('urgent'));
+  return ()=>out.push('resume');
+ });
+ s.unstable_scheduleCallback(3,()=>out.push('peer'));
+ h.tick();assert.deepEqual(out,['start']);
+ h.flush();assert.deepEqual(out,['start','urgent','resume','peer']);
+});
+test('cancellation needs the exact handle and tolerates a moved task throwing',()=>{
+ const h=host(),s=h.api,out=[];
+ const task=s.unstable_scheduleCallback(3,()=>{
+  s.unstable_scheduleCallback(1,()=>out.push('urgent'));
+  s.unstable_cancelCallback(task);
+  throw Error('stopped');
+ });
+ const delayed=s.unstable_scheduleCallback(2,()=>out.push('later'),{delay:10});
+ s.unstable_cancelCallback({...task});
+ s.unstable_cancelCallback({...delayed});
+ assert.throws(()=>h.tick(),/stopped/);
+ h.flush();h.advance(11);h.flush();
+ assert.deepEqual(out,['urgent','later']);
+});

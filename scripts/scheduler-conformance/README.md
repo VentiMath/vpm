@@ -47,3 +47,13 @@ checks React DOM's own imports in the bundler metadata and requires every
 scheduler import to resolve to the installed vscheduler entry with the
 expected bytes. A leftover nested copy fails this check. The default
 instrumented comparison still counts real scheduling calls.
+
+## Timing scope
+
+The first three cases use a deterministic clock in the native JavaScript
+realm. The fourth runs on the actual host event loop. Each iteration drains
+all scheduled work. In the [isolated runs](../../packages/vscheduler/bench/results/)
+the Bun mixed-priority case took 21.3% longer. The real-host batch took
+31.5% less time on Bun. The continuation difference on Bun fell within the
+variation of identical-code controls. These figures cover scheduler work
+only. Application rendering time needs a separate measurement.

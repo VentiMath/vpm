@@ -1,16 +1,5 @@
 # vscheduler measurements
 
-The first three workloads use the same deterministic timer/message host in the
-native JavaScript realm for both implementations. VM isolation is used for
-correctness checks, not timings: VM global-property lookup costs distort these
-small scheduler operations. The fourth case uses the runtime's real event loop.
-Every case drains its work between iterations. Source loading and callback
-construction are outside timing; task creation, queuing and cleanup are inside.
-
-The recording environment was under variable load. Identical-source controls
-show large variation; interpret the evidence column, not a median percentage in
-isolation. These recordings do not establish an application speed improvement.
-
 Each timed
 implementation runs alone in a fresh process. Four comparison pairs use
 balanced upstream-first / VPM-first order; two further pairs run identical
@@ -34,29 +23,29 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-11-13T19:59:37.498Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T05:59:59.819Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| schedule and drain 32 mixed-priority callbacks | 3594 | 2589 | -21.5% | -16.5% | -25.2% | 69.5% | unestablished at this precision |
-| schedule and cancel 32 delayed callbacks | 4849 | 1749 | -45.8% | -44.8% | -48.4% | 92.5% | unestablished at this precision |
-| drain 16 two-stage continuations | 6234 | 4143 | -19.8% | 37.8% | -38% | 183.9% | unestablished at this precision |
-| real host batch of 32 callbacks | 35657 | 32446 | 14% | 14% | 22.7% | 282.6% | unestablished at this precision |
+| schedule and drain 32 mixed-priority callbacks | 1903 | 1495 | -28.7% | -19.5% | -37.8% | 0.4% | lower time in every pair, beyond control spread |
+| schedule and cancel 32 delayed callbacks | 1792 | 1025 | -39.9% | -42.1% | -36.8% | 27% | lower time in every pair, beyond control spread |
+| drain 16 two-stage continuations | 2340 | 1967 | -14.6% | -10.4% | -20.2% | 22.1% | unestablished at this precision |
+| real host batch of 32 callbacks | 19598 | 16597 | -11.9% | 49.7% | -19.6% | 83.9% | unestablished at this precision |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-11-13T19:59:55.880Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T05:59:41.850Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| schedule and drain 32 mixed-priority callbacks | 1753 | 2151 | 33.2% | 35.2% | 6.9% | 45.9% | unestablished at this precision |
-| schedule and cancel 32 delayed callbacks | 1813 | 2697 | 48.8% | 31.3% | 48.8% | 27.1% | unestablished at this precision |
-| drain 16 two-stage continuations | 1374 | 2999 | 107.2% | 107.2% | 97.9% | 699.9% | unestablished at this precision |
-| real host batch of 32 callbacks | 9731 | 5629 | -36.4% | -34% | -36.4% | 95.6% | unestablished at this precision |
+| schedule and drain 32 mixed-priority callbacks | 1116 | 1354 | 21.3% | 22.6% | 21.3% | 5.2% | higher time in every pair, beyond control spread |
+| schedule and cancel 32 delayed callbacks | 1388 | 1487 | 7.2% | 10% | 7.2% | 15.3% | unestablished at this precision |
+| drain 16 two-stage continuations | 1053 | 1450 | 37.3% | 37.3% | 41.5% | 55% | unestablished at this precision |
+| real host batch of 32 callbacks | 5084 | 3524 | -31.5% | -31.5% | -31.7% | 23.2% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

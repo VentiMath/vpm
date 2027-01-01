@@ -84,21 +84,26 @@ function flush() {
     while (ready.length) {
       const task = ready[0];
       if (task.deadline > now && (paint || now - frameStart >= slice)) break;
-      remove(ready, task);
-      task.queue = 3;
+      // A continuation keeps its deadline and FIFO position. Leave its handle
+      // in the heap while running. Nested scheduling can move the handle,
+      // and cancellation can remove it before the callback returns.
       const callback = task.callback; task.callback = null;
       priority = task.priority;
       let next;
       try {next = callback(task.deadline <= now);}
-      catch (error) {task.queue = 0; throw error;}
-      now = clock();
-      if (task.queue === 3 && typeof next === 'function') {
-        task.callback = next;
-        insert(ready, task, 1, task.deadline);
-        // A continuation yields a host turn even when its slice has time left.
-        break;
+      catch (error) {
+        if (task.queue === 1) remove(ready, task);
+        throw error;
       }
-      task.queue = 0;
+      if (task.queue === 1) {
+        if (typeof next === 'function') {
+          task.callback = next;
+          // Always yield to the host before resuming a continuation.
+          break;
+        }
+        remove(ready, task);
+      }
+      now = clock();
       promote(now);
     }
   } finally {
@@ -121,8 +126,9 @@ function schedule(p, callback, options) {
 function cancel(task) {
   if (!task || task.owner !== owner) return;
   const queue = task.queue;
-  if (queue === 1) remove(ready, task);
-  else if (queue === 2) remove(delayed, task);
+  if (queue === 1 && ready[task.index] === task) remove(ready, task);
+  else if (queue === 2 && delayed[task.index] === task) remove(delayed, task);
+  else return;
   task.queue = 0; task.callback = null;
   if (queue === 2) armTimer();
 }
