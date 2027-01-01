@@ -21,6 +21,26 @@ function graph(config, hosts, dir, manifest, stage = false) {
   const seen = new Set(), names = new Set();
   function check(load, specifier, name) {
     const file = load.resolve(specifier + '/package.json');
+    if (Object.hasOwn(config.externalPins ?? {}, name)) {
+      if (seen.has(file)) return;
+      const meta = JSON.parse(fs.readFileSync(file));
+      assert.equal(meta.name,name);
+      assert.ok(config.externalPins[name].endsWith('/'+name+'-'+meta.version+'.tgz'));
+      const base = path.dirname(file);
+      const hashes = fs.readdirSync(base,{recursive:true,withFileTypes:true})
+        .filter(entry => entry.isFile())
+        .map(entry => path.relative(base,path.join(entry.parentPath,entry.name)).split(path.sep).join('/'))
+        .filter(part => part !== '.bun-tag' && !part.startsWith('node_modules/'))
+        .map(part => [part,digest(path.join(base,part))]).sort();
+      assert.equal(createHash('sha256').update(JSON.stringify(hashes)).digest('hex'),
+        config.installedHashes[name],name+' external package contents');
+      seen.add(file);
+      for (const [dep,url] of Object.entries(meta.dependencies ?? {})) {
+        assert.equal(url,config.externalPins[dep]);
+        check(createRequire(file),dep,dep);
+      }
+      return;
+    }
     if (seen.has(file)) return;
     const entry = manifest.packages.find(pkg => pkg.name === name);
     assert.ok(entry, name);
@@ -58,7 +78,7 @@ function graph(config, hosts, dir, manifest, stage = false) {
 function installed(config, hosts, caller, {dir,manager,manifest,consumer,local,published,run}) {
   const npm = manager === 'npm';
   fs.writeFileSync(path.join(dir,'package.json'),JSON.stringify({
-    private:true, dependencies:config.host, overrides:published ? consumer.overrides : (config.existingOverrides ?? {}),
+    private:true, dependencies:published ? config.host : {...config.host,...config.externalPins}, overrides:published ? consumer.overrides : (config.existingOverrides ?? {}),
   }));
   const modules = path.join(dir,'node_modules');
   const flags = ['--ignore-scripts','--omit=optional',...(npm ? ['--no-audit','--no-fund'] : [])];
