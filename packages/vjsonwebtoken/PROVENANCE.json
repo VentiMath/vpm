@@ -45,7 +45,7 @@
   "implementation": {
     "kind": "independent",
     "scope": "JWT signing, decoded values, claim policies, callback key resolution and synchronous verification on Node 24 and Bun 1.5.0. Firebase Admin 14.5.0 ID token consumer.",
-    "remainingWork": "No public JWT release yet. The existing vjws and vjwa dependencies have their own provenance."
+    "remainingWork": "Adoption and deployment are separate. See the pinned vjws, vjwa and vms archives for their own provenance."
   },
   "runtimeCodeSource": "VPM claim construction, envelope parsing, policy checks and completion logic. Reuses VPM native key import and validation, error classes, byte and duration helpers. Keeps Auth0 attribution and compatibility diagnostics. The upstream runtime is a comparison fixture."
 }

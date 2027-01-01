@@ -65,3 +65,25 @@ distribution. One resolves `jsonwebtoken` 9.0.3 and the other resolves
 lookup. The [caller check](firebase.cjs) compares two signed identities and
 nine rejections, including a disabled account and a revoked token. No live
 project, network credentials or Auth emulator are needed.
+
+## JWT stack release
+
+The [release configuration](release.cjs) binds only the names imported by
+Firebase Admin 14.5.0, Google Auth Library 11.3.2 and gtoken 8.0.0.
+The archives carry exact URLs for every VPM dependency. No root override
+is needed for `jwa`, `ms` or a Lodash helper.
+
+```sh
+node scripts/pack-app-release.cjs --family vjsonwebtoken --ref HEAD --tag vjsonwebtoken-9.0.3 --out /tmp/vpm-jwt-release
+node scripts/check-app-release.cjs /tmp/vpm-jwt-release
+node scripts/check-app-release.cjs /tmp/vpm-jwt-release --published
+```
+
+Use an empty output directory. The [archive gate](installed.cjs) verifies
+the files reachable from all three callers after fresh and frozen installs.
+Before publication it substitutes exact tarball contents into locked hosts.
+After publication it requires the two URL overrides alone, verifies all
+four URLs in each lock and compares installed file hashes. The
+[consumer checks](consumer.cjs) run on Node and Bun with offline fixtures.
+They exercise ID token failures, duration claims, service account headers
+and the signed assertion produced by GoogleToken.
