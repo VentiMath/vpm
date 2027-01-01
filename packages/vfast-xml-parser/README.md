@@ -1,7 +1,7 @@
 # vfast-xml-parser
 
-XML parsing and syntax validation based on **fast-xml-parser 5.11.2**, checked
-October 30, 2026. `XMLBuilder` uses [vfast-xml-builder](../vfast-xml-builder).
+Independent XML reader and validator targeting **fast-xml-parser 5.12.2**, checked
+January 1, 2027. `XMLBuilder` uses [vfast-xml-builder](../vfast-xml-builder).
 All six direct runtime dependencies are VPM packages. Node 24 and Bun are tested;
 ESM and CommonJS expose the same three implementations.
 
@@ -12,7 +12,7 @@ parser.parse('<file id="7">notes &amp; examples</file>', true);
 // { file: { '#text': 'notes & examples', '@_id': '7' } }
 ```
 
-## Changes from the baseline
+## Differences from the retained 5.11.2 fixture
 
 - Reuses parser configuration, the entity decoder and compiled stop expressions
   between documents. Each document starts with fresh paths, counters, DTD entities
@@ -66,7 +66,7 @@ and DTD validity are outside its checks. Entity decoding has its own character
 policy. External resources are never fetched; recursive/parameter DTD entities
 remain unsupported. `maxExpansionDepth` is retained as a compatibility option,
 not a promise of recursive entity expansion. The parser has no overall input-size
-limit. Metadata offsets follow upstream's CRLF normalization.
+limit. Metadata offsets index the decoded source before line endings are normalized.
 
 Seven retained tests deliberately differ because the validator rejects previously
 accepted malformed references or gives more specific errors. Default parsing of
@@ -82,7 +82,7 @@ seven specified validation differences, and two originally disabled
 failures recorded explicitly. One upstream test requiring a 102 MB asset is omitted;
 a separate generated document of over 1 MB is parsed and validated.
 
-The focused suite has 50 tests, including 35 paired upstream discriminators,
+The focused suite has 53 tests, including 35 paired upstream discriminators,
 1,000 seeded builder/parser round trips, entity budgets, parser reuse after errors,
 byte views, metadata and callback safety. Actual **Storage 8.4.0** multipart calls
 verify string/Buffer/sliced Buffer responses, three uploads, 12 mocked requests,
@@ -92,9 +92,6 @@ installs and isolated declaration consumers are checked. A minified browser-targ
 bundle executes in an isolated VM with native text codecs and no Node globals;
 this does not constitute a full real-browser compatibility suite.
 
-[Benchmarks and raw results](bench/results/README.md) cover fresh Storage-shaped
+[Benchmarks and raw results](bench/isolated/README.md) cover fresh Storage-shaped
 parses, repeated parsing, attributes, ordered output, entities and validation.
-Fresh Storage-shaped parses take about 32% less time on Node and 27–28% less
-on Bun in these samples; all 13 aggregate cases favor VPM, with control noise
-and variable cases retained in the report. They measure parser operations, not upload throughput or deployed application
-performance. [Provenance](PROVENANCE.json) records the adapted implementation.
+[Provenance](PROVENANCE.json) identifies the target and earlier conformance fixture.

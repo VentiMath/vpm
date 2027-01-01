@@ -43,7 +43,7 @@ const targets = {
   'object-hash': {pkg:'vobject-hash',versions:/^3\.0\.0$/},
   '@google-cloud/storage': {pkg:'vgoogle-cloud-storage',versions:/^8\.4\.0$/},
   mime: {pkg:'vmime',versions:/^(?:3\.0\.0|4\.1\.2)$/},
-  'fast-xml-parser': {pkg:'vfast-xml-parser',versions:/^5\.11\.2$/},
+  'fast-xml-parser': {pkg:'vfast-xml-parser',versions:/^5\.(?:11\.2|12\.[02])$/},
   'fast-xml-builder': {pkg:'vfast-xml-builder',versions:/^1\.3\.(?:1|4)$/,esm:true},
   '@nodable/entities': { pkg: 'vnodable-entities', versions: /^3\.1\.0$/, esm: true },
   'path-expression-matcher': { pkg: 'vpath-expression-matcher', versions: /^1\.6\.2$/, esm: true },

@@ -1,8 +1,10 @@
 # XML parser comparison fixtures
 
 Pinned **fast-xml-parser 5.11.2** at
-`80e88a848b073fd630bc181291a24922c6d1e839`, with its six current helper versions
-locked independently. Runtime packages never ship these fixtures.
+`80e88a848b073fd630bc181291a24922c6d1e839`, with its six historical helper versions
+locked independently. The separate `current-xml-parser` alias pins 5.12.2 for the isolated
+benchmark and direct comparisons of metadata, currencies and CDATA. The runtime
+archives exclude both controls.
 
 `upstream/` retains the stable parser/validator sources, original declarations,
 MIT license, all 27 top-level spec files and 13 small referenced/example assets.

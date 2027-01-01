@@ -262,7 +262,7 @@ try {
     if (name === 'vfast-xml-parser') {
       assert.deepEqual(Object.keys(metadata.dependencies).sort(),['vfast-xml-builder','vis-unsafe','vnodable-entities','vpath-expression-matcher','vstrnum','vxml-naming']);
       const entries=run('tar',['-tzf',packed]).trim().split('\n').filter(f=>!f.endsWith('/')).map(f=>f.replace(/^package\//,''));
-      assert.deepEqual(entries.sort(),['LICENSE','README.md','PROVENANCE.json','index.js','index.mjs','index.d.ts','index.d.mts','package.json','lib/ignoreAttributes.js','lib/util.js','lib/validator.js',...['DocTypeReader','OptionsBuilder','OrderedObjParser','XMLParser','node2json','xmlNode'].map(n=>'lib/xmlparser/'+n+'.js')].sort());
+      assert.deepEqual(entries.sort(),['LICENSE','README.md','PROVENANCE.json','index.js','index.mjs','index.d.ts','index.d.mts','package.json','lib/scan.js','lib/util.js','lib/validator.js','lib/parser.js','lib/entities.js'].sort());
     }
     if (name === 'vfast-xml-builder') {
       assert.deepEqual(Object.keys(metadata.dependencies).sort(),['vpath-expression-matcher','vxml-naming']);

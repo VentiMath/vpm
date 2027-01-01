@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
 (async()=>{
- const root=path.resolve(__dirname,'..'),upstream=await import(pathToFileURL(path.resolve(__dirname,'../../../scripts/xml-parser-conformance/node_modules/fast-xml-parser/src/fxp.js')).href),vpm=require('..');
+ const root=path.resolve(__dirname,'..'),upstream=await import(pathToFileURL(path.resolve(__dirname,'../../../scripts/xml-parser-conformance/node_modules/current-xml-parser/src/fxp.js')).href),vpm=require('..');
  const initiation='<?xml version="1.0" encoding="UTF-8"?><InitiateMultipartUploadResult xmlns="https://storage.googleapis.com"><Bucket>fixture</Bucket><Key>café&amp;file</Key><UploadId>upload-123</UploadId></InitiateMultipartUploadResult>',buffer=Buffer.from(initiation);
  const initExpected={'?xml':'',InitiateMultipartUploadResult:{Bucket:'fixture',Key:'café&file',UploadId:'upload-123'}};
  const parts='<ListPartsResult>'+Array.from({length:128},(_,i)=>'<Part><PartNumber>'+(i+1)+'</PartNumber><ETag>&quot;tag-'+(i+1)+'&quot;</ETag><Size>4096</Size></Part>').join('')+'</ListPartsResult>';
