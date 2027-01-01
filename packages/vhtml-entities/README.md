@@ -1,7 +1,7 @@
 # vhtml-entities
 
 HTML entity encoding and decoding targeting **html-entities 2.6.0**, the stable
-upstream release checked on October 30, 2026. Zero runtime dependencies;
+upstream release checked on January 1, 2027. Zero runtime dependencies;
 CommonJS, native ES imports and bundled TypeScript declarations. Verified on
 Node.js 24 and Bun, including Google Cloud Storage 8.4.0 error-message decoding.
 
@@ -66,7 +66,7 @@ references; decoding HTML error text does not strip tags or sanitize markup.
 
 ## Evidence and performance
 
-**30 retained upstream runtime/metadata cases** and **21 focused tests** pass on
+**30 retained upstream runtime/metadata cases** and **22 focused tests** pass on
 both runtimes. Coverage includes every named entry at each level, all encoding
 modes, thousands of seeded comparisons and Unicode references, malformed input,
 option getters and long sparse/dense strings. Actual Storage `ApiError` constructors
@@ -74,13 +74,11 @@ decode 16 string/Buffer bodies, preserve error metadata, combine/deduplicate
 messages and bypass entity decoding for structured JSON errors. Controls run
 against the original package too; no live cloud service is used.
 
-[Paired measurements](bench/results/README.md) include plain text, Storage-shaped
+[Isolated measurements](bench/isolated/README.md) include plain text, Storage-shaped
 HTML errors, dense names, numbers, attributes and encoding. Raw samples, source
 hashes, process variation and identical-code controls are retained, including
-regressions. Plain-text decoding takes about 83% / 39% less time on Node / Bun,
-and Storage-shaped errors about 7% / 17% less. Bun Unicode `nonAscii` encoding
-regresses by about 21%; dense named decoding varies by process. Local conversion costs do not measure network or application latency.
+regressions. Escaping uses a five-entry mapping. Both numeric decoders share the same scalar checks. The measurements cover local conversions only.
 
 MIT. [PROVENANCE.json](PROVENANCE.json) records the upstream commit and integrity,
 retained data, encoder origins and intentional changes. [LICENSE](LICENSE) includes
-upstream and reused encoder attribution.
+attribution for the reference data and the earlier encoder.

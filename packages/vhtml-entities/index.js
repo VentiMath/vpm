@@ -18,10 +18,6 @@ function scalar(code){
   if(code===0||code>0x10ffff||(code>=0xd800&&code<=0xdfff))return '\ufffd';
   return String.fromCodePoint(numericUnicodeMap[code]||code);
 }
-function numeric(entity){
-  const hex=entity.charCodeAt(2)===120||entity.charCodeAt(2)===88;
-  return scalar(parseInt(entity.slice(hex?3:2),hex?16:10));
-}
 function singleNumeric(input){
   const hex=input.charCodeAt(2)===120||input.charCodeAt(2)===88,base=hex?16:10,start=hex?3:2;
   let index=start,code=0;
@@ -35,25 +31,10 @@ function singleNumeric(input){
   if(index===start||(input.charCodeAt(index)===59?index+1:index)!==input.length)return input;
   return scalar(code);
 }
-function escapeSpecial(input){
-  special.lastIndex=0;if(!special.test(input))return input;
-  let output='',last=0,index=special.lastIndex-1;
-  while(index<input.length){
-    let replacement;
-    switch(input.charCodeAt(index)){
-      case 34:replacement='&quot;';break;
-      case 38:replacement='&amp;';break;
-      case 39:replacement='&apos;';break;
-      case 60:replacement='&lt;';break;
-      case 62:replacement='&gt;';break;
-      default:
-        if(index-last<16){index++;continue;}
-        special.lastIndex=index+1;if(!special.test(input))return output+input.slice(last);
-        index=special.lastIndex-1;continue;
-    }
-    output+=input.slice(last,index)+replacement;last=++index;
-  }
-  return output+input.slice(last);
+// These five characters have the same spelling at every supported level.
+const escapes = Object.freeze({'"':'&quot;', "'":'&apos;', '&':'&amp;', '<':'&lt;', '>':'&gt;'});
+function escapeSpecial(input) {
+  return input.replace(special, character => escapes[character]);
 }
 function encode(value,configuration){
   const input=text(value,true);let selected='html5',mode='specialChars',format='decimal';
@@ -80,7 +61,7 @@ function decode(value,configuration){
   if(scope!=='body'&&scope!=='strict'&&scope!=='attribute')throw new TypeError('invalid decoding scope');
   if(input.indexOf('&')===-1)return input;
   const references=namedReferences[selected].entities,pattern=scope==='strict'?strict:scope==='attribute'?attribute:bodyRegExps[selected];
-  return input.replace(pattern,entity=>entity.charCodeAt(1)===35?numeric(entity):(references[entity]??entity));
+  return input.replace(pattern,entity=>entity.charCodeAt(1)===35?singleNumeric(entity):(references[entity]??entity));
 }
 exports.encode=encode;
 exports.decode=decode;

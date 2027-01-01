@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-30",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "html-entities",
     "version": "2.6.0",
@@ -11,11 +11,6 @@
     "repository": "mdevils/html-entities",
     "commit": "58d1635d40d858efd5b6540f7b62c3a382a35bf1",
     "manifest": "scripts/entities-conformance/upstream/SHA256.json"
-  },
-  "additionalSource": {
-    "path": "packages/vescape-html/index.js",
-    "commit": "e4a0132793e201f0567af8a573cd00370ee4eb56",
-    "origin": "escape-html 1.0.3 / VPM special-character scanning; attribution retained in LICENSE"
   },
   "changes": [
     "Preserve complete named data while generating frozen prototype-free named maps.",
@@ -29,12 +24,23 @@
   "verification": {
     "fixture": "scripts/entities-conformance",
     "upstreamCases": 30,
-    "focusedTests": 21,
+    "focusedTests": 22,
     "caller": "Storage 8.4.0 ApiError, 16 decoded bodies plus structured/direct bypass checks",
     "runtimes": [
       "Node.js 24",
       "Bun"
     ],
     "adaptations": "See scripts/entities-conformance/README.md for native assertion/type-erasure adapters, replacement build gates and generated data provenance."
+  },
+  "implementation": {
+    "kind": "independent",
+    "scope": "Storage API error decoding and HTML/XML character escaping."
+  },
+  "runtimeCodeSource": "Independent VPM encoders and decoders. Named character references and Unicode mappings retain their recorded upstream notices.",
+  "historicalSource": {
+    "path": "packages/vescape-html/index.js",
+    "commit": "e4a0132793e201f0567af8a573cd00370ee4eb56",
+    "origin": "escape-html 1.0.3 / VPM special-character scanning; attribution retained in LICENSE",
+    "status": "Earlier special-character scan replaced by the five-entry mapping in this revision."
   }
 }

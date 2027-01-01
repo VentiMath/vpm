@@ -66,3 +66,10 @@ test('long sparse, dense and unmatched inputs retain exact text',()=>{
  const unknown='&'+'z'.repeat(100000)+';';assert.equal(v.decode(unknown),unknown);
  assert.equal(v.encode('a'.repeat(100000)+'<'),'a'.repeat(100000)+'&lt;');
 });
+test('Storage error text preserves mixed named and long numeric references consistently', () => {
+  const text = 'writeups/a&amp;b/&#x' + '0'.repeat(4096) + '1f4dd;.pdf';
+  assert.equal(v.decode(text),'writeups/a&b/📝.pdf');
+  for (const ref of ['&#0;', '&#xD800;', '&#'+ '9'.repeat(4000) +';']) {
+    assert.equal(v.decode('File '+ref),'File '+v.decodeEntity(ref));
+  }
+});
