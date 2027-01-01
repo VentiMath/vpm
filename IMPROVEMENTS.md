@@ -2945,6 +2945,10 @@ application-wide performance improvement or application adoption.
 
 ## vstream-events
 
+The teeny-request 11.1.1 check delays reading after headers, then consumes
+a split binary response one chunk at a time. It checks exact byte order and
+one notification per direction without depending on network chunk sizes. See the [vstream-events measurements](packages/vstream-events/bench/isolated/README.md).
+
 Targets stream-events 1.0.5 and removes its `stubs` dependency. Read and write
 notifications have independent once-only state: upstream shares a mutable
 counter, leaving one direction emitting repeatedly. VPM preserves exact method

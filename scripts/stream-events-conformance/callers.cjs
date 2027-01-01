@@ -5,8 +5,12 @@ const fixture = createRequire(path.resolve(__dirname, '../retry-request-conforma
 module.exports = async function checkCallers(decorator = require('../../packages/vstream-events'), upstream = false, includeSDK = true) {
   let uses = 0;
   const teeny = require('./transport.cjs')(function counted(stream) { uses++; return decorator(stream); });
-  const body = Buffer.alloc(128 * 1024, 65);
-  const server = http.createServer((req, res) => res.end(body));
+  const body = Buffer.alloc(128 * 1024 + 3);
+  for (let i = 0; i < body.length; i++) body[i] = i % 251;
+  const server = http.createServer((req, res) => {
+    res.write(body.subarray(0, 711));
+    setImmediate(() => res.end(body.subarray(711)));
+  });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   try {
     const output = teeny({url: 'http://127.0.0.1:' + server.address().port});
@@ -14,7 +18,15 @@ module.exports = async function checkCallers(decorator = require('../../packages
     output.on('reading', () => reads++).on('writing', () => writes++);
     await once(output, 'response');
     assert.equal(reads, 0); assert.equal(output.readableLength, 0);
-    const chunks = []; for await (const chunk of output) chunks.push(chunk);
+    // Delay consumption until after headers. A paused reader may see coalesced
+    // writes, so verify the exact byte sequence without assuming chunk sizes.
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(reads, 0);
+    const chunks = [];
+    for await (const chunk of output) {
+      chunks.push(chunk);
+      await new Promise(resolve => setImmediate(resolve));
+    }
     assert.deepEqual(Buffer.concat(chunks), body);
     assert.equal(reads, 1);
     if (!upstream) assert.equal(writes, 1); else assert(writes > 0);

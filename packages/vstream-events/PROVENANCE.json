@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-29",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "stream-events",
     "version": "1.0.5",
@@ -21,5 +21,10 @@
     "Preserve explicit redecoration while preventing retained hooks or callbacks from repeating a notification or clobbering replacement methods.",
     "Support readable-only and writable-only streams; validate both directions before mutation.",
     "Supply self-contained structural types, including constructor-style .call(this) use."
-  ]
+  ],
+  "implementation": {
+    "kind": "independent",
+    "scope": "Lazy reads and per-direction stream start notifications for teeny-request and Storage"
+  },
+  "runtimeCodeSource": "VPM implementation. The upstream package is an external comparison fixture. See the source and license records for test provenance."
 }

@@ -82,3 +82,12 @@ not establish an application-wide throughput improvement or cloud deployment.
 MIT. [PROVENANCE.json](PROVENANCE.json) pins the comparison tarball, source commit
 and the later commit containing upstream's explicit license. The 1.0.5 manifest
 already declares MIT. The upstream notice is retained in [LICENSE](LICENSE).
+
+## Application checks
+
+The teeny-request 11.1.1 check delays reading after headers, then consumes
+a split binary response one chunk at a time. It checks exact byte order and
+one notification per direction without depending on network chunk sizes.
+
+[Isolated Node and Bun measurements](bench/isolated/README.md) include controls,
+process order and source hashes. These cases use local inputs.
