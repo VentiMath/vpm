@@ -26,30 +26,34 @@ const scalar = [
   "sint64",
 ];
 const typeId = (name) => scalar.indexOf(name);
-function normalize(T, o) {
+// Descriptor fields and nested messages are assembled with their final
+// cardinality below. Only option values supplied by a schema may express
+// a repeated field as a single value. Keep that conversion at the boundary
+// so enclosing files do not copy and re-convert each finished message.
+function normalizeOptions(T, o) {
   if (o == null) return o;
-  const out = {};
+  const out = Object.create(null);
   for (const [name, value] of Object.entries(o)) {
-    const f = T.fields[name];
+    const f = Object.hasOwn(T.fields, name) ? T.fields[name] : undefined;
     if (!f) {
       out[name] = value;
       continue;
     }
     f.resolve();
     const convert = (x) =>
-      f.resolvedType instanceof Type ? normalize(f.resolvedType, x) : x;
+      f.resolvedType instanceof Type ? normalizeOptions(f.resolvedType, x) : x;
     out[name] = f.repeated
       ? (Array.isArray(value) ? value : [value]).map(convert)
       : convert(value);
   }
   return out;
 }
-const make = (name, o) =>
-  descriptor[name].fromObject(normalize(descriptor[name], o));
+const make = (name, o) => descriptor[name].fromObject(o);
 const camel = (s) => s.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
-function options(o) {
+function options(type, o) {
   if (!o) return undefined;
-  return Object.fromEntries(Object.entries(o).map(([k, v]) => [camel(k), v]));
+  const values = Object.fromEntries(Object.entries(o).map(([k, v]) => [camel(k), v]));
+  return normalizeOptions(descriptor[type], values);
 }
 // Descriptor names use lexical qualification. Public lookup also searches
 // descendants for convenience, which must not shorten a cross-package name.
@@ -88,7 +92,7 @@ function fieldObject(f, syntax) {
   if (f.partOf) result.oneofIndex = f.parent.oneofsArray.indexOf(f.partOf);
   if (f.options?.default !== undefined)
     result.defaultValue = String(f.options.default);
-  if (f.options) result.options = options(f.options);
+  if (f.options) result.options = options("FieldOptions", f.options);
   if (f.jsonName !== undefined && f.jsonName !== (f.protoName || f.name))
     result.jsonName = f.jsonName;
   if (f.options?.proto3_optional) result.proto3Optional = true;
@@ -108,7 +112,7 @@ Enum.prototype.toDescriptor = function () {
       name,
       number,
     })),
-    options: options(this.options),
+    options: options("EnumOptions", this.options),
   });
 };
 Method.prototype.toDescriptor = function () {
@@ -119,14 +123,14 @@ Method.prototype.toDescriptor = function () {
     outputType: this.resolvedResponseType.fullName,
     ...(this.requestStream ? { clientStreaming: true } : {}),
     ...(this.responseStream ? { serverStreaming: true } : {}),
-    options: options(this.options),
+    options: options("MethodOptions", this.options),
   });
 };
 Service.prototype.toDescriptor = function () {
   return make("ServiceDescriptorProto", {
     name: this.name,
     method: this.methodsArray.map((m) => m.toDescriptor()),
-    options: options(this.options),
+    options: options("ServiceOptions", this.options),
   });
 };
 Type.prototype.toDescriptor = function (syntax = "proto2") {
@@ -137,9 +141,9 @@ Type.prototype.toDescriptor = function (syntax = "proto2") {
     enumType: [],
     oneofDecl: this.oneofsArray.map((x) => ({
       name: x.name,
-      options: options(x.options),
+      options: options("OneofOptions", x.options),
     })),
-    options: options(this.options),
+    options: options("MessageOptions", this.options),
   };
   for (const f of this.fieldsArray) {
     const fd = fieldObject(f, syntax);
@@ -194,7 +198,7 @@ Root.prototype.toDescriptor = function (syntax = "proto2") {
       enumType: [],
       service: [],
       extension: [],
-      options: options(ns.options),
+      options: options("FileOptions", ns.options),
     };
     for (const child of ns.nestedArray) {
       if (child instanceof Type)

@@ -9,6 +9,8 @@
   "checked": "2026-11-02",
   "license": "BSD-3-Clause",
   "changes": [
+    "Google SDK application archives include the independent runtime and descriptor path, with retained protocol schema data and declarations. They omit compatibility src and optional extensions.",
+    "Specialize singular open enum codecs, resolve names without rebuilding the entire reverse table and normalize repeated option fields at descriptor construction.",
     "Full, light and minimal public entries now use an independently written reader/writer, message reflection, schema loader/parser and application descriptor conversion runtime.",
     "Preserve reader bounds on errors, validate lengths and varint widths, protect shared zero, and preserve prototype-named fields as own data.",
     "Preserve exact 64-bit values through vlong, explicit presence, negative zero, closed enums, unknown fields and repeated singular-message merging.",

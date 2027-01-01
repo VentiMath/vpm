@@ -6,6 +6,7 @@ const materialPeers={'vmui-material':'https://github.com/VentiMath/vpm/releases/
 const tiptap=require('./tiptap-marks-conformance/release.cjs');
 const starter=require('./tiptap-marks-conformance/starter-release.cjs');
 const configs={
+ 'vprotobufjs':require('./google-wire-conformance/release.cjs'),
  'vduplexify':require('./storage-helpers-conformance/release.cjs'),
  'vfast-xml-parser':require('./xml-parser-conformance/release.cjs'),
  'vread-package-up':require('./functions-helpers-conformance/release.cjs'),
@@ -86,6 +87,7 @@ function build({family,ref,tag,out}) {
  const consumer={dependencies:Object.fromEntries(config.direct.map(name=>[name,manifest.packages.find(p=>p.name===name).url]))};
  Object.assign(consumer.dependencies,config.peers);
  if(config.overrides)consumer.overrides=Object.fromEntries(Object.entries(config.overrides).map(([peer,name])=>[peer,manifest.packages.find(p=>p.name===name).url]));
+ if(config.existingOverrides)Object.assign(consumer.overrides,config.existingOverrides);
  fs.writeFileSync(path.join(out,'consumer-package.json'),JSON.stringify(consumer,null,2)+'\n');
  const files=[...manifest.packages.map(p=>p.asset),'consumer-package.json','release-manifest.json'];
  if(family==='vmui-material'){

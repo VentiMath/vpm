@@ -16,6 +16,7 @@ async function main(){
  const expected={dependencies:{...Object.fromEntries(config.direct.map(n=>[n,manifest.packages.find(p=>p.name===n).url])),...config.peers}};
  if(config.overrides)expected.overrides=Object.fromEntries(Object.entries(config.overrides).map(([key,name])=>[key,manifest.packages.find(p=>p.name===name).url]));
 
+ if(config.existingOverrides)Object.assign(expected.overrides,config.existingOverrides);
  assert.deepEqual(consumer,expected);
  const files=[...manifest.packages.map(p=>p.asset),'consumer-package.json','release-manifest.json'];
  if(family==='vmui-material')files.push('vite-aliases.json','tsconfig-paths.json');
@@ -33,7 +34,7 @@ async function main(){
  for(const manager of ['npm','bun']){
   const dir=path.join(scratch,manager);fs.mkdirSync(dir);
   const local=Object.fromEntries(manifest.packages.map(p=>[p.name,'file:'+path.join(directory,p.asset)]));
-  if(family==='vpostcss'||family==='vjsonwebtoken'||family==='vgaxios'||family==='vread-package-up'||family==='vfast-xml-parser'||family==='vduplexify'){
+  if(family==='vpostcss'||family==='vjsonwebtoken'||family==='vgaxios'||family==='vread-package-up'||family==='vfast-xml-parser'||family==='vduplexify'||family==='vprotobufjs'){
    require(fixture+'/installed.cjs')({dir,manager,manifest,consumer,local,published,run,installOnly});
    continue;
   }

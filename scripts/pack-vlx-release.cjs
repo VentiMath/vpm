@@ -1,5 +1,6 @@
 'use strict';
-// Pack a committed vlx snapshot. Only dependency locations are rewritten;
+// Pack a committed snapshot. A scoped application release can narrow the
+// manifest's files and exports as well as pin dependencies. All included
 // runtime, declarations, CSS, license and provenance bytes must match the commit.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {execFileSync}=require('node:child_process'),{createHash}=require('node:crypto');
@@ -31,6 +32,18 @@ function build({ref,tag,out,externalPins={},packageName='vlx',tagPrefix='vlx',in
      assert.equal(name,'v'+baseline.package,name+': registry source does not match package');
     }
     assert.equal(original.version,baseline.version,name+': package version must match the upstream baseline');
+   }
+   if(name==='vprotobufjs') {
+    // Keep the general compatibility fixtures available to workspace tests.
+    // Only the independent Google SDK runtime goes into application releases.
+    published.files = original.files.filter(file=>file!=='src/' && file!=='ext/');
+    published.files.push('ext/descriptor.js','ext/descriptor.d.ts','ext/descriptor.generated.d.ts');
+    for(const key of Object.keys(published.exports)){
+     if(key.startsWith('./src/') || key.startsWith('./ext/'))delete published.exports[key];
+    }
+    for(const key of ['./ext/descriptor','./ext/descriptor.js']){
+     published.exports[key]={types:'./ext/descriptor.d.ts',default:'./ext/descriptor.js'};
+    }
    }
    for(const field of ['dependencies','optionalDependencies'])for(const dependency of Object.keys(published[field]||{})) {
     // Only explicitly listed, version-matched dependencies may come from

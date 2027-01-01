@@ -377,3 +377,47 @@ test("specialized implicit int64 presence uses the same word coercion as writing
   ])
     assert.equal(T.encode({ value }).finish().length, 0);
 });
+
+test("singular open enums keep unknown values, aliases and explicit zero", () => {
+  const schema = pb.parse('syntax="proto3"; enum Code { ZERO=0; ONE=1; } message Reply { oneof data { Code result=1; string text=2; } Code status=3; }').root;
+  const T = schema.lookupType("Reply");
+  const E = schema.lookupEnum("Code");
+  const first = T.fromObject({result:"ZERO", status:"missing"});
+  assert.ok(T._fastCodec);
+  assert.deepEqual([...T.encode(first).finish()], [8,0]);
+  assert.equal(Object.hasOwn(first,"status"),false);
+  assert.deepEqual(T.toObject(first,{enums:String,oneofs:true}), {result:"ZERO",data:"result"});
+  assert.deepEqual([...T.encode({status:0}).finish()], []);
+  for (const status of [-1, 72, 2147483647, -2147483648]) {
+    const m = T.decode(T.encode({status}).finish());
+    assert.equal(T.toObject(m,{enums:String}).status,status);
+  }
+  assert.equal(T.decode(Uint8Array.of(8,0,8,1)).result,1);
+  assert.throws(()=>T.decode(Uint8Array.of(10,0)),/wire type/);
+  E.add("ALIAS",1);
+  const label = () => T.toObject({result:1},{enums:String}).result;
+  assert.equal(label(),"ONE");
+  E.remove("ONE");
+  assert.equal(label(),"ALIAS");
+  E.values.ALIAS=2;
+  assert.equal(label(),1);
+  assert.equal(T.fromObject({result:"ALIAS"}).result,2);
+});
+
+test("descriptor conversion normalizes repeated options without mutating the schema", () => {
+  require("../ext/descriptor");
+  const root = new pb.Root();
+  const ns = root.define("test");
+  const T = new pb.Type("Item");
+  const option = {name:[{namePart:"x",isExtension:true}],identifierValue:"y"};
+  const field = new pb.Field("value",1,"string");
+  field.setOption("uninterpreted_option",option);
+  T.add(field);
+  ns.add(T);
+  const one = root.toDescriptor("proto3").file[0].messageType[0].field[0];
+  assert.equal(one.options.uninterpretedOption[0].identifierValue,"y");
+  one.options.uninterpretedOption[0].name[0].namePart = "different";
+  assert.equal(option.name[0].namePart,"x");
+  const again = T.toDescriptor("proto3").field[0].options.uninterpretedOption;
+  assert.equal(again[0].name[0].namePart,"x");
+});

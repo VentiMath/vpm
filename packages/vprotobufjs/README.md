@@ -5,9 +5,10 @@ GAX and Firestore. Version **8.8.1** matches the upstream API comparison target;
 it does not promise every upstream tooling API. Supports Node 24+, Bun and browser
 bundling, with one runtime dependency, `vlong`.
 
-The application-used runtime is rewritten. It is built and locally validated,
-but has not been released or adopted by VentiMath. Retained compatibility code
-and schema data are identified in [provenance](PROVENANCE.json).
+The [Google SDK application archive](../../scripts/google-wire-conformance)
+includes the independent runtime, descriptor conversion, declarations and
+protocol data. The additional workspace compatibility sources listed in
+[provenance](PROVENANCE.json) are excluded from that archive.
 
 ```js
 import { parse } from 'vprotobufjs';
@@ -31,7 +32,8 @@ message conversion, schema parsing/loading and application descriptor conversion
 Protocol encoding follows the [Protocol Buffers wire specification](https://protobuf.dev/programming-guides/encoding/).
 Message constructors and scalar, repeated, map and nested-message codecs
 specialize validated templates once. Only whitelisted wire methods, checked field
-IDs and JSON-quoted names enter generated functions. Closed enums and groups
+IDs and JSON-quoted names enter generated functions. Singular open enums use signed int32 wire operations. Closed enums, enum
+collections and groups
 retain the checked interpreter. Environments blocking dynamic functions use the
 interpreter and ordinary constructors for every message.
 
@@ -75,6 +77,15 @@ protocol data, with upstream attribution and licenses preserved.
 
 ## Validation and performance
 
+[Firestore measurements](bench/isolated/README.md) compare the same
+proto-loader with the pinned GAX protobuf.js 7.6.6 runtime. Building the
+service definition took 8.2 versus 4.8 ms on Node and 4.9 versus 3.5 ms on
+Bun. Decoding a GetDocument response took 35.3% less time on Node and
+9.4% less on Bun. Encoding took 8.6% more time on Node. On Bun the encoding
+difference was smaller than the control variation. These measurements cover
+local work without network requests.
+
+
 On Node 24 and Bun, 343 paired scalar, seeded and full Firestore-schema messages
 match upstream. Fifteen unchanged upstream binary/RPC test files run against the
 new public runtime; 185 loader comparisons cover exact descriptors, wire bytes
@@ -116,4 +127,4 @@ Empty namespaces use `nested === undefined`, allocate an own-key-safe map on the
 first child and restore the empty shape after the last removal. This matches
 GAX's fallback loader and the declaration now reflects the optional property.
 The namespace cache and mutation protections remain tested; the protobuf unit
-suite has 30 cases after this compatibility follow-up.
+suite has 32 cases including open enum and repeated descriptor option checks.

@@ -12,9 +12,11 @@ module.exports = function compile(type, util, wire, wireTypes, helpers) {
       typeof f.name !== "string"
     )
       throw TypeError("invalid field");
-    // Closed enums and groups retain the checked interpreter until specialized.
-    if (f.resolvedType instanceof helpers.Enum || f.resolvedType?.group)
-      return null;
+    // Open singular enums have the same wire contract as int32. Closed
+    // enums need unknown-field preservation and containers need filtering.
+    if (f.resolvedType?.group) return null;
+    if (f.resolvedType instanceof helpers.Enum &&
+        (f.map || f.repeated || helpers.closedEnum(f))) return null;
     if (!f.resolvedType && !Object.hasOwn(wireTypes, f.type)) return null;
     if (f.map && !Object.hasOwn(wireTypes, f.keyType)) return null;
   }
@@ -32,16 +34,21 @@ module.exports = function compile(type, util, wire, wireTypes, helpers) {
   const check = (actual, expected) =>
     `if((${actual})!==${expected})throw Error('invalid wire type');`;
   function write(f, i, id, value) {
+    if (f.resolvedType instanceof helpers.Enum)
+      return `w.uint32(${id * 8}).int32(${value});`;
     return f.resolvedType
       ? `w.uint32(${id * 8 + 2}).fork();types[${i}].encode(${value},w,depth+1);w.ldelim();`
       : `w.uint32(${id * 8 + wireTypes[f.type]}).${f.type}(${value});`;
   }
   function read(f, i) {
+    if (f.resolvedType instanceof helpers.Enum) return 'r.int32()';
     return f.resolvedType
       ? `types[${i}].decode(r,r.size(),depth+1)`
       : `r.${f.type === "string" && f.feature("utf8_validation") === "VERIFY" ? "stringVerify" : f.type}()`;
   }
   function input(f, i) {
+    if (f.resolvedType instanceof helpers.Enum)
+      return `helpers.convert(fields[${i}],v,depth)`;
     if (f.resolvedType) return `types[${i}].fromObject(v,depth+1)`;
     if (f.long)
       return `util.Long?util.Long.fromValue(v,${f.type === "uint64" || f.type === "fixed64"}):Number(v)`;
@@ -53,6 +60,8 @@ module.exports = function compile(type, util, wire, wireTypes, helpers) {
     return f.type === "uint32" || f.type === "fixed32" ? "v>>>0" : "v|0";
   }
   function output(f, i) {
+    if (f.resolvedType instanceof helpers.Enum)
+      return `helpers.convertOut(fields[${i}],v,o,depth)`;
     if (f.resolvedType)
       return `v===null?null:types[${i}].toObject(v,o,depth+1)`;
     if (f.long)
@@ -65,11 +74,13 @@ module.exports = function compile(type, util, wire, wireTypes, helpers) {
     const i = fields.indexOf(f),
       key = JSON.stringify(f.name),
       prop = `m[${key}]`,
-      wt = f.resolvedType ? 2 : wireTypes[f.type];
+      isEnum = f.resolvedType instanceof helpers.Enum,
+      wt = isEnum ? 0 : f.resolvedType ? 2 : wireTypes[f.type];
     let present = `${prop}!=null&&Object.hasOwn(m,${key})`;
     if (f.required) present = `${prop}!=null`;
     else if (!f.explicit && !f.repeated && !f.map) {
-      if (f.type === "string" || f.bytes) present += `&&${prop}.length!==0`;
+      if (isEnum) present += `&&(${prop}!==0||Object.is(${prop},-0))&&${prop}!==false`;
+      else if (f.type === "string" || f.bytes) present += `&&${prop}.length!==0`;
       else if (f.long) present += `&&!zero(${prop})`;
       else if (f.type === "float" || f.type === "double")
         present += `&&(${prop}!==0||Object.is(${prop},-0))`;
@@ -100,7 +111,7 @@ module.exports = function compile(type, util, wire, wireTypes, helpers) {
         (scalar ? "}" : "");
     } else {
       body = check("tag&7", wt) + `const v=${read(f, i)};`;
-      body += f.resolvedType
+      body += f.resolvedType && !isEnum
         ? `if(Object.hasOwn(m,${key}))helpers.merge(types[${i}],${prop},v,depth+1);else {${assign("m", f.name, "v")}}`
         : assign("m", f.name, "v");
     }
@@ -132,7 +143,9 @@ module.exports = function compile(type, util, wire, wireTypes, helpers) {
       );
     } else {
       from.push(
-        `{const v=o[${key}];if(v!=null){${assign("m", f.name, incoming)}}}`,
+        f.resolvedType instanceof helpers.Enum
+          ? `{const v=o[${key}];if(v!=null){const n=${incoming};if(n!==undefined){${assign("m", f.name, "n")}}}}`
+          : `{const v=o[${key}];if(v!=null){${assign("m", f.name, incoming)}}}`,
       );
       to.push(
         `{${!f.partOf ? `if(o.defaults){const v=fields[${i}].defaultValue;${assign("result", f.name, outgoing)}}` : ""}const v=${prop};if(v!=null&&Object.hasOwn(m,${key})){${assign("result", f.name, outgoing)}${f.partOf ? `if(o.oneofs){${assign("result", f.partOf.name, key)}}` : ""}}}`,

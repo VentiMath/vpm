@@ -58,7 +58,7 @@ function graph(config, hosts, dir, manifest, stage = false) {
 function installed(config, hosts, caller, {dir,manager,manifest,consumer,local,published,run}) {
   const npm = manager === 'npm';
   fs.writeFileSync(path.join(dir,'package.json'),JSON.stringify({
-    private:true, dependencies:config.host, overrides:published ? consumer.overrides : {},
+    private:true, dependencies:config.host, overrides:published ? consumer.overrides : (config.existingOverrides ?? {}),
   }));
   const modules = path.join(dir,'node_modules');
   const flags = ['--ignore-scripts','--omit=optional',...(npm ? ['--no-audit','--no-fund'] : [])];
@@ -76,6 +76,7 @@ function installed(config, hosts, caller, {dir,manager,manifest,consumer,local,p
   };
   run(manager,['install',...flags],dir);
   const initial = fs.readFileSync(lock);
+  for (const url of Object.values(config.existingOverrides ?? {})) assert.ok(initial.includes(url),url);
   if (published) for (const item of manifest.packages) assert.ok(initial.includes(item.url),item.name);
   verify();
   fs.rmSync(modules,{recursive:true,force:true});

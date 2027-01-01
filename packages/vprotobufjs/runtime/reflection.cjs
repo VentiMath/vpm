@@ -298,6 +298,15 @@ class Root extends Namespace {
     return require("./schema.cjs").loadSync(this, files, options || {});
   }
 }
+// Most descriptor fields use small enums. Look up one name without
+// constructing the complete reverse object for every field. Scan the
+// current values so edits and duplicate IDs retain first-name precedence.
+function enumName(type, value) {
+  const values = type.values;
+  if (typeof value !== "number") return type.valuesById[value];
+  for (const name in values)
+    if (values[name] === value && Object.hasOwn(values, name)) return name;
+}
 class Enum extends ReflectionObject {
   constructor(name, values = {}, options, comment, comments) {
     super(name, options);
@@ -678,7 +687,7 @@ class Type extends Namespace {
         util,
         require("./wire.cjs"),
         scalarWire,
-        { Enum, convert, merge: mergeMessage },
+        { Enum, convert, convertOut, closedEnum, merge: mergeMessage },
       );
       if (this._fastCodec) {
         this.encode = this._fastCodec.encode;
@@ -1004,7 +1013,7 @@ function closedEnum(f) {
   );
 }
 function unknownEnum(f, value) {
-  return closedEnum(f) && !Object.hasOwn(f.resolvedType.valuesById, value);
+  return closedEnum(f) && enumName(f.resolvedType, value) === undefined;
 }
 function rememberUnknown(m, r, bytes) {
   if (!r.discardUnknown) {
@@ -1051,7 +1060,7 @@ function convertOut(f, v, o, depth) {
   if (f.resolvedType instanceof Type)
     return f.resolvedType.toObject(v, o, depth + 1);
   if (f.resolvedType instanceof Enum)
-    return o.enums === String ? (f.resolvedType.valuesById[v] ?? v) : v;
+    return o.enums === String ? (enumName(f.resolvedType, v) ?? v) : v;
   if (f.long) {
     if (o.longs === String)
       return typeof v === "number"
