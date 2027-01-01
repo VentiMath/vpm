@@ -1,5 +1,35 @@
 # Installing VPM packages
 
+## Highlighting and scheduling
+
+[Install vprismjs](https://github.com/VentiMath/vpm/releases/tag/vprismjs-1.30.0)
+for manual highlighting. [Use vscheduler](https://github.com/VentiMath/vpm/releases/tag/vscheduler-0.28.0)
+for React DOM 19.3.1. The releases can be adopted independently.
+Merge the relevant entries into the application's existing manifest.
+
+```json
+{
+  "dependencies": {
+    "vprismjs": "https://github.com/VentiMath/vpm/releases/download/vprismjs-1.30.0/vprismjs-1.30.0.tgz"
+  },
+  "overrides": {
+    "scheduler": "https://github.com/VentiMath/vpm/releases/download/vscheduler-0.28.0/vscheduler-0.28.0.tgz"
+  }
+}
+```
+
+Import the [highlighter](../packages/vprismjs) as `import * as Prism from 'vprismjs'`.
+Replace separate language registration imports with the built-in grammar
+registry. Remove `prismjs` and `@types/prismjs` once all imports have moved.
+A reader that switches themes can use the CSS strings from `vprismjs/themes`.
+The palette and nested JSX highlighting can look different.
+
+React DOM imports `scheduler` by name. The override points that request at the
+[vscheduler](../packages/vscheduler) archive. Keep the existing React and React DOM
+dependencies. No new direct dependency or Vite alias is needed. Rebuild the lock
+and verify React DOM's resolved package name is `vscheduler`.
+See the [installation checks](../scripts/release-verification/2026-12-31-prism-scheduler.json).
+
 ## Site helpers
 
 Install either package directly. Both include their types and have no dependencies.

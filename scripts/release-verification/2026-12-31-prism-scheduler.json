@@ -1,0 +1,38 @@
+{
+  "checkedOn": "2026-12-31",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.5.0",
+    "TypeScript 7"
+  ],
+  "appCommit": "d4a643feedba917989e928e4d1aadfdae5b7026a",
+  "verification": [
+    "GitHub asset digests and all eight public downloads match the staged bytes. Fresh npm and Bun installs and frozen reinstalls used only the consumer manifests with React 19.3.1 for the scheduler override.",
+    "Prism passed strict types, 13 reference comparisons, both themes and seven browser update scenarios. All 87 static checkout examples kept their source text. Three differed in JSX token styling.",
+    "Both runtimes matched 774 deterministic scheduler traces. React DOM imported vscheduler through the override without an additional direct dependency or alias. Chrome verified transitions, urgent work, focus, hydration, Suspense retries, cancellation and cleanup.",
+    "The isolated site used the DOM r2 pin with CSS globals and a fixed-year calendar test fixture. Typecheck, production build and 775 tests in 80 targeted files passed. The lock shrank by one record against DOM r2 alone. These are focused results, not a full application suite."
+  ],
+  "releases": [
+    {
+      "tag": "vprismjs-1.30.0",
+      "sourceCommit": "c1898f1c6e929724d1673210782cd3ac0dfab94c",
+      "package": "vprismjs",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vprismjs-1.30.0/vprismjs-1.30.0.tgz",
+      "archiveSha256": "f2ed7dd06f1c09afb02308dd3f1110e3a376a99a9d67300414934393b073b67d",
+      "archives": 1,
+      "assets": 4,
+      "checksumsSha256": "cf34e3ebf03704f64de206802a8f3aa15ef3766a7f88852828111b1d9bfeb380"
+    },
+    {
+      "tag": "vscheduler-0.28.0",
+      "sourceCommit": "c1898f1c6e929724d1673210782cd3ac0dfab94c",
+      "package": "vscheduler",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vscheduler-0.28.0/vscheduler-0.28.0.tgz",
+      "archiveSha256": "d736a3098cc88578699ea96eb7b51b4b2ca8caa372566306c1c0f97b226ec650",
+      "archives": 1,
+      "assets": 4,
+      "checksumsSha256": "596fd90594d76f42eb04ffbd5c56c303a985910a1268ea1cab71bf8ebdc18bdc"
+    }
+  ]
+}

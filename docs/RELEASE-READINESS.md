@@ -1,8 +1,8 @@
 # Release readiness
 
 As of December 31, 2026 the workspace has **556 package folders**. GitHub has
-**47 release families** with 96 published revisions and archives for **211 distinct
-package folders**. The other 345 folders have no published archive. Each family
+**49 release families** with 98 published revisions and archives for **213 distinct
+package folders**. The other 343 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -320,7 +320,8 @@ entries blurred those boundaries.
 | `vreact-refresh` | Unpublished. [React Fast Refresh in Vite](../scripts/react-refresh-conformance) | Babel transform for the Vite React plugin. That plugin ships its own browser runtime. |
 | `vpostcss` | Unpublished. [Vite CSS processing](../scripts/postcss-conformance) | Imports and URL rewriting with Vite 6.4.1. Custom syntax and arbitrary third-party plugin compatibility remain outside scope. |
 | `vcrypto-js` | Unpublished. [Frontend checks](../scripts/crypto-js-conformance#frontend-substitution) | Replace crypto-js and its type package together. Use the exported WordArray type in the mock API. Only the contest and mock caller subset is supported. |
-| `vprismjs` | Unpublished. [Code examples and JSON settings](../scripts/reader-conformance) | Replace prismjs and its type package together. Use the built-in registry and vprismjs/themes in the documentation helper. Custom grammars and plugins are outside scope. |
+| `vscheduler` | [Published 0.28.0](INSTALLATION.md#highlighting-and-scheduling). [React checks](../scripts/scheduler-conformance) | Verified through the React DOM 19.3.1 dependency override. Profiling and mock entries are outside scope. |
+| `vprismjs` | [Published 1.30.0](INSTALLATION.md#highlighting-and-scheduling). [Code examples and JSON settings](../scripts/reader-conformance) | Replace prismjs and its type package together. Use the built-in registry and vprismjs/themes in the documentation helper. Custom grammars and plugins are outside scope. |
 | `vbabel-runtime` | Unpublished. [Babel runtime helpers for date pickers](../scripts/babel-runtime-conformance) | Only extends and objectWithoutPropertiesLoose in the date and time pickers. Map just those helper imports. |
 | `vprop-types` | Unpublished. [Prop types for React components](../scripts/prop-types-conformance) | Explicit checks and library declarations. React 19 elements and bigint children are supported. Production skips validation. |
 | `vgooglemaps-js-api-loader` | Unpublished. Document-scoped Google Maps JavaScript loading for browser applications. | [Removal trial](../scripts/google-maps-conformance#dependency-removal-trial). Retire the unrouted example. If restored, verify the live map with an authorized browser key. |
