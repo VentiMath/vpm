@@ -548,10 +548,10 @@ Modifiers, `popperOptions`, `popperRef` and the root slot remain unimplemented.
 
 ## Firestore transport trial
 
-A [local candidate](../scripts/google-wire-conformance) combined
-`vprotobufjs`, `vlong` and `vlodash.camelcase` with the logging archive
-already in the Google HTTP release. It passed the isolated Functions checks
-and reduced the preceding trial by ten lock records. The candidate still
-uses the SDK's gRPC loader and both GAX branches. The [performance report](../packages/vprotobufjs/bench/isolated/README.md)
-shows that creating a service definition remains slower than the pinned
-protobuf.js 7 comparison.
+The [published overrides](INSTALLATION.md#firestore-transport) reduced the
+previous isolated Functions trial from 302 to 292 lock records. All 210
+test files passed, along with typecheck and build. On Node and Bun, both
+installation layouts matched 23 Firestore workflow results and 25 decoded
+requests against a loopback control. This trial kept the SDK loader and
+both GAX branches. [Service definition setup](../packages/vprotobufjs/bench/isolated/README.md)
+remains slower than the pinned protobuf.js 7 comparison.

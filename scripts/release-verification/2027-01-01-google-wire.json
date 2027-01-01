@@ -1,0 +1,40 @@
+{
+  "checkedOn": "2027-01-01",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.5.0",
+    "TypeScript 7"
+  ],
+  "appCommit": "132ebcdd55fad52b3e6d2f0f38278a6b48bdfa41",
+  "verification": [
+    "All six published assets matched the staged bytes and GitHub digests. Fresh and frozen npm and Bun installs used public URLs.",
+    "Four overrides include the existing Google HTTP logging utility. The five release groups exercised 40 distinct packages in Functions.",
+    "Both the frozen Bun install and a production-style npm install verified 17 method aliases, 23 workflow results and 25 decoded Firestore RPCs on Node and Bun.",
+    "An isolated Functions checkout passed typecheck, build and 210/210 test files. Lock records fell from 302 to 292. No live cloud services or deployments were used."
+  ],
+  "releases": [
+    {
+      "tag": "vprotobufjs-8.8.1",
+      "sourceCommit": "1f28122938b302d7cb3694ac3c6b31a6f5039b42",
+      "package": "vprotobufjs",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vprotobufjs-8.8.1/vprotobufjs-8.8.1.tgz",
+      "archiveSha256": "ac5ecb32957e5c94d8d164864c830cc8fc0c02983b32bef8b80b5b767a27e9b7",
+      "archives": 3,
+      "assets": 6,
+      "checksumsSha256": "af7a91c36f984fc96f138ddd3aa400bea6680eda86857aef7d8427066f29db7e",
+      "helpers": [
+        {
+          "package": "vlong",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vprotobufjs-8.8.1/vlong-5.3.2.tgz",
+          "archiveSha256": "2f39a99baa0d26226571b5fe02b6ed9be5637c1f2f9779694be78548ac7cfd9d"
+        },
+        {
+          "package": "vlodash.camelcase",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vprotobufjs-8.8.1/vlodash.camelcase-4.3.0.tgz",
+          "archiveSha256": "9e13fdaf0c1cde2f3a08f9e1153287c2f1203640d4a5c8513c5d7f91de3baa39"
+        }
+      ]
+    }
+  ]
+}

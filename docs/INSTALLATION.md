@@ -1,5 +1,17 @@
 # Installing VPM packages
 
+## Firestore transport
+
+Merge the four overrides from the [vprotobufjs 8.8.1 manifest](https://github.com/VentiMath/vpm/releases/download/vprotobufjs-8.8.1/consumer-package.json)
+into Functions alongside the earlier SDK groups. They cover protobufjs,
+long, lodash.camelcase and the Google HTTP logging helper. Keep the SDK's
+loader and Proto3 JSON serializer. Refresh the lockfile, check a frozen
+install and exercise the [Firestore comparison](../scripts/google-wire-conformance).
+
+See the [release verification](../scripts/release-verification/2027-01-01-google-wire.json)
+for the three new archives and the [Google HTTP release](https://github.com/VentiMath/vpm/releases/tag/vgaxios-8.3.2)
+for the shared logging override.
+
 ## Storage and Firestore helpers
 
 Merge all six overrides from the [vduplexify 4.1.3 manifest](https://github.com/VentiMath/vpm/releases/download/vduplexify-4.1.3/consumer-package.json)

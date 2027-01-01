@@ -1,10 +1,14 @@
 # Release readiness
 
 As of January 1, 2027 the workspace has **556 package folders**. GitHub has
-**65 release families** with 114 published revisions and archives for **280 distinct
-package folders**. The other 276 folders have no published archive. Each family
+**66 release families** with 115 published revisions and archives for **283 distinct
+package folders**. The other 273 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
+
+[Firestore transport](INSTALLATION.md#firestore-transport) ships three
+new archives and reuses the Google HTTP logging helper. The
+[combined trial](ADOPTION.md#firestore-transport-trial) passed on both layouts.
 
 [Storage and Firestore helpers](INSTALLATION.md#storage-and-firestore-helpers)
 ship six overrides for the [combined SDK trial](ADOPTION.md#storage-and-firestore-trial).
