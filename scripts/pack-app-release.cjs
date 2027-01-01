@@ -6,6 +6,7 @@ const materialPeers={'vmui-material':'https://github.com/VentiMath/vpm/releases/
 const tiptap=require('./tiptap-marks-conformance/release.cjs');
 const starter=require('./tiptap-marks-conformance/starter-release.cjs');
 const configs={
+ 'vpostcss':require('./vite-files-conformance/release.cjs'),
  'vtailwindcss-vite':require('./tailwind-build-conformance/release.cjs'),
  'vtailwindcss-typography':{names:['vtailwindcss-typography'],direct:['vtailwindcss-typography'],fixture:'tailwindcss-typography',leaf:true,consumerCheck:true},
  'vcapacitor-app':{

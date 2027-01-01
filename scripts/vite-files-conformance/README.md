@@ -86,3 +86,28 @@ node scripts/testing-library-conformance/leaf-archives.cjs vtinyglobby scripts/v
 [Benchmarks](../../packages/vtinyglobby/bench/results) compare 0.2.17 to VPM
 on a 196-file fixture. Each operation includes planning and walking. Tree
 creation and validation happen outside timing.
+
+## Vite 8 build release
+
+This group has five overrides and no direct runtime dependencies to add
+to the app. The original import names belong to Vite, Lightning CSS and
+Rolldown. All nine archives have VPM names. The build shares the
+vsource-map-js URL from the Tailwind release.
+
+```sh
+node scripts/pack-app-release.cjs --family vpostcss --ref HEAD --tag vpostcss-8.5.35 --out /tmp/vpostcss-8.5.35
+node scripts/check-app-release.cjs /tmp/vpostcss-8.5.35
+```
+
+The verifier resolves each package from its actual caller, checks the
+manifest and source hashes, reinstalls with a frozen lock, then uses Node
+and Bun to build a Vite project and request modules in development.
+The fixture checks CSS asset URLs, source maps and eager glob selection.
+Before publication Bun needs the unpublished glob archives unpacked
+over its locked hosts. After publication run the verifier with
+`--published` to check every public download and install directly with
+both package managers.
+
+Remove Sass and its watcher before adopting this group. The picomatch
+scope excludes regex generation for watcher ignores and custom
+string-valued Vite `assetsInclude` rules.

@@ -33,6 +33,10 @@ async function main(){
  for(const manager of ['npm','bun']){
   const dir=path.join(scratch,manager);fs.mkdirSync(dir);
   const local=Object.fromEntries(manifest.packages.map(p=>[p.name,'file:'+path.join(directory,p.asset)]));
+  if(family==='vpostcss'){
+   require('./vite-files-conformance/installed.cjs')({dir,manager,manifest,consumer,local,published,run,installOnly});
+   continue;
+  }
   if(family==='vtiptap-extension-list'){
    require('./tiptap-marks-conformance/list-release.cjs').check({dir,manager,manifest,consumer,local,published,run});
    continue;
