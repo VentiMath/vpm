@@ -102,11 +102,11 @@ now have current comparison targets:
 | Runtime dependency removed | vobject-hash | Retained object-hash 3.0.0 comparison package; GAX now owns its JSON cache | [object-hash 3.0.0](https://www.npmjs.com/package/object-hash), checked October 30, 2026 |
 | Caller paths verified | vgoogle-cloud-storage | @google-cloud/storage 8.4.0; object and signing operations, Firebase Admin 12.7.0 factory | [Storage 8.4.0](https://www.npmjs.com/package/@google-cloud/storage), checked October 30, 2026 |
 | Caller paths verified | vmime | mime 4.1.2; Storage 8.4.0 upload/compose callers using mime 3.0.0 | [mime 4.1.2](https://www.npmjs.com/package/mime), checked October 30, 2026 |
-| Caller paths verified | vfast-xml-parser | fast-xml-parser 5.11.2; Storage 8.4.0 multipart callers | [fast-xml-parser 5.11.2](https://www.npmjs.com/package/fast-xml-parser), checked October 30, 2026 |
-| Caller paths verified | vfast-xml-builder | fast-xml-builder 1.3.1; parser 5.11.2 and Storage 8.4.0 callers | [fast-xml-builder 1.3.1](https://www.npmjs.com/package/fast-xml-builder), checked October 30, 2026 |
+| Caller paths verified | vfast-xml-parser | fast-xml-parser 5.12.2; Storage 8.4.0 multipart callers | [fast-xml-parser 5.12.2](https://www.npmjs.com/package/fast-xml-parser), checked January 1, 2027 |
+| Caller paths verified | vfast-xml-builder | fast-xml-builder 1.3.4; parser 5.11.2 and Storage 8.4.0 callers | [fast-xml-builder 1.3.4](https://www.npmjs.com/package/fast-xml-builder), checked January 1, 2027 |
 | Caller paths verified | vnodable-entities | @nodable/entities 3.1.0; parser 5.11.2 and Storage 8.4.0 callers | [@nodable/entities 3.1.0](https://www.npmjs.com/package/@nodable/entities), checked October 30, 2026 |
 | Caller paths verified | vpath-expression-matcher | path-expression-matcher 1.6.2; parser 5.11.2, builder 1.3.1 and Storage 8.4.0 callers | [path-expression-matcher 1.6.2](https://www.npmjs.com/package/path-expression-matcher), checked October 30, 2026 |
-| Caller paths verified | vxml-naming / vis-unsafe | xml-naming 0.3.0, is-unsafe 2.0.3, parsers 5.11.2, 5.12.0 and 5.12.2, builders 1.3.1 and 1.3.4 and Storage 8.4.0 callers | [xml-naming](https://www.npmjs.com/package/xml-naming), [is-unsafe](https://www.npmjs.com/package/is-unsafe), checked October 30, 2026 |
+| Caller paths verified | vxml-naming / vis-unsafe | xml-naming 0.3.1, is-unsafe 2.0.4, parsers 5.11.2, 5.12.0 and 5.12.2, builders 1.3.1 and 1.3.4 and Storage 8.4.0 callers | [xml-naming](https://www.npmjs.com/package/xml-naming), [is-unsafe](https://www.npmjs.com/package/is-unsafe), checked January 1, 2027 |
 | Caller paths verified | vanynum / vstrnum | anynum 1.0.1, strnum 2.5.1; fast-xml-parser 5.11.2 and 5.12.0 with Storage 8.4.0 multipart XML | [anynum](https://www.npmjs.com/package/anynum), [strnum](https://www.npmjs.com/package/strnum), checked October 30, 2026 |
 | Caller paths verified | vhtml-entities | html-entities 2.6.0; Storage 8.4.0 ApiError decoding | [html-entities 2.6.0](https://www.npmjs.com/package/html-entities), checked October 30, 2026 |
 | Caller paths verified | vretry / vasync-retry | retry 0.13.1, async-retry 1.3.3; Storage 8.4.0 multipart retry methods | [retry](https://www.npmjs.com/package/retry), [async-retry](https://www.npmjs.com/package/async-retry), checked October 30, 2026 |
@@ -691,12 +691,12 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vobject-hash](packages/vobject-hash) | object-hash 3.0.0 | Retained comparison package, no current VPM runtime consumers; corrected binary framing, sparse arrays, map pairs, DataViews and file timestamps; zero dependencies. |
 | [vgoogle-cloud-storage](packages/vgoogle-cloud-storage) | @google-cloud/storage 8.4.0 | Independent app-used Storage client: six VPM dependencies, own authenticated dispatch, resumable uploads, validated downloads, metadata/listing/deletion and signing; unused SDK administration runtime removed. Real HTTP and Firebase callers verified. |
 | [vmime](packages/vmime) | mime 4.1.2; mime 3.0.0 Storage caller migration | Suffix-only lookup, atomic custom definitions, locked built-in mappings, frozen table arrays and both module systems; zero dependencies. |
-| [vfast-xml-parser](packages/vfast-xml-parser) | fast-xml-parser 5.11.2 | Reusable parser setup, exact depth limits, deterministic filters, safer callbacks and stricter XML syntax checks; all six helpers use VPM. |
-| [vfast-xml-builder](packages/vfast-xml-builder) | fast-xml-builder 1.3.1 | Bounded raw/ordinary traversal, deterministic filters, corrected array/text handling, readonly callback paths and faster serialization. |
+| [vfast-xml-parser](packages/vfast-xml-parser) | fast-xml-parser 5.12.2 | Reusable parser setup, exact depth limits, deterministic filters, safer callbacks and stricter XML syntax checks; all six helpers use VPM. |
+| [vfast-xml-builder](packages/vfast-xml-builder) | fast-xml-builder 1.3.4 | Bounded raw/ordinary traversal, deterministic filters, corrected array/text handling, readonly callback paths and faster serialization. |
 | [vnodable-entities](packages/vnodable-entities) | @nodable/entities 3.1.0 | Strict numeric references, atomic registration/budgets, consistent XML-version reset, corrected tables, private state and complete custom-prefix encoding. |
 | [vpath-expression-matcher](packages/vpath-expression-matcher) | path-expression-matcher 1.6.2 | Correct rooted/deep path matching, bracket-aware parsing, isolated matcher state/views, immutable compiled patterns and current XML/Storage caller checks. |
-| [vxml-naming](packages/vxml-naming) | xml-naming 0.3.0 | Correct XML name ranges, consistent diagnostics, valid sanitization and bounded cache contracts; current XML parser/builder callers verified. |
-| [vis-unsafe](packages/vis-unsafe) | is-unsafe 2.0.3 | Ordered raw and decoded markup matches, repeatable custom regex checks, isolated built-in patterns, validated custom contexts and combined HTML/XML scans; all nine heuristic contexts retained. |
+| [vxml-naming](packages/vxml-naming) | xml-naming 0.3.1 | Correct XML name ranges, consistent diagnostics, valid sanitization and bounded cache contracts; current XML parser/builder callers verified. |
+| [vis-unsafe](packages/vis-unsafe) | is-unsafe 2.0.4 | Ordered raw and decoded markup matches, repeatable custom regex checks, isolated built-in patterns, validated custom contexts and combined HTML/XML scans; all nine heuristic contexts retained. |
 | [vanynum](packages/vanynum) | anynum 1.0.1 | All 770 Unicode 18 decimal digits, 160 omitted upstream; compact lookup pages, preserved text/sign policy and self-contained types. |
 | [vstrnum](packages/vstrnum) | strnum 2.5.1 | Consistent overflow/options, signed-zero and fractional-exponent fixes, repeatable regex exclusions including frozen global and sticky patterns, own-option reads and VPM Unicode normalization. |
 | [vhtml-entities](packages/vhtml-entities) | html-entities 2.6.0 | Complete named tables; safe scalar/reference parsing, prototype-free named lookups, correct numeric attribute handling and fast plain-text/special-character paths. |
@@ -2459,12 +2459,12 @@ took 24.3% more time on Node. [API, scope and provenance](packages/vmime/README.
 
 ## vfast-xml-parser
 
-The baseline is **fast-xml-parser 5.11.2**, checked October 30, 2026. All six
+The target is **fast-xml-parser 5.12.2**, checked January 1, 2027. All six
 runtime dependencies now use VPM replacements; the seven-package external runtime
 tree also includes `vanynum`. The stable parser/validator API and builder re-export
 are covered. CLI and experimental v6 APIs are excluded.
 
-The adapted parser reuses compiled setup, scans text in slices, snapshots options,
+The independent scanner shares tokens with validation. The parser reuses compiled setup, scans text in slices, snapshots options,
 resets document state after success/failure, validates depth/entity budgets, applies
 one self-closing name transformation and checks callback-produced names/attributes.
 Filters are deterministic, grouped predicates work, and XML declaration version
@@ -2476,25 +2476,25 @@ The [fixture](scripts/xml-parser-conformance) executes 331 retained cases: 321
 unchanged passes, one timing case that checks outputs and permits zero elapsed
 milliseconds, seven specified validation differences and two originally disabled
 diagnostics. One 102 MB upstream asset test is omitted; generated >1 MB parsing,
-1,000 seeded round trips, 35 paired discriminators and 50 focused tests cover the
+1,000 seeded round trips, 35 paired discriminators and 53 focused tests cover the
 implementation. Actual Storage 8.4.0 calls verify three multipart uploads and
 12 mocked requests with string/Buffer responses, checksums and completion XML.
 Public types, CJS/ESM exports and packed consumers are checked on Node 24 and Bun.
 A browser-target VM check caught and fixed dynamic context imports in `vis-unsafe`;
 its literal imports preserve the same rules and allow the parser bundle to execute.
 
-[Measurements](packages/vfast-xml-parser/bench/results/README.md) include fresh
-Storage-shaped parses, reuse, attributes, ordered output, entities and validation,
-with three processes and identical-upstream controls per runtime. Fresh Storage-shaped
-parses take about 32% less time on Node and 27–28% less on Bun in this sample;
-all 13 aggregate cases favor VPM, with noisy cases documented. These measurements
-do not establish end-to-end upload gains or deployed adoption.
+[Isolated measurements](packages/vfast-xml-parser/bench/isolated/README.md)
+show 76% less time on Node and 70% less on Bun for fresh Storage initiation
+strings. Constructing the configured parser alone costs 107% more time on
+Node and 53% more on Bun. Mismatched closing tags now return a diagnostic
+directly. Name and location reporting are checked against the retained suite.
+The original offsets survive CRLF normalization and sliced byte input.
 
 ## vfast-xml-builder
 
-The baseline is **fast-xml-builder 1.3.1**, checked October 30, 2026. The adapted
-ordinary and ordered serializers use VPM's path matcher and XML naming packages;
-both direct dependencies have replacements. CommonJS/ESM exports and declarations
+The target is **fast-xml-builder 1.3.4**, checked January 1, 2027. One
+independent writer handles ordinary and ordered input. It uses VPM's
+path matcher and XML naming packages. Both direct dependencies have replacements. CommonJS/ESM exports and declarations
 cover the callable builder and its options without claiming phantom runtime types.
 
 Single-character array names, null item order, Date array values and null-prototype
@@ -2513,15 +2513,16 @@ truthiness and differing pretty-print newline conventions are documented.
 The [fixture](scripts/xml-builder-conformance) executes all 136 retained upstream
 cases: 135 pass unchanged, with one originally disabled formatting mismatch
 explicitly reproduced on both implementations. Seventeen paired discriminators
-and 17 focused tests cover fixes, depth matrices, reuse and 4,000 generated escaping
+and 18 focused tests cover fixes, depth matrices, reuse and 4,000 generated escaping
 comparisons. Actual parser 5.11.2 callers and Storage 8.4.0 one-/three-part uploads
 verify escaped completion bodies and eight mocked HTTP requests. Browser bundles,
 packed installs and declaration consumers are checked.
 
-[Benchmarks](packages/vfast-xml-builder/bench/results/README.md) retain source hashes,
-three fresh processes and identical-upstream controls per runtime. Ordinary calls
-avoid unused path/name work, and default escaping uses an inline loop. These are
-serialization measurements, not end-to-end upload speedups or deployed adoption.
+[Isolated benchmarks](packages/vfast-xml-builder/bench/isolated/README.md)
+show about 49% less time on both runtimes to construct and serialize a
+four-part completion body. Escaping by copying spans reduced time on dense
+text by 76% on Node and 73% on Bun relative to 1.3.4. Constructing the
+configured builder alone took 42% more time on Bun. These tests exclude network time.
 
 ## vnodable-entities
 
@@ -2603,16 +2604,16 @@ or an application-wide speedup.
 
 ## vxml-naming and vis-unsafe
 
-The baselines are xml-naming 0.3.0 and is-unsafe 2.0.3, checked on January 1,
+The baselines are xml-naming 0.3.1 and is-unsafe 2.0.4, checked on January 1,
 2027. Both replacements have zero dependencies. `vxml-naming` follows the same
 name grammar for XML 1.0 Fifth Edition and XML 1.1 Second Edition, fixing omitted
 U+0487/supplementary characters and incorrectly admitted multiplication/division
 signs. It enforces normalized Nmtokens, provides consistent UTF-16 diagnostics,
 repairs QName components and invalid Unicode, rejects coercion, and validates
-cache limits. Numeric/nested version options from the current parser remain
+cache limits. Names over 256 UTF-16 units bypass the cache. Numeric/nested version options from the current parser remain
 accepted because both supported XML editions use identical name productions.
 
-`vis-unsafe` retains all nine upstream contexts and their patterns. It makes
+`vis-unsafe` covers all nine upstream contexts. Event checks distinguish standalone attributes from hyphenated names. It makes
 global/sticky matching repeatable, checks entire custom rule lists, and isolates
 built-in regexes from caller mutation. Boolean HTML/XML checks combine rules by
 identical flags without constructing match metadata. These are heuristic checks,
@@ -2642,8 +2643,8 @@ both raw and decoded character references, retaining the first matching rule
 and avoiding duplicate results. [Name benchmarks](packages/vxml-naming/bench/isolated/README.md)
 include the cost of repairing invalid names. In the
 [predicate benchmarks](packages/vis-unsafe/bench/isolated/README.md), XML
-numeric checks took 71.6% less time on Node and 59.2% less on Bun. An isolated
-first diagnostic cost 140 ns versus 88 ns on Node and 105 ns versus 34 ns
+numeric checks took 64% less time on Node and 56% less on Bun. An isolated
+first diagnostic cost 144 ns versus 91 ns on Node and 103 ns versus 34 ns
 on Bun. Ordinary Storage uploads skip that diagnostic path.
 
 ## vanynum and vstrnum

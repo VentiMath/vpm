@@ -45,7 +45,7 @@ empty-node boundaries, invalid sanitizer output, duplicate text processing,
 null-prototype grouping, object-value escaping, option snapshots, callback views,
 inherited text, attribute predicates and invalid budgets.
 
-The package's 17 focused tests additionally cover cycles and reuse, shared
+The package's 18 focused tests additionally cover cycles and reuse, shared
 subtrees, depth matrices, callback reentry, option contracts, grouped/raw filters,
 sanitizer contexts, custom regex state, comment/CDATA delimiters, 4,000 generated
 escaping comparisons, parser round trips and CJS/ESM identity.

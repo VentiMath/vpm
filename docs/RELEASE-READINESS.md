@@ -1,10 +1,14 @@
 # Release readiness
 
 As of January 1, 2027 the workspace has **556 package folders**. GitHub has
-**63 release families** with 112 published revisions and archives for **268 distinct
-package folders**. The other 288 folders have no published archive. Each family
+**64 release families** with 113 published revisions and archives for **274 distinct
+package folders**. The other 282 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
+
+[Storage XML](INSTALLATION.md#storage-xml) ships the reader, writer and six
+helpers with a single override. The [combined trial](ADOPTION.md#storage-xml-trial)
+passed against both Functions dependency layouts.
 
 [Storage and Functions helpers](INSTALLATION.md#storage-and-functions-helpers)
 ship seven packages behind five overrides. The

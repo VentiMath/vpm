@@ -7,6 +7,17 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## Storage XML trial
+
+The [XML release](INSTALLATION.md#storage-xml) passed all 210 Functions test
+files, typecheck and build on an isolated copy of the same app revision as the
+[helper trial](#storage-and-functions-trial). Substituting the complete reader
+for the standalone number override kept the total at 307 lock records. The
+three release groups together account for 31 distinct installed VPM archives.
+The npm production-style install and locked Bun install passed the same
+multipart, pagination, metadata, error decoding and handler-loading checks.
+These checks used synthetic responses. No production traffic was measured.
+
 ## Storage and Functions trial
 
 VentiMath Functions at `132ebcdd` passed a frozen Bun install, typecheck,

@@ -1,5 +1,20 @@
 # Installing VPM packages
 
+## Storage XML
+
+The [vfast-xml-parser 5.12.2 release](https://github.com/VentiMath/vpm/releases/tag/vfast-xml-parser-5.12.2)
+ships eight packages. Merge the single `fast-xml-parser` override from its
+[consumer manifest](https://github.com/VentiMath/vpm/releases/download/vfast-xml-parser-5.12.2/consumer-package.json)
+into the Functions manifest. Storage keeps its original imports. Both entry
+points resolve the same builder and number converter. Remove the earlier
+`strnum` override if no other package imports it. Keep the other four
+[Functions helper overrides](#storage-and-functions-helpers).
+
+Regenerate the Functions lockfile, repeat a frozen install and run the
+[Storage caller checks](../scripts/xml-parser-conformance). The
+[verification record](../scripts/release-verification/2027-01-01-storage-xml.json)
+lists archive hashes and the combined trial.
+
 ## Storage and Functions helpers
 
 The [vread-package-up 11.0.0 release](https://github.com/VentiMath/vpm/releases/tag/vread-package-up-11.0.0)
@@ -11,8 +26,8 @@ into the Functions manifest and refresh its lockfile. The URLs for
 Functions Framework uses `vminimist` and `vread-package-up`. The latter requires
 `normalize: false` and returns raw metadata. Check for callers that expect
 normalization before applying this override elsewhere. Storage uses
-`vp-limit` and `vhtml-entities`. The ESM XML parser imports `vstrnum`. The
-CommonJS parser embeds its converter.
+`vp-limit` and `vhtml-entities`. With the upstream XML reader, only the ESM entry
+uses the `strnum` override. See [Storage XML](#storage-xml) when adopting the full reader.
 
 See the [consumer tests](../scripts/functions-helpers-conformance) and
 [verification record](../scripts/release-verification/2027-01-01-functions-helpers.json).

@@ -68,3 +68,17 @@ See the [package README](../../packages/vfast-xml-parser/README.md) for scope,
 [tests](../../packages/vfast-xml-parser/test/parser.test.cjs) for focused checks,
 and [measurements](../../packages/vfast-xml-parser/bench/results/README.md) for
 methodology, source hashes and raw results.
+
+## Published archives
+
+The Storage XML release contains the parser, builder and six helpers. To check
+the public tarballs, download the assets including both manifests and SHA256SUMS
+into an empty directory and run the following from the workspace root.
+
+```sh
+node scripts/check-app-release.cjs "$OUT" --published
+```
+
+The release check reads the installed parser from the Storage package. Its
+multipart fixture runs the same request and response assertions as the
+instrumented test, without replacing any module exports.

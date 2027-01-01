@@ -68,7 +68,7 @@ validator's supplementary-name limitation. No application dependencies are autom
 
 The original 2.0.2 controls retain all 294 cases. The exact 2.0.3
 `is-unsafe-current` fixture exercises character references in the package
-tests and supplies the new timing baseline. Rule tables are unchanged.
+tests as a historical comparison.
 
 ## Functions installs
 

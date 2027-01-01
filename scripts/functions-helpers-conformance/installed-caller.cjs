@@ -50,13 +50,14 @@ async function main() {
   assert.equal(peak,10);
   assert.equal(live,0);
 
-  // The CJS parser bundles its converter. Exercise the distributed ESM
-  // parser, which actually imports the package the override targets.
+  // Storage can use the original parser plus a strnum override, or the
+  // self-contained VPM graph. Resolve the converter from the installed reader.
   const xml = createRequire(storage.resolve('fast-xml-parser'));
-  const number = xml('strnum');
+  const integrated = require('./installed.cjs').owner(storage,'fast-xml-parser')('./package.json').name === 'vfast-xml-parser';
+  const number = xml(integrated ? 'vstrnum' : 'strnum');
   assert.equal(number('0012'),12);
   assert.equal(number('9007199254740993'),'9007199254740993');
-  const source = path.resolve(path.dirname(storage.resolve('fast-xml-parser')),'../src/fxp.js');
+  const source = path.resolve(path.dirname(storage.resolve('fast-xml-parser')),integrated ? 'index.mjs' : '../src/fxp.js');
   const {XMLParser} = await import(pathToFileURL(source).href);
   const result = new XMLParser().parse('<Part><PartNumber>12</PartNumber><ETag>A&amp;B</ETag></Part>');
   assert.deepEqual(result,{Part:{PartNumber:12,ETag:'A&B'}});
