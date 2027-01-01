@@ -25,7 +25,7 @@ test('bounded cached validators agree and reset including zero capacity',()=>{
  for(const production of productions)for(const maxCacheSize of [0,1,2,2048]){
   const check=v.createValidator(production,{maxCacheSize});
   for(let repeat=0;repeat<3;repeat++)for(const value of ['a','1','a:b','a:b:c','', '😀', 'x\n'])assert.equal(check(value),v[production](value));
-  check.reset();assert.equal(check('a'),true);assert.throws(()=>check({}),TypeError);
+  check.reset();assert.equal(check('a'),true);assert.equal(check({}),false);
  }
  for(const maxCacheSize of [-1,0.5,Infinity,NaN,'2',2**53])assert.throws(()=>v.createValidator('name',{maxCacheSize}),RangeError);
 });
@@ -46,10 +46,10 @@ test('sanitize repairs every production and respects ASCII mode',()=>{
  }
 });
 test('rejects coercion and invalid API options',()=>{
- for(const value of [null,undefined,1,{},new String('a')])for(const production of productions)assert.throws(()=>v[production](value),TypeError);
+ for(const value of [null,undefined,1,{},new String('a')])for(const production of productions)assert.equal(v[production](value),false);
  for(const production of ['bad','toString',null])assert.throws(()=>v.validate('a',production),TypeError);
  for(const options of [null,1,{asciiOnly:'yes'}])assert.throws(()=>v.name('a',options),TypeError);
- assert.throws(()=>v.validateAll('abc','name'),TypeError);assert.throws(()=>v.validateAll(['a',2],'name'),TypeError);
+ assert.throws(()=>v.validateAll('abc','name'),TypeError);assert.equal(v.validateAll(['a',2],'name')[1].reason,'Input must be a string');
  assert.deepEqual(v.validateAll(['a','1'],'name').map(x=>x.valid),[true,false]);
 });
 
@@ -68,4 +68,17 @@ test('validator snapshots explicit builder options once and ignores inherited se
  const inherited=Object.create({asciiOnly:true,maxCacheSize:-1,replacement:'!'});
  assert.ok(v.createValidator('qName',inherited)('g:文書'));
  assert.equal(v.sanitize('g:Part Number','qName',inherited),'g:Part_Number');
+});
+
+test('0.3.1 diagnostics retain invalid inputs without calling user coercion',async()=>{
+ const ref=await import('../../../scripts/xml-helpers-conformance/node_modules/xml-naming-latest/src/index.js');
+ const inputs=[null,undefined,false,NaN,17,{toString(){throw Error('coercion');}},'A'.repeat(256),'B'.repeat(257),'a'.repeat(5000)+'!'];
+ for(const name of productions){
+  const cached=v.createValidator(name,{maxCacheSize:2});
+  for(const input of inputs){
+   assert.equal(cached(input),ref[name](input));
+   if(typeof input!=='string') assert.deepEqual(v.validate(input,name),ref.validate(input,name));
+  }
+  assert.deepEqual(v.validateAll(inputs.slice(0,6),name),ref.validateAll(inputs.slice(0,6),name));
+ }
 });

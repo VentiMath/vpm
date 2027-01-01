@@ -38,7 +38,7 @@ function productionIndex(production) {
 function string(value) {
   if (typeof value !== 'string') throw new TypeError('Input must be a string');
 }
-function test(value, index, opts) { string(value); return options(opts).patterns[index].test(value); }
+function test(value, index, opts) { return typeof value === 'string' && options(opts).patterns[index].test(value); }
 exports.name = (value, opts) => test(value, 0, opts);
 exports.ncName = (value, opts) => test(value, 1, opts);
 exports.qName = (value, opts) => test(value, 2, opts);
@@ -50,7 +50,9 @@ exports.createValidator = function createValidator(production, opts) {
   if (!Number.isSafeInteger(limit) || limit < 0) throw new RangeError('maxCacheSize must be a nonnegative safe integer');
   const cache = new Map();
   function validator(value) {
-    string(value);
+    if (typeof value !== 'string') return false;
+    // Do not retain large strings, even when cache capacity remains.
+    if (value.length > 256 || !limit) return pattern.test(value);
     const saved = cache.get(value);
     if (saved !== undefined) return saved;
     const result = pattern.test(value);
@@ -61,6 +63,7 @@ exports.createValidator = function createValidator(production, opts) {
   return validator;
 };
 function detail(value, production, index, g) {
+  if (typeof value !== 'string') return {valid:false, production, input:value, reason:'Input must be a string'};
   const result = {valid: g.patterns[index].test(value), production, input: value};
   if (result.valid) return result;
   const fail = (reason, position) => { result.reason = reason; result.position = position; return result; };
@@ -87,12 +90,12 @@ function detail(value, production, index, g) {
   throw new Error('XML diagnostic grammar disagrees with validation');
 }
 exports.validate = function validate(value, production, opts) {
-  string(value); return detail(value, production, productionIndex(production), options(opts));
+  return detail(value, production, productionIndex(production), options(opts));
 };
 exports.validateAll = function validateAll(values, production, opts) {
   const index = productionIndex(production), g = options(opts);
   if (!Array.isArray(values)) throw new TypeError('Inputs must be an array');
-  return values.map(value => { string(value); return detail(value, production, index, g); });
+  return values.map(value => detail(value, production, index, g));
 };
 exports.sanitize = function sanitize(value, production = 'name', opts) {
   string(value);

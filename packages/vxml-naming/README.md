@@ -1,7 +1,7 @@
 # vxml-naming
 
 Validate and repair XML names, with diagnostics and bounded memoized validators.
-The API baseline is **xml-naming 0.3.0**, checked January 1, 2027. Zero runtime
+The API baseline is **xml-naming 0.3.1**, checked January 1, 2027. Zero runtime
 dependencies; CommonJS and ESM, tested on Node 24 and Bun.
 
 ```js
@@ -34,12 +34,13 @@ ESM supports the same named exports: `import { qName } from 'vxml-naming'`.
 and `'1.1'`; both use the identical name productions in XML 1.0 Fifth Edition
 and XML 1.1 Second Edition. Upstream's fallback for other version values is
 preserved because the current parser passes numeric and nested values.
-Non-string inputs, unknown productions and invalid option containers throw
-`TypeError`, instead of coercing inputs. `asciiOnly` must be boolean when supplied.
+Boolean checks reject non-strings with `false`. Diagnostics retain the original
+input and report “Input must be a string”. Sanitizing a non-string, unknown
+productions and invalid option containers still throw `TypeError`. `asciiOnly` must be boolean when supplied.
 
 A validator's `maxCacheSize` defaults to 2048 and must be a nonnegative safe
 integer. Zero disables caching. After capacity is reached, existing entries
-remain cached and new inputs are still validated. Options are fixed at creation.
+remain cached and new inputs are still validated. Names over 256 UTF-16 units are checked without retaining them. Options are fixed at creation.
 
 Sanitization replaces invalid characters with `replacement` (default `_`),
 removes colons from NCNames, and repairs both components of QNames. Subsequent

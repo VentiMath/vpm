@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),path=require('node:path');
 (async()=>{
- const upstream=await import('../../../scripts/xml-helpers-conformance/node_modules/xml-naming/src/index.js'),vpm=require('..');
+ const upstream=await import('../../../scripts/xml-helpers-conformance/node_modules/xml-naming-latest/src/index.js'),vpm=require('..');
  const names=['PartNumber','ETag','UploadId','CompleteMultipartUpload','svg:circle','xlink:href','Item_12','soap:Envelope'];
  const cases=[
   {name:'direct ASCII QName',make:lib=>{let i=0;return()=>lib.qName(names[i++%names.length]);},validate:v=>assert.equal(v,true)},

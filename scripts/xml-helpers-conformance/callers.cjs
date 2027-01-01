@@ -9,7 +9,7 @@ module.exports=async function callers(upstream=false){
  if(packed){
   assert.ok(host && !upstream,'Specify the unmodified Storage install in VPM_STORAGE_HOST');
   for(const [key,name,version] of [
-   ['xml-naming','vxml-naming','0.3.0'],['is-unsafe','vis-unsafe','2.0.3'],
+   ['xml-naming','vxml-naming','0.3.1'],['is-unsafe','vis-unsafe','2.0.3'],
    ['@nodable/entities','vnodable-entities','3.1.0'],['path-expression-matcher','vpath-expression-matcher','1.6.2']
   ]){
    const pkg=require(path.join(modules,key,'package.json'));

@@ -47,7 +47,7 @@ const targets = {
   'fast-xml-builder': {pkg:'vfast-xml-builder',versions:/^1\.3\.(?:1|4)$/,esm:true},
   '@nodable/entities': { pkg: 'vnodable-entities', versions: /^3\.1\.0$/, esm: true },
   'path-expression-matcher': { pkg: 'vpath-expression-matcher', versions: /^1\.6\.2$/, esm: true },
-  'xml-naming': { pkg: 'vxml-naming', versions: /^0\.3\.0$/, esm: true },
+  'xml-naming': { pkg: 'vxml-naming', versions: /^0\.3\.[01]$/, esm: true },
   'is-unsafe': { pkg: 'vis-unsafe', versions: /^2\.0\.[23]$/, esm: true },
   anynum: { pkg: 'vanynum', versions: /^1\.0\.1$/, esm: true },
   strnum: { pkg: 'vstrnum', versions: /^2\.5\.1$/, esm: true },
