@@ -23,41 +23,41 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2027-01-01T19:13:59.761Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T19:31:30.579Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| construct default builder | 763 | 94 | -87.8% | -87.6% | -87.9% | 2.2% | lower time in every pair, beyond control spread |
-| construct Storage builder | 783 | 740 | -6.7% | -5% | -6.9% | 3.9% | unestablished at this precision |
-| Storage completion 4 parts | 3327 | 2113 | -37.9% | -35% | -39.3% | 5.6% | lower time in every pair, beyond control spread |
-| Storage completion 128 parts | 101820 | 65375 | -37.6% | -37.8% | -36.4% | 5.1% | lower time in every pair, beyond control spread |
-| short plain object | 880 | 412 | -53.2% | -53.5% | -53% | 2.4% | lower time in every pair, beyond control spread |
-| sparse 8 KiB text | 1676 | 1263 | -25.6% | -25.8% | -24.1% | 1.6% | lower time in every pair, beyond control spread |
-| dense escaped text | 8471 | 10464 | 22.9% | 24.1% | 22.2% | 0.6% | higher time in every pair, beyond control spread |
-| ordered attributes and text | 1483 | 1429 | -4% | -3.4% | -4% | 3.4% | unestablished at this precision |
-| compiled raw stop node | 610 | 604 | -0.7% | -1.2% | -0.4% | 1.1% | unestablished at this precision |
-| formatted nested object | 1567 | 665 | -57.1% | -57.9% | -56.2% | 1.2% | lower time in every pair, beyond control spread |
+| construct default builder | 778 | 95 | -87.8% | -88.3% | -87.7% | 1.7% | lower time in every pair, beyond control spread |
+| construct Storage builder | 798 | 750 | -7.4% | -7.8% | -5.1% | 4.3% | unestablished at this precision |
+| Storage completion 4 parts | 3343 | 1708 | -49.1% | -46.6% | -50.1% | 5.8% | lower time in every pair, beyond control spread |
+| Storage completion 128 parts | 103931 | 52375 | -49.8% | -51.2% | -47.6% | 3.5% | lower time in every pair, beyond control spread |
+| short plain object | 908 | 432 | -52.9% | -52.1% | -53.1% | 2.8% | lower time in every pair, beyond control spread |
+| sparse 8 KiB text | 1700 | 508 | -70.2% | -70.2% | -70.1% | 1.4% | lower time in every pair, beyond control spread |
+| dense escaped text | 8674 | 2022 | -76.5% | -77.3% | -76.3% | 1.7% | lower time in every pair, beyond control spread |
+| ordered attributes and text | 1507 | 1238 | -17.9% | -19.5% | -17.5% | 5.6% | lower time in every pair, beyond control spread |
+| compiled raw stop node | 615 | 608 | -1.3% | -0.7% | -1.3% | 3.3% | unestablished at this precision |
+| formatted nested object | 1570 | 683 | -56.4% | -56.8% | -55.7% | 1.5% | lower time in every pair, beyond control spread |
 
 ## Bun 1.5.0
 
-Recorded 2027-01-01T19:14:42.805Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T19:32:15.919Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| construct default builder | 297 | 24 | -91.9% | -92.1% | -91.8% | 2.4% | lower time in every pair, beyond control spread |
-| construct Storage builder | 241 | 339 | 41.3% | 41.3% | 42.4% | 0.4% | higher time in every pair, beyond control spread |
-| Storage completion 4 parts | 2163 | 1552 | -28.2% | -28.1% | -28.2% | 1.3% | lower time in every pair, beyond control spread |
-| Storage completion 128 parts | 85295 | 55701 | -35.2% | -35.2% | -32.4% | 0.7% | lower time in every pair, beyond control spread |
-| short plain object | 622 | 264 | -57.8% | -58.3% | -57.8% | 12.2% | lower time in every pair, beyond control spread |
-| sparse 8 KiB text | 1905 | 1549 | -18.3% | -20.8% | -18.1% | 1.1% | lower time in every pair, beyond control spread |
-| dense escaped text | 6758 | 12871 | 90.1% | 97.1% | 86.6% | 5% | higher time in every pair, beyond control spread |
-| ordered attributes and text | 873 | 622 | -28.8% | -29.2% | -28.8% | 0.8% | lower time in every pair, beyond control spread |
-| compiled raw stop node | 403 | 407 | 0.4% | 0.4% | 1.2% | 1.5% | unestablished at this precision |
-| formatted nested object | 1028 | 473 | -54% | -53.2% | -54.3% | 3.4% | lower time in every pair, beyond control spread |
+| construct default builder | 300 | 25 | -91.9% | -91.9% | -91.9% | 4.8% | lower time in every pair, beyond control spread |
+| construct Storage builder | 251 | 363 | 41.9% | 49% | 34.6% | 9.9% | higher time in every pair, beyond control spread |
+| Storage completion 4 parts | 2265 | 1168 | -49.2% | -48.4% | -50.2% | 12% | lower time in every pair, beyond control spread |
+| Storage completion 128 parts | 84983 | 40132 | -52.4% | -53.7% | -49.8% | 3.5% | lower time in every pair, beyond control spread |
+| short plain object | 703 | 276 | -61.2% | -61.2% | -59.5% | 12.7% | lower time in every pair, beyond control spread |
+| sparse 8 KiB text | 2181 | 455 | -79.1% | -79.8% | -78.4% | 7.8% | lower time in every pair, beyond control spread |
+| dense escaped text | 6856 | 1824 | -73.4% | -74% | -70.1% | 1.7% | lower time in every pair, beyond control spread |
+| ordered attributes and text | 962 | 499 | -49.3% | -47.7% | -49.3% | 4.1% | lower time in every pair, beyond control spread |
+| compiled raw stop node | 460 | 451 | 0.1% | 0.1% | -0.4% | 15.6% | unestablished at this precision |
+| formatted nested object | 1141 | 514 | -54.3% | -55.5% | -54.1% | 3.8% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 
