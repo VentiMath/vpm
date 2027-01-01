@@ -7,6 +7,31 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## Vite 8 build trial
+
+VentiMath main at `4e4f649e` uses the published Tailwind adapters and
+typography plugin. The following checks used local package archives in an
+isolated copy of that revision. The six replacements remain unpublished.
+
+* [vpostcss](../scripts/postcss-conformance) handled CSS processing, URL
+  rewriting and source maps. The site can drop its stale PostCSS peer and
+  picocolors override at cutover. Functions still needs vpicocolors.
+* [vpicomatch, vfdir and vtinyglobby](../scripts/vite-files-conformance)
+  handled Vite file exclusions and development discovery. Remove the
+  editor Sass dependency first. Parcel watcher glob filters and custom
+  string-valued Vite assetsInclude rules can request an unsupported
+  picomatch method, `makeRe`.
+* [vrolldown-pluginutils and vdetect-libc](../scripts/vite-react-conformance)
+  covered module filters and native binding selection. Native CSS and
+  source maps ran on macOS. Linux binding checks used simulated hosts.
+
+The trial reused vsource-map-js, vminimatch, vbrace-expansion and
+vbalanced-match. Converting 16 editor stylesheets to plain CSS took the
+root lockfile from 729 to 682 records. With the six replacements and
+their helpers, the count was 683. Both trials passed a frozen Bun 1.5.0
+install, type checking and 32 focused tests. Both matched all 975
+production output paths and SHA-256 hashes from the unchanged build.
+
 ## December 31 application update
 
 VentiMath main at `8b101891` uses `vkeycode`, `vmobile-detect`, `vmsw`,

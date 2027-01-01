@@ -23,29 +23,29 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-29T12:21:26.289Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T08:17:50.168Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Fresh glibc detector | 886 | 471 | -46.9% | -46.5% | -47.4% | 5.8% | lower time in every pair, beyond control spread |
-| Fresh musl detector | 878 | 466 | -46.9% | -46.9% | -49.7% | 23.5% | lower time in every pair, beyond control spread |
-| Reuse Linux family | 11 | 8 | -31.9% | -26.8% | -38.7% | 6.7% | lower time in every pair, beyond control spread |
-| Current host lookup | 18 | 5 | -70.1% | -67.4% | -71.7% | 0% | lower time in every pair, beyond control spread |
+| Fresh glibc detector | 778 | 449 | -41.9% | -40.6% | -41.9% | 0.3% | lower time in every pair, beyond control spread |
+| Fresh musl detector | 793 | 453 | -42.9% | -41.5% | -44.5% | 9.6% | lower time in every pair, beyond control spread |
+| Reuse Linux family | 11 | 7 | -34% | -28.4% | -40.1% | 8.9% | lower time in every pair, beyond control spread |
+| Current host lookup | 17 | 5 | -69.1% | -66.2% | -71.5% | 1.1% | lower time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-29T12:21:39.052Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T08:18:03.627Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Fresh glibc detector | 614 | 671 | 9% | 7% | 10.6% | 3.2% | higher time in every pair, beyond control spread |
-| Fresh musl detector | 651 | 707 | 8.7% | 8.2% | 10.3% | 6.1% | higher time in every pair, beyond control spread |
-| Reuse Linux family | 6 | 3 | -45.6% | -51.6% | -44.8% | 20.4% | lower time in every pair, beyond control spread |
-| Current host lookup | 0 | 1 | 150% | 153.4% | 150% | 1.1% | higher time in every pair, beyond control spread |
+| Fresh glibc detector | 554 | 587 | 6.1% | 4.5% | 6.1% | 57.8% | unestablished at this precision |
+| Fresh musl detector | 562 | 602 | 7.4% | 6.5% | 7.4% | 21.7% | unestablished at this precision |
+| Reuse Linux family | 6 | 3 | -45.9% | -45.7% | -46.3% | 2.6% | lower time in every pair, beyond control spread |
+| Current host lookup | 0 | 1 | 146.1% | 146.5% | 145.6% | 12.7% | higher time in every pair, beyond control spread |
 
 ## Reproduce
 

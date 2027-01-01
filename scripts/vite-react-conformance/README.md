@@ -57,7 +57,9 @@ both fallback sources to check direct 32-bit interpreter detection.
 On the host, the harness installs each caller beside the candidate detector,
 checks native CSS output and source maps, and checks that the watcher reports
 a new stylesheet using its brute-force snapshot backend. This exercises native
-binding loading and filesystem snapshots. It does not time live event delivery.
+binding loading and filesystem snapshots. The CSS transform targets Edge 88,
+Firefox 78, Chrome 88 and Safari 14. The check requires the `:is()` selector
+to survive minification and the generated map to contain mappings.
 
 The [benchmarks](../../packages/vdetect-libc/bench/results) measure the first
 family lookup with an in-memory Linux file and a fresh detector, holding compiled

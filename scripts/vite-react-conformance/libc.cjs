@@ -120,17 +120,20 @@ async function real() {
       a.equal(typeof actual[method], "function");
       if (name === "lightningcss") {
         const css = Buffer.from(
-          ".score {display:flex;gap:1rem;color:rgb(255, 0, 0)}",
+          "@layer app{.score:is(.team,.single){display:flex;color:rgb(255,0,0);background:url(/assets/room.png)}}",
         );
         const transform = (lib) =>
           lib.transform({
             filename: "app.css",
+            // Match the minimum CSS targets in the Vite build.
+            targets: { edge: 88 << 16, firefox: 78 << 16, chrome: 88 << 16, safari: 14 << 16 },
             code: css,
             minify: true,
             sourceMap: true,
           });
         const result = transform(actual);
-        a.ok(result.code.length);
+        a.match(result.code.toString(), /:is\(\.team,\.single\)/);
+        a.ok(JSON.parse(result.map).mappings.length);
         a.deepEqual(result, transform(original));
       } else {
         const project = path.join(tmp, "project"),
