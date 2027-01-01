@@ -1,6 +1,6 @@
 # vfdir
 
-Directory discovery for Vite 6.4.1 and tinyglobby 0.2.15 and 0.2.17.
+Directory discovery for Vite 8.4.6 and tinyglobby 0.2.17.
 Targets the path-list API of fdir 6.5.0.
 
 ```js

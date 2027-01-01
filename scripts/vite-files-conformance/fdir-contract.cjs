@@ -10,7 +10,11 @@ async function compare() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "vfdir-compare-"));
   let comparisons = 0;
   try {
-    populate(root, fixture);
+    populate(root, fixture.concat([
+      "index.html", "public/help.html", "src/pages/main.html",
+      "dist/index.html", "node_modules/pkg/demo.html",
+      "src/__tests__/test.html", "coverage/summary.html",
+    ]));
     fs.mkdirSync(path.join(root, "src/empty"));
     fs.symlinkSync(
       path.join(root, "src/components"),
@@ -22,7 +26,15 @@ async function compare() {
       path.join(root, "link.ts"),
       "file",
     );
-    const list = [];
+    // Vite's scanner walks HTML entries but prunes generated and test trees.
+    const skip = new Set(["dist", "coverage", "__tests__", "node_modules"]);
+    const html = (C) => new C()
+      .withRelativePaths()
+      .exclude((name) => skip.has(name))
+      .glob("**/*.html");
+    assert.deepEqual(html(current).crawl(root).sync().sort(),
+      ["index.html", "public/help.html", "src/pages/main.html"].map(path.normalize));
+    const list = [["Vite HTML entries", html]];
     for (const paths of [
       {},
       { relativePaths: true },

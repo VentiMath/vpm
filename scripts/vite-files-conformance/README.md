@@ -44,7 +44,7 @@ to one module. The scan case splits a route pattern once.
 
 ## Directory discovery
 
-[vfdir](../../packages/vfdir) runs 604 direct comparisons with fdir 6.5.0
+[vfdir](../../packages/vfdir) runs 608 direct comparisons with fdir 6.5.0
 per runtime, including pruning, depth, directory-only output, relative
 paths, symlink aliases and Vite-style globs. The caller test then replaces
 both fdir and picomatch together. A separate counter confirms the Vite

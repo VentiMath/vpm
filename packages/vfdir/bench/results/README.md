@@ -23,29 +23,29 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-24T02:17:27.884Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T08:19:57.380Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Base path walk | 370857 | 364714 | -1.9% | -1.5% | -1.9% | 1.1% | unestablished at this precision |
-| Vite glob | 445949 | 395496 | -10.8% | -10.7% | -12% | 1.9% | lower time in every pair, beyond control spread |
-| Filtered relative walk | 397819 | 348024 | -12.2% | -11% | -12.9% | 11.4% | unestablished at this precision |
-| Async relative walk | 299078 | 290974 | -3.5% | -2.7% | -4.4% | 4.9% | unestablished at this precision |
+| Base path walk | 361061 | 353785 | -1.5% | -3.5% | -0.7% | 0.6% | unestablished at this precision |
+| Vite glob | 438645 | 379361 | -12.4% | -12.4% | -15.8% | 2.4% | lower time in every pair, beyond control spread |
+| Filtered relative walk | 389013 | 346707 | -11.5% | -13.8% | -10.9% | 1.2% | lower time in every pair, beyond control spread |
+| Async relative walk | 285094 | 280902 | -0.9% | -0.3% | -2.5% | 5.3% | unestablished at this precision |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-24T02:17:44.795Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T08:20:14.201Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Base path walk | 341418 | 346026 | 1.2% | 1.3% | 1.2% | 3% | unestablished at this precision |
-| Vite glob | 463161 | 377330 | -18.3% | -19.9% | -17.5% | 4.1% | lower time in every pair, beyond control spread |
-| Filtered relative walk | 342620 | 332546 | -2.8% | -2.3% | -2.8% | 1% | unestablished at this precision |
-| Async relative walk | 278742 | 272529 | -2.1% | -2.3% | -2.1% | 1.9% | unestablished at this precision |
+| Base path walk | 326319 | 326397 | 0% | -1.4% | 1.6% | 4.1% | unestablished at this precision |
+| Vite glob | 458413 | 351326 | -23.2% | -22.7% | -23.2% | 4% | lower time in every pair, beyond control spread |
+| Filtered relative walk | 329093 | 320736 | -2.9% | -4.7% | 0.8% | 1.6% | unestablished at this precision |
+| Async relative walk | 263131 | 265812 | 2.2% | 2.2% | 6.1% | 2.2% | unestablished at this precision |
 
 ## Reproduce
 
