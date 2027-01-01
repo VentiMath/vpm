@@ -53,3 +53,14 @@ The combined guide, table and TypeScript example took 39.2% less time on
 Node and 31.5% less on Bun with the same Prism control. The isolated Bun
 fence result was within the control spread. These measurements do not
 imply a production speedup for an unused component.
+
+## Removing the inactive reader
+
+A separate Vite 8 trial removed the unreferenced Markdown component,
+marked and its types. The production build had no reader import before
+the change. Removing those two dependencies together with the
+[unused map example](../google-maps-conformance#dependency-removal-trial)
+reduced the site lockfile from 776 to 765 records. All 974 output files
+matched by SHA-256, and the type check, 34 route and reader tests and
+six UI inventory tests passed. This trial measures installation cost,
+with no change to downloaded JavaScript.
