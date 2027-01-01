@@ -36,3 +36,9 @@ frozen npm/Bun installs, 618 tests per installed runtime, TS7 consumers and the
 browser logger gate. Current named imports and the legacy subpath both work from
 the installed package. Express passes all 1,261 Node cases and 1,255 Bun cases
 with its six pre-existing runtime skips.
+
+The mock worker release check resolves `vstatuses` from the installed
+`vmsw` entry. It runs both upstream suites on Node and Bun, then verifies
+the status text on successful, created, unauthorized, missing and failed
+JSON responses. It also checks empty bodies, custom reason phrases and a
+code without a registered phrase.
