@@ -202,3 +202,20 @@ tokens, project lookup, universe lookup/404 fallback, and 403/404 access-token
 failures through VPM metadata and Gaxios. They assert use of native fetch.
 The integration gate retains Google Auth 9.15.1 coverage and aliases only the
 verified metadata versions (6.1.1, 8.1.2 and 9.2.3) within its consumer graph.
+
+## Google HTTP release
+
+The six overrides in `consumer-package.json` replace the entry points imported
+by Storage, Google Auth, GoogleToken and both GAX branches. All private helper
+edges in this set of 18 archives use immutable versioned download URLs. Leave
+the independent Fetch 3 requirement of google-gax alone. The Node agent, proxy
+and streaming paths use the separate Fetch 2 implementation.
+
+Run `node scripts/check-app-release.cjs <directory>` against the output of
+`scripts/pack-app-release.cjs --family vgaxios`. Before publication the verifier
+installs the pinned SDKs and overlays the exact staged archives at their import
+sites. After publication add `--published` to check the public bytes and package
+managers' own resolution with only the consumer overrides. Both modes check
+fresh and frozen npm and Bun installs, including the archived source hashes,
+and run the installed clients on Node and Bun. Local HTTP services receive the
+OAuth refresh, Compute credentials, retry, PDF upload and paged listing calls.
