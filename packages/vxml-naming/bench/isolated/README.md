@@ -23,37 +23,37 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2027-01-01T13:07:52.694Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T19:32:47.158Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| direct ASCII QName | 24 | 24 | 3.2% | 5% | 1.2% | 1.9% | unestablished at this precision |
-| direct BMP QName | 40 | 45 | 13.3% | 11.6% | 13.4% | 2.4% | higher time in every pair, beyond control spread |
-| factory plus first check | 58 | 60 | 2.1% | -2.5% | 3.2% | 2.3% | unestablished at this precision |
-| cached QName vocabulary | 12 | 12 | 0.5% | 10.4% | -7.3% | 16.1% | unestablished at this precision |
-| unique QName after cache cap | 90 | 90 | -2.9% | -4.5% | 0.3% | 3.6% | unestablished at this precision |
-| diagnostic invalid local start | 72 | 39 | -45.4% | -45.4% | -45.2% | 4.7% | lower time in every pair, beyond control spread |
-| sanitize valid ASCII name | 50 | 33 | -34.5% | -34.6% | -34.3% | 3.3% | lower time in every pair, beyond control spread |
-| sanitize invalid ASCII name | 91 | 109 | 18.6% | 15% | 19.6% | 1.4% | higher time in every pair, beyond control spread |
+| direct ASCII QName | 24 | 24 | 1.2% | 2.9% | -0.6% | 5.6% | unestablished at this precision |
+| direct BMP QName | 39 | 44 | 11.9% | 10.5% | 13.8% | 2.5% | higher time in every pair, beyond control spread |
+| factory plus first check | 58 | 58 | 0.6% | 0.6% | 1.7% | 0.3% | unestablished at this precision |
+| cached QName vocabulary | 12 | 12 | 1.5% | 1.5% | -1.8% | 5.9% | unestablished at this precision |
+| unique QName after cache cap | 89 | 85 | -4.9% | -4.4% | -4.9% | 8.4% | unestablished at this precision |
+| diagnostic invalid local start | 71 | 38 | -46.1% | -45.5% | -46.2% | 1.8% | lower time in every pair, beyond control spread |
+| sanitize valid ASCII name | 49 | 32 | -34.7% | -33.7% | -36.6% | 4.7% | lower time in every pair, beyond control spread |
+| sanitize invalid ASCII name | 90 | 105 | 16.8% | 16.5% | 16.8% | 3.2% | higher time in every pair, beyond control spread |
 
 ## Bun 1.5.0
 
-Recorded 2027-01-01T13:08:25.193Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T19:33:19.304Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| direct ASCII QName | 11 | 18 | 68.7% | 68.7% | 69.2% | 5.2% | higher time in every pair, beyond control spread |
-| direct BMP QName | 14 | 21 | 45.3% | 45.3% | 46.7% | 0.2% | higher time in every pair, beyond control spread |
-| factory plus first check | 61 | 53 | -12.8% | -13.2% | -11.3% | 0.7% | lower time in every pair, beyond control spread |
-| cached QName vocabulary | 7 | 8 | 2.6% | -1.5% | 4.6% | 1.2% | unestablished at this precision |
-| unique QName after cache cap | 81 | 82 | 1.4% | 1.4% | 1.7% | 2.7% | unestablished at this precision |
-| diagnostic invalid local start | 37 | 38 | 3% | 5.8% | 3% | 1.4% | unestablished at this precision |
-| sanitize valid ASCII name | 38 | 25 | -36.7% | -37.3% | -34.9% | 19.6% | lower time in every pair, beyond control spread |
-| sanitize invalid ASCII name | 6 | 91 | 1488.7% | 1677.8% | 1286.7% | 27% | higher time in every pair, beyond control spread |
+| direct ASCII QName | 11 | 18 | 67.8% | 66.9% | 70.5% | 1.5% | higher time in every pair, beyond control spread |
+| direct BMP QName | 15 | 21 | 43.6% | 43.6% | 45.6% | 2.5% | higher time in every pair, beyond control spread |
+| factory plus first check | 62 | 54 | -11.4% | -11.4% | -9.6% | 3.8% | lower time in every pair, beyond control spread |
+| cached QName vocabulary | 8 | 8 | 6.7% | 3.2% | 10% | 3.5% | unestablished at this precision |
+| unique QName after cache cap | 82 | 83 | -0.3% | -0.3% | 0.5% | 1.3% | unestablished at this precision |
+| diagnostic invalid local start | 37 | 39 | 4.3% | 10.6% | -0.5% | 3.8% | unestablished at this precision |
+| sanitize valid ASCII name | 39 | 24 | -38.2% | -36.9% | -40.9% | 3.5% | lower time in every pair, beyond control spread |
+| sanitize invalid ASCII name | 6 | 89 | 1440.2% | 1656.9% | 1189.9% | 33.7% | higher time in every pair, beyond control spread |
 
 ## Reproduce
 
