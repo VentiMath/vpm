@@ -5,7 +5,13 @@ through Google GAX and Firestore, on Node 24 and Bun. Public client imports use
 native HTTP/2, TLS, DNS and streams. They do not load the retained upstream client,
 retry or resolver implementation. The package version matches its comparison target.
 
-**The application client is complete for the verified scope below.** Server,
+The [Functions archive](../../scripts/google-codecs-conformance) contains
+the client, its declarations, metadata, call credentials and framing. It
+exports neither server nor experimental APIs. The GAX client-options import
+is available as a type-only subpath. The archive has no package dependencies. GAX passes it
+the schema definitions from its own loader.
+
+In the full workspace fixture, server,
 Channelz service and experimental compatibility exports still retain upstream
 code and load on demand. The internal `build/src` entry points retain that legacy
 compatibility runtime. [Provenance](PROVENANCE.json) distinguishes every boundary;
@@ -22,8 +28,8 @@ metadata.set('authorization', 'Bearer example');
 
 CommonJS and native ES module imports expose the same API. Public client types
 cover the implemented options and compile with TypeScript 7 without ambient Node,
-Undici or DOM types. `vgrpc-proto-loader` is the sole external runtime dependency;
-its transitive dependencies are VPM packages. Release archives must pin that
+Undici or DOM types. The full workspace build also depends on `vgrpc-proto-loader`.
+Its transitive dependencies are VPM packages. Release archives must pin that
 closure to published assets as described in [installation](../../docs/INSTALLATION.md).
 
 ## Client scope
@@ -91,8 +97,9 @@ new public client from retained internal compatibility tests:
   compile the scoped public types with TypeScript 7.
 
 All services in these checks are local fixtures; live cloud deployment and app
-adoption are separate. [Client benchmarks](bench/client-results/README.md) use
-fresh processes, balanced order and identical-source controls. Historical
+adoption are separate. The [application benchmarks](bench/isolated/README.md)
+compare both clients with the same upstream server. Unary and 16-response
+stream results overlap control noise on both runtimes. Historical
 [transport recordings](bench/results/README.md) do not establish current gains.
 The independent [frame decoder](bench/decoder-results/README.md) and
 [Channelz registry](bench/channelz-results/README.md) have separate measurements.

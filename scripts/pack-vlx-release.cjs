@@ -33,6 +33,29 @@ function build({ref,tag,out,externalPins={},packageName='vlx',tagPrefix='vlx',in
     }
     assert.equal(original.version,baseline.version,name+': package version must match the upstream baseline');
    }
+   if(name==='vgrpc-js') {
+    // Package only the Firestore application client. No server or diagnostic
+    // modules, legacy implementation, or declarations for those APIs.
+    // Only the full workspace's server and diagnostics load schema files.
+    assert.deepEqual(Object.keys(published.dependencies),['vgrpc-proto-loader']);
+    delete published.dependencies;
+    const entry='./client-runtime/application';
+    published.description='HTTP/2 gRPC client for Google GAX and Firestore';
+    published.main=entry+'.cjs';
+    published.types=entry+'.d.ts';
+    published.exports={
+      '.':{types:published.types,import:entry+'.mjs',require:published.main},
+      './package.json':'./package.json',
+      './build/src/client':{types:published.types},
+    };
+    published.typesVersions={'*':{'build/src/client':[published.types.slice(2)]}};
+    published.files=[
+      'README.md','LICENSE','PROVENANCE.json',
+      ...['application.cjs','application.mjs','application.d.ts','credentials.cjs','call.cjs',
+        'channel.cjs','client.cjs'].map(file=>'client-runtime/'+file),
+      ...['metadata','call-credentials','stream-decoder'].map(file=>'build/src/'+file+'.js'),
+    ];
+   }
    if(name==='vprotobufjs') {
     // Keep the general compatibility fixtures available to workspace tests.
     // Only the independent Google SDK runtime goes into application releases.

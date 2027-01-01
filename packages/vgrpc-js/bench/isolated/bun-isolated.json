@@ -1,0 +1,3238 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2027-01-01T22:13:14.245Z",
+  "runtime": {
+    "node": "26.12.1",
+    "bun": "1.5.0",
+    "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.4",
+    "mimalloc": "3.6.0",
+    "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+    "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "1.3.2.1-motley",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "1.34.9",
+    "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+    "zstd": "1.5.7",
+    "v8": "14.6.202.34-node.40",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.1.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/grpc-conformance/consumers.cjs": "637ae6eabbdedfdb870018dc3122f13440b21c1b5da00775c853bd58cb0e0340",
+    "../../scripts/grpc-conformance/node_modules/@grpc/grpc-js/build/src/make-client.js": "5c1ae3c7ca3b5b2d8076bcb27719839b74664241780d2fe4fc0ef9ff51aeab69",
+    "../../scripts/grpc-conformance/node_modules/@grpc/grpc-js/build/src/metadata.js": "c5811f3657a54ff6e46d51cd60c879dc87505cb758fb1edac83948231e883f6e",
+    "../../scripts/grpc-conformance/node_modules/@grpc/grpc-js/build/src/stream-decoder.js": "b11c00ec37606d60d8d135a2259e3f6244309bfde775db9a76581d28433b1bf6",
+    "../../scripts/grpc-conformance/package-lock.json": "74d1928b50b4f6eabfb5c8304df69508724e12360c8199c1f4e92aee8ea764e9",
+    "../vgrpc-proto-loader/index.js": "01efed1eead5d7d4447f5eeac57e9fadd0eb4cc43d9a076c912cd62140643b81",
+    "PROVENANCE.json": "9366994544f5b39683871fb4bce5d4dc874962d69d6507cc25292186462b0a82",
+    "bench/compare.cjs": "e87acb122711c8fcebd270a23063fad8f5058c82236c1105dceb3af807a3dd66",
+    "build/src/admin.js": "dc085db227c577020c29312af4ce45bb126d443f574d76cd0de5215988340a98",
+    "build/src/auth-context.js": "00756b31d56692e4bd1f182d1879ddbf47bd1797321c6ff56f5ad57f38b90fbe",
+    "build/src/backoff-timeout.js": "ad38ff1dc276293728085512563d25729e333c278429829888a4c21cea463573",
+    "build/src/call-credentials.js": "ba7ba22597f12aa64ed517b2e4cb0a800f113713bc2dd32201d0a1e01bb6ff78",
+    "build/src/call-interface.js": "c398b321bdcde9a22b89fd1ae3bcea26320064a60dc8bd58878eae23f3e9278c",
+    "build/src/call-number.js": "0be7077c71c839b4cf22e6f39ab9b838ee15f17edc2bd9ab0fa85b13dca4c162",
+    "build/src/call.js": "c4786156ceb41032860a0c2d92c185eee8b36d87c98b7035c9eed5b0d6ed4921",
+    "build/src/certificate-provider.js": "6833dcfcf89e297990f32edd974cdadfce4a9152c69ccf5f65abf1a86244aa64",
+    "build/src/channel-credentials.js": "63d93e3e8d26ae5e57933028b04bd7dfe633b923f8ab2e2ae69d35689e9e893e",
+    "build/src/channel-options.js": "d1d6fa2105cbbb1e58ad6085e2f06eb8be40b2042d34aaa9eb3a05cd82f9a63f",
+    "build/src/channel.js": "eafd1bdc3f7e554b2b5cf297eccea97aea8fa0366aba5107a9c645ff2af21bd7",
+    "build/src/channelz-registry.js": "3f637cdfc100c686d6e7a29cd5db4d58d39750cb4933e1dc8b595b2ba29b2a6b",
+    "build/src/channelz.js": "5de652136a1c5d5a0a53a0ed480d566c1ae9d2639e810550ae865878501751a5",
+    "build/src/client-interceptors.js": "c3751f9dc1deb39677f8de0d7449596c0cc72b5d3f7baaf1bce995c094aa9b83",
+    "build/src/client.js": "b9b9381a3c0a05ed21d3c69bd8cd520cb8581b7ab0137465367d44cec9aff1d4",
+    "build/src/compression-algorithms.js": "795910a190f873c2c0d8a797aadcf59a571525769bacbfab0c87115cc997b17e",
+    "build/src/compression-filter.js": "24e66398b54ac51dfc2d98fdf751d7fa51b85fb6f91535dfb9cabbbc6381aaa1",
+    "build/src/connectivity-state.js": "3aa0ef5d094719994be7b9dd59e2eefc4f8632d29076e7c8e3a194be0848f61d",
+    "build/src/constants.js": "ca842f11ed78b9c88209b2656d5aebbc1cb55c0d534cc47e3ecfb9cb00d59fa6",
+    "build/src/control-plane-status.js": "17191604572646cc2a89dd2a318e2a930bb5048e2ad1a4aaef4fa0f48ee06415",
+    "build/src/deadline.js": "de9a299cbaa48e12fd903294ef0139d76b1cde8076432f778d0eaba91ef69791",
+    "build/src/duration.js": "f026bbf6d18fe63752cf5c03028ec6c8a96e70536568be4245ea00ac41ff2451",
+    "build/src/environment.js": "2624b04972370aedc2fd9387ab0a13ffed1c1967e6b83c862cbdfcb1b3522d02",
+    "build/src/error.js": "8862d574d39449a999488c138943ebca4afc49dd9f2c9c149048a1dd8035b425",
+    "build/src/events.js": "defc188e32c8f435feb7fd5a1467216c63a0eeab4861ce06447149c4023822c8",
+    "build/src/experimental.js": "69056977fe52fc97ba591a65005289839cf8805bc78debfb1b015bfb007ddfbc",
+    "build/src/filter-stack.js": "6cfc2ba60371fc30a35b77353fe609b3f5fb4efce785932272cc1ed3270551fa",
+    "build/src/filter.js": "daf989ecab5db43337d01be930386f63cfa709bfb9a06b571643c873ba57c6c0",
+    "build/src/http_proxy.js": "664d4a9f1cc634114c89eb8ee9e904f2ff5bf9f5a19394123bfaed3a7901803e",
+    "build/src/index.js": "723eeb07ee11ddc12867b6560b2f567f2ebbc30d1b012cdfae117d53fbafdc24",
+    "build/src/internal-channel.js": "0ff1b5d307d8c3373c9d2c2e10a2f561804f3e8ef65a6a61b272030e4270a37e",
+    "build/src/load-balancer-child-handler.js": "c8c8df3eb5c50e4dee135bf19149b3fb6e75f5c01a88e511854c92b9a9be1d90",
+    "build/src/load-balancer-outlier-detection.js": "77d55502b2003aa29b8d463b639562aba3818dde4e1e2720cf15ecd4b43d6604",
+    "build/src/load-balancer-pick-first.js": "2be3faa340d516e6bfd764d3514000da4b9f039f97c08bd57605815488193422",
+    "build/src/load-balancer-round-robin.js": "594f2daf6e077317071cc7fc2b3617f711ecd8a9458687076ead052948c54fe3",
+    "build/src/load-balancer-weighted-round-robin.js": "c42c715a7f9323fdbeba1ef402d3a3ce7a9328d3625039ac7eab6ba6ddb6c38b",
+    "build/src/load-balancer.js": "46d4ec47333f52e6ea043745bef2b8139c6f10db9700bd346d557deee57c039b",
+    "build/src/load-balancing-call.js": "d7b43c92b39569b149175e3110977a66668595445373be54205311c6bf505c61",
+    "build/src/logging.js": "4cfc4e8e868e0ed3138c2817091ca5c88c404abfd1375e7d90b8cd50debb288d",
+    "build/src/make-client.js": "c5ebc0c8ff51a61214e226bbf809fb5b5bd92db07e2f25a44b8597b3bf3326e7",
+    "build/src/metadata.js": "120926130dd8ee55464bcde284b60867562d371e67f4e7685828498c057edcfa",
+    "build/src/object-stream.js": "defc188e32c8f435feb7fd5a1467216c63a0eeab4861ce06447149c4023822c8",
+    "build/src/orca.js": "f4f97a24315f861f5b500b1df6a581111a3f41d06d702ad84bf52d4dfa2d2565",
+    "build/src/picker.js": "c01a6a8289561fe563d3c05f25d7afcf0147ff4f1d05dfa72ad74d3557750922",
+    "build/src/priority-queue.js": "55525662906850127d2250a32189df9211d0253f42d6994ee696720e77e1abf9",
+    "build/src/resolver-dns.js": "cdbef5ed61461ef31ff57f0fde18882036789e1397d6cbc9cb865c6fe9d393e3",
+    "build/src/resolver-ip.js": "69c9989f652dbc6a9f35096ea765207a9b9384bfebe6b77bbd487455b09ef7be",
+    "build/src/resolver-uds.js": "c72cfae34115ba05a6cd23b5b6d3f7654de2b500d8e05837d7f508b58e13a792",
+    "build/src/resolver.js": "846b48feebe724f8634c680a0ff2b236f93befa61d4c4a939ea759a973c4ebb3",
+    "build/src/resolving-call.js": "f7b28c734bbd857b62f3cfa735b7b5b0e4cc3545483a1657378889ccc538e101",
+    "build/src/resolving-load-balancer.js": "2f9123a8e3098c2fdf41db66bc136111520174c7ecddd32200779f2c1381294f",
+    "build/src/retrying-call.js": "f44fa33d6e0209070204844f79904858061f6b3575cebcb0b745b4ee3ac6f401",
+    "build/src/server-call.js": "2b62a03190a384ffb268147ced192f69cca56b0c5ddfe197c5428a3da450b3a3",
+    "build/src/server-credentials.js": "f70e2c0fed49389b989d60531758409b7cd7613f493f03e9c4df10127043f000",
+    "build/src/server-interceptors.js": "3a3a9ed91276d960d32e7ab32e4f10dc37d710da3ab0c057d4d4bd7a16a9ba1b",
+    "build/src/server.js": "dcdfbaa6afffa1a50e2bbefa4f4194c001a142a088bfd2f16920e4909195a18b",
+    "build/src/service-config.js": "1a57be5abd9cc58db771af5f690120ab9c922b16b96bf60b281574ac4ccbdc9e",
+    "build/src/single-subchannel-channel.js": "e851a8720b589078bb6411bd4cf9c4ef47890c931f4375ee33ba4c383e3d69ba",
+    "build/src/status-builder.js": "6b7904d8dd0976149805e639e0a7aefb87f0b342f85a15255317117dee9ce80a",
+    "build/src/stream-decoder.js": "9a7b3cd4d0af9797f17afc3d80e59f07e3192dfc3b0ebd6292f27ea8e19727cb",
+    "build/src/subchannel-address.js": "0adaf1e3d152732ff97854967c41e81dc9ca46324d3b6c320156bad401aabf79",
+    "build/src/subchannel-call.js": "1880a5d35dbf87fe329bbffac84f423eb38e27b2bae4b0d19d6ec4b9b16479e7",
+    "build/src/subchannel-interface.js": "0aebcf9670a7811b4063e6abe830d43b76ca939641202d6ac8bcb0453bff1e39",
+    "build/src/subchannel-pool.js": "eb17cf86042f14bf1f34bb5ed5a498974108065deefb73a2cc9839e59b8ac14f",
+    "build/src/subchannel.js": "7b5ed8df021238f79bf7f7f56d2729fb6f76cf590592896fba9a53431f62daeb",
+    "build/src/tls-helpers.js": "629cca2f062fa793d04b617139fb341cacb17418c57151b3fdce5f8b73aaaef9",
+    "build/src/transport.js": "e413c5227de295c7097ef097179d99b2f279cb1145e1a976d2fc8d44d4d5f9b9",
+    "build/src/uri-parser.js": "fe405fb6fe4754be67f71bc25c820e92bbd249a0732abd13f067b8a444800cd7",
+    "client-runtime/application.cjs": "8db6a68405be3b0d1cc850dc94978465be45718a774e8808d8929f0f7d5f6f82",
+    "client-runtime/call.cjs": "5ad53aecab43b57128b2d088a9174a2beefdc2a4a45b5f3ac285cb124e2f3c04",
+    "client-runtime/channel.cjs": "88cc6c07c8625ad7a34017e9baf8e2b364a8c6547320559297b404df6a0a60b0",
+    "client-runtime/client.cjs": "6ea48826372e86bafba698e38148f8f1f48f962fb6103e42be8038450196298c",
+    "client-runtime/credentials.cjs": "b65f02a6d75623c18dd0775f2f21f609000135ef413f053530d964ffdd8bff21",
+    "client-runtime/index.cjs": "ef9587b6726462bd77f9baea9d4cdeb6c267de41fbb626f359dabe8b4a97dc09",
+    "package.json": "0df46465078c5cbfcd1ac41a02b3e4078f21348e1bcf2bbb334b299395907e9a"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 34829,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "decode / complete 128B",
+            "iterations": 43530,
+            "samples": [
+              286.8395359522166,
+              281.9961176200317,
+              288.74436021134903,
+              274.0380197564899,
+              243.59349873650407,
+              249.07247875028736,
+              246.07167470709857,
+              256.0619113255221,
+              281.08391913622836,
+              289.8297955433032,
+              280.46940041350723,
+              283.3467263955897
+            ]
+          },
+          {
+            "case": "decode / complete 16KiB",
+            "iterations": 9056,
+            "samples": [
+              1156.7652385158935,
+              1105.8367932862182,
+              1015.5007729681967,
+              1139.299911660777,
+              1029.8558966431078,
+              1185.7056095406242,
+              1060.6412323321613,
+              1080.1264355123633,
+              1083.5219743816351,
+              1256.5196554770346,
+              985.3228798586591,
+              1006.2988074205017
+            ]
+          },
+          {
+            "case": "decode / coalesced 16 x 128B",
+            "iterations": 2275,
+            "samples": [
+              4243.095384615397,
+              4458.406593406595,
+              4218.351648351617,
+              4516.410109890086,
+              4355.183296703307,
+              4310.219780219775,
+              4409.523956043943,
+              4496.703296703305,
+              4526.410549450563,
+              4533.552967032937,
+              4528.480000000035,
+              4954.816703296693
+            ]
+          },
+          {
+            "case": "decode / fragmented 16KiB",
+            "iterations": 4099,
+            "samples": [
+              2326.5633081238925,
+              2051.2420102463802,
+              2305.8467919004465,
+              2020.7165162234685,
+              2143.073432544544,
+              1850.0956330812587,
+              2350.990241522349,
+              1986.7040741644066,
+              2125.7318858258213,
+              1992.9758477677547,
+              2047.5215906318588,
+              2022.7696999268412
+            ]
+          },
+          {
+            "case": "metadata / parse six headers",
+            "iterations": 21769,
+            "samples": [
+              557.5244613900555,
+              574.0923331342702,
+              576.0083145757735,
+              565.6227663190774,
+              572.2969819468069,
+              617.1103403922984,
+              569.0929303137506,
+              534.726353989622,
+              543.5232670310986,
+              513.8327438100084,
+              549.6156461022636,
+              539.8139096880893
+            ]
+          },
+          {
+            "case": "metadata / outgoing six headers",
+            "iterations": 119063,
+            "samples": [
+              87.16219144486533,
+              87.13488657265404,
+              86.84618227324893,
+              87.68887059792006,
+              87.45194560862626,
+              87.46455237983301,
+              87.53349067300526,
+              86.23375859838997,
+              87.54923863836753,
+              87.03340248439953,
+              89.0400460260531,
+              87.45265111747466
+            ]
+          },
+          {
+            "case": "metadata / clone six headers",
+            "iterations": 46835,
+            "samples": [
+              275.2028397565955,
+              307.7461727340703,
+              275.4394790220993,
+              271.6335859933804,
+              265.59107505071387,
+              264.8464609800317,
+              267.925504430439,
+              263.6249599658414,
+              267.3588128536326,
+              252.72055087007436,
+              269.4832924095162,
+              270.61315255685116
+            ]
+          },
+          {
+            "case": "construct / service client class",
+            "iterations": 8394,
+            "samples": [
+              1219.288539432923,
+              1289.9790326423895,
+              1186.8646652370994,
+              1271.2402906838226,
+              1189.9422206337747,
+              1229.0723135572862,
+              1259.5058375029585,
+              1279.9817726947622,
+              1230.2488682392109,
+              1180.1833452465826,
+              1234.875029783193,
+              1259.5503931379587
+            ]
+          },
+          {
+            "case": "RPC / unary echo",
+            "iterations": 137,
+            "samples": [
+              70525.85401459802,
+              66130.16788321352,
+              88799.57664233712,
+              85158.45985401187,
+              85293.18978102258,
+              84225.66423357643,
+              88467.15328467073,
+              79485.70072992706,
+              101439.4817518263,
+              68723.54014598532,
+              70072.37956204468,
+              77230.23357664344
+            ]
+          },
+          {
+            "case": "RPC / server stream of 16",
+            "iterations": 75,
+            "samples": [
+              109647.22666666907,
+              143374.99999999636,
+              102196.6666666655,
+              144530.00000000128,
+              113498.89333333824,
+              121022.21333333242,
+              123018.89333333142,
+              116943.33333333512,
+              132987.7733333342,
+              110369.99999999657,
+              130296.66666666647,
+              105859.43999999775
+            ]
+          }
+        ],
+        "checksum": 78720
+      },
+      "vpm": {
+        "pid": 34869,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "decode / complete 128B",
+            "iterations": 43530,
+            "samples": [
+              78.51768895014888,
+              59.40636342752131,
+              69.38318401102697,
+              65.19832299563546,
+              63.679255685734255,
+              58.09593383873212,
+              67.64684125890213,
+              67.24098322995619,
+              69.83783597518958,
+              58.91339306225548,
+              64.43351711463411,
+              88.81327819894375
+            ]
+          },
+          {
+            "case": "decode / complete 16KiB",
+            "iterations": 9056,
+            "samples": [
+              1004.1776722614861,
+              1047.9884054770273,
+              848.5120362190806,
+              982.7232773851586,
+              1126.3526943462941,
+              954.1003754416959,
+              1015.5330167844513,
+              1126.5321333922295,
+              1055.1200309187261,
+              1094.8864840989424,
+              1111.7444787985964,
+              1098.5856890459268
+            ]
+          },
+          {
+            "case": "decode / coalesced 16 x 128B",
+            "iterations": 2275,
+            "samples": [
+              997.0698901098822,
+              1008.3881318681321,
+              1265.934065934064,
+              977.1978021977942,
+              952.9670329670358,
+              919.615384615389,
+              1094.9450549450487,
+              955.4030769230759,
+              979.3041758241967,
+              933.2048351648604,
+              1052.4356043956336,
+              973.4435164834923
+            ]
+          },
+          {
+            "case": "decode / fragmented 16KiB",
+            "iterations": 4099,
+            "samples": [
+              1998.9936569895215,
+              1928.631129543779,
+              2195.881190534267,
+              2138.794096120986,
+              2071.4606001463694,
+              1884.6160039033991,
+              1885.5106123444702,
+              2037.6311295437697,
+              2046.4442546962664,
+              1984.5796535740574,
+              2089.5440351305356,
+              2014.5259819468304
+            ]
+          },
+          {
+            "case": "metadata / parse six headers",
+            "iterations": 21769,
+            "samples": [
+              596.5325003445203,
+              597.6732968900797,
+              548.8978823097041,
+              599.1336763287256,
+              575.5163764986852,
+              611.5577196931463,
+              590.9090909090982,
+              571.062474160499,
+              590.0113923469121,
+              585.0636225825682,
+              565.6992971656994,
+              599.4208277826289
+            ]
+          },
+          {
+            "case": "metadata / outgoing six headers",
+            "iterations": 119063,
+            "samples": [
+              205.35661792496322,
+              207.0965959198065,
+              207.217674676431,
+              207.18968109320292,
+              210.46876023617824,
+              206.90306812359748,
+              207.71146367889222,
+              210.45406213517373,
+              209.27715579147133,
+              208.27734056759888,
+              208.45231516088177,
+              210.03621612087574
+            ]
+          },
+          {
+            "case": "metadata / clone six headers",
+            "iterations": 46835,
+            "samples": [
+              243.94239350912457,
+              239.00395003737296,
+              243.04118714636493,
+              242.3125653891293,
+              247.9333404505169,
+              240.3268495783001,
+              241.27075904771942,
+              244.12298494715694,
+              239.5697662004879,
+              238.63920145189974,
+              244.48506458844452,
+              258.4774634354712
+            ]
+          },
+          {
+            "case": "construct / service client class",
+            "iterations": 8394,
+            "samples": [
+              1411.3155825589718,
+              1394.5476530855356,
+              1451.8703836073805,
+              1372.7264712889976,
+              1424.5988801524884,
+              1407.339528234457,
+              1462.329282821082,
+              1432.139027877032,
+              1399.7746009054424,
+              1469.6459375744782,
+              1381.8898022396606,
+              1421.2929473433155
+            ]
+          },
+          {
+            "case": "RPC / unary echo",
+            "iterations": 137,
+            "samples": [
+              63552.00729926865,
+              73377.1313868608,
+              83609.79562043757,
+              71346.41605839235,
+              77618.61313868586,
+              81594.89051095211,
+              75803.52554744284,
+              75067.518248173,
+              76575.12408759166,
+              68772.8102189781,
+              75243.00729927128,
+              73115.27007299195
+            ]
+          },
+          {
+            "case": "RPC / server stream of 16",
+            "iterations": 75,
+            "samples": [
+              78482.22666666213,
+              92304.99999999665,
+              96861.66666667002,
+              83318.8933333319,
+              102976.66666666676,
+              81966.66666666715,
+              100121.6666666672,
+              104104.43999999795,
+              90202.21333333515,
+              99872.22666666639,
+              89478.87999999996,
+              96928.89333333369
+            ]
+          }
+        ],
+        "checksum": 24960
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 34912,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "decode / complete 128B",
+            "iterations": 217540,
+            "samples": [
+              59.72426220465211,
+              59.17839018111591,
+              58.273572676289355,
+              58.50763078054591,
+              59.952192700192946,
+              59.53771260457855,
+              60.17264870828338,
+              59.794368851705556,
+              57.20499678220114,
+              57.56182770984642,
+              59.082237749379495,
+              60.08033005424301
+            ]
+          },
+          {
+            "case": "decode / complete 16KiB",
+            "iterations": 16590,
+            "samples": [
+              834.9633514165149,
+              899.5001808318231,
+              849.8543098251997,
+              763.3589511754077,
+              820.2280892103661,
+              839.6875828812558,
+              849.0230259192273,
+              890.2024110910193,
+              820.8433996383369,
+              785.8549125979499,
+              827.5668474984927,
+              836.7063291139219
+            ]
+          },
+          {
+            "case": "decode / coalesced 16 x 128B",
+            "iterations": 10829,
+            "samples": [
+              904.4540585465004,
+              907.0242866377356,
+              928.4714193369709,
+              857.0697201957804,
+              927.7749561363007,
+              884.3767660910503,
+              896.8125404007774,
+              917.1591097977654,
+              905.7738480007498,
+              916.8436605411382,
+              951.2189491180977,
+              949.876165850944
+            ]
+          },
+          {
+            "case": "decode / fragmented 16KiB",
+            "iterations": 3947,
+            "samples": [
+              6378.525969090461,
+              5741.924246262949,
+              3953.5510514314547,
+              2821.5203952369093,
+              7927.909551558153,
+              2250.918419052468,
+              2253.9587028122132,
+              2102.7045857613516,
+              2064.046364327368,
+              2085.9513554598425,
+              2161.747149733978,
+              2292.7539903723973
+            ]
+          },
+          {
+            "case": "metadata / parse six headers",
+            "iterations": 20625,
+            "samples": [
+              610.5899151515173,
+              573.5494787878755,
+              653.6343757575775,
+              662.8181818181805,
+              601.5616484848468,
+              623.8545454545435,
+              601.0242424242416,
+              654.6262787878787,
+              597.5090909090906,
+              724.9434181818123,
+              607.513115151519,
+              574.0242424242421
+            ]
+          },
+          {
+            "case": "metadata / outgoing six headers",
+            "iterations": 30439,
+            "samples": [
+              296.64381221459666,
+              251.00883734683492,
+              307.9423765563924,
+              475.7561352212657,
+              237.30796018266545,
+              208.3278359998746,
+              203.94888136928378,
+              215.81415289595935,
+              203.66007424686543,
+              201.08932619336946,
+              203.9297283090797,
+              215.3323039521579
+            ]
+          },
+          {
+            "case": "metadata / clone six headers",
+            "iterations": 48848,
+            "samples": [
+              268.27778005240486,
+              275.0957050442204,
+              275.285067965938,
+              277.7186374058263,
+              275.8028373730746,
+              267.86920651817906,
+              267.6346421552584,
+              259.713806092364,
+              254.70336554208887,
+              259.61058794628275,
+              267.71396986571403,
+              281.50589584015205
+            ]
+          },
+          {
+            "case": "construct / service client class",
+            "iterations": 7717,
+            "samples": [
+              1394.6643773486903,
+              1396.3111312686337,
+              1384.6593235713697,
+              1351.4751846572406,
+              1429.706103408063,
+              1437.1463003757513,
+              1479.034469353366,
+              1395.015290916137,
+              1420.8889464818124,
+              1401.6564727225948,
+              1373.936244654629,
+              1501.8897239860114
+            ]
+          },
+          {
+            "case": "RPC / unary echo",
+            "iterations": 120,
+            "samples": [
+              77359.7250000004,
+              76639.58333333388,
+              91632.98333333312,
+              80061.45833332994,
+              80457.99166666636,
+              93887.50000000148,
+              79199.99999999921,
+              94931.94166666779,
+              83501.04166666673,
+              84297.91666666992,
+              82448.2666666692,
+              75585.41666666466
+            ]
+          },
+          {
+            "case": "RPC / server stream of 16",
+            "iterations": 99,
+            "samples": [
+              163817.33333333393,
+              144827.0202020219,
+              135995.78787878988,
+              107348.4848484854,
+              92752.10101010327,
+              100753.78787879078,
+              115388.46464646216,
+              93467.58585858576,
+              110159.09090908988,
+              108827.85858585621,
+              103925.08080808098,
+              94539.56565656688
+            ]
+          }
+        ],
+        "checksum": 88170
+      },
+      "upstream": {
+        "pid": 34959,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "decode / complete 128B",
+            "iterations": 217540,
+            "samples": [
+              283.34521007630804,
+              300.21184150041375,
+              269.8861910453251,
+              293.5613358462809,
+              301.3794382642274,
+              287.3793325365453,
+              287.16174956329854,
+              289.661478348809,
+              259.1632573319844,
+              249.14479176243532,
+              248.7245610002762,
+              245.85344764181272
+            ]
+          },
+          {
+            "case": "decode / complete 16KiB",
+            "iterations": 16590,
+            "samples": [
+              1179.0662447257437,
+              1152.4562989752842,
+              1230.3395418927073,
+              1234.1797468354448,
+              1209.4559975889108,
+              1231.1985533453794,
+              1257.3036166365262,
+              1208.797950572632,
+              1354.1917420132552,
+              1465.119529837251,
+              1186.450210970466,
+              1133.8030138637744
+            ]
+          },
+          {
+            "case": "decode / coalesced 16 x 128B",
+            "iterations": 10829,
+            "samples": [
+              4312.5634869332325,
+              4261.231415643177,
+              4246.88336873212,
+              4269.600147751429,
+              4292.517037584262,
+              4336.769323113876,
+              4275.313971742553,
+              4317.492381568006,
+              4371.036845507407,
+              4342.894819466241,
+              4316.399667559323,
+              4344.183765814053
+            ]
+          },
+          {
+            "case": "decode / fragmented 16KiB",
+            "iterations": 3947,
+            "samples": [
+              3242.1776032429693,
+              2961.5634659235216,
+              2797.757790727152,
+              3016.6478337977865,
+              2272.9604763110274,
+              2160.997973144125,
+              2206.7182670382904,
+              2237.4694704838735,
+              2097.320749936615,
+              2190.756523942157,
+              2241.6815302761725,
+              2208.1748163162038
+            ]
+          },
+          {
+            "case": "metadata / parse six headers",
+            "iterations": 20625,
+            "samples": [
+              569.5353212121215,
+              541.8444121212153,
+              551.7070545454661,
+              523.1797818181803,
+              553.6121212121295,
+              556.2444606060594,
+              515.8404363636333,
+              531.7191757575721,
+              553.5656242424342,
+              545.3374060605931,
+              644.8424242424098,
+              538.9899151515045
+            ]
+          },
+          {
+            "case": "metadata / outgoing six headers",
+            "iterations": 30439,
+            "samples": [
+              88.36798186536706,
+              93.90640296988641,
+              135.60044679522065,
+              105.18440159006713,
+              87.04293833568742,
+              86.03272118006804,
+              86.7499917868484,
+              99.11215874371037,
+              85.72472814481422,
+              83.12664673609244,
+              101.36532080555719,
+              82.8815992641017
+            ]
+          },
+          {
+            "case": "metadata / clone six headers",
+            "iterations": 48848,
+            "samples": [
+              267.8018342613827,
+              268.6616238126444,
+              258.1076400262098,
+              267.24654028824006,
+              273.7863576809697,
+              281.2218514575849,
+              271.99852603995964,
+              258.28248853586615,
+              279.2744841139827,
+              280.2886914510323,
+              292.1093801179167,
+              276.3700663282023
+            ]
+          },
+          {
+            "case": "construct / service client class",
+            "iterations": 7717,
+            "samples": [
+              1299.4417519761387,
+              1294.323182583906,
+              1339.774653362729,
+              1265.4150576648701,
+              1270.2853440456076,
+              1308.1939873007918,
+              1296.4072826228373,
+              1284.3452118698688,
+              1295.241026305614,
+              1419.3284955293318,
+              1332.3182583905727,
+              1294.231437086888
+            ]
+          },
+          {
+            "case": "RPC / unary echo",
+            "iterations": 120,
+            "samples": [
+              92034.37500000292,
+              77672.22499999964,
+              87871.18333333031,
+              86497.56666666993,
+              100074.29999999811,
+              94615.97500000305,
+              91040.28333332886,
+              80645.49166667045,
+              86834.37500000461,
+              86965.97499999825,
+              87080.90000000084,
+              105029.51666666528
+            ]
+          },
+          {
+            "case": "RPC / server stream of 16",
+            "iterations": 99,
+            "samples": [
+              101186.44444444707,
+              94247.47474747505,
+              113320.70707070707,
+              119587.53535353283,
+              122233.58585858725,
+              108878.36363636238,
+              116291.24242424013,
+              123332.49494949628,
+              125895.62626262613,
+              112151.09090908576,
+              133284.09090909283,
+              129845.53535353379
+            ]
+          }
+        ],
+        "checksum": 19520
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 34984,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "decode / complete 128B",
+            "iterations": 76462,
+            "samples": [
+              156.6099238837588,
+              162.53716878972534,
+              166.9532970625931,
+              162.70500379273415,
+              162.80417723836666,
+              164.2270016478772,
+              159.30298710470512,
+              162.77257984358255,
+              164.61172870183896,
+              172.42388375925296,
+              165.35065784311135,
+              164.00793858387152
+            ]
+          },
+          {
+            "case": "decode / complete 16KiB",
+            "iterations": 9146,
+            "samples": [
+              1091.8890225235157,
+              1083.433632188936,
+              1141.263940520445,
+              1074.9416138202482,
+              1035.0881259566988,
+              1115.4466433413484,
+              1059.3929586704578,
+              1187.4362562869094,
+              1254.3188279029062,
+              1096.0985130111603,
+              1225.3170785042703,
+              1156.4755084189712
+            ]
+          },
+          {
+            "case": "decode / coalesced 16 x 128B",
+            "iterations": 4175,
+            "samples": [
+              2434.59089820361,
+              2383.1137724550763,
+              2461.8562874251393,
+              2416.4071856287314,
+              2412.894131736535,
+              2353.3135329341467,
+              2608.2534131736506,
+              2467.6146107784357,
+              2390.0797604790587,
+              2526.4172455089724,
+              2533.9322155688856,
+              2519.4510179640315
+            ]
+          },
+          {
+            "case": "decode / fragmented 16KiB",
+            "iterations": 4835,
+            "samples": [
+              2128.3007238883206,
+              2084.901758014484,
+              2149.939607032076,
+              2085.401447776643,
+              2120.130920372297,
+              1962.0217166494217,
+              2035.797931747669,
+              2067.2353671147926,
+              2078.671147880048,
+              2195.1739400206757,
+              2076.6804550155357,
+              2048.457290589417
+            ]
+          },
+          {
+            "case": "metadata / parse six headers",
+            "iterations": 17435,
+            "samples": [
+              664.6305133352479,
+              587.701921422432,
+              530.723659305985,
+              540.3904789217007,
+              524.949813593342,
+              595.8512188127363,
+              572.6268999139589,
+              604.7366217378778,
+              555.2217952394614,
+              564.9698881560058,
+              598.1670203613411,
+              564.7261256094066
+            ]
+          },
+          {
+            "case": "metadata / outgoing six headers",
+            "iterations": 105127,
+            "samples": [
+              83.49385029535728,
+              91.34823594319131,
+              90.14731705460973,
+              87.83383907083794,
+              87.17946864268882,
+              86.96545131127134,
+              89.09224081349211,
+              86.97020746335288,
+              82.82284284722265,
+              88.402199244724,
+              85.8497341310975,
+              88.45094980357099
+            ]
+          },
+          {
+            "case": "metadata / clone six headers",
+            "iterations": 45357,
+            "samples": [
+              277.9881385453228,
+              275.38931146239474,
+              272.4028264655973,
+              284.98908657979985,
+              258.93650373701286,
+              261.4315320678202,
+              256.9834865621613,
+              257.711047908809,
+              262.4916550918201,
+              276.22067156117316,
+              283.1334303415129,
+              281.35679167493595
+            ]
+          },
+          {
+            "case": "construct / service client class",
+            "iterations": 7924,
+            "samples": [
+              1376.5985613326663,
+              1252.8237001514651,
+              1252.8499495204046,
+              1282.8221857647486,
+              1294.7111307420305,
+              1306.2320797576874,
+              1275.586824835957,
+              1336.9510348308424,
+              1266.8528520949312,
+              1255.0899798081928,
+              1283.169232710749,
+              1264.2393992932714
+            ]
+          },
+          {
+            "case": "RPC / unary echo",
+            "iterations": 129,
+            "samples": [
+              87012.27906976783,
+              92978.03875968864,
+              89258.07751937862,
+              82120.48062015559,
+              86303.29457364214,
+              79740.31007752063,
+              89245.48062015476,
+              84072.6744186037,
+              76191.86046511374,
+              89505.16279069833,
+              90804.26356589062,
+              81469.31782945569
+            ]
+          },
+          {
+            "case": "RPC / server stream of 16",
+            "iterations": 80,
+            "samples": [
+              105160.93749999981,
+              116689.06250000077,
+              105639.06250000058,
+              128525.0000000019,
+              128885.42500000427,
+              94831.24999999859,
+              120866.6625000035,
+              109063.02500000037,
+              127185.93750000195,
+              96270.31250000186,
+              123403.12499999868,
+              112356.24999999914
+            ]
+          }
+        ],
+        "checksum": 78958
+      },
+      "vpm": {
+        "pid": 35039,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "decode / complete 128B",
+            "iterations": 76462,
+            "samples": [
+              65.59085558839686,
+              67.38314456854397,
+              65.01105124113947,
+              67.80165310873365,
+              69.89528131620943,
+              72.48099709659712,
+              64.92494310899535,
+              65.85297271847442,
+              62.29728492584547,
+              71.52844550234077,
+              62.51254217781373,
+              64.3887290418771
+            ]
+          },
+          {
+            "case": "decode / complete 16KiB",
+            "iterations": 9146,
+            "samples": [
+              947.0078722938939,
+              1047.3841023398238,
+              898.4710255849567,
+              1017.2889787885414,
+              993.9956265033858,
+              903.4459873168615,
+              840.485786136019,
+              960.8435381587562,
+              866.7586923245116,
+              904.5211021211554,
+              819.5249289306889,
+              911.7828558932842
+            ]
+          },
+          {
+            "case": "decode / coalesced 16 x 128B",
+            "iterations": 4175,
+            "samples": [
+              974.4610778442985,
+              935.1097005988057,
+              936.517125748493,
+              1030.9082634730494,
+              954.2814371257635,
+              927.1358083832185,
+              1085.718562874249,
+              990.678562874248,
+              958.5530538922291,
+              1087.3154491017924,
+              1026.9861077844446,
+              1002.0759281436887
+            ]
+          },
+          {
+            "case": "decode / fragmented 16KiB",
+            "iterations": 4835,
+            "samples": [
+              2200.3532574974283,
+              2250.370423991726,
+              2212.745604963804,
+              2328.16277145814,
+              2235.3499482937104,
+              2211.530506721806,
+              2160.694519131333,
+              2436.4788004136603,
+              2178.5505687694053,
+              2052.318097207835,
+              2026.9561530506533,
+              2065.313753877962
+            ]
+          },
+          {
+            "case": "metadata / parse six headers",
+            "iterations": 17435,
+            "samples": [
+              629.4737596788003,
+              588.1320906223006,
+              621.0949813593426,
+              566.8554631488422,
+              615.8326355032965,
+              633.8949813593288,
+              556.3163177516573,
+              606.3139088041322,
+              606.9257241181564,
+              562.596788069984,
+              613.6076856897129,
+              610.6013191855418
+            ]
+          },
+          {
+            "case": "metadata / outgoing six headers",
+            "iterations": 105127,
+            "samples": [
+              205.5977531937562,
+              206.6758111617379,
+              211.1366918108579,
+              207.18947558667236,
+              212.11249250906195,
+              208.19896886622752,
+              210.79266030610674,
+              211.02174512732316,
+              205.02185927497283,
+              207.8260104445098,
+              210.46607436719418,
+              210.85171269036374
+            ]
+          },
+          {
+            "case": "metadata / clone six headers",
+            "iterations": 45357,
+            "samples": [
+              261.3194435258014,
+              266.394933527351,
+              269.0194898251618,
+              281.0371056286757,
+              272.80611592477106,
+              259.03571664792986,
+              253.44398879995936,
+              253.08479396785415,
+              255.28767334700447,
+              254.83662940670942,
+              279.1786934761964,
+              255.96379831117747
+            ]
+          },
+          {
+            "case": "construct / service client class",
+            "iterations": 7924,
+            "samples": [
+              1402.1800858152833,
+              1391.3900807673103,
+              1407.3490661281903,
+              1473.2983341746387,
+              1391.684502776385,
+              1423.0975517415404,
+              1445.0246087834294,
+              1431.163806158495,
+              1615.829631499278,
+              1376.9403079252945,
+              1371.0931347803887,
+              1391.7371277132531
+            ]
+          },
+          {
+            "case": "RPC / unary echo",
+            "iterations": 129,
+            "samples": [
+              83530.36434108399,
+              80062.34108526853,
+              83026.80620155051,
+              78993.53488371987,
+              83437.65891472792,
+              87145.34883721037,
+              87774.5503875966,
+              74138.56589147504,
+              78962.53488371971,
+              71319.44961240025,
+              69106.58914728966,
+              70748.70542635822
+            ]
+          },
+          {
+            "case": "RPC / server stream of 16",
+            "iterations": 80,
+            "samples": [
+              92173.9500000001,
+              112301.56249999937,
+              93427.0749999996,
+              105088.54999999926,
+              88205.72500000025,
+              101030.21250000097,
+              126653.63750000438,
+              102747.40000000407,
+              117309.89999999793,
+              121666.1375000001,
+              105732.81249999694,
+              106434.88750000074
+            ]
+          }
+        ],
+        "checksum": 21760
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 35044,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "decode / complete 128B",
+            "iterations": 82852,
+            "samples": [
+              58.88160816878314,
+              78.0302104958238,
+              60.834874233573075,
+              61.40265775117077,
+              61.62896490126954,
+              67.32083715540956,
+              61.34332303384339,
+              61.213573601119954,
+              66.09023318688743,
+              61.26688553082582,
+              60.31689035871164,
+              66.97484671462341
+            ]
+          },
+          {
+            "case": "decode / complete 16KiB",
+            "iterations": 6411,
+            "samples": [
+              774.4436125409491,
+              980.5866479488379,
+              876.0658243643684,
+              955.701138667916,
+              917.810481984095,
+              906.397909842461,
+              840.2810793947826,
+              921.1966931835938,
+              940.5579472781176,
+              801.5779129621044,
+              874.4930588051897,
+              1020.1346123849604
+            ]
+          },
+          {
+            "case": "decode / coalesced 16 x 128B",
+            "iterations": 10832,
+            "samples": [
+              1028.5919497784337,
+              985.4289143279185,
+              1048.3597673559786,
+              1078.675036927623,
+              1005.9583641063476,
+              966.4920605612947,
+              952.1325701624793,
+              954.3136078286572,
+              963.2300590841973,
+              957.7794497784384,
+              952.1787296898048,
+              952.1671898079707
+            ]
+          },
+          {
+            "case": "decode / fragmented 16KiB",
+            "iterations": 4419,
+            "samples": [
+              2444.802896582937,
+              2264.84114052953,
+              2057.1774157048967,
+              2370.596515048664,
+              2898.6100927811376,
+              2458.625707173581,
+              2320.151618013098,
+              2196.4528173794815,
+              2383.382439465959,
+              2169.2690653994146,
+              1864.5150486535365,
+              2094.2991627064803
+            ]
+          },
+          {
+            "case": "metadata / parse six headers",
+            "iterations": 13442,
+            "samples": [
+              577.9366909686175,
+              597.465034965033,
+              673.8797797946858,
+              598.931185835442,
+              569.530203838722,
+              603.5528939145912,
+              656.0500669543137,
+              573.1475970837674,
+              601.0669543222696,
+              600.6949858651866,
+              686.6940931409027,
+              588.9376580865974
+            ]
+          },
+          {
+            "case": "metadata / outgoing six headers",
+            "iterations": 44661,
+            "samples": [
+              232.09941559749734,
+              327.1907480799801,
+              215.19054656187788,
+              211.79552629811377,
+              216.2895591231703,
+              204.4308009225028,
+              209.089966637561,
+              232.78699536508498,
+              207.1979355589877,
+              217.9390295783799,
+              209.18978527126572,
+              212.73314524976942
+            ]
+          },
+          {
+            "case": "metadata / clone six headers",
+            "iterations": 43927,
+            "samples": [
+              402.11031939354183,
+              390.3768525052912,
+              364.8363648780929,
+              309.1559177726602,
+              278.96851594691094,
+              380.06617797710544,
+              331.99207776539254,
+              515.5418762947644,
+              327.5102328863737,
+              436.4826871855545,
+              483.33218749287954,
+              317.5666446604541
+            ]
+          },
+          {
+            "case": "construct / service client class",
+            "iterations": 7566,
+            "samples": [
+              1476.1432725349944,
+              1506.4102564102614,
+              2011.6640232619418,
+              1544.8827650013359,
+              1620.5337034099716,
+              1647.6506740681893,
+              1520.954533439047,
+              1582.4025905366361,
+              1437.9295532646024,
+              8613.044144858623,
+              5487.185038329395,
+              7026.725878932023
+            ]
+          },
+          {
+            "case": "RPC / unary echo",
+            "iterations": 115,
+            "samples": [
+              76934.78260869438,
+              79367.39130434785,
+              96111.5913043495,
+              67713.77391304391,
+              72295.28695652334,
+              91768.47826086922,
+              73734.42608695768,
+              76492.39130434739,
+              71901.44347826035,
+              96927.5391304346,
+              75137.67826086895,
+              80763.76521739012
+            ]
+          },
+          {
+            "case": "RPC / server stream of 16",
+            "iterations": 149,
+            "samples": [
+              84227.07382550281,
+              71696.30872483183,
+              103164.9932885905,
+              98714.48322147694,
+              105121.36241610987,
+              94844.24161073915,
+              109526.84563758431,
+              98159.95302013462,
+              97063.47651006692,
+              84007.26845637707,
+              90948.82550335575,
+              95008.67114093735
+            ]
+          }
+        ],
+        "checksum": 86484
+      },
+      "upstream": {
+        "pid": 35084,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "decode / complete 128B",
+            "iterations": 82852,
+            "samples": [
+              244.4152464635736,
+              260.3170955438613,
+              288.063353932313,
+              286.550620383334,
+              277.6139984550766,
+              277.8111331048139,
+              273.407702891903,
+              281.1152295659736,
+              276.4935185632208,
+              256.33307584608696,
+              282.75016897600557,
+              263.7232655820019
+            ]
+          },
+          {
+            "case": "decode / complete 16KiB",
+            "iterations": 6411,
+            "samples": [
+              1221.1823428482219,
+              1149.7167368585335,
+              1083.2812353767017,
+              1023.4362813913544,
+              1039.0084230229413,
+              996.1133988457493,
+              955.4412728123464,
+              1087.3823116518379,
+              1027.5503041647173,
+              1081.9555451567626,
+              899.2225861799986,
+              1018.5944470441449
+            ]
+          },
+          {
+            "case": "decode / coalesced 16 x 128B",
+            "iterations": 10832,
+            "samples": [
+              4174.690731166899,
+              4089.6879615952594,
+              4206.763940177256,
+              4096.246491875933,
+              4171.371122599718,
+              4127.70799483013,
+              4222.546621122596,
+              4194.320070162499,
+              4307.622415066459,
+              4253.946639586402,
+              4348.365952732643,
+              4200.36309084195
+            ]
+          },
+          {
+            "case": "decode / fragmented 16KiB",
+            "iterations": 4419,
+            "samples": [
+              1943.8882100022718,
+              1840.3202081918785,
+              1689.6166553518854,
+              1864.8637700837444,
+              1783.4068793844897,
+              1796.4093686354508,
+              1782.5112016293388,
+              1792.5152749491003,
+              1841.8004073319487,
+              1701.9592668024586,
+              1941.5401674587208,
+              1745.6248019914356
+            ]
+          },
+          {
+            "case": "metadata / parse six headers",
+            "iterations": 13442,
+            "samples": [
+              527.7767445320393,
+              552.6304121410403,
+              497.3900461240731,
+              515.9605713435626,
+              529.4785002231989,
+              537.4975450081856,
+              506.4908495759592,
+              507.5912066656824,
+              498.1153102216987,
+              547.311263204869,
+              535.0704508257852,
+              501.38245796756723
+            ]
+          },
+          {
+            "case": "metadata / outgoing six headers",
+            "iterations": 44661,
+            "samples": [
+              92.03407895031383,
+              84.52096907816266,
+              95.81346140928375,
+              84.36799444705204,
+              81.61017442510463,
+              91.94451534896353,
+              79.36360583059727,
+              92.12827746803515,
+              81.35641835158482,
+              79.25167371980204,
+              93.70871677750098,
+              82.4255614518253
+            ]
+          },
+          {
+            "case": "metadata / clone six headers",
+            "iterations": 43927,
+            "samples": [
+              289.98014888336803,
+              299.08712181573793,
+              282.59289275388693,
+              263.28151250939516,
+              289.24028501832373,
+              273.84446923305165,
+              289.84166913287834,
+              270.290299815607,
+              272.7830491497224,
+              273.44703712978344,
+              272.25471805496034,
+              268.2328863796768
+            ]
+          },
+          {
+            "case": "construct / service client class",
+            "iterations": 7566,
+            "samples": [
+              1282.5689928628435,
+              1299.5196933650732,
+              1246.7783505154664,
+              1249.7852233677115,
+              1236.4965635738797,
+              1266.4717155696412,
+              1273.5263018768596,
+              1238.7048638646686,
+              1296.0943695479298,
+              1301.5023790642215,
+              1293.1535818133896,
+              1249.0033042558862
+            ]
+          },
+          {
+            "case": "RPC / unary echo",
+            "iterations": 115,
+            "samples": [
+              67906.87826086982,
+              63587.68695652385,
+              66349.99999999744,
+              79258.69565217156,
+              60436.234782608386,
+              62263.04347826004,
+              64531.52173912911,
+              64130.434782608696,
+              69442.74782608773,
+              59958.695652174196,
+              60934.78260869312,
+              84892.75652173882
+            ]
+          },
+          {
+            "case": "RPC / server stream of 16",
+            "iterations": 149,
+            "samples": [
+              100410.51677852304,
+              106215.87919462973,
+              108413.86577181314,
+              100507.82550335754,
+              108004.4765100664,
+              105623.0469798659,
+              116120.24161074057,
+              105203.3020134252,
+              96408.00000000207,
+              116044.46308724892,
+              109559.2818791948,
+              106250.55704698044
+            ]
+          }
+        ],
+        "checksum": 20544
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 35156,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "decode / complete 128B",
+            "iterations": 27145,
+            "samples": [
+              286.5429360839936,
+              308.8076257137599,
+              281.1383311843808,
+              295.49025603241864,
+              293.6130042365075,
+              296.2761834592006,
+              280.034665684288,
+              277.9226008473003,
+              301.9662921348306,
+              273.1365260637315,
+              278.05916375022974,
+              270.9292687419416
+            ]
+          },
+          {
+            "case": "decode / complete 16KiB",
+            "iterations": 8595,
+            "samples": [
+              1192.7089005235523,
+              1096.3689354275684,
+              1030.9578824898206,
+              1204.0430482838856,
+              1199.2243164630568,
+              1254.901105293766,
+              1235.5924374636534,
+              1128.296567771951,
+              1039.0924956369895,
+              1111.435951134375,
+              1066.167422920307,
+              1038.2344386271104
+            ]
+          },
+          {
+            "case": "decode / coalesced 16 x 128B",
+            "iterations": 2250,
+            "samples": [
+              4369.463111111095,
+              4507.0555555555275,
+              4525.407111111134,
+              4270.944444444467,
+              4626.407555555539,
+              4271.759111111098,
+              4255.166666666709,
+              4418.648,
+              4434.333333333345,
+              4497.185333333315,
+              4126.295999999962,
+              4217.074222222233
+            ]
+          },
+          {
+            "case": "decode / fragmented 16KiB",
+            "iterations": 4649,
+            "samples": [
+              2386.4719294472106,
+              2621.531512153151,
+              2021.1963863196775,
+              2234.0109701011106,
+              2007.438804043856,
+              1957.9657990966004,
+              2014.7162830716438,
+              2031.0372123037107,
+              1983.9662292966334,
+              1771.8505054850582,
+              2028.3394278339456,
+              2094.5721660572144
+            ]
+          },
+          {
+            "case": "metadata / parse six headers",
+            "iterations": 23398,
+            "samples": [
+              560.1564663646511,
+              624.4283699461579,
+              828.3275921018848,
+              560.9044362766014,
+              544.1722369433271,
+              536.2406188563182,
+              589.7530130780403,
+              516.0964612360008,
+              518.5485938969159,
+              519.7488674245693,
+              498.911958287033,
+              512.1894178989692
+            ]
+          },
+          {
+            "case": "metadata / outgoing six headers",
+            "iterations": 125411,
+            "samples": [
+              83.31572190637104,
+              84.18188197207647,
+              81.52229070815163,
+              82.59176627249548,
+              84.15230721388085,
+              89.7259809745563,
+              88.3744248909576,
+              87.11390547878455,
+              88.45582923348145,
+              84.51212413584223,
+              84.54236071796004,
+              89.33792091602673
+            ]
+          },
+          {
+            "case": "metadata / clone six headers",
+            "iterations": 42924,
+            "samples": [
+              264.9207669369108,
+              297.4763535551255,
+              242.15473860777848,
+              249.07492311993235,
+              248.71186282731708,
+              256.4775184046174,
+              262.09696207249084,
+              242.12270524648224,
+              252.99948746622115,
+              270.3363153480576,
+              249.89712049203249,
+              258.2315953778828
+            ]
+          },
+          {
+            "case": "construct / service client class",
+            "iterations": 8531,
+            "samples": [
+              1218.4825928964901,
+              1219.3861212050228,
+              1208.7826749501728,
+              1190.6673309108144,
+              1198.1059664752227,
+              1257.687609893303,
+              1249.999999999966,
+              1245.7995545656916,
+              1216.426327511418,
+              1311.0322353768142,
+              1228.6319306060352,
+              1236.8421052631084
+            ]
+          },
+          {
+            "case": "RPC / unary echo",
+            "iterations": 117,
+            "samples": [
+              96381.05128204996,
+              95654.56410256537,
+              88845.79487179368,
+              103256.41025640749,
+              91042.73504273541,
+              99576.92307692084,
+              92075.49572649565,
+              84629.63247863324,
+              88550.57264957154,
+              98129.9829059842,
+              90588.67521367248,
+              119245.726495728
+            ]
+          },
+          {
+            "case": "RPC / server stream of 16",
+            "iterations": 92,
+            "samples": [
+              129586.50000000391,
+              110915.76086956277,
+              111910.78260869942,
+              113781.250000003,
+              120428.9021739135,
+              120748.64130434672,
+              132979.61956521685,
+              122611.41304347606,
+              113959.2391304345,
+              128491.402173915,
+              121205.61956521671,
+              108006.34782608738
+            ]
+          }
+        ],
+        "checksum": 75168
+      },
+      "vpm": {
+        "pid": 35163,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "decode / complete 128B",
+            "iterations": 27145,
+            "samples": [
+              284.2159145330637,
+              293.7204641738807,
+              294.08881930373866,
+              310.01871431202807,
+              300.1120279977901,
+              277.72455332473794,
+              296.1779333210546,
+              282.3049180327864,
+              260.99650027629554,
+              231.15980843617612,
+              221.56168723521873,
+              231.12757413888355
+            ]
+          },
+          {
+            "case": "decode / complete 16KiB",
+            "iterations": 8595,
+            "samples": [
+              1082.6109365910368,
+              1159.462827225122,
+              1039.829319371737,
+              963.3944153577719,
+              1047.8621291448442,
+              1061.1013379871933,
+              1093.8821407795128,
+              1099.6848167539217,
+              1066.1431064572425,
+              1099.3939499709152,
+              1061.5425247236785,
+              1056.52518906342
+            ]
+          },
+          {
+            "case": "decode / coalesced 16 x 128B",
+            "iterations": 2250,
+            "samples": [
+              4258.611111111097,
+              4075.222222222237,
+              3943.0928888888657,
+              4021.6111111111177,
+              4097.166666666705,
+              4302.370222222231,
+              4117.444444444472,
+              4013.3333333333712,
+              4191.814666666687,
+              4097.295999999965,
+              4356.222222222237,
+              4132.111111111145
+            ]
+          },
+          {
+            "case": "decode / fragmented 16KiB",
+            "iterations": 4649,
+            "samples": [
+              1883.039363303976,
+              1841.3011400301111,
+              1882.4028823402962,
+              1866.0823833082222,
+              1819.5667885566993,
+              1963.4241772424493,
+              1947.524628952459,
+              1907.605506560533,
+              1824.827919982808,
+              1792.5179608517838,
+              1965.7541406753828,
+              1941.2686599268595
+            ]
+          },
+          {
+            "case": "metadata / parse six headers",
+            "iterations": 23398,
+            "samples": [
+              551.3078040858188,
+              532.7236088554562,
+              581.9087101461614,
+              522.7334387554433,
+              497.2486964697801,
+              526.5603042995189,
+              512.8500726557796,
+              504.19732455764756,
+              495.8650311992441,
+              514.1001795025207,
+              507.97431404393524,
+              526.6422343790052
+            ]
+          },
+          {
+            "case": "metadata / outgoing six headers",
+            "iterations": 125411,
+            "samples": [
+              85.25235425919607,
+              81.2947030164817,
+              89.66817105357738,
+              83.92870641331199,
+              82.24291330106519,
+              89.53494510051023,
+              91.18053440288385,
+              86.39924727496091,
+              86.30489351013765,
+              87.47471114974036,
+              84.26061509755873,
+              89.41400674582027
+            ]
+          },
+          {
+            "case": "metadata / clone six headers",
+            "iterations": 42924,
+            "samples": [
+              255.51651756593125,
+              251.27355325691374,
+              257.1793402292429,
+              247.15776721647384,
+              243.01381511508865,
+              259.35763209393014,
+              255.9960628086829,
+              243.6078883608298,
+              244.91738887336015,
+              245.49881185350253,
+              252.96260833101115,
+              271.31867952660724
+            ]
+          },
+          {
+            "case": "construct / service client class",
+            "iterations": 8531,
+            "samples": [
+              1244.2806236080314,
+              1242.3904583284507,
+              1319.6821005743454,
+              1209.295510491192,
+              1247.953581057309,
+              1255.3529480717557,
+              1297.7620443089722,
+              1189.3877622787456,
+              1189.109248622678,
+              1190.222834368741,
+              1286.1085453053363,
+              1254.0392685499567
+            ]
+          },
+          {
+            "case": "RPC / unary echo",
+            "iterations": 117,
+            "samples": [
+              92368.58974359205,
+              95533.11965812146,
+              86011.75213674978,
+              87000.71794871688,
+              92573.36752136682,
+              77930.91452991482,
+              88206.90598290678,
+              85676.2820512813,
+              89567.66666666677,
+              91698.71794871982,
+              86656.69230769212,
+              85155.9829059811
+            ]
+          },
+          {
+            "case": "RPC / server stream of 16",
+            "iterations": 92,
+            "samples": [
+              110755.88043478467,
+              108955.6195652172,
+              105580.60869565274,
+              124341.03260869486,
+              124869.56521738945,
+              118065.21739130028,
+              114816.5760869579,
+              111830.16304347427,
+              121541.20652173887,
+              128378.6195652174,
+              101546.64130434708,
+              112979.61956521527
+            ]
+          }
+        ],
+        "checksum": 19904
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 35212,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "decode / complete 128B",
+            "iterations": 38374,
+            "samples": [
+              283.90423203210514,
+              286.5253817689061,
+              272.59668004377943,
+              269.991843435659,
+              245.42223901600119,
+              240.38953458070623,
+              232.9702402668473,
+              241.1832490748953,
+              236.48717881899296,
+              277.0886537759937,
+              279.5946734768323,
+              281.0083910981391
+            ]
+          },
+          {
+            "case": "decode / complete 16KiB",
+            "iterations": 10027,
+            "samples": [
+              1072.4003191383301,
+              1038.5292709683933,
+              1094.025231873939,
+              1051.4776104517732,
+              1054.4571656527364,
+              1062.3482596988213,
+              1139.7517702203993,
+              1089.1759250024902,
+              1000.2161164854922,
+              1069.645257803927,
+              1098.4466939264023,
+              1108.806223197361
+            ]
+          },
+          {
+            "case": "decode / coalesced 16 x 128B",
+            "iterations": 2329,
+            "samples": [
+              4370.581365392868,
+              4271.808501502775,
+              4286.729068269641,
+              4630.6534993559635,
+              4761.234864748788,
+              4566.194074710144,
+              4505.5461571490005,
+              4717.349935594685,
+              4666.183769858289,
+              4551.631601545705,
+              4527.497638471487,
+              4852.744525547458
+            ]
+          },
+          {
+            "case": "decode / fragmented 16KiB",
+            "iterations": 3310,
+            "samples": [
+              2068.0891238671006,
+              1997.7969788519288,
+              2426.4099697884953,
+              2393.5924471298977,
+              2258.9879154078285,
+              2276.0700906344255,
+              2047.0794561933296,
+              2395.5939577039803,
+              2120.7199395770426,
+              2079.6827794561823,
+              2242.5981873111787,
+              2284.856495468301
+            ]
+          },
+          {
+            "case": "metadata / parse six headers",
+            "iterations": 23515,
+            "samples": [
+              607.9753774186661,
+              588.179544971296,
+              589.5190729321695,
+              625.6609398256414,
+              563.1635977035938,
+              557.9364235594342,
+              588.7163937911964,
+              549.6633638103347,
+              545.0439294067643,
+              555.4043376568106,
+              582.7751647884354,
+              586.5139272804643
+            ]
+          },
+          {
+            "case": "metadata / outgoing six headers",
+            "iterations": 115273,
+            "samples": [
+              86.62227060976933,
+              87.91556565717971,
+              86.44804073807545,
+              85.7489785118806,
+              87.77604469389942,
+              89.43298951185454,
+              85.0000260251764,
+              86.96673982632498,
+              90.93521466431902,
+              81.10312041848424,
+              88.5437873569694,
+              86.89445056517977
+            ]
+          },
+          {
+            "case": "metadata / clone six headers",
+            "iterations": 41078,
+            "samples": [
+              329.2181946540681,
+              293.60706460879015,
+              295.8751399776088,
+              282.5853741662165,
+              296.9411850625594,
+              295.4552071668615,
+              296.45328399630375,
+              299.1463313695887,
+              284.8412288816472,
+              289.09228784263973,
+              284.40610545790275,
+              365.8375529480555
+            ]
+          },
+          {
+            "case": "construct / service client class",
+            "iterations": 8237,
+            "samples": [
+              1269.47505159646,
+              1297.5193638460782,
+              1377.7012261745758,
+              1360.9830035206726,
+              1661.0213670025062,
+              1653.4185990044864,
+              1439.9255797013382,
+              1394.3283962607784,
+              1258.2655092873604,
+              1994.6683258468126,
+              1287.4681316013102,
+              1312.0523248755453
+            ]
+          },
+          {
+            "case": "RPC / unary echo",
+            "iterations": 84,
+            "samples": [
+              100836.30952380775,
+              85977.67857143134,
+              174220.73809524093,
+              126599.70238095347,
+              113358.14285713955,
+              105010.91666666677,
+              78176.09523809615,
+              83495.53571428628,
+              70122.52380952434,
+              81781.2500000032,
+              60320.44047619171,
+              62414.17857142464
+            ]
+          },
+          {
+            "case": "RPC / server stream of 16",
+            "iterations": 66,
+            "samples": [
+              99943.81818182085,
+              112844.06060605595,
+              98485.48484848668,
+              132527.13636363682,
+              102745.57575757393,
+              106240.5303030325,
+              84808.07575757132,
+              120942.54545455083,
+              111679.92424242529,
+              116320.07575757129,
+              106732.31818181551,
+              106042.30303030102
+            ]
+          }
+        ],
+        "checksum": 71832
+      },
+      "upstream": {
+        "pid": 35272,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "decode / complete 128B",
+            "iterations": 38374,
+            "samples": [
+              319.53385104497875,
+              292.91859071246125,
+              297.61471308698697,
+              291.8186793141197,
+              273.0364309167656,
+              253.35404179913542,
+              268.1014488976906,
+              241.24081409287456,
+              252.95989472038244,
+              316.59347474852746,
+              289.99562203575454,
+              306.4737843331423
+            ]
+          },
+          {
+            "case": "decode / complete 16KiB",
+            "iterations": 10027,
+            "samples": [
+              1344.0211429141305,
+              1259.8193876533348,
+              1188.9897277351179,
+              1194.5082277849847,
+              1164.3769821481997,
+              1288.3090655230858,
+              1190.6893387852883,
+              1200.8701505934057,
+              1211.4456966191253,
+              1138.6090555500145,
+              1107.9959110401903,
+              1074.4240550513575
+            ]
+          },
+          {
+            "case": "decode / coalesced 16 x 128B",
+            "iterations": 2329,
+            "samples": [
+              4117.432374409636,
+              3977.4937741519648,
+              4276.764276513493,
+              4110.884499785318,
+              4071.525547445246,
+              4058.2151137827514,
+              4310.11163589526,
+              3983.9884070416206,
+              4077.1790468012205,
+              4287.551738943772,
+              4461.804207814544,
+              4153.516960068748
+            ]
+          },
+          {
+            "case": "decode / fragmented 16KiB",
+            "iterations": 3310,
+            "samples": [
+              1884.8564954682802,
+              2142.9129909365465,
+              1942.8120845921737,
+              1820.971903323267,
+              1885.007552870055,
+              2134.3024169184177,
+              2042.7746223565211,
+              2032.7543806645947,
+              1867.9003021147862,
+              2002.8951661631838,
+              1976.535951661626,
+              2057.099697885187
+            ]
+          },
+          {
+            "case": "metadata / parse six headers",
+            "iterations": 23515,
+            "samples": [
+              516.9767382521786,
+              549.3762704656559,
+              556.0563895385905,
+              601.1588347863074,
+              660.0272591962616,
+              555.7675951520375,
+              526.9402509036818,
+              523.609015521999,
+              518.3535615564476,
+              515.3554752285702,
+              562.4052307038017,
+              508.59736338507685
+            ]
+          },
+          {
+            "case": "metadata / outgoing six headers",
+            "iterations": 115273,
+            "samples": [
+              87.79736798729996,
+              85.31919877161207,
+              85.52595143702345,
+              88.70969784771773,
+              84.97688964458249,
+              85.9709125293877,
+              84.75134680280726,
+              86.76901789664517,
+              87.80966054496696,
+              87.61302299757982,
+              87.46664006315335,
+              87.48651462180987
+            ]
+          },
+          {
+            "case": "metadata / clone six headers",
+            "iterations": 41078,
+            "samples": [
+              282.28309557427156,
+              277.6679000924976,
+              288.57193631627996,
+              273.2900579385541,
+              280.0312819514029,
+              297.49196650274786,
+              280.0089829105658,
+              265.2048298359224,
+              260.3015239300933,
+              266.7364526023744,
+              254.04515799210623,
+              277.6009299381684
+            ]
+          },
+          {
+            "case": "construct / service client class",
+            "iterations": 8237,
+            "samples": [
+              1272.2825057666876,
+              2510.602525191228,
+              4230.631176399189,
+              6429.980575452214,
+              8458.004491926687,
+              8166.5806725749735,
+              10179.970377564669,
+              1917.2130630083961,
+              1701.7421391283085,
+              1419.2515478936114,
+              1418.0223382299243,
+              2266.708146169697
+            ]
+          },
+          {
+            "case": "RPC / unary echo",
+            "iterations": 84,
+            "samples": [
+              143513.3928571412,
+              276456.8452380986,
+              3001025.2976190457,
+              222573.9166666634,
+              612441.9642857111,
+              220376.97619047473,
+              88482.14285714697,
+              121254.46428571455,
+              85579.86904761924,
+              149667.15476190357,
+              73478.17857143062,
+              107051.0833333336
+            ]
+          },
+          {
+            "case": "RPC / server stream of 16",
+            "iterations": 66,
+            "samples": [
+              107154.66666666736,
+              163469.69696970022,
+              112241.16666666663,
+              145783.45454545645,
+              132520.83333333593,
+              174019.5757575803,
+              112613.63636363471,
+              177087.7424242399,
+              163396.45454546015,
+              133191.90909091407,
+              168691.28787878694,
+              143664.77272727192
+            ]
+          }
+        ],
+        "checksum": 19648
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "decode / complete 128B",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 280.77665977486777,
+          "vpmNs": 66.21965311279583,
+          "changePct": -76.41554210172168
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 285.25347981980326,
+          "vpmNs": 59.35805139284723,
+          "changePct": -79.19112102318817
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 163.4060579111191,
+          "vpmNs": 65.72191415343565,
+          "changePct": -59.78000143104636
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 277.0537585091487,
+          "vpmNs": 61.37299039250708,
+          "changePct": -77.84798490994646
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 283.84063363418716,
+          "vpmNs": 283.26041628292506,
+          "changePct": -0.20441659244950783
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 290.90715067493716,
+          "vpmNs": 271.2942617397192,
+          "changePct": -6.741975537457168
+        }
+      ]
+    },
+    {
+      "case": "decode / complete 16KiB",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 1081.824204946999,
+          "vpmNs": 1051.5542181978767,
+          "changePct": -2.798050423599585
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1219.897769740809,
+          "vpmNs": 835.8348402652184,
+          "changePct": -31.483206134329787
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 1105.7725781762542,
+          "vpmNs": 908.1519790072198,
+          "changePct": -17.87172182321334
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1033.2793635938292,
+          "vpmNs": 912.104195913278,
+          "changePct": -11.727241629900952
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 1119.866259453163,
+          "vpmNs": 1063.8428155904605,
+          "changePct": -5.002690579324975
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1192.5987832851365,
+          "vpmNs": 1071.0227884711285,
+          "changePct": -10.19420751705904
+        }
+      ]
+    },
+    {
+      "case": "decode / coalesced 16 x 128B",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 4477.55494505495,
+          "vpmNs": 978.2509890109955,
+          "changePct": -78.1521164784056
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 4314.481577246277,
+          "vpmNs": 911.9339735894368,
+          "changePct": -78.86341713918084
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 2448.2235928143746,
+          "vpmNs": 982.5698203592733,
+          "changePct": -59.8660096551985
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 4197.341580502225,
+          "vpmNs": 964.861059822746,
+          "changePct": -77.01256756646198
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 4394.0555555555475,
+          "vpmNs": 4107.370222222218,
+          "changePct": -6.524390274739778
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 4114.158437097478,
+          "vpmNs": 4558.912838127924,
+          "changePct": 10.810337225228949
+        }
+      ]
+    },
+    {
+      "case": "decode / fragmented 16KiB",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 2049.3818004391196,
+          "vpmNs": 2026.0785557453,
+          "changePct": -1.1370865442850375
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 2239.575500380023,
+          "vpmNs": 2273.3563465923053,
+          "changePct": 1.5083593389260574
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 2081.7864529472663,
+          "vpmNs": 2205.941882109617,
+          "changePct": 5.96388880264731
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1794.4623217922756,
+          "vpmNs": 2292.4963792713143,
+          "changePct": 27.753943419754368
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 2024.7679070768115,
+          "vpmNs": 1882.721122822136,
+          "changePct": -7.015460081039637
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1989.715558912405,
+          "vpmNs": 2250.793051359504,
+          "changePct": 13.12134748495437
+        }
+      ]
+    },
+    {
+      "case": "metadata / parse six headers",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 561.5736138545665,
+          "vpmNs": 590.4602416280052,
+          "changePct": 5.143871980587678
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 548.5222303030296,
+          "vpmNs": 609.0515151515181,
+          "changePct": 11.034973881559784
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 568.7983940349824,
+          "vpmNs": 608.763521651849,
+          "changePct": 7.026237773520982
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 521.8686579378009,
+          "vpmNs": 599.8130858503143,
+          "changePct": 14.935640745415935
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 540.2064278998226,
+          "vpmNs": 518.4168091289821,
+          "changePct": -4.033572657688045
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 538.1582606846689,
+          "vpmNs": 584.6445460344498,
+          "changePct": 8.638032479635083
+        }
+      ]
+    },
+    {
+      "case": "metadata / outgoing six headers",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 87.45229836305046,
+          "vpmNs": 207.99440212324555,
+          "changePct": 137.837548030785
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 87.70546010052723,
+          "vpmNs": 215.57322842405864,
+          "changePct": 145.7922553247774
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 87.50665385676338,
+          "vpmNs": 209.33252161671084,
+          "changePct": 139.21897637562512
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 84.44448176260735,
+          "vpmNs": 213.96184590582365,
+          "changePct": 153.37575817839593
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 84.52724242690113,
+          "vpmNs": 86.35207039254928,
+          "changePct": 2.158863714531156
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 87.11782897989926,
+          "vpmNs": 86.93059519575237,
+          "changePct": -0.2149201677076773
+        }
+      ]
+    },
+    {
+      "case": "metadata / clone six headers",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 268.70439841997757,
+          "vpmNs": 242.6768762677471,
+          "changePct": -9.686302980254968
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 272.89244186046466,
+          "vpmNs": 268.073493285292,
+          "changePct": -1.765878359370865
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 273.896068963996,
+          "vpmNs": 260.17758008686565,
+          "changePct": -5.008647597251093
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 273.64575318141755,
+          "vpmNs": 372.4512714275992,
+          "changePct": 36.10708995022372
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 254.73850293541926,
+          "vpmNs": 252.11808079396246,
+          "changePct": -1.028671406662507
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 277.634415015333,
+          "vpmNs": 295.6651735722352,
+          "changePct": 6.494424891779493
+        }
+      ]
+    },
+    {
+      "case": "construct / service client class",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 1232.561949011202,
+          "vpmNs": 1416.3042649511435,
+          "changePct": 14.907349369931877
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1295.8241544642256,
+          "vpmNs": 1398.9838019956142,
+          "changePct": 7.960929511615822
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 1279.2045053003528,
+          "vpmNs": 1404.7645759717368,
+          "changePct": 9.815480648413043
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 1269.9990087232504,
+          "vpmNs": 1601.4681469733039,
+          "changePct": 26.099952517544445
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 1224.0090259055291,
+          "vpmNs": 1246.1171023326701,
+          "changePct": 1.8062020752490193
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 2388.6553356804625,
+          "vpmNs": 1369.342114847624,
+          "changePct": -42.67309752088884
+        }
+      ]
+    },
+    {
+      "case": "RPC / unary echo",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 81855.68248175175,
+          "vpmNs": 75155.26277372215,
+          "changePct": -8.185650042711867
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 87476.04166666558,
+          "vpmNs": 81453.12916666779,
+          "changePct": -6.88521380854038
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 86657.78682170498,
+          "vpmNs": 79527.9379844942,
+          "changePct": -8.227591655300603
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 64330.9782608689,
+          "vpmNs": 76713.58695652088,
+          "changePct": 19.248282911910962
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 93865.02991453052,
+          "vpmNs": 87603.81196581182,
+          "changePct": -6.670447934038792
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 146590.2738095224,
+          "vpmNs": 84736.60714285882,
+          "changePct": -42.194932214285565
+        }
+      ]
+    },
+    {
+      "case": "RPC / server stream of 16",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 118982.77333333377,
+          "vpmNs": 94583.33333333334,
+          "changePct": -20.50669968134351
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 117939.38888888649,
+          "vpmNs": 108088.1717171708,
+          "changePct": -8.352779562896295
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 114522.65624999996,
+          "vpmNs": 105410.6812499981,
+          "changePct": -7.956482410005106
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 106233.21812080508,
+          "vpmNs": 96036.07382550213,
+          "changePct": -9.598828385022728
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 120588.77173913011,
+          "vpmNs": 113898.09782608658,
+          "changePct": -5.548339050602058
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 144724.11363636417,
+          "vpmNs": 106486.42424242401,
+          "changePct": -26.42109074512401
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "decode / complete 128B",
+      "upstream_ns": 279,
+      "vpm_ns": 64,
+      "change_pct": -77.1,
+      "upstream_first_pct": -68.1,
+      "vpm_first_pct": -78.5,
+      "process_range_pct": "-76.4, -79.2, -59.8, -77.8",
+      "control_max_abs_pct": 6.7,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "decode / complete 16KiB",
+      "upstream_ns": 1094,
+      "vpm_ns": 910,
+      "change_pct": -14.8,
+      "upstream_first_pct": -10.3,
+      "vpm_first_pct": -21.6,
+      "process_range_pct": "-2.8, -31.5, -17.9, -11.7",
+      "control_max_abs_pct": 10.2,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "decode / coalesced 16 x 128B",
+      "upstream_ns": 4256,
+      "vpm_ns": 972,
+      "change_pct": -77.6,
+      "upstream_first_pct": -69,
+      "vpm_first_pct": -77.9,
+      "process_range_pct": "-78.2, -78.9, -59.9, -77.0",
+      "control_max_abs_pct": 10.8,
+      "evidence": "lower time in every pair, beyond control spread"
+    },
+    {
+      "case": "decode / fragmented 16KiB",
+      "upstream_ns": 2066,
+      "vpm_ns": 2240,
+      "change_pct": 3.7,
+      "upstream_first_pct": 2.4,
+      "vpm_first_pct": 14.6,
+      "process_range_pct": "-1.1, 1.5, 6.0, 27.8",
+      "control_max_abs_pct": 13.1,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "metadata / parse six headers",
+      "upstream_ns": 555,
+      "vpm_ns": 604,
+      "change_pct": 9,
+      "upstream_first_pct": 6.1,
+      "vpm_first_pct": 13,
+      "process_range_pct": "5.1, 11.0, 7.0, 14.9",
+      "control_max_abs_pct": 8.6,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "metadata / outgoing six headers",
+      "upstream_ns": 87,
+      "vpm_ns": 212,
+      "change_pct": 142.5,
+      "upstream_first_pct": 138.5,
+      "vpm_first_pct": 149.6,
+      "process_range_pct": "137.8, 145.8, 139.2, 153.4",
+      "control_max_abs_pct": 2.2,
+      "evidence": "higher time in every pair, beyond control spread"
+    },
+    {
+      "case": "metadata / clone six headers",
+      "upstream_ns": 273,
+      "vpm_ns": 264,
+      "change_pct": -3.4,
+      "upstream_first_pct": -7.3,
+      "vpm_first_pct": 17.2,
+      "process_range_pct": "-9.7, -1.8, -5.0, 36.1",
+      "control_max_abs_pct": 6.5,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "construct / service client class",
+      "upstream_ns": 1275,
+      "vpm_ns": 1411,
+      "change_pct": 12.4,
+      "upstream_first_pct": 12.4,
+      "vpm_first_pct": 17,
+      "process_range_pct": "14.9, 8.0, 9.8, 26.1",
+      "control_max_abs_pct": 42.7,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "RPC / unary echo",
+      "upstream_ns": 84257,
+      "vpm_ns": 78121,
+      "change_pct": -7.5,
+      "upstream_first_pct": -8.2,
+      "vpm_first_pct": 6.2,
+      "process_range_pct": "-8.2, -6.9, -8.2, 19.2",
+      "control_max_abs_pct": 42.2,
+      "evidence": "unestablished at this precision"
+    },
+    {
+      "case": "RPC / server stream of 16",
+      "upstream_ns": 116231,
+      "vpm_ns": 100723,
+      "change_pct": -9,
+      "upstream_first_pct": -14.2,
+      "vpm_first_pct": -9,
+      "process_range_pct": "-20.5, -8.4, -8.0, -9.6",
+      "control_max_abs_pct": 26.4,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}

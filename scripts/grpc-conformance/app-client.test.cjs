@@ -10,7 +10,7 @@ const test = (name, fn) => baseTest(name, { timeout: 10000 }, fn);
 const original = process.env.GRPC_UPSTREAM === "1",
   grpc = original
     ? require("@grpc/grpc-js")
-    : require("../../packages/vgrpc-js");
+    : require("../../packages/vgrpc-js/client-runtime/application.cjs");
 const wireGrpc = require("@grpc/grpc-js");
 const method = {
   path: "/fixture.Service/Echo",

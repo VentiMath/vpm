@@ -377,6 +377,7 @@
       "client-runtime": "Independent public client, native HTTP/2 channel, TLS credentials, callback/stream calls, configuration, replay budgets and retry decisions. No retained client/resolver/retry transport is imported by the public client.",
       "build/src/metadata.js": "Independent metadata ownership, validation, cloning, header parsing and conversion.",
       "build/src/call-credentials.js": "Independent flattened credential plans, parallel ordered composition, error-first callbacks and modern Google Auth Headers support."
-    }
+    },
+    "applicationArchive": "Client entry point with local gRPC enums, public client declarations and only three shared runtime files for metadata, call credentials and framing. Excludes the workspace server, generated service files and experimental compatibility code."
   }
 }

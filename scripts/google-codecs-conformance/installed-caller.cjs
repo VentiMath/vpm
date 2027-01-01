@@ -13,7 +13,8 @@ const payload = Buffer.from(JSON.stringify({
 for (const parent of [root,createRequire(root.resolve('@google-cloud/firestore-api'))]) {
   const gax = createRequire(parent.resolve('google-gax'));
   const grpc = createRequire(gax.resolve('@grpc/grpc-js'));
-  for (const source of [gax,grpc]) {
+  const readers = gax('@grpc/grpc-js/package.json').name === 'vgrpc-js' ? [gax] : [gax,grpc];
+  for (const source of readers) {
     const loader = source('@grpc/proto-loader');
     assert.equal(source('@grpc/proto-loader/package.json').name,'vgrpc-proto-loader');
     const methods = loader.fromJSON(schema,{longs:String})[service];
