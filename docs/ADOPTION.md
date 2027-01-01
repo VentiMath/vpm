@@ -7,6 +7,15 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## Storage and Firestore trial
+
+Adding the [six overrides](INSTALLATION.md#storage-and-firestore-helpers)
+to the XML trial reduced Functions lock records from 307 to 302. The four
+groups delivered 37 distinct archives. Locked Bun and production-style npm
+installs both passed the installed caller checks on Node and Bun. Typecheck,
+build and all 210 Functions test files passed in the isolated checkout.
+Google Auth browser conversion was exercised separately from server usage.
+
 ## Storage XML trial
 
 The [XML release](INSTALLATION.md#storage-xml) passed all 210 Functions test

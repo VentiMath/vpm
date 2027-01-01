@@ -1,0 +1,55 @@
+{
+  "checkedOn": "2027-01-01",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.5.0",
+    "TypeScript 7"
+  ],
+  "appCommit": "132ebcdd55fad52b3e6d2f0f38278a6b48bdfa41",
+  "verification": [
+    "All nine public assets matched their staged bytes and GitHub digests. New and frozen npm and Bun installs verified six overrides through their installed SDK consumers.",
+    "Storage exercised project substitution, pagination, stream writes and content types. GAX exercised delayed writes. Firebase Admin, Firestore and Ajv exercised equality. Google Auth browser adapters exercised URL-safe and UTF-8 conversions.",
+    "Combined with the Google HTTP, Storage and Functions and XML releases, both a locked Bun installation and a fresh production-style npm installation passed caller checks for 37 distinct archives on both runtimes.",
+    "An isolated Functions checkout passed typecheck, build and 210/210 test files. Lock records fell from 307 to 302. No live services or deployments were used."
+  ],
+  "releases": [
+    {
+      "tag": "vduplexify-4.1.3",
+      "sourceCommit": "37a169d954fb548b24c9ab12e9f620509c6dafb4",
+      "package": "vduplexify",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vduplexify-4.1.3/vduplexify-4.1.3.tgz",
+      "archiveSha256": "7954b78f808b61b1572b1090548eaf4532d75a9a4533d22f200514cf54e2db42",
+      "archives": 6,
+      "assets": 9,
+      "checksumsSha256": "e142d276c40a3f9cb0522693eb837a6e95f5352b609e95c13b04274ab5fa6145",
+      "helpers": [
+        {
+          "package": "vprojectify",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vduplexify-4.1.3/vprojectify-6.2.1.tgz",
+          "archiveSha256": "34b9fde18ea23b84ec103fb4ff81fc8cf732ee8a12789a6068ec276084d4ed1b"
+        },
+        {
+          "package": "vpromisify",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vduplexify-4.1.3/vpromisify-6.2.1.tgz",
+          "archiveSha256": "a9c3764417ba9a02427727ee91c956a2008138e13f6e79946e35218acf668879"
+        },
+        {
+          "package": "vmime",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vduplexify-4.1.3/vmime-4.1.2.tgz",
+          "archiveSha256": "f1e91c62cb53e71e1d463d9ca632ba3bb6a716836f78234097d9cf09893a890a"
+        },
+        {
+          "package": "vfast-deep-equal",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vduplexify-4.1.3/vfast-deep-equal-3.1.3.tgz",
+          "archiveSha256": "2d16218792d695dd62850b271a2351be78b2c070b2b64fa91cab73c1e721a0e3"
+        },
+        {
+          "package": "vbase64-js",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vduplexify-4.1.3/vbase64-js-1.5.1.tgz",
+          "archiveSha256": "4c9fde89a6f4dc92d8c0065d1e8a3e36e8f43b8904e1d3b844df8e876e71a501"
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 # Storage and Firestore helper trial
 
-Six candidate overrides were checked together in isolated Functions installations.
-There is no public release of this group yet.
+The [vduplexify 4.1.3 release](https://github.com/VentiMath/vpm/releases/tag/vduplexify-4.1.3)
+provides [six overrides](../../docs/INSTALLATION.md#storage-and-firestore-helpers)
+checked together in isolated Functions installations.
 
 | Package | Installed caller check |
 | --- | --- |
@@ -33,7 +34,7 @@ node scripts/check-app-release.cjs "$OUT"
 ```
 
 The local check overlays packed files on new and frozen npm and Bun installs
-and checks resolution from each importer. The generated URLs are prospective
-until a release exists. The caller checks also run against an existing scratch
+and checks resolution from each importer. To verify the published files, pack
+from the tagged commit and add `--published` to the check command. The caller checks also run against an existing scratch
 installation using `node scripts/storage-helpers-conformance/installed-caller.cjs "$HOST"`
 or the same command with Bun.

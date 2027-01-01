@@ -1,5 +1,17 @@
 # Installing VPM packages
 
+## Storage and Firestore helpers
+
+Merge all six overrides from the [vduplexify 4.1.3 manifest](https://github.com/VentiMath/vpm/releases/download/vduplexify-4.1.3/consumer-package.json)
+into the Functions manifest. Keep the SDK imports unchanged. For the XML
+reader follow [Storage XML](#storage-xml) below. Regenerate the lockfile
+and verify a frozen install. MIME 4 infers `text/javascript` for JavaScript
+files where MIME 3 used `application/javascript`. Explicit content types
+take precedence.
+
+See [installed caller checks](../scripts/storage-helpers-conformance) and
+[verified archive hashes](../scripts/release-verification/2027-01-01-storage-helpers.json).
+
 ## Storage XML
 
 The [vfast-xml-parser 5.12.2 release](https://github.com/VentiMath/vpm/releases/tag/vfast-xml-parser-5.12.2)
