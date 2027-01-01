@@ -45,3 +45,8 @@ crypto and the server package entry.
 The [application benchmark](../../packages/vuuid/bench/application/README.md)
 times the v4 import and the caller's row construction. The [server benchmark](../../packages/vuuid/bench/results/README.md)
 uses the older server dependency as its control.
+
+The browser check also resolves the bundled input to the exact installed
+`vuuid/v4` file. Mixed rows preserve existing Unicode IDs on repeated edits.
+In a browser without Web Crypto, an existing row can still be used while
+a request for a new ID fails explicitly.

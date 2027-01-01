@@ -2,6 +2,7 @@
 const { chromium } = require("playwright-core");
 const { buildSync } = require("esbuild");
 const fs = require("node:fs");
+const path = require("node:path");
 const assert = require("node:assert/strict");
 
 function bundle(dir, name) {
@@ -20,10 +21,11 @@ function bundle(dir, name) {
     metafile: true,
   });
   if (name === "vuuid/v4") {
-    const inputs = Object.keys(output.metafile.inputs).map((path) =>
-      path.replaceAll("\\", "/"),
-    );
-    assert(inputs.some((file) => file.endsWith("/vuuid/lib/v4.js")));
+    const inputs = Object.keys(output.metafile.inputs)
+      .filter((file) => file !== "<stdin>")
+      .map((file) => fs.realpathSync(file).replaceAll("\\", "/"));
+    const entry = fs.realpathSync(path.join(dir, "node_modules/vuuid/lib/v4.js"));
+    assert(inputs.includes(entry.replaceAll("\\", "/")));
     assert(
       !inputs.some(
         (file) =>
@@ -77,7 +79,7 @@ module.exports = async function checkBrowser(consumers) {
           await page.addScriptTag({ content: code });
           const result = await page.evaluate(() => {
             const ids = new Set();
-            const source = { title: "Note" };
+            const source = Object.freeze({ title: "Note" });
             const format =
               /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
             for (let i = 0; i < 512; i++) {
@@ -88,6 +90,16 @@ module.exports = async function checkBrowser(consumers) {
                 throw Error("Bad mock row");
               ids.add(created.id);
             }
+            // The same table receives existing and newly created records.
+            // Reusing an ID must preserve the record on the next edit.
+            const existing = Object.freeze({ id: "clé-☀", title: "Known" });
+            const table = new Map();
+            for (const input of [existing, source, { id: "" }, existing]) {
+              const item = window.createRow(input);
+              table.set(item.id, item);
+            }
+            if (table.size !== 3 || table.get(existing.id)?.title !== "Known")
+              throw Error("Mixed new and existing IDs no longer identify the same rows");
             return [
               ids.size,
               "id" in source,
@@ -106,6 +118,10 @@ module.exports = async function checkBrowser(consumers) {
             Object.defineProperty(globalThis, "crypto", { value: undefined });
           });
           await page.addScriptTag({ content: code });
+          const stored = await page.evaluate(() =>
+            window.createRow({ id: "saved-key", title: "Stored" }),
+          );
+          assert.deepEqual(stored, { id: "saved-key", title: "Stored" });
           await assert.rejects(
             page.evaluate(() => window.createRow({})),
             /Web Crypto/,
