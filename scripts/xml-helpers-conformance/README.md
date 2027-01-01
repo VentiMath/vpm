@@ -83,3 +83,7 @@ with the same parser and builder and four local archive overrides for
 The test checks the installed package names and versions before using their
 implementations. The ordinary CommonJS parser bundles its own code, so a
 successful Functions suite alone cannot establish that the four helpers ran.
+
+The latest control aliases pin xml-naming 0.3.1 and is-unsafe 2.0.4 for
+benchmarks and tests of diagnostic input handling and event attribute boundaries.
+The earlier installations remain available for the original paired checks.
