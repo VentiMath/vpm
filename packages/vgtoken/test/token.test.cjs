@@ -21,7 +21,9 @@ test('signs a verifiable RS256 assertion and preserves public token API', async 
   const token = make(async opts => { options = opts; return {data}; }, {sub: 'subject@example.test', additionalClaims: {target_audience: 'https://app.example.test'}});
   const start = Date.now();
   const result = await token.getToken();
-  const [header, payload, signature] = options.data.assertion.split('.');
+  assert(options.data instanceof URLSearchParams);
+  assert.deepEqual([...options.data.keys()].sort(), ['assertion', 'grant_type']);
+  const [header, payload, signature] = options.data.get('assertion').split('.');
   assert.deepEqual(JSON.parse(Buffer.from(header, 'base64url')), {alg: 'RS256'});
   assert(crypto.verify('RSA-SHA256', Buffer.from(header + '.' + payload), crypto.createPublicKey(key), Buffer.from(signature, 'base64url')));
   const claims = JSON.parse(Buffer.from(payload, 'base64url'));
@@ -30,7 +32,7 @@ test('signs a verifiable RS256 assertion and preserves public token API', async 
   assert.equal(claims.aud, 'https://oauth2.googleapis.com/token');
   assert.equal(options.url, claims.aud); assert.equal(options.maxRedirects, 0); assert.equal(options.timeout, 30000);
   assert.equal(options.maxContentLength, 1048576); assert.equal(options.retryConfig.totalTimeout, 30000);
-  assert.equal(options.data.grant_type, 'urn:ietf:params:oauth:grant-type:jwt-bearer');
+  assert.equal(options.data.get('grant_type'), 'urn:ietf:params:oauth:grant-type:jwt-bearer');
   assert.equal(token.accessToken, 'access'); assert.equal(token.idToken, 'id'); assert.equal(token.tokenType, 'Bearer');
   assert.equal(token.refreshToken, undefined); assert.equal(token.email, undefined); assert.equal(token.hasExpired(), false);
   assert(token.expiresAt >= start + 3600000 && token.expiresAt <= Date.now() + 3600000);
@@ -67,7 +69,7 @@ test('changing configuration invalidates a completed cache', async () => {
 });
 test('copies and freezes claims before asynchronous work', async () => {
   const claims = {nested: {value: 'first'}}; let assertion;
-  const token = make(async opts => { assertion = opts.data.assertion; return {data}; }, {additionalClaims: claims});
+  const token = make(async opts => { assertion = opts.data.get('assertion'); return {data}; }, {additionalClaims: claims});
   claims.nested.value = 'second'; await token.getToken();
   assert.equal(JSON.parse(Buffer.from(assertion.split('.')[1], 'base64url')).nested.value, 'first');
   assert.throws(() => { token.additionalClaims.nested.value = 'third'; }, TypeError);
@@ -237,7 +239,7 @@ test('a forged local error from a transporter is sanitized', async () => {
 });
 test('changing private keys invalidates the imported signing key', async () => {
   const replacement = crypto.generateKeyPairSync('rsa', {modulusLength: 2048}); let assertion;
-  const token = make(async options => { assertion = options.data.assertion; return {data}; }); await token.getToken();
+  const token = make(async options => { assertion = options.data.get('assertion'); return {data}; }); await token.getToken();
   token.key = replacement.privateKey.export({format: 'pem', type: 'pkcs8'}); await token.getToken();
   const [header, payload, signature] = assertion.split('.');
   assert(crypto.verify('RSA-SHA256', Buffer.from(header + '.' + payload), replacement.publicKey, Buffer.from(signature, 'base64url')));

@@ -1,19 +1,18 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-29",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "gtoken",
-    "version": "7.1.0",
-    "tarball": "https://registry.npmjs.org/gtoken/-/gtoken-7.1.0.tgz",
-    "integrity": "sha512-pCcEwRi+TKpMlxAQObHDQ56KawURgyAf6jtIY046fJ5tIv3zDe/LEIubckAO8fj6JnAxLdmWkUfNyulQ2iKdEw==",
-    "commit": "ef241a45ab6470a203a8d52f0c2fea46160d37da",
-    "sourceArchiveSha256": "e371ce800384755d19833356ead16cf55036cf3acb5bf19e117345c690f443e0"
+    "version": "8.0.0",
+    "tarball": "https://registry.npmjs.org/gtoken/-/gtoken-8.0.0.tgz",
+    "integrity": "sha512-+CqsMbHPiSTdtSO14O51eMNlrp9N79gmeqmXeouJOhfucAedHw9noVe/n5uJk3tbKE6a+6ZCQg3RPhVhHByAIw=="
   },
   "dependencies": {
     "gaxios": "vgaxios",
     "jws": "vjws"
   },
   "changes": [
+    "Use the gtoken 8 URLSearchParams grant body with Google Auth Library 10.5.0, including Firestore access and audience-specific ID token requests.",
     "Share concurrent forced refreshes and prevent stale requests from overwriting changed configuration.",
     "Cache the parsed RSA private key per instance.",
     "Validate token data, expiry and assertion claims; freeze copied token data and additional claims.",
@@ -21,5 +20,20 @@
     "Retain four exact public Google diagnostics paired with their OAuth codes; redact arbitrary or decorated descriptions.",
     "Use current Google OAuth endpoints and POST revocation tokens in the form body.",
     "Bound credential-file reads and reject malformed UTF-8 without exposing file contents."
-  ]
+  ],
+  "legacy": {
+    "upstream": {
+      "package": "gtoken",
+      "version": "7.1.0",
+      "tarball": "https://registry.npmjs.org/gtoken/-/gtoken-7.1.0.tgz",
+      "integrity": "sha512-pCcEwRi+TKpMlxAQObHDQ56KawURgyAf6jtIY046fJ5tIv3zDe/LEIubckAO8fj6JnAxLdmWkUfNyulQ2iKdEw==",
+      "commit": "ef241a45ab6470a203a8d52f0c2fea46160d37da",
+      "sourceArchiveSha256": "e371ce800384755d19833356ead16cf55036cf3acb5bf19e117345c690f443e0"
+    }
+  },
+  "implementation": {
+    "kind": "independent",
+    "scope": "Service-account credentials, signed exchanges, refresh coordination and revocation for Google Auth Library"
+  },
+  "runtimeCodeSource": "Original VPM implementation. Upstream distribution and tests are retained as licensed comparison fixtures. Compatible diagnostics and MIT notice preserved."
 }

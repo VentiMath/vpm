@@ -192,7 +192,13 @@ class GoogleToken {
       }
       assertion = sign({header: {alg: 'RS256'}, payload, secret: this.#signingKey});
     } catch { throw failure('INVALID_CREDENTIALS', 'A valid RSA private key is required'); }
-    const response = await config.transporter.request(this.#requestOptions(TOKEN_URL, {grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion}, controller.signal));
+    // Custom transports receive the same form object as gtoken 8. Keep a
+    // distinct body for each exchange, including a forced refresh.
+    const form = new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      assertion,
+    });
+    const response = await config.transporter.request(this.#requestOptions(TOKEN_URL, form, controller.signal));
     controller.signal.throwIfAborted();
     if (this.#flight !== flight || !this.#matches(config)) throw failure('STALE_CONFIGURATION', 'Token configuration changed');
     if (performance.now() >= flight.deadline) throw failure('ETIMEDOUT', 'Token operation timed out');

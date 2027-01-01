@@ -716,7 +716,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vgcp-metadata](packages/vgcp-metadata) | gcp-metadata 9.2.3 | Entirely VPM runtime tree; first-success endpoint races, finite deadlines, direct requests, credential-safe errors/logs, bounded bulk reads and endpoint-aware availability caching. |
 | [vjson-bigint](packages/vjson-bigint) | json-bigint 1.0.0 | Zero dependencies; exact numeric wrappers/native bigints, strict JSON syntax, bounded parsing, exact prototype-key policies, reentrant serialization and safe replacers. |
 | [vgoogle-logging-utils](packages/vgoogle-logging-utils) | google-logging-utils 2.1.1 / 0.0.2 | Current activation/stdout behavior, structured filtering and protected message fields, public custom-backend support, stable logger identity, correct chaining, inert disabled loggers and isolated sink failures; zero dependencies. |
-| [vgtoken](packages/vgtoken) | gtoken 7.1.0 | Shared forced refreshes, cached RSA key imports, validated expiry, bounded exchanges, credential-safe errors and POST-body revocation on the VPM HTTP/signing stack. |
+| [vgtoken](packages/vgtoken) | gtoken 8.0.0 | Shared forced refreshes, cached RSA key imports, validated expiry, bounded exchanges, credential-safe errors and POST-body revocation on the VPM HTTP/signing stack. |
 | [vgaxios](packages/vgaxios) | gaxios 8.3.2 | Native fetch by default, modern Headers/Response APIs, isolated error state, bounded retries/streams/redirects and VPM transport for Node agents, proxies and mTLS. |
 | [vnode-fetch](packages/vnode-fetch) | node-fetch 2.7.0 | Native URL handling, checked limits, cross-origin credential isolation, reliable stream cancellation and byte-preserving body collection. |
 | [vuuid](packages/vuuid) | uuid 9.0.1 server, 11.1.0 browser v4 | [Mock record creation](scripts/uuid-conformance/README.md) uses Web Crypto without Node imports. Native name hashing, nonmutating random input, checked buffers and exact 60-bit v1 timestamp bounds. |
@@ -3113,7 +3113,7 @@ three processes, controls and source hashes per runtime.
 
 ## vgtoken
 
-`vgtoken` replaces gtoken 7.1.0 with two VPM dependencies, `vgaxios` and `vjws`.
+`vgtoken` replaces gtoken 8.0.0 with two VPM dependencies, `vgaxios` and `vjws`.
 It preserves Google auth's promise/callback methods and token getters while
 coalescing concurrent forced refreshes, caching imported RSA keys, and preventing
 older requests from overwriting newer configuration or clearing a newer flight.
@@ -3132,18 +3132,17 @@ uses a POST form body, cancels old refreshes, and preserves client configuration
 See the [package README](packages/vgtoken/README.md) for intentional API differences
 and custom-transporter responsibilities.
 
-All 39 focused cases and all 45 adapted upstream cases pass on Node and Bun.
-The integration gate exercises google-auth-library 9.15.1's real authorization
-and ID-token clients with verified assertions and a local HTTP server.
+All 39 focused cases and 45 retained gtoken 7.1.0 tests pass on Node and Bun.
+The [Firestore caller comparison](scripts/firebase-admin-conformance/gtoken.cjs)
+loads Google Auth Library 10.5.0 with each implementation, verifies grant
+forms, signed assertions, credential reuse and audience-specific ID tokens.
+The v8 exchange passes a URLSearchParams instance to custom transports.
+Auth 11 embeds its own GoogleToken implementation.
 
-On Node 24, repeated signed refreshes take **52% less time** and cache hits **66%
-less** than upstream; on Bun the reductions are **31%** and **75%**. The eight-call
-forced-refresh workload takes 94%/91% less time because VPM shares one exchange.
-Local HTTP refreshes take 32%/6% less time. Creating a fresh client for every
-exchange remains **2.2% slower on Node**; Bun's +0.4% result crosses zero across
-processes. These are package/local-server measurements, not Google service or
-application latency claims. [Raw measurements and controls](packages/vgtoken/bench/results/README.md)
-retain all paired rounds and source hashes.
+The [v8 benchmark](packages/vgtoken/bench/isolated/README.md) compares cache
+hits and signed token requests with a local stand-in for Google. The
+[v7 measurements](packages/vgtoken/bench/results/README.md) predate the
+transport change.
 
 ## vextend performance follow-up
 

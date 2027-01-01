@@ -2694,6 +2694,7 @@ jobs:
           node scripts/google-http-conformance/current-fetch.cjs --native
       - run: node scripts/google-http-conformance/gaxios.cjs
       - run: node scripts/google-http-conformance/gtoken.cjs
+      - run: node scripts/firebase-admin-conformance/gtoken.cjs
       - run: node scripts/google-http-conformance/logging.cjs
       - run: node scripts/google-http-conformance/json.cjs
       - run: node scripts/google-http-conformance/metadata.cjs
@@ -4775,6 +4776,7 @@ jobs:
           FETCH_MODE=native bun test ./scripts/google-http-conformance/current-fetch.cjs
       - run: bun scripts/google-http-conformance/gaxios.cjs
       - run: bun scripts/google-http-conformance/gtoken.cjs
+      - run: bun scripts/firebase-admin-conformance/gtoken.cjs
       - run: bun scripts/google-http-conformance/logging.cjs
       - run: bun scripts/google-http-conformance/json.cjs
       - run: bun scripts/google-http-conformance/metadata.cjs

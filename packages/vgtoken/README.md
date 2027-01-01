@@ -1,7 +1,7 @@
 # vgtoken
 
 Google service-account access and ID tokens, using `vgaxios` for HTTP and `vjws`
-for RS256 assertions. The API follows gtoken 7.1.0, including promise/callback
+for RS256 assertions. The API follows gtoken 8.0.0, including promise/callback
 methods, token getters, key files, custom transporters and delegated subjects.
 
 ```js
@@ -77,22 +77,27 @@ the current implementation.
 
 Focused tests cover verified signatures, forced-refresh races, cancellation,
 revocation, invalid expiry and responses, credential files, and HTTP form encoding,
-redirect refusal and response limits. The pinned upstream runner executes all 45
-tests, with documented expectations for the behavior above. The integration gate
-exercises Google auth's actual `JWT.authorize()` and `fetchIdToken()` methods.
+redirect refusal and response limits. The retained gtoken 7.1.0 runner executes all
+45 adapted tests. A [separate caller check](../../scripts/firebase-admin-conformance/gtoken.cjs)
+resolves Google Auth Library 10.5.0 through Firestore and compares gtoken 8.0.0
+with vgtoken. It exercises `JWT.authorize()`, cached access and `fetchIdToken()`
+and verifies the signed forms. Custom transporters receive `URLSearchParams`
+for the token exchange. Use `data.get('assertion')` to read an assertion.
+Google Auth Library 11 bundles a different signer and bypasses this package.
 
 ```sh
 node --test packages/vgtoken/test/*.test.cjs
 bun test packages/vgtoken/test/token.test.cjs
 node scripts/google-http-conformance/gtoken.cjs
 bun scripts/google-http-conformance/gtoken.cjs
-node packages/vgtoken/bench/summarize.cjs
+node scripts/firebase-admin-conformance/gtoken.cjs
+bun scripts/firebase-admin-conformance/gtoken.cjs
+node packages/vgtoken/bench/isolated.cjs
 ```
 
-[Benchmark results](bench/results/README.md) retain paired Node 24/Bun measurements,
-three fresh processes per runtime, identical-upstream controls and source hashes.
-They measure package work and local HTTP, not Google service latency or deployed
-application performance.
+The [isolated gtoken 8 comparison](bench/isolated/README.md) uses an offline
+transport and checks the signed assertion outside timing. The
+[earlier gtoken 7 comparison](bench/results/README.md) includes local HTTP.
 
 Node.js 24+ and Bun. CommonJS and native ESM exports. Public declarations require
 no ambient Node, Undici or DOM types. MIT license; upstream sources, fixture key

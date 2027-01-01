@@ -29,7 +29,7 @@ add('expiry check', lib => {
 }, result => assert.equal(result, false), false);
 add('signed refresh, reused client', lib => {
   let assertion;
-  const token = new lib.GoogleToken({...options, transporter: {request: async opts => { assertion = opts.data.assertion; return {data}; }}});
+  const token = new lib.GoogleToken({...options, transporter: {request: async opts => { assertion = opts.data instanceof URLSearchParams ? opts.data.get('assertion') : opts.data.assertion; return {data}; }}});
   return async () => ({token: await token.getToken({forceRefresh: true}), assertion});
 }, result => { assert.equal(result.token.access_token, data.access_token); verifyAssertion(result.assertion); });
 add('signed refresh, new client', lib => () => {
