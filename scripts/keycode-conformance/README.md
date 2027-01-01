@@ -34,3 +34,12 @@ sequence with matching results on both sides. It measured 34% less lookup
 time on Bun. Node's difference fell inside the control spread. Individual
 numeric Escape lookups took about one nanosecond longer on Bun. These are
 lookup costs only.
+
+## Release check
+
+With the testing-library fixture installed, the shared release checker runs
+the Node, Bun and strict type checks on both frozen installs. It bundles
+the installed default export for Chrome and exercises the Messenger
+keyboard decision with a focused input, composition, a numeric IME code,
+a key-only event, physical Escape and listener removal. The browser fixture
+models the listener and does not depend on the private application.
