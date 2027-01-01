@@ -26,7 +26,7 @@ try {
  fs.writeFileSync(path.join(tmp,'setup.cjs'),`
  const path=require('node:path');global.expect=require('expect').expect;
  const mocks=new (require('jest-mock').ModuleMocker)(globalThis),timers=require('@sinonjs/fake-timers');let clock;
- global.jest={fn:mocks.fn.bind(mocks),spyOn:mocks.spyOn.bind(mocks),restoreAllMocks:mocks.restoreAllMocks.bind(mocks),useFakeTimers(){clock=timers.install({toFake:['setTimeout','clearTimeout','setImmediate','clearImmediate','Date']});},useRealTimers(){if(clock){clock.uninstall();clock=null;}},runAllTimers(){clock.runAll();},mock(name,factory){const file=require.resolve(path.resolve(__dirname,'test',name));const actual=require(file);require.cache[file].exports={...actual,...factory()};}};
+ global.jest={fn:mocks.fn.bind(mocks),spyOn:mocks.spyOn.bind(mocks),restoreAllMocks:mocks.restoreAllMocks.bind(mocks),useFakeTimers(){clock=timers.install({toFake:['setTimeout','clearTimeout','setImmediate','clearImmediate','queueMicrotask','Date']});},useRealTimers(){if(clock){clock.uninstall();clock=null;}},runAllTimers(){clock.runAll();},mock(name,factory){const file=require.resolve(path.resolve(__dirname,'test',name));const actual=require(file);require.cache[file].exports={...actual,...factory()};}};
  `);
  let total=0;
  for(const file of ['index','resource-stream']){

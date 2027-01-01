@@ -37,6 +37,9 @@ integers or `-1` for unlimited; zero makes no stream requests.
 
 ## Behavior improvements
 
+- Nonempty pages continue in a microtask when the consumer has capacity.
+  Empty pages and every sixteenth page yield to the event loop.
+
 - Page arrays are snapshotted rather than spliced or retained for later mutation.
 - Readable queues respect their high-water mark. At most one API request is in
   flight; one page snapshot can still be retained outside that queue. Automatic
@@ -65,8 +68,15 @@ policy. Caller request errors propagate unchanged.
 ## Evidence
 
 All 65 upstream cases run against the original and VPM implementations on both
-runtimes. The root suite adds 28 focused cases. Independent controls demonstrate
+runtimes. The root suite adds 30 focused cases. Independent controls demonstrate
 upstream page mutation, excess readable buffering, missing handle cancellation,
 and ignored invalid limits. Storage caller checks exercise 16 adapter instances
 per run. See the [conformance fixture](../../scripts/paginator-conformance/README.md),
 [provenance](PROVENANCE.json), and [paired benchmarks](bench/results/README.md).
+
+## Application checks
+
+The [Storage prefix-listing path](../../scripts/firebase-admin-conformance/storage-prefix.cjs) follows every page before returning matching objects. The isolated cases check names, order and the original prefix on one and four pages.
+
+[Isolated Node and Bun measurements](bench/isolated/README.md) include controls,
+process order and source hashes. These cases use local inputs.

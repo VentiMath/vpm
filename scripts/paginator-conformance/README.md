@@ -47,3 +47,6 @@ HTTP request needs a caller that returns an abortable handle.
 [Benchmark methodology and retained measurements](../../packages/vpaginator/bench/results/README.md)
 cover query parsing, delegation, callback/promise paging, and normal/slow object
 streams. Performance differences are separate from correctness claims.
+
+Both implementations use the same fake clock. It drains queued microtasks as
+well as immediate callbacks when the unmodified tests call runAllTimers().

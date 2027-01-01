@@ -2799,6 +2799,8 @@ checks. These are local operations, not application throughput measurements.
 
 ## vpaginator
 
+The Storage prefix-listing path follows every page before returning matching objects. The isolated cases check names, order and the original prefix on one and four pages. See the [vpaginator measurements](packages/vpaginator/bench/isolated/README.md).
+
 Targets **@google-cloud/paginator 7.2.0**, with `vextend` as its only dependency.
 It snapshots pages without mutating them, respects readable high-water marks,
 validates limits, ignores duplicate or late callbacks, and cancels pending
@@ -2807,12 +2809,15 @@ options cannot override lifecycle methods, and wrapping is idempotent.
 
 Current Storage **8.4.0** bucket, file and HMAC-key callers pass with promises,
 callbacks, manual pagination, object streams, limits and errors. All 65 upstream
-cases and 28 focused cases pass on Node 24 and Bun. Storage does not return its
+cases and 30 focused cases pass on Node 24 and Bun. Storage does not return its
 listing HTTP handles: pagination cancellation prevents future pages but cannot
 abort those in-flight HTTP calls. At most one request and one page snapshot are
 retained alongside the readable queue; automatic aggregation retains all records.
 
-[Paired performance results](packages/vpaginator/bench/results/README.md) retain
+On four immediately available pages Node used 46% less time than upstream.
+Single-page calls still cost about 0.14 µs more on Node and 0.05 µs more on Bun.
+
+[Earlier paired performance results](packages/vpaginator/bench/results/README.md) retain
 three comparison processes and an identical-upstream control for each runtime.
 Query preparation takes 21–34% less time on Node and about 60–61% less on Bun.
 One-page aggregation takes 4–7% / 19–26% more, ten-page aggregation 23% / 31%

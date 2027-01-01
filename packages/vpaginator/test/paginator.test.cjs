@@ -40,3 +40,30 @@ test('nonwritable method and reserved names are rejected before any changes',()=
 test('each paginator instance controls its wrappers and streamifiers',()=>{const p=new Paginator();class C{list(){}}p.parseArguments_=()=>({sentinel:true});p.run_=(a)=>a;p.runAsStream_=(a)=>a;p.extend(C,'list');assert.deepEqual(new C().list(),{sentinel:true});assert.deepEqual(p.streamify('list').call(new C()),{sentinel:true});});
 test('premature stream close rejects aggregation instead of hanging',async()=>{const p=new Paginator();p.runAsStream_=()=>{const s=new PassThrough({objectMode:true});setImmediate(()=>s.destroy());return s;};await assert.rejects(p.run_(args({}),()=>{}),{code:'ERR_STREAM_PREMATURE_CLOSE'});});
 test('direct ResourceStream options cannot override its lifecycle or object mode',()=>{for(const options of [{objectMode:false},{read(){}},{destroy(){}}])assert.throws(()=>new ResourceStream({streamOptions:options},()=>{}),TypeError);});
+
+test('destroy between pages cancels a queued continuation',async () => {
+  let calls = 0;
+  const stream = new ResourceStream(args({}),(_query,done) => {
+    calls++;
+    done(null,['first'],{pageToken:'more'});
+  });
+  stream.read(0);
+  stream.destroy();
+  await tick();
+  assert.equal(calls,1);
+});
+
+test('long runs of ready pages yield for other work',async () => {
+  let calls = 0, atYield;
+  const stream = new ResourceStream(args({}),(_query,done) => {
+    calls++;
+    if (calls === 1) setImmediate(() => {atYield = calls;});
+    done(null,[calls],calls < 80 ? {pageToken:calls} : null);
+  });
+  const rows = await new Promise((resolve,reject) => {
+    const output = [];
+    stream.on('data', row => output.push(row)).on('end',() => resolve(output)).on('error',reject);
+  });
+  assert.deepEqual(rows, Array.from({length:80},(_,i) => i + 1));
+  assert(atYield > 0 && atYield < 80);
+});

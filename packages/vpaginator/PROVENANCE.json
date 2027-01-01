@@ -1,6 +1,6 @@
 {
   "license": "Apache-2.0",
-  "checkedOn": "2026-10-29",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "@google-cloud/paginator",
     "version": "7.2.0",
@@ -26,5 +26,10 @@
     "Move the module mock before the index import to reproduce Jest hoisting; preserve nonmocked helper exports.",
     "Define the second method in the array-extension test before wrapping it, on both upstream and VPM.",
     "Keep all 65 original cases and their assertions; normalize trailing source whitespace before hashing."
-  ]
+  ],
+  "implementation": {
+    "kind": "independent",
+    "scope": "Prefix listings over the Storage client including paged promises, streams and caller-owned query options."
+  },
+  "runtimeCodeSource": "VPM implementation. The upstream package is an external comparison fixture. See the source and license records for test provenance."
 }

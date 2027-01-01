@@ -39,7 +39,8 @@ class ResourceStream extends Transform {
   }
   _stop() {
     this._ended = true;
-    if (this._scheduled) {clearImmediate(this._scheduled); this._scheduled = null;}
+    if (this._scheduled && this._scheduled !== true) clearImmediate(this._scheduled);
+    this._scheduled = null;
     if (this._active) {this._active.cancelled = true; abort(this._active); this._active = null;}
     this._reading = false; this._page = null;
   }
@@ -83,7 +84,19 @@ class ResourceStream extends Transform {
       if (offset < page.length) return;
       this._page = null;
       if (!this._nextQuery || !this._resultsToSend || this._requestsMade >= this._maxApiCalls) this.end();
-      else if (more) this._scheduled = setImmediate(()=>{this._scheduled = null; this._read();});
+      else if (more) {
+        // A few ready pages can be consumed in one turn. Empty progress
+        // and long runs yield to timers and I/O, including cancellation.
+        const next = () => {
+          if (!this._scheduled) return;
+          this._scheduled = null;
+          this._read();
+        };
+        if (page.length && this._requestsMade % 16) {
+          this._scheduled = true;
+          queueMicrotask(next);
+        } else this._scheduled = setImmediate(next);
+      }
     } catch (error) {this.destroy(error);}
     finally {this._draining = false;}
   }
