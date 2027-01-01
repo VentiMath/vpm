@@ -87,3 +87,18 @@ test('sets retain bucket priority, separator identity, atomic addAll and private
 test('CJS and ESM exports share constructors',async()=>{
  const esm=await import('../index.mjs'),cjs=require('..');assert.equal(esm.Matcher,cjs.Matcher);assert.equal(esm.default.ExpressionSet,cjs.ExpressionSet);
 });
+
+test('batch registration snapshots each XML filter once before changing the index',()=>{
+ const set=new ExpressionSet(), part=new Expression('Parts.Part'), tag=new Expression('Parts.ETag');
+ let reads=0;
+ const items=[part,tag];
+ Object.defineProperty(items,1,{get(){return ++reads===1?tag:null;}});
+ set.addAll(items);
+ assert.equal(reads,1);
+ assert.equal(set.size,2);
+ assert.equal(set.findMatch(at(['Parts','ETag'])),tag);
+ const bad=[new Expression('Parts.UploadId'),null];
+ assert.throws(()=>set.addAll(bad),TypeError);
+ assert.equal(set.size,2);
+ assert.equal(set.has(bad[0]),false);
+});

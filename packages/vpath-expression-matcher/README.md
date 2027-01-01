@@ -1,7 +1,7 @@
 # vpath-expression-matcher
 
 Track streaming XML/JSON paths and match compiled expressions or indexed sets.
-The API baseline is **path-expression-matcher 1.6.2**, checked October 30, 2026.
+The API baseline is **path-expression-matcher 1.6.2**, checked January 1, 2027.
 Zero runtime dependencies; CommonJS and ESM, tested on Node 24 and Bun.
 
 ```js
@@ -84,7 +84,7 @@ number of distinct sibling names, as in upstream.
 The [fixture](../../scripts/path-matcher-conformance) runs all **131 retained
 upstream cases**, with eight explicit assertion adaptations. The unchanged
 upstream control records six inconsistencies in its stale read-only tests.
-Fourteen package tests include **60,000** seeded comparisons with an independent
+Fifteen package tests include **60,000** seeded comparisons with an independent
 DP matcher, a 15,000-level path, mutation/validation regressions and CJS/ESM
 identity. Thirteen paired discriminators demonstrate upstream/VPM differences.
 
@@ -96,7 +96,10 @@ through its real upload implementation. This does not migrate the application or
 claim full XML parser compatibility. Caller-specific namespace normalization and
 XML validation remain responsibilities of the eventual parser/builder replacements.
 
-[Benchmarks](bench/results/README.md) retain raw samples, source hashes, upstream
+[Benchmarks](bench/isolated/README.md) retain raw samples, source hashes, upstream
 controls and all measured regressions. Microbenchmarks do not establish an
 application speedup. MIT attribution is in [LICENSE](LICENSE), with pinned source
 and package metadata in [PROVENANCE.json](PROVENANCE.json).
+
+`ExpressionSet.addAll` reads each array entry once and validates the batch
+before insertion. An invalid entry cannot leave a partially added batch.

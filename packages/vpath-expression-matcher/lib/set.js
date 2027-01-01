@@ -32,8 +32,15 @@ class ExpressionSet {
   addAll(expressions) {
     if (this.#sealed) throw new TypeError('ExpressionSet is sealed');
     if (!Array.isArray(expressions)) throw new TypeError('Expected an array of Expressions');
-    for (const expression of expressions) if (!(expression instanceof Expression)) throw new TypeError('Expected an array of Expressions');
-    for (const expression of expressions) this.add(expression);
+    // Read each entry once. Array accessors and custom iterators can
+    // otherwise replace validated expressions before the insertion pass.
+    const batch = new Array(expressions.length);
+    for (let i = 0; i < batch.length; i++) {
+      const expression = expressions[i];
+      if (!(expression instanceof Expression)) throw new TypeError('Expected an array of Expressions');
+      batch[i] = expression;
+    }
+    for (const expression of batch) this.add(expression);
     return this;
   }
   has(expression) {
