@@ -23,29 +23,33 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-29T14:32:11.036Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T04:23:26.102Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Create and close a test window | 2585637 | 290805 | -87.9% | -89.5% | -87.3% | 15.5% | lower time in every pair, beyond control spread |
-| Replace and query 12 questions | 645980 | 78822 | -87.6% | -85.9% | -87.6% | 1.7% | lower time in every pair, beyond control spread |
-| Delegated click and DOM update | 11013 | 2847 | -74.3% | -74.4% | -74.3% | 7.8% | lower time in every pair, beyond control spread |
-| Compute visibility | 60180 | 1691 | -97.2% | -97.2% | -97.2% | 2.3% | lower time in every pair, beyond control spread |
+| Escaped dialog title lookup | 1476 | 455 | -67.6% | -66.6% | -67.6% | 1.5% | lower time in every pair, beyond control spread |
+| Read scroll axes | 55006 | 2401 | -95.5% | -95.7% | -95.2% | 2.3% | lower time in every pair, beyond control spread |
+| Create and close a test window | 3035564 | 320389 | -89.3% | -91.8% | -86.5% | 10.1% | lower time in every pair, beyond control spread |
+| Replace and query 12 questions | 657059 | 106128 | -85.6% | -85.6% | -85% | 1.9% | lower time in every pair, beyond control spread |
+| Delegated click and DOM update | 13144 | 2877 | -75.5% | -79.4% | -75.1% | 4.9% | lower time in every pair, beyond control spread |
+| Compute visibility | 60106 | 3836 | -93.6% | -93.8% | -92.7% | 8% | lower time in every pair, beyond control spread |
 
 ## Bun 1.5.0
 
-Recorded 2026-12-29T14:32:44.651Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T04:24:14.937Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Create and close a test window | 1925096 | 143018 | -92.2% | -94.1% | -90.7% | 14.8% | lower time in every pair, beyond control spread |
-| Replace and query 12 questions | 371256 | 63969 | -82.6% | -83.7% | -81.7% | 3.2% | lower time in every pair, beyond control spread |
-| Delegated click and DOM update | 4869 | 1175 | -75.9% | -74.2% | -77.1% | 1.5% | lower time in every pair, beyond control spread |
-| Compute visibility | 30254 | 1314 | -95.6% | -95.8% | -95.5% | 1.8% | lower time in every pair, beyond control spread |
+| Escaped dialog title lookup | 565 | 240 | -57.3% | -56.9% | -57.4% | 5.8% | lower time in every pair, beyond control spread |
+| Read scroll axes | 29547 | 1137 | -96.2% | -96.3% | -96% | 4% | lower time in every pair, beyond control spread |
+| Create and close a test window | 1461518 | 130570 | -90.8% | -92.3% | -89.2% | 12.3% | lower time in every pair, beyond control spread |
+| Replace and query 12 questions | 424790 | 62159 | -85.1% | -83.5% | -88.2% | 5% | lower time in every pair, beyond control spread |
+| Delegated click and DOM update | 4655 | 1153 | -75.3% | -75.3% | -76.1% | 2.7% | lower time in every pair, beyond control spread |
+| Compute visibility | 31909 | 1706 | -94.6% | -94.1% | -95.4% | 2.6% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

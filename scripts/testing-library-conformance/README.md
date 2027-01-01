@@ -1230,7 +1230,15 @@ of a separate jsdom 31.3.0 install. The [Node and Bun benchmarks](../../packages
 use the app version. The complete application test timings are a separate
 measurement.
 
-The application comparison installed vjsdom and its 17 VPM dependencies
+The current candidate comprises 19 packages including `vcss-escape`.
+The preload should install `dom.window.CSS` alongside the document for
+components that read the global directly. In a 151-file Bun 1.5.0 application
+comparison this configuration reduced failures from 95 to 12. The remaining
+12 cases also failed with jsdom 27.4.0 and upstream React Testing Library.
+The escaped title benchmark uses css.escape for the reference DOM. The
+axis benchmark supplies explicit direction and writing mode to both windows.
+
+The original application comparison installed vjsdom and its 17 VPM dependencies
 from local archives. A temporary test preload checked the bundled constructor
 before substituting it for jsdom. All 557 frontend files passed with each
 library on Bun 1.5.0, with the same 460 files receiving browser setup. The

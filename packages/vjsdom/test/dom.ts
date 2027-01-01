@@ -9,3 +9,6 @@ main.append(fragment);
 const html: string = dom.serialize();
 // @ts-expect-error Embedded scripts may not run automatically.
 new api.JSDOM("", { runScripts: "dangerously" });
+
+const selector: string = dom.window.CSS.escape(main.id);
+const writingMode: string = dom.window.getComputedStyle(main).writingMode;

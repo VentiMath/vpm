@@ -85,6 +85,17 @@ async function checkEntry(entry, home) {
     }),
     print = new JSDOM();
   try {
+    if (process.env.VPM_JSDOM_RELEASE !== "vjsdom-31.3.0") {
+      const {document, CSS} = main.window;
+      const heading = document.createElement("h2");
+      heading.id = "2:title";
+      document.body.append(heading);
+      assert.equal(document.querySelector("#" + CSS.escape(heading.id)),heading);
+      assert.equal(main.window.getComputedStyle(heading).writingMode,"horizontal-tb");
+      document.body.style.writingMode = "vertical-rl";
+      assert.equal(main.window.getComputedStyle(heading).writingMode,"vertical-rl");
+      heading.remove();
+    }
     const node = main.window.document.querySelector("p");
     print.window.document.write("<main></main>");
     print.window.document.close();

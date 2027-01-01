@@ -29,7 +29,7 @@ try {
     "vastryxdesign-cli": ["vcommander", "vbabel-parser", "vzod"],
     "vmagic-string": ["vsourcemap-codec"],
     "vestree-walker": ["vestree-types"],
-    "vjsdom": ["vacemir-cssom", "vasamuzakjp-dom-selector", "vcssstyle", "vparse5"],
+    "vjsdom": ["vacemir-cssom", "vasamuzakjp-dom-selector", "vcss-escape", "vcssstyle", "vparse5"],
     "vws": [],
     "vparse5": ["ventities"],
     "vvitejs-plugin-react": [],

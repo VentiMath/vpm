@@ -26,7 +26,21 @@ try {
 
 Install the document, window, navigator and relevant DOM constructors in the test process **before importing React DOM or Testing Library**. Use dynamic imports for modules that read these globals at load time. The document exposes the input event handler used for React feature detection. Checkbox activation bypasses instance-level value tracking so React can observe the change. Each window has its own element prototypes, allowing a test to replace the canvas context without changing the next window.
 
-Use the same package in the preload, secondary windows and the test runner's DOM bundle. When bundling with dependencies external, keep the bundle beneath an installation that can resolve the four direct VPM dependencies. A local checkout path cannot serve as a production pin.
+Each window supplies its own `CSS.escape` via [vcss-escape](../vcss-escape).
+For consumers that read `CSS` as a bare global, include the namespace when
+installing the window in each test preload. The constructor leaves the
+host global alone.
+
+```ts
+globalThis.CSS = dom.window.CSS;
+```
+
+`getComputedStyle` returns `horizontal-tb` and `ltr` for the default scroll
+axes. It follows inherited declarations, inline overrides and ancestor
+`dir="rtl"` or `dir="ltr"`. This covers explicit modes and directions.
+It does not implement automatic bidi detection or physical layout.
+
+Use the same package in the preload, secondary windows and the test runner's DOM bundle. When bundling with dependencies external, keep the bundle beneath an installation that can resolve all five direct VPM dependencies. A local checkout path cannot serve as a production pin.
 
 ## Behavior and limits
 

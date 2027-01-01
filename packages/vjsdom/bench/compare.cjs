@@ -27,6 +27,35 @@ function open(line, markup) {
 }
 const cases = [
   {
+    name: "Escaped dialog title lookup",
+    make(line) {
+      const w = open(line, '<dialog><h2 id=":r7:">Edit</h2></dialog>');
+      const escape = line === "jsdom" ? reference("css.escape") : w.CSS.escape;
+      const parent = w.document.querySelector("dialog");
+      return () => parent.querySelector("#" + escape(":r7:")).textContent;
+    },
+    validate(value) {
+      assert.equal(value, "Edit");
+    },
+  },
+  {
+    name: "Read scroll axes",
+    make(line) {
+      const w = open(
+        line,
+        '<section style="writing-mode:vertical-rl;direction:rtl"></section>',
+      );
+      const panel = w.document.querySelector("section");
+      return () => {
+        const style = w.getComputedStyle(panel);
+        return [style.writingMode, style.direction];
+      };
+    },
+    validate(value) {
+      assert.deepEqual(value, ["vertical-rl", "rtl"]);
+    },
+  },
+  {
     name: "Create and close a test window",
     async: true,
     make(line) {
@@ -112,6 +141,8 @@ require("../../../scripts/bench-process.cjs")
       "../vasamuzakjp-dom-selector/index.cjs",
       "../vasamuzakjp-nwsapi/index.cjs",
       "../vcssstyle/index.cjs",
+      "../vcssstyle/values.cjs",
+      "../vcss-escape/escape.cjs",
       "../vacemir-cssom/index.cjs",
     ],
     cleanup() {

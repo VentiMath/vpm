@@ -11,13 +11,14 @@
     "targetScope": "Isolated React tests, trusted interactive fixtures, print windows and HTML article checks. See README for exclusions."
   },
   "caller": {
-    "revision": "c46d71a31a41c1689000a2d3937a17248c0eca54",
-    "version": "27.4.0",
-    "scope": "Bun frontend preload, print preview, article tools and outside-only room tests."
+    "revision": "48559d7a3d5c9af3142c3db837940f0790b70da2",
+    "version": "31.3.0",
+    "scope": "Isolated Bun preload and DOM bundle, including Astryx dialogs and scroll geometry."
   },
   "changes": [
     "Construct window-local DOM classes and route HTML directly through vparse5.",
-    "Use VPM styles and selectors and keep document resources inert."
+    "Use VPM styles and selectors and keep document resources inert.",
+    "Expose CSS.escape per window through vcss-escape and compute inherited writing modes and direction."
   ],
   "source": "Written from the consumer API and differential behavior checks. The reference DOM is a test fixture only."
 }

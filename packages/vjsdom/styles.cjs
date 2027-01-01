@@ -1,6 +1,7 @@
 "use strict";
 const css = require("vacemir-cssom");
 const { CSSStyleDeclaration } = require("vcssstyle");
+const escape = require("vcss-escape/pure");
 const defaults = new Map();
 for (const [display, tags] of Object.entries({
   block:
@@ -15,7 +16,7 @@ for (const [display, tags] of Object.entries({
 }))
   for (const name of tags.split(" ")) defaults.set(name, display);
 module.exports = function styles(win) {
-  Object.assign(win, css, { CSSStyleDeclaration });
+  Object.assign(win, css, { CSSStyleDeclaration, CSS: { escape } });
   const sheets = new WeakMap();
   let stamp = -1,
     styles = [];
@@ -49,9 +50,13 @@ module.exports = function styles(win) {
         target.setProperty(key, declaration.getPropertyValue(key), priority);
     }
   }
-  function cascade(el, rules, value) {
+  function cascade(el, rules, value, axes) {
     for (const rule of rules) {
       if (rule.selectorText && rule.style) {
+        // Only these selectors can affect the inherited axes. Avoid doing
+        // a full stylesheet match at every ancestor of a scroll region.
+        if (axes && (rule.style.writingMode || rule.style.direction))
+          axes.push(rule);
         if (win._selectors().matches(rule.selectorText, el, { noexcept: true }))
           apply(value, rule.style);
       } else if (
@@ -59,8 +64,48 @@ module.exports = function styles(win) {
         rule.media &&
         /^(screen|all)$/.test(rule.media.mediaText)
       )
-        cascade(el, rule.cssRules, value);
+        cascade(el, rule.cssRules, value, axes);
     }
+  }
+  // Scrollable regions need physical axes even when neither property is
+  // specified. Walk the live ancestor chain once for both inherited values.
+  function axes(el, result, rules) {
+    let mode, direction;
+    for (
+      let node = el;
+      node && (!mode || !direction);
+      node = node.parentElement
+    ) {
+      let declaration;
+      if (node === el) declaration = result;
+      else if (rules?.length) {
+        declaration = new CSSStyleDeclaration();
+        cascade(node, rules, declaration);
+        if (node.hasAttribute("style")) apply(declaration, node.style);
+      } else if (node.hasAttribute("style")) declaration = node.style;
+      if (!mode) {
+        const value = declaration?.writingMode;
+        if (value === "tb" || value === "tb-rl") mode = "vertical-rl";
+        else if (
+          value &&
+          (value === "initial" || /^(lr|rl)(-tb)?$/.test(value))
+        )
+          mode = "horizontal-tb";
+        else if (value && !/^(inherit|unset|revert|revert-layer)$/.test(value))
+          mode = value;
+      }
+      if (!direction) {
+        const value = declaration?.direction;
+        if (value === "initial") direction = "ltr";
+        else if (value === "rtl" || value === "ltr") direction = value;
+        else if (!value || value === "revert" || value === "revert-layer") {
+          const attr = node.getAttribute("dir")?.toLowerCase();
+          if (attr === "rtl" || attr === "ltr") direction = attr;
+        }
+      }
+    }
+    result.writingMode = mode || "horizontal-tb";
+    result.direction = direction || "ltr";
   }
   win.getComputedStyle = (el) => {
     if (el?.nodeType !== 1) throw TypeError("Expected an Element");
@@ -75,8 +120,9 @@ module.exports = function styles(win) {
     if (display) result.display = display;
     result.visibility = "visible";
     result.pointerEvents = "auto";
-    for (const sheet of win._sheets(el.ownerDocument))
-      cascade(el, sheet.cssRules, result);
+    const sheets = win._sheets(el.ownerDocument);
+    const axisRules = sheets.length ? [] : null;
+    for (const sheet of sheets) cascade(el, sheet.cssRules, result, axisRules);
     if (el.hasAttribute("style")) apply(result, el.style);
     for (const key of [
       "visibility",
@@ -85,7 +131,6 @@ module.exports = function styles(win) {
       "cursor",
       "font-family",
       "font-size",
-      "direction",
     ]) {
       if (
         (key !== "visibility" &&
@@ -104,6 +149,7 @@ module.exports = function styles(win) {
         }
       }
     }
+    axes(el, result, axisRules);
     return result;
   };
 };

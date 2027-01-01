@@ -227,3 +227,61 @@ test("tree insertion rejects cycles and keeps live collections distinct from sna
   );
   assert.equal(items.length, 2);
 });
+
+test("CSS.escape works before parsing, per window and without patching the host", (t) => {
+  const host = globalThis.CSS;
+  const w = open(t, "", {
+    beforeParse(win) {
+      assert.equal(win.CSS.escape("1:a"), "\\31 \\:a");
+    },
+  });
+  const other = open(t);
+  const el = w.document.createElement("h2");
+  w.document.body.append(el);
+  for (const id of ["_r_4_", ":r3:", "7:title", "a b", "id.foo", "-3:a"]) {
+    el.id = id;
+    assert.equal(w.document.querySelector("#" + w.CSS.escape(id)), el, id);
+  }
+  assert.throws(() => w.CSS.escape(), TypeError);
+  assert.notEqual(w.CSS, other.CSS);
+  w.CSS.escape = () => "overridden";
+  assert.equal(other.CSS.escape("a:b"), "a\\:b");
+  assert.equal(globalThis.CSS, host);
+});
+
+test("scroll geometry sees computed writing modes without changing inline declarations", (t) => {
+  const w = open(
+    t,
+    "<style>.vertical { writing-mode: vertical-rl; direction: rtl } .row {writing-mode:sideways-lr!important}</style><div><section><span></span></section></div>",
+  );
+  const el = w.document.querySelector("span");
+  const panel = w.document.querySelector("div");
+  const axes = () => {
+    const s = w.getComputedStyle(el);
+    assert.equal(s.getPropertyValue("writing-mode"), s.writingMode);
+    return [s.writingMode, s.direction];
+  };
+  assert.deepEqual(axes(), ["horizontal-tb", "ltr"]);
+  assert.equal(el.style.writingMode, "");
+  panel.className = "vertical";
+  assert.deepEqual(axes(), ["vertical-rl", "rtl"]);
+  el.className = "row";
+  el.style.writingMode = "vertical-lr";
+  assert.deepEqual(axes(), ["sideways-lr", "rtl"]);
+  el.className = "";
+  assert.deepEqual(axes(), ["vertical-lr", "rtl"]);
+  el.style.writingMode = "inherit";
+  assert.deepEqual(axes(), ["vertical-rl", "rtl"]);
+  el.style.writingMode = "initial";
+  assert.deepEqual(axes(), ["horizontal-tb", "rtl"]);
+  el.style.writingMode = "unset";
+  panel.style.writingMode = "tb-rl";
+  assert.deepEqual(axes(), ["vertical-rl", "rtl"]);
+  panel.style.writingMode = "sideways-rl";
+  assert.deepEqual(axes(), ["sideways-rl", "rtl"]);
+  panel.className = "";
+  panel.setAttribute("dir", "rtl");
+  assert.deepEqual(axes(), ["sideways-rl", "rtl"]);
+  panel.setAttribute("dir", "ltr");
+  assert.deepEqual(axes(), ["sideways-rl", "ltr"]);
+});

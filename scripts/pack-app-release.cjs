@@ -16,7 +16,7 @@ const configs={
   direct:['vastryxdesign-cli'],fixture:'astryx-cli',contract:'cli',
  },
  'vjsdom':{
-  names:['vjsdom','vacemir-cssom','vcssstyle','vcss-tree','vcsstools-css-tokenizer','vmdn-data',
+  names:['vjsdom','vacemir-cssom','vcss-escape','vcssstyle','vcss-tree','vcsstools-css-tokenizer','vmdn-data',
     'vcsstools-css-syntax-patches-for-csstree','vasamuzakjp-css-color','vcsstools-css-parser-algorithms',
     'vcsstools-css-calc','vcsstools-color-helpers','vcss-color-keywords','vcsstools-css-color-parser',
     'vasamuzakjp-dom-selector','vasamuzakjp-nwsapi','vbidi-js','vparse5','ventities'],
@@ -49,6 +49,8 @@ const configs={
 // Pin shared contexts at the application root as well as inside the closure.
 configs['vmui-material'].direct=configs['vmui-material'].names;
 function releaseConfig(family,tag) {
+ // The first published window bundle predates per-window CSS escaping.
+ if(family==='vjsdom' && tag==='vjsdom-31.3.0')return {...configs[family],names:configs[family].names.filter(name=>name!=='vcss-escape')};
  if(family==='vtiptap-react' && tag==='vtiptap-react-3.35.3-r2')return require('./tiptap-host-conformance/integrated-release.cjs').config;
  return family==='vtiptap-starter-kit' ? {...configs[family],...starter.forTag(tag)} : configs[family];
 }
