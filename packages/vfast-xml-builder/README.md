@@ -1,7 +1,7 @@
 # vfast-xml-builder
 
 XML serialization for plain objects and the ordered output of fast-xml-parser.
-Based on **fast-xml-builder 1.3.1**, checked October 30, 2026, with fixes to
+Independent writer targeting **fast-xml-builder 1.3.4**, checked January 1, 2027, with fixes to
 traversal, filtering, state isolation and serialization. Its two runtime
 dependencies are VPM's `vpath-expression-matcher` and `vxml-naming`.
 CommonJS, ESM and declarations are tested on Node 24 and Bun.
@@ -59,7 +59,7 @@ Group handling is an ordinary-object feature; use `:@` in ordered mode.
 Pretty output retains different leading/trailing newline conventions between
 the two modes. Upstream's disabled formatting test exposes this distinction.
 
-## Fixes over 1.3.1
+## Differences from the retained 1.3.1 fixture
 
 - Single-character root-array names work. Null array items retain their position,
   Date array values serialize, and grouped list items can have null prototypes.
@@ -105,6 +105,6 @@ uploads through it, with eight mocked HTTP requests, MD5 checks and exact escape
 completion bodies. Browser bundle and isolated package-install checks cover the
 published exports. These checks do not migrate application dependencies.
 
-[Benchmarks](bench/results/README.md) retain raw samples, source hashes, controls
+[Benchmarks](bench/isolated/README.md) retain raw samples, source hashes, controls
 and regressions. [PROVENANCE.json](PROVENANCE.json) identifies the adapted sources;
 the upstream MIT notice and modification attribution are retained in [LICENSE](LICENSE).

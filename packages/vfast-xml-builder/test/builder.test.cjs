@@ -62,3 +62,12 @@ test('current parser round trips generated text and attributes',()=>{
  for(const input of ['a&b','<x>','"quotes"',"'apostrophe'",'😀é','-0','true'])assert.deepEqual(parser.parse(b.build({r:{'@_key':input,'#text':input}})),{r:{'@_key':input,'#text':input}});
 });
 test('CJS and ESM expose the same callable builder without phantom runtime types',async()=>{const esm=await import(pathToFileURL(require.resolve('../index.mjs')).href);assert.equal(esm.default,Builder);assert.equal(esm.Builder,Builder);assert.equal(Builder.Builder,Builder);assert.equal(esm.MatcherView,undefined);});
+test('current 1.3.4 Storage wire format and corrected edge cases',()=>{
+ const Current=require('../../../scripts/xml-builder-conformance/node_modules/current-xml-builder').default;
+ const parts=Array.from({length:128},(_,n)=>({PartNumber:n+1,ETag:'"P&<'+n+'>"'}));
+ for(const [options,input] of [
+  [{arrayNodeName:'Part'},parts],[{},null],[{},undefined],[{arrayNodeName:'a'},[1,null,new Date(0)]],
+  [{stopNodes:['r']},{r:0}],[{attributesGroupName:'attrs',ignoreAttributes:false},{file:{attrs:{id:'a',missing:null}}}],
+  [{sanitizeName:()=> 'safe'},{'@_illegal key':'x'}]
+ ])assert.equal(new Builder(options).build(input),new Current(options).build(input));
+});

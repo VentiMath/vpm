@@ -1,5 +1,7 @@
 # XML builder conformance
 
+The in-house writer is benchmarked against the separate `current-xml-builder` alias (1.3.4).
+
 Private controls for `vfast-xml-builder`: fast-xml-builder **1.3.1**,
 fast-xml-parser **5.11.2**, and @nodable/entities **3.1.0**, checked October 30, 2026.
 The `legacy-entities` alias pins @nodable/entities **2.1.0** solely for an upstream

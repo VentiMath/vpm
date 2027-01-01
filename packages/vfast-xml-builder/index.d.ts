@@ -35,7 +35,7 @@ export interface XmlBuilderOptions {
  sanitizeName?:false|((name:string,context:SanitizeNameContext)=>string);
 }
 export interface XMLBuilder {
- build(input:object):string;
+ build(input:object|null|undefined):string;
  /** A frozen snapshot of normalized configuration. Construct another builder to change options. */
  readonly options:Readonly<Record<string,unknown>>;
 }
