@@ -23,6 +23,16 @@ let seed=0x56cafe;function random(){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5
 const tokens=['XML','http','Foo','BAR','24','th','_','-',' ',"'",'’','é','æ','ß','ſ','İ','Σ','Ж','漢','\u0301','\ufe0f','\u200d','👩','🦄','🇺🇸','𝔘','𐐀','\ud800','\udfff'];
 for(let i=0;i<30000;i++){let text='';for(let n=random()%20;n;n--)text+=tokens[random()%tokens.length];check(text);}
 for(let i=0;i<10000;i++){const ch=String.fromCodePoint(0x10000+random()%0x100000);check('foo '+ch+'BAR');}
+// A second seed covers case expansions, repeated modifiers and isolated surrogates.
+{
+const t=['Z','1','a','B','X','abc','-',' ','a','b','Σ','σ','ξ','■','✂','☀','🏾','🏽','✨','⚡','™','ﬄ','Ğ','×','🇺','£','\u2029','XML','http','Æ','Œ','Ĳ','ŉ','Å','\u200d','\u0301','𐐀','\ufe0f','_','A','\ud800','\udfff'];
+let s=0x23cf541,rand=()=>((s=Math.imul(s,1664525)+1013904223)>>>0);
+for(let i=0;i<150000;i++){
+ let v='';for(let j=rand()%23;j>0;j--)v+=t[rand()%t.length];
+ check(v);
+
+}
+}
 for(const value of [undefined,null,0,-0,1,-1,NaN,Infinity,true,false,[],[1,'FOO',null],Object('Foo BAR'),Object(2),Symbol('Foo BAR'),Object(Symbol('Foo BAR'))])check(value);
 console.log(`${comparisons} exact 4.3.0 differential comparisons passed; exhaustive BMP, ASCII boundaries, seeded Unicode/astral sequences and ordinary coercions.`);
 for(const input of [0n,Object(0n)]){assert.throws(()=>upstream(input),TypeError);assert.equal(vpm(input),'0');}

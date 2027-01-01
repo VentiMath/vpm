@@ -6,9 +6,9 @@ google-gax 6.14.0 and Firestore 9.4.0 callers. All tools stay outside installabl
 VPM packages.
 
 `run.cjs` checks the upstream module's SHA-256 against package provenance, then
-runs **347,735 exact differential comparisons**: all short strings of length
+runs **497,735 exact differential comparisons**: all short strings of length
 zero through five over a ten-character ASCII transition alphabet, all 65,536 BMP
-code units in three contexts, 30,000 seeded Unicode sequences, 10,000 astral
+code units in three contexts, 180,000 seeded Unicode sequences, 10,000 astral
 samples and ordinary coercions. It separately reproduces three upstream failures
 or side effects that VPM corrects: zero BigInts, duplicate zero coercion and fake
 Symbol brands.

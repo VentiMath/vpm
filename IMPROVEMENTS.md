@@ -2209,8 +2209,8 @@ not cloud-request latency.
 
 Replaces `lodash.camelcase` 4.3.0 without adding runtime dependencies. Ordinary
 ASCII identifiers return directly or lowercase their initial letter. Other ASCII
-names use compact tokenization, and only non-ASCII inputs initialize the retained
-Unicode tables. Unicode boundaries, Latin mappings and joined-emoji capitalization
+names use compact tokenization, and only non-ASCII inputs initialize the independent
+Unicode scanner. Unicode boundaries, Latin mappings and joined-emoji capitalization
 match the standalone package. There is no result cache or arbitrary input limit.
 
 Native Symbol branding replaces spoofable `Symbol.toStringTag` checks. Zero
@@ -2218,7 +2218,7 @@ BigInts no longer throw, and zero-valued objects are coerced once rather than tw
 Those three differences have stock upstream controls. Dynamic global discovery,
 duplicate lowercasing and full-word symbol-array allocation are removed.
 
-**Evidence:** 18 focused tests and 347,735 exact differential comparisons pass on
+**Evidence:** 19 focused tests and 497,735 exact differential comparisons pass on
 Node 24 and Bun. The standalone package ships no tests; two unchanged canonical
 Lodash camelCase tests contribute twelve assertions, explicitly scoped as selected
 coverage. Actual proto-loader 0.8.1, gax 6.14.0 and Firestore 9.4.0 callers verify
@@ -2227,18 +2227,14 @@ Firestore methods, with 43 observed conversion calls. A separate run combines
 VPM camel-case and protobuf implementations. Installed npm/Bun archives include
 CJS, ESM and standalone TypeScript 7 declarations.
 
-Equivalent browser bundles run without Node globals and with string code
-generation disabled. Minified IIFEs are 4,793 bytes versus 5,619 upstream (15%
-smaller); Node gzip is 2,264 versus 2,604 bytes. This includes the same four-string
-caller harness, not a whole application bundle.
+The four-input browser harness produced a 3,282-byte minified IIFE versus
+5,641 bytes upstream. Both ran without Node globals or string code generation.
 
-**Performance:** [paired measurements](packages/vlodash.camelcase/bench/results/README.md)
-show short PascalCase RPC conversion taking 83% less time on Node 24 and 87% less
-on Bun; already-camelCase names take 91% and 94% less. Latin-accent conversion
-improves 12% and 7%. The actual 13-method gRPC loader improves about 7% on each
-runtime. Full Firestore schema loading and Node's gax result are inconclusive
-against process variation and identical-upstream controls. No application-level
-speedup is claimed.
+[Isolated measurements](packages/vlodash.camelcase/bench/isolated/README.md)
+show 62.5% less time for 13 mixed RPC names on Node and 64.9% less on Bun.
+The 13-method loader took 5.5% and 12.2% less respectively. Loading the full
+Firestore schema was inconclusive. The Latin-accent case took 33.5% and 36.1%
+more time respectively.
 
 ## vproto3-json-serializer
 

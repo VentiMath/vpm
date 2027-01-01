@@ -40,3 +40,10 @@ test('repeated calls, map callbacks and large inputs do not share mutable result
  assert.equal(camelCase('FOO_'.repeat(10000)),'foo'+'Foo'.repeat(9999));
 });
 test('native ESM exposes the callable CommonJS default',async()=>{assert.equal((await import('../index.js')).default,camelCase);});
+test('mixed-case runs and joined symbols retain contextual case', () => {
+  assert.equal(camelCase('ABC漢abc'), 'abC漢abc');
+  assert.equal(camelCase('aΣB'), 'aςB');
+  assert.equal(camelCase('X 🏾🏽‍B'), 'x🏾🏽‍b');
+  assert.equal(camelCase('x 👩‍A'), 'x👩‍A');
+  assert.equal(camelCase('x 𐐨'), 'x𐐀');
+});

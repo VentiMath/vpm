@@ -225,7 +225,7 @@ try {
       assert.doesNotMatch(entries.join('\n'), /(?:test|bench|node_modules)\/|\.js\.map$/);
     }
     if (name === 'vgrpc-proto-loader') {
-      assert.deepEqual(metadata.dependencies,{'vlodash.camelcase':'0.1.0',vlong:require('../packages/vlong/package.json').version,vprotobufjs:require('../packages/vprotobufjs/package.json').version});
+      assert.deepEqual(metadata.dependencies,{'vlodash.camelcase':require('../packages/vlodash.camelcase/package.json').version,vlong:require('../packages/vlong/package.json').version,vprotobufjs:require('../packages/vprotobufjs/package.json').version});
       const entries=run('tar',['-tzf',packed]).trim().split('\n').filter(f=>!f.endsWith('/')).map(f=>f.replace(/^package\//,''));
       assert.deepEqual(entries.sort(),['LICENSE','README.md','PROVENANCE.json','index.js','util.js','index.d.ts','package.json'].sort());
     }

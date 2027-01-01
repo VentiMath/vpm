@@ -7,13 +7,17 @@
     "integrity": "sha512-TwuEnCnxbc3rAvhf/LbG7tJUDzhqXyFnv3dtzLOPgCG/hODL7WFnsbwktkD7yUV0RrreP/l1PALq/YSg6VvjlA==",
     "indexSha256": "6b743e2e9e76749f9774b238203640280a030d03dd6874104b2e225b1a3eb7c3"
   },
-  "checked": "2026-10-30",
+  "checked": "2027-01-01",
   "license": "MIT",
   "changes": [
     "Direct conversion for ordinary ASCII method names; ASCII word tokenization avoids Unicode setup and general Lodash helper wrappers.",
-    "Retain upstream Unicode word boundaries, Latin-1/Extended-A transliteration and grapheme-aware capitalization in a lazily loaded module.",
+    "Scan non-ASCII words, symbols and acronyms by character category and fold only the two Latin blocks.",
     "Remove dynamic Function-based global discovery and duplicate lowercasing/whole-word symbol arrays.",
     "Handle zero BigInts without division by a number, and recognize boxed Symbols without consulting Symbol.toStringTag.",
     "Self-contained declarations and CommonJS/native ESM default export; no runtime dependencies or result cache."
-  ]
+  ],
+  "implementation": {
+    "kind": "independent",
+    "basis": "The local ASCII converter and lazy Unicode scanner implement the 4.3.0 contract. No upstream Unicode tables, regex fragments or runtime modules remain. Tests use a pinned comparison dependency."
+  }
 }

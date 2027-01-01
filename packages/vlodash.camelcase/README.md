@@ -24,10 +24,9 @@ release. In particular, `24th value` becomes `24ThValue`.
 - Ordinary ASCII camel/Pascal identifiers return directly or lowercase their
   initial letter. Other ASCII names use compact word matching, without loading
   Unicode tables. There is no result cache or input-size cutoff.
-- Unicode processing retains the original Latin-1/Extended-A mappings, word
-  boundaries, emoji sequences and grapheme-aware capitalization. It loads on
-  the first non-ASCII input. General Unicode normalization would change this
-  contract and is deliberately avoided.
+- An in-house scanner recognizes words, acronym boundaries and joined emoji.
+  Only Latin-1 and Extended-A letters go through decomposition and special
+  spellings. Non-Latin letters retain their own case and joining behavior.
 - Redundant lowercasing and whole-word symbol arrays are removed. Global discovery
   no longer uses `Function`; browser bundles work with string code generation
   disabled and without Node globals.
@@ -45,12 +44,12 @@ Different inputs can intentionally map to the same name, as upstream does.
 ## Verification
 
 The [comparison fixture](../../scripts/camelcase-conformance/README.md) runs
-347,735 exact comparisons against the pinned 4.3.0 package, including every BMP
+497,735 exact comparisons against the pinned 4.3.0 package, including every BMP
 code unit, exhaustive short ASCII boundaries, seeded astral/Unicode sequences
 and ordinary coercions. Two unchanged canonical Lodash camelCase tests add twelve
 assertions per implementation. The three coercion fixes have upstream controls.
 
-Eighteen focused tests cover the public API and intentional differences. Actual
+Nineteen focused tests cover the public API and intentional differences. Actual
 `@grpc/proto-loader` 0.8.1 and google-gax 6.14.0 preserve 13 synthetic RPC aliases,
 wire serialization and generated client methods; Firestore 9.4.0 supplies 17 real
 methods. Import instrumentation verifies 43 calls, and a separate run combines
@@ -72,11 +71,10 @@ CI runs the comparisons on Node 24 and Bun, plus installed npm/Bun archive and
 TypeScript 7 checks. Browser bundles run in a VM without Node globals and with
 string code generation disabled.
 
-[Paired benchmarks](bench/results/README.md) show short PascalCase RPC conversion
-taking 83% less time on Node 24 and 87% less on Bun; already-camelCase names take
-91% and 94% less. A real 13-method gRPC loader improves about 7% on each runtime.
-Full Firestore schema loading remains inconclusive within measurement variation;
-these results do not establish an application-level speedup.
+[Isolated measurements](bench/isolated/README.md) show 62.5% less time for
+13 mixed RPC names on Node 24 and 64.9% less on Bun. Full Firestore schema
+loading was inconclusive. The Latin-accent case took 33.5% more time on Node
+and 36.1% more on Bun. These measurements exclude application startup.
 
 [Provenance](PROVENANCE.json) records the exact source hash,
 version and changes; the upstream MIT [license](LICENSE) is retained. Test tools,
