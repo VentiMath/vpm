@@ -23,25 +23,25 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2027-01-01T12:05:28.367Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T12:32:51.843Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Storage JSON over HTTP | 152687 | 106573 | -30.2% | -32.9% | -27.8% | 49.6% | unestablished at this precision |
-| Media download over HTTP | 174534 | 114938 | -35.4% | -18.2% | -38% | 5% | unestablished at this precision |
+| Storage JSON over HTTP | 144701 | 93843 | -36.7% | -31% | -41.2% | 12% | lower time in every pair, beyond control spread |
+| Media download over HTTP | 167054 | 98883 | -40.8% | -44.6% | -39.5% | 15.2% | lower time in every pair, beyond control spread |
 
 ## Bun 1.5.0
 
-Recorded 2027-01-01T12:05:36.816Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T12:33:00.092Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Storage JSON over HTTP | 56320 | 68659 | 23.2% | 19.2% | 87.3% | 5.5% | higher time in every pair, beyond control spread |
-| Media download over HTTP | 72951 | 73466 | -3.4% | -5.2% | 1.8% | 35% | unestablished at this precision |
+| Storage JSON over HTTP | 44438 | 59049 | 32.3% | 27.2% | 32.9% | 22.3% | unestablished at this precision |
+| Media download over HTTP | 58885 | 61687 | 3.5% | 3.5% | 6.7% | 14% | unestablished at this precision |
 
 ## Reproduce
 
