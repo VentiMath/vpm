@@ -39,6 +39,13 @@ The archive supplies both module systems' declarations. Remove the direct
 `lodash` and `@types/lodash` dependencies together. Keep other packages'
 own Lodash dependencies and standalone utilities such as `lodash.merge` separate.
 
+If the Vite config explicitly lists `lodash` in `optimizeDeps.include`, update
+that entry to `vlodash` too. An import rewrite alone leaves the development
+server looking for an uninstalled dependency. In the later site trial, all
+73 current importers typechecked against the packed declarations, including
+the deep comparison hook. An isolated Bun 1.5.0 resolution removed two lock
+records and added one. The original 75-file comparison remains linked above.
+
 Navigation search uses `countBy(pages, 'title')` to decide which page
 labels need a parent name. It accepts literal property keys and single-value
 callbacks. Titles such as `constructor` and `__proto__` count like any other
