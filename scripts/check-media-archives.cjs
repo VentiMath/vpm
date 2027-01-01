@@ -355,7 +355,7 @@ try {
       assert.deepEqual(entries.sort(), ['LICENSE', 'README.md', 'PROVENANCE.json', 'index.d.ts', 'index.js', 'package.json', ...lib].sort());
     }
     if (name === 'vhttps-proxy-agent' || name === 'vhttp-proxy-agent') {
-      assert.deepEqual(metadata.dependencies, {'vagent-base':'0.1.0',vdebug: require('../packages/vdebug/package.json').version});
+      assert.deepEqual(metadata.dependencies, {'vagent-base':require('../packages/vagent-base/package.json').version,vdebug: require('../packages/vdebug/package.json').version});
       const entries = run('tar', ['-tzf', packed]).trim().split('\n').filter(file => !file.endsWith('/')).map(file => file.replace(/^package\//, ''));
       assert.deepEqual(entries.sort(), ['LICENSE','README.md','PROVENANCE.json','index.d.ts','index.js','package.json','lib/options.js',name === 'vhttp-proxy-agent' ? 'lib/request.js' : 'lib/response.js'].sort());
     }

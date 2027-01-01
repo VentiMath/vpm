@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-29",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "agent-base",
     "version": "9.0.0",
@@ -33,5 +33,10 @@
     "commit": "b923f5363875d8fd56477094d5ffc562840a4b76",
     "archive": "https://codeload.github.com/TooTallNate/proxy-agents/tar.gz/b923f5363875d8fd56477094d5ffc562840a4b76",
     "archiveSha256": "181046a2a15cbc2df06287e5256e508bf46583b4513ec8a31b878d74467490b5"
-  }
+  },
+  "implementation": {
+    "kind": "independent",
+    "scope": "Storage proxy pool identity and queued connections under agent-base 7.1.4 and 9.0.0."
+  },
+  "runtimeCodeSource": "VPM implementation. The upstream package is an external comparison fixture. See the source and license records for test provenance."
 }

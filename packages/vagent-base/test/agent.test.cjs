@@ -232,3 +232,14 @@ test('cancelled connections never invoke a late shared delegate',async t=>{
   let calls=0;pending.resolve({addRequest(){calls++;},destroy(){assert.fail('shared delegate must not be destroyed');}});
   await delay(2);assert.equal(calls,0);
 });
+
+test('Storage connections do not cross TLS server names on a shared address', () => {
+  const pool = new Agent({keepAlive:true, maxSockets:2});
+  try {
+    const target = {host:'127.0.0.1',port:443,protocol:'https:'};
+    const name = servername => pool.getName({...target,servername});
+    assert.notEqual(name('bucket-a.example.invalid'),name('bucket-b.example.invalid'));
+    assert.equal(name('bucket-a.example.invalid'),name('bucket-a.example.invalid'));
+    assert.notEqual(name('bucket-a.example.invalid'),pool.getName({...target,protocol:'http:'}));
+  } finally { pool.destroy(); }
+});

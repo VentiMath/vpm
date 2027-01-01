@@ -106,7 +106,7 @@ node scripts/integration.cjs
 bun scripts/integration.cjs
 ```
 
-The 36 focused tests exercise transport, native pools, queue failure recovery,
+The 37 focused tests exercise transport, native pools, queue failure recovery,
 cancellation, deadlines, structural delegation, context, helpers and module
 imports. All 16 current and 15 older
 [pinned upstream cases](../../scripts/agent-conformance/README.md) run on both
@@ -126,3 +126,10 @@ commits, source hashes and adaptations. The public TLS key and certificate under
 ## License
 
 MIT; upstream attribution is retained in [LICENSE](LICENSE).
+
+## Application checks
+
+The Google HTTP clients pool proxy connections by destination and TLS options. The isolated control is agent-base 7.1.4 from the Functions dependency graph. The public API target remains 9.0.0.
+
+[Isolated Node and Bun measurements](bench/isolated/README.md) include controls,
+process order and source hashes. These cases use local inputs.

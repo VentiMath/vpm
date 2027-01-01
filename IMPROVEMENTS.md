@@ -3312,6 +3312,8 @@ measurements include the VPM base class and native HTTP/TLS transport.
 
 ## vagent-base
 
+The Google HTTP clients pool proxy connections by destination and TLS options. The isolated control is agent-base 7.1.4 from the Functions dependency graph. The public API target remains 9.0.0. See the [vagent-base measurements](packages/vagent-base/bench/isolated/README.md).
+
 Targets `agent-base` 9.0.0, retains 7.1.4 coverage, and keeps zero dependencies and
 native HTTP/TLS socket pools. Subclasses still return a socket or delegate agent
 synchronously or through a promise. The consumer gate exercises `vhttps-proxy-agent` in place of
