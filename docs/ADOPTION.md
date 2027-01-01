@@ -273,7 +273,11 @@ The site still uses Ky 1.8.1. An [isolated application trial](../scripts/ky-conf
 verified both API factories on `vky/legacy`. Import the client, errors and
 types from this entry and update the module mocks as well. It preserves
 `prefixUrl`, positional hooks and readable error responses. The root entry
-uses the Ky 2 contract. The package remains unpublished.
+uses the Ky 2 contract. [vky, vreact-apexcharts and vreact-swipeable](INSTALLATION.md#charts-http-and-swipe-gestures)
+passed type checking and a production build together on a local checkout
+of main at `82b9ad41`. The [focused test results](../scripts/release-verification/2026-12-31-charts-http-swipe.json)
+also record the vjsdom r2 preload required for the Messenger tests. The
+application still used the upstream packages at that revision.
 
 ## Handwritten-page renderer release
 

@@ -1,10 +1,15 @@
 # Release readiness
 
 As of December 31, 2026 the workspace has **556 package folders**. GitHub has
-**49 release families** with 98 published revisions and archives for **213 distinct
-package folders**. The other 343 folders have no published archive. Each family
+**52 release families** with 101 published revisions and archives for **217 distinct
+package folders**. The other 339 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
+
+[Charts, HTTP and swipe gestures](INSTALLATION.md#charts-http-and-swipe-gestures)
+are available independently. The [chart wrapper](../packages/vreact-apexcharts)
+brings its own [prop validation](../packages/vprop-types) and comparison helper.
+Keep the application chart engine pinned during the wrapper change.
 
 [vlodash 4.18.1 and vqs 6.17.2](INSTALLATION.md#site-helpers) are available
 as independent releases. The [site trial](ADOPTION.md#december-31-site-helper-trial)
@@ -87,9 +92,9 @@ The [vmobile-detect trial](../scripts/perfect-scrollbar-conformance/README.md#si
 
 `vkeycode` passed the [Messenger panel checks](../scripts/keycode-conformance) in Chrome and a production application build. It is unpublished and has no runtime dependencies.
 
-The [vky site trial](../scripts/ky-conformance/README.md#site-trial) verified both API clients, including typed JSON and HTTP validation errors. Use `vky/legacy` in source and mocks when the archive is published.
+The [vky site trial](../scripts/ky-conformance/README.md#site-trial) verified both API clients, including typed JSON and HTTP validation errors. Use `vky/legacy` in source and mocks.
 
-The [vreact-swipeable site trial](../scripts/swipeable-conformance/README.md#site-trial) verified both configurator dialogs and messenger in LTR and RTL. Publication is pending. Update the hook imports, handler types and test mock together.
+The [vreact-swipeable site trial](../scripts/swipeable-conformance/README.md#site-trial) verified both configurator dialogs and messenger in LTR and RTL. Update the hook imports, handler types and test mock together.
 
 `visexe` and `vwhich` add two independently built, unpublished build-tool
 packages. Their current and app-pinned lookup contracts pass; the unchanged
@@ -322,11 +327,11 @@ entries blurred those boundaries.
 | `vcrypto-js` | Unpublished. [Frontend checks](../scripts/crypto-js-conformance#frontend-substitution) | Replace crypto-js and its type package together. Use the exported WordArray type in the mock API. Only the contest and mock caller subset is supported. |
 | `vscheduler` | [Published 0.28.0](INSTALLATION.md#highlighting-and-scheduling). [React checks](../scripts/scheduler-conformance) | Verified through the React DOM 19.3.1 dependency override. Profiling and mock entries are outside scope. |
 | `vprismjs` | [Published 1.30.0](INSTALLATION.md#highlighting-and-scheduling). [Code examples and JSON settings](../scripts/reader-conformance) | Replace prismjs and its type package together. Use the built-in registry and vprismjs/themes in the documentation helper. Custom grammars and plugins are outside scope. |
+| `vprop-types` | [Published with the chart wrapper](INSTALLATION.md#charts-http-and-swipe-gestures). [Prop types for React components](../scripts/prop-types-conformance) | Explicit checks and library declarations. React 19 elements and bigint children are supported. Production skips validation. |
+| `vreact-apexcharts` | [Published with the chart wrapper](INSTALLATION.md#charts-http-and-swipe-gestures). [React ApexCharts for family growth and dashboards](../scripts/react-apexcharts-conformance) | Packed Vite 8 import and family growth charts verified in Chrome. Switch the imports and mocks together. Keep React and the ApexCharts engine as peers. Browser wrapper only. |
 | `vbabel-runtime` | Unpublished. [Babel runtime helpers for date pickers](../scripts/babel-runtime-conformance) | Only extends and objectWithoutPropertiesLoose in the date and time pickers. Map just those helper imports. |
-| `vprop-types` | Unpublished. [Prop types for React components](../scripts/prop-types-conformance) | Explicit checks and library declarations. React 19 elements and bigint children are supported. Production skips validation. |
 | `vgooglemaps-js-api-loader` | Unpublished. Document-scoped Google Maps JavaScript loading for browser applications. | [Removal trial](../scripts/google-maps-conformance#dependency-removal-trial). Retire the unrouted example. If restored, verify the live map with an authorized browser key. |
 | `vreact-google-maps-api` | Unpublished. React map and single-marker lifecycle for the VentiMath documentation example. | [Removal trial](../scripts/google-maps-conformance#dependency-removal-trial). Retire the unrouted example. If restored, verify the live map with an authorized browser key. |
-| `vreact-apexcharts` | Unpublished. [React ApexCharts for family growth and dashboards](../scripts/react-apexcharts-conformance) | Packed Vite 8 import and family growth charts verified in Chrome. Switch the imports and mocks together. Keep React and the ApexCharts engine as peers. Browser wrapper only. |
 | `vtapable` | Unpublished. [Tailwind resolver hooks](../scripts/tailwind-resolve-conformance) | Three hooks for the Tailwind resolver. Parallel and waterfall hooks are outside scope. |
 | `venhanced-resolve` | Unpublished. [Tailwind styles and plugin resolution](../scripts/tailwind-resolve-conformance) | Synchronous filesystem configuration used by Tailwind. Requires vtapable. Check the Vite build before switching the application. |
 | `vsupports-color` | Unpublished. [Sass diagnostic color](../scripts/sass-helpers-conformance) | Compiler diagnostic settings for Sass Embedded 2.3.0. |

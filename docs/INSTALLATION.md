@@ -1,5 +1,35 @@
 # Installing VPM packages
 
+## Charts, HTTP and swipe gestures
+
+Each dependency can be adopted separately. Merge the entries you need into
+your manifest and regenerate the lockfile.
+
+```json
+{
+  "dependencies": {
+    "vreact-apexcharts": "https://github.com/VentiMath/vpm/releases/download/vreact-apexcharts-2.2.1/vreact-apexcharts-2.2.1.tgz",
+    "vky": "https://github.com/VentiMath/vpm/releases/download/vky-2.2.0/vky-2.2.0.tgz",
+    "vreact-swipeable": "https://github.com/VentiMath/vpm/releases/download/vreact-swipeable-7.0.2/vreact-swipeable-7.0.2.tgz"
+  }
+}
+```
+
+- [vreact-apexcharts](https://github.com/VentiMath/vpm/releases/tag/vreact-apexcharts-2.2.1)
+  provides a default import for Vite. Keep React 19.3.1 and ApexCharts 4.5.0
+  for the VentiMath switch. The wrapper pins `vprop-types` and
+  `vreact-fast-compare` itself. No helper overrides are needed.
+- [vky](https://github.com/VentiMath/vpm/releases/tag/vky-2.2.0) exports two
+  interfaces. Use `vky/legacy` for the existing clients, types, HTTP errors,
+  mocks and dynamic imports. The root entry changes the prefix option,
+  hook arguments and handling of response bodies on errors.
+- [vreact-swipeable](https://github.com/VentiMath/vpm/releases/tag/vreact-swipeable-7.0.2)
+  exports `useSwipeable` and the `SwipeableHandlers` type. Keep one hook per
+  panel and change the module mock with the imports.
+
+The [verification record](../scripts/release-verification/2026-12-31-charts-http-swipe.json)
+includes hashes, the application revision and the scope of the browser checks.
+
 ## Highlighting and scheduling
 
 [Install vprismjs](https://github.com/VentiMath/vpm/releases/tag/vprismjs-1.30.0)
