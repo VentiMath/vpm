@@ -1,7 +1,7 @@
 # Release readiness
 
 As of December 31, 2026 the workspace has **556 package folders**. GitHub has
-**47 release families** with 95 published revisions and archives for **211 distinct
+**47 release families** with 96 published revisions and archives for **211 distinct
 package folders**. The other 345 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
@@ -285,7 +285,7 @@ entries blurred those boundaries.
 | `vwebxr-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vwebxr-types) | Three.js 0.184.1 renderer, controller and session types in the immersive frontend. |
 | `vbun-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vbun-types) | Frontend test suites on Bun 1.5.0 with the bun:test module and DOM matcher augmentation. |
 | `vthree-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vthree-types) | Three.js r184 scenes, meshes, materials, cameras, picking and example helpers. |
-| `vjsdom` | [Published](INSTALLATION.md#test-windows). [Test windows](../scripts/testing-library-conformance#test-windows) | Isolated test windows, controlled forms, article checks, print previews and trusted scripts. Consumer CI timing is pending. |
+| `vjsdom` | [Published](INSTALLATION.md#test-windows). [Test windows](../scripts/testing-library-conformance#test-windows) | Isolated test windows, controlled forms, article checks, print previews and trusted scripts. Revision 2 adds window-scoped CSS.escape and inherited writing modes. |
 | `vparse5` | [Published with vjsdom](INSTALLATION.md#test-windows). [Caller checks](../scripts/testing-library-conformance/parse5-contract.cjs) | HTML documents, fragments and serialization for the [window tree adapter](../packages/vparse5). |
 | `vws` | Unpublished. [Caller checks](../scripts/testing-library-conformance/ws-contract.cjs) | WebSocket client connections for jsdom test windows. See the [scope](../packages/vws). |
 | `ventities` | [Published with vjsdom](INSTALLATION.md#test-windows). [Character references and parse5](../scripts/testing-library-conformance#character-references) | Character references in documents, attributes and serialized markup. |
@@ -299,7 +299,7 @@ entries blurred those boundaries.
 | `vcsstools-css-syntax-patches-for-csstree` | [Published with vjsdom](INSTALLATION.md#test-windows). [CSS syntax patches](../scripts/testing-library-conformance#css-syntax-patches) | Syntax patches for the declaration grammar in CSS Tree 3.2.1. |
 | `vmdn-data` | [Published with vjsdom](INSTALLATION.md#test-windows). [CSS grammar data](../scripts/testing-library-conformance#css-grammar-data) | Declaration grammar data used by CSS Tree. Other subpaths are outside scope. |
 | `vcss-tree` | [Published with vjsdom](INSTALLATION.md#test-windows). [CSS parsing and matching](../scripts/testing-library-conformance#css-parsing-and-matching) | Selector and declaration parsing for the test window. |
-| `vcssstyle` | [Published with vjsdom](INSTALLATION.md#test-windows). [CSS declarations](../scripts/testing-library-conformance#css-declarations) | Inline styles and declaration lookup with vcss-tree. |
+| `vcssstyle` | [Published with vjsdom](INSTALLATION.md#test-windows). [CSS declarations](../scripts/testing-library-conformance#css-declarations) | Inline styles, writing-mode and declaration lookup with vcss-tree. |
 | `vacemir-cssom` | [Published with vjsdom](INSTALLATION.md#test-windows). [Stylesheet rules](../scripts/testing-library-conformance#stylesheet-rules) | Stylesheet rules, including dynamically inserted styles. |
 | `vasamuzakjp-nwsapi` | [Published with vjsdom](INSTALLATION.md#test-windows). [DOM selector matching](../scripts/testing-library-conformance#dom-selector-matching) | Selector matching for the DOM query engine. |
 | `vbidi-js` | [Published with vjsdom](INSTALLATION.md#test-windows). [Paragraph direction](../scripts/testing-library-conformance#paragraph-direction) | Paragraph direction for selectors. Visual text layout is outside scope. |

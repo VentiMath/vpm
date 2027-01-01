@@ -1,0 +1,121 @@
+{
+  "checkedOn": "2026-12-31",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.5.0",
+    "TypeScript 7"
+  ],
+  "appCommit": "d4a643feedba917989e928e4d1aadfdae5b7026a",
+  "verification": [
+    "All 22 public assets matched local bytes and GitHub digests. npm and Bun installed the 19 archives from the single vjsdom pin, then restored from the original locks after removing node_modules. Both graphs resolved internal URLs without overrides.",
+    "On Node and Bun, 11 window tests and seven CSS declaration tests passed, alongside the comparison suites. Installed window checks include per-window CSS.escape, inherited writing modes, print previews, forms, the trusted outside-only script path and strict types.",
+    "Typecheck passed in an isolated application checkout. Exposing window.CSS in both test preloads removed 13 failures. Across 80 affected files, 773 of 775 tests passed. The other two were sensitive to the current year.",
+    "With a fixed date for the calendar fixture the initial wider run passed 563 of 580 files. Ten more passed on rerun with Git metadata and local loopback access. The ten remaining failures across seven files reproduced with both the original release and jsdom 27.4.0."
+  ],
+  "releases": [
+    {
+      "tag": "vjsdom-31.3.0-r2",
+      "sourceCommit": "8fe27472bb7e840036a9955dc97f4ad63fdb34f3",
+      "package": "vjsdom",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/vjsdom-31.3.0.tgz",
+      "archiveSha256": "36cf17ba0b65d729c972d6863aa6b08b78b04bad4c44283e490998226dbb0562",
+      "archives": 19,
+      "assets": 22,
+      "checksumsSha256": "55a69b3408a9e082f2d47070af05a8d30dfdf988bf6539c9ca8e7ef5b33ce5d7",
+      "helpers": [
+        {
+          "package": "vacemir-cssom",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/vacemir-cssom-0.10.1.tgz",
+          "archiveSha256": "3d598225ee7375b962f66186b53201e654460e2858893f782ca8f4762c7d307e"
+        },
+        {
+          "package": "vcss-escape",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/vcss-escape-1.5.1.tgz",
+          "archiveSha256": "31955ea5c516f2509e9deb407fb45666953fc57bc6762196db29fcae297602e1"
+        },
+        {
+          "package": "vcssstyle",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/vcssstyle-6.2.0.tgz",
+          "archiveSha256": "e5ee65b37d69ced87d01b1753e4771ffd56e6ced0a3c6eae470dff63b8b67cde"
+        },
+        {
+          "package": "vcss-tree",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/vcss-tree-3.2.1.tgz",
+          "archiveSha256": "6e008e1d1dddf61852ca5e05cce3836838656ab1cb1f255669478a370bb46762"
+        },
+        {
+          "package": "vcsstools-css-tokenizer",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/vcsstools-css-tokenizer-4.0.3.tgz",
+          "archiveSha256": "0de41f22184acc6b2af3aa2fd5dd28aae7068d53cc3854bdf2ed78b3b1ec5a84"
+        },
+        {
+          "package": "vmdn-data",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/vmdn-data-2.39.0.tgz",
+          "archiveSha256": "25b6d62e70e565733d1a042793e0a518ff00bdfc1a823323463bccde49e3f109"
+        },
+        {
+          "package": "vcsstools-css-syntax-patches-for-csstree",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/vcsstools-css-syntax-patches-for-csstree-1.1.17.tgz",
+          "archiveSha256": "5c17de53742430fd8eac945fb71846825930d5a762f5684d231023a6e16dc8ae"
+        },
+        {
+          "package": "vasamuzakjp-css-color",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/vasamuzakjp-css-color-8.1.0.tgz",
+          "archiveSha256": "07c4ad76180a4d03fed245ec82c4f0244b6619831ee434ce9aff4b1cbcd428aa"
+        },
+        {
+          "package": "vcsstools-css-parser-algorithms",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/vcsstools-css-parser-algorithms-4.0.3.tgz",
+          "archiveSha256": "1b60cee489ad7ff6d7633312252f09a05780b9dbafc74dbad3d707f7e27f667f"
+        },
+        {
+          "package": "vcsstools-css-calc",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/vcsstools-css-calc-3.4.4.tgz",
+          "archiveSha256": "f4c968f550768c2811f97ad37cbaade6c160172d8867545002e3518add974fcf"
+        },
+        {
+          "package": "vcsstools-color-helpers",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/vcsstools-color-helpers-6.1.3.tgz",
+          "archiveSha256": "0e8c8e70eb57e5d5a8014fecc8f62ce055a8e1743a94cbf060d83aab8235c9f1"
+        },
+        {
+          "package": "vcss-color-keywords",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/vcss-color-keywords-1.0.0.tgz",
+          "archiveSha256": "ee4933eb19e87b1cdf7570c6f9bbd12587468e4b193a24672f0e069a9bb5d480"
+        },
+        {
+          "package": "vcsstools-css-color-parser",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/vcsstools-css-color-parser-4.2.8.tgz",
+          "archiveSha256": "9e472618721131fb31e25c049172dd5b6dfb1026d2bebe74c0004d763c7f54a3"
+        },
+        {
+          "package": "vasamuzakjp-dom-selector",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/vasamuzakjp-dom-selector-10.0.10.tgz",
+          "archiveSha256": "8f58ec3857c025f8f563078f635bc3a39178111564b29e2ebab1bc78f7a7f1d3"
+        },
+        {
+          "package": "vasamuzakjp-nwsapi",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/vasamuzakjp-nwsapi-2.3.9.tgz",
+          "archiveSha256": "a091ca053329cb4a01471ee64df890266e6c3f87d43917fad89945575368f9d4"
+        },
+        {
+          "package": "vbidi-js",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/vbidi-js-1.1.0.tgz",
+          "archiveSha256": "248efab6dc408f972f92ad69aa7a33049412a9cd94f4086cb8487e1733c0946f"
+        },
+        {
+          "package": "vparse5",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/vparse5-8.1.1.tgz",
+          "archiveSha256": "1a5e404acf0cf30d248d40fa028b80603d4a7c49b4e9f383b500534e9993e014"
+        },
+        {
+          "package": "ventities",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/ventities-9.0.0.tgz",
+          "archiveSha256": "0fe8a3e17b141952923790107e8fa479c57a2d999a4cfa9b2ab0b3b7067121a9"
+        }
+      ],
+      "previousTag": "vjsdom-31.3.0"
+    }
+  ]
+}

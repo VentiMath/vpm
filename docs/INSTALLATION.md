@@ -139,28 +139,34 @@ migrations, project setup and dynamic themes.
 
 ## Test windows
 
-[Install vjsdom 31.3.0](https://github.com/VentiMath/vpm/releases/tag/vjsdom-31.3.0)
+[Install vjsdom 31.3.0 r2](https://github.com/VentiMath/vpm/releases/tag/vjsdom-31.3.0-r2)
 for isolated React tests, HTML checks and print previews. The
-[consumer manifest](https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0/consumer-package.json)
+[consumer manifest](https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/consumer-package.json)
 lists the single direct dependency. For test-only use, put it in `devDependencies`.
 
 ```json
 {
   "devDependencies": {
-    "vjsdom": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0/vjsdom-31.3.0.tgz"
+    "vjsdom": "https://github.com/VentiMath/vpm/releases/download/vjsdom-31.3.0-r2/vjsdom-31.3.0.tgz"
   }
 }
 ```
 
-Regenerate the lockfile. The 17 internal dependencies are pinned by URL and
+Regenerate the lockfile. The 18 internal dependencies are pinned by URL and
 need no overrides. Import `JSDOM` and `VirtualConsole` from `vjsdom`. Set up
 the window before loading React DOM. If your runner bundles the DOM, use
 `vjsdom` for its installation check, entry resolution and module mock. Keep
 the bundle where it can resolve its external packages.
 
+Each window supplies its own `CSS.escape`. If your test preload exposes
+browser globals individually, assign `globalThis.CSS = dom.window.CSS`
+alongside `window` and `document` for every new test window. The constructor
+leaves the host globals alone. The bundled vcssstyle 6.2.0 supports
+`writing-mode`, including inherited values used by scrollable regions.
+
 The [supported API](../packages/vjsdom) covers a subset of jsdom. Layout
 and resource loading are outside scope. Only use `runScripts: "outside-only"`
-with trusted inputs. The [release checks](../scripts/release-verification/2026-12-29-vjsdom.json)
+with trusted inputs. The [release checks](../scripts/release-verification/2026-12-31-vjsdom-r2.json)
 cover fresh and locked npm and Bun installations and both module entries.
 
 ## Vite and Babel
