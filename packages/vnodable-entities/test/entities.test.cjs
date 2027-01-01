@@ -104,3 +104,15 @@ test('option getters are read once and throwing post-checks keep limits charged'
  const flags={};Object.defineProperties(flags,{encodeXmlSafe:once('xml',true),encodeAllNamed:once('all',false)});assert.equal(new E(flags).encode('<'),'&lt;');assert.equal(reads.xml,1);assert.equal(reads.all,1);
  const d=new D({limit:{maxTotalExpansions:1,applyLimitsTo:'all'},postCheck:()=>{throw Error('rejected output');}});assert.throws(()=>d.decode('&lt;'),/rejected output/);assert.throws(()=>d.decode('&lt;'),/count limit/);d.reset();assert.throws(()=>d.decode('&lt;'),/rejected output/);
 });
+
+test('only explicit XML settings control hooks, counters and markup encoding',()=>{
+ const inherited=Object.create({numericAllowed:false,postCheck(){throw Error('inherited hook');}});
+ inherited.limit=Object.create({maxTotalExpansions:1,applyLimitsTo:'all'});
+ inherited.ncr=Object.create({onNCR:'throw'});
+ const decoder=new D(inherited);
+ assert.equal(decoder.decode('A&#x26;B&#65;'),'A&BA');
+ assert.equal(decoder.decode('&lt;ETag&gt;'),'<ETag>');
+ const options=Object.create({encodeXmlSafe:false,maxReplacements:1});
+ options.encodeAllNamed=false;
+ assert.equal(new E(options).encode('a&b<c'),'a&amp;b&lt;c');
+});

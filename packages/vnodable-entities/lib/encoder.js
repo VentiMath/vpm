@@ -1,5 +1,5 @@
 'use strict';
-const {record,limit,name:validateName}=require('./options.js');
+const {option,record,limit,name:validateName}=require('./options.js');
 const XML=new Array(64).fill(null);
 XML[34]='&quot;';XML[38]='&amp;';XML[39]='&apos;';XML[60]='&lt;';XML[62]='&gt;';
 const XML_RE=/[&<>"']/;
@@ -20,10 +20,10 @@ function build(map){
 class EntityEncoder {
  #xml; #named; #max; #count=0; #trie; #needs;
  constructor(options={}){
-  record(options,'Options');const xml=options.encodeXmlSafe,named=options.encodeAllNamed;
+  record(options,'Options');const xml=option(options,'encodeXmlSafe'),named=option(options,'encodeAllNamed');
   if(xml!==undefined&&typeof xml!=='boolean'||named!==undefined&&typeof named!=='boolean')throw new TypeError('Encoding flags must be boolean');
-  this.#xml=xml!==false;this.#named=named!==false;this.#max=limit(options.maxReplacements,'maxReplacements');
-  if(this.#named){const entities=options.namedEntities;if(entities==null)throw new TypeError('namedEntities is required when encodeAllNamed is true');const built=build(entities);this.#trie=built.root;this.#needs=this.#xml?built.xml:built.plain;}
+  this.#xml=xml!==false;this.#named=named!==false;this.#max=limit(option(options,'maxReplacements'),'maxReplacements');
+  if(this.#named){const entities=option(options,'namedEntities');if(entities==null)throw new TypeError('namedEntities is required when encodeAllNamed is true');const built=build(entities);this.#trie=built.root;this.#needs=this.#xml?built.xml:built.plain;}
   else{this.#trie=null;this.#needs=this.#xml?XML_RE:null;}
  }
  get encodeXmlSafe(){return this.#xml;} get encodeAllNamed(){return this.#named;} get maxReplacements(){return this.#max;} get replacementsCount(){return this.#count;}

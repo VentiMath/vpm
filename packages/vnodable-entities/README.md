@@ -2,7 +2,7 @@
 
 Single-pass XML/HTML entity decoding, configurable registration and expansion
 limits, and named/XML-safe encoding. The API baseline is **@nodable/entities
-3.1.0**, checked October 30, 2026. Zero runtime dependencies; CommonJS and ESM,
+3.1.0**, checked January 1, 2027. Zero runtime dependencies; CommonJS and ESM,
 tested on Node 24 and Bun.
 
 ```js
@@ -106,13 +106,13 @@ and encoding do not require the combined table.
 
 [Retained tests and callers](../../scripts/nodable-entities-conformance) include
 all 246 upstream cases, three explicit ASCII-encoding expectation changes,
-19 paired upstream/VPM discriminators and 17 focused tests. Independent checks
+19 paired upstream/VPM discriminators and 18 focused tests. Independent checks
 cover every Unicode code point in both XML versions and 10,000 generated encoder
-inputs. Real fast-xml-parser **5.11.2** source covers ordinary/DTD entities,
+inputs. The fast-xml-parser **5.11.2** fixture covers ordinary/DTD entities,
 attributes, limits, hooks and parser reuse. Storage **8.4.0** completes two mocked
 multipart uploads through that parser, including escaped object keys.
 
-[Benchmarks](bench/results/README.md) retain raw samples, controls, source hashes
+[Benchmarks](bench/isolated/README.md) retain raw samples, controls, source hashes
 and regressions. Browser bundle tests execute XML-only, full-table and encoder-only
 outputs and verify unused tables disappear. These checks do not migrate the
 application or establish an end-to-end application speedup.
@@ -122,3 +122,6 @@ The rules are grounded in [XML 1.0](https://www.w3.org/TR/xml/#NT-Char),
 [HTML named-reference table](https://html.spec.whatwg.org/multipage/named-characters.html).
 MIT attribution and source metadata are retained in [LICENSE](LICENSE) and
 [PROVENANCE.json](PROVENANCE.json).
+
+Only the supplied configuration's own settings can enable hooks, alter
+expansion budgets or select how the encoder handles markup.

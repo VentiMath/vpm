@@ -1,5 +1,5 @@
 'use strict';
-const {record,limit,hook,name:validateName}=require('./options.js');
+const {option,record,limit,hook,name:validateName}=require('./options.js');
 const XML=Object.freeze(Object.assign(Object.create(null),{amp:'&',apos:"'",gt:'>',lt:'<',quot:'"'}));
 const EMPTY=Object.freeze(Object.create(null));
 const LEVEL=Object.freeze(Object.assign(Object.create(null),{allow:0,leave:1,remove:2,throw:3}));
@@ -32,16 +32,16 @@ class EntityDecoder {
  #post; #externalHook; #inputHook; #remove; #leave;
  #numeric; #xml; #initialXml; #on; #null; #busy=false;
  constructor(options={}){
-  record(options,'Options');const rawLimit=options.limit,rawNCR=options.ncr,named=options.namedEntities;
+  record(options,'Options');const rawLimit=option(options,'limit'),rawNCR=option(options,'ncr'),named=option(options,'namedEntities');
   const limits=rawLimit===undefined?{}:record(rawLimit,'limit'),ncr=rawNCR===undefined?{}:record(rawNCR,'ncr');
-  this.#maxCount=limit(limits.maxTotalExpansions,'maxTotalExpansions');this.#maxLength=limit(limits.maxExpandedLength,'maxExpandedLength');this.#tiers=tiers(limits.applyLimitsTo);
-  this.#post=hook(options.postCheck,'postCheck');this.#externalHook=hook(options.onExternalEntity,'onExternalEntity');this.#inputHook=hook(options.onInputEntity,'onInputEntity');
-  const numeric=options.numericAllowed; // The XML caller forwards its htmlEntities map here.
+  this.#maxCount=limit(option(limits,'maxTotalExpansions'),'maxTotalExpansions');this.#maxLength=limit(option(limits,'maxExpandedLength'),'maxExpandedLength');this.#tiers=tiers(option(limits,'applyLimitsTo'));
+  this.#post=hook(option(options,'postCheck'),'postCheck');this.#externalHook=hook(option(options,'onExternalEntity'),'onExternalEntity');this.#inputHook=hook(option(options,'onInputEntity'),'onInputEntity');
+  const numeric=option(options,'numericAllowed'); // The XML caller forwards its htmlEntities map here.
   if(numeric!=null&&typeof numeric!=='boolean'&&(typeof numeric!=='object'||Array.isArray(numeric)))throw new TypeError('numericAllowed must be a boolean or an entity map');
   this.#numeric=numeric==null?true:!!numeric;
-  this.#xml=this.#initialXml=ncr.xmlVersion===1.1?1.1:1;
-  this.#on=action(ncr.onNCR,0,'onNCR');this.#null=Math.max(2,action(ncr.nullNCR,2,'nullNCR'));
-  this.#remove=tokenSet(options.remove,'remove');this.#leave=tokenSet(options.leave,'leave');
+  this.#xml=this.#initialXml=option(ncr,'xmlVersion')===1.1?1.1:1;
+  this.#on=action(option(ncr,'onNCR'),0,'onNCR');this.#null=Math.max(2,action(option(ncr,'nullNCR'),2,'nullNCR'));
+  this.#remove=tokenSet(option(options,'remove'),'remove');this.#leave=tokenSet(option(options,'leave'),'leave');
   this.#base=named==null?XML:flatten(named,null,'base',{__proto__:null,amp:'&',apos:"'",gt:'>',lt:'<',quot:'"'});
  }
  #available(){if(this.#busy)throw new Error('EntityDecoder cannot be reentered from a hook or entity getter');}
