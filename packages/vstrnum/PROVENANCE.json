@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-30",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "strnum",
     "version": "2.5.1",
@@ -24,11 +24,16 @@
   "verification": {
     "fixture": "scripts/numbers-conformance",
     "upstreamCases": 47,
-    "focusedTests": 8,
-    "caller": "fast-xml-parser 5.11.2: 12 differential and 2 intentional-difference cases; Storage 8.4.0: two multipart uploads; 70 instrumented numeric conversions",
+    "focusedTests": 10,
+    "caller": "fast-xml-parser 5.11.2 and 5.12.0: 12 differential and 2 intentional-difference cases; Storage 8.4.0: two multipart uploads; 70 instrumented numeric conversions",
     "runtimes": [
       "Node.js 24",
       "Bun"
     ]
-  }
+  },
+  "implementation": {
+    "kind": "independent",
+    "scope": "XML attributes and element values for Storage multipart uploads, including caller-supplied numeric options."
+  },
+  "runtimeCodeSource": "VPM numeric grammar, conversion and round-trip checks. The upstream archive is a comparison fixture."
 }

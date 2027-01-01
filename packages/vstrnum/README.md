@@ -2,7 +2,7 @@
 
 Convert numeric strings under explicit parsing options, preserving text when
 conversion is disabled or the input is not numeric. The compatibility baseline
-is **strnum 2.5.1**, checked October 30, 2026. One runtime dependency: `vanynum`.
+is **strnum 2.5.1**, checked January 1, 2027. One runtime dependency: `vanynum`.
 Tested on Node 24 and Bun; the implementation also uses only browser-compatible JavaScript.
 
 ```js
@@ -64,17 +64,16 @@ the upstream results. All 47 retained upstream test cases still pass.
 
 ## Evidence
 
-Eight focused tests cover the fixes, precision policy, malformed input, long
+Ten focused tests cover the fixes, precision policy, malformed input, long
 strings and identity preservation. The shared fixture retains 32 additional
-anynum cases. Actual fast-xml-parser 5.11.2 source performs 12 differential XML
+anynum cases. The 5.11.2 and 5.12.0 releases of fast-xml-parser each perform 12 differential XML
 cases and two intentional-difference cases. Storage 8.4.0 performs two complete
 multipart uploads through that parser, using string and Buffer XML responses.
 All checks run on Node 24 and Bun.
 
-See [paired benchmarks](bench/results/README.md) for raw results and controls,
+See [isolated benchmarks](bench/isolated/README.md) for raw results and controls,
 and the [conformance fixture](../../scripts/numbers-conformance) for caller scope.
-The process-isolated Node 24 / Bun reports retain the large parsing gains and
-identify cases whose process variation prevents a firm conclusion. See the
+Frozen global and sticky expressions can be reused without mutating their match offset. See the
 per-order values and controls before interpreting any individual percentage.
 The XML parser's distributed CommonJS bundle embeds strnum, so the fixture replaces
 only the strnum import in its unbundled source before supplying it to Storage.

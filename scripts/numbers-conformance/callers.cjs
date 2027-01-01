@@ -1,11 +1,14 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {createRequire}=require('node:module'),{pathToFileURL}=require('node:url'),{createHash}=require('node:crypto');
-const storagePackage=require.resolve('../retry-request-conformance/node_modules/@google-cloud/storage/package.json');
+const host=process.env.VPM_STORAGE_HOST;
+const storagePackage=host ? path.resolve(host,'node_modules/@google-cloud/storage/package.json') :
+  require.resolve('../retry-request-conformance/node_modules/@google-cloud/storage/package.json');
 const fixture=createRequire(storagePackage),xmlEntry=fixture.resolve('fast-xml-parser');
 module.exports=async function callers(upstream=false){
  assert.equal(require(storagePackage).version,'8.4.0');
- const xmlRoot=path.resolve(path.dirname(xmlEntry),'..');assert.equal(require(path.join(xmlRoot,'package.json')).version,'5.11.2');
+ const xmlRoot=path.resolve(path.dirname(xmlEntry),'..');const version = require(path.join(xmlRoot,'package.json')).version;
+ assert.equal(version,host ? '5.12.0' : '5.11.2');
  const directory=fs.mkdtempSync(path.join(os.tmpdir(),'vpm-xml-numbers-'));
  // The distributed CJS entry bundles strnum. Exercise the same release's unbundled
  // source, changing only its strnum import, then supply that parser to Storage.
@@ -54,7 +57,7 @@ module.exports=async function callers(upstream=false){
    assert.deepEqual(seen,['POST','PUT','POST']);
   }
   assert.equal(requests,6);assert.equal(counter.calls-parses,6);
-  console.log(`fast-xml-parser 5.11.2: ${comparisons} differential XML cases and 2 intentional-difference cases; Storage 8.4.0: 2 multipart uploads / 6 requests; ${counter.calls} instrumented strnum calls passed.`);
+  console.log(`fast-xml-parser ${version}: ${comparisons} differential XML cases and 2 intentional-difference cases; Storage 8.4.0: 2 multipart uploads / 6 requests; ${counter.calls} instrumented strnum calls passed.`);
  }finally{
   require.cache[xmlEntry].exports=oldXML;
   for(const file of Object.keys(require.cache))if(file.startsWith(prefix))delete require.cache[file];for(const [file,module]of saved)require.cache[file]=module;

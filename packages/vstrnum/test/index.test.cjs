@@ -42,3 +42,12 @@ test('long numeric and malformed input remains bounded and never produces NaN',(
  for(const text of ['0'.repeat(100000)+'x','0'.repeat(100000)+'.5','1.'+'0'.repeat(100000)+'1','1e'+'9'.repeat(100000)]){const result=number(text);assert.equal(Number.isNaN(result),false);}
 });
 test('retained upstream tests for both packages',async()=>{await require('../../../scripts/numbers-conformance/run.cjs')(false);});
+test('frozen global and sticky patterns keep object identifiers as text', () => {
+  for (const pattern of [/^00/g, /^00/y]) {
+    pattern.lastIndex = 2;
+    const options = Object.freeze({skipLike:Object.freeze(pattern)});
+    for (const input of ['0012','0013','0014']) assert.equal(number(input,options),input);
+    assert.equal(number('12',options),12);
+    assert.equal(pattern.lastIndex,2);
+  }
+});

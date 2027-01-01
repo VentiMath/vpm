@@ -28,7 +28,13 @@ function toNumber(original, options = defaults) {
   if (pattern !== undefined) {
     if (pattern === null || typeof pattern.test !== 'function') throw new TypeError('skipLike must provide test()');
     let skip;
-    if (pattern.global || pattern.sticky) {
+    if ((pattern.global || pattern.sticky) && pattern instanceof RegExp &&
+        Object.getOwnPropertyDescriptor(pattern, 'lastIndex')?.writable === false &&
+        pattern.test === RegExp.prototype.test && pattern.exec === RegExp.prototype.exec) {
+      // Keep a frozen or shared expression entirely caller-owned. At offset
+      // zero an ordinary global search is independent of lastIndex.
+      skip = new RegExp(pattern.source, pattern.flags).test(text);
+    } else if (pattern.global || pattern.sticky) {
       const previous = pattern.lastIndex;
       try { pattern.lastIndex = 0; skip = pattern.test(text); }
       finally { pattern.lastIndex = previous; }

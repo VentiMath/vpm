@@ -64,3 +64,11 @@ requires a caller option change and is not claimed as fixed by these helpers.
 Public declaration and packed-archive gates separately verify CommonJS, ESM and
 TypeScript consumers. Benchmarks live under each package and retain three fresh
 processes plus an identical-upstream control on each runtime.
+
+To repeat the multipart check against an installed Functions workspace
+using Storage 8.4.0 and fast-xml-parser 5.12.0, set `VPM_STORAGE_HOST` to
+the absolute path of its Functions directory and run
+`node scripts/numbers-conformance/callers.cjs` or the Bun equivalent.
+The default check continues to exercise 5.11.2. Both use an isolated copy
+of the ESM sources because the CommonJS distribution embeds its number
+parser. A lockfile override alone cannot replace embedded code.
