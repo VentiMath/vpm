@@ -288,6 +288,21 @@ checked seven account requests and five note requests using local test data.
 The [results](../scripts/release-verification/2026-12-31-keyboard-mobile-mocks.json)
 describe a trial. Main still used the original packages at that revision.
 
+### Combined trial with local candidates
+
+On the same revision, a second trial added the staged `vjwt-decode`,
+`vuuid/v4`, `vcrypto-js`, `vcapacitor-core` and `vcapacitor-app` entries.
+Both sides used the vjsdom r2 CSS preload. The same 393 focused tests
+passed in 50 files with coverage off. Type checking, a production build
+and the loopback worker comparison passed. With that preload the control
+had 777 root lock records and the combined trial had 746.
+
+Bun tried to fetch the unpublished nested Core URL. The local trial used
+the same Core archive via a local override and changed only the App
+dependency reference. The runtime bytes matched the staged manifest.
+Native Capacitor dependencies stayed installed. Physical iOS and Android
+checks are outstanding. The five additional candidates remain unpublished.
+
 ## Handwritten-page renderer release
 
 `resvg-2.6.2` is published from VPM `fff4905f`, with `vresvg` 2.6.2 and a pinned
