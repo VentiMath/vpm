@@ -139,3 +139,10 @@ node scripts/check-app-release.cjs "$OUT"
 # After publication
 node scripts/check-app-release.cjs "$OUT" --published
 ```
+
+The [installed detector check](../mobile-detect-conformance/installed.cjs)
+exercises the same scroll decision from npm and Bun installs of the release.
+It keeps the desktop-style iPad touch fallback and native shell override.
+To compare the decision in a separate checkout, run
+`node scripts/perfect-scrollbar-conformance/mobile-check.cjs bundled <checkout> <revision>`.
+The command reads the scroll gate from Git and uses local user-agent fixtures.

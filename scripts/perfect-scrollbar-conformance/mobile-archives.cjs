@@ -4,7 +4,6 @@ const os = require("node:os");
 const path = require("node:path");
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
-const { compile, clean } = require("../platform-types.cjs");
 const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "vmobile-install-"));
 const pkg = path.resolve(__dirname, "../../packages/vmobile-detect");
 function run(cwd, command, args, env = {}) {
@@ -62,45 +61,11 @@ try {
       fs.readFileSync(entry),
       fs.readFileSync(path.join(pkg, "index.js")),
     );
-    fs.writeFileSync(
-      path.join(dir, "client.mjs"),
-      `import Detector from 'vmobile-detect';
-import assert from 'node:assert/strict';
-import {createRequire} from 'node:module';
-assert.equal(Detector, createRequire(import.meta.url)('vmobile-detect'));
-assert.equal(new Detector('Mozilla/5.0 (X11; Linux x86_64)').mobile(),null);
-assert.ok(new Detector('Mozilla/5.0 (Linux; Android 10; K)').mobile());`,
+    require("../mobile-detect-conformance/installed.cjs")(
+      dir,
+      manager,
+      (cmd, args, cwd, env) => run(cwd, cmd, args, env),
     );
-    for (const runtime of ["node", "bun"]) {
-      run(dir, runtime, ["client.mjs"]);
-      run(dir, runtime, [path.join(__dirname, "mobile-check.cjs")], {
-        VPM_MOBILE_ENTRY: entry,
-      });
-    }
-    const file = path.join(dir, "consumer.mts");
-    fs.writeFileSync(
-      file,
-      `import MobileDetect from 'vmobile-detect';
-const detector = typeof window === 'undefined' ? null : new MobileDetect(window.navigator.userAgent);
-const result: string | null | undefined = detector?.mobile();
-const native: boolean = Boolean(result) || (typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0));
-// @ts-expect-error a device database is outside the API
-detector?.phone();`,
-    );
-    for (const bundler of [false, true])
-      clean(
-        compile({
-          compilerOptions: {
-            noEmit: true,
-            strict: true,
-            target: "ES2022",
-            types: [],
-            module: bundler ? "ESNext" : "NodeNext",
-            moduleResolution: bundler ? "Bundler" : "NodeNext",
-          },
-          files: [file],
-        }),
-      );
   }
   console.log(
     "vmobile-detect: clean and locked npm/Bun archives, ESM, CommonJS, TS7 and installed decision matrices passed.",
