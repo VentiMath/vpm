@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-30",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "async-retry",
     "version": "1.3.3",
@@ -28,5 +28,10 @@
       "Bun"
     ],
     "adaptations": "See scripts/retry-conformance/README.md for deterministic clocks, assertion/helper adapters, repaired vacuous loops and Storage caller limitations."
-  }
+  },
+  "implementation": {
+    "kind": "independent",
+    "scope": "Storage multipart retry policy, immediate success and explicit bail."
+  },
+  "runtimeCodeSource": "VPM implementation. The upstream package is an external comparison fixture. See the source and license records for test provenance."
 }

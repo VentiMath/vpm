@@ -75,3 +75,10 @@ savings do not imply a comparable improvement in network latency.
 
 MIT. Exact source, package integrity and changes are in
 [PROVENANCE.json](PROVENANCE.json); attribution is retained in [LICENSE](LICENSE).
+
+## Application checks
+
+The Cloud Storage multipart policy runs with two retries and a total budget. Benchmarks separate successful completion from stopping a rejected part. Neither timing includes network waits.
+
+[Isolated Node and Bun measurements](bench/isolated/README.md) include controls,
+process order and source hashes. These cases use local inputs.

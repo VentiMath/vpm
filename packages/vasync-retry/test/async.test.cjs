@@ -50,3 +50,21 @@ test('options and task validation reject through the promise API',async()=>{
 test('bailing task result is still observed when it rejects later',()=>clocked(async clock=>{
  const error=Error('terminal');const p=observe(retry(bail=>{bail(error);return new Promise((resolve,reject)=>setTimeout(()=>reject(Error('late')),2));},options));await clock.runAllAsync();assert.equal((await p).error,error);
 }));
+
+test('one failed multipart part does not cancel another using the same policy', () => clocked(async clock => {
+  const policy = Object.freeze({retries:2, factor:1, minTimeout:1, maxTimeout:1000, maxRetryTime:10000});
+  const denied = new Error('terminal');
+  const attempts = [[],[]];
+  const uploads = attempts.map((seen,index) => observe(retry(async (bail,n) => {
+    seen.push(n);
+    if (n === 1) throw new Error('transient');
+    if (index === 0) return bail(denied);
+    if (n === 2) throw new Error('transient');
+    return {etag:'uploaded'};
+  },policy)));
+  await clock.runAllAsync();
+  const [first,second] = await Promise.all(uploads);
+  assert.equal(first.error,denied);
+  assert.deepEqual(second.value,{etag:'uploaded'});
+  assert.deepEqual(attempts,[[1,2],[1,2,3]]);
+}));

@@ -2704,6 +2704,8 @@ processes. These are local conversion costs, not cloud or application throughput
 
 ## vretry and vasync-retry
 
+The Cloud Storage multipart policy runs with two retries and a total budget. Benchmarks separate successful completion from stopping a rejected part. Neither timing includes network waits. See the [vasync-retry measurements](packages/vasync-retry/bench/isolated/README.md).
+
 `vretry` targets **retry 0.13.1**. Reset cancels timers and clears errors, reserved
 error messages are counted correctly, retry budgets use a monotonic clock, zero
 budgets are honored, and long delays avoid native timer overflow. Validated own
