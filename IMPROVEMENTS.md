@@ -700,7 +700,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vanynum](packages/vanynum) | anynum 1.0.1 | All 770 Unicode 18 decimal digits, 160 omitted upstream; compact lookup pages, preserved text/sign policy and self-contained types. |
 | [vstrnum](packages/vstrnum) | strnum 2.5.1 | Consistent overflow/options, signed-zero and fractional-exponent fixes, repeatable regex exclusions, own-option reads and VPM Unicode normalization. |
 | [vhtml-entities](packages/vhtml-entities) | html-entities 2.6.0 | Complete named tables; safe scalar/reference parsing, prototype-free named lookups, correct numeric attribute handling and fast plain-text/special-character paths. |
-| [vretry](packages/vretry) | retry 0.13.1 | Zero dependencies; complete reset/timer cleanup, validated schedules, monotonic budgets, safe error accounting and guarded callbacks. |
+| [vretry](packages/vretry) | retry 0.13.1 | One active timer, complete reset, bounded custom arrays, monotonic scheduling budgets and safe error accounting and guarded callbacks. |
 | [vasync-retry](packages/vasync-retry) | async-retry 1.3.3 | VPM-only scheduler; immutable caller options, terminal bail, observed late failures and settled hook errors. |
 | [vyocto-queue](packages/vyocto-queue) | yocto-queue 1.2.2 | Zero dependencies; constant-time FIFO operations, current live iteration/draining semantics, direct private-state initialization and CommonJS/ESM entry points. |
 | [vp-limit](packages/vp-limit) | p-limit 7.3.3; 3.1.0 Storage caller coverage | VPM-only queue; avoids queue allocations for free slots, forwards wrapper arguments directly, preserves async context and current rejection safeguards. |

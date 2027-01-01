@@ -92,3 +92,49 @@ test('constructor and deprecated aliases remain callable',()=>{
  const op=new retry.RetryOperation([1],false);let calls=0;op.try(()=>calls++);op.reset();op.start(()=>calls++);assert.equal(calls,2);op.stop();
  assert.equal(require('vretry/lib/retry_operation'),retry.RetryOperation);
 });
+
+test('custom delay plans reject oversized and inherited schedules without touching getters', () => {
+  const large = new Array(100001);
+  Object.defineProperty(large, 0, {get() { throw Error('read before checking length'); }});
+  assert.throws(() => retry.operation(large), RangeError);
+  const inherited = new Array(1);
+  Object.setPrototypeOf(inherited, [7]);
+  assert.throws(() => retry.timeouts(inherited), TypeError);
+  const special = [1, 2];
+  Object.defineProperty(special, 'constructor', {get() { throw Error('unexpected species'); }});
+  assert.deepEqual(retry.timeouts(special), [1, 2]);
+});
+
+test('public constructor and attempt ignore inherited flags, budgets and callbacks', () => clocked(clock => {
+  const opts = Object.create({maxRetryTime:0, forever:true, unref:true});
+  const op = new retry.RetryOperation([2],opts);
+  const attempts = [];
+  op.attempt(n => {
+    attempts.push(n);
+    assert.equal(op.retry(Error('retry')), n === 1);
+  }, Object.create({cb:() => assert.fail('inherited timeout')}));
+  assert.equal(op._timer.hasRef(),true);
+  clock.tick(5);
+  assert.deepEqual(attempts,[1,2]);
+  assert.equal(clock.countTimers(),0);
+}));
+
+test('a fractional backoff cannot round past the scheduling budget', () => clocked(clock => {
+  const op = new retry.RetryOperation([0.5],{maxRetryTime:1});
+  op.attempt(() => assert.equal(op.retry(Error('storage')),false));
+  assert.equal(op.errors()[0].code,'ERR_RETRY_TIMEOUT');
+  assert.equal(clock.countTimers(),0);
+}));
+
+test('a cancelled attempt watchdog cannot replace a pending Storage retry', () => clocked(clock => {
+  const op = retry.operation([5]);
+  const calls = [];
+  op.attempt(n => {
+    calls.push(n);
+    if (n === 1) op.retry(Error('transfer interrupted'));
+    else op.stop();
+  }, {timeout:2,cb:() => assert.fail('cancelled watchdog')});
+  clock.runAll();
+  assert.deepEqual(calls,[1,2]);
+  assert.equal(clock.countTimers(),0);
+}));

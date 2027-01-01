@@ -1,128 +1,179 @@
 'use strict';
-const MAX_TIMER = 2147483647;
-const now = () => performance.now();
-function copyTimeouts(timeouts) {
-  if (!Array.isArray(timeouts)) throw new TypeError('timeouts must be an array');
-  const result = timeouts.slice();
-  for (const delay of result) if (typeof delay !== 'number' || !Number.isFinite(delay) || delay < 0 || delay > Number.MAX_SAFE_INTEGER) throw new RangeError('timeouts must contain finite, nonnegative, safely representable delays');
+
+const timerLimit = 2 ** 31 - 1;
+const scheduleLimit = 100000;
+function read(object, name, fallback) {
+  if (!Object.hasOwn(object, name)) return fallback;
+  const value = object[name];
+  return value === undefined ? fallback : value;
+}
+
+function delay(value) {
+  if (!Number.isFinite(value) || value < 0 || value > Number.MAX_SAFE_INTEGER) {
+    throw new RangeError('Expected a finite, nonnegative, safely representable delay');
+  }
+  return value;
+}
+
+function copyTimeouts(source) {
+  if (!Array.isArray(source)) throw new TypeError('Expected an array of delays');
+  const count = source.length;
+  if (count > scheduleLimit) throw new RangeError('At most 100000 retry delays');
+  // Ignore Array subclasses' constructors and reject holes rather than inheriting
+  // entries or ending a retry sequence unexpectedly.
+  const result = new Array(count);
+  for (let i = 0; i < count; i++) {
+    if (!Object.hasOwn(source, i)) throw new TypeError('Missing retry delay');
+    result[i] = delay(source[i]);
+  }
   return result;
 }
+
+// A request can be waiting for its caller OR waiting to start the next
+// attempt. One alarm owns both roles. Its identity also guards callbacks
+// already queued when a timeout is cancelled or the operation is reused.
 class RetryOperation {
-  constructor(timeouts, options = {}) {
-    if (typeof options === 'boolean') options = {forever:options};
-    if (options === null || typeof options !== 'object') throw new TypeError('options must be an object');
-    this._originalTimeouts = copyTimeouts(timeouts);
-    this._options = {forever:options.forever ?? false,unref:options.unref ?? false};
-    if (typeof this._options.forever !== 'boolean' || typeof this._options.unref !== 'boolean') throw new TypeError('forever and unref must be booleans');
-    this._maxRetryTime = options.maxRetryTime ?? Infinity;
-    if (typeof this._maxRetryTime !== 'number' || this._maxRetryTime < 0 || Number.isNaN(this._maxRetryTime)) throw new RangeError('maxRetryTime must be nonnegative');
-    this._errors = [];
-    this._generation = 0;
-    this._timer = this._timeout = null;
-    this.reset();
+  #phase = 'ready';
+  #alarm = null;
+  #number = 1;
+  #started;
+  #repeat;
+  #unref;
+  #budget;
+  _errors = [];
+  _fn = null;
+  _operationTimeout = null;
+  _operationTimeoutCb = null;
+
+  constructor(schedule, options = {}) {
+    if (typeof options === 'boolean') options = {forever: options};
+    if (!options || typeof options !== 'object') throw new TypeError('Invalid retry options');
+    this.#repeat = read(options, 'forever', false);
+    this.#unref = read(options, 'unref', false);
+    this.#budget = read(options, 'maxRetryTime', Infinity);
+    if (typeof this.#repeat !== 'boolean' || typeof this.#unref !== 'boolean') {
+      throw new TypeError('Expected boolean forever and unref');
+    }
+    if (typeof this.#budget !== 'number' || !(this.#budget >= 0)) {
+      throw new RangeError('Invalid maximum retry time');
+    }
+    this._originalTimeouts = copyTimeouts(schedule);
   }
-  _clearTimers() {
-    if (this._timer !== null) clearTimeout(this._timer);
-    if (this._timeout !== null) clearTimeout(this._timeout);
-    this._timer = this._timeout = null;
-    this._generation++;
+
+  get _timer() { return this.#phase === 'waiting' ? this.#alarm : null; }
+  get _timeout() { return this.#phase === 'running' ? this.#alarm : null; }
+
+  #cancel() {
+    if (this.#alarm !== null) clearTimeout(this.#alarm);
+    this.#alarm = null;
   }
-  reset() {
-    this._clearTimers();
-    this._attempts = 1;
-    this._index = 0;
-    this._errors.length = 0;
-    this._stopped = false;
-    this._fn = null;
-    this._operationStart = null;
-    this._operationTimeout = null;
-    this._operationTimeoutCb = null;
-  }
-  stop() { this._clearTimers(); this._stopped = true; }
-  _schedule(delay, slot, callback) {
-    const generation = this._generation;
-    const fire = () => {
-      if (this._stopped || generation !== this._generation) return;
-      this[slot] = null;
-      callback();
+  #arm(ms, fire) {
+    const start = performance.now();
+    const schedule = remaining => {
+      const chunk = Math.min(remaining, timerLimit);
+      const alarm = setTimeout(() => {
+        if (this.#alarm !== alarm) return;
+        this.#alarm = null;
+        if (remaining > timerLimit) {
+          const left = ms - (performance.now() - start);
+          if (left > 0) return schedule(left);
+        }
+        fire();
+      }, Math.ceil(chunk));
+      this.#alarm = alarm;
+      if (this.#unref) alarm.unref?.();
     };
-    if (delay <= MAX_TIMER) {
-      this[slot] = setTimeout(fire,delay);
-    } else {
-      const deadline = now() + delay;
-      const arm = () => {
-        if (this._stopped || generation !== this._generation) return;
-        const remaining = deadline - now();
-        if (remaining <= 0) { fire(); return; }
-        this[slot] = setTimeout(arm,Math.min(MAX_TIMER,Math.ceil(remaining)));
-        if (this._options.unref) this[slot].unref?.();
-      };
-      arm();
-    }
-    if (this._options.unref) this[slot]?.unref?.();
+    schedule(ms);
   }
-  _watchAttempt(first) {
-    if (this._operationTimeoutCb) this._schedule(this._operationTimeout, '_timeout', () => first ? this._operationTimeoutCb() : this._operationTimeoutCb(this._attempts));
-  }
-  attempt(fn, timeoutOptions) {
-    if (typeof fn !== 'function') throw new TypeError('attempt must be a function');
-    if (this._stopped) return;
-    let delay = null, callback = null;
-    if (timeoutOptions != null) {
-      delay = timeoutOptions.timeout ?? 0;
-      if (typeof delay !== 'number' || !Number.isFinite(delay) || delay < 0 || delay > Number.MAX_SAFE_INTEGER) throw new RangeError('attempt timeout must be a finite nonnegative delay');
-      callback = timeoutOptions.cb ?? null;
-      if (callback !== null && typeof callback !== 'function') throw new TypeError('timeout callback must be a function');
+
+  #invoke() {
+    this.#phase = 'running';
+    if (this._operationTimeoutCb) {
+      this.#arm(this._operationTimeout, () => {
+        if (this.#number === 1) this._operationTimeoutCb();
+        else this._operationTimeoutCb(this.#number);
+      });
     }
-    this._clearTimers();
+    try { this._fn(this.#number); }
+    catch (error) { this.stop(); throw error; }
+  }
+
+  attempt(fn, timeoutOptions = {}) {
+    if (typeof fn !== 'function') throw new TypeError('Expected an attempt function');
+    if (this.#phase === 'stopped') return;
+    const options = timeoutOptions ?? {};
+    const interval = delay(read(options, 'timeout', 0));
+    const notice = read(options, 'cb', null);
+    if (notice !== null && typeof notice !== 'function') throw new TypeError('Invalid timeout callback');
+    this.#cancel();
     this._fn = fn;
-    this._operationStart = now();
-    this._operationTimeout = delay;
-    this._operationTimeoutCb = callback;
-    this._watchAttempt(true);
-    try { fn(this._attempts); } catch (error) { this.stop(); throw error; }
+    this._operationTimeout = interval;
+    this._operationTimeoutCb = notice;
+    this.#started = performance.now();
+    this.#invoke();
   }
+
   retry(error) {
-    if (this._stopped) return false;
+    if (this.#phase === 'stopped') return false;
     if (!error) { this.stop(); return false; }
-    if (this._timer !== null) return true;
-    if (typeof this._fn !== 'function') throw new TypeError('call attempt before retry');
-    if (this._timeout !== null) { clearTimeout(this._timeout); this._timeout = null; }
-    if (this._options.forever) this._errors.length = 0;
+    if (this.#phase === 'waiting') return true;
+    if (this.#phase === 'ready') throw new TypeError('Call attempt before retry');
+    this.#cancel();
+    if (this.#repeat) this._errors.length = 0;
     this._errors.push(error);
-    const timeouts = this._originalTimeouts;
-    let delay = timeouts[this._index];
-    if (delay === undefined && this._options.forever) delay = timeouts[timeouts.length - 1] ?? 1;
-    if (delay === undefined) { this.stop(); return false; }
-    const remaining = this._maxRetryTime - (now() - this._operationStart);
-    if (remaining <= 0 || delay >= remaining) {
-      this._errors.unshift(Object.assign(new Error('RetryOperation timeout occurred'),{code:'ERR_RETRY_TIMEOUT'}));
-      this.stop(); return false;
+    const plan = this._originalTimeouts;
+    const wait = plan[this.#number - 1] ?? (this.#repeat ? plan.at(-1) ?? 1 : undefined);
+    if (wait === undefined) { this.stop(); return false; }
+    // Both runtimes clamp short timers to a tick. Do not accept work whose
+    // earliest scheduled tick is already outside the caller's budget.
+    const tick = Math.max(1, Math.ceil(wait));
+    if (tick >= this.#budget - (performance.now() - this.#started)) {
+      const failure = new Error('RetryOperation timeout occurred');
+      failure.code = 'ERR_RETRY_TIMEOUT';
+      this._errors.unshift(failure);
+      this.stop();
+      return false;
     }
-    this._index++;
-    this._schedule(delay, '_timer', () => {
-      this._attempts++;
-      this._watchAttempt(false);
-      try { this._fn(this._attempts); } catch (error) { this.stop(); throw error; }
+    this.#phase = 'waiting';
+    this.#arm(wait, () => {
+      this.#number++;
+      this.#invoke();
     });
     return true;
   }
+
+  stop() {
+    this.#cancel();
+    this.#phase = 'stopped';
+    this._fn = this._operationTimeoutCb = null;
+  }
+  reset() {
+    this.stop();
+    this._operationTimeout = null;
+    this.#phase = 'ready';
+    this._errors.length = 0;
+    this.#number = 1;
+  }
+  attempts() { return this.#number; }
   errors() { return this._errors; }
-  attempts() { return this._attempts; }
   mainError() {
     if (this._errors.length < 2) return this._errors[0] ?? null;
-    const counts = Object.create(null); let other, best = null, highest = 0;
-    for (const error of this._errors) {
-      const key = error?.message ?? error;
-      let count;
-      if (typeof key === 'string') count = counts[key] = (counts[key] || 0) + 1;
-      else { other ||= new Map(); count = (other.get(key) || 0) + 1; other.set(key,count); }
-      if (count >= highest) { best = error; highest = count; }
+    const histogram = new Map();
+    let winner, highest = 0;
+    for (const failure of this._errors) {
+      const reason = failure?.message ?? failure;
+      const count = (histogram.get(reason) ?? 0) + 1;
+      histogram.set(reason, count);
+      if (count >= highest) {
+        highest = count;
+        winner = failure;
+      }
     }
-    return best;
+    return winner;
   }
-  try(fn, timeoutOptions) { return this.attempt(fn,timeoutOptions); }
-  start(fn, timeoutOptions) { return this.attempt(fn,timeoutOptions); }
+  try(fn, options) { return this.attempt(fn, options); }
+  start(fn, options) { return this.attempt(fn, options); }
 }
+
 RetryOperation.copyTimeouts = copyTimeouts;
 module.exports = RetryOperation;

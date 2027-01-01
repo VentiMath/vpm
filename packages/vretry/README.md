@@ -1,7 +1,7 @@
 # vretry
 
-Retry schedules and callback operations targeting **retry 0.13.1**, the stable
-upstream release checked on October 30, 2026. Zero runtime dependencies;
+Retry schedules and callback operations targeting **retry 0.13.1**, verified on
+January 1, 2027. Zero runtime dependencies;
 CommonJS, native ES imports and bundled TypeScript declarations. Verified on
 Node.js 24 and Bun. [`vasync-retry`](../vasync-retry) uses this primitive for
 Google Cloud Storage's multipart retry paths.
@@ -41,7 +41,8 @@ idempotent or cancel its active network work.
 
 - `timeouts(options)` builds the sorted exponential schedule; `createTimeout(n,
   options)` calculates one delay using the upstream rounding, cap and optional
-  1–2× random multiplier. A supplied delay array is copied without reordering.
+  1–2× random multiplier. A supplied delay array is copied without reordering. It must contain at most
+  100,000 own entries, with no gaps.
 - Defaults: ten retries, factor 2, minimum 1000ms, unlimited maximum and total
   budget, `randomize: false`, `forever: false`, `unref: false`.
 - `retries` accepts an integer from 0 to 100,000, `null` for zero, or `Infinity`.
@@ -69,7 +70,10 @@ idempotent or cancel its active network work.
 - `RetryOperation` is a named export; the historical `lib/retry_operation` and
   `lib/retry` import paths, with or without `.js`, also work.
 
-The total retry budget is checked when scheduling. It does not interrupt an
+An operation uses a single timer for the active attempt or the next backoff.
+The scheduling budget accounts for the first full timer tick, including
+fractional delays. Inherited callbacks and scheduling options are ignored.
+The budget does not interrupt an
 active attempt or enforce a hard deadline while the event loop is blocked.
 Application cancellation must stop both the operation and its I/O. The API has no
 attempt-specific completion token, so direct callers must coordinate late
@@ -77,16 +81,15 @@ callbacks themselves; `wrap` provides that guard for callback methods.
 
 ## Evidence and performance
 
-Twenty focused tests cover schedules, validation, error accounting, cleanup,
+Twenty-four focused tests cover schedules, validation, error accounting, cleanup,
 clock changes, long timers, callback receivers and duplicate completions. All
 **26 retained upstream cases** pass against both implementations on both
 runtimes, with the fixture's documented adaptations. The Storage caller suite
 also drives this scheduler through `vasync-retry`.
 
-[Paired measurements](bench/results/README.md) retain raw samples, source hashes,
-three fresh processes and an identical-upstream control per runtime. Setup and
-error-accounting tradeoffs are reported alongside faster paths. These are local
-CPU measurements, not evidence of faster cloud requests.
+[Isolated measurements](bench/isolated/README.md) cover schedule creation,
+reuse, callback dispatch and error counting in separate processes on Node and
+Bun. The older [same-process runs](bench/results) predate this scheduler.
 
 MIT. [PROVENANCE.json](PROVENANCE.json) records the exact upstream commit,
 package integrity, changes and source manifest; [LICENSE](LICENSE) preserves

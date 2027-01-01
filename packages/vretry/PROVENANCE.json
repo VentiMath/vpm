@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-30",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "retry",
     "version": "0.13.1",
@@ -17,16 +17,22 @@
     "Reset and stop cancel all timers; guarded callback attempts and duplicate scheduling.",
     "Prototype-free error-message counts with latest-tie selection.",
     "Preflighted own-data method wrapping and immutable option snapshots.",
-    "CommonJS/ESM exports and bundled TypeScript declarations."
+    "CommonJS/ESM exports and bundled TypeScript declarations.",
+    "Single active alarm with handle identity checks. Bounded dense custom plans. Ignore inherited timeout handlers and test fractional backoff against a whole timer tick."
   ],
   "verification": {
     "fixture": "scripts/retry-conformance",
-    "focusedTests": 20,
+    "focusedTests": 24,
     "upstreamCases": 26,
     "runtimes": [
       "Node.js 24",
       "Bun"
     ],
     "adaptations": "See scripts/retry-conformance/README.md for deterministic clocks, assertion/helper adapters, repaired vacuous loops and Storage caller limitations."
-  }
+  },
+  "implementation": {
+    "kind": "independent",
+    "scope": "Retry schedules, callback wrapping and operation lifecycle for asynchronous multipart Storage requests."
+  },
+  "runtimeCodeSource": "VPM scheduler, wrappers and public entry points. Upstream sources are conformance fixtures. MIT notice retained."
 }

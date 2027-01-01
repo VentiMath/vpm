@@ -12,4 +12,4 @@ const cases=[
  {name:'wrap one callback method',make:lib=>{let i=0;return()=>{const obj={read(cb){cb(null,i++);}};lib.wrap(obj,configs[i&15]);return obj.read;};},validate:x=>assert.equal(typeof x,'function')},
  {name:'wrapped successful call',make:lib=>{let i=0,output;const obj={read(value,cb){cb(null,value);}};lib.wrap(obj,configs[0]);const done=(e,v)=>{if(e)throw e;output=v;};return()=>{obj.read(i++&255,done);return output;};},validate:x=>assert.ok(Number.isInteger(x)&&x>=0&&x<256)},
 ];
-require('../../../scripts/bench-paired.cjs').run({root:path.resolve(__dirname,'..'),upstream,vpm,cases,files:['index.js','retry-operation.js','bench/compare.cjs','../../scripts/retry-conformance/upstream/retry/SHA256.json']}).catch(e=>{console.error(e);process.exitCode=1;});
+require('../../../scripts/bench-paired.cjs').run({root:path.resolve(__dirname,'..'),upstream,vpm,cases,files:['package.json','PROVENANCE.json','index.js','retry-operation.js','bench/compare.cjs','../../scripts/retry-conformance/upstream/retry/SHA256.json']}).catch(e=>{console.error(e);process.exitCode=1;});

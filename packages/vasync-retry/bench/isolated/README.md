@@ -23,25 +23,25 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2027-01-01T12:00:18.348Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T12:32:34.417Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Multipart completion | 511 | 479 | -5.5% | -13.4% | -5.5% | 1.2% | unestablished at this precision |
-| Stop a rejected part | 1121 | 886 | -20.8% | -22.1% | -19.5% | 2.9% | lower time in every pair, beyond control spread |
+| Multipart completion | 510 | 513 | 0.5% | 1.9% | -1.2% | 2.9% | unestablished at this precision |
+| Stop a rejected part | 1055 | 907 | -13.2% | -13.2% | -13.6% | 10.2% | unestablished at this precision |
 
 ## Bun 1.5.0
 
-Recorded 2027-01-01T12:00:26.353Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T12:32:42.292Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Multipart completion | 330 | 265 | -20.3% | -18.3% | -25.2% | 50.5% | unestablished at this precision |
-| Stop a rejected part | 384 | 336 | -12.7% | -10.1% | -12.7% | 7.1% | unestablished at this precision |
+| Multipart completion | 308 | 280 | -7.8% | -0.2% | -13.9% | 49.8% | unestablished at this precision |
+| Stop a rejected part | 381 | 330 | -13.6% | -16.7% | -9.5% | 4.4% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

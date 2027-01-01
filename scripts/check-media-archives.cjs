@@ -295,7 +295,7 @@ try {
       assert.deepEqual(entries.sort(),['LICENSE','README.md','PROVENANCE.json','index.js','index.d.ts','package.json','lib/data.js'].sort());
     }
     if (name === 'vretry' || name === 'vasync-retry') {
-      assert.deepEqual(metadata.dependencies, name === 'vretry' ? undefined : {vretry:'0.1.0'});
+      assert.deepEqual(metadata.dependencies, name === 'vretry' ? undefined : {vretry:'0.13.1'});
       const entries=run('tar',['-tzf',packed]).trim().split('\n').filter(f=>!f.endsWith('/')).map(f=>f.replace(/^package\//,''));
       assert.deepEqual(entries.sort(),['LICENSE','README.md','PROVENANCE.json','index.js','index.d.ts','package.json',...(name === 'vretry' ? ['retry-operation.js','retry-operation.d.ts'] : [])].sort());
     }
