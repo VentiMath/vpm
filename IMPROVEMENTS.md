@@ -3083,6 +3083,10 @@ all samples, process variation and identical-upstream controls.
 
 ## vjson-bigint
 
+Google metadata 9.2.3 preserves a 19-digit numeric project ID through its
+normal response parser. A plain-text zone response still returns a string.
+Both cases use local fixtures with the normal metadata response headers. See the [vjson-bigint measurements](packages/vjson-bigint/bench/isolated/README.md).
+
 The exact-number JSON codec removes `bignumber.js`. Immutable `ExactNumber`
 values preserve decimal spelling and string conversion; native bigint mode
 continues to serve CloudEvents. Arithmetic methods are intentionally absent.

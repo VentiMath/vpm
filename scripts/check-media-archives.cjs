@@ -111,7 +111,7 @@ try {
       assert.doesNotMatch(run('tar', ['-tzf', packed]), /\/(?:test|bench|node_modules)\//);
     }
     if (name === 'vgcp-metadata') {
-      assert.deepEqual(metadata.dependencies, {vgaxios:'0.1.0','vgoogle-logging-utils':require('../packages/vgoogle-logging-utils/package.json').version,'vjson-bigint':'0.1.0'});
+      assert.deepEqual(metadata.dependencies, {vgaxios:'0.1.0','vgoogle-logging-utils':require('../packages/vgoogle-logging-utils/package.json').version,'vjson-bigint':require('../packages/vjson-bigint/package.json').version});
       assert.doesNotMatch(run('tar', ['-tzf', packed]), /\/(?:test|bench|node_modules)\//);
     }
     if (name === 'vgtoken') {

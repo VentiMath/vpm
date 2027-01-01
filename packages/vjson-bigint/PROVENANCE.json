@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-29",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "json-bigint",
     "version": "1.0.0",
@@ -18,5 +18,10 @@
     "Check dangerous property names exactly and preserve null-prototype maps.",
     "Keep serialization state local; quote replacement strings and detect cycles.",
     "Support replacer arrays, boxed primitives, surrogate escaping and native bigint values."
-  ]
+  ],
+  "implementation": {
+    "kind": "independent",
+    "scope": "Lossless GCP metadata JSON parsing and native bigint event payloads"
+  },
+  "runtimeCodeSource": "VPM implementation. The upstream package is an external comparison fixture. See the source and license records for test provenance."
 }

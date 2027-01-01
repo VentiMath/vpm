@@ -70,3 +70,12 @@ Bun and checked with CJS, ESM and TypeScript consumers.
 
 See [benchmark evidence](bench/results/README.md),
 [provenance](PROVENANCE.json), and [central improvements](../../IMPROVEMENTS.md).
+
+## Application checks
+
+Google metadata 9.2.3 preserves a 19-digit numeric project ID through its
+normal response parser. A plain-text zone response still returns a string.
+Both cases use local fixtures with the normal metadata response headers.
+
+[Isolated Node and Bun measurements](bench/isolated/README.md) include controls,
+process order and source hashes. These cases use local inputs.
