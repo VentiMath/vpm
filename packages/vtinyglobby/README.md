@@ -1,7 +1,7 @@
 # vtinyglobby
 
-Synchronous and asynchronous file discovery for Vite 6.4.1. The package
-targets tinyglobby 0.2.17 and includes comparisons with 0.2.15.
+Synchronous and asynchronous file discovery for Vite 8.4.6, targeting
+tinyglobby 0.2.17.
 
 ```js
 import { glob, globSync, escapePath } from "vtinyglobby"
@@ -22,7 +22,6 @@ helpers include escapePath, convertPathToPattern and isDynamicPattern.
 The Vite comparisons cover absolute patterns, negative selectors, ignored
 directories, dot entries, braces, case selection, directory expansion,
 depth and symbolic links. Literal parenthesized routes follow 0.2.17.
-The 0.2.15 control misses files under an escaped route group.
 
 The supported scope is Vite's POSIX build paths. Windows drives, debug
 logging and every combination of optional glob extensions are outside the

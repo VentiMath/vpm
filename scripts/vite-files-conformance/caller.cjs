@@ -122,6 +122,34 @@ const patterns = [
   ["src/**/*.test.tsx", { globstar: false }],
   ["**/*.md", { absolute: true, dot: true }],
 ];
+async function scanHtml(vite, config, cwd) {
+  const selected = [];
+  const server = await vite.createServer({
+    ...config,
+    server: { middlewareMode: true, watch: null, hmr: false },
+    optimizeDeps: {
+      force: true,
+      rolldownOptions: {
+        plugins: [{
+          name: "record-html-entries",
+          options(options) {
+            for (const input of Object.values(options.input)) {
+              const file = typeof input === "string" ? input : input.import;
+              selected.push(path.relative(cwd, file).replaceAll("\\", "/"));
+            }
+          },
+        }],
+      },
+    },
+  });
+  try {
+    await server.environments.client.depsOptimizer.scanProcessing;
+    assert.deepEqual(selected.sort(), ["index.html", "pages/help.html"]);
+    return selected;
+  } finally {
+    await server.close();
+  }
+}
 async function run(mode, root, files) {
   const request = stage(root, mode),
     cwd = path.join(root, "project");
@@ -176,7 +204,7 @@ async function run(mode, root, files) {
     logLevel: "silent",
     cacheDir: path.join(root, ".cache", mode),
   };
-  const resolved = await vite.resolveConfig(config, "serve");
+  const resolved = await vite.resolveConfig({ ...config }, "serve");
   const deny = resolved.fsDenyGlob;
   const blocked = [
     ".env",
@@ -219,6 +247,9 @@ async function run(mode, root, files) {
     assert.ok(data.default.includes("./src/components/score.tsx"));
     assert.ok(!data.default.includes("./src/components/score.test.tsx"));
     observations.push(data.default);
+    const beforeScan = mode === "glob" ? request("tinyglobby").stats.calls : 0;
+    observations.push(await scanHtml(vite, config, cwd));
+    if (mode === "glob") assert.ok(request("tinyglobby").stats.calls > beforeScan);
     const beforeDev = stats.match;
     const count = mode === "pair" ? request("fdir").count : 0;
     const globCount = mode === "glob" ? request("tinyglobby").stats.calls : 0;
@@ -262,7 +293,7 @@ async function run(mode, root, files) {
   return observations;
 }
 async function verify(mode) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "vpm-vite-"));
+  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "vpm-vite-")));
   try {
     const files = process.env.VPM_SOURCE_LIST
       ? fs.readFileSync(process.env.VPM_SOURCE_LIST, "utf8").trim().split("\n")
@@ -272,6 +303,14 @@ async function verify(mode) {
       path.join(root, "project/bundle.js"),
       'export default Object.keys(import.meta.glob(["./src/**/*.{ts,tsx}", "!**/*.test.*"], {eager:true, query:"?raw", import:"default"})).sort()',
     );
+    if (!process.env.VPM_SOURCE_LIST) {
+      for (const name of ["index.html", "pages/help.html", "coverage/skip.html",
+            "node_modules/skip.html", "dist/skip.html", "src/__tests__/skip.html"]) {
+        const file = path.join(root, "project", name);
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, '<script type="module">export default 1</script>');
+      }
+    }
     const baseline = await run("site", root, files),
       result = await run(mode, root, files);
     for (let i = 0; i < baseline.length; i++)

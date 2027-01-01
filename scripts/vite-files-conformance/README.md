@@ -73,6 +73,10 @@ checks the output of Rolldown separately. The app has no direct
 `import.meta.glob` calls. Replaying 2,678 source filenames gives 27
 observations on each runtime without publishing application sources.
 
+The development dependency scan records the HTML inputs that Vite passes
+to Rolldown. It selects the root and nested page and excludes build output,
+coverage, tests and node_modules.
+
 ```sh
 node scripts/vite-files-conformance/tinyglobby-contract.cjs
 bun scripts/vite-files-conformance/tinyglobby-contract.cjs

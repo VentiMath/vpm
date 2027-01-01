@@ -23,29 +23,29 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-24T03:51:29.222Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T08:20:31.990Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Vite HTML discovery | 787105 | 460171 | -39.4% | -44.1% | -26.9% | 8.3% | lower time in every pair, beyond control spread |
-| Eager TSX imports | 526314 | 554758 | 19.6% | 19.6% | 16.5% | 23.2% | unestablished at this precision |
-| CSS watch paths | 681125 | 609509 | -11.9% | -11.9% | 27% | 11.2% | unestablished at this precision |
-| Nested exports | 95564 | 56931 | -40.9% | -40.9% | -7.5% | 16.4% | unestablished at this precision |
+| Vite HTML discovery | 357213 | 344998 | -4% | -3.1% | -4% | 6.4% | unestablished at this precision |
+| Eager TSX imports | 320509 | 312958 | -1.4% | -1.9% | -1.4% | 7.9% | unestablished at this precision |
+| CSS watch paths | 446791 | 415049 | -2.6% | -2.6% | 0% | 10.1% | unestablished at this precision |
+| Nested exports | 44739 | 40575 | -9.9% | 57.8% | -9.9% | 13.5% | unestablished at this precision |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-24T03:51:47.702Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T08:20:48.586Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Vite HTML discovery | 482624 | 425151 | -5.6% | -15.5% | 15.1% | 14.3% | unestablished at this precision |
-| Eager TSX imports | 594479 | 400391 | -14.7% | -27.4% | -14.7% | 128.2% | unestablished at this precision |
-| CSS watch paths | 462903 | 602549 | 19.8% | -12.2% | 39% | 27% | unestablished at this precision |
-| Nested exports | 43726 | 42493 | -5.6% | -8.7% | -2.9% | 15.2% | unestablished at this precision |
+| Vite HTML discovery | 317879 | 327055 | 3.1% | 1.8% | 3.4% | 95% | unestablished at this precision |
+| Eager TSX imports | 279757 | 292080 | 2.7% | 0.1% | 7.1% | 6% | unestablished at this precision |
+| CSS watch paths | 409250 | 423463 | 5.9% | 1.2% | 7.3% | 13.9% | unestablished at this precision |
+| Nested exports | 34651 | 34453 | 0.8% | -1.2% | 0.8% | 9.2% | unestablished at this precision |
 
 ## Reproduce
 
