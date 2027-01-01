@@ -2762,6 +2762,9 @@ are retained with controls rather than claimed as wins.
 
 ## vpromisify and vprojectify
 
+Cloud Storage 8.4.0 returns file lists across two pages and signed read URLs
+for the default and V4 signers. The offline check also covers signing errors. See the [vpromisify measurements](packages/vpromisify/bench/isolated/README.md).
+
 Storage 8.4.0 preserves the user prefix, pagination token and escaped object
 name while substituting the billing project in a list request. See the [vprojectify measurements](packages/vprojectify/bench/isolated/README.md).
 
@@ -2779,11 +2782,15 @@ streams, byte views and class instances are opaque. Mutations are not
 transactional if a later field fails.
 
 All 32 upstream cases and 36 focused cases pass on Node 24 and Bun. Actual
-Storage **8.4.0** checks verify 36 callback/promise wrapper invocations and nine
+Storage **8.4.0** checks verify 40 callback/promise wrapper invocations and nine
 project substitutions across metadata, existence, error, query, JSON, URL and
-multipart paths. See [vpromisify measurements](packages/vpromisify/bench/results/README.md)
-and [vprojectify measurements](packages/vprojectify/bench/results/README.md) for
-paired timing results, controls and remaining tradeoffs. Node promise conversion
+multipart paths. The new measurements show that a user-prefix query
+costs an additional 17 ns on Node and 43 ns on Bun. Object traversal
+inspects own descriptors to avoid invoking application getters.
+
+Earlier [vpromisify measurements](packages/vpromisify/bench/results/README.md)
+and [vprojectify measurements](packages/vprojectify/bench/results/README.md) show
+paired timings, controls and remaining tradeoffs. Node promise conversion
 takes 19–22% less time, and nested project substitution 45–46% less; the latter
 improves 11–15% on Bun. Remaining costs include Node wrapper creation (+32%,
 about 7 ns), Bun class wrapping (+52%, about 1.7 microseconds per 20 methods),

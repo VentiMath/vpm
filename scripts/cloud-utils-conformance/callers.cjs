@@ -39,7 +39,37 @@ module.exports=async function checkCallers(promiseLib=require('../../packages/vp
   assert.equal(listing.uri, uri);
   assert.deepEqual(listing.qs, {prefix:'users/42/', pageToken:'a+b/==', userProject:'billing'});
   assert.equal(projectCalls,9);
-  console.log(`Storage 8.4.0: ${wrappedCalls} promise/callback wrapper calls, metadata/exists/errors and ${projectCalls} project substitutions through the actual request decorator passed.`);
+
+  const beforeListing = wrappedCalls;
+  const pages = [];
+  bucket.request = ({qs}, callback) => {
+    pages.push([qs.prefix, qs.pageToken]);
+    const body = qs.pageToken
+      ? {items:[{name:'users/42/second'}]}
+      : {items:[{name:'users/42/first'}], nextPageToken:'next'};
+    setImmediate(callback, null, body);
+  };
+  const [files] = await bucket.getFiles({prefix:'users/42/'});
+  assert.deepEqual(pages, [['users/42/', undefined], ['users/42/', 'next']]);
+  assert.deepEqual(files.map(f => f.name), ['users/42/first', 'users/42/second']);
+  assert(wrappedCalls > beforeListing);
+
+  // Keep the SDK's URL construction and promise adapters, stub only credentials.
+  const beforeLinks = wrappedCalls;
+  storage.authClient.getCredentials = async () => ({client_email:'fixture@example.invalid'});
+  storage.authClient.sign = async () => Buffer.from('fixture').toString('base64');
+  const link = {action:'read', expires:Date.now()+600000};
+  for (const opts of [link, {...link, version:'v4'}]) {
+    const [href] = await files[0].getSignedUrl(opts);
+    const parsed = new URL(href);
+    assert(parsed.pathname.endsWith('/users/42/first'));
+    assert(parsed.searchParams.has(opts.version ? 'X-Goog-Signature' : 'Signature'));
+  }
+  storage.authClient.sign = async () => { throw new Error('offline signer unavailable'); };
+  await assert.rejects(files[0].getSignedUrl(link), /offline signer unavailable/);
+  assert.equal(wrappedCalls, beforeLinks + 3);
+  assert.equal(wrappedCalls, 40);
+  console.log(`Storage 8.4.0: ${wrappedCalls} promise/callback wrapper calls, metadata, listing, signed links, errors and ${projectCalls} project substitutions through the actual request decorator passed.`);
  }finally{
   promiseLib.promisify=original;entries.forEach((entry,i)=>require.cache[entry].exports=previous[i]);
   for(const file of Object.keys(require.cache))if(file.startsWith(prefix))delete require.cache[file];for(const [file,module]of saved)require.cache[file]=module;

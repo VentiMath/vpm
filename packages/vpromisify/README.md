@@ -43,3 +43,11 @@ and unrelated custom properties is not copied.
 All **27 upstream cases** run on both runtimes with original controls. The root
 suite adds **22 focused cases**. See [caller checks and test adaptations](../../scripts/cloud-utils-conformance/README.md),
 [provenance](PROVENANCE.json), and [paired performance evidence](bench/results/README.md).
+
+## Application checks
+
+Cloud Storage 8.4.0 returns file lists across two pages and signed read URLs
+for the default and V4 signers. The offline check also covers signing errors.
+
+[Isolated Node and Bun measurements](bench/isolated/README.md) include controls,
+process order and source hashes. These cases use local inputs.

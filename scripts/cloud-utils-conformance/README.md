@@ -32,8 +32,8 @@ null-prototype records and recursive failure on cyclic records.
 
 Caller tests load the actual Storage **8.4.0** classes from the separately pinned
 retry-request fixture, with each selected library substituted before module
-initialization. They verify **36 wrapper invocations** across bucket/file
-metadata, existence and error paths in promise and callback modes. The transport
+initialization. They verify **40 wrapper invocations** across bucket/file
+metadata, existence, paged listing, signed links and error paths in promise and callback modes. The transport
 boundary returns asynchronous fixture responses; these tests do not contact
 Google. The actual SDK request decorator also performs **nine instrumented
 project substitutions**, covering query records, URLs, JSON, multipart data,
