@@ -15,7 +15,25 @@ build and all 210 test files in an isolated checkout with the published
 [Google HTTP](INSTALLATION.md#google-http) overrides. Together they reduced
 the Functions lockfile from 326 to 307 entries. A production-style npm install
 also passed CLI, module loading, XML, Storage and HTTP checks with synthetic data.
-This trial records readiness. Application adoption is tracked separately.
+Removing the unused Functions override for `@babel/code-frame` left all 307
+resolved records unchanged. The clean trial passed all 210 test files again.
+Application adoption is tracked separately.
+
+A second trial on the same commit added six local archives. These are
+unpublished candidates. The frozen install, build, typecheck and 210 test
+files passed again, with 307 lock entries. A fresh production-style npm install
+and a subsequent `npm ci --omit=dev` also passed the Storage, Firebase Admin
+and Firestore checks on Node 24. The packed XML trial covered parser 5.12.0
+with builder 1.3.1 on Bun and parser 5.12.2 with builder 1.3.4 on npm.
+
+- [XML helper tests](../scripts/xml-helpers-conformance/README.md) exercised
+  vxml-naming, vis-unsafe, vnodable-entities and vpath-expression-matcher
+  together in the ESM parser and builder. A CommonJS bundle embeds its own
+  helpers, so the override trial alone cannot demonstrate a runtime change there.
+- [Storage](../scripts/mime-conformance/README.md) used vmime for 13 upload and
+  13 compose cases. The JavaScript extension defaults change with mime 4.
+- [Firebase Admin and Firestore](../scripts/deep-equal-conformance/README.md)
+  exercised vfast-deep-equal for app reuse, snapshots, queries and transforms.
 
 ## Google HTTP trial
 

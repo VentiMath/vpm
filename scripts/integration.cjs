@@ -48,7 +48,7 @@ const targets = {
   '@nodable/entities': { pkg: 'vnodable-entities', versions: /^3\.1\.0$/, esm: true },
   'path-expression-matcher': { pkg: 'vpath-expression-matcher', versions: /^1\.6\.2$/, esm: true },
   'xml-naming': { pkg: 'vxml-naming', versions: /^0\.3\.0$/, esm: true },
-  'is-unsafe': { pkg: 'vis-unsafe', versions: /^2\.0\.2$/, esm: true },
+  'is-unsafe': { pkg: 'vis-unsafe', versions: /^2\.0\.[23]$/, esm: true },
   anynum: { pkg: 'vanynum', versions: /^1\.0\.1$/, esm: true },
   strnum: { pkg: 'vstrnum', versions: /^2\.5\.1$/, esm: true },
   'html-entities': { pkg: 'vhtml-entities', versions: /^2\.6\.0$/ },

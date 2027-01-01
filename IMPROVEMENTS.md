@@ -1967,31 +1967,34 @@ See the [package contract](packages/vfunctional-red-black-tree/README.md),
 
 ## vfast-deep-equal
 
-Targets **fast-deep-equal 3.1.3**, checked October 30, 2026. No runtime dependencies.
+Targets **fast-deep-equal 3.1.3**, checked January 1, 2027. No runtime dependencies.
 All entry points support Map/Set, typed arrays and binary buffers; React variants
 retain the owner-cycle skip. Buffer comparisons preserve bytes lost by UTF-8
 conversion, DataView comparisons terminate and respect offsets, null-prototype
 records work, non-callable conversion fields compare as data, and arrays require
-an array on both sides. Promise and weak collections require identity. Ordinary
+an array on both sides. Both operands must supply the same conversion hook
+kind. Firebase Admin 14.5.0 reuses a named app for equivalent options and
+rejects a changed role in nested options. Promise and weak collections require identity. Ordinary
 cyclic graphs and unlisted exotic objects remain outside the supported contract.
 
 **626 unchanged upstream tests** pass on Node 24 and Bun, including React rendering
-controls. Fifteen focused tests include 2,000 deterministic JSON-pair comparisons.
+controls. Seventeen focused tests include 2,000 deterministic JSON-pair comparisons.
 Actual Firestore 9.4.0 document/query/filter/array-transform/aggregate comparisons
 pass. Original controls reproduce two false positives for distinct binary values;
 VPM fixes both. These SDK tests are local equality checks, not deployed database
 measurements. All four module entry points have self-contained declarations and
 isolated archive checks.
 
-The process-isolated Node 24 / Bun measurements preserve the large Buffer
-improvement: 67% on Node and 88.8% on Bun. Node nested Map comparison costs
-18.4% more, while small records, Sets and two Firestore caller cases improve.
-Bun React and equal-query comparisons improve; its other cases are inconclusive. The report includes raw samples, balanced process order and separate
-identical-source controls. These are equality CPU measurements, not request latency.
+The isolated comparison covers Firestore equality operations, including filters,
+array transforms and aggregates. The two binary correctness regressions run
+separately so the timers compare implementations producing the same answers.
+Changed document comparisons took 59.5% less time on Node and 60.7% less on
+Bun. Equal documents cost 6.8% more on Node and 9.4% more on Bun. Aggregate
+query comparisons cost 16.9% and 23.7% more respectively.
 
 See the [package contract](packages/vfast-deep-equal/README.md),
 [conformance record](scripts/deep-equal-conformance/README.md) and
-[paired measurements](packages/vfast-deep-equal/bench/results/README.md).
+[paired measurements](packages/vfast-deep-equal/bench/isolated/README.md).
 
 ## vgoogle-gax
 
@@ -2432,7 +2435,7 @@ latency or attribute gains solely to this package.
 
 ## vmime
 
-The baseline is **mime 4.1.2**, checked October 30, 2026. Full/lite tables
+The baseline is **mime 4.1.2**, checked January 1, 2027. Full/lite tables
 preserve its 1,016 MIME types, 1,240 extension assignments and preference order.
 Lookup scans only the suffix. Custom definitions are atomic on conflicts and
 invalid entries; privately locked instances resist prototype-call mutation, and
@@ -2440,19 +2443,19 @@ inspection Maps and exported table arrays cannot change built-in mappings.
 Empty Content-Type misses return `null`. The package supports CJS/ESM, standalone
 types, a renamed CLI and a browser-target bundle, with zero runtime dependencies.
 
-All 15 retained upstream cases pass on both runtimes, alongside ten focused
-cases, exhaustive tables, 5,000 seeded paths and six checked behavior differences.
+All 15 retained upstream cases pass on both runtimes, within an eleven-test package suite
+covering exhaustive tables, 5,000 seeded paths and six checked behavior differences.
 Actual Storage 8.4.0 upload/compose callers pass with mime 3, mime 4 and VPM;
-explicit metadata, gzip bytes and inference are checked with mocked transport.
+13 upload and 13 compose cases include explicit PDF, PNG and JPEG metadata.
+A nested definition cannot change a pending extension conflict check.
 The current data adds 69 extensions, changes 11 assignments and removes two
 relative to mime 3; `.js`/`.mjs` become `text/javascript`. These are recorded
 migration differences, not failures to replace an older package family.
 
-[Measurements](packages/vmime/bench/results/README.md) show 69% less lookup
-time on Node and 53% less on Bun for the Storage-style object name. Full-table
-construction remains slower (about 0.54 vs 0.37 ms on Node, 0.59 vs 0.29 ms on
-Bun), as do two small Bun operations. A noisy Node constructor control is
-explicitly flagged; these are local CPU measurements, not application speedups. [API, scope and provenance](packages/vmime/README.md).
+[Measurements](packages/vmime/bench/isolated/README.md) separate Storage path
+lookups from the cost of constructing custom mappings. Storage name lookup
+took 71.4% less time on Node and 57.6% less on Bun. Full table construction
+took 24.3% more time on Node. [API, scope and provenance](packages/vmime/README.md).
 
 ## vfast-xml-parser
 
@@ -2522,7 +2525,7 @@ serialization measurements, not end-to-end upload speedups or deployed adoption.
 
 ## vnodable-entities
 
-The baseline is **@nodable/entities 3.1.0**, checked October 30, 2026. Both codecs
+The baseline is **@nodable/entities 3.1.0**, checked January 1, 2027. Both codecs
 and all 15 categorized tables remain available with zero runtime dependencies,
 CommonJS/ESM exports and self-contained declarations. The combined table retains
 932 names, including 23 nonstandard aliases; it is not a complete HTML5 table.
@@ -2550,19 +2553,20 @@ maps are never shared through the cache. Three upstream ASCII output expectation
 are explicitly adapted; the other retained expectations stay unchanged.
 
 The [fixture](scripts/nodable-entities-conformance) runs all 246 upstream cases,
-19 paired discriminators, 17 focused tests, every Unicode code point under both
+19 paired discriminators, 18 focused tests, every Unicode code point under both
 XML versions, and 10,000 independent encoder comparisons. Actual parser 5.11.2
 checks cover entities, attributes, DTD hooks, budgets and reuse. Storage 8.4.0
 completes two multipart uploads with six mocked requests and escaped-key decoding.
 Browser bundles execute successfully and discard unused entity tables.
-[Benchmarks](packages/vnodable-entities/bench/results/README.md) retain three fresh
-processes and identical-upstream controls on both runtimes, including regressions.
+[Benchmarks](packages/vnodable-entities/bench/isolated/README.md) include balanced
+process order, identical-source controls and regressions. Inherited settings
+cannot introduce callbacks or override entity expansion limits.
 No application dependencies are automatically migrated.
 
 ## vpath-expression-matcher
 
-The comparison baseline is **path-expression-matcher 1.6.2**, checked October 30,
-2026. The replacement has zero dependencies and supplies all four public
+The comparison baseline is **path-expression-matcher 1.6.2**, checked January 1,
+2027. The replacement has zero dependencies and supplies all four public
 constructors through CommonJS and ESM with self-contained declarations.
 
 Deep wildcards correctly match zero levels, preserve root anchoring and handle
@@ -2583,22 +2587,24 @@ API; this does not add general ancestor predicates or an XPath engine.
 The [retained fixture](scripts/path-matcher-conformance) runs all 131 upstream
 blocks, with eight documented assertion adaptations and 338 passing assertions.
 Unchanged upstream tests record six precise stale read-only inconsistencies.
-Fourteen package tests include 60,000 independent DP comparisons and a
+Fifteen package tests include 60,000 independent DP comparisons and a
 15,000-level path. Thirteen paired discriminators prove corrected behaviors.
 Actual parser 5.11.2/builder 1.3.1 imports exercise stop paths, callbacks, reuse,
 attributes and both builder modes. Storage 8.4.0 performs two multipart uploads
 with six mocked requests through the actual XML and upload code.
 
-[Benchmarks](packages/vpath-expression-matcher/bench/results/README.md) record
-three fresh processes and an identical-upstream control on each runtime, including
-all regressions. Snapshot validation/isolation costs are measured separately from
+[Benchmarks](packages/vpath-expression-matcher/bench/isolated/README.md) record
+four comparison pairs and two control pairs per runtime. Multipart path walks
+took 29.4% less time on Node and 28.3% less on Bun. Creating a matcher and view
+took longer on both. Batch insertion now reads each entry once and validates
+the entire input before indexing. Snapshot validation/isolation costs are measured separately from
 ordinary XML traversal. These checks do not imply a deployed application migration
 or an application-wide speedup.
 
 ## vxml-naming and vis-unsafe
 
-The baselines are xml-naming 0.3.0 and is-unsafe 2.0.2, current on October 30,
-2026. Both replacements have zero dependencies. `vxml-naming` follows the same
+The baselines are xml-naming 0.3.0 and is-unsafe 2.0.3, checked on January 1,
+2027. Both replacements have zero dependencies. `vxml-naming` follows the same
 name grammar for XML 1.0 Fifth Edition and XML 1.1 Second Edition, fixing omitted
 U+0487/supplementary characters and incorrectly admitted multiplication/division
 signs. It enforces normalized Nmtokens, provides consistent UTF-16 diagnostics,
@@ -2616,14 +2622,14 @@ per-context tree shaking is not preserved.
 
 The [fixture](scripts/xml-helpers-conformance) executes all 78 naming and 294
 unsafe-string upstream cases. Eight naming assertions are explicitly corrected
-to the XML specifications; the unmodified suite runs against upstream. Nine
-focused tests and one retained-suite gate are in the root count. Additional
-controls reproduce 14 upstream/VPM differences and check 20,000 seeded scanner
+to the XML specifications; the unmodified suite runs against upstream. The two package suites
+cover 13 cases on each runtime. Additional controls reproduce 14 upstream/VPM differences and check 20,000 seeded scanner
 comparisons. Naming tests cover every Unicode code point at a name start and
 continuation plus 20,000 repair/validation combinations.
 
-Actual parser 5.11.2 and builder 1.3.1 source runs six differential parser cases,
-a supplementary entity case and five builder cases. Storage 8.4.0 performs two
+Parser and builder combinations 5.11.2/1.3.1, 5.12.0/1.3.1 and 5.12.2/1.3.4
+passed six differential parser cases, a supplementary entity case and five
+builder cases. Storage 8.4.0 performs two
 multipart uploads with six mocked requests through these XML sources. Ordinary
 Storage responses construct validators but do not call name/entity checks;
 dedicated DTD and builder cases establish those paths. The pinned upstream parser's independent
@@ -2631,16 +2637,14 @@ dedicated DTD and builder cases establish those paths. The pinned upstream parse
 now replaces it with the VPM naming grammar. The builder validates names only
 when `sanitizeName` is configured.
 
-[Name benchmarks](packages/vxml-naming/bench/results/README.md) show faster
-invalid-start diagnostics and valid-name sanitization. BMP QName checks remain
-7.2% slower on Node and 12.7% on Bun; invalid-name repair is 9.9% / 38.9% slower.
-[Predicate benchmarks](packages/vis-unsafe/bench/results/README.md) show plain
-HTML/XML entity checks taking 73.5% / 67.2% less time and long plain text taking
-68.1% / 16.3% less time on Node / Bun. Early script matches remain 38.8% / 23.5%
-slower, and diagnostic pattern isolation adds cost: first-reason results take
-94 → 149 ns on Node and 35 → 123 ns on Bun. Full results include all-match,
-custom-regex and cache cases, paired processes, source hashes and identical
-upstream controls. These utility measurements do not establish application gains.
+The naming validator reads explicit configuration once. Markup rules check
+both raw and decoded character references, retaining the first matching rule
+and avoiding duplicate results. [Name benchmarks](packages/vxml-naming/bench/isolated/README.md)
+include the cost of repairing invalid names. In the
+[predicate benchmarks](packages/vis-unsafe/bench/isolated/README.md), XML
+numeric checks took 71.6% less time on Node and 59.2% less on Bun. An isolated
+first diagnostic cost 140 ns versus 88 ns on Node and 105 ns versus 34 ns
+on Bun. Ordinary Storage uploads skip that diagnostic path.
 
 ## vanynum and vstrnum
 
