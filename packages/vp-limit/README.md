@@ -56,5 +56,10 @@ p-limit 3.1.0 and current 7.3.3. This verifies those caller paths, not every old
 behavior or live cloud deployment.
 
 See the [conformance fixture](../../scripts/queue-limit-conformance/README.md) and
-[paired benchmarks](bench/results/README.md). MIT; source origins and attribution
+[isolated benchmarks](bench/isolated/README.md). MIT; source origins and attribution
 are retained in [PROVENANCE.json](PROVENANCE.json) and [LICENSE](LICENSE).
+
+Storage 8.4.0 still imports the CommonJS factory from p-limit 3.1.0.
+Use vp-limit 7.3.3 with its own queue. Only explicit concurrency and
+cancellation options affect transfer batches. The caller checks cover 125
+tasks, including failed deletes, ACL changes and bounded transfers.

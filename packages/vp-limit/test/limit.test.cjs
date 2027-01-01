@@ -92,3 +92,15 @@ test('thousands of queued immediate results do not recurse', async () => {
   const limit=pLimit(1), result=await limit.map(Array.from({length:10000},(_,i)=>i),v=>v+1);
   assert.equal(result.length,10000);assert.equal(result[9999],10000);assert.equal(limit.activeCount,0);
 });
+test('a Storage batch accepts only explicit controls and never coerces its limit', async () => {
+  const inherited = Object.create({concurrency:1});
+  assert.throws(() => pLimit(inherited), TypeError);
+  let read = 0;
+  const options = Object.create({get rejectOnClear() { read++; return true; }});
+  options.concurrency = 2;
+  const limit = pLimit(options);
+  assert.throws(() => { limit.concurrency = {valueOf() { read++; return 1; }}; }, TypeError);
+  assert.equal(read,0);
+  assert.equal(limit.concurrency,2);
+  assert.deepEqual(await limit.map(['part-a','part-b'],(part,i) => [part,i]),[['part-a',0],['part-b',1]]);
+});

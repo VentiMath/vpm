@@ -3,7 +3,7 @@ const Queue = require('vyocto-queue');
 const ready = Promise.resolve();
 
 function validateConcurrency(value) {
-  if (!(value > 0 && (Number.isInteger(value) || value === Infinity))) {
+  if (value !== Infinity && (!Number.isInteger(value) || value <= 0)) {
     throw new TypeError('Expected `concurrency` to be a number from 1 and up');
   }
 }
@@ -11,7 +11,12 @@ function validateConcurrency(value) {
 function pLimit(concurrency) {
   let rejectOnClear = false;
   if (concurrency !== null && typeof concurrency === 'object') {
-    ({ concurrency, rejectOnClear = false } = concurrency);
+    const options = concurrency;
+    concurrency = Object.hasOwn(options, 'concurrency') ? options.concurrency : undefined;
+    if (Object.hasOwn(options, 'rejectOnClear')) {
+      const policy = options.rejectOnClear;
+      if (policy !== undefined) rejectOnClear = policy;
+    }
   }
   validateConcurrency(concurrency);
   if (typeof rejectOnClear !== 'boolean') throw new TypeError('Expected `rejectOnClear` to be a boolean');
