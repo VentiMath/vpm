@@ -24,23 +24,8 @@ try {
   for (const [name, file] of [['agents', upstream ? 'agents' : 'lib/agents'], ['TeenyStatistics', upstream ? 'TeenyStatistics' : 'lib/statistics']]) fs.writeFileSync(path.join(temporary, 'compiled/src', name + '.js'), `module.exports=require(${JSON.stringify(path.join(base, file))});`);
   // Close pooled sockets as well as clearing the map, for both implementations.
   const setup = path.join(temporary, 'setup.cjs');
-  // Under Bun, Nock 14 defaults https.request(URL, options) to HTTP
-  // port 80. Restore the HTTPS endpoint on both overloads without changing
-  // the URL, headers, callback, or any explicitly supplied port.
-  const intercept = process.versions.bun ? `
-    require(${JSON.stringify(require.resolve('nock'))});
-    const https = require('node:https'), original = https.request;
-    https.request = function(input, ...args) {
-      if (input instanceof URL || typeof input === 'string') {
-        const url = new URL(input);
-        const options = args[0] && typeof args[0] === 'object' ? args.shift() : {};
-        args.unshift({...options, proto:'https', port:options.port ?? (url.port || 443)});
-      } else if (input && typeof input === 'object') {
-        input = {...input, proto:'https', port:input.port || 443};
-      }
-      return original.call(this, input, ...args);
-    };
-  ` : '';
+  const intercept = process.versions.bun ?
+    `require(${JSON.stringify(require.resolve('nock'))});require(${JSON.stringify(require.resolve('../bun-nock-https.cjs'))});` : '';
   fs.writeFileSync(setup, intercept + `const pool=require(${JSON.stringify(path.join(base, upstream ? 'agents' : 'lib/agents'))}).pool;const clear=pool.clear;pool.clear=function(){for(const a of this.values())a.destroy();return clear.call(this);};`);
   const result = spawnSync(process.execPath, [path.join(__dirname, 'node_modules/mocha/bin/mocha.js'), '--reporter', 'json', '--timeout', '5000', '--require', setup, ...['agents', 'TeenyStatistics', 'index'].map(name => path.join(temporary, 'compiled/test', name + '.js'))], {encoding: 'utf8', timeout: 60000, maxBuffer: 4 * 1024 * 1024});
   assert.ifError(result.error);

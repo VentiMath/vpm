@@ -40,6 +40,7 @@ try{
  for(const file of ['test.index.js','test.getch.js','test.retry.js']){const location=path.join(temporary,'compiled/test',file);let text=fs.readFileSync(location,'utf8');for(const [name,target]of Object.entries(replacements))text=text.replaceAll('require("'+name+'")','require('+JSON.stringify(target)+')').replaceAll("require('"+name+"')",'require('+JSON.stringify(target)+')');fs.writeFileSync(location,text);}
  const env={...process.env};for(const key of ['HTTP_PROXY','HTTPS_PROXY','ALL_PROXY','NO_PROXY','http_proxy','https_proxy','all_proxy','no_proxy'])delete env[key];
  const preload=path.join(temporary,'preload.cjs');
- fs.writeFileSync(preload, process.versions.bun ? "require("+JSON.stringify(require.resolve('nock14'))+");const https=require('node:https'),original=https.request;https.request=function(input,...args){if(input&&typeof input==='object'&&!(input instanceof URL))input={...input,proto:'https',port:input.port||443};return original.call(this,input,...args);};" : '');
+ fs.writeFileSync(preload, process.versions.bun ?
+   `require(${JSON.stringify(require.resolve('nock14'))});require(${JSON.stringify(require.resolve('../bun-nock-https.cjs'))});` : '');
  const output=run(process.execPath,[require.resolve('mocha/bin/mocha.js'),'--no-config','--no-package','--require',preload,'--timeout','10000','--reporter','dot','compiled/test/test.index.js','compiled/test/test.getch.js','compiled/test/test.retry.js'],{cwd:temporary,env});console.log(output);
 }finally{fs.rmSync(temporary,{recursive:true,force:true});}
