@@ -1,8 +1,8 @@
 # Release readiness
 
 As of December 31, 2026 the workspace has **556 package folders**. GitHub has
-**52 release families** with 101 published revisions and archives for **217 distinct
-package folders**. The other 339 folders have no published archive. Each family
+**55 release families** with 104 published revisions and archives for **222 distinct
+package folders**. The other 334 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -88,9 +88,9 @@ link handler. Both JavaScript packages are unpublished. Keep the native
 
 The [vjwt-decode trial](../scripts/jwt-decode-conformance/README.md#site-trial) verified the development mock sign-in and refresh handlers with a packed default import. The package is unpublished.
 
-The [vmobile-detect trial](../scripts/perfect-scrollbar-conformance/README.md#site-trial-with-vmobile-detect) verified the packaged default import in FuseScrollbars. Keep the touch and Capacitor checks. Both installer checks passed on the unpublished candidate.
+The [vmobile-detect trial](../scripts/perfect-scrollbar-conformance/README.md#site-trial-with-vmobile-detect) verified the packaged default import in FuseScrollbars. Keep the touch and Capacitor checks. [Published](INSTALLATION.md#keyboard-shortcuts-mobile-detection-and-development-mocks) with fresh and locked install checks.
 
-`vkeycode` passed the [Messenger panel checks](../scripts/keycode-conformance) in Chrome and a production application build. The staged package passed both installer checks and has no runtime dependencies.
+`vkeycode` passed the [Messenger panel checks](../scripts/keycode-conformance) in Chrome and a production application build. [Published](INSTALLATION.md#keyboard-shortcuts-mobile-detection-and-development-mocks) without runtime dependencies.
 
 The [vky site trial](../scripts/ky-conformance/README.md#site-trial) verified both API clients, including typed JSON and HTTP validation errors. Use `vky/legacy` in source and mocks.
 
@@ -348,12 +348,12 @@ entries blurred those boundaries.
 | `vinquirer-confirm` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance) | Worker directory confirmation for MSW setup. |
 | `vyargs-parser` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance#msw-commands) | MSW command arguments under yargs. |
 | `vmarked` | Unpublished. [Tested in Chrome](../scripts/markdown-conformance#application-trial) | No active reader. Prefer removing the unused component and both upstream dependencies. If retained, vmarked supplies its own types. |
-| `vmswjs-interceptors` | Unpublished. [Caller checks](../scripts/msw-conformance#request-matching) | Browser mock request matching and Fetch fallback. |
+| `vmswjs-interceptors` | [Published](INSTALLATION.md#keyboard-shortcuts-mobile-detection-and-development-mocks) with `vmsw`. [Caller checks](../scripts/msw-conformance#request-matching) | Browser mock request matching and Fetch fallback. |
 | `vxmldom` | Unpublished. [Caller checks](../scripts/plist-conformance#xml-reader) | Property list document reading. |
 | `vxmlbuilder` | Unpublished. [Caller checks](../scripts/plist-conformance#xml-writer) | Property list and Capacitor XML output. |
 | `vplist` | Unpublished. [Caller checks](../scripts/plist-conformance#apple-property-lists) | Apple XML settings and native device messages. |
 | `vsax` | Unpublished. [Caller checks](../scripts/sax-conformance) | Strict XML callbacks for Capacitor and Android SDK metadata. |
-| `vmsw` | Staged with both helpers. [Combined application check](../scripts/msw-conformance#combined-application-check) | Replace the handler and browser imports together. Serve the worker from the development origin and keep its adapter import behind a build-time development check. |
+| `vmsw` | [Published](INSTALLATION.md#keyboard-shortcuts-mobile-detection-and-development-mocks) with `vstatuses` and `vmswjs-interceptors`. [Combined application check](../scripts/msw-conformance#combined-application-check) | Replace the handler and browser imports together. Serve the worker from the development origin and keep its adapter import behind a build-time development check. |
 | `vcliui` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance#msw-commands) | MSW help layout under yargs. |
 | `vy18n` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance#command-locales) | MSW locale messages in yargs. |
 | `vescalade` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance#project-discovery) | Project discovery for yargs and Browserslist. |

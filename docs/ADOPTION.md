@@ -279,6 +279,15 @@ of main at `82b9ad41`. The [focused test results](../scripts/release-verificatio
 also record the vjsdom r2 preload required for the Messenger tests. The
 application still used the upstream packages at that revision.
 
+## Keyboard, scrollbars and mock API
+
+The [three public dependencies](INSTALLATION.md#keyboard-shortcuts-mobile-detection-and-development-mocks)
+passed a combined typecheck and production build on a disposable copy of
+`a0ab6236`. The root lockfile dropped from 776 records to 744. Chrome
+checked seven account requests and five note requests using local test data.
+The [results](../scripts/release-verification/2026-12-31-keyboard-mobile-mocks.json)
+describe a trial. Main still used the original packages at that revision.
+
 ## Handwritten-page renderer release
 
 `resvg-2.6.2` is published from VPM `fff4905f`, with `vresvg` 2.6.2 and a pinned

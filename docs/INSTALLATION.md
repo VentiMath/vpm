@@ -1,5 +1,35 @@
 # Installing VPM packages
 
+## Keyboard shortcuts, mobile detection and development mocks
+
+Merge the entries you need into your dependencies. Each of these packages
+can be installed independently.
+
+```json
+{
+  "dependencies": {
+    "vkeycode": "https://github.com/VentiMath/vpm/releases/download/vkeycode-2.2.1/vkeycode-2.2.1.tgz",
+    "vmobile-detect": "https://github.com/VentiMath/vpm/releases/download/vmobile-detect-1.4.5/vmobile-detect-1.4.5.tgz",
+    "vmsw": "https://github.com/VentiMath/vpm/releases/download/vmsw-2.7.5/vmsw-2.7.5.tgz"
+  }
+}
+```
+
+- Use the default import from [vkeycode](https://github.com/VentiMath/vpm/releases/tag/vkeycode-2.2.1)
+  for Messenger keyboard events.
+- Use the default import from [vmobile-detect](https://github.com/VentiMath/vpm/releases/tag/vmobile-detect-1.4.5)
+  for the scrollbar hint. Keep the touch and native-shell checks.
+- Switch HTTP handlers to `vmsw` and worker setup to `vmsw/browser` together.
+  [vmsw](https://github.com/VentiMath/vpm/releases/tag/vmsw-2.7.5) pins
+  `vmswjs-interceptors` and `vstatuses` to the same release. No overrides
+  are needed. Put the dynamic adapter import behind `import.meta.env.DEV`.
+  Keep the MSW 2.7.5 worker or serve `vmsw/mockServiceWorker.js` at the
+  existing URL. Scope is limited to same-origin development HTTP mocks
+  under `/api/mock/`. See the [worker setup](../packages/vmsw/README.md).
+
+The [verification record](../scripts/release-verification/2026-12-31-keyboard-mobile-mocks.json)
+lists the SHA-256 digests and the three synthetic mobile exceptions.
+
 ## Charts, HTTP and swipe gestures
 
 Each dependency can be adopted separately. Merge the entries you need into
