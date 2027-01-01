@@ -191,3 +191,33 @@ for(const [mode,read]of [['sync',sync],['async',reader.readPackageUp]])test(mode
   }
   f.write(f.root,'\ufeff\ufeff'+' '.repeat(5000)+'{}');await assert.rejects(async()=>read({normalize:false,cwd:f.root}),/Invalid JSON/);
 });
+
+test('Functions Framework loader rechecks the nearest module type after a build', async t => {
+  const f = fixture(t);
+  f.write(f.root, {type:'module', name:'functions'});
+  const options = {cwd:f.nested, normalize:false};
+  const inside = path.dirname(f.nested);
+  assert.equal((await read(options)).packageJson.type,'module');
+  f.write(inside, {type:'commonjs'});
+  assert.equal((await read(options)).packageJson.type,'commonjs');
+  const staging = path.join(inside,'package.next');
+  fs.writeFileSync(staging,'{"type":"module"}');
+  fs.renameSync(staging,path.join(inside,'package.json'));
+  assert.equal(sync(options).packageJson.type,'module');
+  assert.equal((await read(options)).packageJson.type,'module');
+});
+
+test('a synchronous scheduling error after open also closes the descriptor once', async () => {
+  for (const operation of ['fstat','readFile']) {
+    const failure = new Error(operation);
+    const closed = [];
+    const subject = loadWith({
+      open(file, flags, cb) {queueMicrotask(()=>cb(null, 11));},
+      fstat(fd, cb) {queueMicrotask(()=>cb(null,{isFile:()=>true}));},
+      [operation]() {throw failure;},
+      close(fd, cb) {closed.push(fd);queueMicrotask(()=>cb(new Error('cleanup')));}
+    });
+    await assert.rejects(subject.readPackageUp({normalize:false}),error=>error===failure);
+    assert.deepEqual(closed,[11]);
+  }
+});

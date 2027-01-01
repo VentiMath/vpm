@@ -110,7 +110,7 @@ bun scripts/integration.cjs
 node scripts/check-media-archives.cjs
 ```
 
-There are **51 package tests**, including the two original upstream tests with
+There are **53 package tests**, including the two original upstream tests with
 unchanged assertions. Module loading, AVA registration, fixture setup and the
 required `normalize: false` are adapted to an isolated built-in test runner. Those two tests verify lookup;
 they do not establish metadata-normalization compatibility. Additional tests
@@ -135,7 +135,7 @@ centrally. These fixtures do not deploy VPM into an application.
 
 Available from the workspace or as a package archive. Run
 `bun pm pack --ignore-scripts` in this directory and install
-`vread-package-up-0.1.0.tgz` with npm or Bun. The archive contains six files:
+`vread-package-up-11.0.0.tgz` with npm or Bun. The archive contains six files:
 source, declarations, package metadata, README, license and provenance.
 Tests, original-source fixtures and benchmarks stay in the repository.
 Registry publication and automatic substitution are future work.
@@ -145,104 +145,6 @@ revision and fixture hashes. [LICENSE](LICENSE) retains the upstream MIT notice.
 
 ## Benchmarks
 
-```sh
-npm --prefix scripts/consumers ci --ignore-scripts
-node packages/vread-package-up/bench/compare.cjs
-bun packages/vread-package-up/bench/compare.cjs
-```
+The loader workload searches from a compiled handler directory with `normalize: false`. The tests replace a manifest between reads to check for stale module types. Synchronous I/O scheduling failures also close the open descriptor.
 
-Run from the repository root. `COUNT` sets calls per sample and `OUTPUT` writes a
-JSON report. Both implementations use `normalize: false`; measured successful
-results are checked for equality. All cases use a temporary local filesystem
-with a warm OS cache, and neither implementation caches parsed results.
-Outputs are retained in 64 slots and consumed outside timing.
-
-Warm measurements include configuration, filesystem calls, decoding, parsing
-and result allocation. The malformed-input case measures rejection and access
-to the error message, with different diagnostics: upstream includes a code
-frame, while VPM omits source text. The fresh-process case imports the reader and
-performs its first async read. It excludes process launch and uses a warm OS
-filesystem cache; it does not measure full Functions Framework startup or
-application cold starts.
-
-### Results after the Bun decoding optimization, 2026-10-28
-
-Node 24.22.1 and Bun 1.4.0 on macOS arm64. Three fresh harness processes per
-runtime, run sequentially. The harness compares upstream, the unchanged VPM
-implementation from `19a2461`, and the current implementation in all six execution
-orders; each appears twice in each position. Each warm sample uses 500 calls,
-or 166 for malformed input. Corpus warmup uses 100 calls per
-case/implementation/mode, followed by case warmup of min(iterations, 100).
-Values below are medians of the three process medians.
-
-| Operation | Node upstream → VPM (µs) | Bun upstream → VPM (µs) |
-| --- | ---: | ---: |
-| sync / adjacent manifest | 23.38 → 23.89 | 23.97 → 22.77 |
-| sync / four ancestors | 34.71 → 37.23 | 33.62 → 34.54 |
-| sync / twelve ancestors | 59.69 → 62.61 | 53.67 → 62.27 |
-| sync / absent within boundary | 14.38 → 16.62 | 12.82 → 13.18 |
-| sync / file URL | 23.24 → 23.31 | 21.36 → 21.95 |
-| sync / skip directory | 27.33 → 30.10 | 26.96 → 28.02 |
-| sync / 66 KB UTF-8 manifest | 278.75 → 69.76 | 52.58 → 55.85 |
-| sync / malformed diagnostic | 55.52 → 41.80 | 25.20 → 24.09 |
-| async / adjacent manifest | 98.84 → 82.93 | 75.40 → 111.10 |
-| async / four ancestors | 189.90 → 155.85 | 161.39 → 188.38 |
-| async / twelve ancestors | 385.84 → 314.23 | 354.28 → 397.30 |
-| async / absent within boundary | 115.21 → 98.47 | 114.11 → 113.31 |
-| async / file URL | 98.89 → 83.98 | 67.61 → 99.59 |
-| async / skip directory | 112.92 → 128.75 | 83.73 → 158.41 |
-| async / 66 KB UTF-8 manifest | 150.35 → 136.97 | 102.66 → 132.90 |
-| async / malformed diagnostic | 119.84 → 92.70 | 72.48 → 102.18 |
-
-The Bun change improves the larger-file async case in all three runs:
-
-| Bun / 66 KB UTF-8 manifest | Previous VPM → current VPM (µs) | Per-run time change |
-| --- | ---: | ---: |
-| sync | 68.35 → 55.85 | −18% to +5% |
-| async | 149.34 → 132.90 | **10–16% less** |
-
-The sync median improves, but one run regresses; a consistent sync gain is not
-established. Async larger-file reads remain **14–30% slower than upstream**.
-Small adjacent async reads improve by only 1–3% against the previous VPM build
-and remain **30–49% slower than upstream**. This is a partial optimization, not
-a resolution of the small-file regression.
-
-The initial cost comes from separate async open, descriptor-stat, read and close
-operations. Upstream stats a path and then uses path-based `readFile`, letting
-Bun perform opening, reading and closing inside one native operation. VPM’s
-descriptor check verifies the file actually being read even if a path is replaced
-between calls. The [Bun 1.4.0 filesystem wrapper](https://github.com/oven-sh/bun/blob/bun-v1.4.0/src/js/node/fs.ts)
-shows these separate native async calls. The optimization retains them and
-reduces CPU work for larger inputs instead: one-pass strict UTF-8 decoding and
-parsing while the close is pending. No blocking I/O or cached results are used.
-
-Other measured tradeoffs remain visible:
-
-- Node sync ancestor/absent/directory searches cost 3–19% more than upstream.
-  The large sync case takes about 75% less time than upstream but costs 2–4% more
-  than the previous VPM implementation in this run set.
-- Async directory skipping costs 14–16% more than upstream on Node and 82–90%
-  more on Bun. The reader still opens, checks and closes the nonregular candidate.
-- Bun’s short malformed async case costs 1–12% more than the previous VPM build
-  and 26–53% more than upstream. Its short-input path retains the original
-  validation and error policy; no malformed-input speedup is claimed.
-- Other before/after differences are available in the raw samples. Filesystem
-  timings vary, and improvements to unchanged paths should not be inferred from
-  their aggregate medians.
-
-Each fresh-process sample uses a separate child per implementation; six children
-per implementation in each of the three harness processes:
-
-| Operation | Node upstream → VPM (ms) | Bun upstream → VPM (ms) |
-| --- | ---: | ---: |
-| Import and first async read | 26.44 → 1.95 | 19.69 → 6.39 |
-
-Import plus first read still takes about **93% less time on Node** and
-**66–70% less on Bun** than upstream. There is no consistent startup improvement
-over the previous VPM build. Process launch is excluded and the OS filesystem
-cache is warm; these are reader measurements, not full framework cold starts.
-
-[Six current raw reports](bench/results/optimized) retain every sample, checksums,
-runtime metadata and hashes of the source, previous implementation, consumer
-lockfile, provenance, fixture and harness. The [initial reports](bench/results)
-remain available with their original source/harness hashes.
+See [isolated Node and Bun results](bench/isolated/README.md) for the current implementation and commands. The [older comparison](bench/results) used a different harness. These timings measure one operation in a warm process.

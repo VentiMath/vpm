@@ -125,11 +125,16 @@ async function readPackageUp(options) {
             try { resolve(decode(buffer, filePath)); } catch (error) { reject(error); }
           });
         }
-        fs.fstat(fd, (error, stats) => {
-          if (error) { close(error); return; }
-          if (!stats.isFile()) { close(); return; }
-          fs.readFile(fd, (error, buffer) => close(error, buffer));
-        });
+        // An adapter may throw while scheduling I/O, before its callback
+        // is registered. The descriptor is already ours in either case.
+        function inspect(statError, stats) {
+          if (statError) return close(statError);
+          if (!stats.isFile()) return close();
+          try { fs.readFile(fd, close); }
+          catch (readError) { close(readError); }
+        }
+        try { fs.fstat(fd, inspect); }
+        catch (statError) { close(statError); }
       });
     }
     visit(start, parents);

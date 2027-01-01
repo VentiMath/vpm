@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-28",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "read-package-up",
     "version": "11.0.0",
@@ -14,5 +14,10 @@
     "test/fixtures/upstream-package.json": "5efb330980473e08d48c5c8a96b088894c4002192a4935d97498866078f92a77",
     "test/fixtures/upstream-tests.mjs": "9553fe0f5c202d73a3ab5d8361cff60594c6cf58210dcd06298e864c26215fb6"
   },
-  "compatibility": "Raw manifest reader; normalize:false is preserved, default normalization is removed, normalize:true is rejected. Upstream assertions cover lookup, not normalization."
+  "compatibility": "Raw manifest reader; normalize:false is preserved, default normalization is removed, normalize:true is rejected. Upstream assertions cover lookup, not normalization.",
+  "implementation": {
+    "kind": "independent",
+    "scope": "Functions Framework raw package metadata with explicit normalize false"
+  },
+  "runtimeCodeSource": "VPM manifest traversal and decoding using Node built-ins. Upstream remains a differential fixture."
 }
