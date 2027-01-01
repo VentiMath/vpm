@@ -14,9 +14,12 @@ for those assertions before teardown and propagates their failures. It also
 unwraps the proxy constructor exports in the upstream test imports and destroys
 pooled sockets during cleanup. No active assertions are removed.
 
-Bun's Nock HTTPS interception requires explicit protocol metadata for object
-request options. The harness supplies it to both implementations. Focused real
-HTTP/TLS/proxy tests and SDK callers run without this mocking adaptation.
+Under Bun 1.5.0, Nock 14.0.1 routes an HTTPS URL plus options to port 80
+when no port was given. With external connections disabled, Nock rejects
+that request before the HTTPS fixture can answer. The test harness provides
+HTTPS metadata for both the URL and options-only overloads, preserving
+explicit ports. The same setup runs on the reference and VPM clients.
+Real HTTP, TLS, proxy and SDK caller tests run without this adapter.
 
 VPM passes all 116 active cases on Node 24 and Bun. The published control passes
 116 on Bun and **114 on Node**: the Node transport uses node-fetch 3's different
