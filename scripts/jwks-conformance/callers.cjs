@@ -8,10 +8,16 @@ const jwt = require('./node_modules/jsonwebtoken');
 const { keys } = require('../../packages/vjwa/test/helpers.cjs');
 const { load } = require('./firebase.cjs');
 
-module.exports = async function run(target, upstream = false) {
+module.exports = async function run(target, upstream = false, tokens) {
   target ||= upstream ? require('./node_modules/jwks-rsa') : require('../../packages/vjwks-rsa');
   const observed = { clients: [], calls: 0 };
-  const sdk = load(target, observed);
+  // Sign fixtures with npm in all three modes. Check that both Admin and
+  // App Check actually call the selected verifier after the module cache resets.
+  let verifications = 0;
+  const sdk = load(target, observed, tokens && {
+    ...tokens,
+    verify(...args) { verifications++; return tokens.verify(...args); },
+  });
   const rsa = { ...keys.RSA.publicKey.export({ format: 'jwk' }), kid: 'rsa', alg: 'RS256', use: 'sig' };
   const ec = { ...keys.ES256.publicKey.export({ format: 'jwk' }), kid: 'ec', alg: 'ES256', use: 'sig' };
   let document = { keys: [rsa, ec] }, requests = 0, status = 200;
@@ -51,6 +57,8 @@ module.exports = async function run(target, upstream = false) {
     await assert.rejects(verifier.verify(token(keys.RSA, 'RS256', 'rotated')), { code: sdk.JwtErrorCode.KEY_FETCH_ERROR });
     status = 200; await verifier.verify(token(keys.RSA, 'RS256', 'rotated'));
 
+    if (tokens) assert(verifications > 0, 'Admin must use vjsonwebtoken');
+    const before = verifications;
     // Exercise the App Check claims and signature path unchanged. Only its fixed
     // Google JWKS endpoint is intercepted with a local fixture response.
     const endpoint = nock('https://firebaseappcheck.googleapis.com').get('/v1/jwks').once().reply(200, { keys: [rsa] });
@@ -62,11 +70,13 @@ module.exports = async function run(target, upstream = false) {
     await assert.rejects(appcheck.verifyToken(token(keys.RSA, 'RS256', 'rsa', { ...claims, aud: ['projects/wrong'] })), { code: 'app-check/invalid-argument' });
     await assert.rejects(appcheck.verifyToken(token(keys.RSA, 'RS256', 'unknown', claims)), { code: 'app-check/invalid-argument' });
     await assert.rejects(appcheck.verifyToken(token(keys.RSA, 'RS256', 'rsa', { ...claims, exp: 1 })), { code: 'app-check/app-check-token-expired' });
+    if (tokens) assert(verifications > before, 'App Check must use vjsonwebtoken');
     assert(endpoint.isDone()); assert.deepEqual(nock.pendingMocks(), []);
     assert.equal(observed.clients.length, 2); assert.equal(observed.calls, 5);
-    console.log(`${upstream ? 'Upstream 4.1.0' : 'VPM'} through Firebase Admin 14.5.0: RSA/EC verification, missing kid, bad signature, expiry, six-hour cache, rotation/removal, outage/recovery and actual App Check claims/signatures; ${observed.calls} observed JWKS calls.`);
+    console.log(`${upstream ? 'Upstream 4.1.0' : tokens ? 'VPM with vjsonwebtoken' : 'VPM'} through Firebase Admin 14.5.0: RSA/EC verification, missing kid, bad signature, expiry, six-hour cache, rotation/removal, outage/recovery and actual App Check claims/signatures; ${observed.calls} observed JWKS calls.`);
   } finally {
     nock.cleanAll(); nock.enableNetConnect(); agent.destroy(); server.closeAllConnections(); await new Promise(resolve => server.close(resolve));
   }
 };
-if (require.main === module) module.exports(undefined, process.argv.includes('--upstream')).catch(error => { console.error(error); process.exitCode = 1; });
+if (require.main === module) module.exports(undefined, process.argv.includes('--upstream'),
+  process.argv.includes('--vpm-jwt') ? require('../../packages/vjsonwebtoken') : undefined).catch(error => { console.error(error); process.exitCode = 1; });

@@ -3309,6 +3309,12 @@ available separately without relabeling their samples.
 
 ## vjwks-rsa
 
+The [Firebase Admin check](scripts/jwks-conformance) now also verifies
+the combined vjwks-rsa and vjsonwebtoken path. The [isolated benchmark](packages/vjwks-rsa/bench/isolated/README.md)
+measures single and concurrent key imports and lookups by ID using an
+in-memory endpoint. Firebase Admin uses its own cache and disables the
+JWKS client's cache, so a hit by ID is a separate workload.
+
 Replaces `jwks-rsa` 4.1.0 with one direct dependency, `vdebug`, instead of six.
 The 3.2.2 compatibility suite remains passing.
 Native public-key import replaces `jose`; private cache and limiter implementations

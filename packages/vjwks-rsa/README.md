@@ -8,12 +8,12 @@ Node.js 24+ and Bun are supported. Performance comparisons target Node 24 and Bu
 
 The current target is **jwks-rsa 4.1.0**, including opt-in stale-key fallback.
 Both its upstream suite and Firebase Admin **14.5.0** token callers are verified,
-with retained 3.2.2 / Admin 12.7.0 coverage. The latest version was checked
-October 30, 2026. This is package compatibility evidence; SDK installation and
-application adoption remain separate steps.
+with retained 3.2.2 / Admin 12.7.0 coverage. The [combined caller check](../../scripts/jwks-conformance)
+also runs Admin and App Check with vjsonwebtoken 9.0.3, including rejection
+of a removed key after rotation. The JWT release does not install vjwks-rsa.
 The package includes CommonJS, native ESM imports and self-contained declarations.
 The [repository comparison](../../IMPROVEMENTS.md#vjwks-rsa) and
-[benchmark report](bench/results/4.1.0/README.md) record measured benefits and costs.
+[isolated benchmarks](bench/isolated/README.md) record measured benefits and costs.
 
 ## Usage
 

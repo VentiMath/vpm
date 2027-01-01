@@ -2717,6 +2717,7 @@ jobs:
           node scripts/jwks-conformance/run.cjs --upstream --legacy
           node scripts/jwks-conformance/callers.cjs
           node scripts/jwks-conformance/callers.cjs --upstream
+          node scripts/jwks-conformance/callers.cjs --vpm-jwt
           node scripts/firestore-conformance/watch-index.cjs --upstream
           node scripts/firestore-conformance/watch-index.cjs
           node scripts/firestore-conformance/wire.cjs
@@ -4797,6 +4798,7 @@ jobs:
           bun scripts/jwks-conformance/run.cjs --upstream --legacy
           bun scripts/jwks-conformance/callers.cjs
           bun scripts/jwks-conformance/callers.cjs --upstream
+          bun scripts/jwks-conformance/callers.cjs --vpm-jwt
           bun scripts/firestore-conformance/watch-index.cjs --upstream
           bun scripts/firestore-conformance/watch-index.cjs
           bun scripts/firestore-conformance/wire.cjs
