@@ -32,8 +32,10 @@ transforms through the upstream React plugin, which also uses the query helpers.
 
 The public matrix covers 7,776 filter decisions per runtime. It reproduces
 the global-regex state difference separately. A local comparison exercised
-three filters and four URL variants against 2,518 application sources.
-All 30,216 decisions matched on both runtimes. The
+three filters and four URL variants against 2,678 application sources.
+Set `VPM_SOURCE_LIST` to a newline-delimited file of relative source paths
+to replay the filters without loading the application code.
+All 32,136 decisions matched on both runtimes. The
 [benchmarks](../../packages/vrolldown-pluginutils/bench/results) isolate filter
 construction and evaluation from the compiler.
 

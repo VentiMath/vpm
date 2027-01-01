@@ -85,6 +85,26 @@ function compareFilters(old, own) {
     shape(own.makeIdFiltersToMatchWithQuery(patterns)),
     shape(old.makeIdFiltersToMatchWithQuery(patterns)),
   );
+  if (process.env.VPM_SOURCE_LIST) {
+    const files = fs.readFileSync(process.env.VPM_SOURCE_LIST, "utf8").trim().split("\n");
+    const rules = (f) => [
+      [f.include(f.id(/\.[jt]sx?$/, { cleanUrl: true }))],
+      [f.exclude(f.id(/\.test\./)), f.include(f.id(/\.tsx$/, { cleanUrl: true }))],
+      [f.include(f.id(/\.s?css$/, { cleanUrl: true }))],
+    ];
+    const aRules = rules(old), bRules = rules(own);
+    let count = 0;
+    for (const file of files) {
+      for (const query of ["", "?import", "?raw", "?direct"]) {
+        for (let i = 0; i < aRules.length; i++) {
+          const id = "/" + file + query;
+          a.equal(own.interpreter(bRules[i], "", id), old.interpreter(aRules[i], "", id));
+          count++;
+        }
+      }
+    }
+    console.log(count, "application path filter decisions matched");
+  }
   for (const api of [old, own]) {
     const expr = api.id(/file/g);
     const results = [1, 2, 3, 4].map(() =>
