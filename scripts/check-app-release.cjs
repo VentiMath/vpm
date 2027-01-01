@@ -60,7 +60,10 @@ async function main(){
   const frozen=fs.readFileSync(lock);
   const siteHelper=config.fixture==='site-helpers';
   if(siteHelper)require(fixture+'/installed.cjs')(fs.realpathSync(dir),manager,run,family,true);
-  if(tiptap || starter || family==='vreact-popper' || siteHelper){
+  if(family==='vprismjs'){
+   require('./testing-library-conformance/installed.cjs')(family,dir,fixture+'/contract.cjs',manager);
+  }
+  if(tiptap || starter || family==='vreact-popper' || siteHelper || family==='vprismjs'){
    if(tiptap)tiptap.checkGraph(dir);
    fs.rmSync(path.join(dir,'node_modules'),{recursive:true,force:true});
   }
@@ -110,9 +113,10 @@ async function main(){
    continue;
   }
   if(config.contract){
-   const control=path.join(fixture,config.contract+'-contract.cjs');
+   const control=path.join(fixture,family==='vprismjs'?'contract.cjs':config.contract+'-contract.cjs');
    const options=family==='vjsdom'?{env:{VPM_JSDOM_RELEASE:manifest.tag}}:{};
    require('./testing-library-conformance/installed.cjs')(family,dir,control,manager,stagedBun,options);
+   if(family==='vprismjs'&&manager==='npm'&&!installOnly)process.stdout.write(run('node',[fixture+'/browser.cjs'],dir,{VPM_LEAF_INSTALL:dir}));
    if(family==='vcss-escape'&&manager==='npm')process.stdout.write(run('node',[fixture+'/escape-browser.cjs'],dir,{VPM_LEAF_INSTALL:dir}));
    continue;
   }

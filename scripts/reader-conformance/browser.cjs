@@ -3,22 +3,31 @@ const fs = require("node:fs");
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright-core");
 const { buildSync } = require("esbuild");
-function bundle(entry) {
+// Only the candidate resolves from the installation. Keep reference
+// dependencies isolated in the control fixture.
+const installation = process.env.VPM_LEAF_INSTALL || undefined;
+const prismEntry = installation
+  ? "vprismjs"
+  : "../../packages/vprismjs/index.mjs";
+const themeEntry = installation
+  ? "vprismjs/themes"
+  : "../../packages/vprismjs/themes.mjs";
+function bundle(entry, resolveDir = __dirname) {
   return buildSync({
-    stdin: { contents: entry, resolveDir: __dirname },
+    stdin: { contents: entry, resolveDir },
     write: false,
     bundle: true,
     platform: "browser",
     minify: true,
   }).outputFiles[0].text;
 }
-async function exercise(browser, entry, cases) {
+async function exercise(browser, entry, cases, root) {
   const page = await browser.newPage();
   try {
     await page.evaluate(() => {
       window.Prism = { manual: true };
     });
-    await page.addScriptTag({ content: bundle(entry) });
+    await page.addScriptTag({ content: bundle(entry, root) });
     return await page.evaluate((cases) => {
       const results = [];
       for (const [language, text, tag = "code"] of cases) {
@@ -83,7 +92,8 @@ async function verifyThemes(browser, css) {
     await page.addStyleTag({ content: css });
     await page.addScriptTag({
       content: bundle(
-        'import * as prism from "../../packages/vprismjs/index.mjs"; import * as themes from "../../packages/vprismjs/themes.mjs"; window.reader={prism,themes}',
+        `import * as prism from "${prismEntry}"; import * as themes from "${themeEntry}"; window.reader={prism,themes}`,
+        installation,
       ),
     });
     const result = await page.evaluate(() => {
@@ -153,11 +163,10 @@ async function main() {
       ["html", "<a>hello</a>"],
       ["css", "html { font-size: 62.5%; }"],
     ];
-    const candidate =
-      'import * as p from "../../packages/vprismjs/index.mjs"; window.subject=p';
+    const candidate = `import * as p from "${prismEntry}"; window.subject=p`;
     const control = 'window.subject=require("./controls.cjs")';
     const baseline = await exercise(browser, control, cases);
-    const actual = await exercise(browser, candidate, cases);
+    const actual = await exercise(browser, candidate, cases, installation);
     assert.deepEqual(actual, baseline);
     let css =
       'code[class*="language-"] {background:#222} .token.number {color: white}';
@@ -168,7 +177,7 @@ async function main() {
         ["show", process.argv[3] + ":public/assets/styles/prism.css"],
         { cwd: process.argv[2], encoding: "utf8" },
       );
-      const results = await exercise(browser, candidate, samples);
+      const results = await exercise(browser, candidate, samples, installation);
       assert.equal(results.length, 2 * samples.length);
       console.log(samples.length, "checkout examples preserved in Chrome");
     }
