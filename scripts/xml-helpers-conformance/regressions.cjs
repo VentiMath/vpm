@@ -13,7 +13,7 @@ const assert=require('node:assert/strict');
   ['invalid QName sanitizer',lib=>lib.qName(lib.sanitize(':1','qName')),false,true],
   ['surrogate sanitizer',lib=>lib.name(lib.sanitize('\ud800')),false,true],
  ]){assert.equal(operation(x),before,label+' upstream');assert.equal(operation(v),after,label+' VPM');fixes++;}
- assert.equal(x.name(undefined),true);assert.throws(()=>v.name(undefined),TypeError);fixes++;
+ assert.equal(x.name(undefined),true);assert.equal(v.name(undefined),false);assert.equal(v.name(undefined),(await import("./node_modules/xml-naming-latest/src/index.js")).name(undefined));fixes++;
  x.createValidator('name',{maxCacheSize:Infinity});assert.throws(()=>v.createValidator('name',{maxCacheSize:Infinity}),RangeError);fixes++;
  const u=await import('./node_modules/is-unsafe/src/index.js'),w=require('../../packages/vis-unsafe');
  for(const flags of ['g','y']){
