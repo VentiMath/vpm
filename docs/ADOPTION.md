@@ -545,3 +545,13 @@ until that child has exited. The release gate opens the npm DatePicker and
 DateTimePicker in Chrome on npm Material and on VPM Material and requires the
 same result. [Verification](../scripts/mui-material-conformance/release-r3-verification.json).
 Modifiers, `popperOptions`, `popperRef` and the root slot remain unimplemented.
+
+## Firestore transport trial
+
+A [local candidate](../scripts/google-wire-conformance) combined
+`vprotobufjs`, `vlong` and `vlodash.camelcase` with the logging archive
+already in the Google HTTP release. It passed the isolated Functions checks
+and reduced the preceding trial by ten lock records. The candidate still
+uses the SDK's gRPC loader and both GAX branches. The [performance report](../packages/vprotobufjs/bench/isolated/README.md)
+shows that creating a service definition remains slower than the pinned
+protobuf.js 7 comparison.

@@ -43,3 +43,17 @@ transactions, bulk writes and Watch. It requires no live credentials or cloud
 connection. The integer checks use cross-module `Long.isLong` recognition
 and cover signed, unsigned and zigzag limits. The logging check runs separately
 to isolate static logger initialization and sink changes.
+
+## January 1 trial
+
+On Functions at `132ebcdd`, the four overrides reduced the lockfile from
+302 to 292 records. The app passed typecheck, build and all 210 test files.
+The frozen Bun install and the production-style npm install each matched all
+23 results and 25 requests on Node 24.22.1 and Bun 1.5.0. Both checked all
+17 Firestore method aliases. The separate [public SDK checks](../storage-helpers-conformance)
+use 37 verified archives across the four preceding release groups.
+
+The local installer substituted a file location for the unpublished
+`vlong` URL. Before running the checks it restored the exact packed protobuf
+files, including the original manifest, and checked all three archive contents
+against the candidate manifest. Public URL installation remains a release gate.
