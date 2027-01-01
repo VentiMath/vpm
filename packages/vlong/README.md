@@ -82,15 +82,17 @@ On Node 24 and Bun:
   and defaults are checked. This verifies integer conversion, not the full SDK.
 - Packed npm/Bun installations and public type consumers are checked.
 
-See the [comparison fixture](../../scripts/long-conformance/README.md) and
-[benchmarks](bench/rewrite-results/README.md), including remaining costs and controls.
+The [installed integer check](../../scripts/google-wire-conformance/integers.cjs)
+passes signed, unsigned and zigzag values through gRPC and protobuf, even when
+the two libraries resolve different copies of the constructor. Use
+`Long.isLong(value)` for values crossing module boundaries.
 
-The isolated corpus records 43–68% less time for its four protobuf conversion
-paths on Node and 12–41% less on Bun. This is local CPU work, not application
-latency. Fresh small-integer objects and strict byte validation retain small
-costs: array-byte construction is 10 → 19 ns on Node and 10 → 30 ns on Bun;
-Uint8Array construction is 11 → 14 ns and 14 → 30 ns. All controls and other
-cases, including inconclusive results, remain in the measurement record.
+See the [comparison fixture](../../scripts/long-conformance/README.md) and
+[isolated measurements](bench/isolated/README.md). In the protobuf 7 cases,
+encoding and decoding took 43% and 65% less time on Node and 15% and 47% less
+on Bun. Small integer allocation and byte validation still cost extra. Building
+a value from eight array bytes took 18 versus 9 ns on Node and 24 versus 9 ns
+on Bun. These are local conversions.
 
 ## Provenance
 

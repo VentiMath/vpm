@@ -2357,13 +2357,12 @@ protobuf.js 8.8.1/7.6.6, proto-loader 0.8.1 and google-gax 6.14.0, including exa
 wire bytes, timestamps, limits, defaults and version-specific int64 map keys.
 This is integer-boundary coverage, not a claim of full SDK verification.
 
-[Fresh process-isolated measurements](packages/vlong/bench/rewrite-results/README.md)
-cover the independent runtime. All four measured protobuf paths take 43–68%
-less time on Node and 12–41% less on Bun. Independent small objects and validated
-byte construction retain nanosecond-scale costs, documented beside the gains.
-Earlier reports describe the retained arithmetic
-implementation and are historical. Local CPU timings do not establish application
-or network throughput gains.
+[Isolated measurements](packages/vlong/bench/isolated/README.md)
+show 43% and 65% less time on Node in the protobuf 7 encoding and decoding
+cases, with 15% and 47% less on Bun. The protobuf 8 encoding result on Bun
+is inconclusive. Small objects and validated byte construction still cost
+extra. The [installed-caller check](scripts/google-wire-conformance/integers.cjs)
+exercises integers beyond safe Number precision across distinct constructors.
 
 ## vobject-hash
 
