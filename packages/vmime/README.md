@@ -2,7 +2,7 @@
 
 File-extension MIME lookup for Node.js 24 and Bun, with full and lite tables,
 custom definitions, CommonJS and ES modules, and no runtime dependencies.
-The comparison baseline is **mime 4.1.2**, checked October 30, 2026.
+The comparison baseline is **mime 4.1.2**, checked January 1, 2027.
 
 ```js
 import mime, { Mime } from 'vmime';
@@ -40,6 +40,9 @@ No database download, filesystem access or content sniffing occurs at lookup.
   before changing its mappings. Upstream leaves partial state after a conflict
   or a malformed later entry. Own enumerable keys only are read; extension
   arrays must contain strings, and `force` must be boolean.
+- A definition getter can read the current mappings. Re-entering `define`
+  on the same instance while staging a definition throws. A failed batch
+  leaves the instance available for subsequent definitions.
 - Built-in instances reject definitions even through `Mime.prototype.define`.
   `_getTestState()` returns detached Maps; it cannot mutate lookup state.
   Exported type-map arrays are frozen as well as their containing objects.
@@ -59,8 +62,8 @@ The CLI is named `vmime`: `vmime file.json`, `vmime -r application/json`,
 ## Storage compatibility and migration
 
 Storage 8.4.0 still depends on mime 3.0.0. Its actual `File.createWriteStream`
-and `Bucket.combine` methods pass with VPM: eight uploads, eight composes and
-14 instrumented lookups per runtime, including gzip bytes, explicit metadata,
+and `Bucket.combine` methods pass with VPM: 13 uploads, 13 composes and
+18 instrumented lookups per runtime, including gzip bytes, explicit metadata,
 Windows paths, uppercase suffixes, unknown extensions and dotfiles. Transport
 is mocked; these are caller checks, not cloud-service or deployment tests.
 
@@ -81,7 +84,7 @@ runs all 15 cases unchanged against both implementations, with only import/CLI
 locations adapted. Six paired discriminators demonstrate the behavior changes.
 Packed npm/Bun installs, both module systems and TypeScript consumers are checked.
 
-See [measurements and raw samples](bench/results/README.md) for lookup and setup
+See [measurements and raw samples](bench/isolated/README.md) for lookup and setup
 costs on Node 24 and Bun, including regressions. They are package-level CPU
 measurements, not an application speedup claim.
 

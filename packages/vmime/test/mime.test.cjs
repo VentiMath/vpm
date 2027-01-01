@@ -45,7 +45,7 @@ test('freezing from an input getter blocks the pending commit',()=>{
 });
 test('CLI flags, missing input and unknown extensions have stable exits',()=>{
  const {spawnSync}=require('node:child_process'),path=require('node:path');
- for(const [args,status,expected]of [[['--name'],0,'vmime\n'],[['--version'],0,'0.1.0\n'],[[],1,''],[['unknown-extension'],1,''],[['--reverse','unknown/type'],1,'']]){const r=spawnSync(process.execPath,[path.resolve(__dirname,'../bin/vmime.cjs'),...args],{encoding:'utf8'});assert.equal(r.status,status);assert.equal(r.stdout,expected);assert.equal(r.stderr,'');}
+ for(const [args,status,expected]of [[['--name'],0,'vmime\n'],[['--version'],0,require('../package.json').version+'\n'],[[],1,''],[['unknown-extension'],1,''],[['--reverse','unknown/type'],1,'']]){const r=spawnSync(process.execPath,[path.resolve(__dirname,'../bin/vmime.cjs'),...args],{encoding:'utf8'});assert.equal(r.status,status);assert.equal(r.stdout,expected);assert.equal(r.stderr,'');}
 });
 test('version 3 migration records every added, changed and removed extension',()=>{
  const legacy=require('../../../scripts/mime-conformance/node_modules/mime-legacy');
@@ -54,4 +54,21 @@ test('version 3 migration records every added, changed and removed extension',()
  const changes=all.flatMap(extension=>legacy.getType(extension)===mime.getType(extension)?[]:[{extension,before:legacy.getType(extension),after:mime.getType(extension)}]);
  assert.deepEqual(changes,require('../../../scripts/mime-conformance/migration.json').changes);
  assert.equal(changes.filter(x=>x.before&&x.after).length,11);assert.equal(changes.filter(x=>!x.before).length,69);assert.equal(changes.filter(x=>!x.after).length,2);
+});
+test('a later accessor cannot invalidate an earlier extension conflict check',()=>{
+ const map=new Mime({'application/old':['old']});
+ const original=map._getTestState();
+ const other=new Mime();
+ assert.throws(()=>map.define({
+  'application/outer':['shared'],
+  get later(){
+   assert.equal(map.getType('old'),'application/old');
+   other.define({'application/other':['ok']});
+   map.define({'application/inner':['shared']},true);
+   return ['later'];
+  }
+ }),/reenter/);
+ assert.deepEqual(map._getTestState(),original);
+ assert.equal(other.getType('ok'),'application/other');
+ assert.equal(map.define({'application/new':['shared']}).getType('shared'),'application/new');
 });

@@ -38,8 +38,8 @@ empty Content-Type misses. `migration.json` records every extension change
 between mime 3.0.0 and 4.1.2; tests reject missing or altered rows.
 
 `callers.cjs` injects only MIME lookup into the actual Storage 8.4.0 dependency
-slot. Each control and VPM run executes eight uploads and eight composes with
-14 lookups, validates payload/gzip bytes and request metadata, and checks that
+slot. Each control and VPM run executes 13 uploads and 13 composes with
+18 lookups, validates payload/gzip bytes and request metadata, and checks that
 explicit content types bypass inference. SDK transport is mocked; no cloud
 requests, credentials or application deployment are involved. The rest of the
 SDK remains upstream in isolated caller runs; the root integration additionally
@@ -50,3 +50,8 @@ Node globals. This checks bundling and selected API calls, not every browser.
 
 See the [package README](../../packages/vmime/README.md) and
 [benchmark evidence](../../packages/vmime/bench/results/README.md).
+
+With `VPM_STORAGE_HOST` set to an isolated Functions directory, `callers.cjs`
+runs against its Storage installation. Set `VPM_FUNCTIONS_HOST` instead to test
+an installed vmime override directly. The fixture includes explicit PDF, PNG
+and JPEG uploads and checks that their metadata bypasses suffix detection.

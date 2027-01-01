@@ -6,12 +6,25 @@ class Mime {
   #extensions = new Map();
   #all = new Map();
   #locked = false;
+  #defining = false;
 
   constructor(...maps) {
     for (const map of maps) this.define(map);
   }
 
   define(typeMap, force = false) {
+    // Configuration accessors can call back into this instance while a
+    // definition is staged. No live mapping may change under that batch.
+    if (this.#defining) throw new Error('Cannot reenter Mime.define on this instance');
+    this.#defining = true;
+    try {
+      return this.#apply(typeMap, force);
+    } finally {
+      this.#defining = false;
+    }
+  }
+
+  #apply(typeMap, force) {
     if (this.#locked) throw new Error('define() not allowed for built-in Mime objects; create a new Mime instance.');
     if (typeMap === null || typeof typeMap !== 'object' || Array.isArray(typeMap)) {
       throw new TypeError('typeMap must be an object of extension arrays');
