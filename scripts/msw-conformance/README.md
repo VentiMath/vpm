@@ -75,3 +75,14 @@ JavaScript. The previous lazy adapter chunk was 625,937 bytes before
 compression. Vite still copied the standalone worker from the public
 directory. The development startup, request and reload checks continued
 to pass, as did type checking and all 26 focused tests.
+
+## Release check
+
+Use the committed-snapshot packer with `--family vmsw`. The release
+includes `vmswjs-interceptors` and `vstatuses` and pins both archives from
+the root package. Install the statuses comparison fixture as well as the
+two fixtures listed above. The release checker runs the installed handler,
+Fetch and status suites, then bundles the public entry points from the
+consumer directory in Chrome. It also resolves `vmsw/mockServiceWorker.js`
+through the package export map and exercises both service worker scripts
+and the Fetch fallback on loopback.

@@ -6,23 +6,27 @@ const fs = require("node:fs"),
 const { toolkit, directory, chrome } = require("./shared.cjs");
 
 function build(local) {
+  // Consumer builds must exercise the public export map. The workspace
+  // comparison can still load source directly before the package is packed.
+  const consumer = local && process.env.VPM_LEAF_INSTALL;
+  const name = consumer ? "vmsw" : "msw";
   const code = toolkit("esbuild").buildSync({
     stdin: {
-      resolveDir: __dirname,
-      contents:
-        'export { setupWorker } from "msw/browser";export {http,HttpResponse} from "msw";',
+      resolveDir: consumer || __dirname,
+      contents: `export {setupWorker} from "${name}/browser";export {http,HttpResponse} from "${name}";`,
     },
     platform: "browser",
     format: "iife",
     globalName: "api",
     bundle: true,
     write: false,
-    alias: local
-      ? {
-          "msw/browser": directory("vmsw") + "/browser.mjs",
-          msw: directory("vmsw") + "/index.mjs",
-        }
-      : {},
+    alias:
+      local && !consumer
+        ? {
+            "msw/browser": directory("vmsw") + "/browser.mjs",
+            msw: directory("vmsw") + "/index.mjs",
+          }
+        : {},
     define: { "process.env.NODE_ENV": '"development"' },
   });
   return code.outputFiles[0].text;
