@@ -45,9 +45,11 @@ A concurrency limit does not bound the number of pending tasks. `map` eagerly
 consumes its input, and recursively awaiting the same saturated limiter can deadlock.
 Clearing the queue does not cancel active I/O. These are upstream API constraints.
 
+Only explicit concurrency and cancellation options affect transfer batches.
+
 ## Evidence
 
-Fifteen focused tests cover scheduling, context, controlled concurrency changes,
+Sixteen focused tests cover scheduling, context, controlled concurrency changes,
 thenables, failures, clearing and large batches. All 30 retained upstream cases
 pass on both runtimes with the documented fixture adaptations. Actual Storage
 8.4.0 delete, permission-change, upload and download methods execute 125 tasks
@@ -58,8 +60,3 @@ behavior or live cloud deployment.
 See the [conformance fixture](../../scripts/queue-limit-conformance/README.md) and
 [isolated benchmarks](bench/isolated/README.md). MIT; source origins and attribution
 are retained in [PROVENANCE.json](PROVENANCE.json) and [LICENSE](LICENSE).
-
-Storage 8.4.0 still imports the CommonJS factory from p-limit 3.1.0.
-Use vp-limit 7.3.3 with its own queue. Only explicit concurrency and
-cancellation options affect transfer batches. The caller checks cover 125
-tasks, including failed deletes, ACL changes and bounded transfers.

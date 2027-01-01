@@ -29,7 +29,7 @@ are not invoked before subclass initialization. Other behavior matches the curre
 queue API. TypeScript supports both `import Queue from 'vyocto-queue'` and
 `import Queue = require('vyocto-queue')`, with generic element types.
 
-Eight focused tests cover model-based FIFO behavior, falsy values, live iteration,
+Nine focused tests cover model-based FIFO behavior, falsy values, live iteration,
 early draining, subclass construction and large queues. All seven retained upstream
 runtime cases also pass on both runtimes. A separate 24-task caller check runs
 unmodified p-limit 3.1.0 with only its old queue dependency replaced. The [conformance fixture](../../scripts/queue-limit-conformance/README.md)
