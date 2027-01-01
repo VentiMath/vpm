@@ -119,6 +119,6 @@ module.exports = async function checkBrowser(consumers) {
     await browser.close();
   }
   console.log(
-    "Chrome: UUID 11 and both packed installs preserve supplied keys and create 512 distinct v4 IDs on each Web Crypto path. Missing randomness rejects.",
+    "Chrome: UUID 11 and each packed install preserve supplied keys and create 512 distinct v4 IDs on each Web Crypto path. Missing randomness rejects.",
   );
 };

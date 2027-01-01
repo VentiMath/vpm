@@ -64,8 +64,8 @@ exercise the native hashing implementation.
 
 The [application benchmark](bench/application/README.md) compares the row
 helper above with UUID 11.1.0 in separate processes. Creating one row took
-150 ns versus 152 ns upstream on Node and 57 ns versus 56 ns on Bun.
-Both differences fall within the control spread. This measures the helper
+217 ns versus 176 ns upstream on Node and 65 ns versus 78 ns on Bun.
+Neither difference was consistent across the paired runs. This measures the helper
 alone, excluding browser startup, service worker dispatch and storage.
 
 The [server benchmark](bench/results/README.md) compares the root API with
