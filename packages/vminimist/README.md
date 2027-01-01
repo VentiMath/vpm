@@ -1,7 +1,7 @@
 # vminimist
 
 Parse command-line options with the familiar minimist API, coherent aliases,
-own-property lookups and self-contained TypeScript declarations. Derived from
+own-property lookups and self-contained TypeScript declarations. Independently implemented against
 **minimist 1.2.8**, with zero runtime dependencies. Supports Node.js 24+ and Bun,
 CommonJS and native ES module default imports.
 
@@ -90,7 +90,7 @@ node scripts/check-media-archives.cjs
 ```
 
 The tests run all **61 upstream tests with unchanged assertions**, using a small
-Tape registration/assertion adapter for the built-in runner. **23 additional tests**
+Tape registration/assertion adapter for the built-in runner. **25 additional tests**
 cover the corrections above, 5,000 generated upstream comparisons, 3,000-level
 dotted paths, 2,000-link alias chains, large argument tails, getter counts,
 module imports and source integrity.
@@ -108,7 +108,7 @@ centrally. These checks do not deploy VPM into an application.
 
 Available from this workspace or as a package archive. Run
 `bun pm pack --ignore-scripts` in this directory and install the resulting
-`vminimist-0.1.0.tgz` with npm or Bun. The archive contains six files: source,
+`vminimist-1.2.8.tgz` with npm or Bun. The archive contains six files: source,
 declarations, metadata, README, license and provenance. Tests and benchmarks stay
 in the repository. Registry publication and automatic substitution are future work.
 
@@ -118,50 +118,6 @@ upstream revision, and hashes of the unchanged comparison source and test files.
 
 ## Benchmarks
 
-```sh
-node packages/vminimist/bench/compare.cjs
-bun packages/vminimist/bench/compare.cjs
-```
+The startup workload preserves the six string fields read by Functions Framework 5.0.2. A compiled alias graph shares classifications across flag spellings. The scanner snapshots its input before running callbacks.
 
-Run these commands from the repository root. `COUNT` sets iterations and `OUTPUT`
-writes a JSON report. The harness verifies equal outputs for measured cases,
-retains outputs in 256 slots, and consumes them outside timing. These are complete
-parser calls with configuration, validation and output allocation included.
-They do not measure process launch, full framework startup or HTTP throughput.
-
-### Results, 2026-10-28
-
-Node 24.22.1 and Bun 1.4.0 on macOS arm64. Three fresh processes per runtime,
-run sequentially, with ten alternating samples per case (five of each order).
-Each sample uses 20,000 calls, or 2,000 for the 1,000-argument tail. Corpus warmup
-uses 2,000 calls per case/implementation, followed by case warmup of
-min(iterations, 10,000). Values are medians of the three process medians.
-
-| Operation | Node upstream → VPM (ns) | Bun upstream → VPM (ns) |
-| --- | ---: | ---: |
-| empty | 421 → 278 | 497 → 197 |
-| Functions Framework arguments | 2,868 → 2,017 | 2,462 → 1,188 |
-| simple long flags | 1,703 → 911 | 1,459 → 547 |
-| grouped short flags | 1,855 → 1,113 | 1,878 → 613 |
-| numeric values | 1,639 → 1,134 | 1,484 → 581 |
-| repeated values | 10,575 → 6,375 | 7,492 → 4,249 |
-| dotted values | 11,090 → 11,436 | 6,249 → 4,089 |
-| aliases and booleans | 2,773 → 2,513 | 2,041 → 1,286 |
-| unknown filter | 977 → 702 | 795 → 407 |
-| stopEarly 1000 arguments | 4,232 → 4,855 | 13,450 → 9,350 |
-
-Across the three processes, parsing Functions Framework's argument list takes
-**28–30% less time on Node** and **48–52% less on Bun**. Simple long flags take
-**46–51% / 62–63% less**, and repeated values take **40–42% / 40–48% less**.
-These figures concern the parser call, not full framework startup.
-
-Node's dotted-option case varies from 3% less to 3% more time; the alias/boolean
-case varies from 11% less to 1% more. Neither establishes a consistent Node gain.
-The 1,000-argument `stopEarly` case costs **15–23% more on Node** (aggregate
-4.23 → 4.86 µs): VPM validates and snapshots every argument before invoking
-callbacks, while upstream can append an unvalidated tail. It still takes
-**30–35% less on Bun**. The additional validation and non-variadic handling are
-retained; no universal speedup is claimed.
-
-[Six raw reports](bench/results) include every sample, runtime metadata, consumed
-checksums, source/fixture/provenance hashes and the exact harness hash.
+See [isolated Node and Bun results](bench/isolated/README.md) for the current implementation and commands. The [older comparison](bench/results) used a different harness. These timings measure one operation in a warm process.

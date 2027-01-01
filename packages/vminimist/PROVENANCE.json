@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-28",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "minimist",
     "version": "1.2.8",
@@ -25,5 +25,10 @@
     "test/fixtures/upstream/stop_early.js": "8bcd4a8a41cc38af9a93b62782c2bfdfb776f93ed7a12ba77fbad364ba3dbaa0",
     "test/fixtures/upstream/unknown.js": "2c8e34600ff6a1b07e55e0a9c25be77f973899c375ff2f41dc7ad9ce5f357302",
     "test/fixtures/upstream/whitespace.js": "ad9cf3d4f9a41e7a92a765ae5588f8f701cb9fcc612f3f07c0b0caa86046446d"
-  }
+  },
+  "implementation": {
+    "kind": "independent",
+    "scope": "Functions Framework argument parsing and the documented minimist 1.2.8 surface"
+  },
+  "runtimeCodeSource": "VPM option graph, token scanner and own-property output writer. Upstream source stays in test fixtures only."
 }

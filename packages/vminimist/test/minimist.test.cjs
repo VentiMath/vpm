@@ -148,3 +148,20 @@ test('long alias chains use iteration and each member receives one value', () =>
   const result=parse(['--k1000=1','--k2000=2'],{alias:aliases});
   for(let i=0;i<=2000;i++)assert.deepEqual(result['k'+i],[1,2]);
 });
+
+test('Functions Framework 5 startup preserves all six string options and the raw tail', () => {
+  const string = ['port','target','signature-type','source','timeout','ignored-routes'];
+  const argv = ['node','functions-framework','--source=lib','--target','register',
+    '--port','08080','--timeout=0030','--signature-type','http',
+    '--ignored-routes=/health,/favicon.ico','--','--port=9999'];
+  const expected = {_:['node','functions-framework','--port=9999'],source:'lib',
+    target:'register',port:'08080',timeout:'0030','signature-type':'http',
+    'ignored-routes':'/health,/favicon.ico'};
+  assert.deepEqual(parse(argv,{string}),expected);
+  assert.deepEqual(upstream(argv,{string}),expected);
+});
+
+test('a long numeric prefix with a nonnumeric suffix remains an opaque value', () => {
+  const id = '8'.repeat(100000) + 'x';
+  assert.equal(parse(['--id='+id]).id,id);
+});
