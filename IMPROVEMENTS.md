@@ -3449,8 +3449,8 @@ settle once and clean up owned listeners. Manual completion waits for both input
 Two private, bounded header caches reuse validated metadata and serialized headers;
 decoded objects are always fresh, and payloads/keys are not cached by this package.
 
-**Verification:** 50 focused cases plus all 31 upstream cases against each
-implementation (112 package tests) pass on Node 24 and Bun. The original upstream
+**Verification:** 52 focused cases plus all 31 upstream cases against each
+implementation (114 package tests) pass on Node 24 and Bun. The original upstream
 test source is retained; the runner's native key generation, assertion adapter
 and one structurally valid input substitution for its invalid-key test are
 documented in [provenance](packages/vjws/PROVENANCE.json). The integration gate
@@ -3458,45 +3458,13 @@ exercises all 12 signed algorithms through real `jsonwebtoken`, including its
 callback API and Unicode headers, plus Google `JWTAccess` signing. Installed npm
 and Bun archives are checked through CJS, ESM and TypeScript consumers.
 
-**Performance:** the [follow-up harness](packages/vjws/bench/followup.cjs) compares
-upstream `jws`+`jwa`, `vjws` at `adc9cb4`, and the optimized implementation. Both
-VPM variants use the same `vjwa`. Twelve rounds use all six orders twice; three
-fresh processes per runtime and identical-code controls retain every sample and
-source hash. The [summary](packages/vjws/bench/summarize-followup.cjs) verifies
-current hashes and reproduces the results. The [initial comparison](packages/vjws/bench/results/README.md)
-remains available to distinguish inherited crypto costs.
-
-The optimization removes source-stream Writable/pipe intermediaries while keeping
-native public inputs and output. A lazy 64 KiB scratch buffer is cleared after
-validation; Node uses checked byte counts, while Bun keeps exact round trips for
-its different decoder behavior. Header metadata and common parsing paths avoid
-unnecessary work. The new differential checks cover every byte value, wide
-character aliases, scratch-block boundaries, shared/paused streams and key forms.
-
-Paired elapsed-time changes on Node 24.22.1/Bun 1.4.0, macOS arm64:
-
-| Workload | Node vs before | Bun vs before | Node vs upstream | Bun vs upstream |
-| --- | ---: | ---: | ---: | ---: |
-| Stream sign, one tiny chunk | −32% | −35% | −22% | +5% |
-| HS256 verify, 64 KiB | −10% | −4% | +18% | +20% |
-| HS256 verify, varying header | −3% | −9% | +9% | −2% |
-| Decode 64 KiB | −16% | −2% | −66% | −63% |
-| Stream sign, 256 KiB in 1,024 chunks | −33% | −9% | −90% | −95% |
-
-The remaining large-token validation costs roughly 11 µs on Node and 15 µs on Bun;
-upstream verification skips these encoding checks. Varying-header verification on
-Node still adds about 0.26 µs for validation and parsing. Tiny-stream overhead is
-removed on Node and reduced to about 5% on Bun. Uncached Node RSA/EC PEM verification
-remains 7–8% slower and PSS about 40% slower; these costs are inherited from `vjwa`.
-Key matching and exact PSS signature length remain enforced.
-
-Controls span −4.7% to +1.5% on Node and −5.2% to +13.4% on Bun. Small differences
-and the smaller Bun improvements should be read cautiously. Unchanged Bun signing
-measured a +10.8% paired difference against before with similar pooled medians;
-no new signing improvement is claimed. All samples, including noisy crypto cases,
-are retained in the [complete follow-up report](packages/vjws/bench/results/followup/README.md).
-The [API guide](packages/vjws/README.md) documents compatibility boundaries. These
-measurements do not establish application throughput.
+A reentrant payload serializer now runs once, even if it calls `.sign()`.
+Cancellation during serialization discards the result. The current parser
+detaches cached header keys from incoming tokens and checks large payloads in
+bounded blocks. [Isolated measurements](packages/vjws/bench/isolated/README.md)
+cover signing, verification, decoding and large payloads. The
+[previous stream comparison](packages/vjws/bench/results/followup/README.md)
+covers the earlier implementation.
 
 ## vjwa
 

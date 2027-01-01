@@ -1,10 +1,12 @@
 'use strict';
-// Derived from jws (MIT); see LICENSE and PROVENANCE.json.
-const core = require('./lib/core');
-exports.ALGORITHMS = core.ALGORITHMS;
-exports.sign = core.sign;
-exports.verify = core.verify;
-exports.decode = core.decode;
-exports.isValid = token => core.parse(token, false) !== null;
-exports.createSign = options => require('./lib/streams').createSign(options);
-exports.createVerify = options => require('./lib/streams').createVerify(options);
+
+const compact = require('./lib/core');
+exports.ALGORITHMS = compact.names;
+exports.sign = compact.sign;
+exports.decode = compact.decode;
+exports.verify = compact.verify;
+exports.isValid = input => compact.read(input) !== null;
+
+// Synchronous Firebase and Google clients never need the stream machinery.
+exports.createSign = options => require('./lib/streams').signer(options);
+exports.createVerify = options => require('./lib/streams').verifier(options);

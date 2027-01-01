@@ -1,204 +1,193 @@
 'use strict';
-const { Buffer, constants } = require('node:buffer');
 const { Readable, Writable } = require('node:stream');
-const core = require('./core');
+const { Buffer, constants } = require('node:buffer');
+const compact = require('./core');
 
 function premature() {
-  const error = new Error('JWS input closed before completion');
-  error.code = 'ERR_STREAM_PREMATURE_CLOSE';
-  return error;
+  return Object.assign(new Error('JWS source closed before end'), {code: 'ERR_STREAM_PREMATURE_CLOSE'});
 }
-class Input {
-  constructor(value, ready, limit) {
-    this.buffer = value;
-    this.ready = ready;
-    this.limit = limit;
-    this.length = 0;
-    this.chunks = null;
-    this.error = null;
-    this.stream = null;
-  }
-  write(value, encoding) {
-    if (this.ready) throw new Error('JWS input is already complete');
-    const text = typeof value === 'string';
-    const chunk = text ? Buffer.from(value, encoding) : core.bytes(value);
-    if (chunk === null) throw new TypeError('JWS stream chunks must be strings or bytes');
-    if (chunk.length > this.limit - this.length) {
-      const error = new RangeError('JWS input exceeds maxBuffer');
-      error.code = 'ERR_JWS_INPUT_TOO_LARGE';
-      throw error;
+
+// Each input has a single owner. Input from an existing readable and manual
+// writes share byte accounting. Caller-owned sources are never destroyed.
+class Port {
+  constructor(owner, value, supplied) {
+    this.owner = owner;
+    this.total = 0;
+    this.source = typeof value?.pipe === 'function' ? value : null;
+    if (this.source && (typeof value.on !== 'function' || typeof value.removeListener !== 'function')) {
+      throw new TypeError('Expected a readable event source');
     }
-    // Strings already produced an owned Buffer. Copy caller-owned bytes before
-    // returning from the data/write handler so mutation cannot alter the input.
-    if (chunk.length) (this.chunks ||= []).push(text ? chunk : Buffer.from(chunk));
-    this.length += chunk.length;
+    this.ready = supplied && !this.source;
+    this.value = this.ready ? value : undefined;
+    this.parts = [];
   }
-  end() {
+  append(chunk, encoding) {
+    if (this.ready) throw new Error('JWS input is already complete');
+    const text = typeof chunk === 'string';
+    const data = text ? Buffer.from(chunk, encoding) : compact.binary(chunk);
+    if (!data) throw new TypeError('Expected string or byte chunks');
+    if (data.length > this.owner.limit - this.total) {
+      throw Object.assign(new RangeError('JWS input exceeds maxBuffer'), {code: 'ERR_JWS_INPUT_TOO_LARGE'});
+    }
+    if (!data.length) return;
+    this.total += data.length;
+    this.parts.push(text ? data : Buffer.from(data));
+  }
+  seal() {
     if (this.ready) return;
-    const chunks = this.chunks;
-    this.buffer = chunks?.length === 1 ? chunks[0] : Buffer.concat(chunks || [], this.length);
-    this.chunks = null;
+    this.value = this.parts.length === 1 ? this.parts[0] : Buffer.concat(this.parts, this.total);
+    this.parts.length = 0;
     this.ready = true;
   }
-}
-class Collector extends Writable {
-  constructor(owner, input) {
-    super({ objectMode: true });
-    this.input = input;
-    this.on('finish', () => owner.complete());
-    this.on('error', error => owner.destroy(error));
-    this.on('close', () => { if (!owner.finished && !input.ready) owner.destroy(premature()); });
+  writable() {
+    if (this.sink) return this.sink;
+    const port = this;
+    const sink = this.sink = new Writable({
+      objectMode: true,
+      write(chunk, encoding, next) {
+        try { port.append(chunk, encoding); }
+        catch (error) { port.failure = error; return next(error); }
+        next();
+      },
+      final(next) {
+        try { port.seal(); }
+        catch (error) { port.failure = error; return next(error); }
+        next();
+      },
+    });
+    Object.defineProperty(sink, 'buffer', {get: () => port.value});
+    sink.on('error', cause => this.owner.destroy(cause));
+    sink.once('finish', () => this.owner.run());
+    sink.once('close', () => {
+      if (!this.ready && !this.owner.finished) this.owner.destroy(premature());
+    });
+    if (this.owner.finished) sink.destroy();
+    return sink;
   }
-  get buffer() { return this.input.buffer; }
-  _write(value, encoding, callback) {
-    try { this.input.write(value, encoding); callback(); }
-    catch (error) { this.input.error = error; callback(error); }
-  }
-  _final(callback) {
-    try { this.input.end(); callback(); }
-    catch (error) { this.input.error = error; callback(error); }
-  }
-  _destroy(error, callback) {
-    this.input.chunks = null;
-    if (error) this.input.error = error;
-    callback(error);
-  }
-}
-class Operation extends Readable {
-  constructor(signing, options = {}) {
-    super({ objectMode: true });
-    const limit = options.maxBuffer ?? constants.MAX_LENGTH;
-    if (!Number.isSafeInteger(limit) || limit < 0 || limit > constants.MAX_LENGTH) throw new RangeError('maxBuffer must be a valid nonnegative byte limit');
-    this.finished = false;
-    this.signing = signing;
-    this.encoding = options.encoding;
-    this.preparedHeader = signing ? core.prepareHeader(options.header) : null;
-    this.algorithm = signing ? this.preparedHeader.algorithm : options.algorithm;
-    const key = core.selectKey(options, signing);
-    if (/^HS(?:256|384|512)$/.test(this.algorithm) && key == null &&
-      ['secret', 'key', signing ? 'privateKey' : 'publicKey'].some(name => Object.hasOwn(options, name))) {
-      throw new TypeError('secret must be a string or buffer or a KeyObject');
-    }
-    this.sources = [];
-    this.inputs = [];
-    this.keyInput = this.collect(key, key != null || this.algorithm === 'none', limit);
-    const value = options[signing ? 'payload' : 'signature'];
-    this.valueInput = this.collect(value, value !== undefined, limit);
-    for (const { source, onError, onEnd, onClose } of this.sources) {
-      source.on('error', onError);
-      source.on('end', onEnd);
-      source.on('close', onClose);
-    }
-    // Own data listeners avoid a redundant Writable/pipe layer for source
-    // streams. Manual/public inputs are still native Writables, created lazily.
-    // Subscribe immediately for legacy jws outputs that emit on nextTick.
-    for (const { source, onData } of this.sources) source.on('data', onData);
+  attach() {
+    const source = this.source;
+    if (!source) return;
+    const fail = error => this.owner.destroy(error);
+    const close = () => { if (!this.ready) fail(source.errored || premature()); };
+    const finish = () => {
+      try { this.seal(); } catch (error) { return fail(error); }
+      this.owner.run();
+    };
+    const collect = data => {
+      try { this.append(data); } catch (error) { fail(error); }
+    };
+    this.detach = () => {
+      source.removeListener('data', collect);
+      source.removeListener('end', finish);
+      source.removeListener('close', close);
+      // A destroyed input may still have its error queued for this turn.
+      const remove = () => source.removeListener('error', fail);
+      if (source.destroyed) setImmediate(remove);
+      else remove();
+      if (source.listenerCount?.('data') === 0) source.pause?.();
+    };
+    source.on('error', fail);
+    source.on('close', close);
+    source.on('end', finish);
+    source.on('data', collect);
     process.nextTick(() => {
-      if (this.finished) return;
-      for (const { source, input } of this.sources) {
-        if (this.finished) break;
-        try {
-          if (source.readableEnded) input.end();
-          else if (source.destroyed) setImmediate(() => {
-            if (!this.finished) this.destroy(source.errored || premature());
-          });
-          else if (typeof source.resume === 'function') source.resume();
-        } catch (error) { this.destroy(error); }
-      }
-      this.complete();
+      if (this.owner.finished || this.ready) return;
+      if (source.errored) return fail(source.errored);
+      if (source.readableEnded) return finish();
+      if (source.destroyed) return close();
+      try { source.resume?.(); } catch (error) { fail(error); }
     });
   }
-  _read() {}
-  get key() { return this.expose(this.keyInput); }
-  get secret() { return this.key; }
-  expose(input) {
-    if (!input.stream) {
-      input.stream = new Collector(this, input);
-      if (this.finished) input.stream.destroy();
-    }
-    return input.stream;
+  release() {
+    this.detach?.();
+    this.detach = this.source = null;
+    this.parts.length = 0;
+    this.sink?.destroy();
   }
-  collect(value, supplied, limit) {
-    const streamed = value != null && typeof value.pipe === 'function';
-    if (streamed && (typeof value.on !== 'function' || typeof value.removeListener !== 'function')) throw new TypeError('JWS input stream must support events');
-    const input = new Input(streamed ? undefined : value, supplied && !streamed, limit);
-    this.inputs.push(input);
-    if (streamed) {
-      let ended = false;
-      this.sources.push({ source: value, input,
-        onData: chunk => {
-          try { input.write(chunk); }
-          catch (error) { input.error = error; this.destroy(error); }
-        },
-        onError: error => this.destroy(error),
-        onEnd: () => {
-          ended = true;
-          try { input.end(); }
-          catch (error) { this.destroy(error); return; }
-          this.complete();
-        },
-        onClose: () => { if (!ended && !this.finished) this.destroy(premature()); } });
+}
+
+class Result extends Readable {
+  constructor(options, signing) {
+    super({objectMode: true});
+    this.limit = options.maxBuffer ?? constants.MAX_LENGTH;
+    if (!Number.isSafeInteger(this.limit) || this.limit < 0 || this.limit > constants.MAX_LENGTH) {
+      throw new RangeError('maxBuffer must be a valid byte count');
     }
-    return input;
-  }
-  cleanup() {
-    for (const { source, onError, onEnd, onClose, onData } of this.sources) {
-      source.removeListener('data', onData);
-      if (source.destroyed) {
-        // Cancellation must not expose an input error already queued for this
-        // event-loop turn, even when native .closed became true before emission.
-        const pendingError = () => {};
-        source.on('error', pendingError);
-        setImmediate(() => source.removeListener('error', pendingError));
-      }
-      source.removeListener('error', onError);
-      source.removeListener('end', onEnd);
-      source.removeListener('close', onClose);
-      if (typeof source.pause === 'function' && typeof source.listenerCount === 'function' && source.listenerCount('data') === 0) source.pause();
+    this.plan = signing ? compact.prepare(options.header) : null;
+    this.algorithm = this.plan?.alg ?? options.algorithm;
+    this.encoding = options.encoding;
+    const alias = signing ? 'privateKey' : 'publicKey';
+    const key = compact.pick(options, alias);
+    if (key == null && typeof this.algorithm === 'string' && this.algorithm.startsWith('HS') &&
+        [alias, 'key', 'secret'].some(k => Object.hasOwn(options, k))) {
+      throw new TypeError('secret must be a string or buffer or a KeyObject');
     }
-    this.sources = [];
-    for (const input of this.inputs) { input.chunks = null; input.stream?.destroy(); }
-  }
-  complete() {
-    if (this.finished) return this.result;
-    for (const input of this.inputs) if (input.error || input.stream?.errored) { this.destroy(input.error || input.stream.errored); return undefined; }
-    if (!this.keyInput.ready || !this.valueInput.ready) return undefined;
-    let result, decoded;
+    const input = signing ? options.payload : options.signature;
+    this.credential = new Port(this, key, key != null || this.algorithm === 'none');
+    this.content = new Port(this, input, input !== undefined);
+    this.finished = false;
     try {
-      if (this.signing) result = core.signPrepared(this.preparedHeader, this.valueInput.buffer, this.keyInput.buffer, this.encoding);
-      else {
-        const algorithm = this.algorithm;
-        const method = core.algorithmMethod(algorithm);
-        const parsed = core.parse(this.valueInput.buffer);
-        result = core.verifyParsed(parsed, algorithm, method, this.keyInput.buffer);
-        decoded = core.decodeParsed(parsed, { encoding: this.encoding });
-      }
-    } catch (error) { this.destroy(error); return undefined; }
-    this.result = result;
+      this.credential.attach();
+      this.content.attach();
+    } catch (error) {
+      this.release();
+      throw error;
+    }
+    process.nextTick(() => this.run());
+  }
+  get key() { return this.credential.writable(); }
+  get secret() { return this.key; }
+  _read() {}
+  release() {
     this.finished = true;
-    this.cleanup();
-    if (this.signing) this.emit('done', result);
+    this.credential.release();
+    this.content.release();
+  }
+  _destroy(error, next) {
+    if (!this.finished) this.release();
+    next(error);
+  }
+  run() {
+    if (this.finished || this.destroyed || this.running) return this.result;
+    for (const input of [this.credential, this.content]) {
+      const error = input.failure ?? input.sink?.errored;
+      if (error) { this.destroy(error); return; }
+    }
+    if (!this.credential.ready || !this.content.ready) return;
+    // A payload serializer can re-enter sign() or cancel this operation.
+    this.running = true;
+    const data = this.content.value, key = this.credential.value;
+    let decoded, result;
+    try {
+      if (this.plan) result = compact.seal(this.plan, data, key, this.encoding);
+      else {
+        const record = compact.read(data);
+        result = compact.check(record, this.algorithm, key);
+        decoded = compact.unpack(record, {encoding: this.encoding});
+      }
+    } catch (error) { this.destroy(error); return; }
+    if (this.destroyed) return;
+    this.result = result;
+    this.release();
+    if (this.plan) this.emit('done', result);
     else this.emit('done', result, decoded);
-    if (!this.destroyed) { this.push(result); this.push(null); }
+    if (!this.destroyed) {
+      this.push(result);
+      this.push(null);
+    }
     return result;
   }
-  _destroy(error, callback) {
-    this.finished = true;
-    this.cleanup();
-    callback(error);
-  }
 }
-class SignStream extends Operation {
-  constructor(options) { super(true, options); }
+
+class Signing extends Result {
+  get payload() { return this.content.writable(); }
   get privateKey() { return this.key; }
-  get payload() { return this.expose(this.valueInput); }
-  sign() { return this.complete(); }
+  sign() { return this.run(); }
 }
-class VerifyStream extends Operation {
-  constructor(options) { super(false, options); }
+class Verification extends Result {
+  get signature() { return this.content.writable(); }
   get publicKey() { return this.key; }
-  get signature() { return this.expose(this.valueInput); }
-  verify() { return this.complete(); }
+  verify() { return this.run(); }
 }
-exports.createSign = options => new SignStream(options);
-exports.createVerify = options => new VerifyStream(options);
+exports.signer = options => new Signing(options ?? {}, true);
+exports.verifier = options => new Verification(options ?? {}, false);

@@ -116,13 +116,16 @@ Buffer length. Exceeding the limit emits `ERR_JWS_INPUT_TOO_LARGE`.
 Intentional differences from upstream include correct UTF-8 headers, exact binary
 payloads, empty inputs, explicit header/algorithm agreement, canonical parsing,
 critical-extension validation and standard stream lifecycle behavior. No global
-payload or key cache is introduced. Each of the two private header caches holds
-at most 16 bounded records: 15 repeated headers and one admission candidate,
-with keys limited to 4,096 characters. Large encoded payloads reuse a lazy 64 KiB
-scratch buffer, cleared after every validation block. Node uses canonical lengths/tail bits, alphabet-alias checks and
-exact decoded byte counts. Bun retains exact encoding round trips because its
-Buffer.write decoder treats some invalid ASCII differently. Differential tests
-cover every byte value and the decoding block boundaries.
+payload or key cache is introduced. Each of the two header caches holds
+at most 16 immutable records with keys up to 4,096 characters. Incoming header
+keys are copied so that they cannot retain a larger token. Only the private
+JSON text and algorithm are reused. Each decoded header is a fresh object.
+
+Long payloads are validated in 65,536-character blocks. Node checks the
+alphabet aliases, Unicode range and decoded size. Bun compares every
+re-encoded block. Both also check the unused bits of the final group.
+A serializer that invokes `.sign()` again cannot trigger a second completion,
+and cancellation during serialization suppresses the result.
 
 The [focused tests](test/jws.test.cjs) cover all 12 signed algorithms, malformed
 tokens, byte offsets, Unicode, input mutation, native keys, errors, cancellation
@@ -134,18 +137,16 @@ Real `jsonwebtoken` and Google `JWTAccess` consumers are exercised by the
 [integration gate](../../scripts/integration.cjs), including callback-based JWT
 signing. Installed archive checks cover npm, Bun, CJS, ESM and TypeScript.
 
-The [current benchmark](bench/followup.cjs) compares upstream `jws`+`jwa`,
-`vjws` before these optimizations and the current implementation. The
-[original comparison](bench/results/README.md) also isolates inherited `vjwa` costs.
-See [current results and methodology](bench/results/followup/README.md) and the
-[central comparison](../../IMPROVEMENTS.md). These are package measurements, not
-application throughput claims.
+The [isolated benchmark](bench/isolated/README.md) exercises decoding,
+public-key verification, service-account signing and a 64 KiB HMAC payload.
+The [earlier comparison](bench/results/followup/README.md) predates the
+current implementation. See [central comparisons](../../IMPROVEMENTS.md#vjws).
 
 ```sh
 node --test packages/vjws/test/*.test.cjs
 bun test ./packages/vjws/test
-OUTPUT=packages/vjws/bench/results/followup/node-1.json node packages/vjws/bench/followup.cjs
-node packages/vjws/bench/summarize-followup.cjs --verify-current
+npm --prefix scripts/firebase-admin-conformance ci --ignore-scripts --no-audit --no-fund
 ```
 
-MIT. The upstream license and pinned runtime/test provenance are retained.
+VPM implements compact framing, header validation and the input and output
+streams in house. The original MIT notice and fixture provenance are retained.

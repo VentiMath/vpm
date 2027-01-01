@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-28",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "jws",
     "version": "4.0.1",
@@ -24,7 +24,7 @@
     "Preserve raw byte payloads, accept empty payloads and empty secrets, and honor non-JSON payload decoding encodings.",
     "Collect streamed chunks once, propagate source errors, and complete operations only once after both inputs finish.",
     "Keep bounded, private caches of serialized signing headers and validated parsing metadata; return fresh decoded objects and never cache payloads or keys.",
-    "Validate large payload encodings with native canonical base64url round trips.",
+    "Validate the compact alphabet, segment boundaries and canonical final groups directly, with no shared decoding scratch space.",
     "Provide native readable outputs, legacy input compatibility, cancellation cleanup and optional per-input maxBuffer limits.",
     "Avoid allocating Writable collectors for direct values unless their public input stream is accessed; reject writes to completed inputs before signing."
   ],
@@ -44,7 +44,7 @@
     "Generate native RSA/EC keys, including an actually encrypted private PEM. Bun uses P-384 for the wrong ES256 curve case because its crypto runtime does not support secp256k1.",
     "For VPM only, replace the invalid-key error case input a.b.c with eyJhbGciOiJFUzUxMiJ9.eA.AA so the token has a valid compact/header structure and reaches key validation. Malformed tokens intentionally return false before importing keys. The retained upstream test source is unchanged."
   ],
-  "performanceFollowup": {
+  "historicalPerformanceFollowup": {
     "baselineCommit": "adc9cb438db5daefe823e216d84be8b3ffca61cd",
     "changes": [
       "Replace source-stream Writable/pipe intermediaries with owned data/end/error/close handlers and a shared input state; materialize native Writable inputs only when requested.",
@@ -53,5 +53,10 @@
       "Retain only immutable algorithm strings in parsing metadata; validate header UTF-8 only when decoding produced a replacement character."
     ],
     "validation": "Differential canonical-encoding checks cover every byte value, wide-character aliases, surrogates, threshold and scratch-block edges. Tests also cover large binary signatures, HMAC key forms, paused/shared input sources and the original stream lifecycle boundaries."
-  }
+  },
+  "implementation": {
+    "kind": "independent",
+    "scope": "Compact JWS and one-result streams for Firebase Admin, Google token signing and JWT consumers. Includes strict header and payload framing and cancellable input collection."
+  },
+  "runtimeCodeSource": "Original VPM implementation. Upstream distribution and tests are retained as licensed comparison fixtures. Compatible diagnostics and MIT notice preserved."
 }

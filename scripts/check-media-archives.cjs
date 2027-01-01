@@ -115,7 +115,7 @@ try {
       assert.doesNotMatch(run('tar', ['-tzf', packed]), /\/(?:test|bench|node_modules)\//);
     }
     if (name === 'vgtoken') {
-      assert.deepEqual(metadata.dependencies, {vgaxios: '0.1.0', vjws: '0.1.0'});
+      assert.deepEqual(metadata.dependencies, {vgaxios: '0.1.0', vjws: require('../packages/vjws/package.json').version});
       assert.doesNotMatch(run('tar', ['-tzf', packed]), /\/(?:test|bench|node_modules)\//);
     }
     if (name === 'vuuid') {
@@ -349,7 +349,7 @@ try {
       assert.deepEqual(entries.sort(), ['LICENSE', 'README.md', 'PROVENANCE.json', 'index.d.ts', 'index.js', 'package.json', 'lib/core.js', 'lib/streams.js'].sort());
     }
     if (name === 'vjsonwebtoken') {
-      assert.deepEqual(metadata.dependencies, { vjws: '0.1.0', vms: require('../packages/vms/package.json').version });
+      assert.deepEqual(metadata.dependencies, { vjws: require('../packages/vjws/package.json').version, vms: require('../packages/vms/package.json').version });
       const entries = run('tar', ['-tzf', packed]).trim().split('\n').filter(file => !file.endsWith('/')).map(file => file.replace(/^package\//, ''));
       const lib = fs.readdirSync(path.join(root, 'packages/vjsonwebtoken/lib')).map(file => 'lib/' + file);
       assert.deepEqual(entries.sort(), ['LICENSE', 'README.md', 'PROVENANCE.json', 'index.d.ts', 'index.js', 'package.json', ...lib].sort());

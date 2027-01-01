@@ -107,9 +107,9 @@ test('large validation agrees with canonical encoding at all byte values and blo
   const header = b64('{"alg":"none"}');
   const characters = [...Array.from({ length: 256 }, (_, n) => String.fromCharCode(n)),
     '\u0100', '\u0141', '\u015f', '\u01ff', '\u0800', '\uff21', '\ud800', '\udfff', '😀'];
-  for (const length of [4096, 4098, 4099, 4100, 87380, 87382, 174760]) {
+  for (const length of [4096, 4098, 4099, 4100, 65534, 65536, 65538, 87380, 87382, 174760]) {
     const encoded = 'A'.repeat(length);
-    for (const position of [0, 3, Math.min(87379, length >> 1), length - 1]) for (const character of characters) {
+    for (const position of [0, 3, Math.min(87379, length >> 1), Math.min(65535, length - 1), Math.min(65536, length - 1), length - 1]) for (const character of characters) {
       const payload = encoded.slice(0, position) + character + encoded.slice(position + 1);
       const expected = Buffer.from(payload, 'base64url').toString('base64url') === payload;
       assert.equal(jws.isValid(header + '.' + payload + '.'), expected, `${length}/${position}/${character.charCodeAt(0)}`);
@@ -356,4 +356,28 @@ test('CJS/ESM exports, one VPM dependency and pinned upstream provenance', async
   assert.deepEqual(require('../package.json').dependencies, { vjwa: 'workspace:*' });
   for (const [file, hash] of Object.entries(require('../PROVENANCE.json').sha256)) assert.equal(
     crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, '..', file))).digest('hex'), hash, file);
+});
+
+test('a payload that calls sign during serialization cannot settle twice', async () => {
+  let calls = 0, completions = 0;
+  const payload = {toJSON() {
+    if (++calls === 1) assert.equal(signer.sign(), undefined);
+    return {answer: 42};
+  }};
+  const signer = jws.createSign({secret: 'key', header: {alg: 'HS256'}, payload});
+  signer.on('done', () => completions++);
+  const [token] = await waitDone(signer);
+  assert.equal(jws.decode(token).payload, '{"answer":42}');
+  assert.equal(calls, 1);
+  assert.equal(completions, 1);
+});
+
+test('cancellation inside a serializer suppresses output', async () => {
+  const payload = {toJSON() { signer.destroy(); return 42; }};
+  const signer = jws.createSign({secret: 'key', header: {alg: 'HS256'}, payload});
+  let completions = 0;
+  signer.on('done', () => completions++);
+  await once(signer, 'close');
+  assert.equal(completions, 0);
+  assert.equal(signer.sign(), undefined);
 });
