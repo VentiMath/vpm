@@ -33,7 +33,7 @@ async function main(){
  for(const manager of ['npm','bun']){
   const dir=path.join(scratch,manager);fs.mkdirSync(dir);
   const local=Object.fromEntries(manifest.packages.map(p=>[p.name,'file:'+path.join(directory,p.asset)]));
-  if(family==='vpostcss'||family==='vjsonwebtoken'||family==='vgaxios'){
+  if(family==='vpostcss'||family==='vjsonwebtoken'||family==='vgaxios'||family==='vread-package-up'){
    require(fixture+'/installed.cjs')({dir,manager,manifest,consumer,local,published,run,installOnly});
    continue;
   }
