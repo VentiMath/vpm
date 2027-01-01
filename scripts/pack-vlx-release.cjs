@@ -22,12 +22,16 @@ function build({ref,tag,out,externalPins={},packageName='vlx',tagPrefix='vlx',in
    const dir=path.join(temp,'packages',name),original=metadata[name],published=structuredClone(original);
    const provenance=JSON.parse(fs.readFileSync(path.join(dir,'PROVENANCE.json')));
    if(name==='vlx'){assert.equal(provenance.implementation.kind,'independent parser, layout and bounded PNG rasterizer implementation');assert.ok(tag==='vlx-'+original.version||tag.startsWith('vlx-'+original.version+'-'),'Tag must identify the VLX version');}
-   else if(name==='vqs'){
-    // The qs audit stores the verified registry version alongside the tarball.
-    assert.equal(provenance.source.package,'qs');
-    assert.equal(original.version,provenance.source.version);
+   else {
+    // Some package audits record the exact registry source instead of an
+    // upstream object. Only accept the direct v-prefixed name in this format.
+    const baseline=provenance.upstream ?? provenance.source;
+    if(!provenance.upstream) {
+     assert.ok(baseline?.package,name+': missing registry package');
+     assert.equal(name,'v'+baseline.package,name+': registry source does not match package');
+    }
+    assert.equal(original.version,baseline.version,name+': package version must match the upstream baseline');
    }
-   else assert.equal(original.version,provenance.upstream.version,name+': package version must match the upstream baseline');
    for(const field of ['dependencies','optionalDependencies'])for(const dependency of Object.keys(published[field]||{})) {
     // Only explicitly listed, version-matched dependencies may come from
     // outside this tag (e.g. previously released Tiptap extensions).
