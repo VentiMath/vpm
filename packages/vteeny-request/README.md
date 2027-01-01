@@ -93,3 +93,10 @@ and its multipart upload path. Focused tests cover deadlines, cancellation,
 immutable options, byte windows, credential stripping, TLS and proxy isolation.
 See [measurements](bench/results/README.md) for request timings and limitations,
 and [provenance](PROVENANCE.json) for the pinned source and Apache license.
+
+## Application checks
+
+The loopback checks exercise JSON listing responses and a 4 KiB media download with keep-alive. Timings include transport and body consumption. The Storage integration also checks failed transfers and the multipart envelope.
+
+[Isolated Node and Bun measurements](bench/isolated/README.md) include controls,
+process order and source hashes. These cases use local inputs.

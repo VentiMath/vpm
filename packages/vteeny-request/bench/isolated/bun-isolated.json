@@ -1,0 +1,1003 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2027-01-01T12:05:36.816Z",
+  "runtime": {
+    "node": "26.12.1",
+    "bun": "1.5.0",
+    "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.4",
+    "mimalloc": "3.6.0",
+    "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+    "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "1.3.2.1-motley",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "1.34.9",
+    "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+    "zstd": "1.5.7",
+    "v8": "14.6.202.34-node.40",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.1.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/firebase-admin-conformance/package-lock.json": "1b27b6f0e873a29b247c90dd5832c22de55276d178c86fffb896aeecb66d458b",
+    "../vnode-fetch/index.js": "98939365a1ffde081e3c8e1e3861f4734fdd22e97a9ed5a41b93ddd8ad0bacf0",
+    "../vstream-events/index.js": "fed2e7068ca3ae9fd62754f7874234e5db2623652436eb11f83548c562d70e14",
+    "PROVENANCE.json": "237fba3f410aa15aa7dae74c2ebfb7fb11f839e25773322a2f1515057a9f5c68",
+    "bench/isolated.cjs": "bfe8f02962e1fa4f28755afda23a752bec321d0ced31833ac8bfadaf5502c8dd",
+    "index.js": "e63cfe2daf3fcb38ea76994d96aab51b4b6fb2a4fbdfea156838d5afea8ba9bf",
+    "lib": "7fdf7d2b3e688c7ab9e9687fecf40f9a6876ce12c5516c30cdebafa9d3c7b064",
+    "package.json": "7ad0342e3c57b807f8342a934d85a88ef2090de53b1cd002219a80a074bc0232"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 59266,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Storage JSON over HTTP",
+            "iterations": 258,
+            "samples": [
+              58605.94573643416,
+              56532.7829457365,
+              57083.65503875984,
+              55356.26744186033,
+              55213.01937984494,
+              53625.968992248156,
+              60497.25581395351,
+              54517.44186046528,
+              50609.33333333335,
+              55197.189922480684,
+              62180.23255813961,
+              54026.810077519396
+            ]
+          },
+          {
+            "case": "Media download over HTTP",
+            "iterations": 109,
+            "samples": [
+              72508.02752293562,
+              63675.08256880683,
+              66623.85321100865,
+              73197.24770642251,
+              68404.04587155883,
+              80190.7522935785,
+              68464.06422018344,
+              83281.34862385338,
+              75038.22935779822,
+              73333.71559633041,
+              82382.64220183449,
+              72585.23853211003
+            ]
+          }
+        ],
+        "checksum": 6372
+      },
+      "vpm": {
+        "pid": 59267,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Storage JSON over HTTP",
+            "iterations": 258,
+            "samples": [
+              77722.7054263566,
+              70787.14728682168,
+              76427.97286821701,
+              71884.20542635645,
+              57051.034883720815,
+              60221.89922480631,
+              60935.88372093018,
+              70604.1666666666,
+              62311.36821705439,
+              60029.23255813961,
+              64123.70542635668,
+              64559.2674418605
+            ]
+          },
+          {
+            "case": "Media download over HTTP",
+            "iterations": 109,
+            "samples": [
+              73495.79816513738,
+              72363.91743119234,
+              93728.97247706412,
+              85453.36697247646,
+              88273.69724770676,
+              70975.15596330215,
+              81238.14678899093,
+              79222.86238532157,
+              74917.43119266,
+              75235.85321100989,
+              79086.39449541262,
+              68043.5779816512
+            ]
+          }
+        ],
+        "checksum": 3584
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 59277,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Storage JSON over HTTP",
+            "iterations": 55,
+            "samples": [
+              380409.85454545444,
+              183783.34545454578,
+              134304.5454545456,
+              165871.98181818248,
+              76568.94545454573,
+              114651.50909090921,
+              231802.2727272736,
+              97596.21818181833,
+              155131.05454545503,
+              165917.41818181783,
+              84426.50909090925,
+              82631.07272727294
+            ]
+          },
+          {
+            "case": "Media download over HTTP",
+            "iterations": 119,
+            "samples": [
+              86406.86554621857,
+              66910.00840336081,
+              83235.99159663857,
+              89552.8739495798,
+              95181.72268907593,
+              75092.08403361368,
+              73821.78151260538,
+              70146.35294117607,
+              94974.44537815136,
+              99078.43697479017,
+              68327.38655462152,
+              140520.65546218463
+            ]
+          }
+        ],
+        "checksum": 5104
+      },
+      "upstream": {
+        "pid": 59284,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Storage JSON over HTTP",
+            "iterations": 55,
+            "samples": [
+              63455.30909090888,
+              48062.10909090912,
+              50184.83636363633,
+              70659.8545454545,
+              54248.49090909085,
+              59658.34545454527,
+              49000.00000000039,
+              52909.85454545462,
+              62268.945454545385,
+              74676.50909090883,
+              62131.07272727246,
+              56006.81818181825
+            ]
+          },
+          {
+            "case": "Media download over HTTP",
+            "iterations": 119,
+            "samples": [
+              71671.5630252104,
+              81587.88235294115,
+              60530.46218487395,
+              81540.96638655504,
+              75320.72268907564,
+              70626.75630252101,
+              71300.7647058826,
+              65614.84873949554,
+              81034.6638655462,
+              76080.52941176474,
+              74351.53781512541,
+              70778.01680672294
+            ]
+          }
+        ],
+        "checksum": 4743
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 59288,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Storage JSON over HTTP",
+            "iterations": 192,
+            "samples": [
+              59074.000000000146,
+              72966.58333333343,
+              58889.75520833325,
+              55121.312499999854,
+              55781.031250000146,
+              60537.328124999825,
+              46693.57812500004,
+              54233.93750000027,
+              60418.61979166659,
+              55819.66145833335,
+              52595.92187499991,
+              59168.401041666504
+            ]
+          },
+          {
+            "case": "Media download over HTTP",
+            "iterations": 140,
+            "samples": [
+              82409.82142857142,
+              68241.96428571391,
+              103276.78571428578,
+              64689.58571428597,
+              85378.27857142832,
+              84159.82142857143,
+              88219.64285714329,
+              68788.0928571433,
+              84153.27142857092,
+              94836.90714285687,
+              73014.88571428567,
+              64953.27142857102
+            ]
+          }
+        ],
+        "checksum": 5960
+      },
+      "vpm": {
+        "pid": 59289,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Storage JSON over HTTP",
+            "iterations": 192,
+            "samples": [
+              104771.48437499977,
+              73832.68229166676,
+              70582.4635416666,
+              66111.54687500006,
+              61360.02604166653,
+              69312.06249999988,
+              76057.29166666672,
+              65684.89583333352,
+              65913.63020833333,
+              86915.58333333334,
+              105376.95312500025,
+              69305.33854166664
+            ]
+          },
+          {
+            "case": "Media download over HTTP",
+            "iterations": 140,
+            "samples": [
+              64809.52857142889,
+              63329.16428571431,
+              75359.82142857165,
+              76024.1071428579,
+              81038.68571428572,
+              69234.82142857113,
+              72514.58571428609,
+              56202.678571428674,
+              70306.84999999966,
+              68516.07142857168,
+              74121.42857142825,
+              62946.12857142852
+            ]
+          }
+        ],
+        "checksum": 3584
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 59290,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Storage JSON over HTTP",
+            "iterations": 160,
+            "samples": [
+              88383.85624999994,
+              76403.64999999978,
+              71688.79999999973,
+              71144.01249999992,
+              67409.63125000015,
+              67330.46875,
+              58772.13750000009,
+              66819.79375000004,
+              59973.693749999766,
+              61278.12500000012,
+              71117.96874999997,
+              52992.44999999999
+            ]
+          },
+          {
+            "case": "Media download over HTTP",
+            "iterations": 160,
+            "samples": [
+              63880.987499999974,
+              75691.92500000028,
+              66554.6875000004,
+              63423.96249999993,
+              53894.7874999998,
+              60436.981249999626,
+              54440.10625000005,
+              82139.58125000005,
+              57982.03124999972,
+              69349.21874999985,
+              60223.17500000014,
+              61473.693749999824
+            ]
+          }
+        ],
+        "checksum": 5816
+      },
+      "upstream": {
+        "pid": 59291,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Storage JSON over HTTP",
+            "iterations": 160,
+            "samples": [
+              57477.86250000005,
+              57330.20625000016,
+              52552.343750000044,
+              56076.043749999735,
+              54253.90624999977,
+              54086.97500000023,
+              52775.26250000015,
+              54806.25000000004,
+              43462.500000000044,
+              71855.73125000033,
+              52982.55000000012,
+              49763.281250000095
+            ]
+          },
+          {
+            "case": "Media download over HTTP",
+            "iterations": 160,
+            "samples": [
+              68774.73750000008,
+              75757.28750000011,
+              74085.93749999994,
+              75360.93749999964,
+              67835.1562500005,
+              69019.0125000001,
+              73993.23124999952,
+              90604.42500000008,
+              79144.79375000027,
+              66972.39374999952,
+              57985.674999999756,
+              58434.637500000266
+            ]
+          }
+        ],
+        "checksum": 3776
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 59295,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Storage JSON over HTTP",
+            "iterations": 131,
+            "samples": [
+              124305.34351145054,
+              140204.5190839695,
+              122645.67938931302,
+              127975.19083969503,
+              63029.25954198495,
+              57158.709923664246,
+              51041.67175572529,
+              53159.351145038396,
+              41346.69465648873,
+              61611.00763358761,
+              60507.63358778608,
+              93036.89312977108
+            ]
+          },
+          {
+            "case": "Media download over HTTP",
+            "iterations": 42,
+            "samples": [
+              294617.0476190478,
+              81303.57142857206,
+              66699.40476190494,
+              61191.47619047486,
+              175035.71428571397,
+              100581.33333333109,
+              96751.97619047605,
+              143182.54761904624,
+              135921.61904761908,
+              104373.00000000148,
+              93710.30952380958,
+              141188.50000000108
+            ]
+          }
+        ],
+        "checksum": 4744
+      },
+      "vpm": {
+        "pid": 59347,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Storage JSON over HTTP",
+            "iterations": 131,
+            "samples": [
+              88204.51145038143,
+              109454.19847328252,
+              79453.24427480943,
+              48559.16030534382,
+              67246.50381679411,
+              61477.09923664111,
+              53444.33587786231,
+              47948.15267175567,
+              56394.404580152834,
+              66538.16793893126,
+              41525.763358778844,
+              48606.23664122129
+            ]
+          },
+          {
+            "case": "Media download over HTTP",
+            "iterations": 42,
+            "samples": [
+              67471.2380952385,
+              171923.59523809436,
+              168168.642857143,
+              56781.73809523709,
+              62450.40476190546,
+              65778.76190476131,
+              81211.3095238103,
+              54066.45238095042,
+              50267.85714285541,
+              70626.97619047531,
+              70592.26190476205,
+              64876.97619047594
+            ]
+          }
+        ],
+        "checksum": 4270
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 59397,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Storage JSON over HTTP",
+            "iterations": 267,
+            "samples": [
+              51284.018726591785,
+              56295.25468164805,
+              56530.43071161039,
+              57171.97378277163,
+              48681.17977528098,
+              53796.037453183504,
+              59662.92134831464,
+              59801.65543071158,
+              60862.981273408135,
+              56841.76029962557,
+              70261.54681647946,
+              69757.33333333327
+            ]
+          },
+          {
+            "case": "Media download over HTTP",
+            "iterations": 53,
+            "samples": [
+              180143.8679245269,
+              199485.84905660455,
+              70199.6792452815,
+              64465.39622641655,
+              49935.528301886116,
+              113444.16981131966,
+              83961.49056603841,
+              56165.88679245155,
+              91266.50943396255,
+              77812.90566037809,
+              61311.3207547172,
+              67442.62264151032
+            ]
+          }
+        ],
+        "checksum": 6154
+      },
+      "upstream": {
+        "pid": 59412,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Storage JSON over HTTP",
+            "iterations": 267,
+            "samples": [
+              60387.95131086141,
+              63130.77528089879,
+              41394.35205992497,
+              45593.00749063675,
+              55059.146067415866,
+              65616.88764044935,
+              64207.086142322,
+              93943.50561797757,
+              60296.8164794009,
+              59670.41198501879,
+              54627.651685393204,
+              85715.19850187271
+            ]
+          },
+          {
+            "case": "Media download over HTTP",
+            "iterations": 53,
+            "samples": [
+              120154.88679245242,
+              59669.81132075515,
+              73048.75471698084,
+              110216.9811320754,
+              122988.99999999999,
+              98169.81132075639,
+              61906.452830190006,
+              82503.94339622615,
+              94024.3584905662,
+              82732.69811320676,
+              75073.90566037566,
+              66684.75471698208
+            ]
+          }
+        ],
+        "checksum": 3921
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Storage JSON over HTTP",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 55284.64341085263,
+          "vpmNs": 64341.48643410859,
+          "changePct": 16.382203925870066
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 57832.58181818176,
+          "vpmNs": 144717.8000000003,
+          "changePct": 150.23575889275455
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 57354.7083333333,
+          "vpmNs": 69947.26302083324,
+          "changePct": 21.955572704362304
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 54170.440625,
+          "vpmNs": 67370.05000000008,
+          "changePct": 24.36681190462455
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 62320.13358778628,
+          "vpmNs": 58935.75190839697,
+          "changePct": -5.4306393207934285
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 60342.383895131155,
+          "vpmNs": 57006.867041198595,
+          "changePct": -5.5276517741316695
+        }
+      ]
+    },
+    {
+      "case": "Media download over HTTP",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 72891.24311926626,
+          "vpmNs": 77161.12385321126,
+          "changePct": 5.857878877108091
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 73011.55042016791,
+          "vpmNs": 84821.42857142858,
+          "changePct": 16.175355931078037
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 83281.54642857116,
+          "vpmNs": 69770.8357142854,
+          "changePct": -16.2229344838999
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 71506.12187499981,
+          "vpmNs": 62448.828124999876,
+          "changePct": -12.666459196085377
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 102477.16666666628,
+          "vpmNs": 66624.99999999991,
+          "changePct": -34.98551709893082
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 82618.32075471646,
+          "vpmNs": 74006.2924528298,
+          "changePct": -10.423872360532116
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Storage JSON over HTTP",
+      "upstream_ns": 56320,
+      "vpm_ns": 68659,
+      "change_pct": 23.2,
+      "upstream_first_pct": 19.2,
+      "vpm_first_pct": 87.3,
+      "process_range_pct": "16.4, 150.2, 22.0, 24.4",
+      "control_max_abs_pct": 5.5,
+      "evidence": "higher time in every pair, beyond control spread"
+    },
+    {
+      "case": "Media download over HTTP",
+      "upstream_ns": 72951,
+      "vpm_ns": 73466,
+      "change_pct": -3.4,
+      "upstream_first_pct": -5.2,
+      "vpm_first_pct": 1.8,
+      "process_range_pct": "5.9, 16.2, -16.2, -12.7",
+      "control_max_abs_pct": 35,
+      "evidence": "unestablished at this precision"
+    }
+  ]
+}

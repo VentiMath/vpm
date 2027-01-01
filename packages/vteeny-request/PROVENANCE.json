@@ -1,6 +1,6 @@
 {
   "license": "Apache-2.0",
-  "checkedOn": "2026-10-29",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "teeny-request",
     "version": "11.1.1",
@@ -14,7 +14,12 @@
     "directory": "core/packages/teeny-request",
     "manifest": "scripts/teeny-conformance/upstream/SHA256.json"
   },
-  "dependencies": {"node-fetch": "vnode-fetch", "http-proxy-agent": "vhttp-proxy-agent", "https-proxy-agent": "vhttps-proxy-agent", "stream-events": "vstream-events"},
+  "dependencies": {
+    "node-fetch": "vnode-fetch",
+    "http-proxy-agent": "vhttp-proxy-agent",
+    "https-proxy-agent": "vhttps-proxy-agent",
+    "stream-events": "vstream-events"
+  },
   "changes": [
     "Use the same Node-stream transport on Node 24 and Bun, retaining SDK callback and lazy download APIs.",
     "Enforce a total deadline through redirects and response bodies; propagate cancellation to connections and upload streams.",
@@ -28,5 +33,10 @@
     "Supply HTTPS metadata to Nock on Bun, equally for both implementations; real HTTP/TLS tests run without that shim.",
     "Retain two skipped upstream multipart tests and add real-network multipart regressions.",
     "Require the published Node control to reproduce exactly its two error-message/compression-header assertion failures."
-  ]
+  ],
+  "implementation": {
+    "kind": "independent",
+    "scope": "Storage JSON and media downloads through the callback and streaming SDK transport."
+  },
+  "runtimeCodeSource": "VPM implementation. The upstream package is an external comparison fixture. See the source and license records for test provenance."
 }

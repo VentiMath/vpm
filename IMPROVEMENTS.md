@@ -2870,6 +2870,8 @@ claims are unwarranted. All samples, controls and process variation are retained
 
 ## vteeny-request
 
+The loopback checks exercise JSON listing responses and a 4 KiB media download with keep-alive. Timings include transport and body consumption. The Storage integration also checks failed transfers and the multipart envelope. See the [vteeny-request measurements](packages/vteeny-request/bench/isolated/README.md).
+
 **Target:** teeny-request 11.1.1 callback/download API and Cloud Storage 8.4.0
 multipart uploads. Four upstream dependencies become four VPM dependencies:
 `vnode-fetch`, both proxy agents and `vstream-events`. The complete runtime

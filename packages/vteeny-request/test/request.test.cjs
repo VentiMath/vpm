@@ -172,3 +172,20 @@ test('callback decoding preserves split multibyte UTF-8 and detects premature cl
   assert.deepEqual((await call({uri})).body,{value:'🌎 café'});
   await assert.rejects(call({uri:uri+'/truncated'}));
 });
+
+test('a resumed Storage response streams the requested range as exact bytes', async t => {
+  const block = Buffer.from([0x00,0x41,0x80,0xff,0x00,0xd0]);
+  const {uri} = await serve(t, (req,res) => {
+    assert.equal(req.headers.range,'bytes=2-5');
+    res.writeHead(206,{'content-range':'bytes 2-5/6'});
+    res.write(block.subarray(2,4));
+    res.end(block.subarray(4));
+  });
+  const incoming = teenyRequest({uri,proxy:false,headers:{Range:'bytes=2-5'}});
+  const chunks = [];
+  let status;
+  incoming.on('response', res => {status = res.statusCode;});
+  for await (const chunk of incoming) chunks.push(chunk);
+  assert.equal(status,206);
+  assert.deepEqual(Buffer.concat(chunks),block.subarray(2));
+});
