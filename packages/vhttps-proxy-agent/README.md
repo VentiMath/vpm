@@ -100,7 +100,7 @@ node scripts/integration.cjs
 bun scripts/integration.cjs
 ```
 
-The 33 focused tests cover four HTTP/TLS proxy/destination combinations, pooling,
+The 34 focused tests cover four HTTP/TLS proxy/destination combinations, pooling,
 credentials, SNI, cancellation, queue recovery, deadlines, malformed/oversized
 headers, fragmentation and imports. All 18
 [pinned upstream cases](../../scripts/https-proxy-conformance/README.md) run on
@@ -115,3 +115,10 @@ and [provenance](PROVENANCE.json) for source and fixture details.
 ## License
 
 MIT; upstream attribution is retained in [LICENSE](LICENSE).
+
+## Application checks
+
+The Storage CONNECT check sends a synthetic signed object path through a local tunnel. The proxy sees the destination authority, while the destination receives the original escaped path and query.
+
+[Isolated Node and Bun measurements](bench/isolated/README.md) include controls,
+process order and source hashes. These cases use local inputs.

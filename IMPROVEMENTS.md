@@ -3275,6 +3275,8 @@ agent JSON/gzip paths take 16%/18% less time. See the report for all controls.
 
 ## vhttps-proxy-agent
 
+The Storage CONNECT check sends a synthetic signed object path through a local tunnel. The proxy sees the destination authority, while the destination receives the original escaped path and query. See the [vhttps-proxy-agent measurements](packages/vhttps-proxy-agent/bench/isolated/README.md).
+
 Replaces `https-proxy-agent` 7.0.6 with HTTP CONNECT transport through HTTP and
 HTTPS proxies. Its two direct dependencies are `vagent-base` and `vdebug`; the
 complete external tree also includes `vms`. This preserves the upstream direct

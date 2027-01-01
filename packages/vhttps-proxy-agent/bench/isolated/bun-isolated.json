@@ -1,0 +1,1002 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2027-01-01T12:04:21.724Z",
+  "runtime": {
+    "node": "26.12.1",
+    "bun": "1.5.0",
+    "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+    "openssl": "1.1.0",
+    "llhttp": "9.4.4",
+    "mimalloc": "3.6.0",
+    "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+    "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+    "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+    "zlib": "1.3.2.1-motley",
+    "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+    "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+    "ares": "1.34.9",
+    "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+    "zstd": "1.5.7",
+    "v8": "14.6.202.34-node.40",
+    "uv": "1.48.0",
+    "napi": "10",
+    "icu": "78.1",
+    "unicode": "17.0",
+    "sqlite": "3.51.0",
+    "typescript": "7.1.2",
+    "modules": "147"
+  },
+  "cpu": "Apple M1 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "calibration": false,
+  "validationOnly": false,
+  "settings": {
+    "pairs": 4,
+    "controls": 2,
+    "rounds": 12,
+    "warmupMs": 150,
+    "blockMs": 10,
+    "maxIterations": 1000000
+  },
+  "hashes": {
+    "../../scripts/bench-paired.cjs": "aa698a2ec3d3fabb1d4c8135021bb4fd619c01abdff15e42e4b10b1fe3d329b0",
+    "../../scripts/bench-process.cjs": "7b9187beee078b395b10287f497a42e3dcc329914d19ba08aa58601b8bba14bc",
+    "../../scripts/firebase-admin-conformance/package-lock.json": "1b27b6f0e873a29b247c90dd5832c22de55276d178c86fffb896aeecb66d458b",
+    "../vagent-base/index.js": "731eaba1027bff984d63a3ea2b968ffecfad1f151a8ae94c4644156df68090ce",
+    "PROVENANCE.json": "616b47d0ea42275276826fd5e93e091e8fad70cc1f8e3f3249336a6ecb848c3a",
+    "bench/isolated.cjs": "ad0547ddbcd46eb27011a10efd15f0c6d3c61bc90bcffedbbbfa4012c1efe1f2",
+    "index.js": "44c432e83314f5917486cc7b4e4fc79b1e9a07bed86cbdd70a73dfb48766042f",
+    "lib": "455bd984974fb5321953d01512515d549075b939d5c16d8d6d3775c8b75ae4f6",
+    "package.json": "92ab745687a2b239523f8ea81aba8c49a420de084e3538de583feabb6f9fb7f6"
+  },
+  "methodology": "One timed implementation per fresh process; four comparison pairs and two identical-source control pairs; balanced AB/BA process order; same iteration count within a pair; warmup and result validation outside timing; raw samples retained without trimming. Per-process medians are the comparison units. This limits JIT cross-contamination and order effects; it does not eliminate environmental noise.",
+  "runs": [
+    {
+      "pair": 0,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 58196,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Plain proxy setup",
+            "iterations": 16771,
+            "samples": [
+              518.0669011984977,
+              476.61385725359247,
+              505.56269751356496,
+              494.6559537296521,
+              508.2284896547603,
+              483.47343628883283,
+              490.90441834118394,
+              514.8694174467845,
+              494.90435871444544,
+              520.6830242680812,
+              464.1966489774,
+              460.7904120207497
+            ]
+          },
+          {
+            "case": "Authenticated proxy setup",
+            "iterations": 11253,
+            "samples": [
+              603.2280280814037,
+              577.8570159068663,
+              577.6126366302298,
+              594.2378032524664,
+              572.6065937972078,
+              616.5244823602641,
+              611.6813294232628,
+              582.6113036523551,
+              613.1142806362716,
+              622.4303741224514,
+              655.2992979649806,
+              622.8154269972482
+            ]
+          }
+        ],
+        "checksum": 10560
+      },
+      "vpm": {
+        "pid": 58215,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Plain proxy setup",
+            "iterations": 16771,
+            "samples": [
+              943.4291336235166,
+              912.1151988551675,
+              910.6269751356518,
+              978.5592391628389,
+              928.1622443503676,
+              924.9970186631687,
+              918.3784508973831,
+              964.0326158249372,
+              934.4950807942279,
+              962.1593822670078,
+              967.806570866377,
+              944.4254367658484
+            ]
+          },
+          {
+            "case": "Authenticated proxy setup",
+            "iterations": 11253,
+            "samples": [
+              1558.810272816138,
+              1458.8554163334259,
+              1507.7312716608901,
+              1620.697414022927,
+              1457.148404869812,
+              1576.075979738738,
+              1552.0638940726915,
+              1654.1737314493917,
+              1525.5673153825608,
+              1517.4879587665482,
+              1687.0279036701277,
+              1511.1303652359322
+            ]
+          }
+        ],
+        "checksum": 3328
+      }
+    },
+    {
+      "pair": 1,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 58257,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Plain proxy setup",
+            "iterations": 6812,
+            "samples": [
+              828.5317087492657,
+              836.8687610099822,
+              988.4395184967701,
+              825.4367293012363,
+              873.9540516735165,
+              817.870522607165,
+              1092.7958015267195,
+              844.9060481503248,
+              895.1849677040495,
+              870.9079565472698,
+              1063.8457134468579,
+              846.4474456840898
+            ]
+          },
+          {
+            "case": "Authenticated proxy setup",
+            "iterations": 6475,
+            "samples": [
+              1381.3836293436284,
+              1546.1325096525113,
+              1382.3680308880291,
+              1338.9124324324357,
+              1585.778687258689,
+              1368.0824710424645,
+              1574.1956756756706,
+              1422.0012355212316,
+              1404.530347490348,
+              1496.2613127413024,
+              1314.305019305022,
+              1603.8931274131326
+            ]
+          }
+        ],
+        "checksum": 11776
+      },
+      "upstream": {
+        "pid": 58259,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Plain proxy setup",
+            "iterations": 6812,
+            "samples": [
+              496.5869054609494,
+              468.9945684086919,
+              467.0861714621263,
+              465.18394010569676,
+              486.34762184380753,
+              508.0434527304753,
+              485.8765413975364,
+              441.9895772166752,
+              467.4409864944193,
+              472.21814445096743,
+              455.0609219025287,
+              475.55182031708904
+            ]
+          },
+          {
+            "case": "Authenticated proxy setup",
+            "iterations": 6475,
+            "samples": [
+              586.7567567567525,
+              552.9729729729687,
+              479.07984555984297,
+              540.8880308880315,
+              574.658996138994,
+              558.7772972972994,
+              545.231660231659,
+              567.2844787644841,
+              546.4285714285683,
+              557.2908108108085,
+              562.2522007721997,
+              548.1530501930474
+            ]
+          }
+        ],
+        "checksum": 7808
+      }
+    },
+    {
+      "pair": 2,
+      "control": false,
+      "first": "upstream",
+      "upstream": {
+        "pid": 58264,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Plain proxy setup",
+            "iterations": 26277,
+            "samples": [
+              440.41210944932845,
+              432.6581801575529,
+              446.2473646154435,
+              444.62994253529666,
+              455.617079575293,
+              444.0496251474676,
+              450.0180766449753,
+              421.6805571412273,
+              449.86425391026324,
+              470.11801194961424,
+              453.4684705255552,
+              439.834912661261
+            ]
+          },
+          {
+            "case": "Authenticated proxy setup",
+            "iterations": 18161,
+            "samples": [
+              577.22592368262,
+              533.060789604098,
+              523.7276031055587,
+              545.3604977699433,
+              531.0899730191073,
+              559.582842354498,
+              552.9615109300139,
+              539.0442706899458,
+              553.0509883817018,
+              526.1388690050103,
+              567.0690490611751,
+              562.6089422388626
+            ]
+          }
+        ],
+        "checksum": 11328
+      },
+      "vpm": {
+        "pid": 58265,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Plain proxy setup",
+            "iterations": 26277,
+            "samples": [
+              970.6444799634664,
+              957.5531833923209,
+              964.1194580812108,
+              956.409902195838,
+              918.6646116375534,
+              913.5254404992957,
+              967.0688054191887,
+              1007.2623587167479,
+              1020.0444875746861,
+              991.483388514672,
+              1050.6748867831207,
+              1036.0470373330281
+            ]
+          },
+          {
+            "case": "Authenticated proxy setup",
+            "iterations": 18161,
+            "samples": [
+              1553.0050658003402,
+              1607.9533615990313,
+              1596.8903144099995,
+              1599.4438632233916,
+              1565.4653378117966,
+              1647.4358790815547,
+              1490.4947414789897,
+              1586.6394471670087,
+              1214.5118660866674,
+              1275.6180827046992,
+              1271.8715379109105,
+              1345.4334563074688
+            ]
+          }
+        ],
+        "checksum": 2944
+      }
+    },
+    {
+      "pair": 3,
+      "control": false,
+      "first": "vpm",
+      "vpm": {
+        "pid": 58283,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Plain proxy setup",
+            "iterations": 8456,
+            "samples": [
+              914.7893803216675,
+              739.4945600756885,
+              896.4640491958373,
+              801.7088457899738,
+              941.7179517502364,
+              812.5098155156081,
+              952.2774361400192,
+              809.8293519394507,
+              957.1705298013229,
+              939.2935193945096,
+              809.839167455063,
+              957.2738883632886
+            ]
+          },
+          {
+            "case": "Authenticated proxy setup",
+            "iterations": 4920,
+            "samples": [
+              1433.3672764227636,
+              1379.446138211384,
+              1462.2205284552815,
+              1335.8231707317068,
+              1444.740853658531,
+              1411.4158536585358,
+              1342.3695121951264,
+              1346.7733739837402,
+              1436.9156504064988,
+              1625.3048780487743,
+              1333.773780487814,
+              1315.3201219512127
+            ]
+          }
+        ],
+        "checksum": 10880
+      },
+      "upstream": {
+        "pid": 58284,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Plain proxy setup",
+            "iterations": 8456,
+            "samples": [
+              479.6002838221375,
+              423.03299432355755,
+              422.0425733207192,
+              436.775662251656,
+              436.1795175023649,
+              472.67715231788156,
+              448.89723273415274,
+              426.96511352885676,
+              451.7107379375572,
+              452.34153263954454,
+              478.8315988647122,
+              422.6436849574285
+            ]
+          },
+          {
+            "case": "Authenticated proxy setup",
+            "iterations": 4920,
+            "samples": [
+              576.2026422764266,
+              559.9170731707335,
+              481.7327235772418,
+              609.7815040650343,
+              561.6869918699232,
+              464.09207317072577,
+              569.8764227642366,
+              566.8867886178872,
+              489.3886178861847,
+              602.1934959349551,
+              588.5077235772396,
+              607.5965447154462
+            ]
+          }
+        ],
+        "checksum": 8256
+      }
+    },
+    {
+      "pair": 0,
+      "control": true,
+      "first": "upstream",
+      "upstream": {
+        "pid": 58285,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Plain proxy setup",
+            "iterations": 23640,
+            "samples": [
+              452.33007614213204,
+              427.61209813874854,
+              449.84665820643,
+              436.34555837563494,
+              434.829737732656,
+              430.7987732656509,
+              458.97669204737764,
+              465.7959813874786,
+              458.7034686971235,
+              459.5124788494067,
+              417.9920896785103,
+              450.7861252115063
+            ]
+          },
+          {
+            "case": "Authenticated proxy setup",
+            "iterations": 16765,
+            "samples": [
+              563.6345958842841,
+              524.7117208470016,
+              873.5535341485241,
+              591.4901878914411,
+              534.9413659409495,
+              555.6516552341145,
+              525.0645988666829,
+              562.8094243960592,
+              518.7145839546653,
+              537.5534148523686,
+              572.7408291082598,
+              542.5191172084691
+            ]
+          }
+        ],
+        "checksum": 12288
+      },
+      "vpm": {
+        "pid": 58286,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Plain proxy setup",
+            "iterations": 23640,
+            "samples": [
+              460.1328680203049,
+              442.8140862944157,
+              460.55414551607515,
+              481.2817258883236,
+              462.46298646361987,
+              498.2656514382401,
+              480.3369712351944,
+              444.9467851099841,
+              464.70139593908675,
+              465.14733502538064,
+              490.4205583756351,
+              469.8797800338408
+            ]
+          },
+          {
+            "case": "Authenticated proxy setup",
+            "iterations": 16765,
+            "samples": [
+              542.7129734566106,
+              543.6797494780775,
+              536.5468535639754,
+              542.6731881896841,
+              574.8111541902839,
+              523.3844915001491,
+              567.5937369519842,
+              546.4011929615234,
+              540.5482254697262,
+              560.4557709513849,
+              520.7326573218035,
+              552.6742022069784
+            ]
+          }
+        ],
+        "checksum": 4096
+      }
+    },
+    {
+      "pair": 1,
+      "control": true,
+      "first": "vpm",
+      "vpm": {
+        "pid": 58287,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Plain proxy setup",
+            "iterations": 18242,
+            "samples": [
+              485.32463545663916,
+              462.12953623506104,
+              491.0417169170047,
+              499.42670759785165,
+              463.4725359061508,
+              498.5724153053373,
+              477.5152395570681,
+              482.1793662975539,
+              488.7873040236804,
+              530.1502028286368,
+              501.32024997259055,
+              518.4578445345887
+            ]
+          },
+          {
+            "case": "Authenticated proxy setup",
+            "iterations": 16496,
+            "samples": [
+              669.3693622696384,
+              815.0284311348199,
+              718.4898157129012,
+              624.5276430649893,
+              540.6209990300692,
+              582.2270247332694,
+              705.6180286129947,
+              573.962354510183,
+              578.8423254122216,
+              603.8206231813734,
+              562.2120514063978,
+              564.2504243452938
+            ]
+          }
+        ],
+        "checksum": 11328
+      },
+      "upstream": {
+        "pid": 58333,
+        "runtime": {
+          "node": "26.12.1",
+          "bun": "1.5.0",
+          "boringssl": "3b0ec9f1c48faf732ff266a876053a503da3cb2d",
+          "openssl": "1.1.0",
+          "llhttp": "9.4.4",
+          "mimalloc": "3.6.0",
+          "uwebsockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "webkit": "98ba5155977261a0fdb17431816ab17b7fff031b",
+          "zig": "04e7f6ac1e009525bc00934f20199c68f04e0a24",
+          "zlib": "1.3.2.1-motley",
+          "tinycc": "05f0fafaa3be31e31d7b4b5c17dc60f62c991171",
+          "lolhtml": "725ce499aa9b71e38b7a2d0a9fbb6d7294a4079e",
+          "ares": "1.34.9",
+          "usockets": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+          "zstd": "1.5.7",
+          "v8": "14.6.202.34-node.40",
+          "uv": "1.48.0",
+          "napi": "10",
+          "icu": "78.1",
+          "unicode": "17.0",
+          "sqlite": "3.51.0",
+          "typescript": "7.1.2",
+          "modules": "147"
+        },
+        "rows": [
+          {
+            "case": "Plain proxy setup",
+            "iterations": 18242,
+            "samples": [
+              470.4504988488096,
+              615.5872163140011,
+              482.7115996053076,
+              517.2655958776448,
+              479.5686876438998,
+              514.7873040236814,
+              456.4466615502692,
+              521.6213134524733,
+              459.32918539633704,
+              434.51469137156096,
+              455.0122245367814,
+              469.4546650586578
+            ]
+          },
+          {
+            "case": "Authenticated proxy setup",
+            "iterations": 16496,
+            "samples": [
+              551.2826745877813,
+              569.4359844810864,
+              541.4923617846748,
+              526.3195320077625,
+              570.5549830261888,
+              525.3294131910777,
+              541.1993816682854,
+              545.6095417070851,
+              532.5230358874867,
+              563.9043404461721,
+              552.7451503394734,
+              532.8438409311368
+            ]
+          }
+        ],
+        "checksum": 4032
+      }
+    }
+  ],
+  "rows": [
+    {
+      "case": "Plain proxy setup",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 494.78015622204873,
+          "vpmNs": 938.9621072088722,
+          "changePct": 89.77359851664752
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 470.6063564298297,
+          "vpmNs": 858.6777011156798,
+          "changePct": 82.46198534798455
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 445.43865357537004,
+          "vpmNs": 968.8566426913276,
+          "changePct": 117.50618966600146
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 442.83644749290437,
+          "vpmNs": 905.6267147587524,
+          "changePct": 104.50591180692359
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 450.3163917089681,
+          "vpmNs": 464.9243654822337,
+          "changePct": 3.243935606658188
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 475.0095932463547,
+          "vpmNs": 489.9145104703425,
+          "changePct": 3.137813938056122
+        }
+      ]
+    },
+    {
+      "case": "Authenticated proxy setup",
+      "processes": [
+        {
+          "first": "upstream",
+          "upstreamNs": 607.4546787523333,
+          "vpmNs": 1538.8156047276261,
+          "changePct": 153.32187874299342
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 555.1318918918886,
+          "vpmNs": 1413.2657915057898,
+          "changePct": 154.58198531692756
+        },
+        {
+          "first": "upstream",
+          "upstreamNs": 549.1610043499786,
+          "vpmNs": 1559.2352018060683,
+          "changePct": 183.93043013891287
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 568.3816056910618,
+          "vpmNs": 1395.4309959349598,
+          "changePct": 145.5095277473551
+        }
+      ],
+      "controls": [
+        {
+          "first": "upstream",
+          "upstreamNs": 549.0853862212919,
+          "vpmNs": 543.1963614673441,
+          "changePct": -1.0725152957493544
+        },
+        {
+          "first": "vpm",
+          "upstreamNs": 543.55095174588,
+          "vpmNs": 593.0238239573214,
+          "changePct": 9.10179111130891
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "case": "Plain proxy setup",
+      "upstream_ns": 458,
+      "vpm_ns": 922,
+      "change_pct": 97.1,
+      "upstream_first_pct": 103.6,
+      "vpm_first_pct": 93.5,
+      "process_range_pct": "89.8, 82.5, 117.5, 104.5",
+      "control_max_abs_pct": 3.2,
+      "evidence": "higher time in every pair, beyond control spread"
+    },
+    {
+      "case": "Authenticated proxy setup",
+      "upstream_ns": 562,
+      "vpm_ns": 1476,
+      "change_pct": 154,
+      "upstream_first_pct": 168.6,
+      "vpm_first_pct": 150,
+      "process_range_pct": "153.3, 154.6, 183.9, 145.5",
+      "control_max_abs_pct": 9.1,
+      "evidence": "higher time in every pair, beyond control spread"
+    }
+  ]
+}

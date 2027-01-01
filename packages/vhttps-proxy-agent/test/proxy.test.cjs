@@ -146,3 +146,15 @@ test('long-field validation rejects terminal bare newlines and control bytes',()
     assert.throws(()=>new HeaderParser().write(wire),{code:'ERR_PROXY_RESPONSE'});
   }
 });
+
+test('CONNECT exposes only the authority for a signed Storage object path', async t => {
+  const object = '/demo/folder%2Fname?generation=2&signature=fixture%2B%2F%3D';
+  const service = await origin(t,true,(req,res) => res.end(req.url));
+  const tunnel = await proxy(t);
+  const pool = agent(t,tunnel.url,{keepAlive:true, maxSockets:1});
+  const response = await request(service.url + object,{agent:pool,rejectUnauthorized:false});
+  assert.equal(response.body, object);
+  assert.equal(tunnel.requests.length,1);
+  assert.equal(tunnel.requests[0].url,new URL(service.url).host);
+  assert.doesNotMatch(tunnel.requests[0].rawHeaders.join(' '),/fixture|signature|generation/);
+});
