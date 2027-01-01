@@ -49,3 +49,18 @@ The [measurements](../../packages/vcapacitor-app/bench/results/README.md) compar
 the two JavaScript packages together against App 9.0.2 and Core 9.2.0. The
 in-memory iOS transport delivers a callback during the launch URL lookup.
 These timings exclude device startup and native message transport.
+
+## Staged JavaScript package pair
+
+Pack the `vcapacitor-app` family with `scripts/pack-app-release.cjs`.
+Both App and Core appear in the consumer manifest because the site imports
+both directly. App's internal dependency uses the same Core URL. The
+[installed checks](../capacitor-core-conformance/installed.cjs) compare
+the actual module path used by App and the host, then exercise browser
+and simulated native events against both upstream control versions.
+
+Before publication Bun cannot fetch the nested Core URL. The archive check
+installs Core from disk with a frozen lock and extracts the exact App
+archive alongside it. After publication the public check must install both
+URLs with fresh and frozen locks. Keep the native Capacitor dependencies
+for iOS and Android and verify both device builds before adoption.

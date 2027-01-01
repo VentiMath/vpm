@@ -59,7 +59,8 @@ and native projects still use the Capacitor toolchain.
 
 `vcapacitor-app` adds launch URLs and lifecycle events. The [paired App and
 Core checks](../scripts/capacitor-app-conformance) passed with the site's
-link handler. Both JavaScript packages are unpublished. Keep the native
+link handler. Both JavaScript packages are [staged together](../scripts/capacitor-app-conformance#staged-javascript-package-pair)
+and unpublished. Keep the native
 `@capacitor/app` dependency for Gradle and Swift Package Manager.
 
 `vdiff` now covers [both direct app imports](../scripts/diff-conformance/README.md), including Napkin line changes. It is unpublished. The package includes declarations, so those imports need no separate `@types/diff` pin.
