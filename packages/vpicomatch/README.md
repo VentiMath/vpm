@@ -1,8 +1,7 @@
 # vpicomatch
 
-Glob filters and directory-prefix scanning for Vite 6.4.1, Rollup pluginutils
-5.3.0 and tinyglobby. Targets picomatch 4.0.7 with an additional comparison
-against VentiMath's 4.0.3.
+Glob filters and directory-prefix scanning for Vite 8.4.6, Rollup pluginutils
+5.3.0 and tinyglobby 0.2.17. The comparison target is picomatch 4.0.7.
 
 ```js
 import picomatch from "vpicomatch"
@@ -28,7 +27,10 @@ row. No generated regular expression is needed.
 The supported API is boolean matching, isMatch, matchBase and scan for the
 build patterns above. Regex generation, captures, parser tokens, arbitrary
 regex syntax, callbacks and general micromatch 2.x compatibility are outside
-this scope. The package is unpublished.
+this scope. Keep upstream picomatch if any installed caller needs
+`makeRe`. Examples include Parcel watcher glob ignores and Vite's
+string-valued `assetsInclude` filters. The site uses Vite's default asset
+handling. Retiring the editor's Sass dependency removes the watcher.
 
 [Comparisons](../../scripts/vite-files-conformance#path-filters) ·
 [Measurements](bench/results) · [Provenance](PROVENANCE.json)

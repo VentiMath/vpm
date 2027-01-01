@@ -52,3 +52,18 @@ test("scan exposes only unescaped directory boundaries", async () => {
   a.equal(s.isGlobstar, true);
   a.deepEqual(s.parts, ["src", "{a/b,c}", "**", "*.ts"]);
 });
+
+test("grouped filename rules preserve ignore, case and path boundaries", () => {
+  const rules = ["**/index.ts", "**/draft-*", "**/*.{jpg,png}", "**/.cache/**"];
+  const pick = pm(rules, { dot: true, nocase: true, ignore: "**/skip/**" });
+  for (const file of ["INDEX.ts", "a/draft-x", "x/y.PNG", ".cache", "x/.cache/a"]) {
+    a.equal(pick(file), true, file);
+    a.equal(pick("skip/" + file), false, file);
+  }
+  for (const file of ["not-index.ts", "x/.cache-v2/a", "x.jpg.ts", "x/draft/z"])
+    a.equal(pick(file), false, file);
+  a.equal(pm("**/*.{ts,tsx}")(".local/view.ts"), false);
+  a.equal(pm("**/*.{ts,tsx}")("app/δ.ts"), true);
+  a.equal(pm("**/*.{ts,tsx}", { windows: true })("src\\view.tsx"), true);
+  a.equal(pm("**/*.{ts,tsx}", { nobrace: true })("src/view.ts"), false);
+});

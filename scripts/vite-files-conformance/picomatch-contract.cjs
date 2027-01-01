@@ -1,8 +1,7 @@
 "use strict";
 const a = require("node:assert/strict"),
   { verify, folder } = require("./caller.cjs");
-const installed = require("picomatch"),
-  current = require("picomatch-current"),
+const current = require("picomatch"),
   candidate = require(folder("vpicomatch"));
 const patterns = [
   "**/*",
@@ -102,17 +101,11 @@ for (const pattern of patterns) {
     { dot: true, nocase: true },
     { posix: true },
   ]) {
-    const old = installed(pattern, opt),
-      latest = current(pattern, opt),
+    const latest = current(pattern, opt),
       match = candidate(pattern, opt);
     for (const path of paths) {
       const expected = latest(path);
       a.equal(match(path), expected, JSON.stringify({ pattern, opt, path }));
-      a.equal(
-        old(path),
-        expected,
-        JSON.stringify({ pattern, opt, path, reference: "app" }),
-      );
       comparisons++;
     }
   }
@@ -132,6 +125,33 @@ for (const pattern of [
     a.deepEqual(candidate.scan(pattern, opt), current.scan(pattern, opt));
   }
 }
+// Exercise arrays as a unit. Testing each glob separately would miss
+// mistakes in the shared filename index.
+let grouped = 0;
+for (const rules of [
+  ["**/.env", "**/.env.*", "**/.npmrc", "**/.yarnrc.yml",
+    "**/*.{crt,pem,key,p12,pfx,cer,der}", "**/.git/**"],
+  ["**/main.ts", "**/draft-*", "**/*.{js,tsx}"],
+]) {
+  for (const dot of [false, true]) {
+    for (const nocase of [false, true]) {
+      const options = { dot, nocase, ignore: "**/skip/**" };
+      const match = candidate(rules, options), expected = current(rules, options);
+      for (const dir of ["", "/", "src/", ".hidden/", "a/.git/", "src/skip/", "app/(public)/"]) {
+        for (const leaf of [
+          ".env", ".env.", ".env.local", ".envrc", ".git", ".gitignore",
+          ".npmrc", ".yarnrc.yml", "trust.PFX", "app.pem.js", "key.pem",
+          "main.ts", "notmain.ts", "draft-", "draft-a", "logo.js", "π.tsx",
+        ]) {
+          const file = dir + leaf;
+          a.equal(match(file), expected(file), JSON.stringify({file, options}));
+          grouped++;
+        }
+      }
+    }
+  }
+}
+console.log("Grouped file selections", grouped);
 console.log("File filter comparisons", comparisons);
 verify("matcher").catch((error) => {
   console.error(error);

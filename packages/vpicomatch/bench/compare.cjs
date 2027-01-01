@@ -18,8 +18,10 @@ const ids = [
   "src/icon.svg?react",
   "/repo/.env.local",
   "/repo/.git/config",
-  "/repo/src/public/index.ts",
+  "/repo/sub/.npmrc",
   "/repo/demo.PEM",
+  "/repo/.yarnrc.yml",
+  "/repo/certs/client.P12",
 ];
 function matches(pm, pattern, opts) {
   const test = pm(pattern, opts);
@@ -38,10 +40,14 @@ const operations = [
   [
     "Vite file exclusions",
     (pm) =>
-      matches(pm, ["**/.env", "**/.env.*", "**/*.{crt,pem}", "**/.git/**"], {
-        dot: true,
-        nocase: true,
-      }),
+      matches(pm, [
+        "**/.env",
+        "**/.env.*",
+        "**/*.{crt,pem,key,p12,pfx,cer,der}",
+        "**/.npmrc",
+        "**/.yarnrc.yml",
+        "**/.git/**",
+      ], { dot: true, nocase: true, matchBase: false }),
   ],
   [
     "Directory scan parts",

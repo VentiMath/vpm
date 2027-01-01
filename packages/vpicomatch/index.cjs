@@ -180,10 +180,62 @@ function build(glob, opts) {
     return test(value) !== negate;
   };
 }
+// Several globstars can all describe the same last path segment. Classify
+// that segment once, keeping the general predicates for unusual paths.
+function filenameIndex(patterns, opts) {
+  if (
+    opts.noglobstar || opts.basename || opts.matchBase || opts.nobrace ||
+    !patterns.length || patterns.length > 64 ||
+    (patterns.length === 1 && !patterns[0].startsWith("**/*.{"))
+  ) return;
+  const names = new Set();
+  const extensions = new Set();
+  const prefixes = [];
+  const dirs = [];
+  for (const pattern of patterns) {
+    if (pattern.length > 512 || !pattern.startsWith("**/") || /[^\x20-\x7e]/.test(pattern)) return;
+    const tail = (opts.nocase ? pattern.toLowerCase() : pattern).slice(3);
+    if (/^\*\.\{[\w-]+(?:,[\w-]+)+\}$/.test(tail)) {
+      for (const ext of tail.slice(3, -1).split(",")) extensions.add(ext);
+    } else if (/^[.\w-]+$/.test(tail)) names.add(tail);
+    else if (/^[.\w-]+\*$/.test(tail)) prefixes.push(tail.slice(0, -1));
+    else if (/^[.\w-]+\/\*\*$/.test(tail)) dirs.push("/" + tail.slice(0, -2));
+    else return;
+  }
+  const specialSegment = opts.dot ? /(?:^|\/)\.{1,2}(?:\/|$)/ : /(?:^|\/)\./;
+  // For a single extension group, reject other files before scanning any
+  // directories. Only candidates with a matching suffix need a dot check.
+  if (patterns.length === 1 && !opts.nocase && extensions.size <= 8) {
+    const literal = patterns[0];
+    const suffixes = Array.from(extensions, (ext) => "." + ext);
+    return (value) => {
+      if (value === literal) return true;
+      for (const suffix of suffixes)
+        if (value.endsWith(suffix)) return !specialSegment.test(value);
+      return false;
+    };
+  }
+  return (value) => {
+    if (value.endsWith("/") || value.length > 65536 || specialSegment.test(value) ||
+        /[^\x20-\x7e]|[*\\]/.test(value)) return;
+    const path = opts.nocase ? value.toLowerCase() : value;
+    const file = path.slice(path.lastIndexOf("/") + 1);
+    if (names.has(file)) return true;
+    const dot = file.lastIndexOf(".");
+    if (dot >= 0 && extensions.has(file.slice(dot + 1))) return true;
+    for (const prefix of prefixes) if (file.startsWith(prefix)) return true;
+    if (dirs.length) {
+      const bounded = "/" + path + "/";
+      for (const part of dirs) if (bounded.includes(part)) return true;
+    }
+    return false;
+  };
+}
 function picomatch(pattern, options = {}) {
   const opts = { ...options };
   const patterns = Array.isArray(pattern) ? pattern : [pattern];
   const tests = patterns.map((glob) => compile(glob, opts));
+  const indexed = filenameIndex(patterns, opts);
   const ignore =
     opts.ignore &&
     picomatch(opts.ignore, { ...opts, ignore: undefined, format: undefined });
@@ -196,6 +248,10 @@ function picomatch(pattern, options = {}) {
     if (typeof input !== "string") throw new TypeError("Expected a file path");
     if (input === "") return false;
     const value = format ? format(input) : input;
+    if (indexed) {
+      const hit = indexed(value);
+      if (hit !== undefined) return hit && (!ignore || !ignore(value));
+    }
     for (const predicate of tests)
       if (predicate(value)) return !ignore || !ignore(value);
     return false;

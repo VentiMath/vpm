@@ -4,8 +4,7 @@ const a = require("node:assert/strict"),
   os = require("node:os"),
   path = require("node:path");
 const { folder, verify, fixture, populate, patterns } = require("./caller.cjs");
-const site = require("tinyglobby"),
-  latest = require("tinyglobby-current"),
+const latest = require("tinyglobby"),
   g = require(folder("vtinyglobby"));
 async function compare() {
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "vtiny-caller-"));
@@ -63,11 +62,6 @@ async function compare() {
       };
       const expected = latest.globSync(spec, opts).sort();
       a.deepEqual(
-        site.globSync(spec, opts).sort(),
-        expected,
-        JSON.stringify(spec),
-      );
-      a.deepEqual(
         g.globSync(spec, opts).sort(),
         expected,
         JSON.stringify(spec),
@@ -83,7 +77,6 @@ async function compare() {
     const expected = fixture
       .filter((p) => p.startsWith("src/app/(control-panel)/"))
       .sort();
-    a.deepEqual(site.globSync(literal, { cwd }), []);
     for (const api of [latest, g])
       a.deepEqual((await api.glob(literal, { cwd })).sort(), expected);
     for (const p of [
@@ -109,7 +102,7 @@ async function compare() {
     }
     console.log(
       total,
-      "file selections matched both controls. Literal routes matched 0.2.17.",
+      "file selections and literal routes matched 0.2.17.",
     );
   } finally {
     fs.rmSync(cwd, { recursive: true, force: true });

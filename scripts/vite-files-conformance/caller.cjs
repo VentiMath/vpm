@@ -46,7 +46,7 @@ function stage(root, mode) {
   fs.mkdirSync(mods, { recursive: true });
   for (const name of [
     "vite",
-    ...(mode === "glob" ? [] : ["tinyglobby", "tinyglobby-current"]),
+    ...(mode === "glob" ? [] : ["tinyglobby"]),
     "@rollup/pluginutils",
     ...(mode === "pair" ? [] : ["fdir"]),
   ]) {
@@ -60,8 +60,8 @@ function stage(root, mode) {
     );
   }
   for (const name of [
-    "esbuild",
-    "rollup",
+    "rolldown",
+    "lightningcss",
     "postcss",
     "estree-walker",
     "picocolors",
@@ -83,7 +83,7 @@ function stage(root, mode) {
       "const original=require(" + JSON.stringify(target) + ");\n" + script,
     );
   }
-  const candidate = mode !== "site" && mode !== "current";
+  const candidate = mode !== "site";
   shim(
     "picomatch",
     candidate ? folder("vpicomatch") : require.resolve("picomatch"),
@@ -96,12 +96,11 @@ function stage(root, mode) {
       "exports.count=0;exports.fdir=class extends original.fdir{crawl(...args){exports.count++;return super.crawl(...args)}}",
     );
   if (mode === "glob") {
-    for (const name of ["tinyglobby", "tinyglobby-current"])
-      shim(
-        name,
-        folder("vtinyglobby"),
-        "exports.stats={calls:0};exports.glob=(...args)=>{exports.stats.calls++;return original.glob(...args)};exports.globSync=(...args)=>{exports.stats.calls++;return original.globSync(...args)};exports.escapePath=original.escapePath;exports.isDynamicPattern=original.isDynamicPattern;exports.convertPathToPattern=original.convertPathToPattern;",
-      );
+    shim(
+      "tinyglobby",
+      folder("vtinyglobby"),
+      "exports.stats={calls:0};exports.glob=(...args)=>{exports.stats.calls++;return original.glob(...args)};exports.globSync=(...args)=>{exports.stats.calls++;return original.globSync(...args)};exports.escapePath=original.escapePath;exports.isDynamicPattern=original.isDynamicPattern;exports.convertPathToPattern=original.convertPathToPattern;",
+    );
   }
   return createRequire(path.join(root, mode, "package.json"));
 }
@@ -145,10 +144,8 @@ async function run(mode, root, files) {
     );
   }
   assert.ok(stats.match > 0, "Rollup used the instrumented matcher");
-  for (const line of mode === "glob" || mode === "current"
-    ? ["tinyglobby-current"]
-    : ["tinyglobby", "tinyglobby-current"]) {
-    const { globSync, glob } = request(line);
+  {
+    const { globSync, glob } = request("tinyglobby");
     const before = stats.match;
     for (const [spec, { cwdOffset, ...options }] of patterns) {
       const opts = {
@@ -161,10 +158,10 @@ async function run(mode, root, files) {
       observations.push(sync);
     }
     if (mode === "glob")
-      assert.equal(request(line).stats.calls, patterns.length * 2);
+      assert.equal(request("tinyglobby").stats.calls, patterns.length * 2);
     else assert.ok(stats.match > before && stats.scan > 0);
   }
-  if (mode === "pair") assert.ok(request("fdir").count >= patterns.length * 4);
+  if (mode === "pair") assert.ok(request("fdir").count >= patterns.length * 2);
   // Vite uses its own ESM entry, including a real import.meta.glob transform.
   const before = stats.match;
   const vite = await import(
@@ -181,28 +178,34 @@ async function run(mode, root, files) {
   };
   const resolved = await vite.resolveConfig(config, "serve");
   const deny = resolved.fsDenyGlob;
-  const paths = [
+  const blocked = [
     ".env",
     ".env.local",
     "folder/cert.pem",
     "src/.git/info",
     "config.CRT",
-    "src/entry.ts",
-    "src/diagram.svg",
+    "secrets/server.key",
+    "keys/server.P12",
+    ".config/key.pfx",
+    "keys/root.cer",
+    "certs/trust.der",
+    "project/.npmrc",
+    "project/.yarnrc.yml",
     "src/contest.PEM",
   ];
-  observations.push(paths.map((file) => deny(path.join(cwd, file))));
+  const allowed = ["src/entry.ts", "src/diagram.svg", "src/key.pem.ts", "src/.github/workflow.yml"];
+  const decisions = [...blocked, ...allowed].map((file) => deny(path.join(cwd, file)));
+  assert.deepEqual(decisions, [...blocked.map(() => true), ...allowed.map(() => false)]);
+  observations.push(decisions);
   assert.ok(stats.match > before);
   if (!process.env.VPM_SOURCE_LIST) {
     const entry = path.join(cwd, "bundle.js");
-    const count = mode === "pair" ? request("fdir").count : 0;
-    const globCount = mode === "glob" ? request("tinyglobby").stats.calls : 0;
     const bundle = await vite.build({
       ...config,
       build: {
         write: false,
         minify: false,
-        rollupOptions: {
+        rolldownOptions: {
           input: entry,
           preserveEntrySignatures: "strict",
           output: { format: "es" },
@@ -216,6 +219,28 @@ async function run(mode, root, files) {
     assert.ok(data.default.includes("./src/components/score.tsx"));
     assert.ok(!data.default.includes("./src/components/score.test.tsx"));
     observations.push(data.default);
+    const beforeDev = stats.match;
+    const count = mode === "pair" ? request("fdir").count : 0;
+    const globCount = mode === "glob" ? request("tinyglobby").stats.calls : 0;
+    // Production may lower the glob in Rolldown. Dev still needs the JS
+    // matcher, scanner and directory walker. Count the dev calls in isolation.
+    const server = await vite.createServer({
+      ...config,
+      server: { middlewareMode: true, watch: null, hmr: false },
+      optimizeDeps: { noDiscovery: true },
+    });
+    try {
+      const dev = await server.transformRequest("/bundle.js");
+      assert.ok(dev.code.includes("score.tsx"));
+      assert.ok(!dev.code.includes("score.test.tsx"));
+      const matched = data.default.filter((id) => dev.code.includes(id));
+      assert.deepEqual(matched, data.default);
+      observations.push(dev.code);
+    } finally {
+      await server.close();
+    }
+
+    if (mode === "matcher") assert.ok(stats.match > beforeDev, "Vite used vpicomatch in dev");
     if (mode === "glob")
       assert.ok(
         request("tinyglobby").stats.calls > globCount,
@@ -247,11 +272,7 @@ async function verify(mode) {
       path.join(root, "project/bundle.js"),
       'export default Object.keys(import.meta.glob(["./src/**/*.{ts,tsx}", "!**/*.test.*"], {eager:true, query:"?raw", import:"default"})).sort()',
     );
-    const baseline = await run(
-        mode === "glob" ? "current" : "site",
-        root,
-        files,
-      ),
+    const baseline = await run("site", root, files),
       result = await run(mode, root, files);
     for (let i = 0; i < baseline.length; i++)
       assert.deepEqual(result[i], baseline[i], "caller comparison " + i);

@@ -23,31 +23,31 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-24T02:08:45.699Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T08:19:18.910Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Rollup SVG filter | 4236 | 1905 | -51.5% | -51.5% | -52.8% | 58.9% | unestablished at this precision |
-| Source extensions | 1089 | 1267 | 6.4% | 0.9% | 16% | 25.6% | unestablished at this precision |
-| Vite file exclusions | 3153 | 4316 | 56.9% | 68% | 37.7% | 38.9% | unestablished at this precision |
-| Directory scan parts | 314 | 265 | -8.5% | -5.4% | -16.1% | 7.6% | unestablished at this precision |
-| Nested glob | 934 | 839 | 0.2% | 17.1% | -20.9% | 24.5% | unestablished at this precision |
+| Rollup SVG filter | 3215 | 1423 | -54% | -55.9% | -46.5% | 9.8% | lower time in every pair, beyond control spread |
+| Source extensions | 1115 | 410 | -63.4% | -63.4% | -63.4% | 3.8% | lower time in every pair, beyond control spread |
+| Vite file exclusions | 3875 | 2398 | -38.1% | -37.6% | -38.8% | 2.2% | lower time in every pair, beyond control spread |
+| Directory scan parts | 232 | 238 | 2.5% | 2.5% | 2.4% | 4% | unestablished at this precision |
+| Nested glob | 781 | 760 | -2.2% | 19.8% | -3.4% | 0.3% | unestablished at this precision |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-24T02:09:09.155Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T08:19:39.958Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Rollup SVG filter | 2373 | 1814 | -28.2% | -38.5% | 5.1% | 33.4% | unestablished at this precision |
-| Source extensions | 2080 | 1756 | -23.9% | -37.1% | -15.3% | 53.5% | unestablished at this precision |
-| Vite file exclusions | 8919 | 7708 | -19.1% | -10% | -19.1% | 48.3% | unestablished at this precision |
-| Directory scan parts | 591 | 352 | -51% | -16.3% | -51% | 29.2% | unestablished at this precision |
-| Nested glob | 1134 | 1133 | 2.2% | 8.1% | -6.9% | 33.6% | unestablished at this precision |
+| Rollup SVG filter | 1079 | 954 | -12.7% | -13.8% | -9.6% | 2.4% | lower time in every pair, beyond control spread |
+| Source extensions | 1313 | 337 | -74.3% | -74.3% | -74.3% | 0.8% | lower time in every pair, beyond control spread |
+| Vite file exclusions | 8087 | 1861 | -77.1% | -77.5% | -76.7% | 1.1% | lower time in every pair, beyond control spread |
+| Directory scan parts | 241 | 180 | -23.9% | -25.3% | -23.9% | 2% | lower time in every pair, beyond control spread |
+| Nested glob | 706 | 615 | -14.3% | -11.7% | -15.2% | 2% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 
