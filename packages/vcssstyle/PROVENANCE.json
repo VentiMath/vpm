@@ -7,8 +7,8 @@
     "npmIntegrity": "sha512-Fm5NvhYathRnXNVndkUsCCuR63DCLVVwGOOwQw782coXFi5HhkXdu289l59HlXZBawsyNccXfWRYvLzcDCdDig=="
   },
   "caller": {
-    "revision": "804cb1954c49f40bb17b714108ce304311e33994",
-    "scope": "jsdom 27.4.0 with cssstyle 5.3.7 and DOM Selector 6.8.1, including selectors and styles for tables, calendar, content and dialog tests."
+    "revision": "48559d7a3d5c9af3142c3db837940f0790b70da2",
+    "scope": "VPM DOM windows and Astryx 0.7.36 scrollable regions, including logical axis declarations."
   },
   "implementation": {
     "kind": "independent implementation",
@@ -17,7 +17,8 @@
   },
   "changes": [
     "Uses VPM CSS Tree and VPM color resolution.",
-    "Keeps declaration order and priorities with style callbacks."
+    "Keeps declaration order and priorities with style callbacks.",
+    "Expose writing-mode through both property spellings and preserve the last valid declaration."
   ],
   "references": [
     "https://www.w3.org/TR/css-syntax-3/",

@@ -33,6 +33,7 @@ for (const key of [
   aliases.set("-webkit-" + key, key);
 for (const key of aliases.keys()) properties.add(key);
 properties.add("field-sizing");
+properties.add("writing-mode");
 properties.delete("-webkit-tap-highlight-color");
 properties.delete("-webkit-overflow-scrolling");
 const shorthands = new Map();
@@ -349,6 +350,14 @@ function normalize(key, value) {
   }
   if (key === "-webkit-box-pack")
     return /^(start|end|center|justify)$/.test(value) ? { value } : null;
+  // The compact lexer lacks writing-mode. Preserve legacy SVG spellings
+  // here and resolve their physical axes only in computed styles.
+  if (key === "writing-mode")
+    return /^(?:horizontal-tb|(?:vertical|sideways)-(?:rl|lr)|(?:lr|rl)(?:-tb)?|tb(?:-rl)?)$/i.test(
+      value,
+    )
+      ? { value: value.toLowerCase() }
+      : null;
   if (key === "field-sizing")
     return /^(fixed|content)$/.test(value) ? { value } : null;
   if (/^calc-size\(/i.test(value)) return null;

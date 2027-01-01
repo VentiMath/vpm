@@ -48,6 +48,30 @@ function view(Type, text) {
     ]),
   ];
 }
+const legacy = require("cssstyle").CSSStyleDeclaration;
+for (const value of [
+  "horizontal-tb",
+  "vertical-rl",
+  "VERTICAL-LR",
+  "sideways-rl",
+  "sideways-lr",
+  "lr",
+  "rl",
+  "tb",
+  "lr-tb",
+  "rl-tb",
+  "tb-rl",
+  "initial",
+  "inherit",
+  "unset",
+  "vertical",
+  "horizontal-rl",
+  "tb-lr",
+]) {
+  const input = "display:flex;writing-mode:" + value;
+  for (const reference of [legacy, C])
+    assert.deepEqual(view(V, input), view(reference, input), input);
+}
 const pages = [
   "background-color:#1976d2;color:#fff;display:inline flex",
   "margin:1em 2rem;padding:0 6px",

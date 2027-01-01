@@ -577,6 +577,8 @@ export type StyleKey =
   | "wordSpacing"
   | "word-wrap"
   | "wordWrap"
+  | "writing-mode"
+  | "writingMode"
   | "z-index"
   | "zIndex"
   | "cursor"

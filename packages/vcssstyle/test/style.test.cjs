@@ -102,3 +102,23 @@ test("editing a border invalidates overlapping shorthands without losing sibling
   assert.equal(s.borderLeftWidth, "");
   assert.equal(s.borderRight, "2px solid red");
 });
+
+test("logical writing modes round-trip through markup, script and CSSOM", () => {
+  const changes = [];
+  const style = new Style((text) => changes.push(text));
+  assert.equal(style.writingMode, "");
+  style.cssText = "writing-mode: Vertical-RL !important";
+  assert.equal(style.writingMode, "vertical-rl");
+  assert.equal(style.getPropertyPriority("writing-mode"), "important");
+  style.writingMode = "vertical";
+  style["writing-mode"] = "horizontal-rl";
+  assert.deepEqual(changes, ["writing-mode: vertical-rl !important;"]);
+  style.writingMode = "sideways-lr";
+  assert.equal(style[0], "writing-mode");
+  assert.equal(style.getPropertyValue("writing-mode"), "sideways-lr");
+  style["writing-mode"] = "var(--panelAxis)";
+  assert.equal(style.writingMode, "var(--panelAxis)");
+  assert.equal(style.removeProperty("writing-mode"), "var(--panelAxis)");
+  assert.equal(style.writingMode, "");
+  assert.equal(style.length, 0);
+});

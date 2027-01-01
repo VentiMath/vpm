@@ -1,6 +1,6 @@
 # vcssstyle
 
-CSSStyleDeclaration for the inline and computed styles that jsdom 27.4.0 uses. The comparison targets are cssstyle 6.2.0 and the application's 5.3.7.
+CSSStyleDeclaration for inline and computed styles in VPM test windows. The comparison targets are cssstyle 6.2.0 and 5.3.7.
 
 ```js
 const { CSSStyleDeclaration } = require("vcssstyle")
@@ -10,6 +10,11 @@ style.setProperty("border-color", "var(--divider)", "important")
 ```
 
 The declaration object exposes indexed names, CSS and camel-case properties, values, priorities, removal and a change callback. A cssText replacement delivers one completed update. Common shorthands include margins, padding, borders, flex, fonts and single-layer backgrounds. Custom property names retain their case. The VPM value grammar and color resolver run locally. Normalization caches up to 1,024 short property/value pairs and keeps mutable declarations separate.
+
+An unset `writingMode` reads as an empty string on a declaration. Script
+assignments and `writing-mode` in CSS share the same slot, including priority,
+resets, vertical and sideways writing modes and legacy SVG values. The DOM
+window supplies the computed default and inheritance.
 
 Unresolved variable references keep their explicit priority. Both comparison versions can lose that priority. Zero gaps serialize as 0px as in 6.2.0, and negative grid lines remain valid as in 5.3.7.
 

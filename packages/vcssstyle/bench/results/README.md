@@ -23,33 +23,35 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-23T04:56:15.882Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T04:18:21.722Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Calendar chip | 3612 | 1178 | -63.7% | -68.9% | -63.5% | 8.1% | lower time in every pair, beyond control spread |
-| Grid and transform | 2472 | 1164 | -48.6% | -42% | -48.6% | 45.3% | unestablished at this precision |
-| Paragraph declarations | 19554 | 5914 | -64.8% | -68.9% | -64.4% | 33.1% | lower time in every pair, beyond control spread |
-| Theme variables | 5552 | 4376 | -30.2% | -35.1% | -14.1% | 7.6% | unestablished at this precision |
-| Opacity toggle | 1979 | 554 | -72% | -77.1% | -71% | 14.7% | lower time in every pair, beyond control spread |
-| Changing widths | 889 | 247 | -73.9% | -79.1% | -73.9% | 43.7% | lower time in every pair, beyond control spread |
+| Scroll axis declarations | 969 | 541 | -44.9% | -45.4% | -43.2% | 2.7% | lower time in every pair, beyond control spread |
+| Calendar chip | 2456 | 613 | -75% | -70.8% | -75% | 2.7% | lower time in every pair, beyond control spread |
+| Grid and transform | 1846 | 726 | -60.8% | -62% | -60.8% | 5.6% | lower time in every pair, beyond control spread |
+| Paragraph declarations | 12517 | 3286 | -73.9% | -73.9% | -73.5% | 1.3% | lower time in every pair, beyond control spread |
+| Theme variables | 3568 | 2841 | -18.1% | -26.4% | -18.1% | 3.5% | lower time in every pair, beyond control spread |
+| Opacity toggle | 1339 | 381 | -71.9% | -74.9% | -69.8% | 8% | lower time in every pair, beyond control spread |
+| Changing widths | 577 | 169 | -71% | -71% | -70% | 1.9% | lower time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-23T04:56:46.691Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T04:18:52.424Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Calendar chip | 1562 | 444 | -72.9% | -75.9% | -70.2% | 16.1% | lower time in every pair, beyond control spread |
-| Grid and transform | 1305 | 445 | -67.2% | -67.9% | -65% | 48.9% | lower time in every pair, beyond control spread |
-| Paragraph declarations | 11587 | 5112 | -59.7% | -69.5% | -50.9% | 39% | lower time in every pair, beyond control spread |
-| Theme variables | 2576 | 2219 | -20.7% | -30.4% | -13.1% | 42% | unestablished at this precision |
-| Opacity toggle | 774 | 274 | -63.9% | -72% | -58.6% | 28.8% | lower time in every pair, beyond control spread |
-| Changing widths | 430 | 173 | -61.2% | -70% | -55.6% | 29.6% | lower time in every pair, beyond control spread |
+| Scroll axis declarations | 359 | 194 | -46.3% | -46.3% | -46.4% | 3.8% | lower time in every pair, beyond control spread |
+| Calendar chip | 1121 | 266 | -76.6% | -76.6% | -76.1% | 9.8% | lower time in every pair, beyond control spread |
+| Grid and transform | 858 | 277 | -67.5% | -67.4% | -67.9% | 2.3% | lower time in every pair, beyond control spread |
+| Paragraph declarations | 6939 | 2526 | -63.4% | -63.3% | -63.8% | 3% | lower time in every pair, beyond control spread |
+| Theme variables | 1895 | 1334 | -30.2% | -30.7% | -28% | 3.9% | lower time in every pair, beyond control spread |
+| Opacity toggle | 542 | 194 | -64.3% | -66.7% | -63.7% | 1.8% | lower time in every pair, beyond control spread |
+| Changing widths | 281 | 129 | -55% | -60.6% | -48.8% | 1.5% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

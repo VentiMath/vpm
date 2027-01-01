@@ -12,6 +12,18 @@ const reference = control(upstream),
   candidate = require("../index.cjs");
 const cases = [
   [
+    "Scroll axis declarations",
+    (S) => {
+      const style = new S();
+      return () => {
+        style.writingMode = "horizontal-tb";
+        const first = style.getPropertyValue("writing-mode");
+        style.setProperty("writing-mode", "vertical-rl");
+        return first + "/" + style.writingMode;
+      };
+    },
+  ],
+  [
     "Calendar chip",
     (S) => () => {
       const s = new S();
