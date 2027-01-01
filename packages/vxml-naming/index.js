@@ -15,14 +15,20 @@ function grammar(ascii) {
   };
 }
 const unicode = grammar(false), ascii = grammar(true);
+function setting(opts, name, fallback) {
+  if (opts === undefined || !Object.hasOwn(opts, name)) return fallback;
+  const value = opts[name];
+  return value === undefined ? fallback : value;
+}
 function options(opts) {
   if (opts === undefined) return unicode;
   if (opts === null || typeof opts !== 'object') throw new TypeError('Options must be an object');
   // Upstream treats any value other than '1.1' as '1.0'. Preserve that
   // tolerance: fast-xml-parser passes numeric and nested version values.
   // Both supported editions have identical name productions anyway.
-  if (opts.asciiOnly !== undefined && typeof opts.asciiOnly !== 'boolean') throw new TypeError('asciiOnly must be a boolean');
-  return opts.asciiOnly ? ascii : unicode;
+  const asciiOnly = setting(opts, 'asciiOnly', false);
+  if (typeof asciiOnly !== 'boolean') throw new TypeError('asciiOnly must be a boolean');
+  return asciiOnly ? ascii : unicode;
 }
 function productionIndex(production) {
   const index = productions.indexOf(production);
@@ -40,7 +46,7 @@ exports.nmToken = (value, opts) => test(value, 3, opts);
 exports.nmTokens = (value, opts) => test(value, 4, opts);
 exports.createValidator = function createValidator(production, opts) {
   const pattern = options(opts).patterns[productionIndex(production)];
-  const limit = opts?.maxCacheSize === undefined ? 2048 : opts.maxCacheSize;
+  const limit = setting(opts, 'maxCacheSize', 2048);
   if (!Number.isSafeInteger(limit) || limit < 0) throw new RangeError('maxCacheSize must be a nonnegative safe integer');
   const cache = new Map();
   function validator(value) {
@@ -91,7 +97,7 @@ exports.validateAll = function validateAll(values, production, opts) {
 exports.sanitize = function sanitize(value, production = 'name', opts) {
   string(value);
   const index = productionIndex(production), g = options(opts);
-  const replacement = opts?.replacement === undefined ? '_' : opts.replacement;
+  const replacement = setting(opts, 'replacement', '_');
   string(replacement);
   // A replacement may contain continuation characters (e.g. '-') but never
   // separators. Use '_' to repair a start when that replacement cannot.

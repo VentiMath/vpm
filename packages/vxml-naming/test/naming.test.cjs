@@ -52,3 +52,20 @@ test('rejects coercion and invalid API options',()=>{
  assert.throws(()=>v.validateAll('abc','name'),TypeError);assert.throws(()=>v.validateAll(['a',2],'name'),TypeError);
  assert.deepEqual(v.validateAll(['a','1'],'name').map(x=>x.valid),[true,false]);
 });
+
+test('validator snapshots explicit builder options once and ignores inherited settings',()=>{
+ const reads=[];
+ const config={
+  get asciiOnly(){reads.push('asciiOnly');return false;},
+  get maxCacheSize(){reads.push('maxCacheSize');return 8;},
+  get replacement(){reads.push('replacement');return '_';}
+ };
+ const accepts=v.createValidator('qName',config);
+ for (const tag of ['Part','PartNumber','CompleteMultipartUpload','g:文書']) assert.ok(accepts(tag));
+ assert.deepEqual(reads,['asciiOnly','maxCacheSize']);
+ assert.equal(v.sanitize('Part Number','qName',config),'Part_Number');
+ assert.deepEqual(reads,['asciiOnly','maxCacheSize','asciiOnly','replacement']);
+ const inherited=Object.create({asciiOnly:true,maxCacheSize:-1,replacement:'!'});
+ assert.ok(v.createValidator('qName',inherited)('g:文書'));
+ assert.equal(v.sanitize('g:Part Number','qName',inherited),'g:Part_Number');
+});

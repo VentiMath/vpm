@@ -1,7 +1,7 @@
 # vxml-naming
 
 Validate and repair XML names, with diagnostics and bounded memoized validators.
-The API baseline is **xml-naming 0.3.0**, checked October 30, 2026. Zero runtime
+The API baseline is **xml-naming 0.3.0**, checked January 1, 2027. Zero runtime
 dependencies; CommonJS and ESM, tested on Node 24 and Bun.
 
 ```js
@@ -74,16 +74,20 @@ at a name start and continuation, cache boundaries, input contracts, diagnostics
 and 20,000 generated repair/validation combinations.
 
 The [shared caller fixture](../../scripts/xml-helpers-conformance) replaces imports
-in actual fast-xml-parser **5.11.2** and fast-xml-builder **1.3.1** source. It checks
+in fast-xml-parser **5.11.2**, **5.12.0** and **5.12.2** with fast-xml-builder
+**1.3.1** or **1.3.4**. It checks
 DTD names and entities, ordinary and ordered builders, and Storage **8.4.0**
 multipart uploads. That pinned upstream parser's `XMLValidator` rejects
 supplementary names; [vfast-xml-parser](../vfast-xml-parser) now corrects that
 limitation with VPM's naming grammar. The builder validates names only when `sanitizeName` is configured.
 Storage's ordinary multipart path creates validators but does not validate names.
 
-[Benchmarks](bench/results/README.md) include raw samples, source hashes,
+[Benchmarks](bench/isolated/README.md) include raw samples, source hashes,
 upstream controls and regressions. These measurements do not establish an
 application speedup or a deployed dependency replacement.
 
 MIT attribution is retained in [LICENSE](LICENSE); [PROVENANCE.json](PROVENANCE.json)
 records the upstream version and source commit.
+
+Builder options are read once from the configuration itself. Inherited
+values cannot change Unicode handling, replacement characters or cache size.
