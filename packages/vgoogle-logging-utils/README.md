@@ -103,3 +103,9 @@ process order and source hashes. These cases use local inputs.
 A disabled logger is a no-op. Bun can optimize that invocation away in a
 tight loop, so rounded zero timings give no useful throughput estimate.
 Use the structured-record case to compare actual formatting work.
+
+The [installed logger check](../../scripts/google-wire-conformance/logging.cjs)
+uses the existing Google HTTP archive for Google Auth and both GAX branches.
+It verifies namespace and severity, replaces a failed sink and sends the next
+record through the original logger. The [SDK benchmarks](bench/sdk/README.md)
+time the logger alone.
