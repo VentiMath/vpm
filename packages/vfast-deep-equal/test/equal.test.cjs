@@ -108,3 +108,19 @@ test('deterministic JSON corpus agrees with Node strict equality', () => {
     pair(a, b, isDeepStrictEqual(a, b));
   }
 });
+test('one-sided hooks cannot make object comparison depend on argument order', () => {
+  const plain = {};
+  pair({valueOf: () => plain}, plain, false);
+  pair({toString: () => '[object Object]'}, plain, false);
+  let reads = 0;
+  const item = () => ({get valueOf() { reads++; return () => 2; }});
+  assert.equal(equal(item(), item()), true);
+  assert.equal(reads, 2);
+});
+test('foreign DataViews compare their selected bytes', () => {
+  const views = require('node:vm').runInNewContext(
+    '[1, 2, 1].map(n => new DataView(Uint8Array.of(4,n,9).buffer,1,1))'
+  );
+  pair(views[0], views[1], false);
+  pair(views[0], views[2], true);
+});

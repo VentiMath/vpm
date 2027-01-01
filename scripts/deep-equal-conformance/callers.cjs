@@ -1,7 +1,8 @@
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const {createRequire, isBuiltin} = require('node:module');
-const from = createRequire(path.resolve(__dirname, '../protobuf-conformance/package.json'));
+const host = process.env.VPM_FUNCTIONS_HOST;
+const from = createRequire(path.resolve(host || path.join(__dirname, '../protobuf-conformance'), 'package.json'));
 
 function consumer(equal) {
   const cache = new Map(), stats = {imports: 0};
@@ -49,7 +50,12 @@ function cases(equal) {
   ];
 }
 function run(upstream = false) {
-  const equal = require(upstream ? './node_modules/fast-deep-equal' : '../../packages/vfast-deep-equal');
+  const equal = host && !upstream ? from('fast-deep-equal') :
+    require(upstream ? './node_modules/fast-deep-equal' : '../../packages/vfast-deep-equal');
+  if (host && !upstream) {
+    const pkg = path.join(path.dirname(from.resolve('fast-deep-equal')), 'package.json');
+    assert.equal(require(pkg).name, 'vfast-deep-equal');
+  }
   const all = cases(equal);
   for (const item of all) assert.equal(item.run(), upstream && item.regression ? true : item.expected, item.name);
   console.log(`${upstream ? 'Upstream control reproduces two binary false positives' : 'VPM fixes two binary false positives'}; seven ordinary Firestore 9.4.0 equality paths pass.`);

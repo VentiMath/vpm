@@ -6,7 +6,11 @@
     "commit": "d807ffc5013e710deb1c63d463a03f729bcd144d",
     "npmIntegrity": "sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q=="
   },
-  "reviewed": "2026-10-30",
+  "reviewed": "2027-01-01",
   "retainedEvidence": "../../scripts/deep-equal-conformance/upstream",
-  "implementation": "Based on the upstream comparison contract and algorithm. Fused property and Map passes, guarded conversion hooks, checked array kinds, binary comparison including DataView/ArrayBuffer, and collection support in every entry point."
+  "implementation": {
+    "kind": "independent",
+    "scope": "Firebase app options, Firestore snapshots and transforms, typed data, collections and React owner handling.",
+    "design": "Shared generated field traversal with paired conversion dispatch, native view checks and collection comparisons. No runtime import of the reference package."
+  }
 }

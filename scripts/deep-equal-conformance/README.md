@@ -39,3 +39,8 @@ SDK source edits or application changes are involved.
 The package's `src/equal.js.txt` is the editable source for its ordinary/React
 comparators. Run `node scripts/build-deep-equal.cjs` after editing it. CI checks
 that the generated files are current; the published package executes no generator.
+
+Run `node admin.cjs` and `bun admin.cjs` from this directory after installing
+the Firebase Admin fixture. Both tests instrument the import used by
+`initializeApp`. To check a packed override, set `VPM_FUNCTIONS_HOST` to an
+isolated Functions directory with `fast-deep-equal` resolved to the archive.

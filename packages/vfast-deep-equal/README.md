@@ -1,7 +1,7 @@
 # vfast-deep-equal
 
-Deep equality targeting **fast-deep-equal 3.1.3**, the latest stable release checked
-October 30, 2026. Zero runtime dependencies; Node.js 24+ and Bun.
+Deep equality targeting **fast-deep-equal 3.1.3**, with caller checks on
+January 1, 2027. Zero runtime dependencies; Node.js 24+ and Bun.
 
 ```js
 const equal = require('vfast-deep-equal');
@@ -29,9 +29,9 @@ retaining upstream's `$$typeof` check.
   own `constructor: Array` property. Array elements and record values are read
   once during traversal; conversion hooks are inspected separately.
 - Map key-presence/value checks share one pass; Set iteration avoids entry-pair
-  allocation. Record ownership and value checks share a pass, with direct
-  equality before recursive comparisons. Separate generated ordinary and React
-  recursors come from one checked source template.
+  allocation. Both operands must supply a matching conversion hook before it
+  can override field comparison. Each hook is captured before invocation.
+  A single checked template generates the ordinary and React versions.
 
 ## Contract and intentional differences
 
@@ -64,13 +64,11 @@ Browser bundling and deployment are not certified by the Node/Bun checks.
   document, query/filter, array transform and aggregate equality, with original
   controls reproducing two binary false positives. These are local SDK equality
   checks; they do not imply a database request speedup or application adoption.
-- [Paired measurements](bench/results/README.md) retain all samples, controls,
+- [Paired measurements](bench/isolated/README.md) retain all samples, controls,
   source hashes and regressions.
 
-The isolated Node 24 / Bun measurements preserve the large Buffer improvement.
-Several ordinary Node comparisons improve; nested Map equality takes 18.4%
-more time. Bun improves React-element equality and one Firestore query case;
-its other caller comparisons overlap the control variation. The linked report gives every case, both process-order
-groups and the controls instead of treating small differences as established.
+The [Firebase Admin fixture](../../scripts/deep-equal-conformance/admin.cjs)
+checks that identical nested options reuse the named app and a changed role
+raises the duplicate-app error. These checks do not contact Firebase.
 
 MIT licensing and the pinned source are recorded in [PROVENANCE.json](PROVENANCE.json).
