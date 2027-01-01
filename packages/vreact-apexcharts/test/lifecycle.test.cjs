@@ -215,3 +215,23 @@ test("copy detaches timestamp pairs without filling gaps or sharing ranges", () 
   a.equal(values[0][1], 0);
   a.equal(values[2][1][1], 8);
 });
+
+test("series copying does not depend on caller array methods or species", () => {
+  class Points extends Array {
+    static get [Symbol.species]() {
+      throw new Error("chart storage must be independent");
+    }
+  }
+  const source = new Points(4);
+  source[0] = { x: 0, y: [1, 2] };
+  source[2] = [4, 7];
+  source.map = "map label";
+  const detached = copy(source);
+  a.equal(Object.getPrototypeOf(detached), Array.prototype);
+  a.equal(1 in detached, false);
+  a.equal(3 in detached, false);
+  detached[0].y[0] = 42;
+  detached[2][1] = 11;
+  a.equal(source[0].y[0], 1);
+  a.equal(source[2][1], 7);
+});

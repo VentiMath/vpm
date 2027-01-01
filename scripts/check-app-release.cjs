@@ -47,9 +47,9 @@ async function main(){
   const pins=published?consumer.dependencies:local;
   // Bun resolves nested tarball URLs even with local overrides. Install the
   // standalone helpers first and extract the remaining staged archives below.
-  const standalone=stagedBun&&config.contract ? Object.fromEntries(manifest.packages
+  const standalone=stagedBun&&(config.contract||config.consumerCheck) ? Object.fromEntries(manifest.packages
     .filter(item=>!Object.keys(item.dependencies).length).map(item=>[item.name,local[item.name]])) : null;
-  const dependencies=scheduler ? {...config.host} : config.contract ? standalone??pins : config.leaf ? {...pins,
+  const dependencies=config.consumerCheck ? standalone??pins : scheduler ? {...config.host} : config.contract ? standalone??pins : config.leaf ? {...pins,
     ...(config.peers||config.react?{...config.peers,react:'19.3.1','react-dom':'19.3.1','@types/react':'19.2.2',csstype:'3.1.3'}:{}),...(family==='vperfect-scrollbar'?{react:'19.3.1','@types/react':'19.2.2'}:{})} :
     {...(stagedBun?{}:pins),react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0'};
   if(stagedBun && (starter || family==='vreact-popper'))Object.assign(dependencies,config.externalPins);
@@ -69,7 +69,7 @@ async function main(){
   if(family==='vprismjs'){
    require('./testing-library-conformance/installed.cjs')(family,dir,fixture+'/contract.cjs',manager);
   }
-  if(scheduler || tiptap || starter || family==='vreact-popper' || siteHelper || family==='vprismjs'){
+  if((config.consumerCheck && !stagedBun) || scheduler || tiptap || starter || family==='vreact-popper' || siteHelper || family==='vprismjs'){
    if(tiptap)tiptap.checkGraph(dir);
    fs.rmSync(path.join(dir,'node_modules'),{recursive:true,force:true});
   }
@@ -100,6 +100,10 @@ async function main(){
    assert.equal(metadata.name,item.name);assert.equal(metadata.version,item.version);
    assert.equal(sha(fs.readFileSync(pkg+'/package.json')),item.packageJsonSHA256);
    for(const [file,hash] of Object.entries(item.sourceFiles))assert.equal(sha(fs.readFileSync(pkg+'/'+file)),hash,item.name+'/'+file);
+  }
+  if(config.consumerCheck){
+   await require(fixture+'/installed.cjs')(fs.realpathSync(dir),manager,run,installOnly);
+   continue;
   }
   if(family==='vreact-popper'){
    require('./react-popper-conformance/release.cjs').check({dir,manager,run,manifest,stagedBun});

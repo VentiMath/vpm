@@ -39,9 +39,9 @@ The browser tests above use the actual engines.
 
 The [isolated results](../../packages/vreact-apexcharts/bench/results)
 separate object points from the family page's timestamp pairs. For a learner
-change with 28 level points and 25 targets, the wrapper took 13.9% more
-time on Node (5.12 versus 4.46 microseconds) and 30.8% less on Bun.
-The object-point change took 77.8% more time on Node and 15.1% less on Bun.
+change with 28 level points and 25 targets, Node measured 15.3% more time
+(within control variability) and Bun 30.3% less. The object-point change
+took 59.9% more time on Node and 16% less on Bun.
 The adapter protects React data by copying each point before an engine
 update. Passing an equal clone took less time on both runtimes.
 
