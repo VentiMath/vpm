@@ -78,3 +78,33 @@ test('schema cache notices newly added fields and ignores unknown own properties
 test('inputs are not mutated and CommonJS/ESM share functions',async()=>{
  const json=Object.freeze({count:3,label:'name'});from(T,json);assert.deepEqual(json,{count:3,label:'name'});const esm=await import('../index.js');assert.equal(esm.toProto3JSON,to);assert.equal(esm.fromProto3JSON,from);
 });
+
+test('preserved field names keep Value data through the wire, nested maps and lists', () => {
+  const source = `syntax="proto3"; package google.protobuf;
+    enum NullValue { NULL_VALUE=0; }
+    message Value { oneof kind {
+      NullValue null_value=1; double number_value=2; string string_value=3;
+      bool bool_value=4; Struct struct_value=5; ListValue list_value=6;
+    }}
+    message Struct { map<string,Value> fields=1; }
+    message ListValue { repeated Value values=1; }`;
+  const json = {nested:[false, true, 0, 'abc', null, {label:'test'}]};
+  for (const keepCase of [true,false]) {
+    const V = pb.parse(source,{keepCase}).root.lookupType('google.protobuf.Value');
+    const bytes = V.encode(from(V,json)).finish();
+    assert.deepEqual(to(V.decode(bytes)),json);
+  }
+});
+
+test('explicit null Value and NullValue reserve the oneof, absent scalars do not', () => {
+  const root = new pb.Root().addJSON(pb.common['google/protobuf/struct.proto'].nested);
+  pb.parse(`syntax="proto3";message Choice { oneof selection {
+    google.protobuf.Value data=1; google.protobuf.NullValue empty=2; string label=3;
+  }}`,root);
+  const Q = root.lookupType('Choice');
+  for (const key of ['data','empty']) {
+    assert.throws(() => from(Q,{[key]:null,label:'other'}),/oneof/);
+    assert.throws(() => from(Q,{label:'other',[key]:null}),/oneof/);
+    assert.deepEqual(to(from(Q,{[key]:null,label:null})),{[key]:null});
+  }
+});

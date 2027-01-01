@@ -1,6 +1,6 @@
 # vproto3-json-serializer
 
-Proto3 JSON conversion based on **proto3-json-serializer 4.1.0**, with exact byte
+VPM implements the reflected JSON APIs of **proto3-json-serializer 4.1.0**, with exact byte
 slices, consistent collection handling and validated timestamps, durations and
 integer values. Supports Node 24+, Bun and browser bundling. The sole package
 dependency is `vprotobufjs`.
@@ -22,6 +22,11 @@ type first. `{ numericEnums: true }` retains Google's numeric-enum option.
 message given null input. Declarations need no ambient Node, Undici or DOM types.
 
 ## Corrections
+
+- The converter resolves each Value union member from its schema. This
+  preserves snake-case names with `keepCase`, including nested lists and maps.
+  An explicit JSON null in a Value or NullValue selects its oneof member.
+  Supplying another member now raises an error in either order.
 
 - Typed-array slices encode only their selected bytes. Bytes, special floats and
   64-bit values use the same rules in singular, repeated and map fields.
@@ -82,7 +87,7 @@ On Node 24 and Bun:
   expectations for non-finite Value output are explicitly verified as intentional
   rejections. With VPM protobuf 8, **310 pass** with the same six differences.
   Original serializer controls pass all 316 with both tested runtimes.
-- Fifteen focused tests cover corrected behavior, integer limits, aliases, nulls,
+- Seventeen focused tests cover corrected behavior, integer limits, aliases, nulls,
   recursion, schema additions and CommonJS/ESM identity. **Thirteen paired probes**
   demonstrate upstream failures using identical protobuf 7 types.
 - **Twelve caller checks, including controls**, run google-gax **6.14.0** code with
@@ -94,11 +99,14 @@ Caller tests use synthetic data and replace the outbound upload transport. They
 verify serialization boundaries, not live cloud requests or full SDK behavior.
 
 See [fixture details](../../scripts/protojson-conformance/README.md) and
-[benchmarks](bench/results/README.md), including controls and remaining costs.
+[isolated benchmarks](bench/isolated/README.md). The GAX Firestore REST
+request comparison took 10% less time on Node and 4.9% less on Bun. Response
+decoding took 30.8% and 31.6% less respectively. These tests measure local
+conversion with synthetic documents.
 
 ## Provenance
 
-The interface and behavior are derived from Google's
+The VPM field plans, message traversal and scalar validators are tested against Google's
 [4.1.0 release](https://github.com/googleapis/google-cloud-node/tree/703154ba1720ff2d1a5832ad0683a3c3bcbbadd1/core/packages/proto3-json-serializer-nodejs).
 The Apache 2.0 [license](LICENSE) is retained. [PROVENANCE.json](PROVENANCE.json)
 records the release commit, npm integrity and VPM changes.

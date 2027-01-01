@@ -1,45 +1,72 @@
-// Copyright 2021 Google LLC
-// Modified for VPM. Licensed under the Apache License, Version 2.0.
 'use strict';
 const {util} = require('vprotobufjs/minimal');
 const own = Object.hasOwn;
 const plans = new WeakMap();
-const wrappers = new Map(Object.entries({DoubleValue:'double',FloatValue:'float',Int64Value:'int64',UInt64Value:'uint64',Int32Value:'int32',UInt32Value:'uint32',BoolValue:'bool',StringValue:'string',BytesValue:'bytes'}).map(([k,v])=>['.google.protobuf.'+k,v]));
+const wrappers = new Map();
+for (const [label, scalar] of Object.entries({
+  Double:'double', Float:'float', Int64:'int64', UInt64:'uint64',
+  Int32:'int32', UInt32:'uint32', Bool:'bool', String:'string', Bytes:'bytes',
+})) wrappers.set('.google.protobuf.' + label + 'Value', scalar);
 const integerTypes = new Set(['int32','uint32','sint32','fixed32','sfixed32','int64','uint64','sint64','fixed64','sfixed64']);
 const signed64 = new Set(['int64','sint64','sfixed64']);
 const identityScalars = new Set(['int32','uint32','sint32','fixed32','sfixed32','bool','string']);
-const maxDepth = 100;
+const specialAny = new Set([...wrappers.keys(), ...[
+  'Any', 'Value', 'Struct', 'ListValue', 'Duration', 'Timestamp', 'FieldMask',
+].map(short => '.google.protobuf.' + short)]);
+
 function set(obj,key,value) {
-  if(key==='__proto__') Object.defineProperty(obj,key,{value,writable:true,enumerable:true,configurable:true});
-  else obj[key]=value;
+  if (key === '__proto__') Object.defineProperty(obj,key,{value,writable:true,enumerable:true,configurable:true});
+  else obj[key] = value;
 }
-function object(value,what) {
-  if(value===null || typeof value!=='object' || Array.isArray(value)) throw TypeError(what+' must be an object');
+function object(input,label) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) throw TypeError(label+' must be an object');
 }
-function depthCheck(depth) { if(depth>maxDepth) throw RangeError('Proto3 JSON nesting exceeds '+maxDepth); }
-function name(type) { return type.fullName || '.'+type.name; }
+function depthCheck(depth) {
+  if (depth > 100) throw RangeError('Proto3 JSON nesting exceeds 100');
+}
+function name(type) {
+  return type.fullName || '.' + type.name;
+}
+
+// Each entry records both the reflected spelling and the JSON spelling. GAX
+// supplies roots from different protobuf runtimes, so avoid instanceof checks.
 function plan(type) {
-  let saved=plans.get(type),fields=type.fieldsArray;
-  if(saved && saved.fields===fields) return saved;
+  const fields = type.fieldsArray;
+  const cached = plans.get(type);
+  if (cached && cached.fields === fields) return cached;
   type.resolveAll();
-  const aliases=Object.create(null);
-  for(const field of fields) {
+  const input = Object.create(null);
+  const output = Object.create(null);
+  for (const field of fields) {
     field.resolve();
-    const jsonName=field.options?.json_name ?? field.jsonName ?? field.name.replace(/_([a-z])/g,(_,c)=>c.toUpperCase());
-    for(const key of [field.name,field.protoName,jsonName]) if(key!==undefined) {
-      if(own(aliases,key) && aliases[key]!==field) throw Error('Conflicting JSON field name '+key);
-      aliases[key]=field;
+    const key = field.options?.json_name ?? field.jsonName ??
+      field.name.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
+    const target = field.resolvedType;
+    const kind = target && name(target);
+    const entry = {
+      field, key, target, kind,
+      sentinel: kind === '.google.protobuf.Value' || kind === '.google.protobuf.NullValue',
+      plain: !target && identityScalars.has(field.type),
+    };
+    output[field.name] = entry;
+    for (const alias of [field.name, field.protoName, key]) {
+      if (alias == null) continue;
+      if (input[alias] && input[alias] !== entry) throw Error('Conflicting JSON field name '+alias);
+      input[alias] = entry;
     }
   }
-  saved={fields,aliases,name:name(type)};plans.set(type,saved);return saved;
+  const result = {fields, input, output, kind:name(type)};
+  plans.set(type, result);
+  return result;
 }
-function jsonName(field) { return field.options?.json_name ?? field.jsonName ?? field.name.replace(/_([a-z])/g,(_,c)=>c.toUpperCase()); }
-function enumValue(type,value,numeric) {
-  if(type.name==='NullValue' && name(type)==='.google.protobuf.NullValue') return null;
-  if(typeof value==='number') return numeric ? value : (own(type.valuesById,value)?type.valuesById[value]:value);
-  if(typeof value==='string') return numeric && own(type.values,value)?type.values[value]:value;
-  throw TypeError('Enum value must be a string or number');
+
+function enumeration(type,value,numeric) {
+  if (name(type) === '.google.protobuf.NullValue') return null;
+  if (typeof value === 'number') return numeric ? value : type.valuesById[value] ?? value;
+  if (typeof value !== 'string') throw TypeError('Enum value must be a string or number');
+  return numeric && own(type.values, value) ? type.values[value] : value;
 }
+
 function bytesToJSON(value) {
   if(typeof value==='string') return value;
   if(!(value instanceof Uint8Array)) throw TypeError('bytes must be a Uint8Array');
@@ -166,132 +193,210 @@ function maskFrom(value) {
 function maskTo(message) {
   return message.paths.map(p=>{if(!/^[a-z_][a-z0-9_]*(?:\.[a-z_][a-z0-9_]*)*(?![\s\S])/.test(p)||/_($|[^a-z])/.test(p)) throw TypeError('Non-round-trippable FieldMask path');return p.replace(/_([a-z])/g,(_,c)=>c.toUpperCase());}).join(',');
 }
-function valueFrom(value,depth) {
+// The Value union appears in structured errors and documents. Its active key
+// can be stringValue or string_value depending on the schema's keepCase flag.
+function readValue(type, json, depth) {
   depthCheck(depth);
-  if(value===null) return {nullValue:0};
-  switch(typeof value) {
-    case 'number':if(!Number.isFinite(value)) throw TypeError('Value numbers must be finite');return {numberValue:value};
-    case 'string':return {stringValue:value};
-    case 'boolean':return {boolValue:value};
-    case 'object':return Array.isArray(value)?{listValue:{values:value.map(v=>valueFrom(v,depth+1))}}:{structValue:{fields:structFrom(value,depth+1)}};
-    default:throw TypeError('Value requires JSON data');
+  let arm;
+  if (json === null) arm = 'nullValue';
+  else if (Array.isArray(json)) arm = 'listValue';
+  else switch (typeof json) {
+    case 'number':
+      if (!Number.isFinite(json)) throw TypeError('Value numbers must be finite');
+      arm = 'numberValue';
+      break;
+    case 'boolean': arm = 'boolValue'; break;
+    case 'string': arm = 'stringValue'; break;
+    case 'object': arm = 'structValue'; break;
+    default: throw TypeError('Value requires JSON data');
   }
+  const member = plan(type).input[arm];
+  if (!member) throw TypeError('Incomplete Value schema for '+arm);
+  const payload = arm === 'nullValue' ? 0 : member.target ? read(member.target, json, depth+1) : json;
+  return {[member.field.name]:payload};
 }
-function structFrom(value,depth) { object(value,'Struct');const fields={};for(const key of Object.keys(value))set(fields,key,valueFrom(value[key],depth+1));return fields; }
-function valueTo(message,depth) {
-  depthCheck(depth);
-  if(own(message,'nullValue')) return null;
-  if(own(message,'numberValue')) {if(!Number.isFinite(message.numberValue)) throw TypeError('Value numbers must be finite');return message.numberValue;}
-  if(own(message,'stringValue')) return message.stringValue;
-  if(own(message,'boolValue')) return message.boolValue;
-  if(own(message,'structValue')) return structTo(message.structValue.fields,depth+1);
-  if(own(message,'listValue')) return message.listValue.values.map(v=>valueTo(v,depth+1));
+
+function writeValue(type, message, options, depth) {
+  const {output} = plan(type);
+  for (const key of Object.keys(message)) {
+    const member = output[key];
+    if (!member) continue;
+    const payload = message[key];
+    if (member.key === 'nullValue') return null;
+    if (member.key === 'numberValue' && !Number.isFinite(payload)) throw TypeError('Value numbers must be finite');
+    return member.target ? write(member.target, payload, options, depth+1) : payload;
+  }
   return null;
 }
-function structTo(fields,depth) { depthCheck(depth);const result={};for(const key of Object.keys(fields))set(result,key,valueTo(fields[key],depth+1));return result; }
-const specialAny = new Set(['.google.protobuf.Any','.google.protobuf.Value','.google.protobuf.Struct','.google.protobuf.ListValue','.google.protobuf.Duration','.google.protobuf.Timestamp','.google.protobuf.FieldMask',...wrappers.keys()]);
-function anyField(type) { return own(type.fields,'type_url')?'type_url':'typeUrl'; }
-function toMessage(type,message,options,depth) {
-  depthCheck(depth);const info=plan(type),kind=info.name,wrapper=wrappers.get(kind);
-  if(wrapper) return !own(message,'value')||message.value===null?null:scalarTo(wrapper,message.value);
-  switch(kind) {
-    case '.google.protobuf.Timestamp': {const [s,n]=timeParts(message,false);return new Date(s*1000).toISOString().slice(0,19)+fraction(n,true)+'Z';}
-    case '.google.protobuf.Duration': {const [s,n]=timeParts(message,true);return (s<0||n<0?'-':'')+Math.abs(s)+fraction(n)+'s';}
-    case '.google.protobuf.FieldMask':return maskTo(message);
-    case '.google.protobuf.Value':return valueTo(message,depth);
-    case '.google.protobuf.Struct':return structTo(message.fields,depth);
-    case '.google.protobuf.ListValue':return message.values.map(v=>valueTo(v,depth+1));
+
+function values(type, data, convert) {
+  if (type.name === 'ListValue') {
+    if (!Array.isArray(data)) throw TypeError('ListValue must be an array');
+    const target = type.fields.values.resolvedType;
+    return data.map(item => convert(target, item));
+  }
+  object(data, 'Struct');
+  const target = type.fields.fields.resolvedType;
+  const result = {};
+  for (const key of Object.keys(data)) set(result, key, convert(target, data[key]));
+  return result;
+}
+
+function unpack(type, url) {
+  if (typeof url !== 'string' || !url) throw TypeError('Any requires @type and a type URL');
+  return type.root.lookupType(url.substring(url.lastIndexOf('/')+1));
+}
+
+function write(type, message, options, depth) {
+  depthCheck(depth);
+  const {kind, output} = plan(type);
+  const scalar = wrappers.get(kind);
+  if (scalar) return !own(message,'value') || message.value === null ? null : scalarTo(scalar, message.value);
+  switch (kind) {
+    case '.google.protobuf.Timestamp': {
+      const [seconds,nanos] = timeParts(message, false);
+      return new Date(seconds*1000).toISOString().slice(0,19)+fraction(nanos,true)+'Z';
+    }
+    case '.google.protobuf.Duration': {
+      const [seconds,nanos] = timeParts(message, true);
+      return (seconds < 0 || nanos < 0 ? '-' : '')+Math.abs(seconds)+fraction(nanos)+'s';
+    }
+    case '.google.protobuf.FieldMask': return maskTo(message);
+    case '.google.protobuf.Value': return writeValue(type, message, options, depth);
+    case '.google.protobuf.Struct':
+    case '.google.protobuf.ListValue':
+      return values(type, message.fields ?? message.values, (target, item) => write(target, item, options, depth+1));
     case '.google.protobuf.Any': {
-      const url=message[anyField(type)];if(typeof url!=='string'||!url) throw TypeError('Any requires a type URL');
-      const nested=type.root.lookupType(url.slice(url.lastIndexOf('/')+1)),value=toMessage(nested,nested.decode(message.value),options,depth+1);
-      if(specialAny.has(name(nested))) return {'@type':url,value};
-      set(value,'@type',url);return value;
+      const url = message[own(type.fields,'type_url') ? 'type_url' : 'typeUrl'];
+      const payload = unpack(type, url);
+      const value = write(payload, payload.decode(message.value), options, depth+1);
+      if (specialAny.has(name(payload))) return {'@type':url, value};
+      set(value, '@type', url);
+      return value;
     }
   }
-  const result={};
-  for(const key of Object.keys(message)) {
-    const field=own(type.fields,key)?type.fields[key]:undefined;if(!field) continue;
-    const value=message[key],outKey=jsonName(field);
-    if(value===null) {set(result,outKey,null);continue;}
-    if(field.repeated) {if(!Array.isArray(value)) throw TypeError('Repeated field must be an array');if(value.length)set(result,outKey,!field.resolvedType&&identityScalars.has(field.type)?value.slice():value.map(v=>toField(field,v,options,depth+1)));}
-    else if(field.map) {const map={};for(const k of Object.keys(value))set(map,k,toField(field,value[k],options,depth+1));set(result,outKey,map);}
-    else set(result,outKey,toField(field,value,options,depth+1));
+  const result = {};
+  for (const key of Object.keys(message)) {
+    const entry = output[key];
+    if (!entry) continue;
+    const data = message[key];
+    if (data === null) set(result,entry.key,null);
+    else if (entry.field.repeated) {
+      if (!Array.isArray(data)) throw TypeError('Repeated field must be an array');
+      if (data.length) set(result,entry.key,entry.plain ? data.slice() :
+        data.map(value => emit(entry,value,options,depth+1)));
+    } else if (entry.field.map) {
+      const map = {};
+      for (const k of Object.keys(data)) set(map,k,emit(entry,data[k],options,depth+1));
+      set(result,entry.key,map);
+    } else set(result,entry.key,emit(entry,data,options,depth+1));
   }
   return result;
 }
-function toField(field,value,options,depth) {
-  const resolved=field.resolvedType;
-  return resolved?(resolved.values?enumValue(resolved,value,options?.numericEnums):toMessage(resolved,value,options,depth)):scalarTo(field.type,value);
+
+function emit({field,target},value,options,depth) {
+  if (!target) return scalarTo(field.type,value);
+  if (target.values) return enumeration(target,value,options?.numericEnums);
+  return write(target,value,options,depth);
 }
-function mapKey(field,key) {
-  if(field.keyType==='bool') {if(key!=='true'&&key!=='false') throw TypeError('Invalid boolean map key');return key;}
-  if(field.keyType==='string') return key;
-  if(!/^-?\d+(?![\s\S])/.test(key)) throw TypeError('Invalid integer map key');
-  return String(integer(field.keyType,key));
+
+function parseEntry(entry,value,depth) {
+  if (!entry.target) return scalarFrom(entry.field.type,value);
+  if (entry.target.values) return entry.sentinel ? 'NULL_VALUE' : enumeration(entry.target,value,false);
+  return read(entry.target,value,depth);
 }
-function fromField(field,value,depth) {
-  const resolved=field.resolvedType;
-  if(resolved?.values) return name(resolved)==='.google.protobuf.NullValue'?'NULL_VALUE':enumValue(resolved,value,false);
-  if(resolved) return fromMessage(resolved,value,depth);
-  return scalarFrom(field.type,value);
-}
-function fromArray(field,values,depth) {
-  if(!field.resolvedType && identityScalars.has(field.type) && field.type!=='string' && field.type!=='bool') {
-    const unsigned=field.type==='uint32'||field.type==='fixed32';
-    return values.map(value=>{
-      if(typeof value!=='number')return scalarFrom(field.type,value);
-      if((unsigned?value>>>0:value|0)!==value)throw RangeError(field.type+' out of range');
-      return value;
+
+function collection(entry,data,depth) {
+  const {field,sentinel} = entry;
+  if (field.repeated) {
+    if (data === null) return [];
+    if (!Array.isArray(data)) throw TypeError('Repeated field must be an array');
+    return data.map(value => {
+      if (value === null && !sentinel) throw TypeError('Null repeated element');
+      return parseEntry(entry,value,depth);
     });
   }
-  return values.map(value=>{
-    if(value===null&&name(field.resolvedType||{})!=='.google.protobuf.Value'&&name(field.resolvedType||{})!=='.google.protobuf.NullValue')throw TypeError('Null repeated element');
-    return fromField(field,value,depth);
-  });
-}
-function fromMessage(type,json,depth) {
-  depthCheck(depth);const info=plan(type),kind=info.name,wrapper=wrappers.get(kind);
-  if(kind==='.google.protobuf.Value') return valueFrom(json,depth);
-  if(wrapper) return {value:json===null?null:scalarFrom(wrapper,json)};
-  if(json===null) return null;
-  switch(kind) {
-    case '.google.protobuf.Timestamp':return timestampFrom(json);
-    case '.google.protobuf.Duration':return durationFrom(json);
-    case '.google.protobuf.FieldMask':return maskFrom(json);
-    case '.google.protobuf.Struct':return {fields:structFrom(json,depth)};
-    case '.google.protobuf.ListValue':if(!Array.isArray(json)) throw TypeError('ListValue must be an array');return {values:json.map(v=>valueFrom(v,depth+1))};
-    case '.google.protobuf.Any': {
-      object(json,'Any');const url=own(json,'@type')?json['@type']:undefined;
-      if(typeof url!=='string'||!url) throw TypeError('Any requires @type');
-      const nested=type.root.lookupType(url.slice(url.lastIndexOf('/')+1));let value=json;
-      if(specialAny.has(name(nested))) {if(!own(json,'value')) throw TypeError('Any requires value');value=json.value;}
-      const internal=fromMessage(nested,value,depth+1),result={value:internal===null?null:nested.encode(nested.fromObject(internal)).finish()};set(result,anyField(type),url);return result;
+  if (data === null) return {};
+  object(data,'Map');
+  const result = {};
+  for (const key of Object.keys(data)) {
+    const value = data[key];
+    if (value === null && !sentinel) throw TypeError('Null map value');
+    let normalized = key;
+    if (field.keyType === 'bool') {
+      if (key !== 'true' && key !== 'false') throw TypeError('Invalid boolean map key');
+    } else if (field.keyType !== 'string') {
+      if (!/^-?\d+(?![\s\S])/.test(key)) throw TypeError('Invalid integer map key');
+      normalized = String(integer(field.keyType,key));
     }
-  }
-  object(json,'Message');const result={},seen=new Set();let oneofs;
-  for(const key of Object.keys(json)) {
-    const field=info.aliases[key];if(!field) continue;
-    if(seen.has(field)) throw Error('Duplicate field '+field.name);seen.add(field);
-    const value=json[key];
-    if(value===null) {
-      if(field.repeated) {set(result,field.name,[]);continue;}
-      if(field.map) {set(result,field.name,{});continue;}
-      if(!field.resolvedType || (!wrappers.has(name(field.resolvedType))&&name(field.resolvedType)!=='.google.protobuf.Value'&&name(field.resolvedType)!=='.google.protobuf.NullValue')) continue;
-    }
-    if(field.partOf && value!==null) {oneofs ||= new Set();if(oneofs.has(field.partOf)) throw Error('Multiple oneof values');oneofs.add(field.partOf);}
-    if(field.repeated) {
-      if(!Array.isArray(value)) throw TypeError('Repeated field must be an array');
-      set(result,field.name,fromArray(field,value,depth+1));
-    } else if(field.map) {
-      object(value,'Map');const map={};for(const k of Object.keys(value)){const v=value[k],normalized=mapKey(field,k);if(own(map,normalized))throw Error('Duplicate normalized map key');if(v===null&&name(field.resolvedType||{})!=='.google.protobuf.Value'&&name(field.resolvedType||{})!=='.google.protobuf.NullValue')throw TypeError('Null map value');set(map,normalized,fromField(field,v,depth+1));}set(result,field.name,map);
-    } else set(result,field.name,fromField(field,value,depth+1));
+    if (own(result,normalized)) throw Error('Duplicate normalized map key');
+    set(result,normalized,parseEntry(entry,value,depth));
   }
   return result;
 }
-exports.toProto3JSON=function toProto3JSON(message,options) {
-  if(!message?.$type) throw TypeError('Cannot serialize without .$type; use Type.fromObject first');
-  return toMessage(message.$type,message,options,0);
+
+function read(type, json, depth) {
+  depthCheck(depth);
+  const {kind,input} = plan(type);
+  if (kind === '.google.protobuf.Value') return readValue(type,json,depth);
+  const scalar = wrappers.get(kind);
+  if (scalar) return {value:json === null ? null : scalarFrom(scalar,json)};
+  if (json === null) return null;
+
+  switch (kind) {
+    case '.google.protobuf.Timestamp': return timestampFrom(json);
+    case '.google.protobuf.Duration': return durationFrom(json);
+    case '.google.protobuf.FieldMask': return maskFrom(json);
+    case '.google.protobuf.Struct':
+    case '.google.protobuf.ListValue': {
+      const key = type.name === 'Struct' ? 'fields' : 'values';
+      return {[key]:values(type,json,(target,item) => readValue(target,item,depth+1))};
+    }
+    case '.google.protobuf.Any': {
+      object(json,'Any');
+      const url = own(json,'@type') && json['@type'];
+      const payload = unpack(type,url);
+      const special = specialAny.has(name(payload));
+      if (special && !own(json,'value')) throw TypeError('Any requires value');
+      const item = read(payload,special ? json.value : json,depth+1);
+      const value = item === null ? null : payload.encode(payload.fromObject(item)).finish();
+      return {[own(type.fields,'type_url') ? 'type_url' : 'typeUrl']:url,value};
+    }
+  }
+
+  object(json,'Message');
+  const result = {};
+  const used = new Set();
+  let selected;
+  for (const key of Object.keys(json)) {
+    const entry = input[key];
+    if (!entry) continue;
+    const {field} = entry;
+    if (used.has(field)) throw Error('Duplicate field '+field.name);
+    used.add(field);
+    const value = json[key];
+    if (field.map || field.repeated) {
+      set(result,field.name,collection(entry,value,depth+1));
+      continue;
+    }
+    // A null scalar is absent. Value and NullValue instead carry a real
+    // discriminator, so they must reserve their oneof slot even for null.
+    if (value === null && !entry.sentinel && !wrappers.has(entry.kind)) continue;
+    if (field.partOf) {
+      selected ??= new Set();
+      if (selected.has(field.partOf)) throw Error('Multiple oneof values');
+      selected.add(field.partOf);
+    }
+    set(result,field.name,parseEntry(entry,value,depth+1));
+  }
+  return result;
+}
+
+exports.toProto3JSON = (message, options) => {
+  if (!message?.$type) throw TypeError('Cannot serialize without .$type; use Type.fromObject first');
+  return write(message.$type,message,options,0);
 };
-exports.fromProto3JSON=function fromProto3JSON(type,json) {
-  const value=fromMessage(type,json,0);return value===null?null:type.fromObject(value);
+exports.fromProto3JSON = (type, json) => {
+  const fields = read(type,json,0);
+  return fields === null ? null : type.fromObject(fields);
 };

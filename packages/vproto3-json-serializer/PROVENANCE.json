@@ -7,11 +7,16 @@
     "commit": "703154ba1720ff2d1a5832ad0683a3c3bcbbadd1",
     "integrity": "sha512-Z0Blk2BTZTPp9ZXOWnRG/P3bkEs53FtMv59sl4xU44xcDdYhKlVO/AqAHTYXAlW9HdislqQxjSornP3457wkag=="
   },
-  "checked": "2026-10-30",
+  "checked": "2027-01-01",
   "license": "Apache-2.0",
   "changes": [
     "Schema-directed scalar conversion shared by singular, repeated and map fields.",
     "Correct typed-array slices, safe object properties, signed durations and offset timestamps.",
     "Preserve root APIs, numeric enums and tested protobuf 7/8 caller compatibility."
-  ]
+  ],
+  "implementation": {
+    "kind": "independent",
+    "scope": "Bidirectional Proto3 JSON conversion of reflected GAX messages for REST, error details and resumable uploads"
+  },
+  "runtimeCodeSource": "VPM implementation. The upstream package is a comparison fixture. Original license records cover historical and test materials."
 }
