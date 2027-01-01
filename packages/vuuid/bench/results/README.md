@@ -23,41 +23,41 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-31T22:19:20.923Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T06:12:59.263Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| native v4 | 138 | 134 | -3.9% | -2% | -3.9% | 0.4% | unestablished at this precision |
-| v4 custom random bytes | 115 | 160 | 39.1% | 41.7% | 36.8% | 2.8% | higher time in every pair, beyond control spread |
-| v1 explicit fields | 143 | 247 | 74.9% | 75.5% | 70.9% | 0.8% | higher time in every pair, beyond control spread |
-| v3 short | 1291 | 1155 | -12.3% | -13.1% | -10.4% | 6.7% | lower time in every pair, beyond control spread |
-| v3 4KiB | 32707 | 7137 | -78.2% | -78.2% | -78.1% | 1.4% | lower time in every pair, beyond control spread |
-| v5 short | 1270 | 1153 | -8.3% | -8.3% | -8.9% | 7.2% | unestablished at this precision |
-| v5 4KiB | 28483 | 2906 | -89.8% | -89.8% | -89.8% | 7.4% | lower time in every pair, beyond control spread |
-| parse | 257 | 137 | -46.7% | -46% | -47% | 0.6% | lower time in every pair, beyond control spread |
-| stringify bytes | 237 | 284 | 19% | 34.9% | 16.8% | 1.3% | higher time in every pair, beyond control spread |
-| validate | 66 | 65 | -1.9% | 4.1% | -3.8% | 0.8% | unestablished at this precision |
+| native v4 | 148 | 153 | 3.7% | 7.3% | 0.2% | 39% | unestablished at this precision |
+| v4 custom random bytes | 122 | 166 | 32.2% | 40.2% | 30.8% | 3.9% | higher time in every pair, beyond control spread |
+| v1 explicit fields | 154 | 300 | 89% | 84.9% | 89% | 38.6% | higher time in every pair, beyond control spread |
+| v3 short | 1433 | 1224 | -18.6% | -18.6% | -11.1% | 1.9% | unestablished at this precision |
+| v3 4KiB | 34396 | 7456 | -78.2% | -79.3% | -77.7% | 14.5% | lower time in every pair, beyond control spread |
+| v5 short | 1388 | 1290 | -9.5% | -9.6% | -6.8% | 64.1% | unestablished at this precision |
+| v5 4KiB | 31800 | 3098 | -90.5% | -90.5% | -89.2% | 13.9% | lower time in every pair, beyond control spread |
+| parse | 284 | 143 | -49.6% | -47.4% | -60.1% | 8.4% | lower time in every pair, beyond control spread |
+| stringify bytes | 251 | 287 | 14.3% | 14.3% | 14.6% | 15.7% | unestablished at this precision |
+| validate | 69 | 70 | -0.5% | -26% | 4.6% | 27.4% | unestablished at this precision |
 
 ## Bun 1.5.0
 
-Recorded 2026-12-31T22:20:05.600Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T06:13:50.036Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| native v4 | 43 | 42 | -1.8% | -2.9% | -0.9% | 0.3% | unestablished at this precision |
-| v4 custom random bytes | 50 | 110 | 120.3% | 114.2% | 123.8% | 7.3% | higher time in every pair, beyond control spread |
-| v1 explicit fields | 85 | 141 | 66.3% | 65.2% | 66.3% | 5% | higher time in every pair, beyond control spread |
-| v3 short | 602 | 480 | -20.3% | -21.4% | -19.2% | 1.4% | lower time in every pair, beyond control spread |
-| v3 4KiB | 36467 | 6723 | -81.5% | -81.7% | -81.2% | 1.4% | lower time in every pair, beyond control spread |
-| v5 short | 539 | 415 | -22.5% | -22.5% | -16.4% | 1% | lower time in every pair, beyond control spread |
-| v5 4KiB | 31859 | 2154 | -93.4% | -93.7% | -93.1% | 2.1% | lower time in every pair, beyond control spread |
-| parse | 100 | 65 | -35.2% | -34.8% | -35.2% | 0.2% | lower time in every pair, beyond control spread |
-| stringify bytes | 168 | 223 | 33.9% | 32.4% | 35.8% | 3.7% | higher time in every pair, beyond control spread |
-| validate | 36 | 6 | -83.1% | -83.1% | -83.1% | 3% | lower time in every pair, beyond control spread |
+| native v4 | 45 | 44 | -4.5% | -5.8% | -2.4% | 6.7% | unestablished at this precision |
+| v4 custom random bytes | 58 | 130 | 129.8% | 101.1% | 145.5% | 40.3% | higher time in every pair, beyond control spread |
+| v1 explicit fields | 106 | 183 | 70.3% | 61.9% | 91.3% | 24.8% | higher time in every pair, beyond control spread |
+| v3 short | 697 | 530 | -24.1% | -36.5% | -13.6% | 19.8% | unestablished at this precision |
+| v3 4KiB | 39734 | 6938 | -82.5% | -82.5% | -83.4% | 38.8% | lower time in every pair, beyond control spread |
+| v5 short | 567 | 528 | -6.8% | -4% | -18.9% | 88.4% | unestablished at this precision |
+| v5 4KiB | 34041 | 2283 | -93.2% | -93.6% | -92.9% | 23.7% | lower time in every pair, beyond control spread |
+| parse | 114 | 72 | -35.2% | -35.2% | -38.6% | 15.9% | lower time in every pair, beyond control spread |
+| stringify bytes | 206 | 245 | 27.3% | 27.3% | 12.5% | 41.6% | unestablished at this precision |
+| validate | 41 | 6 | -85.8% | -84.4% | -87.7% | 94.8% | unestablished at this precision |
 
 ## Reproduce
 

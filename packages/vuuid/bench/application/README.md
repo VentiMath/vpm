@@ -23,27 +23,27 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-31T22:18:26.749Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T06:12:00.690Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Generate v4 | 134 | 135 | 0.9% | -0.6% | 0.9% | 2.8% | unestablished at this precision |
-| Create mock row | 152 | 150 | -1.2% | -2.6% | 0.4% | 4.1% | unestablished at this precision |
-| Mixed batch of 16 rows | 1287 | 1251 | -3% | -0.9% | -4.3% | 4.3% | unestablished at this precision |
+| Generate v4 | 172 | 184 | -0.6% | 32.9% | -6.1% | 23.2% | unestablished at this precision |
+| Create mock row | 176 | 217 | 19.3% | 51.9% | 15.4% | 19% | unestablished at this precision |
+| Mixed batch of 16 rows | 1697 | 1580 | -9.3% | -9.3% | -6.5% | 22.5% | unestablished at this precision |
 
 ## Bun 1.5.0
 
-Recorded 2026-12-31T22:18:38.536Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T06:12:14.832Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Generate v4 | 43 | 43 | 0.3% | 0.3% | 1.1% | 1% | unestablished at this precision |
-| Create mock row | 56 | 57 | 1.3% | 2.2% | 0.6% | 2% | unestablished at this precision |
-| Mixed batch of 16 rows | 557 | 559 | 0% | 0.6% | -2.1% | 1.4% | unestablished at this precision |
+| Generate v4 | 47 | 46 | -5% | -9.8% | -5% | 20.6% | unestablished at this precision |
+| Create mock row | 78 | 65 | -14.6% | 27.5% | -14.6% | 3.1% | unestablished at this precision |
+| Mixed batch of 16 rows | 672 | 778 | 5.3% | 23.4% | -11.6% | 7% | unestablished at this precision |
 
 ## Reproduce
 
