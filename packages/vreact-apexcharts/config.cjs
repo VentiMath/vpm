@@ -28,7 +28,7 @@ function copy(value) {
   // Most chart points have only scalar x/y fields. A spread already
   // detached those, so only revisit fields containing nested objects.
   for (const key in result) {
-    if (typeof result[key] === "object" && Object.hasOwn(result, key))
+    if (Object.hasOwn(result, key) && typeof result[key] === "object")
       result[key] = copy(result[key]);
   }
   return result;

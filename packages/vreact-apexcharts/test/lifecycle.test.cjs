@@ -235,3 +235,21 @@ test("series copying does not depend on caller array methods or species", () => 
   a.equal(source[0].y[0], 1);
   a.equal(source[2][1], 7);
 });
+
+test("detaching chart options never reads inherited properties", () => {
+  const name = "__vpmChartInheritedOption";
+  Object.defineProperty(Object.prototype, name, {
+    enumerable: true,
+    configurable: true,
+    get() {
+      throw new Error("unexpected inherited option");
+    },
+  });
+  let result;
+  try {
+    result = copy({ x: 0, y: [1, 2] });
+  } finally {
+    delete Object.prototype[name];
+  }
+  a.deepEqual(result, { x: 0, y: [1, 2] });
+});

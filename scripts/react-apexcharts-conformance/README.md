@@ -38,12 +38,13 @@ mock engine. They exclude SVG drawing, network loading and browser paint.
 The browser tests above use the actual engines.
 
 The [isolated results](../../packages/vreact-apexcharts/bench/results)
-separate object points from the family page's timestamp pairs. For a learner
-change with 28 level points and 25 targets, Node measured 15.3% more time
-(within control variability) and Bun 30.3% less. The object-point change
-took 59.9% more time on Node and 16% less on Bun.
+separate object points from the family page's timestamp pairs. Switching learners with
+28 level points and 25 targets took a median 5.6 microseconds on Node and
+3.2 on Bun. Neither the sparse-target case nor the object-point change gave
+a consistent direction beyond the controls. Repeating a cloned series
+took 43.8% less time on Node and 68.3% less on Bun in the paired runs.
 The adapter protects React data by copying each point before an engine
-update. Passing an equal clone took less time on both runtimes.
+update. It also preserves holes and skips inherited option getters.
 
 ## Vite application trial
 
