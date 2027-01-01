@@ -23,25 +23,25 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-29T21:39:11.981Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T05:05:44.078Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Vite production CSS build | 33651968 | 18933927 | -24.8% | -3.9% | -48.5% | 39.5% | unestablished at this precision |
-| Repeat dev transform | 3633307 | 4174802 | 1.8% | 1.8% | 28.6% | 46.4% | unestablished at this precision |
+| Vite production CSS build | 17077271 | 15986563 | -5.8% | -6.1% | -4.6% | 12.9% | unestablished at this precision |
+| Repeat dev transform | 3291318 | 3128352 | -5% | 3.7% | -10.2% | 10.7% | unestablished at this precision |
 
 ## Bun 1.5.0
 
-Recorded 2026-12-29T21:40:12.821Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T05:06:07.025Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Vite production CSS build | 38538073 | 41967114 | -13.9% | -19.4% | 37.8% | 65.8% | unestablished at this precision |
-| Repeat dev transform | 4528849 | 7403562 | 15.7% | 8.5% | 60% | 69.7% | unestablished at this precision |
+| Vite production CSS build | 13473542 | 12786927 | -3.6% | 3.9% | -13.5% | 13.3% | unestablished at this precision |
+| Repeat dev transform | 2943162 | 3190826 | 4.6% | 9.6% | 4.6% | 1.5% | unestablished at this precision |
 
 ## Reproduce
 

@@ -44,7 +44,17 @@ combinations vary optimization and minification. The development server
 compares direct CSS, inline, raw and plain stylesheet requests. The watcher
 check writes files, sends deterministic change and creation events and checks
 the next CSS response without manually clearing the Vite module cache.
+A TSX canvas uses the native 16:9 utility and disables touch gestures.
+The check looks for the ratio, its CSS variable and touch policy independently
+in both compilers, including after all four watcher events.
 The archive check repeats these tests from fresh and locked installations.
+
+In an isolated application build with the same typography plugin on both sides,
+switching just the adapter and its dependencies produced 974 byte-identical
+files. Both configurations passed 437 focused tests. Chrome measured the
+drawing surface at 320 × 180, 640 × 360 and 960 × 540 at both 1× and 2×
+pixel density, with unchanged normalized drawing coordinates. These results
+describe the consumer trial. The fixture above runs without application code.
 
 The [Vite benchmarks](../../packages/vtailwindcss-vite/bench/results)
 time an in-memory production CSS build and a second development request

@@ -15,6 +15,10 @@ Lightning CSS 1.33.0 peers used by [vtailwindcss-node](../vtailwindcss-node).
 The scanner, compiler and CSS lowering engine remain separate. The plugin
 owns the connection to Vite and the lifetime of each stylesheet.
 
+For a 16:9 drawing surface, use `className="w-full aspect-video touch-none"`.
+Tailwind 4 supplies the ratio. The legacy aspect-ratio plugin disables this
+utility, leaving an unsized canvas at its browser default.
+
 ## Behavior
 
 - CSS entries keep their own compiler and scanner per Vite environment.

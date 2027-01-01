@@ -45,6 +45,10 @@ export function scene() {
     "page.html",
     '<div class="mark text-campus p-4 dark:grid sm:flex hover:underline">test</div>',
   );
+  write(
+    "board.tsx",
+    'export const Board = () => <canvas className="w-full aspect-video touch-none" />;',
+  );
   function config(plugin, opt) {
     return {
       root,

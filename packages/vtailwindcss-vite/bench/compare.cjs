@@ -22,7 +22,9 @@ function validate(text) {
     text.includes("--ink") &&
       text.includes(".mark") &&
       text.includes(".sm\\:flex") &&
-      text.includes("13px"),
+      text.includes("13px") &&
+      text.includes(".aspect-video") &&
+      text.includes(".touch-none"),
   );
 }
 const cases = [

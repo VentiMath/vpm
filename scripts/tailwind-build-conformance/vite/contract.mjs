@@ -17,6 +17,16 @@ function same(a, b, label) {
   }
   checks++;
 }
+// Check semantics independently of the reference. A plugin can suppress a
+// native utility even if the two compilers produce matching output.
+function checkBoard(css) {
+  assert.match(css, /--aspect-video:\s*16\s*\/\s*9\b/);
+  assert.match(
+    css,
+    /\.aspect-video\s*\{[^}]*aspect-ratio:\s*var\(--aspect-video\)/,
+  );
+  assert.match(css, /\.touch-none\s*\{[^}]*touch-action:\s*none/);
+}
 async function bundle(plugin, opts, minify) {
   const config = site.config(plugin, opts);
   config.build.cssMinify = minify;
@@ -31,6 +41,7 @@ async function bundle(plugin, opts, minify) {
       css.includes(".sm\\:flex") &&
       css.includes("13px"),
   );
+  checkBoard(css);
   return css;
 }
 async function styles(plugin) {
@@ -49,6 +60,7 @@ async function styles(plugin) {
       assert.ok(t?.code);
       if (id.endsWith("raw")) assert.match(t.code, /@plugin/);
       else if (id.startsWith("/sheet")) assert.match(t.code, /\.text-campus/);
+      if (id === "/sheet.css?direct") checkBoard(t.code);
       out.push(t.code);
     }
     return out;
@@ -89,6 +101,7 @@ async function updates() {
     const request = () => server.transformRequest(id);
     const original = await request();
     assert.ok(original.code.includes("13px"));
+    checkBoard(original.code);
     const mod = await server.moduleGraph.getModuleByUrl(id);
     for (const [name, body, event, expected] of [
       [
@@ -115,8 +128,10 @@ async function updates() {
       server.watcher.emit(event, path.join(local.root, name));
       for (let i = 0; i < 200 && mod.transformResult; i++)
         await new Promise((resolve) => setTimeout(resolve, 10));
+      const refreshed = await request();
+      checkBoard(refreshed.code);
       assert.ok(
-        (await request()).code.includes(expected),
+        refreshed.code.includes(expected),
         "stale stylesheet after " + name,
       );
     }
