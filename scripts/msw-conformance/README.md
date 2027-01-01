@@ -86,3 +86,25 @@ Fetch and status suites, then bundles the public entry points from the
 consumer directory in Chrome. It also resolves `vmsw/mockServiceWorker.js`
 through the package export map and exercises both service worker scripts
 and the Fetch fallback on loopback.
+
+## Combined application check
+
+A second isolated trial used VentiMath at `82b9ad41` with the published
+chart, HTTP and swipe pins and the DOM r2 preload. The checkout also used
+the staged keyboard, mobile and worker packages. For this local Bun trial
+only, the two helper URLs in the worker manifest pointed to the corresponding
+unpublished tarballs. The runtime files were identical to the staged files.
+The root lockfile went from 779 entries to 747. Type checking, a production
+build and 304 focused tests in 40 files passed.
+
+A separate Chrome comparison bundled the application adapter and all 19
+handler modules. It used only temporary records on loopback. The seven
+mock account routes covered registration, sign-in, token sign-in, refresh,
+two lookups and an update. Five note requests covered creation, reading
+Unicode text, updating, deletion and a subsequent 404.
+
+Response status codes, reason phrases, new-token header presence and
+selected response fields matched in four configurations. These were MSW
+2.7.5 with its worker, VPM with the existing worker, VPM with its own
+worker, and VPM using Fetch fallback. The comparison did not exercise
+production authentication or compare generated token bytes.

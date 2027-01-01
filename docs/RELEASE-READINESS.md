@@ -88,9 +88,9 @@ link handler. Both JavaScript packages are unpublished. Keep the native
 
 The [vjwt-decode trial](../scripts/jwt-decode-conformance/README.md#site-trial) verified the development mock sign-in and refresh handlers with a packed default import. The package is unpublished.
 
-The [vmobile-detect trial](../scripts/perfect-scrollbar-conformance/README.md#site-trial-with-vmobile-detect) verified the packaged default import in FuseScrollbars. Keep the touch and Capacitor checks. The package is unpublished.
+The [vmobile-detect trial](../scripts/perfect-scrollbar-conformance/README.md#site-trial-with-vmobile-detect) verified the packaged default import in FuseScrollbars. Keep the touch and Capacitor checks. Both installer checks passed on the unpublished candidate.
 
-`vkeycode` passed the [Messenger panel checks](../scripts/keycode-conformance) in Chrome and a production application build. It is unpublished and has no runtime dependencies.
+`vkeycode` passed the [Messenger panel checks](../scripts/keycode-conformance) in Chrome and a production application build. The staged package passed both installer checks and has no runtime dependencies.
 
 The [vky site trial](../scripts/ky-conformance/README.md#site-trial) verified both API clients, including typed JSON and HTTP validation errors. Use `vky/legacy` in source and mocks.
 
@@ -353,7 +353,7 @@ entries blurred those boundaries.
 | `vxmlbuilder` | Unpublished. [Caller checks](../scripts/plist-conformance#xml-writer) | Property list and Capacitor XML output. |
 | `vplist` | Unpublished. [Caller checks](../scripts/plist-conformance#apple-property-lists) | Apple XML settings and native device messages. |
 | `vsax` | Unpublished. [Caller checks](../scripts/sax-conformance) | Strict XML callbacks for Capacitor and Android SDK metadata. |
-| `vmsw` | Unpublished. [Application trial](../scripts/msw-conformance#application-trial) | Replace the handler and browser imports together. Serve the worker from the development origin and keep its adapter import behind a build-time development check. |
+| `vmsw` | Staged with both helpers. [Combined application check](../scripts/msw-conformance#combined-application-check) | Replace the handler and browser imports together. Serve the worker from the development origin and keep its adapter import behind a build-time development check. |
 | `vcliui` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance#msw-commands) | MSW help layout under yargs. |
 | `vy18n` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance#command-locales) | MSW locale messages in yargs. |
 | `vescalade` | Unpublished. [CLI checks](../scripts/terminal-layout-conformance#project-discovery) | Project discovery for yargs and Browserslist. |
