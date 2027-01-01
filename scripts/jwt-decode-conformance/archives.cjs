@@ -6,13 +6,14 @@ const fs = require("node:fs"),
   { execFileSync } = require("node:child_process");
 const root = path.resolve(__dirname, "../.."),
   scratch = fs.mkdtempSync(path.join(os.tmpdir(), "vjwt-decode-archive-"));
-const run = (bin, args, cwd = scratch) =>
+const run = (bin, args, cwd = scratch, env = {}) =>
   execFileSync(bin, args, {
     cwd,
     encoding: "utf8",
     timeout: 180000,
     env: {
       ...process.env,
+      ...env,
       npm_config_cache: path.join(os.tmpdir(), "vpm-npm-cache"),
       BUN_INSTALL_CACHE_DIR: path.join(scratch, "bun-cache"),
     },

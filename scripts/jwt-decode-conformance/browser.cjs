@@ -4,8 +4,8 @@ const fs = require("node:fs"),
   os = require("node:os"),
   http = require("node:http"),
   assert = require("node:assert/strict");
-const consumer = __dirname + "/node_modules/.vpm-jwt-decode",
-  profile = fs.mkdtempSync(path.join(os.tmpdir(), "vpm-jwt-decode-chrome-"));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), "vpm-jwt-decode-chrome-"));
+const consumer = path.join(profile, "fixtures");
 let server,
   child,
   socket,
@@ -18,7 +18,7 @@ const pending = new Map(),
     require("node:child_process").execFileSync(
       "bun",
       [path.join(__dirname, "build.cjs")],
-      { stdio: "inherit" },
+      { stdio: "inherit", env: { ...process.env, JWT_FIXTURES: consumer } },
     );
     server = http.createServer((req, res) => {
       if (

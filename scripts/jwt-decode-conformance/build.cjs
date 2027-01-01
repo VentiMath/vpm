@@ -2,15 +2,20 @@
 const path = require("node:path"),
   fs = require("node:fs"),
   esbuild = require("esbuild");
+const installed = process.env.JWT_CONSUMER && fs.realpathSync(process.env.JWT_CONSUMER);
+const outRoot = process.env.JWT_FIXTURES || path.join(__dirname, "node_modules/.vpm-jwt-decode");
 for (const variant of [
   "upstream-current",
   "vpm-current",
   "upstream-app",
   "vpm-app",
 ]) {
-  const out = __dirname + "/node_modules/.vpm-jwt-decode/" + variant;
+  const out = path.join(outRoot, variant);
   fs.mkdirSync(out, { recursive: true });
-  esbuild.buildSync({
+  const packed = installed && variant.startsWith("vpm");
+  const bundle = esbuild.buildSync({
+    absWorkingDir: installed || __dirname,
+    metafile: true,
     entryPoints: [__dirname + "/browser-entry.js"],
     outfile: out + "/browser-entry.js",
     bundle: true,
@@ -18,7 +23,7 @@ for (const variant of [
     format: "iife",
     alias: {
       "jwt-decode": variant.startsWith("vpm")
-        ? path.resolve(__dirname, "../../packages/vjwt-decode/index.mjs")
+        ? packed ? "vjwt-decode" : path.resolve(__dirname, "../../packages/vjwt-decode/index.mjs")
         : path.join(
             __dirname,
             "node_modules",
@@ -31,4 +36,9 @@ for (const variant of [
     },
     logLevel: "silent",
   });
+  if (packed) {
+    const expected = fs.realpathSync(path.join(installed, "node_modules/vjwt-decode/index.mjs"));
+    const inputs = Object.keys(bundle.metafile.inputs).map(file => fs.realpathSync(path.resolve(installed, file)));
+    require("node:assert/strict").ok(inputs.includes(expected), "missing installed decoder in " + inputs.join(", "));
+  }
 }

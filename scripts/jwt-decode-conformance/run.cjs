@@ -1,6 +1,10 @@
 "use strict";
 const assert = require("node:assert/strict"),
-  ours = require("../../packages/vjwt-decode"),
+  ours = process.env.JWT_CONSUMER
+    ? require("node:module").createRequire(
+        require("node:path").join(process.env.JWT_CONSUMER, "package.json"),
+      )("vjwt-decode")
+    : require("../../packages/vjwt-decode"),
   controls = [require("jwt-decode").jwtDecode, require("jwt-decode-app")];
 function observe(fn, token, options) {
   try {

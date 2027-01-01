@@ -40,3 +40,11 @@ uses the default ESM export from jwt-decode 3.1.2. It times decoding plus a
 lookup in a two-row synthetic table. It excludes signing, verification, network
 traffic and service worker startup. The [named export benchmark](../../packages/vjwt-decode/bench/results/README.md)
 measures decoding against 4.0.0 separately.
+
+## Installed browser entry
+
+The release check repeats the generated comparisons on the installed package
+in Node and Bun. Chrome bundles its default and named imports from each
+clean consumer and compares lookup results with the two upstream controls.
+The bundler input list must contain the installed ES module. Each run keeps
+its browser files in a separate temporary directory.
