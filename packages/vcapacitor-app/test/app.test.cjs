@@ -75,3 +75,31 @@ test("only live lifecycle subscriptions observe the document", async () => {
     delete globalThis.document;
   }
 });
+
+test("a replacement document owns subsequent visibility notifications", async () => {
+  const first = new EventTarget(),
+    second = new EventTarget();
+  const events = [];
+  try {
+    globalThis.document = first;
+    const old = await App.addListener("appStateChange", ({ isActive }) =>
+      events.push(isActive),
+    );
+    globalThis.document = second;
+    const current = await App.addListener("pause", () => events.push("pause"));
+    first.hidden = true;
+    first.dispatchEvent(new Event("visibilitychange"));
+    assert.deepEqual(events, []);
+    second.hidden = true;
+    second.dispatchEvent(new Event("visibilitychange"));
+    assert.deepEqual(events, [false, "pause"]);
+    await current.remove();
+    await old.remove();
+    second.hidden = false;
+    second.dispatchEvent(new Event("visibilitychange"));
+    assert.deepEqual(events, [false, "pause"]);
+  } finally {
+    await App.removeAllListeners();
+    delete globalThis.document;
+  }
+});

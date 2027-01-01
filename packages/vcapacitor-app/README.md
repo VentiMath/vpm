@@ -39,6 +39,8 @@ when the owner unmounts.
 - On the web, `getLaunchUrl()` returns `{ url: "" }`. Visibility changes send
   `appStateChange` followed by `pause` or `resume`. The first lifecycle
   subscription attaches the document listener and the last removal detaches it.
+  When a new document replaces the previous one, adding a lifecycle listener
+  transfers observation to the current document.
   App language uses the primary language subtag. Native controls and app info
   reject with `UNIMPLEMENTED`.
 - Server rendering can read the launch URL and state without a document.

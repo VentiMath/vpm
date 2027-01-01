@@ -23,27 +23,29 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-20T21:41:28.053Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T04:31:21.068Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| read cold-start URL | 417 | 116 | -72.1% | -72.2% | -72.1% | 0.6% | lower time in every pair, beyond control spread |
-| subscribe and remove link listener | 434 | 313 | -28.7% | -23.6% | -28.9% | 0.7% | lower time in every pair, beyond control spread |
-| listen, receive link, read launch URL and remove | 809 | 388 | -52.2% | -52.7% | -51.8% | 8.9% | lower time in every pair, beyond control spread |
+| two foreground link events and cleanup | 435 | 316 | -27.1% | -27.1% | -26.8% | 1.1% | lower time in every pair, beyond control spread |
+| read cold-start URL | 398 | 117 | -71.3% | -72.4% | -67.2% | 6% | lower time in every pair, beyond control spread |
+| subscribe and remove link listener | 420 | 310 | -26.8% | -26.8% | -26.5% | 4.4% | lower time in every pair, beyond control spread |
+| listen, receive link, read launch URL and remove | 792 | 380 | -51.8% | -50.6% | -52% | 4% | lower time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-20T21:41:41.411Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T04:31:37.715Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| read cold-start URL | 271 | 70 | -74.4% | -74.4% | -73.6% | 3.1% | lower time in every pair, beyond control spread |
-| subscribe and remove link listener | 466 | 272 | -41.9% | -36.3% | -43.2% | 0.8% | lower time in every pair, beyond control spread |
-| listen, receive link, read launch URL and remove | 714 | 309 | -56.7% | -55.8% | -56.8% | 1.8% | lower time in every pair, beyond control spread |
+| two foreground link events and cleanup | 420 | 223 | -46.6% | -48.1% | -46.6% | 8.2% | lower time in every pair, beyond control spread |
+| read cold-start URL | 237 | 60 | -74.8% | -75.7% | -74.3% | 2.7% | lower time in every pair, beyond control spread |
+| subscribe and remove link listener | 405 | 209 | -48.5% | -48.5% | -48.4% | 4.3% | lower time in every pair, beyond control spread |
+| listen, receive link, read launch URL and remove | 621 | 246 | -60.7% | -61.5% | -60% | 2.7% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 

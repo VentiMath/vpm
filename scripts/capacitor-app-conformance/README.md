@@ -23,10 +23,12 @@ and tests fresh and frozen npm and Bun installs with local tarballs.
 
 ## Application check
 
-In an isolated copy of VentiMath `26bd2561`, the only changes to the application
-source were switching the App and Core imports and test mocks to their VPM
-names. TypeScript and 54 tests across nine files passed. The production build
-included both VPM packages and no upstream Capacitor JavaScript modules.
+An isolated VentiMath install on Bun 1.5.0 switched the Core and App imports
+and test mocks to their packed VPM packages. Native dependencies remained
+installed. TypeScript and 58 tests across ten files passed before and after.
+Only the VPM versions of the two JavaScript modules appeared in the new
+production chunks. The web lifecycle test also replaces the document while
+subscribed and checks that the old document stops dispatching.
 
 The application link handler was also exercised in Chrome with simulated
 shells. A queued link and identical launch response navigated once with the

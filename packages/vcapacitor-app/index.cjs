@@ -5,7 +5,8 @@ const lifecycle = new Set(["appStateChange", "pause", "resume"]);
 
 class BrowserApp extends WebPlugin {
   #document;
-  #change = () => {
+  #change = (event) => {
+    if (event.currentTarget !== this.#document) return;
     const isActive = !this.#document.hidden;
     this.notifyListeners("appStateChange", { isActive });
     this.notifyListeners(isActive ? "resume" : "pause", null);
@@ -17,9 +18,11 @@ class BrowserApp extends WebPlugin {
 
   async addListener(event, listener) {
     if (!lifecycle.has(event)) return super.addListener(event, listener);
-    if (!this.#document && globalThis.document) {
-      document.addEventListener("visibilitychange", this.#change);
-      this.#document = document;
+    const next = globalThis.document;
+    if (next !== this.#document) {
+      this.#detach();
+      next?.addEventListener("visibilitychange", this.#change);
+      this.#document = next;
     }
     const handle = await super.addListener(event, listener);
     return {

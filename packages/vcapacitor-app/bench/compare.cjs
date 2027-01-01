@@ -43,6 +43,16 @@ function ios(entry) {
       await handle.remove();
       return ok && active === undefined;
     },
+    warmLink: async () => {
+      let last;
+      const sub = await App.addListener("appUrlOpen", (event) => {
+        last = event.url;
+      });
+      active({ url });
+      active({ url: "https://example.test/next?x=a%2Fb#section" });
+      await sub.remove();
+      return last;
+    },
     startup: async () => {
       let queued;
       const handle = await App.addListener("appUrlOpen", (event) => {
@@ -58,6 +68,11 @@ function ios(entry) {
 }
 let bridge;
 const cases = [
+  [
+    "two foreground link events and cleanup",
+    "warmLink",
+    "https://example.test/next?x=a%2Fb#section",
+  ],
   ["read cold-start URL", "read", url],
   ["subscribe and remove link listener", "listen", true],
   ["listen, receive link, read launch URL and remove", "startup", true],

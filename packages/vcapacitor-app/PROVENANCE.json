@@ -5,7 +5,7 @@
     "repository": "https://github.com/ionic-team/capacitor-plugins",
     "integrity": "sha512-uTlqFQC+bEBcTyH04CuxlObCEpM4vckKTsydJmt7jZViKv/+j1unhqIRI85EPB7DBnEDq+mfJBKksvdEEfJMqA=="
   },
-  "checked": "2026-12-20",
+  "checked": "2026-12-31",
   "license": "MIT",
   "implementation": {
     "kind": "independent",
@@ -14,10 +14,11 @@
   "source": "Independent implementation using application call sites, public types and black-box results from App 8.1.1 and 9.0.2.",
   "changes": [
     "Observe document visibility only while a lifecycle listener is subscribed.",
-    "Allow state and launch URL calls without a DOM during server rendering."
+    "Allow state and launch URL calls without a DOM during server rendering.",
+    "Move visibility tracking to the current document when a lifecycle subscription is added."
   ],
   "caller": {
-    "revision": "26bd2561fa4757aaf6fd3e34a03939c6c44dc8e1",
+    "revision": "48559d7a3d5c9af3142c3db837940f0790b70da2",
     "path": "Mobile app link registration before cold-start URL lookup"
   }
 }
