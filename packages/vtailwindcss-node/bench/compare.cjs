@@ -26,7 +26,18 @@ const opt = {
   }),
 };
 const control = reference.optimize(css, opt);
+const plain = reference.optimize(css, { minify: true });
 const cases = [
+  {
+    name: "Minify media without a map",
+    make(line) {
+      const lib = api(line);
+      return () => lib.optimize(css, { minify: true });
+    },
+    validate(x) {
+      assert.deepEqual(x, plain);
+    },
+  },
   {
     name: "Theme and plugin compilation",
     async: true,

@@ -44,12 +44,13 @@ function build({ref,tag,out,externalPins={},packageName='vlx',tagPrefix='vlx',in
       continue;
      }
      let version=original.version;
-     if(published[field][dependency]==='workspace:*'){
+     if(published[field][dependency]==='workspace:*' || /^v[a-z0-9-]+$/.test(dependency)){
       // An existing VPM peer can have a different version than the wrapper.
       // Validate against the dependency in this exact commit before pinning it.
       assert.match(dependency,/^v[a-z0-9-]+$/);
       const peer=JSON.parse(execFileSync('git',['show',commit+':packages/'+dependency+'/package.json'],{cwd:root,encoding:'utf8'}));
       assert.equal(peer.name,dependency);
+      if(published[field][dependency]!=='workspace:*')assert.equal(published[field][dependency],peer.version,dependency+': expected exact VPM dependency version');
       version=peer.version;
      }else assert.equal(published[field][dependency],version);
      assert.ok(pin===version && dependency.startsWith('@tiptap/') ||

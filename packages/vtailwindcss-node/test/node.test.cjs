@@ -120,3 +120,30 @@ test("asset paths that require rebasing cannot silently change meaning", async (
     /CSS asset resolver/,
   );
 });
+
+test("local icon plugin, layered imports and mapped media stay together", async (t) => {
+  const o = scene(t);
+  const icon = path.join(o.base, "size.mjs");
+  fs.writeFileSync(icon,
+    'export default ({addUtilities})=>addUtilities({".icon-size-6":{width:"24px","& svg":{height:"24px"}}})',
+  );
+  const layer = path.join(o.base, "base.css");
+  fs.writeFileSync(layer, "@media not (hover) { .pad { @apply flex; } }");
+  const sheet = await api.compile(
+    '@layer base, utilities; @import "./base.css" layer(base); @plugin "./size.mjs"; @tailwind utilities;',
+    { ...o, shouldRewriteUrls: true },
+  );
+  const styles = sheet.build(["icon-size-6"]);
+  assert.deepEqual(o.seen.sort(), [icon, layer].sort());
+  const result = api.optimize(styles, {
+    minify: true, file: o.from, map: api.toSourceMap(sheet.buildSourceMap()).raw,
+  });
+  assert.match(result.code, /\.icon-size-6[^}]*width:24px/);
+  assert.match(result.code, /svg[^}]*height:24px/);
+  assert.match(result.code, /\.pad[^}]*display:flex/);
+  const withoutMap = api.optimize(styles, { minify: true, file: o.from });
+  assert.deepEqual(withoutMap, { code: result.code, map: undefined });
+  const map = JSON.parse(result.map);
+  assert.ok(map.sources.some((file) => file.endsWith("base.css")));
+  assert.ok(map.sourcesContent.includes(fs.readFileSync(layer, "utf8")));
+});

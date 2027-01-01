@@ -25,6 +25,8 @@ generates utilities. Lightning CSS lowers browser syntax and minifies.
 The adapter uses [vsource-map-js](../vsource-map-js) to encode compiler
 positions and [vmagic-string](../vmagic-string) with [vremapping](../vremapping)
 to preserve the original locations through negated media queries.
+When a build omits source maps, the adapter rewrites the CSS directly.
+The [release measurements](bench/release) cover both paths.
 
 The verified path includes CSS layers, theme tokens, custom variants,
 typography, aspect ratios, a local ES module plugin, and repeated builds.

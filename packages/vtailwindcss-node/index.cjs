@@ -139,14 +139,16 @@ function optimize(input, { minify = false, file = "input.css", map } = {}) {
     code = result.code;
     map = result.map?.toString();
   }
-  const sheet = new MagicString(code.toString()).replaceAll(
-    "@media not (",
-    "@media not all and (",
-  );
-  if (map !== undefined && sheet.hasChanged()) {
-    const edits = sheet.generateMap({ hires: "boundary", source: "original" });
-    map = remap([edits, JSON.parse(map)], () => null).toString();
-  }
+  // The app builds without maps. Only track edit positions when an
+  // input map exists and a negated media query needs rewriting.
+  const text = code.toString();
+  const prefix = "@media not (";
+  const expanded = "@media not all and (";
+  if (map === undefined) return { code: text.replaceAll(prefix, expanded), map };
+  if (!text.includes(prefix)) return { code: text, map };
+  const sheet = new MagicString(text).replaceAll(prefix, expanded);
+  const edits = sheet.generateMap({ hires: "boundary", source: "original" });
+  map = remap([edits, JSON.parse(map)], () => null).toString();
   return { code: sheet.toString(), map };
 }
 exports.Features = compiler.Features;
