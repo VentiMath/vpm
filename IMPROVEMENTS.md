@@ -2117,8 +2117,9 @@ not the public client: Node passes 499 active cases; Bun passes 497 with two
 matched original failures; nine original skips remain. Seventeen focused tests
 and 1,504 frame/metadata comparisons also pass. No cloud deployment or adoption
 is implied. See the [package contract](packages/vgrpc-js/README.md) for unsupported
-advanced APIs and the [client measurements](packages/vgrpc-js/bench/client-results/README.md)
-for isolated transport results. Earlier same-process transport recordings remain
+advanced APIs and the [client measurements](packages/vgrpc-js/bench/isolated/README.md).
+Both clients use the same upstream server. Control variation exceeded the
+observed unary and streaming changes on both runtimes. Earlier same-process transport recordings remain
 [historical](packages/vgrpc-js/bench/results/README.md).
 
 Separate [decoder measurements](packages/vgrpc-js/bench/decoder-results/README.md)
@@ -2188,7 +2189,7 @@ Upstream controls reproduce both behaviors. Protobuf 8 also fixes the descriptor
 map round-trip failure reproduced with the stock protobuf-7 dependency. Metadata
 follows protobuf 8, while selected message wire bytes match the stock 7.x stack.
 
-**Evidence:** 18 focused tests, all eight upstream runtime tests, 185 comparison
+**Evidence:** 20 focused tests, all eight upstream runtime tests, 185 comparison
 groups across 36 conversion-option combinations, full Firestore descriptor data
 and four `.proto` fixtures. Actual gRPC endpoints interoperate in both directions
 across all four RPC modes. google-gax 6.14.0 loads files and JSON, and Firestore
@@ -2198,12 +2199,12 @@ The retained test bodies and assertions are unchanged; one legacy import is
 adapted during temporary TypeScript 7 compilation. Installed npm/Bun archive and
 standalone declaration checks cover the public runtime surface.
 
-[Paired benchmarks](packages/vgrpc-proto-loader/bench/results/README.md) show forced
-Firestore loading through gax taking **28% less time on Node 24 and 27% less on
-Bun**. Direct schema loading improves 33% / 30%, and an original-loader/protobuf-8
-control still shows 19% / 20% gains. Node async-file loading and Bun serialization
-are inconclusive against control variation. These measure schema/codec work,
-not cloud-request latency.
+The [isolated comparison](packages/vgrpc-proto-loader/bench/isolated/README.md)
+measured a forced GAX Firestore load at 8.22 ms on Node versus 5.35 ms for
+the original stack. Node serialization and deserialization took 23% and
+36% less time. Bun controls overlapped all three comparisons. The
+[installed trial](scripts/google-codecs-conformance) also removes the CLI
+dependency and its unused command-line helpers.
 
 ## vlodash.camelcase
 
@@ -2252,7 +2253,11 @@ conflicting oneofs/field aliases fail. Unknown fields remain ignored.
 
 Non-finite numbers inside Value are rejected instead of silently changing into
 strings. Ordinary float/double fields retain their special-string mapping.
-Fifteen focused tests and thirteen paired correction probes cover these behaviors.
+The converter resolves the selected Value field from its reflected schema.
+The previous VPM build lost data for snake-case Value members with keepCase
+enabled. It also allowed a second oneof member when the first represented
+explicit JSON null. Seventeen focused tests include both regressions. Thirteen
+paired probes separately compare earlier corrections against the original.
 All **316 unchanged upstream tests execute**: 310 pass with both protobuf 7 and
 the independent VPM protobuf 8 runtime, with six explicitly verified differences
 for that Value policy. Original serializer controls pass all 316 with either
@@ -2267,18 +2272,14 @@ Synthetic data and a replaced outbound upload transport keep this a local caller
 check, not live cloud or complete SDK verification. Browser bundles, packed
 installations and declarations are also checked.
 
-Paired local measurements show actual gax/Firestore request construction taking
-11% less time on Node and 17% less on Bun, with response decoding taking 28% / 18%
-less. These compare the serializer plus protobuf stacks. Direct Google-shaped
-serialization, with identical protobuf types, takes 22% / 49% less time.
-Remaining validation costs include 1 KiB byte input (+197 ns / 49% Node,
-+482 ns / 103% Bun) and Bun Timestamp parsing (+58 ns / 31%). Bun byte-output
-variation and indistinguishable Google-shaped input results are documented;
-these are local CPU measurements, not application-throughput claims.
+The GAX REST request benchmark took 10% less time on Node and 4.9% less on
+Bun. Response decoding took 30.8% and 31.6% less. The 1 KiB byte input
+validation case still took 9.9% longer on Node and 47.1% longer on Bun.
+These measurements cover local conversion work.
 
 See the [package contract](packages/vproto3-json-serializer/README.md),
 [fixture scope](scripts/protojson-conformance/README.md) and
-[paired measurements](packages/vproto3-json-serializer/bench/results/README.md).
+[paired measurements](packages/vproto3-json-serializer/bench/isolated/README.md).
 
 ## vprotobufjs
 

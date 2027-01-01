@@ -40,3 +40,31 @@ test files. The Bun lock went from 292 to 287 records. Both GAX 6.14.0 and
 5.0.8 used the new converters. A production-style npm install resolved
 6.18.1 for both paths. Node and Bun matched all 23 Firestore workflow results
 and 25 decoded requests on each layout. All checks used synthetic data.
+
+## Client-only candidate
+
+Pack all three packages together to test gRPC without the workspace server.
+The client receives prepared service definitions from GAX. It needs no
+runtime dependencies and no duplicate loader. The only build/src runtime
+files in this archive are VPM metadata, credentials and frame decoding.
+
+```sh
+node scripts/pack-app-release.cjs --family vgrpc-js --ref HEAD --tag vgrpc-js-1.14.7 --out "$OUT"
+node scripts/check-app-release.cjs "$OUT"
+node scripts/google-codecs-conformance/client-caller.cjs "$CANDIDATE"
+node scripts/google-wire-conformance/installed-rpc.cjs "$CONTROL" "$CANDIDATE"
+```
+
+Use the three staged archive file URLs in place of the unpublished gRPC
+and serializer URLs only in the isolated trial. The client has no nested
+unpublished URL to patch. The tests exercise the installed CJS and ESM
+entry points, GAX request construction, decoded documents, int64s, byte
+slices and timestamps. The loopback comparison uses an upstream server.
+
+Functions main at ec967ac8 has 302 lock records. Adding the four published
+protobuf overrides brought that to 292. The local client group reduced it to
+286. Each trial passed typecheck, build and 210 test files. Compared with
+the published group, eleven distinct upstream names leave the Functions
+graph, including the three replacements, the ordered map and seven CLI
+dependencies. Three VPM names enter. Firestore, Firebase and GAX remain
+the application callers. No app changes or deployments are part of this check.

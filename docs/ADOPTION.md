@@ -555,3 +555,10 @@ installation layouts matched 23 Firestore workflow results and 25 decoded
 requests against a loopback control. This trial kept the SDK loader and
 both GAX branches. [Service definition setup](../packages/vprotobufjs/bench/isolated/README.md)
 remains slower than the pinned protobuf.js 7 comparison.
+
+The follow-up trial started from Functions main at `ec967ac8`, which already
+includes the earlier four SDK groups. Its 302 lock records fell to 292 with
+the published protobuf pins and 286 with the additional
+[local gRPC client group](../scripts/google-codecs-conformance#client-only-candidate).
+Each configuration passed typecheck, build and all 210 Functions test files.
+The client group is still unpublished.
