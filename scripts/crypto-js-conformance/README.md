@@ -37,3 +37,11 @@ The [archive check](archives.cjs) removes the installed tree before reinstalling
 After installing both this fixture and the [browser tools](../reader-conformance), run `OUTPUT=packages/vcrypto-js/bench/results/chrome.json node packages/vcrypto-js/bench/browser.cjs`. Set `CHROME_BIN` for a nonstandard Chrome location.
 
 [Chrome samples](../../packages/vcrypto-js/bench/results/chrome.json) cover the 50-entry reader version including serialization and hexadecimal output. Four balanced comparisons used fresh browsers for each side. Each browser warmed up for at least 200 ms and ran 12 blocks of 750 calls. Two additional same-source pairs measured noise. All returned digests agreed. The median paired change was −9.6%, beyond the 2.7% control spread in each pair. These measurements cover synchronous work inside the page and exclude the browser startup and page load.
+
+## Release checks
+
+The offline and release checks share a consumer for the root export,
+four imported subpaths and the local declarations. Both installers must
+work without CryptoJS or its declaration package. The Chrome check reads
+the bundler input list to ensure the browser subpaths resolve inside the
+installed VPM package and no native entry is bundled.

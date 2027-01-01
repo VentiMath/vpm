@@ -19,7 +19,8 @@ let sequence = 0;
       path.join(modules, "vcrypto-js"),
       "junction",
     );
-    require("esbuild").buildSync({
+    const bundle = require("esbuild").buildSync({
+      metafile: true,
       entryPoints: [__dirname + "/browser-entry.mjs"],
       outfile: scratch + "/bundle.js",
       bundle: true,
@@ -28,6 +29,14 @@ let sequence = 0;
       nodePaths: [modules],
       logLevel: "silent",
     });
+    const installed = fs.realpathSync(path.join(modules, "vcrypto-js"));
+    // The upstream browser control disables its Node crypto import in esbuild.
+    const inputs = Object.keys(bundle.metafile.inputs)
+      .filter((file) => file !== "(disabled):crypto")
+      .map((file) => fs.realpathSync(file));
+    for (const file of ["sha256.mjs", "hmac-sha256.mjs", "enc-utf8.mjs", "enc-base64.mjs"])
+      assert(inputs.includes(path.join(installed, file)), file);
+    assert(!inputs.some((file) => file.includes(".native.")));
     server = http.createServer((req, res) => {
       res.setHeader(
         "content-type",

@@ -6,6 +6,7 @@ const materialPeers={'vmui-material':'https://github.com/VentiMath/vpm/releases/
 const tiptap=require('./tiptap-marks-conformance/release.cjs');
 const starter=require('./tiptap-marks-conformance/starter-release.cjs');
 const configs={
+ 'vcrypto-js':{names:['vcrypto-js'],direct:['vcrypto-js'],fixture:'crypto-js',leaf:true,consumerCheck:true},
  'vmsw':{names:['vmsw','vmswjs-interceptors','vstatuses'],direct:['vmsw'],fixture:'msw',consumerCheck:true},
  'vmobile-detect':{names:['vmobile-detect'],direct:['vmobile-detect'],fixture:'mobile-detect',leaf:true,consumerCheck:true},
  'vkeycode':{names:['vkeycode'],direct:['vkeycode'],fixture:'keycode',leaf:true,consumerCheck:true},
