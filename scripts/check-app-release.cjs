@@ -52,7 +52,7 @@ async function main(){
   const dependencies=config.consumerCheck ? standalone??pins : scheduler ? {...config.host} : config.contract ? standalone??pins : config.leaf ? {...pins,
     ...(config.peers||config.react?{...config.peers,react:'19.3.1','react-dom':'19.3.1','@types/react':'19.2.2',csstype:'3.1.3'}:{}),...(family==='vperfect-scrollbar'?{react:'19.3.1','@types/react':'19.2.2'}:{})} :
     {...(stagedBun?{}:pins),react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0'};
-  if(stagedBun && (starter || family==='vreact-popper'))Object.assign(dependencies,config.externalPins);
+  if(stagedBun && (starter || family==='vreact-popper' || family==='vtailwindcss-vite'))Object.assign(dependencies,config.externalPins);
   if(config.host) Object.assign(dependencies,config.host);
   const packageOverrides=scheduler
    ? {overrides:published?consumer.overrides:{scheduler:local.vscheduler}}
@@ -62,6 +62,9 @@ async function main(){
   run(manager,manager==='npm'?['install','--ignore-scripts','--no-audit','--no-fund']:['install','--ignore-scripts'],dir);
   const lock=path.join(dir,manager==='npm'?'package-lock.json':'bun.lock');
   const frozen=fs.readFileSync(lock);
+  if(family==='vtailwindcss-vite' && !stagedBun) {
+   require(fixture+'/installed.cjs').graph(dir,manager);
+  }
   const checkScheduler=scheduler&&require('./scheduler-conformance/installed.cjs');
   if(scheduler)checkScheduler(dir,manager,run,manifest.packages[0],true,installOnly);
   const siteHelper=config.fixture==='site-helpers';

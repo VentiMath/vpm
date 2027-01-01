@@ -60,3 +60,36 @@ The [Vite benchmarks](../../packages/vtailwindcss-vite/bench/results)
 time an in-memory production CSS build and a second development request
 after invalidating the stylesheet in Vite. The development measurement
 excludes server startup. Both measurements use a small fixture.
+
+
+## Coordinated release check
+
+Install both fixtures above and the [typography controls](../tailwindcss-typography-conformance).
+Use an empty output directory and a commit that includes the adapters.
+
+```sh
+out=$(mktemp -d)
+node scripts/pack-app-release.cjs --family vtailwindcss-vite --ref HEAD --tag vtailwindcss-vite-4.3.5 --out "$out/tailwind"
+node scripts/check-app-release.cjs "$out/tailwind"
+```
+
+The two application imports are the Vite adapter and the typography
+plugin. The release also includes the Node adapter, vmagic-string,
+vremapping and vsource-map-js. Four unchanged mapping packages reuse
+the verified URLs from the Babel 8.1.9 r2 release. The graph check follows
+imports from their actual callers and checks that both remapping paths
+share one tracer and all three consumers share one codec.
+
+Before publication the npm check uses local archive overrides. Bun installs
+the standalone leaves and external peers first, then checks the extracted
+archive contents. After publication add `--published` to the verifier.
+It compares every public asset with the staged bytes and runs fresh and
+locked installs from the consumer manifest without those substitutions.
+
+The installed build combines the prose plugin, dark mode, a local JS icon
+plugin and a scratch canvas. The separate [Node measurements](../../packages/vtailwindcss-node/bench/release)
+include builds with and without source maps. The [Vite run](../../packages/vtailwindcss-vite/bench/release)
+and [repeat](../../packages/vtailwindcss-vite/bench/confirmation) measure
+a small fixture. The initial Node production build was 15.7% slower.
+In the repeat it was 4.3% faster and the control spread was 36.9%.
+These runs do not establish a repeatable change in build time.

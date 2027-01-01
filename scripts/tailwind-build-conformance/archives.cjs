@@ -44,6 +44,7 @@ try {
   const vite = process.argv[2] === "vite";
   const main = vite ? "vtailwindcss-vite" : "vtailwindcss-node";
   pack(main);
+  if (vite) pack("vtailwindcss-typography");
   assert.deepEqual(peers, {
     tailwindcss: "4.3.5",
     lightningcss: "1.33.0",
@@ -127,6 +128,12 @@ try {
       dir,
     );
     assert.equal(verify(), before);
+    if (vite) {
+      fs.copyFileSync(path.join(__dirname, "vite/site.mjs"), path.join(dir, "site.mjs"));
+      for (const runtime of ["node", "bun"]) {
+        process.stdout.write(run(runtime, ["site.mjs"], dir));
+      }
+    }
     console.log(
       tool,
       "fresh and locked installs passed on both runtimes with",

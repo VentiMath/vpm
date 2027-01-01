@@ -12,7 +12,10 @@ export default defineConfig({ plugins: [tailwindcss()] });
 
 Install Vite 8, `@tailwindcss/oxide` 4.3.5 and the Tailwind CSS 4.3.5 and
 Lightning CSS 1.33.0 peers used by [vtailwindcss-node](../vtailwindcss-node).
-The scanner, compiler and CSS lowering engine remain separate. The plugin
+The scanner, compiler and CSS lowering engine remain separate.
+The Vite package brings in the Node adapter. For formatted articles,
+register [vtailwindcss-typography](../vtailwindcss-typography) with
+`@plugin "vtailwindcss-typography";` in the CSS entry. The plugin
 owns the connection to Vite and the lifetime of each stylesheet.
 
 For a 16:9 drawing surface, use `className="w-full aspect-video touch-none"`.
@@ -36,4 +39,4 @@ utility, leaving an unsized canvas at its browser default.
   from nested imports. See the Node adapter for plugin loading limits.
 
 [Integration and archive checks](../../scripts/tailwind-build-conformance#vite-adapter)
-· [Measurements](bench/results) · [Provenance](PROVENANCE.json)
+· [Release measurements](bench/release) · [Repeat](bench/confirmation) · [Provenance](PROVENANCE.json)
