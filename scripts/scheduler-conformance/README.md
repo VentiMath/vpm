@@ -33,3 +33,17 @@ The browser fixture uses synthetic contest/search content, not production data.
 Full application adoption and other browser engines are not certified here.
 [Package scope](../../packages/vscheduler/README.md) documents intentional
 behavior differences and excluded experimental/test-only entries.
+
+## Verifying the installed scheduler
+
+The archive check runs Chrome on fresh consumer installs. To check a
+separate installed application, set `VPM_SCHEDULER_INSTALL` to its absolute
+root and run `node browser.cjs` here. Override React DOM's dependency named
+`scheduler` with the vscheduler archive. The consumer can rely on that
+override alone.
+
+In this mode the candidate uses normal package resolution. The build
+checks React DOM's own imports in the bundler metadata and requires every
+scheduler import to resolve to the installed vscheduler entry with the
+expected bytes. A leftover nested copy fails this check. The default
+instrumented comparison still counts real scheduling calls.

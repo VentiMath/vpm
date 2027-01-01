@@ -17,7 +17,7 @@ try{
   process.stdout.write(run('node',[__dirname+'/types.cjs',dir],root));
   const entry=dir+'/node_modules/vscheduler/index.cjs';
   process.stdout.write(run('node',[__dirname+'/contract.cjs'],root,{VPM_SCHEDULER_ENTRY:entry}));
-  if(manager==='npm')process.stdout.write(run('node',[__dirname+'/browser.cjs'],root,{VPM_SCHEDULER_ENTRY:entry}));
+  process.stdout.write(run('node',[__dirname+'/browser.cjs'],root,{VPM_SCHEDULER_INSTALL:dir,VPM_REACT_MODE:manager==='npm'?'production':'development'}));
  }
  console.log(JSON.stringify({name:packed.name,version:packed.version,packed:packed.size,unpacked:packed.unpackedSize}));
 }finally{fs.rmSync(scratch,{recursive:true,force:true})}
