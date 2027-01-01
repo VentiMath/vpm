@@ -1,8 +1,8 @@
 # Release readiness
 
 As of December 31, 2026 the workspace has **556 package folders**. GitHub has
-**55 release families** with 104 published revisions and archives for **222 distinct
-package folders**. The other 334 folders have no published archive. Each family
+**58 release families** with 107 published revisions and archives for **225 distinct
+package folders**. The other 331 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -87,7 +87,7 @@ and unpublished. Keep the native
 
 `vfirebase-logger` covers logging for Firebase clients. App and compat callbacks pass in Chrome. A signed-out smoke test with Firebase 12.10.0 also initialized Auth and constructed a Firestore document reference. Verify the signed-in site with one shared logger before broad adoption.
 
-The [vjwt-decode trial](../scripts/jwt-decode-conformance/README.md#site-trial) verified the development mock sign-in and refresh handlers with a packed default import. Its archive is staged.
+The [vjwt-decode trial](../scripts/jwt-decode-conformance/README.md#site-trial) verified the development mock sign-in and refresh handlers with a packed default import. [Published](INSTALLATION.md#mock-accounts-and-contest-version-ids).
 
 The [vmobile-detect trial](../scripts/perfect-scrollbar-conformance/README.md#site-trial-with-vmobile-detect) verified the packaged default import in FuseScrollbars. Keep the touch and Capacitor checks. [Published](INSTALLATION.md#keyboard-shortcuts-mobile-detection-and-development-mocks) with fresh and locked install checks.
 
@@ -325,7 +325,7 @@ entries blurred those boundaries.
 | `vtinyglobby` | Unpublished. [Vite glob discovery](../scripts/vite-files-conformance#vite-glob-discovery) | Vite discovery and build filters. Escaped route groups follow 0.2.17. |
 | `vreact-refresh` | Unpublished. [React Fast Refresh in Vite](../scripts/react-refresh-conformance) | Babel transform for the Vite React plugin. That plugin ships its own browser runtime. |
 | `vpostcss` | Unpublished. [Vite CSS processing](../scripts/postcss-conformance) | Imports and URL rewriting with Vite 6.4.1. Custom syntax and arbitrary third-party plugin compatibility remain outside scope. |
-| `vcrypto-js` | Staged. [Frontend checks](../scripts/crypto-js-conformance#frontend-substitution) | Replace crypto-js and its type package together. Use the exported WordArray type in the mock API. Only the contest and mock caller subset is supported. |
+| `vcrypto-js` | [Published](INSTALLATION.md#mock-accounts-and-contest-version-ids). [Frontend checks](../scripts/crypto-js-conformance#frontend-substitution) | Replace crypto-js and its type package together. Use the exported WordArray type in the mock API. Only the contest and mock caller subset is supported. |
 | `vscheduler` | [Published 0.28.0](INSTALLATION.md#highlighting-and-scheduling). [React checks](../scripts/scheduler-conformance) | Verified through the React DOM 19.3.1 dependency override. Profiling and mock entries are outside scope. |
 | `vprismjs` | [Published 1.30.0](INSTALLATION.md#highlighting-and-scheduling). [Code examples and JSON settings](../scripts/reader-conformance) | Replace prismjs and its type package together. Use the built-in registry and vprismjs/themes in the documentation helper. Custom grammars and plugins are outside scope. |
 | `vprop-types` | [Published with the chart wrapper](INSTALLATION.md#charts-http-and-swipe-gestures). [Prop types for React components](../scripts/prop-types-conformance) | Explicit checks and library declarations. React 19 elements and bigint children are supported. Production skips validation. |
@@ -410,7 +410,7 @@ entries blurred those boundaries.
 | `vfunctions-framework` | Independent 5.0.5 runtime, verified with 5.0.2 and 5.0.5 consumers. **Unreleased.** | Prepare the full dependency release and verify discovery, HTTP and callable handlers in the consuming app. |
 | Older HTTP/encoding/XML/telemetry helpers | Built compatibility implementations with tests, unpublished; source status varies. | Do not blanket-label them independent. Known source-derived entries include `vnode-fetch`, `vproto3-json-serializer`, `vfast-xml-parser`, `vfast-xml-builder` and `vopentelemetry-api`. Check executable code versus attributed tables/declarations, rewrite app-used retained runtime where required, and release through their callers. |
 | `vstripe` | Checkout and signed snapshot webhook APIs finished for the documented app scope; unreleased. | Publish the dependency-free archive; validate the SDK API-version transition (target 23.1.0 versus app 17.7.0), raw-body verification and existing fulfillment caller. Other Stripe resources are not implemented. |
-| `vuuid` | [Browser v4 and UUID 9 server surface verified](../scripts/uuid-conformance/README.md). Staged. | Publish and import `v4` from `vuuid/v4` in the mock record helper. Keep other UUID 11 imports separate. |
+| `vuuid` | [Browser v4 and UUID 9 server surface verified](../scripts/uuid-conformance/README.md). [Published](INSTALLATION.md#mock-accounts-and-contest-version-ids). | Import `v4` from `vuuid/v4` in the mock record helper. Keep other UUID 11 imports separate. |
 | `vprosemirror-dropcursor` | [Published 1.8.4](INSTALLATION.md#tiptap-editor-hosts). Drag feedback and valid drop positions in the Tiptap editor on the shared PM host. | Pinned by vtiptap-pm. Use the same PM archive for the Core peer. |
 | `vprosemirror-gapcursor` | [Published 1.4.1](INSTALLATION.md#tiptap-editor-hosts). Keyboard and pointer selections between non-text blocks in Tiptap on the shared PM host. | Pinned by vtiptap-pm. Use the same PM archive for the Core peer. |
 | `vprosemirror-model` 1.26.0 and `vprosemirror-transform` 1.14.0 | [Published with editor r2](INSTALLATION.md#tiptap-editor-hosts). Shared nodes, steps and selections. | Use one model instance across the kit and extensions. |

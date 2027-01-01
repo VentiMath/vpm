@@ -7,6 +7,24 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## December 31 application update
+
+VentiMath main at `8b101891` uses `vkeycode`, `vmobile-detect`, `vmsw`,
+`vky`, `vreact-apexcharts`, `vreact-swipeable`, `vlodash`, `vqs`, `vprismjs`
+and a `vscheduler` override. The test environment uses `vjsdom` r2. The root
+lockfile fell from 776 to 740 entries. The site provides fallbacks for
+`AbortSignal.any` and `String.prototype.toWellFormed` on older WebKit.
+
+## December 31 mock and contest helpers
+
+An isolated checkout of that revision installed the [three public pins](INSTALLATION.md#mock-accounts-and-contest-version-ids)
+and dropped `@types/crypto-js`. The root lockfile fell from 740 to 739
+entries. Type checking, a production build, 393 focused tests in 50 files
+and 11 source checks passed. Chrome reproduced the control responses for
+seven account requests and five note requests with each worker setup and
+the Fetch fallback. These checks used synthetic data and local requests.
+The three pins still need an application change.
+
 ## December 31 site helper trial
 
 The [published helper pins](INSTALLATION.md#site-helpers) passed a production
@@ -269,7 +287,7 @@ nested-header/data, resizing and virtualization APIs are documented in its
 
 ## Ky HTTP client
 
-The site still uses Ky 1.8.1. An [isolated application trial](../scripts/ky-conformance/README.md#site-trial)
+The site previously used Ky 1.8.1. An [isolated application trial](../scripts/ky-conformance/README.md#site-trial)
 verified both API factories on `vky/legacy`. Import the client, errors and
 types from this entry and update the module mocks as well. It preserves
 `prefixUrl`, positional hooks and readable error responses. The root entry
@@ -301,7 +319,7 @@ Bun tried to fetch the unpublished nested Core URL. The local trial used
 the same Core archive via a local override and changed only the App
 dependency reference. The runtime bytes matched the staged manifest.
 Native Capacitor dependencies stayed installed. Physical iOS and Android
-checks are outstanding. The five additional candidates remain unpublished.
+checks are outstanding. The two Capacitor packages remain unpublished.
 
 ## Handwritten-page renderer release
 

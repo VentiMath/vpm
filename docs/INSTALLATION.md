@@ -1,5 +1,33 @@
 # Installing VPM packages
 
+## Mock accounts and contest version IDs
+
+Use these direct dependencies without overrides. Each can be installed separately.
+
+```json
+{
+  "dependencies": {
+    "vjwt-decode": "https://github.com/VentiMath/vpm/releases/download/vjwt-decode-4.0.0/vjwt-decode-4.0.0.tgz",
+    "vuuid": "https://github.com/VentiMath/vpm/releases/download/vuuid-9.0.1/vuuid-9.0.1.tgz",
+    "vcrypto-js": "https://github.com/VentiMath/vpm/releases/download/vcrypto-js-4.2.0/vcrypto-js-4.2.0.tgz"
+  }
+}
+```
+
+- [vjwt-decode](../packages/vjwt-decode) accepts both the default import used
+  by the mock sign-in handler and the named `jwtDecode` import. Decoding a
+  token does not verify its signature.
+- For new browser records, use `import { v4 as uuidv4 } from 'vuuid/v4'`.
+  [vuuid](../packages/vuuid) uses Web Crypto here. Keep other UUID callers
+  on their existing versions.
+- [vcrypto-js](../packages/vcrypto-js) supplies the `sha256`, `hmac-sha256`,
+  `enc-utf8` and `enc-base64` subpaths used for contest version IDs and the
+  mock API. Use `import type { WordArray } from 'vcrypto-js'` in place of
+  `CryptoJS.lib.WordArray`. These consumers can drop `@types/crypto-js`.
+
+See the [verified archive hashes](../scripts/release-verification/2026-12-31-mock-and-contest-helpers.json)
+and the [combined app check](ADOPTION.md#december-31-mock-and-contest-helpers).
+
 ## Keyboard shortcuts, mobile detection and development mocks
 
 Merge the entries you need into your dependencies. Each of these packages
