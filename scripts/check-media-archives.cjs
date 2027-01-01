@@ -344,7 +344,7 @@ try {
       assert.deepEqual(entries.sort(), ['LICENSE','README.md','PROVENANCE.json','index.js','index.d.ts','legacy.js','legacy.d.ts','fields.cjs','package.json'].sort());
     }
     if (name === 'vjws') {
-      assert.deepEqual(metadata.dependencies, { vjwa: '0.1.0' });
+      assert.deepEqual(metadata.dependencies, { vjwa: require('../packages/vjwa/package.json').version });
       const entries = run('tar', ['-tzf', packed]).trim().split('\n').filter(file => !file.endsWith('/')).map(file => file.replace(/^package\//, ''));
       assert.deepEqual(entries.sort(), ['LICENSE', 'README.md', 'PROVENANCE.json', 'index.d.ts', 'index.js', 'package.json', 'lib/core.js', 'lib/streams.js'].sort());
     }

@@ -48,23 +48,21 @@ once with `node:crypto` and reuse it.
 
 ## Validation and compatibility
 
-- HMAC verification compares fixed-length canonical encoded signatures using
+- HMAC verification compares the decoded fixed-length tags using
   native `timingSafeEqual`. The signature comparison is timing-safe; this is not
   a constant-time guarantee for key parsing, input validation or the whole API.
 - Asymmetric signatures require canonical unpadded base64url, including zero
   unused bits and the expected byte length. Upstream's permissive decoding can
   accept alternate encodings. Invalid ECDSA lengths return `false` instead of
   throwing from the removed formatter. An exact native decode/encode round trip
-  checks canonical encoding. Native PKCS#1 verification enforces RSA signature
-  length; RSA-PSS retains an explicit modulus-length check because native PSS
-  can accept a signature with a leading zero removed. RSA strings longer than
-  1024 characters also get an explicit length check before decoding, bounding
-  allocations for oversized input without excluding larger keys.
+  checks canonical encoding. Each RSA profile checks the encoded signature
+  length against the modulus width before allocating a decode buffer.
 - Signing requires the appropriate key family. ECDSA requires P-256, P-384 or
   P-521 for ES256, ES384 or ES512 respectively. Verification rejects mismatches.
   RSA-PSS always uses the digest length for its salt, with native key restrictions
   preserved. ECDSA uses native P1363 output directly, avoiding DER conversions.
-- Native KeyObject metadata/options are prepared once per algorithm in WeakMaps.
+- Key metadata is shared across profiles and native options are cached per
+  profile. A key with shadowed metadata is rejected even after a prior use.
   A separate FIFO cache holds at most 16 successfully parsed public PEM strings,
   each at most 16 KiB. Only complete `PUBLIC KEY`/`RSA PUBLIC KEY` strings qualify.
   Private PEM, mutable buffers, import options and certificates are not cached.
@@ -72,14 +70,14 @@ once with `node:crypto` and reuse it.
   runtime allows them. Key-strength policy, trusted algorithm selection, JWT
   claims, expiration, issuer and audience validation belong to callers.
 
-Bun 1.4.0 does not import restricted `rsa-pss` keys; the native unsupported error
+Bun 1.5.0 does not import restricted `rsa-pss` keys; the native unsupported error
 propagates, as it does upstream. PS256/384/512 with ordinary RSA keys is tested
 on both runtimes. Bun also lacks secp256k1; it is not a supported JWA curve here.
 
 ## Verification and performance
 
-The package has 40 focused tests plus 65 unchanged upstream tests run against
-both the pinned original and VPM (170 test cases total). Coverage includes
+The package has 42 focused tests plus 65 unchanged upstream tests run against
+both the pinned original and VPM (172 test cases total). Coverage includes
 OpenSSL interoperability, RFC 7515 Appendix A vectors, all 12 signing algorithms,
 tampering, 1,800 malformed signature cases, key/import behavior, byte views and
 public-key cache behavior. RSA length fixtures cover removed/added zero prefixes
@@ -96,46 +94,14 @@ Archive checks exercise npm/Bun installs, CJS/ESM and TypeScript consumers.
 ```sh
 node --test packages/vjwa/test/*.test.cjs
 bun test ./packages/vjwa/test/jwa.test.cjs ./packages/vjwa/test/upstream.test.cjs
-OUTPUT=/tmp/vjwa-node.json node packages/vjwa/bench/compare.cjs
-OUTPUT=/tmp/vjwa-bun.json bun packages/vjwa/bench/compare.cjs
-CALIBRATION=1 OUTPUT=/tmp/vjwa-control.json node packages/vjwa/bench/compare.cjs
+npm --prefix scripts/firebase-admin-conformance ci --ignore-scripts --no-audit --no-fund
 ```
 
-The [benchmark](bench/compare.cjs) alternates ten upstream/VPM pairs per workload.
-It measures factory creation, signing, verification, mismatches and 64 KiB input,
-with native KeyObjects and separate PEM cases. PEM verification measures a warm
-public-key cache. Key generation/loading is excluded; private PEM parsing stays
-inside timed signing. Separate Buffer and rotating-PEM cases measure uncached
-verification. Identical-code controls measure harness variation. The
-[initial eight reports](bench/results) retain every sample and source hash;
-reproduce their historical paired summaries with
-`node packages/vjwa/bench/summarize.cjs`.
+The [isolated measurements](bench/isolated/README.md) compare native key
+objects, repeated public PEM verification and HMAC operations against the
+pinned npm implementation. The [earlier measurements](bench/results) predate
+this implementation.
 
-The [RSA follow-up](bench/rsa.cjs) compares upstream, the frozen implementation
-from `c3bc17f`, and the current code. It measures 24 operations plus a separate
-native key-import diagnostic, using all six execution orders twice per report,
-three fresh processes per runtime and identical-code controls. The
-[follow-up reports](bench/results/rsa) retain every sample; run:
-
-```sh
-OUTPUT=/tmp/vjwa-rsa-node.json node packages/vjwa/bench/rsa.cjs
-OUTPUT=/tmp/vjwa-rsa-bun.json bun packages/vjwa/bench/rsa.cjs
-CALIBRATION=1 OUTPUT=/tmp/vjwa-rsa-control.json node packages/vjwa/bench/rsa.cjs
-node packages/vjwa/bench/summarize-rsa.cjs --verify-current
-```
-
-The summary verifies that the frozen source matches the initial report and that
-current sources match the follow-up measurements. The native diagnostic's
-labels represent import, import plus key type, and import plus key details;
-they are not package speedups. Public caches remain limited to 16 entries.
-Full measurements and limitations are recorded in the
-[central comparison](../../IMPROVEMENTS.md#vjwa).
-
-## Provenance
-
-Derived from `jwa` 2.0.1 under [MIT](LICENSE).
-[PROVENANCE.json](PROVENANCE.json) records upstream release integrity, source
-commit and fixture hashes. Original dependency modules are retained only as
-licensed test fixtures. Published RFC keys and generated synthetic test keys
-are public fixtures, never credentials. Tests, keys and benchmarks are excluded
-from installable package archives.
+VPM owns the profile table, key handling and signature validation. All
+cryptographic operations use the native library. [Provenance](PROVENANCE.json)
+records the MIT comparison fixtures and public test keys.

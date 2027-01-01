@@ -1,174 +1,163 @@
 'use strict';
 
-// Derived from jwa (MIT); see LICENSE and PROVENANCE.json.
-const crypto = require('node:crypto');
-const { Buffer } = require('node:buffer');
+// This layer maps JOSE profiles to native operations. Wire encodings are
+// checked here, while key parsing and all cryptography stay in node:crypto.
+const native = require('node:crypto');
 const { types } = require('node:util');
-const { RSA_PKCS1_PADDING, RSA_PKCS1_PSS_PADDING, RSA_PSS_SALTLEN_DIGEST } = crypto.constants;
-const algorithms = Object.create(null);
-const publicKeys = new Map();
-const publicPem = /^-----BEGIN (PUBLIC KEY|RSA PUBLIC KEY)-----\r?\n[A-Za-z0-9+/=\r\n]+-----END \1-----\r?\n?$/;
+const { Buffer } = require('node:buffer');
+const C = native.constants;
 
-function fromCryptoKey(value) {
-  if (!value.extractable) throw new TypeError('CryptoKey must be extractable for native key conversion');
-  return crypto.KeyObject.from(value);
+function octets(x) {
+  if (typeof x === 'string' || Buffer.isBuffer(x)) return x;
+  if (ArrayBuffer.isView(x)) return Buffer.from(x.buffer, x.byteOffset, x.byteLength);
+  if (types.isAnyArrayBuffer(x)) return Buffer.from(x);
 }
 
-function input(value) {
-  if (typeof value === 'string' || Buffer.isBuffer(value)) return value;
-  if (ArrayBuffer.isView(value)) return Buffer.from(value.buffer, value.byteOffset, value.byteLength);
-  if (types.isAnyArrayBuffer(value)) return Buffer.from(value);
-  const json = JSON.stringify(value);
-  if (typeof json !== 'string') throw new TypeError('input must be bytes, a string or JSON-serializable data');
+function message(data) {
+  const raw = octets(data);
+  if (raw !== undefined) return raw;
+  const json = JSON.stringify(data);
+  if (json === undefined) throw new TypeError('Expected a serializable message');
   return json;
 }
 
-function secret(value) {
-  if (typeof value === 'string' || ArrayBuffer.isView(value) || types.isAnyArrayBuffer(value)) return value;
-  if (types.isCryptoKey(value)) value = fromCryptoKey(value);
-  if (types.isKeyObject(value) && value.type === 'secret') return value;
-  throw new TypeError('secret must be a string, bytes or a genuine secret key');
-}
-
-function keyObject(value, signing) {
-  const text = !signing && typeof value === 'string' ? value : null;
-  if (text !== null) {
-    const cached = publicKeys.get(text);
-    if (cached) return cached;
+// Check the native object's surface on every use, including after a cache hit.
+function inspect(value) {
+  if (types.isCryptoKey(value)) {
+    if (!value.extractable) throw new TypeError('CryptoKey must be extractable');
+    value = native.KeyObject.from(value);
   }
-  if (types.isCryptoKey(value)) value = fromCryptoKey(value);
-  if (!types.isKeyObject(value)) {
-    if (value && typeof value === 'object' && !ArrayBuffer.isView(value) && !types.isAnyArrayBuffer(value)) {
-      if (!Object.hasOwn(value, 'key')) throw new TypeError('key options must have an own key property');
-      // Read only supported key-import fields, once each. Signature format,
-      // padding and salt length belong to the selected JWA algorithm.
-      const options = { key: value.key };
-      for (const name of ['format', 'type', 'passphrase', 'encoding']) {
-        if (Object.hasOwn(value, name)) options[name] = value[name];
-      }
-      // Native sign() accepts an options wrapper around an existing KeyObject.
-      // Unwrap that case without attempting to import the object as PEM bytes.
-      if (types.isCryptoKey(options.key)) options.key = fromCryptoKey(options.key);
-      value = types.isKeyObject(options.key) ? options.key : options;
-    } else if (typeof value !== 'string' && !ArrayBuffer.isView(value) && !types.isAnyArrayBuffer(value)) {
-      throw new TypeError('key must be encoded key material, import options or a genuine asymmetric key');
-    }
-    if (!types.isKeyObject(value)) value = signing ? crypto.createPrivateKey(value) : crypto.createPublicKey(value);
-  }
-  if (signing ? value.type !== 'private' : value.type !== 'public' && value.type !== 'private') {
-    throw new TypeError(signing ? 'signing requires a private key' : 'verification requires an asymmetric key');
-  }
-  // Cache only complete, bounded PUBLIC KEY strings after successful import.
-  // Private PEM, certificates, options and mutable buffers are never cached.
-  if (text !== null && text.length <= 16384 && publicPem.test(text)) {
-    if (publicKeys.size === 16) publicKeys.delete(publicKeys.keys().next().value);
-    publicKeys.set(text, value);
-  }
+  if (!types.isKeyObject(value)) return;
+  if (Object.hasOwn(value, 'type') || Object.hasOwn(value, 'asymmetricKeyType') ||
+      Object.hasOwn(value, 'asymmetricKeyDetails')) throw new TypeError('Unexpected key metadata override');
   return value;
 }
 
-function matchesKey(key, family, curve) {
-  const type = key.asymmetricKeyType;
-  if (family === 'ES') return type === 'ec' && key.asymmetricKeyDetails.namedCurve === curve;
-  return type === 'rsa' || (family === 'PS' && type === 'rsa-pss');
-}
-
-function signatureBytes(signature, size) {
-  if (typeof signature !== 'string') throw new TypeError('signature must be a base64url string');
-  const length = signature.length;
-  if (size && length !== Math.ceil(size * 4 / 3)) return null;
-  if (!length || length % 4 === 1) return null;
-  // Native decoding is permissive. An exact round trip rejects every alias,
-  // including padding, whitespace, alternate alphabets and nonzero unused bits.
-  const bytes = Buffer.from(signature, 'base64url');
-  return bytes.toString('base64url') === signature ? bytes : null;
-}
-
-function hmac(bits) {
-  const hash = 'sha' + bits;
-  const length = Math.ceil(bits / 8 * 4 / 3);
-  return {
-    sign(value, key) {
-      const signer = crypto.createHmac(hash, secret(key));
-      return signer.update(input(value)).digest('base64url');
-    },
-    verify(value, signature, key) {
-      // Key and input errors remain errors, even for malformed signatures.
-      const verifier = crypto.createHmac(hash, secret(key));
-      value = input(value);
-      if (typeof signature !== 'string') throw new TypeError('signature must be a base64url string');
-      if (signature.length !== length) return false;
-      const supplied = Buffer.from(signature);
-      if (supplied.length !== length) return false;
-      // Comparing exact encoded bytes also rejects aliases, whitespace and
-      // nonzero unused bits without a separate base64 validation/decoding pass.
-      const expected = Buffer.from(verifier.update(value).digest('base64url'));
-      return crypto.timingSafeEqual(expected, supplied);
-    },
-  };
-}
-
-function asymmetric(family, bits) {
-  const hash = 'sha' + bits;
-  const curve = bits === 256 ? 'prime256v1' : bits === 384 ? 'secp384r1' : 'secp521r1';
-  const size = family === 'ES' ? (bits === 512 ? 132 : bits / 4) : 0;
-  const prepared = new WeakMap();
-  function prepare(key) {
-    let state = prepared.get(key);
-    if (state) return state;
-    // Do not accept shadowed native metadata as an algorithm/key match.
-    for (const name of ['type', 'asymmetricKeyType', 'asymmetricKeyDetails']) {
-      if (Object.hasOwn(key, name)) throw new TypeError('key must not shadow native metadata');
+const pemCache = new Map();
+function readKey(value, forSign) {
+  let encoded = octets(value);
+  const lookup = !forSign && typeof encoded === 'string' && encoded.length <= 16384;
+  if (lookup) {
+    const found = pemCache.get(encoded);
+    if (found) return found;
+  }
+  if (encoded === undefined) {
+    const direct = inspect(value);
+    if (direct) return direct;
+    if (!value || typeof value !== 'object' || !Object.hasOwn(value, 'key')) {
+      throw new TypeError('Expected key bytes or an options object with its own key');
     }
-    const matches = matchesKey(key, family, curve);
-    const options = family === 'ES' ? { key, dsaEncoding: 'ieee-p1363' }
-      : family === 'PS' ? { key, padding: RSA_PKCS1_PSS_PADDING, saltLength: RSA_PSS_SALTLEN_DIGEST }
-      : { key, padding: RSA_PKCS1_PADDING };
-    // Native PKCS#1 verification enforces the modulus-sized signature already.
-    // PSS needs our explicit check: some native runtimes accept a missing zero
-    // prefix. Avoid the expensive RSA details lookup when it adds no validation.
-    state = { matches, options, size: size || (matches && family === 'PS' ? Math.ceil(key.asymmetricKeyDetails.modulusLength / 8) : 0) };
-    prepared.set(key, state);
-    return state;
+    const material = value.key;
+    const wrapped = inspect(material);
+    if (wrapped) return wrapped;
+    encoded = {key: octets(material) ?? material};
+    for (const field of ['type', 'format', 'encoding', 'passphrase']) {
+      if (Object.hasOwn(value, field)) encoded[field] = value[field];
+    }
+  }
+  if (forSign) return native.createPrivateKey(encoded);
+  const key = native.createPublicKey(encoded);
+  if (lookup && /^-----BEGIN ((?:RSA )?PUBLIC KEY)-----\r?\n[A-Za-z0-9+/=\r\n]+-----END \1-----\r?\n?$/.test(encoded)) {
+    if (pemCache.size >= 16) pemCache.delete(pemCache.keys().next().value);
+    pemCache.set(encoded, key);
+  }
+  return key;
+}
+
+function decodeSignature(text, bytes) {
+  if (typeof text !== 'string') throw new TypeError('Expected a base64url signature');
+  if (text.length !== Math.ceil(bytes * 4 / 3)) return;
+  const raw = Buffer.from(text, 'base64url');
+  if (raw.length === bytes && raw.toString('base64url') === text) return raw;
+}
+
+function mac(digest, size) {
+  function start(key) {
+    const value = octets(key) ?? inspect(key);
+    if (value === undefined || (typeof value !== 'string' && !Buffer.isBuffer(value) && value.type !== 'secret')) {
+      throw new TypeError('Expected secret key material');
+    }
+    return native.createHmac(digest, value);
   }
   return {
-    sign(value, key) {
-      key = keyObject(key, true);
-      const state = prepare(key);
-      if (!state.matches) throw new TypeError('key does not match the selected algorithm');
-      // Native P1363 output already has the JOSE r || s representation.
-      return crypto.sign(hash, input(value), state.options).toString('base64url');
+    sign(data, key) {
+      return start(key).update(message(data)).digest('base64url');
     },
-    verify(value, signature, key) {
-      key = keyObject(key, false);
-      value = input(value);
-      if (typeof signature !== 'string') throw new TypeError('signature must be a base64url string');
-      const state = prepare(key);
-      if (!state.matches) return false;
-      // Keep oversized input rejection ahead of decoding/allocation. Ordinary
-      // RSA signatures need no metadata lookup; larger keys remain supported.
-      if (!state.size && signature.length > 1024) state.size = Math.ceil(key.asymmetricKeyDetails.modulusLength / 8);
-      const supplied = signatureBytes(signature, state.size);
-      if (supplied === null) return false;
-      return crypto.verify(hash, value, state.options, supplied);
+    verify(data, text, key) {
+      const tag = start(key).update(message(data));
+      const bytes = decodeSignature(text, size);
+      return bytes !== undefined && native.timingSafeEqual(tag.digest(), bytes);
     },
   };
 }
 
-for (const bits of [256, 384, 512]) {
-  algorithms['HS' + bits] = hmac(bits);
-  for (const family of ['RS', 'PS', 'ES']) algorithms[family + bits] = asymmetric(family, bits);
+// The width and native parameters are shared by all digests for an RSA
+// key, and checked against the requested profile for each operation.
+const attributes = new WeakMap();
+function describe(key) {
+  let info = attributes.get(key);
+  if (info) return info;
+  const type = key.asymmetricKeyType;
+  const details = key.asymmetricKeyDetails;
+  info = {type, curve: details?.namedCurve, width: Math.ceil(details?.modulusLength / 8)};
+  attributes.set(key, info);
+  return info;
 }
-algorithms.none = {
-  sign() { return ''; },
-  verify(_value, signature) { return signature === ''; },
-};
 
-module.exports = function jwa(algorithm) {
-  if (typeof algorithm !== 'string' || !Object.hasOwn(algorithms, algorithm)) {
-    throw new TypeError('Expected a valid algorithm: HS/RS/PS/ES256, 384, 512 or none');
+function signature(hash, mode, curve, width) {
+  const options = new WeakMap();
+  function bind(key) {
+    const cached = options.get(key);
+    if (cached) return cached;
+    const info = describe(key);
+    const params = {key};
+    if (curve) {
+      if (info.type !== 'ec' || info.curve !== curve) return;
+      params.dsaEncoding = 'ieee-p1363';
+    } else {
+      if (info.type !== 'rsa' && !(mode === 'PS' && info.type === 'rsa-pss')) return;
+      params.padding = mode === 'PS' ? C.RSA_PKCS1_PSS_PADDING : C.RSA_PKCS1_PADDING;
+      if (mode === 'PS') params.saltLength = C.RSA_PSS_SALTLEN_DIGEST;
+    }
+    const record = {params, length: width ?? info.width};
+    options.set(key, record);
+    return record;
   }
-  const methods = algorithms[algorithm];
-  // Each factory call has its own public container; no mutable result cache.
-  return { sign: methods.sign, verify: methods.verify };
+  return {
+    sign(data, source) {
+      const key = readKey(source, true);
+      if (key.type !== 'private') throw new TypeError('Expected a private key');
+      const plan = bind(key);
+      if (!plan) throw new TypeError('Wrong key for algorithm');
+      return native.sign(hash, message(data), plan.params).toString('base64url');
+    },
+    verify(data, text, source) {
+      const key = readKey(source, false);
+      if (key.type === 'secret') throw new TypeError('Expected an asymmetric key');
+      const input = message(data);
+      if (typeof text !== 'string') throw new TypeError('Expected a base64url signature');
+      const plan = bind(key);
+      if (!plan) return false;
+      const bytes = decodeSignature(text, plan.length);
+      return bytes !== undefined && native.verify(hash, input, plan.params, bytes);
+    },
+  };
+}
+
+const profiles = new Map();
+for (const [bits, namedCurve, size] of [
+  [256, 'prime256v1', 64], [384, 'secp384r1', 96], [512, 'secp521r1', 132],
+]) {
+  const hash = 'sha' + bits;
+  profiles.set('ES' + bits, signature(hash, 'ES', namedCurve, size));
+  profiles.set('RS' + bits, signature(hash, 'RS'));
+  profiles.set('PS' + bits, signature(hash, 'PS'));
+  profiles.set('HS' + bits, mac(hash, bits / 8));
+}
+profiles.set('none', {sign: () => '', verify: (_, text) => text === ''});
+
+module.exports = function jwa(name) {
+  const profile = profiles.get(name);
+  if (!profile) throw new TypeError('Expected a valid algorithm: HS/RS/PS/ES256, 384, 512 or none');
+  return {sign: profile.sign, verify: profile.verify};
 };

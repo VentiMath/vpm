@@ -247,3 +247,23 @@ test('retained upstream files match provenance hashes', () => {
     assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, '..', file))).digest('hex'), expected, file);
   }
 });
+
+test('native metadata is checked again after the key has been used', () => {
+  const key = crypto.createPublicKey(keys.RSA.publicPem);
+  const signer = jwa('RS256');
+  const signed = signer.sign(message, keys.RSA.privateKey);
+  assert.equal(signer.verify(message, signed, key), true);
+  Object.defineProperty(key, 'asymmetricKeyDetails', {value: {}});
+  assert.throws(() => signer.verify(message, signed, key), /metadata/);
+  assert.throws(() => signer.verify(message, signed, {key}), /metadata/);
+});
+
+test('key import options only read the actual key for native objects', () => {
+  let reads = 0;
+  const frozen = Object.freeze({
+    get key() { reads++; return keys.RSA.privateKey; },
+    get passphrase() { throw Error('encoded key option'); },
+  });
+  assert.equal(jwa('RS256').sign(message, frozen), jwa('RS256').sign(message, keys.RSA.privateKey));
+  assert.equal(reads, 1);
+});

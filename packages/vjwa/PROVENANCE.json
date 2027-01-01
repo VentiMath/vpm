@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-28",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "jwa",
     "version": "2.0.1",
@@ -32,7 +32,7 @@
     "Retain JSON input coercion; add exact byte views, native key import options and CryptoKeys.",
     "Prepare immutable native key operations in WeakMaps and cache at most 16 complete public PEM strings, each at most 16 KiB; no private-PEM or mutable-buffer cache.",
     "Reject non-extractable CryptoKey conversion; native runtime restrictions remain in force.",
-    "Avoid redundant RSA modulus metadata on ordinary PKCS#1 verification; retain explicit PSS lengths and bounded oversized-signature decoding. Canonical base64url uses exact native decode/encode round trips."
+    "Share native key widths between profiles. Check the exact encoded size before decoding and reject metadata overrides on every use. Canonical base64url uses exact native decode/encode round trips."
   ],
   "sha256": {
     "test/fixtures/upstream/buffer-equal-constant-time/LICENSE.txt": "751d0e80fb5c828f8c3de198cc760e1e05377e47c8263ab6ee2f10cdc19ba658",
@@ -82,5 +82,10 @@
     "65 tests run against both upstream and VPM through a TAP assertion adapter, native JWK-to-PEM and base64url test helpers, and enabled supported-version branches.",
     "Keys generated with native crypto; Bun uses a wrong P-384 key instead of unsupported secp256k1 for the ES256 wrong-key fixture."
   ],
-  "fixtureKeys": "RFC 7515 RSA, P-256 and P-521 keys; locally generated P-384 and restricted RSA-PSS test keys. Public test data only. RSA length fixtures add synthetic leading-zero signatures and public 1024/2050/4096/8192-bit verification vectors; generated private keys are not retained."
+  "fixtureKeys": "RFC 7515 RSA, P-256 and P-521 keys; locally generated P-384 and restricted RSA-PSS test keys. Public test data only. RSA length fixtures add synthetic leading-zero signatures and public 1024/2050/4096/8192-bit verification vectors; generated private keys are not retained.",
+  "implementation": {
+    "kind": "independent",
+    "scope": "JWA profiles for native HMAC, RSA, RSA-PSS and ECDSA signing and verification. Strict signature decoding, byte views, native key imports and bounded public PEM reuse."
+  },
+  "runtimeCodeSource": "Original VPM implementation. Upstream distribution and tests are retained as licensed comparison fixtures. Compatible diagnostics and MIT notice preserved."
 }
