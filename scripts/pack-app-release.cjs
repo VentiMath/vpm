@@ -6,6 +6,8 @@ const materialPeers={'vmui-material':'https://github.com/VentiMath/vpm/releases/
 const tiptap=require('./tiptap-marks-conformance/release.cjs');
 const starter=require('./tiptap-marks-conformance/starter-release.cjs');
 const configs={
+ 'vlodash':{names:['vlodash'],direct:['vlodash'],fixture:'site-helpers',leaf:true},
+ 'vqs':{names:['vqs'],direct:['vqs'],fixture:'site-helpers',leaf:true},
  'vreact-popper':require('./react-popper-conformance/release.cjs').config,
  'vtiptap-extension-list':{names:['vtiptap-extension-list'],direct:[],fixture:'tiptap-marks',overrides:{'vtiptap-extension-list':'vtiptap-extension-list'}},
  'vtiptap-react':require('./tiptap-host-conformance/release.cjs').config,

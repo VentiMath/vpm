@@ -58,7 +58,9 @@ async function main(){
   run(manager,manager==='npm'?['install','--ignore-scripts','--no-audit','--no-fund']:['install','--ignore-scripts'],dir);
   const lock=path.join(dir,manager==='npm'?'package-lock.json':'bun.lock');
   const frozen=fs.readFileSync(lock);
-  if(tiptap || starter || family==='vreact-popper'){
+  const siteHelper=config.fixture==='site-helpers';
+  if(siteHelper)require(fixture+'/installed.cjs')(fs.realpathSync(dir),manager,run,family,true);
+  if(tiptap || starter || family==='vreact-popper' || siteHelper){
    if(tiptap)tiptap.checkGraph(dir);
    fs.rmSync(path.join(dir,'node_modules'),{recursive:true,force:true});
   }

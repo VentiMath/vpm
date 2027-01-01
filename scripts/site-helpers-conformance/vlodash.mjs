@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import helpers, { countBy, debounce } from 'vlodash';
+import equal from 'vlodash/isEqual';
+
+const require = createRequire(import.meta.url);
+assert.equal(require('vlodash'), helpers);
+assert.equal(require('vlodash/isEqual'), equal);
+const pages = [{ title: 'Lab' }, { title: 'Lab' }, { title: '__proto__' }];
+const totals = countBy(pages, 'title');
+assert.equal(totals.Lab, 2);
+assert.equal(totals.__proto__, 1);
+assert.ok(equal(helpers.cloneDeep(pages), pages));
+const seen = [];
+const update = debounce((value) => seen.push(value), 100);
+update('first');
+update('last');
+update.flush();
+update('discard');
+update.cancel();
+assert.deepEqual(seen, ['last']);
