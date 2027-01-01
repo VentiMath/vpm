@@ -48,3 +48,20 @@ process and performs no such conversion.
 
 Set `OUTPUT=/absolute/path/report.json` to retain a full Mocha report. No test body
 is silently discarded, and the baseline runs independently of VPM replacements.
+
+## Firebase Admin caller
+
+From the repository root, with the VPM workspace installed, run
+
+```sh
+npm --prefix scripts/firebase-admin-conformance ci --ignore-scripts --no-audit --no-fund
+node scripts/jwt-conformance/firebase.cjs
+bun scripts/jwt-conformance/firebase.cjs
+```
+
+Each run loads two temporary copies of the same Firebase Admin 14.5.0
+distribution. One resolves `jsonwebtoken` 9.0.3 and the other resolves
+`vjsonwebtoken`. Both use the public test key and an offline certificate
+lookup. The [caller check](firebase.cjs) compares two signed identities and
+nine rejections, including a disabled account and a revoked token. No live
+project, network credentials or Auth emulator are needed.

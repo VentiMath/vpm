@@ -245,3 +245,34 @@ test('errors retain names, dates, inner causes and stacks', () => {
   assert.equal(new jwt.NotBeforeError('later', new Date(0)).date.getTime(), 0);
   assert.equal(new jwt.TokenExpiredError('expired', new Date(0)).expiredAt.getTime(), 0);
 });
+
+test('a later signing option cannot alter an audience that was already read', () => {
+  const audience = ['course'];
+  const token = jwt.sign({}, 'secret', {
+    audience,
+    get issuer() { audience[0] = 'other'; return 'site'; },
+  });
+  assert.deepEqual(jwt.verify(token, 'secret', { issuer: 'site', audience: 'course' }).aud, ['course']);
+});
+
+test('mutatePayload commits generated claims only after successful signing', () => {
+  const original = { sub: 'student', iat: 1 };
+  const opts = { mutatePayload: true, noTimestamp: true, expiresIn: 90, header: { crit: ['custom'] } };
+  assert.throws(() => jwt.sign(original, 'secret', opts), /header/);
+  assert.deepEqual(original, { sub: 'student', iat: 1 });
+  const circular = {};
+  circular.self = circular;
+  assert.throws(() => jwt.sign(circular, 'secret', { mutatePayload: true, expiresIn: 30 }), TypeError);
+  assert.deepEqual(Object.keys(circular), ['self']);
+});
+
+test('mutatePayload preserves the descriptor of a pre-existing claim', () => {
+  const data = {};
+  Object.defineProperty(data, 'sub', { value: 'student', enumerable: true });
+  Object.defineProperty(data, 'iat', { value: 2, enumerable: true });
+  jwt.sign(data, 'secret', { mutatePayload: true, issuer: 'site', expiresIn: 10 });
+  assert.equal(data.exp, 12);
+  assert.equal(Object.getOwnPropertyDescriptor(data, 'iat').writable, false);
+  assert.equal(data.iss, 'site');
+  assert.equal(Object.getOwnPropertyDescriptor(data, 'sub').writable, false);
+});

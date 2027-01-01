@@ -2707,6 +2707,7 @@ jobs:
           node scripts/stream-events-conformance/callers.cjs --upstream
       - run: npm --prefix scripts/jwt-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/jwt-conformance/run.cjs
+      - run: node scripts/jwt-conformance/firebase.cjs
       - run: npm --prefix scripts/jwks-conformance ci --ignore-scripts --no-audit --no-fund
       - run: |
           node scripts/jwks-conformance/regressions.cjs
@@ -4786,6 +4787,7 @@ jobs:
           bun scripts/stream-events-conformance/callers.cjs --upstream
       - run: npm --prefix scripts/jwt-conformance ci --ignore-scripts --no-audit --no-fund
       - run: bun scripts/jwt-conformance/run.cjs
+      - run: bun scripts/jwt-conformance/firebase.cjs
       - run: npm --prefix scripts/jwks-conformance ci --ignore-scripts --no-audit --no-fund
       - run: |
           bun scripts/jwks-conformance/regressions.cjs

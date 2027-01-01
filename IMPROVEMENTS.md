@@ -3396,7 +3396,13 @@ tokens require explicit `none` and no key; bypassing asymmetric key validation i
 unsupported. The [API guide](packages/vjsonwebtoken/README.md) records intentional
 compatibility changes, including strict claim types and callback error timing.
 
-**Evidence:** 35 focused tests on Node and Bun cover all 12 signed algorithms,
+Two fixes address earlier VPM behavior. Signing copies the audience list before
+reading later options, so a getter cannot change its contents after validation.
+With `mutatePayload`, failed header validation or serialization leaves the
+original claims alone. A successful signature adds generated claims without
+redefining existing read-only values.
+
+**Evidence** comes from 38 focused tests on Node and Bun covering all 12 signed algorithms,
 malformed inputs, time boundaries, key confusion, native import formats,
 CryptoKeys, mutation and callback behavior. The
 [upstream conformance suite](scripts/jwt-conformance/README.md) passes 512 cases
@@ -3406,36 +3412,19 @@ skipped unsigned callback case is enabled. The runner preserves the original
 archive and records Bun's EC fixture encoding adaptation. The HTTP/authentication
 integration gate and installed npm/Bun archives also exercise the replacement.
 
-**Performance:** the [harness](packages/vjsonwebtoken/bench/compare.cjs) compares
-upstream, upstream using VPM dependencies, and the new implementation. Three fresh
-processes per runtime use twelve balanced rounds; identical-code controls, all
-samples and source hashes are retained in the
-[complete report](packages/vjsonwebtoken/bench/results/README.md).
+The [Firebase Admin 14.5.0 comparison](scripts/jwt-conformance/firebase.cjs)
+loads the same npm caller with either JWT library. It checks two signed
+identities and nine rejections on each runtime. The certificate lookup is
+local and the revoked and disabled account checks use synthetic records.
 
-| Operation | Node 24 time change | Bun time change |
-|---|---:|---:|
-| HS256 sign / verify with string secret | −66% / −74% | −55% / −55% |
-| HS256 callback sign / resolver verify | −73% / −76% | −60% / −56% |
-| RS256 / PS256 verify, warm public PEM | −48% / −48% | −30% / −28% |
-| ES256 verify, warm public PEM | −22% | −8% |
-| HS256 sign / verify, 64 KiB JSON | −18% / −37% | −31% / −36% |
-| Decode complete token | −40% | −50% |
-| RS256 / ES256 verify, uncached PEM Buffer | +3% / +3% | −7% / −3% |
-| PS256 verify, uncached PEM Buffer | +32% | −3% |
+In [isolated measurements](packages/vjsonwebtoken/bench/firebase-results/README.md)
+with a cached public key, Admin ID token verification took 39.6% less time on
+Node 24.22.1 and 25.4% less on Bun 1.5.0. Rejecting expired tokens took 24.2%
+and 26.7% less time respectively. The Bun two-identity comparison fell inside
+the control variation. These timings exclude networking and application work.
 
-Ordinary HMAC keys avoid a failed asymmetric import on each operation. A private
-cache holds at most 16 complete public PEM strings of at most 16 KiB each; mutable
-buffers, private PEM, certificates and shared secrets are not cached by input
-identity. Native key metadata is weakly held. Cold RSA-PSS retains `vjwa`'s
-modulus-length validation cost, also visible in the bridge. No correctness guard
-was removed to improve the result.
-
-Node HMAC verification with an existing KeyObject remains 10% faster than
-upstream but 14% slower than the bridge (about 0.49 µs) with VPM's additional
-option/claim validation. Controls range from −4.5% to +3.1% on Node and −5.4% to
-+18.1% on Bun; Bun's largest control variation is callback signing. Small changes
-are uncertain, and the report includes per-process results. These measurements
-are operation timings, not application throughput claims.
+The [earlier three-way measurements](packages/vjsonwebtoken/bench/results/README.md)
+predate the new JWT implementation.
 
 ## vjws
 
