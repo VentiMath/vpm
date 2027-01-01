@@ -194,3 +194,57 @@ test("a queued native event may arrive before the subscription resolves", async 
     delete Capacitor.nativeCallback;
   }
 });
+
+test("a rejected push registration cannot deliver again after a successful retry", async () => {
+  const registered = [];
+  const received = [];
+  Capacitor.PluginHeaders = [
+    {
+      name: "PushRetry",
+      methods: [
+        { name: "addListener", rtype: "callback" },
+        { name: "removeListener", rtype: "none" },
+        { name: "register", rtype: "promise" },
+      ],
+    },
+  ];
+  Capacitor.nativeCallback = (_, method, options, callback) => {
+    if (method === "removeListener") {
+      assert.equal(options.callbackId, "id-3");
+      return;
+    }
+    registered.push(callback);
+    if (registered.length === 1) throw new Error("listener unavailable");
+    if (registered.length === 2)
+      return Promise.reject(new Error("bridge restarting"));
+    callback({ route: "/queued", deliveryId: "42" });
+    return "id-3";
+  };
+  Capacitor.nativePromise = async () => ({ token: "synthetic" });
+  try {
+    const device = registerPlugin("PushRetry");
+    const navigation = registerPlugin("PushRetry");
+    assert.equal(device, navigation);
+    const subscribe = () =>
+      navigation.addListener("notificationActionPerformed", (data) =>
+        received.push(data),
+      );
+    await assert.rejects(subscribe(), /unavailable/);
+    await assert.rejects(subscribe(), /restarting/);
+    const handle = await subscribe();
+    assert.equal((await device.register()).token, "synthetic");
+    registered[0]({ route: "/old" });
+    registered[1]({ route: "/expired" });
+    registered[2]({ route: "/live", deliveryId: "43" });
+    await handle.remove();
+    registered[2]({ route: "/removed" });
+    assert.deepEqual(received, [
+      { route: "/queued", deliveryId: "42" },
+      { route: "/live", deliveryId: "43" },
+    ]);
+  } finally {
+    delete Capacitor.PluginHeaders;
+    delete Capacitor.nativeCallback;
+    delete Capacitor.nativePromise;
+  }
+});

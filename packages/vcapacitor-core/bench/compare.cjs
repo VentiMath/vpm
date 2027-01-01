@@ -34,9 +34,29 @@ function ios(file) {
   const { Capacitor, registerPlugin } = require(file);
   const push = registerPlugin("Push");
   const callback = () => {};
+  const navigation = registerPlugin("Push");
   return {
     platform: () => Capacitor.isNativePlatform() && Capacitor.getPlatform(),
     token: async () => (await push.register()).token,
+    delivery: async () => {
+      let received;
+      const sub = await navigation.addListener(
+        "notificationActionPerformed",
+        (event) => {
+          received = event;
+        },
+      );
+      const request = push.register();
+      active({ route: "/inbox", deliveryId: "abc" });
+      const token = (await request).token;
+      await sub.remove();
+      return (
+        received.route === "/inbox" &&
+        received.deliveryId === "abc" &&
+        token === "test-device" &&
+        active === undefined
+      );
+    },
     subscribe: async () => {
       const sub = await push.addListener(
         "notificationActionPerformed",
@@ -51,12 +71,13 @@ function ios(file) {
 const cases = [
   ["native platform and name", "platform", "ios", false],
   ["push registration with simulated reply", "token", "test-device", true],
+  ["notification during device registration", "delivery", true, true],
   ["listen and unsubscribe with simulated reply", "subscribe", true, true],
 ].map(([name, method, expected, async]) => ({
   name,
   async,
   make: (file) => {
-    // One shell per worker, shared across the three cases.
+    // One shell per worker, shared across all cases.
     bridge ??= ios(file);
     return bridge[method];
   },

@@ -31,6 +31,8 @@ and its peer dependencies available. Install the shell before importing plugins.
   function. Awaiting the namespace does not invoke a native `then` method.
 - Lazy web implementations share an in-flight load and retry after a rejected
   import. `WebPlugin` supports retained events and window event subscriptions.
+- Native callbacks can arrive before registration resolves. If registration
+  fails, the old callback ignores further events, including after a retry.
 - Listener removal is safe to repeat. Await `addListener` before calling `remove`.
 
 The CLI, native runtimes, built-in HTTP, cookies, system bars and WebView APIs,

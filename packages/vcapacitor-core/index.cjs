@@ -32,22 +32,31 @@ function nativeCall(name, method, args) {
 async function subscribe(name, methods, eventName, listener) {
   const detach = methods.get("removeListener");
   if (!detach) throw missing(name, "removeListener", true);
-  let removal;
-  const callbackId = await Capacitor.nativeCallback(
-    name,
-    "addListener",
-    { eventName },
-    (...values) => {
-      if (!removal) listener(...values);
-    },
-  );
+  let removal, callbackId;
+  // A retained action can arrive synchronously. If registration then
+  // fails, a bridge still holding the callback must not deliver it again.
+  try {
+    callbackId = await Capacitor.nativeCallback(
+      name,
+      "addListener",
+      { eventName },
+      (...values) => {
+        if (!removal) listener?.(...values);
+      },
+    );
+  } catch (error) {
+    listener = null;
+    throw error;
+  }
   // Native shells can use either transport for removal. Keep the ID opaque.
   return {
     remove() {
       return (removal ??= Promise.resolve()
         .then(() => nativeCall(name, detach, [{ eventName, callbackId }]))
         .then(
-          () => undefined,
+          () => {
+            listener = null;
+          },
           (error) => {
             removal = undefined;
             throw error;

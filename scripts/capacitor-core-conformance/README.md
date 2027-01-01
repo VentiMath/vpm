@@ -44,6 +44,14 @@ registry. The TypeScript path mapping pointed to the same entry.
 - Physical iOS and Android checks remain open. This package has no native
   implementation and does not replace the CLI.
 
+A follow-up with both packed VPM packages on Bun 1.5.0 passed typechecking,
+58 tests in ten files and the production build. Chrome traces from the
+application handlers matched the original packages on all three simulated
+platforms. Two concurrent device registration attempts produced one POST
+on iOS, followed by one DELETE on sign-out. A separate regression test
+holds callbacks from both a throwing bridge and an asynchronously rejected
+subscription. Neither can deliver after retry.
+
 ## Benchmarks
 
 ```sh

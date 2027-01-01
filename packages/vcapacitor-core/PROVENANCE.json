@@ -5,7 +5,7 @@
     "repository": "https://github.com/ionic-team/capacitor",
     "integrity": "sha512-9vQsUqeDrHHhfZPcqbgcg2X/0QEy3rzIlt6UxL2ozgSnET3ELJBDxJedMl9bHyfeCrOnEmdYBLDyuGPgEVUiWA=="
   },
-  "checked": "2026-12-20",
+  "checked": "2026-12-31",
   "license": "MIT",
   "implementation": {
     "kind": "independent",
@@ -15,10 +15,11 @@
   "changes": [
     "Coalesce concurrent web plugin loads and retry a failed load.",
     "Share plugin methods across calls and make listener removal idempotent.",
-    "Keep plugin proxies out of Promise assimilation."
+    "Keep plugin proxies out of Promise assimilation.",
+    "Stop delivery through a stale bridge callback after a failed registration or successful removal."
   ],
   "caller": {
-    "revision": "9d3feb22eeb994478a4504d6c6c23f62e679e09f",
+    "revision": "48559d7a3d5c9af3142c3db837940f0790b70da2",
     "path": "Mobile sign-in, launch URLs, push registration and notification navigation"
   }
 }

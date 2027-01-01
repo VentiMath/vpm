@@ -23,27 +23,29 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2026-12-20T20:38:27.071Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T04:30:46.475Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| native platform and name | 12 | 9 | -23.7% | -19.5% | -28.2% | 6.1% | lower time in every pair, beyond control spread |
-| push registration with simulated reply | 410 | 126 | -69.3% | -69.3% | -69.7% | 1% | lower time in every pair, beyond control spread |
-| listen and unsubscribe with simulated reply | 403 | 291 | -27.9% | -27.8% | -32.1% | 2.1% | lower time in every pair, beyond control spread |
+| native platform and name | 14 | 10 | -29.5% | -23.7% | -33.7% | 32.6% | unestablished at this precision |
+| push registration with simulated reply | 462 | 131 | -71.7% | -70.7% | -75.3% | 4.8% | lower time in every pair, beyond control spread |
+| notification during device registration | 860 | 433 | -50.1% | -47.2% | -51.9% | 33.9% | lower time in every pair, beyond control spread |
+| listen and unsubscribe with simulated reply | 479 | 316 | -32.2% | -34.5% | -29.6% | 1.6% | lower time in every pair, beyond control spread |
 
-## Bun 1.4.4
+## Bun 1.5.0
 
-Recorded 2026-12-20T20:38:39.136Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T04:31:03.841Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| native platform and name | 7 | 6 | -14% | -14.2% | -10.6% | 0.8% | lower time in every pair, beyond control spread |
-| push registration with simulated reply | 257 | 65 | -74.5% | -73.9% | -75.4% | 0.9% | lower time in every pair, beyond control spread |
-| listen and unsubscribe with simulated reply | 428 | 250 | -41.6% | -41.6% | -42.3% | 1% | lower time in every pair, beyond control spread |
+| native platform and name | 9 | 7 | -14.7% | -14.7% | -17.3% | 5.1% | lower time in every pair, beyond control spread |
+| push registration with simulated reply | 267 | 57 | -78.3% | -78.3% | -78.3% | 46.7% | lower time in every pair, beyond control spread |
+| notification during device registration | 754 | 278 | -61.4% | -55.3% | -67.6% | 42.5% | lower time in every pair, beyond control spread |
+| listen and unsubscribe with simulated reply | 640 | 239 | -57.6% | -49.9% | -64.9% | 49% | unestablished at this precision |
 
 ## Reproduce
 
