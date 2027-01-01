@@ -10,8 +10,8 @@ See [release readiness](RELEASE-READINESS.md) for unpublished packages and their
 ## Vite 8 build trial
 
 VentiMath main at `4e4f649e` uses the published Tailwind adapters and
-typography plugin. The following checks used local package archives in an
-isolated copy of that revision. The six replacements remain unpublished.
+typography plugin. The following checks used the [public Vite group](INSTALLATION.md#vite-8-build-group)
+in an isolated copy of that revision. The results cover a trial before adoption.
 
 * [vpostcss](../scripts/postcss-conformance) handled CSS processing, URL
   rewriting and source maps. The site can drop its stale PostCSS peer and
@@ -51,14 +51,14 @@ the Fetch fallback. These checks used synthetic data and local requests.
 VentiMath main adopted all three pins and dropped the old type package
 in `ab2d7a74`.
 
-## Tailwind build trial
+## Tailwind build adoption
 
 On `ab2d7a74`, an isolated install of the [published Tailwind packages](INSTALLATION.md#tailwind-build-and-typography)
 passed the frozen install, typecheck, 12 source checks and production build.
 All 975 build files matched the upstream adapters with the same typography
 plugin and native aspect ratio. The root lockfile shrank from 739 entries
 to 729. Removing the old `@jridgewell/gen-mapping` and `@jridgewell/trace-mapping`
-overrides left all 729 package records unchanged. These changes await adoption.
+overrides left all 729 package records unchanged. VentiMath adopted the group in `19aeb255`.
 
 The earlier trial on `8b101891` restored the scratch pad's 16:9 ratio at
 three widths and two pixel densities. The same 598 focused tests passed

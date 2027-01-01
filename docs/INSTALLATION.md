@@ -1,5 +1,23 @@
 # Installing VPM packages
 
+## Vite 8 build group
+
+The [release](https://github.com/VentiMath/vpm/releases/tag/vpostcss-8.5.35)
+targets Vite 8.4.6, Rolldown 1.6.0 and Lightning CSS 1.33.0.
+Convert the editor stylesheets to CSS and retire Sass and its watcher first.
+Keep upstream picomatch for other consumers of `makeRe`, including custom
+string-valued `assetsInclude` rules.
+
+Merge the five [overrides](https://github.com/VentiMath/vpm/releases/download/vpostcss-8.5.35/consumer-package.json)
+into the site manifest. The keys match third-party imports. The URLs install
+vpostcss, vpicomatch, vtinyglobby, vrolldown-pluginutils and vdetect-libc.
+Internal dependencies are pinned in the archives. Keep the existing Tailwind
+pins. Drop the site's obsolete PostCSS peer and picocolors override, keeping
+the Functions pin. Regenerate the site lock and confirm a frozen install.
+
+[Caller checks](../scripts/vite-files-conformance#vite-8-build-release) ·
+[Verification record](../scripts/release-verification/2027-01-01-vite.json)
+
 ## Tailwind build and typography
 
 Merge these entries into the site's development dependencies. The [release](https://github.com/VentiMath/vpm/releases/tag/vtailwindcss-vite-4.3.5)

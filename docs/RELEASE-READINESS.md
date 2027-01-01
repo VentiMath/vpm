@@ -255,8 +255,8 @@ entries blurred those boundaries.
 | `vcolorjs-io` | Unpublished. [Caller checks](../scripts/sass-helpers-conformance#color-values) | Sass color values. |
 | `vbufbuild-protobuf` | Unpublished. [Caller checks](../scripts/sass-helpers-conformance#protocol) | Sass protobuf messages. |
 | `vrxjs` | Unpublished. [Caller checks](../scripts/sass-helpers-conformance#streams) | Sass reactive streams. |
-| `vrolldown-pluginutils` | Unpublished. [Caller checks](../scripts/vite-react-conformance#filters) | Rolldown hook filters. |
-| `vdetect-libc` | Unpublished. [Caller checks](../scripts/vite-react-conformance#libc) | Linux C library detection. |
+| `vrolldown-pluginutils` | [Published in the Vite build group](INSTALLATION.md#vite-8-build-group). [Caller checks](../scripts/vite-react-conformance#filters) | Rolldown hook filters. |
+| `vdetect-libc` | [Published in the Vite build group](INSTALLATION.md#vite-8-build-group). [Caller checks](../scripts/vite-react-conformance#libc) | Linux C library detection. |
 | `voxc-project-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#voxc-project-types) | Rolldown syntax tree declarations. |
 | `vcsstype` | Unpublished. [Caller checks](../scripts/build-types-conformance#vcsstype) | React and Emotion CSS declarations. |
 | `vreact-types` | Unpublished. [Caller checks](../scripts/react-types-conformance#vreact-types) | React frontend declarations. |
@@ -325,11 +325,11 @@ entries blurred those boundaries.
 | `vtesting-library-dom` | [Published with the React adapter](INSTALLATION.md#react-component-and-hook-tests). [React test queries](../scripts/testing-library-conformance#react-test-queries) | React test adapter on real timers. Diagnostic text differs. Excludes suggestions and custom query builders. |
 | `vtesting-library-react` | [Published with the React adapter](INSTALLATION.md#react-component-and-hook-tests). [React component tests](../scripts/testing-library-conformance#react-component-tests) | React 19.3 component and hook tests with real timers. Excludes legacy roots and fake timers. |
 | `vopen-draft-logger` | Unpublished. [Mock request logging](../scripts/testing-library-conformance#mock-request-logging) | MSW browser interceptor diagnostics. All levels including debug respect the namespace filter. |
-| `vpicomatch` | Unpublished. [Path filters](../scripts/vite-files-conformance#path-filters) | Build patterns for Vite, Rollup and tinyglobby. No regex compiler or legacy micromatch internals. |
-| `vfdir` | Unpublished. [Directory discovery](../scripts/vite-files-conformance#directory-discovery) | Vite and tinyglobby file discovery. Grouped output and legacy count aliases are outside the app scope. |
-| `vtinyglobby` | Unpublished. [Vite glob discovery](../scripts/vite-files-conformance#vite-glob-discovery) | Vite discovery and build filters. Escaped route groups follow 0.2.17. |
+| `vpicomatch` | [Published in the Vite build group](INSTALLATION.md#vite-8-build-group). [Path filters](../scripts/vite-files-conformance#path-filters) | Build patterns for Vite, Rollup and tinyglobby. No regex compiler or legacy micromatch internals. |
+| `vfdir` | [Published in the Vite build group](INSTALLATION.md#vite-8-build-group). [Directory discovery](../scripts/vite-files-conformance#directory-discovery) | Vite and tinyglobby file discovery. Grouped output and legacy count aliases are outside the app scope. |
+| `vtinyglobby` | [Published in the Vite build group](INSTALLATION.md#vite-8-build-group). [Vite glob discovery](../scripts/vite-files-conformance#vite-glob-discovery) | Vite discovery and build filters. Escaped route groups follow 0.2.17. |
 | `vreact-refresh` | Unpublished. [React Fast Refresh in Vite](../scripts/react-refresh-conformance) | Babel transform for the Vite React plugin. That plugin ships its own browser runtime. |
-| `vpostcss` | Unpublished. [Vite CSS processing](../scripts/postcss-conformance) | Vite 8.4.6 production and development URL rewriting. The site can drop its PostCSS peer and picocolors override. Custom syntax and arbitrary third-party plugin compatibility remain outside scope. |
+| `vpostcss` | [Published in the Vite build group](INSTALLATION.md#vite-8-build-group). [Vite CSS processing](../scripts/postcss-conformance) | Vite 8.4.6 production and development URL rewriting. The site can drop its PostCSS peer and picocolors override. Custom syntax and arbitrary third-party plugin compatibility remain outside scope. |
 | `vcrypto-js` | [Published](INSTALLATION.md#mock-accounts-and-contest-version-ids). [Frontend checks](../scripts/crypto-js-conformance#frontend-substitution) | Replace crypto-js and its type package together. Use the exported WordArray type in the mock API. Only the contest and mock caller subset is supported. |
 | `vscheduler` | [Published 0.28.0](INSTALLATION.md#highlighting-and-scheduling). [React checks](../scripts/scheduler-conformance) | Verified through the React DOM 19.3.1 dependency override. Profiling and mock entries are outside scope. |
 | `vprismjs` | [Published 1.30.0](INSTALLATION.md#highlighting-and-scheduling). [Code examples and JSON settings](../scripts/reader-conformance) | Replace prismjs and its type package together. Use the built-in registry and vprismjs/themes in the documentation helper. Custom grammars and plugins are outside scope. |
