@@ -50,10 +50,11 @@ function cases(equal) {
   ];
 }
 function run(upstream = false) {
-  const equal = host && !upstream ? from('fast-deep-equal') :
+  const caller=host&&!upstream?createRequire(from.resolve('@google-cloud/firestore')):from;
+  const equal = host && !upstream ? caller('fast-deep-equal') :
     require(upstream ? './node_modules/fast-deep-equal' : '../../packages/vfast-deep-equal');
   if (host && !upstream) {
-    const pkg = path.join(path.dirname(from.resolve('fast-deep-equal')), 'package.json');
+    const pkg = path.join(path.dirname(caller.resolve('fast-deep-equal')), 'package.json');
     assert.equal(require(pkg).name, 'vfast-deep-equal');
   }
   const all = cases(equal);
