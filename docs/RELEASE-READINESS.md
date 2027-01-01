@@ -1,10 +1,14 @@
 # Release readiness
 
 As of January 1, 2027 the workspace has **556 package folders**. GitHub has
-**61 release families** with 110 published revisions and archives for **244 distinct
-package folders**. The other 312 folders have no published archive. Each family
+**62 release families** with 111 published revisions and archives for **261 distinct
+package folders**. The other 295 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
+
+[Google HTTP](INSTALLATION.md#google-http) ships 18 packages behind six
+Functions overrides. Both Google GAX branches retain their Fetch 3 transport.
+The [isolated adoption trial](ADOPTION.md#google-http-trial) passed.
 
 The [JWT stack](INSTALLATION.md#jwt-stack) ships vjsonwebtoken, vjws, vjwa
 and vms. The [Functions trial](ADOPTION.md#jwt-stack-trial) used published

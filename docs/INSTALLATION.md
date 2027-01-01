@@ -1,5 +1,21 @@
 # Installing VPM packages
 
+## Google HTTP
+
+The [vgaxios 8.3.2 release](https://github.com/VentiMath/vpm/releases/tag/vgaxios-8.3.2)
+includes 18 packages for Google Cloud Storage and Auth on Node 24+ and Bun.
+Merge the six overrides in the [consumer manifest](https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/consumer-package.json)
+into the Functions manifest. Preserve existing overrides and refresh the
+Functions lockfile. No new top-level dependencies or import changes are needed.
+
+Keep `node-fetch` 3 for Google GAX. The release uses native fetch for ordinary
+vgaxios calls and the separate [vnode-fetch](../packages/vnode-fetch) 2.7.0
+transport for Node agents, proxies, mTLS and streaming Storage callers. Its
+internal helpers resolve from pinned URLs. Adding global overrides for
+`node-fetch`, `agent-base` or `retry` would affect callers outside this group.
+See the [verified graph and results](../scripts/release-verification/2027-01-01-google-http.json)
+and the [Functions trial](ADOPTION.md#google-http-trial).
+
 ## JWT stack
 
 The [JWT release](https://github.com/VentiMath/vpm/releases/tag/vjsonwebtoken-9.0.3)

@@ -7,6 +7,18 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## Google HTTP trial
+
+An isolated copy of VentiMath Functions at `0c4d9b66` used the six
+[published overrides](INSTALLATION.md#google-http). The frozen Bun install,
+typecheck, build and all 209 test files passed. The lockfile stayed at 326
+records. Thirteen upstream names left and eighteen VPM names entered, including
+private dependencies alongside other callers' existing upstream copies.
+Google GAX retained node-fetch 3.3.2. A production-style npm install also
+passed the loopback checks with the newer SDKs listed in the
+[verification record](../scripts/release-verification/2027-01-01-google-http.json).
+Application adoption and deployment are separate.
+
 ## JWT stack trial
 
 An isolated copy of VentiMath main at `5570ebcb` used the two

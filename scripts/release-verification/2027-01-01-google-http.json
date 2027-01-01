@@ -1,0 +1,115 @@
+{
+  "checkedOn": "2027-01-01",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.5.0",
+    "TypeScript 7"
+  ],
+  "appCommit": "0c4d9b66f005b60bdaf9281e28a6d51a471cc582",
+  "verification": [
+    "The 21 public files matched staged bytes and GitHub SHA-256 digests. Fresh and frozen npm and Bun installs verified the full graph behind six SDK overrides, including Fetch 3 retained for both GAX branches.",
+    "Node and Bun loopback tests exercised OAuth refresh, project, instance and Compute credentials, an agent retry, exact multipart PDF bytes and pagination over an empty intermediate page.",
+    "An isolated Functions install with the published overrides passed frozen install, typecheck, build and 209 test files. The lock kept 326 records, replacing thirteen distinct names with eighteen VPM names.",
+    "A production-style npm install with development dependencies omitted resolved Firebase Admin 14.7.0, Google Auth 11.4.1, Storage 8.4.0 and GAX 6.18.1 and passed the loopback caller checks on Node. No live cloud accounts were used."
+  ],
+  "releases": [
+    {
+      "tag": "vgaxios-8.3.2",
+      "sourceCommit": "4a4222c0e67ef2129fbb6f56f83219f687bcb80e",
+      "package": "vgaxios",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/vgaxios-8.3.2.tgz",
+      "archiveSha256": "dd4104908c6dfca724075081ea50502da606bf2b190329a5dc218511d29d1451",
+      "archives": 18,
+      "assets": 21,
+      "checksumsSha256": "d8a9df9930ac7abc104775fc6a01221d03e48694df2534405ecee6382562dc2b",
+      "helpers": [
+        {
+          "package": "vgcp-metadata",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/vgcp-metadata-9.2.3.tgz",
+          "archiveSha256": "1e80d32b045b02697a8a7c33dcba73bb3b8b0c263eccbbb929773c69a9cea379"
+        },
+        {
+          "package": "vpaginator",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/vpaginator-7.2.0.tgz",
+          "archiveSha256": "4bb02902968620a72b8ab0e13994a77d92b49f6816364da27e773a6e3edb69ff"
+        },
+        {
+          "package": "vasync-retry",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/vasync-retry-1.3.3.tgz",
+          "archiveSha256": "363fffdfc2844c8bc17f2148fd8dcb6958f3590a644114a81e0096198926f26f"
+        },
+        {
+          "package": "vretry-request",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/vretry-request-9.1.0.tgz",
+          "archiveSha256": "0e34ec860a4f837b016697180fd4c383fcffffd27ab39ff85ecb1ee963044f00"
+        },
+        {
+          "package": "vteeny-request",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/vteeny-request-11.1.1.tgz",
+          "archiveSha256": "17c6682c83633cbb3d4320b8ca8e23dc21f9456bfbfdaf2b3d1c5732da19a159"
+        },
+        {
+          "package": "vretry",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/vretry-0.13.1.tgz",
+          "archiveSha256": "6ddc28f277366609eef12273801e7039a53a0e4a6426ad9c67b8490514146144"
+        },
+        {
+          "package": "vnode-fetch",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/vnode-fetch-2.7.0.tgz",
+          "archiveSha256": "59024bf2d3dc8b84493a0d9c0d329659c7b65ead5958c0f06517f32c8c0bc6e7"
+        },
+        {
+          "package": "vextend",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/vextend-3.0.2.tgz",
+          "archiveSha256": "a8e7e9f3aad81c4d8f3c4215824269c50c8c8843e84abd1930b5b80fb1bd4f33"
+        },
+        {
+          "package": "vagent-base",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/vagent-base-9.0.0.tgz",
+          "archiveSha256": "87dac55790d6631ece24ff429b98ba4f666d72b1538fbe3360c70cbf543bfcb6"
+        },
+        {
+          "package": "vhttp-proxy-agent",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/vhttp-proxy-agent-9.1.0.tgz",
+          "archiveSha256": "f232772648d018c410fb8fd5d1e36d91370a67c1e4bf572062e96d4fe7dd9cb8"
+        },
+        {
+          "package": "vhttps-proxy-agent",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/vhttps-proxy-agent-7.0.6.tgz",
+          "archiveSha256": "d0829f98fe4eafcea0e5347791e2e19f2e1af2c127f8aaf65e152043ce85dbdf"
+        },
+        {
+          "package": "vgoogle-logging-utils",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/vgoogle-logging-utils-2.1.1.tgz",
+          "archiveSha256": "9ae3675a23b876e21cd89a63ce1a5d4b0c3d0c16510d37e114632c42e36a7608"
+        },
+        {
+          "package": "vjson-bigint",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/vjson-bigint-1.0.0.tgz",
+          "archiveSha256": "98666fa1d0c821c57a7e72fc8f0c68a72a1d95f98886cdc98f1b490aada041a8"
+        },
+        {
+          "package": "vstream-events",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/vstream-events-1.0.5.tgz",
+          "archiveSha256": "fc46f2075a1d120092fa8b5ab79638251275e7eb8f2e272b23ce2d6fc7f2ee02"
+        },
+        {
+          "package": "viconv-lite",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/viconv-lite-0.7.3.tgz",
+          "archiveSha256": "4b360d7b40eaf0b0d9a7dc849ccc8d515e6a257cc6dda41351b5d7e7feffb161"
+        },
+        {
+          "package": "vdebug",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/vdebug-4.4.3.tgz",
+          "archiveSha256": "a5220c8a0989cd6de727c658fea5d267b6573da51a2b582ca9b911d1cf8eaba6"
+        },
+        {
+          "package": "vms",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/vms-2.1.3.tgz",
+          "archiveSha256": "42667ae270872a17edfc4f41bca807406146c59696095cb93d8753721f653a32"
+        }
+      ]
+    }
+  ]
+}
