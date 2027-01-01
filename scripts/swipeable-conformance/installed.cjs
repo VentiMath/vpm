@@ -14,6 +14,9 @@ module.exports = function installed(dir, manager, run, installOnly = false) {
   );
   const entry = path.join(cwd, "node_modules/vreact-swipeable"),
     env = { VPM_SWIPEABLE_ENTRY: entry, VPM_REACT_ROOT: cwd };
+  // The upstream suite loads generated CommonJS fixtures and snapshots, even
+  // in install-only mode. Build them from this consumer before the first run.
+  run("bun", [path.join(__dirname, "build.cjs")], root, env);
   fs.writeFileSync(
     path.join(cwd, "consumer.mjs"),
     `import assert from 'node:assert/strict';import React from 'react';import {renderToStaticMarkup} from 'react-dom/server';import {createRequire} from 'node:module';import{useSwipeable,LEFT,RIGHT,UP,DOWN}from'vreact-swipeable';assert.equal(useSwipeable,createRequire(import.meta.url)('vreact-swipeable').useSwipeable);function View(){return React.createElement('div',useSwipeable({trackMouse:true}));}assert.equal(renderToStaticMarkup(React.createElement(View)),'<div></div>');assert.deepEqual([LEFT,RIGHT,UP,DOWN],['Left','Right','Up','Down']);`,
@@ -60,8 +63,6 @@ module.exports = function installed(dir, manager, run, installOnly = false) {
     );
   }
   if (!installOnly) {
-    run("bun", [path.join(__dirname, "build.cjs")], root);
-    run("bun", [path.join(__dirname, "build.cjs")], root, env);
     console.log(
       react,
       run(
