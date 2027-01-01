@@ -112,3 +112,33 @@ test('on Google Cloud a slow metadata server gets a long deadline, as upstream w
  try{assert.equal((await gcp.instance('service-accounts/default/token')).access_token,'t');}
  finally{gcp.setGCPResidency(null);}
 });
+
+test('deadline settles even a transport that never acknowledges cancellation', {timeout:1500}, async () => {
+  let signal;
+  transport.request = opts => {signal = opts.signal; return new Promise(() => {});};
+  await assert.rejects(gcp.project({timeout:25}), e => e.code === 'ETIMEDOUT');
+  assert(signal.aborted);
+});
+
+test('bulk failure aborts active siblings and preserves the original status', async () => {
+  const pending = [];
+  transport.request = async ({url,signal}) => {
+    if (url.endsWith('/bad')) throw {response:{status:403}};
+    pending.push(signal);
+    return new Promise(() => {});
+  };
+  await assert.rejects(gcp.bulk(['ok','bad','waiting'].map(name => ({metadataKey:'project/'+name}))),
+    e => e.status === 403);
+  assert.equal(pending.length,2);
+  assert(pending.every(signal => signal.aborted));
+});
+
+test('host overrides reject empty search and fragment delimiters before transport', async () => {
+  let calls = 0;
+  transport.request = async () => {calls++; return response();};
+  for (const suffix of ['?', '#']) {
+    process.env.GCE_METADATA_HOST = 'http://localhost/' + suffix;
+    await assert.rejects(gcp.project('project-id'), TypeError);
+  }
+  assert.equal(calls,0);
+});

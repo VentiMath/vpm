@@ -2,7 +2,15 @@
 const assert=require('node:assert/strict'),http=require('node:http'),path=require('node:path'),{createRequire}=require('node:module');
 const metadata=require('../..'),transport=require('../../../vgaxios');
 async function check(version) {
- const from=createRequire(path.resolve(__dirname,'../../../..','scripts/google-http-conformance/node_modules/google-auth'+version+'/package.json'));
+ let from=createRequire(path.resolve(__dirname,'../../../..','scripts/google-http-conformance/node_modules/google-auth'+version+'/package.json'));
+ if (process.argv[3] === 'admin') {
+   const base = path.resolve(__dirname, '../../../../scripts/firebase-admin-conformance/node_modules');
+   const api = createRequire(path.join(base, '@google-cloud/firestore-api/package.json'));
+   const caller = version === 10 ? createRequire(api.resolve('google-gax')) :
+     createRequire(path.join(base, '@google-cloud/storage/package.json'));
+   from = createRequire(caller.resolve('google-auth-library/package.json'));
+   assert.equal(from('./package.json').version, version === 10 ? '10.5.0' : '11.3.2');
+ }
  // Alias only this installed caller's dependencies before loading its classes.
  for(const [name,value]of Object.entries({'gcp-metadata':metadata,gaxios:transport})) {const entry=from.resolve(name);require(entry);require.cache[entry].exports=value;}
  const {Compute,GoogleAuth,gcpMetadata}=from('./build/src/index.js');assert.equal(gcpMetadata,metadata);

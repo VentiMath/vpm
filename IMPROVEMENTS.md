@@ -3045,6 +3045,11 @@ shared-process reports are superseded; their historical results remain in Git.
 
 ## vgcp-metadata
 
+Bulk failure cancels in-flight siblings. The overall deadline can reject even
+when an adapter ignores cancellation. [Tests](packages/vgcp-metadata/test/metadata.test.cjs)
+cover both cases. [Isolated benchmarks](packages/vgcp-metadata/bench/isolated/README.md)
+separate HTTP from exact-number decoding and cached detection.
+
 Cloud metadata retrieval now uses `vgaxios`, `vgoogle-logging-utils` and
 `vjson-bigint`, completing its runtime dependency tree with VPM packages.
 Requests have a finite total deadline, response-byte limits, direct routing and

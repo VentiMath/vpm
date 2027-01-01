@@ -1,6 +1,6 @@
 {
   "license": "Apache-2.0",
-  "checkedOn": "2026-10-29",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "gcp-metadata",
     "version": "9.2.3",
@@ -32,5 +32,10 @@
     "integrity": "sha512-a4tiq7E0/5fTjxPAaH4jpjkSv/uCaU2p5KC6HVGrvl0cDjA8iBZv4vv1gyzlmK0ZUKqwpOyQMKzZQe3lTit77A==",
     "commit": "63805cd00cddb8efc21a129c8044808207b0b342",
     "sourceArchiveSha256": "f35f9fe1f6869de3210582c3aa2dd6f9ce1319342f5a5699fc43e2dc1859ce8c"
-  }
+  },
+  "implementation": {
+    "kind": "independent",
+    "scope": "Google Auth project, universe, token and identity lookups with bounded requests, endpoint selection and residency detection."
+  },
+  "runtimeCodeSource": "VPM-authored runtime. API names, shared error conventions and compatible diagnostics follow the Google client contract. Original Google LLC notices and Apache-2.0 license retained."
 }

@@ -108,20 +108,28 @@ dependency is introduced by this upgrade.
 
 ## Verification
 
-Twenty-seven focused tests cover failure races, cancellation, bounds, real local
+Thirty focused tests cover failure races, cancellation, bounds, real local
 HTTP, privacy, cache invalidation, modern headers, nested errors and bulk scheduling.
 All 77 upstream 9.2.3 tests run from hash-checked sources on Node and Bun, with
 explicit adaptations for finite deadlines and private diagnostics. Upstream control
 runs use the same fixture corrections and retain original behavioral assertions.
 
-Google Auth 10.6.1 and 11.3.2 Compute access/ID tokens, project lookup, custom
+Google Auth 10.5.0, 10.6.1 and 11.3.2 Compute access/ID tokens, project lookup, custom
 universe lookup, 404 universe fallback and 403/404 token errors are exercised over
 local HTTP through the VPM metadata and native-fetch stack. The older Google Auth
 9.15.1 integration remains covered. These checks do not establish compatibility
 with every Google Auth API or validate a live cloud deployment. Installed archives
 and self-contained public declarations are also checked.
 
-See [benchmark evidence](bench/results/README.md), [provenance](PROVENANCE.json),
+The first failed bulk lookup cancels pending siblings and stops the queue.
+The deadline rejects even if a custom transport ignores the abort signal.
+
+[Current measurements](bench/isolated/README.md) separate loopback HTTP from
+in-memory replies. Node cached checks still spend about 0.7 µs more per call
+checking environment changes. The Node HTTP result varies with process order.
+These are local comparisons, without cloud service latency.
+
+See [earlier measurements](bench/results/README.md), [provenance](PROVENANCE.json),
 and [central improvements](../../IMPROVEMENTS.md).
 
 Google's [metadata query documentation](https://cloud.google.com/compute/docs/metadata/querying-metadata)

@@ -2701,6 +2701,8 @@ jobs:
       - run: node scripts/firebase-admin-conformance/storage-upload.cjs --upstream
       - run: node scripts/google-http-conformance/logging.cjs
       - run: node scripts/firebase-admin-conformance/metadata-client.cjs
+      - run: node packages/vgcp-metadata/test/fixtures/current-consumer.cjs 10 admin
+      - run: node packages/vgcp-metadata/test/fixtures/current-consumer.cjs 11 admin
       - run: node scripts/firebase-admin-conformance/metadata-client.cjs --upstream
       - run: node scripts/google-http-conformance/json.cjs
       - run: node scripts/google-http-conformance/metadata.cjs
@@ -4789,6 +4791,8 @@ jobs:
       - run: bun scripts/firebase-admin-conformance/storage-upload.cjs --upstream
       - run: bun scripts/google-http-conformance/logging.cjs
       - run: bun scripts/firebase-admin-conformance/metadata-client.cjs
+      - run: bun packages/vgcp-metadata/test/fixtures/current-consumer.cjs 10 admin
+      - run: bun packages/vgcp-metadata/test/fixtures/current-consumer.cjs 11 admin
       - run: bun scripts/firebase-admin-conformance/metadata-client.cjs --upstream
       - run: bun scripts/google-http-conformance/json.cjs
       - run: bun scripts/google-http-conformance/metadata.cjs

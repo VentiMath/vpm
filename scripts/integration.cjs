@@ -65,7 +65,7 @@ const targets = {
   'stream-events': { pkg: 'vstream-events', versions: /^1\.0\.5$/ },
   'retry-request': { pkg: 'vretry-request', versions: /^9\.1\.0$/ },
   'google-auth-library': { pkg: 'vgoogle-auth-library', versions: /^11\.3\.2$/ },
-  'gcp-metadata': { pkg: 'vgcp-metadata', versions: /^(?:6\.1\.1|8\.1\.2|9\.2\.3)$/ },
+  'gcp-metadata': { pkg: 'vgcp-metadata', versions: /^(?:6\.1\.1|8\.1\.2|8\.1\.4|9\.2\.3)$/ },
   'json-bigint': { pkg: 'vjson-bigint', versions: /^1\.0\.0$/ },
   'google-logging-utils': { pkg: 'vgoogle-logging-utils', versions: /^(?:0\.0\.2|2\.1\.1)$/ },
   gtoken: { pkg: 'vgtoken', versions: /^(?:7\.1\.0|8\.0\.0)$/ },
