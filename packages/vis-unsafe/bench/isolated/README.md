@@ -23,37 +23,37 @@ application throughput or latency guarantees.
 
 ## Node 24.22.1
 
-Recorded 2027-01-01T13:09:01.819Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T19:33:51.827Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](node-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| XML numeric references | 1995 | 567 | -71.6% | -71.6% | -71.6% | 3.7% | lower time in every pair, beyond control spread |
-| HTML/XML plain entity | 381 | 103 | -72.9% | -73% | -72.9% | 5.8% | lower time in every pair, beyond control spread |
-| HTML/XML script entity | 44 | 56 | 28.8% | 31.9% | 25.3% | 3.3% | higher time in every pair, beyond control spread |
-| HTML/XML XML comment | 393 | 110 | -71.7% | -71.7% | -71.3% | 5.9% | lower time in every pair, beyond control spread |
-| HTML/XML long plain text | 18318 | 5726 | -68.5% | -68.5% | -68.6% | 5.4% | lower time in every pair, beyond control spread |
-| HTML/XML first reason | 88 | 140 | 59.4% | 60.3% | 57% | 1.6% | higher time in every pair, beyond control spread |
-| HTML/XML all matches | 526 | 665 | 28.7% | 28.7% | 25.1% | 6.6% | higher time in every pair, beyond control spread |
-| custom nonstateful regex | 18 | 26 | 47.6% | 49.9% | 42% | 4.8% | higher time in every pair, beyond control spread |
+| XML numeric references | 2106 | 757 | -64.3% | -64.3% | -65% | 1.8% | lower time in every pair, beyond control spread |
+| HTML/XML plain entity | 400 | 134 | -67% | -66.4% | -67.1% | 2.5% | lower time in every pair, beyond control spread |
+| HTML/XML script entity | 44 | 57 | 28.5% | 28.5% | 28.7% | 4.9% | higher time in every pair, beyond control spread |
+| HTML/XML XML comment | 404 | 157 | -61.2% | -61.2% | -61.2% | 5.4% | lower time in every pair, beyond control spread |
+| HTML/XML long plain text | 19241 | 20778 | 7.9% | 7.3% | 8.2% | 3.6% | higher time in every pair, beyond control spread |
+| HTML/XML first reason | 91 | 144 | 58.7% | 59.1% | 55.7% | 2.5% | higher time in every pair, beyond control spread |
+| HTML/XML all matches | 547 | 732 | 33.8% | 33.8% | 34.4% | 1.2% | higher time in every pair, beyond control spread |
+| custom nonstateful regex | 18 | 27 | 47.1% | 51.3% | 42.3% | 5% | higher time in every pair, beyond control spread |
 
 ## Bun 1.5.0
 
-Recorded 2027-01-01T13:09:34.646Z on Apple M1 Pro, darwin/arm64.
+Recorded 2027-01-01T19:34:24.391Z on Apple M1 Pro, darwin/arm64.
 
 [Raw samples, processes, controls and source hashes](bun-isolated.json).
 
 | Case | Upstream ns | VPM ns | Change | Upstream first | VPM first | Largest control | Evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| XML numeric references | 1542 | 636 | -59.2% | -59.8% | -58.9% | 0.9% | lower time in every pair, beyond control spread |
-| HTML/XML plain entity | 374 | 132 | -64.6% | -64.6% | -66.1% | 0.6% | lower time in every pair, beyond control spread |
-| HTML/XML script entity | 33 | 34 | -0.6% | -0.6% | -1% | 2.9% | unestablished at this precision |
-| HTML/XML XML comment | 403 | 109 | -73.2% | -73.2% | -73.4% | 1.3% | lower time in every pair, beyond control spread |
-| HTML/XML long plain text | 24133 | 21931 | -10.9% | -9.2% | -10.9% | 2.1% | lower time in every pair, beyond control spread |
-| HTML/XML first reason | 34 | 105 | 207.7% | 207.7% | 204.5% | 1.5% | higher time in every pair, beyond control spread |
-| HTML/XML all matches | 496 | 623 | 26.1% | 27.4% | 25.3% | 11.2% | higher time in every pair, beyond control spread |
-| custom nonstateful regex | 26 | 17 | -36.9% | -35.8% | -37.5% | 0.3% | lower time in every pair, beyond control spread |
+| XML numeric references | 1624 | 713 | -56% | -55.6% | -56% | 1.1% | lower time in every pair, beyond control spread |
+| HTML/XML plain entity | 365 | 136 | -62.6% | -62% | -63.2% | 1% | lower time in every pair, beyond control spread |
+| HTML/XML script entity | 33 | 32 | -4.1% | -4.3% | -4.1% | 1.9% | lower time in every pair, beyond control spread |
+| HTML/XML XML comment | 404 | 123 | -69.7% | -70.1% | -69.7% | 0.1% | lower time in every pair, beyond control spread |
+| HTML/XML long plain text | 24970 | 24228 | -3% | -2.9% | -3.1% | 1.5% | lower time in every pair, beyond control spread |
+| HTML/XML first reason | 34 | 103 | 204.4% | 200.5% | 206.5% | 4.6% | higher time in every pair, beyond control spread |
+| HTML/XML all matches | 494 | 628 | 26.7% | 24.9% | 27.2% | 5.1% | higher time in every pair, beyond control spread |
+| custom nonstateful regex | 27 | 17 | -37% | -37% | -37% | 3.1% | lower time in every pair, beyond control spread |
 
 ## Reproduce
 
