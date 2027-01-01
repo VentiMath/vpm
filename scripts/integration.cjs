@@ -63,7 +63,7 @@ const targets = {
   'teeny-request': { pkg: 'vteeny-request', versions: /^11\.1\.1$/ },
   'http-proxy-agent': { pkg: 'vhttp-proxy-agent', versions: /^(?:7\.0\.2|9\.1\.0)$/ },
   'stream-events': { pkg: 'vstream-events', versions: /^1\.0\.5$/ },
-  'retry-request': { pkg: 'vretry-request', versions: /^9\.1\.0$/ },
+  'retry-request': { pkg: 'vretry-request', versions: /^(?:8\.0\.4|9\.1\.0)$/ },
   'google-auth-library': { pkg: 'vgoogle-auth-library', versions: /^11\.3\.2$/ },
   'gcp-metadata': { pkg: 'vgcp-metadata', versions: /^(?:6\.1\.1|8\.1\.2|8\.1\.4|9\.2\.3)$/ },
   'json-bigint': { pkg: 'vjson-bigint', versions: /^1\.0\.0$/ },

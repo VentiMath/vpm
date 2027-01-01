@@ -87,7 +87,7 @@ an epoch-millisecond start time; expired budgets return zero.
 
 All 30 pinned upstream tests run on Node 24 and Bun, alongside upstream controls.
 The [conformance fixture](../../scripts/retry-request-conformance/README.md)
-documents its one server-cleanup portability adaptation. Thirty focused tests
+documents its one server-cleanup portability adaptation. Thirty-four focused tests
 cover cancellation, deadlines, stale events, retry counts, backpressure, byte and
 object streams, configuration and error paths. Separate deterministic timer
 checks cover large delays and clock changes. Current Cloud Storage 8.4.0
@@ -112,3 +112,14 @@ node packages/vretry-request/bench/summarize.cjs --verify-current
 
 [Provenance](PROVENANCE.json) records the immutable upstream source and published
 package integrity. Original MIT attribution is retained in [LICENSE](LICENSE).
+
+## Application checks
+
+The [nested Firestore client](../../scripts/firebase-admin-conformance/firestore-stream.cjs)
+also exercises the 8.0.4 call shape from google-gax 5.0.8. A simulated
+unavailable stream retries once and delivers both records in order.
+
+Storage callback cases distinguish a completed response from a terminal HTTP denial. The stream checks separately exercise recovery after a rejected download.
+
+[Isolated Node and Bun measurements](bench/isolated/README.md) include controls,
+process order and source hashes. These cases use local inputs.

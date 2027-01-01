@@ -2982,6 +2982,8 @@ exceptions, descriptors and redecoration behavior.
 
 ## vretry-request
 
+Storage callback cases distinguish a completed response from a terminal HTTP denial. The stream checks separately exercise recovery after a rejected download. See the [vretry-request measurements](packages/vretry-request/bench/isolated/README.md).
+
 Targets retry-request 9.1.0. Direct option snapshots eliminate its `extend`
 dependency while ignoring inherited fields, retaining undefined defaults and
 validating numeric bounds. Callbacks settle once, and abort cancels both active

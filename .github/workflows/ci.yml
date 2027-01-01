@@ -2697,6 +2697,8 @@ jobs:
       - run: node scripts/google-http-conformance/gaxios.cjs
       - run: node scripts/google-http-conformance/gtoken.cjs
       - run: node scripts/firebase-admin-conformance/gtoken.cjs
+      - run: node scripts/firebase-admin-conformance/firestore-stream.cjs
+      - run: node scripts/firebase-admin-conformance/firestore-stream.cjs --upstream
       - run: node scripts/firebase-admin-conformance/storage-prefix.cjs
       - run: node scripts/firebase-admin-conformance/storage-prefix.cjs --upstream
       - run: node scripts/firebase-admin-conformance/storage-upload.cjs
@@ -4789,6 +4791,8 @@ jobs:
       - run: bun scripts/google-http-conformance/gaxios.cjs
       - run: bun scripts/google-http-conformance/gtoken.cjs
       - run: bun scripts/firebase-admin-conformance/gtoken.cjs
+      - run: bun scripts/firebase-admin-conformance/firestore-stream.cjs
+      - run: bun scripts/firebase-admin-conformance/firestore-stream.cjs --upstream
       - run: bun scripts/firebase-admin-conformance/storage-prefix.cjs
       - run: bun scripts/firebase-admin-conformance/storage-prefix.cjs --upstream
       - run: bun scripts/firebase-admin-conformance/storage-upload.cjs

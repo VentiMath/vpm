@@ -215,3 +215,18 @@ test('transport throws after a retry callback cannot leave a scheduled attempt',
   assert.throws(() => retry(null, {...opts, request(o, cb) { calls++; cb(new Error('network')); throw error; }}, () => {}), e => e === error);
   await wait(10); assert.equal(calls, 1);
 });
+
+test('a lost connection and a busy Storage response retry before terminal denial', async () => {
+  let calls = 0;
+  const body = Buffer.from('permission denied');
+  const [error,response,received] = await run({retries:2,noResponseRetries:1,request(_opts,reply) {
+    calls++;
+    if (calls === 1) return reply(Object.assign(new Error('lost connection'),{code:'ECONNRESET'}));
+    if (calls === 2) return reply(null,{statusCode:503},Buffer.from('busy'));
+    reply(null,{statusCode:403},body);
+  }});
+  assert.equal(calls,3);
+  assert.equal(error,null);
+  assert.equal(response.statusCode,403);
+  assert.equal(received,body);
+});

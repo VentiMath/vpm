@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-29",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "retry-request",
     "version": "9.1.0",
@@ -21,5 +21,10 @@
     "Snapshot supported own option fields directly, eliminating extend; supply structural declarations without @types/request.",
     "Defer discarded transport teardown until its current response event finishes, avoiding teeny-request pipeline races.",
     "Add explicit responseAfterEnd for gRPC transports that emit terminal status after readable end; preserve default HTTP early-end detection and abort cleanup."
-  ]
+  ],
+  "implementation": {
+    "kind": "independent",
+    "scope": "Cloud Storage callback and streaming retries under transient HTTP and no-response errors."
+  },
+  "runtimeCodeSource": "VPM implementation. The upstream package is an external comparison fixture. See the source and license records for test provenance."
 }
