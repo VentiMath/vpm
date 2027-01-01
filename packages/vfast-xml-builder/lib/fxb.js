@@ -48,9 +48,30 @@ function snapshot(input) {
   return Object.freeze(result);
 }
 
-const escapes = {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&apos;'};
+
 const scalar = value => Object.is(value,-0) ? '-0' : String(value);
-const escapeChar = key => escapes[key];
+// Search once for the first replacement. After that, emit whole spans
+// between delimiters without allocating a callback invocation per character.
+function escaped(text) {
+  const first = text.search(/[&<>"']/);
+  if (first < 0) return text;
+  let result = '', from = 0;
+  for (let i = first; i < text.length; i++) {
+    let entity;
+    switch (text.charCodeAt(i)) {
+      case 38: entity = '&amp;'; break;
+      case 60: entity = '&lt;'; break;
+      case 62: entity = '&gt;'; break;
+      case 34: entity = '&quot;'; break;
+      case 39: entity = '&apos;'; break;
+      default: continue;
+    }
+    if (i > from) result += text.slice(from, i);
+    result += entity;
+    from = i + 1;
+  }
+  return from === text.length ? result : result + text.slice(from);
+}
 const structured = v => v !== null && typeof v === 'object' && !(v instanceof Date);
 
 // A writer owns all state for one build. Both projections feed the same
@@ -69,7 +90,7 @@ class Writer {
   encode(value) {
     let text = scalar(value);
     if (!this.o.processEntities) return text;
-    if (!this.o.entities) return /[&<>"']/.test(text) ? text.replace(/[&<>"']/g, escapeChar) : text;
+    if (!this.o.entities) return escaped(text);
     for (const {regex,val} of this.o.entities) text = text.replace(new RegExp(regex), val);
     return text;
   }

@@ -96,7 +96,7 @@ reach the JavaScript stack limit on sufficiently deep acyclic input.
 [Retained tests](../../scripts/xml-builder-conformance) execute all 136 upstream
 cases: 135 pass unchanged, and the originally disabled newline-mismatch case is
 executed and recorded on both implementations. Seventeen paired discriminators
-demonstrate specific fixes. Seventeen focused tests include cycle/reuse checks,
+demonstrate specific fixes. Eighteen focused tests include cycle/reuse checks,
 depth boundaries, 4,000 independent escaping comparisons and parser round trips.
 
 Actual fast-xml-parser **5.11.2** source re-exports the replacement in nine caller
@@ -106,5 +106,4 @@ completion bodies. Browser bundle and isolated package-install checks cover the
 published exports. These checks do not migrate application dependencies.
 
 [Benchmarks](bench/isolated/README.md) retain raw samples, source hashes, controls
-and regressions. [PROVENANCE.json](PROVENANCE.json) identifies the adapted sources;
-the upstream MIT notice and modification attribution are retained in [LICENSE](LICENSE).
+and regressions. [PROVENANCE.json](PROVENANCE.json) records the independent implementation and its comparison targets. See [LICENSE](LICENSE) for the original MIT notices.
