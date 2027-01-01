@@ -99,7 +99,7 @@ try {
       );
       a.deepEqual(fs.readFileSync(lock), snapshot);
       // Exercise the application peer on the frozen install. No workspace aliases.
-      if (!current && manager === "bun") {
+      if (manager === "bun") {
         process.stdout.write(
           run("node", [path.resolve(__dirname, "vite.cjs")], app),
         );

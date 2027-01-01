@@ -71,3 +71,16 @@ page with synthetic learners and the real engine. Across six states
 second learner), line paths, strokes, series labels, tick text and heights
 matched the working control. Unmount removed the chart canvases.
 These are local checks. They make no claim about a deployed site.
+
+The frozen Bun check now exercises both engine versions. To check another
+installed consumer, run `VPM_CHART_INSTALL=/absolute/path node vite.cjs`
+here. Vite reads an in-memory entry from the consumer root and resolves
+bare imports against the installed dependencies. The reference must match
+the candidate's React, React DOM and engine versions.
+
+The wrapper restored the final 320-pixel height with both engines. Keep
+the application on 4.5.0 for the wrapper switch. A separate trial changing
+only the engine to 8.10.1 removed six dependencies and added apex-commons,
+but exposed six application type errors. Four dashboard tooltip callbacks
+need updated signatures. Two more errors concern a nullable value and a
+string-or-number argument in a chart formatter.
