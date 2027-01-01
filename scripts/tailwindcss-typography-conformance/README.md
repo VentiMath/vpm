@@ -67,7 +67,8 @@ A second clean install replaced only the development dependency and its
 `@plugin` directive. The root Bun lockfile went from 740 to 736 entries.
 The upstream plugin, cssesc, lodash.castarray, lodash.merge and
 postcss-selector-parser dropped out. Type checking, the production build,
-393 focused tests and 11 source checks passed. This candidate is unpublished.
+393 focused tests and 11 source checks passed. The [combined release](../../docs/INSTALLATION.md#tailwind-build-and-typography)
+also verifies both adapters with the plugin installed.
 
 ## Performance
 

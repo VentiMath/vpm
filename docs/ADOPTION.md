@@ -23,7 +23,23 @@ entries. Type checking, a production build, 393 focused tests in 50 files
 and 11 source checks passed. Chrome reproduced the control responses for
 seven account requests and five note requests with each worker setup and
 the Fetch fallback. These checks used synthetic data and local requests.
-The three pins still need an application change.
+VentiMath main adopted all three pins and dropped the old type package
+in `ab2d7a74`.
+
+## Tailwind build trial
+
+On `ab2d7a74`, an isolated install of the [published Tailwind packages](INSTALLATION.md#tailwind-build-and-typography)
+passed the frozen install, typecheck, 12 source checks and production build.
+All 975 build files matched the upstream adapters with the same typography
+plugin and native aspect ratio. The root lockfile shrank from 739 entries
+to 729. Removing the old `@jridgewell/gen-mapping` and `@jridgewell/trace-mapping`
+overrides left all 729 package records unchanged. These changes await adoption.
+
+The earlier trial on `8b101891` restored the scratch pad's 16:9 ratio at
+three widths and two pixel densities. The same 598 focused tests passed
+on main and with the new pins. Both runs had one failure in a handwriting
+test whose media query mock lacked event listeners. Adding listener support
+to the mock fixed that test in both configurations.
 
 ## December 31 site helper trial
 

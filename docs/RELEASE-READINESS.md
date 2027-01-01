@@ -1,10 +1,15 @@
 # Release readiness
 
 As of December 31, 2026 the workspace has **556 package folders**. GitHub has
-**58 release families** with 107 published revisions and archives for **225 distinct
-package folders**. The other 331 folders have no published archive. Each family
+**59 release families** with 108 published revisions and archives for **231 distinct
+package folders**. The other 325 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
+
+[Tailwind build and typography](INSTALLATION.md#tailwind-build-and-typography)
+ships the Vite and Node adapters, typography, `vmagic-string`, `vremapping`
+and `vsource-map-js`. Four mapping helpers reuse the Babel release pins.
+The [site trial](ADOPTION.md#tailwind-build-trial) passed on Vite 8.4.6.
 
 [Charts, HTTP and swipe gestures](INSTALLATION.md#charts-http-and-swipe-gestures)
 are available independently. The [chart wrapper](../packages/vreact-apexcharts)
@@ -283,9 +288,9 @@ entries blurred those boundaries.
 | `vtiptap-extension-highlight` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Color selection, switching, removal, paste and HTML updates. Requires multicolor mode for the editor palette. |
 | `vtiptap-extension-subscript` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Simple editor subscript toolbar, shortcut and HTML round trips. The host supplies Tiptap core and its editor dependencies. |
 | `vtiptap-extension-superscript` | [Published 3.35.3](INSTALLATION.md#tiptap-extensions). [Editor checks](../scripts/tiptap-marks-conformance) | Simple editor superscript toolbar, shortcut and HTML round trips. The host supplies Tiptap core and its editor dependencies. |
-| `vtailwindcss-node` | Unpublished. [Build checks](../scripts/tailwind-build-conformance) | CSS layer imports, JS plugins, incremental builds and optimized maps. Requires Tailwind and Lightning CSS. Nested relative asset rebasing and TS plugin loading remain out of scope. |
-| `vtailwindcss-vite` | Unpublished. [Build checks](../scripts/tailwind-build-conformance) | Vite 8 app styles, production optimization and development updates. The Tailwind compiler, Lightning CSS and Oxide scanner remain external engines. |
-| `vmagic-string` | Unpublished. [Tailwind checks](../scripts/build-edits-conformance#tailwind-css-edits) | Literal media-query rewrites and source maps for the Tailwind optimizer. Other build tools can require a broader editing API. |
+| `vtailwindcss-node` | [Published with the Tailwind adapters](INSTALLATION.md#tailwind-build-and-typography). [Build checks](../scripts/tailwind-build-conformance) | CSS layer imports, JS plugins, incremental builds and optimized maps. Requires Tailwind and Lightning CSS. Nested relative asset rebasing and TS plugin loading remain out of scope. |
+| `vtailwindcss-vite` | [Published with the Tailwind adapters](INSTALLATION.md#tailwind-build-and-typography). [Build checks](../scripts/tailwind-build-conformance) | Vite 8 app styles, production optimization and development updates. The Tailwind compiler, Lightning CSS and Oxide scanner remain external engines. |
+| `vmagic-string` | [Published with the Tailwind adapters](INSTALLATION.md#tailwind-build-and-typography). [Tailwind checks](../scripts/build-edits-conformance#tailwind-css-edits) | Literal media-query rewrites and source maps for the Tailwind optimizer. Other build tools can require a broader editing API. |
 | `vestree-walker` | Unpublished. [Traversal checks](../scripts/build-edits-conformance#estree-traversal) | Rollup scope analysis. Vite loads the module through the SVG filter but makes no traversal calls in that path. No direct adoption needed for the filter. |
 | `vestree-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vestree-types) | BaseNode through @rollup/pluginutils 5.3.0 and vite-plugin-svgr 5.2.0. |
 | `vwebxr-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vwebxr-types) | Three.js 0.184.1 renderer, controller and session types in the immersive frontend. |
@@ -391,7 +396,7 @@ entries blurred those boundaries.
 | `vansi-styles` | [Published with vwrap-ansi](INSTALLATION.md#terminal-layout). [Testing Library's diagnostic formatter](../scripts/testing-library-conformance) uses this helper in frontend tests. The current and pinned palettes pass the packed comparison. | Verify the published archive with pretty-format 27.5.1. The site also installs older and newer copies for other tools. A blanket override is unverified. |
 | `vdom-accessibility-api` | [Published with the React adapter](INSTALLATION.md#react-component-and-hook-tests). [Verified](../scripts/dom-accessibility-api-conformance) role queries, names and descriptions in jsdom and Chrome for the frontend test path. | Check both Testing Library DOM and Jest DOM in a frozen site install before adopting. No direct production import is needed. |
 | `vdequal` | Unpublished. Verified through [Testing Library DOM and aria-query](../scripts/dequal-conformance) on the frontend test path. | Scope any adoption to `aria-query` 5.3.0. Both 5.3.2 and `varia-query` already omit the dependency. No direct site import is needed. |
-| `vtailwindcss-typography` | Staged. [Verified](../scripts/tailwindcss-typography-conformance#release-candidate) regular and compact prose, dark inversion and excluded widgets with the site stylesheet. | The isolated production build passed with four fewer lock entries. Publish the plugin and switch the CSS directive. No parser override is needed. |
+| `vtailwindcss-typography` | [Published with the Tailwind adapters](INSTALLATION.md#tailwind-build-and-typography). [Verified](../scripts/tailwindcss-typography-conformance#release-candidate) prose, dark inversion and excluded widgets. | Switch the CSS directive. The plugin generates selectors without a parser override. |
 | `vpostcss-selector-parser` | Unpublished. The [Typography checks](../scripts/postcss-selector-parser-conformance) cover the Help Center and documentation stylesheet. | VPM Typography emits its own selectors. Check other tooling separately before replacing its parser. |
 | `vutil-deprecate` | Unpublished. [Verified](../scripts/util-deprecate-conformance) legacy selector warnings and browser behavior. | The VPM selector parser eliminates this dependency. Check remaining stream callers separately. |
 | `vlucide-react` | [Published 1.94.0 r2](INSTALLATION.md#line-icons-and-the-astryx-neutral-theme) for 79 direct names and all 30 neutral theme slots. | Switch direct imports and map the theme's bare import in Vite. |

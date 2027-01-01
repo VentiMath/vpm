@@ -1,5 +1,35 @@
 # Installing VPM packages
 
+## Tailwind build and typography
+
+Merge these entries into the site's development dependencies. The [release](https://github.com/VentiMath/vpm/releases/tag/vtailwindcss-vite-4.3.5)
+pins `vtailwindcss-node` and its mapping helpers through `vtailwindcss-vite`.
+Keep the four engine versions below. No new overrides are required.
+
+```json
+{
+  "devDependencies": {
+    "vtailwindcss-vite": "https://github.com/VentiMath/vpm/releases/download/vtailwindcss-vite-4.3.5/vtailwindcss-vite-4.3.5.tgz",
+    "vtailwindcss-typography": "https://github.com/VentiMath/vpm/releases/download/vtailwindcss-vite-4.3.5/vtailwindcss-typography-0.5.20.tgz",
+    "tailwindcss": "4.3.5",
+    "lightningcss": "1.33.0",
+    "@tailwindcss/oxide": "4.3.5",
+    "vite": "8.4.6"
+  }
+}
+```
+
+1. Change the default import from `@tailwindcss/vite` to `vtailwindcss-vite`.
+   Keep the plugin call and the site's local plugins.
+2. Change the typography directive to `@plugin "vtailwindcss-typography";`.
+   Remove the old Vite and typography packages.
+3. In VentiMath, remove the `@tailwindcss/aspect-ratio` directive and package.
+   The legacy plugin disables native `aspect-video`, which sizes the scratch pad.
+   Check for legacy `aspect-w-*` and `aspect-h-*` utilities before doing this elsewhere.
+
+See the [public archive checks](../scripts/release-verification/2026-12-31-tailwind.json)
+and [site comparison](ADOPTION.md#tailwind-build-trial).
+
 ## Mock accounts and contest version IDs
 
 Use these direct dependencies without overrides. Each can be installed separately.
