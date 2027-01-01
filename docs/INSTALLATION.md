@@ -1,5 +1,22 @@
 # Installing VPM packages
 
+## Storage and Functions helpers
+
+The [vread-package-up 11.0.0 release](https://github.com/VentiMath/vpm/releases/tag/vread-package-up-11.0.0)
+ships seven packages. Merge the five overrides from its
+[consumer manifest](https://github.com/VentiMath/vpm/releases/download/vread-package-up-11.0.0/consumer-package.json)
+into the Functions manifest and refresh its lockfile. The URLs for
+`vyocto-queue` and `vanynum` are already pinned by their callers.
+
+Functions Framework uses `vminimist` and `vread-package-up`. The latter requires
+`normalize: false` and returns raw metadata. Check for callers that expect
+normalization before applying this override elsewhere. Storage uses
+`vp-limit` and `vhtml-entities`. The ESM XML parser imports `vstrnum`. The
+CommonJS parser embeds its converter.
+
+See the [consumer tests](../scripts/functions-helpers-conformance) and
+[verification record](../scripts/release-verification/2027-01-01-functions-helpers.json).
+
 ## Google HTTP
 
 The [vgaxios 8.3.2 release](https://github.com/VentiMath/vpm/releases/tag/vgaxios-8.3.2)

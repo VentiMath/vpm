@@ -7,6 +7,16 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## Storage and Functions trial
+
+VentiMath Functions at `132ebcdd` passed a frozen Bun install, typecheck,
+build and all 210 test files in an isolated checkout with the published
+[seven helpers](INSTALLATION.md#storage-and-functions-helpers) and
+[Google HTTP](INSTALLATION.md#google-http) overrides. Together they reduced
+the Functions lockfile from 326 to 307 entries. A production-style npm install
+also passed CLI, module loading, XML, Storage and HTTP checks with synthetic data.
+This trial records readiness. Application adoption is tracked separately.
+
 ## Google HTTP trial
 
 An isolated copy of VentiMath Functions at `0c4d9b66` used the six
