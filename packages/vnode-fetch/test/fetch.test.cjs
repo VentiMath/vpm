@@ -33,3 +33,46 @@ test('successful bodies preserve a reusable HTTP connection',async t=>{let conne
 test('upload errors reject and close the request without waiting for a response',async t=>{const base=await server(t,q=>q.resume());const body=new Readable({read(){this.destroy(Error('upload failed'));}});await assert.rejects(deadline(fetch(base,{method:'POST',body})),e=>e.type==='system');const dead=new PassThrough();dead.destroy();await assert.rejects(deadline(fetch(base,{method:'POST',body:dead})),e=>e.type==='system');});
 test('abort is observable immediately before a body starts being consumed',async t=>{const base=await server(t,(q,s)=>s.write('x'));const controller=new AbortController();const r=await fetch(base,{signal:controller.signal});controller.abort();await assert.rejects(r.text(),e=>e.name==='AbortError');});
 test('native absolute URL conversion preserves public URLs and agent fields',()=>{for(const url of ['http://example.test/a%20b?q=a%26b#frag','http://user:p%40ss@example.test:8123/x','http://[::1]:8123/path','https://münich.example/雪','http://example.test:80/'])assert.equal(new fetch.Request(url).url,new upstream.Request(url).url);});
+
+test('a compressed Storage response is limited on decoded bytes and the agent is reusable', async t => {
+  const agent = new http.Agent({keepAlive:true, maxSockets:1});
+  t.after(() => agent.destroy());
+  const base = await server(t, (req,res) => {
+    res.setHeader('Content-Encoding','gzip');
+    res.end(zlib.gzipSync(Buffer.alloc(65536, 7)));
+  });
+  const response = await fetch(base, {agent, size:1024});
+  await assert.rejects(response.buffer(), {type:'max-size'});
+  const next = await deadline(fetch(base, {agent, size:65536}));
+  assert.deepEqual(await next.buffer(), Buffer.alloc(65536,7));
+});
+
+test('redirected POST drops the body, a 307 never replays an upload stream', async t => {
+  const seen = [];
+  const base = await server(t, (req,res) => {
+    seen.push(req.method + ' ' + req.url);
+    req.resume();
+    if (req.url !== '/sink') res.writeHead(Number(req.url.slice(1)), {location:'/sink'});
+    res.end('ok');
+  });
+  const init = () => ({method:'POST', body:Readable.from(['x'])});
+  await assert.rejects(fetch(base+'/307',init()), {type:'unsupported-redirect'});
+  const result = await fetch(base+'/303',init());
+  assert.equal(await result.text(),'ok');
+  assert.deepEqual(seen,['POST /307','POST /303','GET /sink']);
+});
+
+test('redirect hop cannot restore credentials when returning to the original origin', async t => {
+  const first = await server(t, (q,s) => {
+    if (q.url === '/end') return s.end(JSON.stringify(q.headers));
+    s.writeHead(302, {location:second});
+    s.end();
+  });
+  const second = await server(t, (q,s) => {
+    s.writeHead(307,{location:first+'/end'});
+    s.end();
+  });
+  const headers = {authorization:'Bearer original',cookie:'cookie=1','proxy-authorization':'Basic secret'};
+  const result = await (await fetch(first, {headers})).json();
+  for (const key of Object.keys(headers)) assert.equal(result[key],undefined);
+});

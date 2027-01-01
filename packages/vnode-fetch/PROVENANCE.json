@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-29",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "node-fetch",
     "version": "2.7.0",
@@ -9,7 +9,6 @@
     "registryGitHead": "9b9d45881e5ca68757077726b3c0ecf8fdca1f29",
     "sourceArchiveSha256": "d25cd7556c8c8606156444fbcc183218080b7168a0d7a822940392e00bbeb0f6"
   },
-  "source": "Adapted from the published 2.7.0 lib/index.js bundle. The v2.7.0 release tag and registry gitHead identify the archived upstream tests; its internal package version remains 2.6.7.",
   "dependencies": {
     "whatwg-url": "Removed: native node:url on supported runtimes",
     "encoding": "Legacy optional textConverted uses viconv-lite lazily"
@@ -32,5 +31,16 @@
     "comparisonTransport": "node-fetch@3.3.2",
     "fixture": "scripts/google-http-conformance/current-fetch.cjs",
     "scope": "12 HTTP caller scenarios per client, compared with upstream and native Fetch; not complete Fetch 3 API parity. Package aliases remain version-scoped."
+  },
+  "implementation": {
+    "kind": "independent",
+    "scope": "Fetch 2 transport for Node agents, Google HTTP clients, Storage stream readers and request uploads."
+  },
+  "runtimeCodeSource": "VPM implementation built on node:http, node:https, streams, native URL and Blob, and zlib. The upstream archive supplies comparison tests only. Earlier revisions adapted a published bundle. Original MIT notice retained.",
+  "verification": {
+    "fixture": "scripts/google-http-conformance/fetch.cjs",
+    "focusedTests": 26,
+    "upstreamCases": 214,
+    "pending": 2
   }
 }

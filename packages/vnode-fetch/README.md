@@ -1,6 +1,6 @@
 # vnode-fetch
 
-The `node-fetch` 2.7.0 server API with native URL handling, checked limits and
+An independent implementation of the `node-fetch` 2.7.0 server API with native URL handling, checked limits and
 reliable stream cleanup. Supports Node.js 24+ and Bun, CommonJS and native ESM,
 with self-contained TypeScript declarations. Its one runtime dependency is
 `viconv-lite`, loaded only by the legacy `textConverted()` method.
@@ -73,23 +73,16 @@ deferred until a consumer requires them. Existing Fetch 2 compatibility remains.
 
 ## Verification and performance
 
-23 focused tests and 214 upstream tests pass on Node and Bun. Two upstream
+26 focused tests and 214 upstream tests pass on Node and Bun. Two upstream
 conditional tests remain pending; fixture adaptations and unchanged-upstream
 comparisons are described in the
 [compatibility fixture](../../scripts/google-http-conformance/README.md).
 The consumer integration gate exercises `teeny-request`, Google HTTP requests,
 retries and proxy transport through the VPM replacement.
 
-[Benchmark reports](bench/results) contain three fresh processes and an
-identical-upstream control for each runtime, with retained outputs and paired
-rounds. Run `node packages/vnode-fetch/bench/compare.cjs` (or `bun`) and
-`node packages/vnode-fetch/bench/summarize.cjs --verify-current`.
-Against node-fetch 2.7.0, the refreshed Bun HTTP JSON, gzip and streamed POST
-paired medians take 14%, 7% and 9% less time. Node HTTP changes range from about
-1% less to 1% more time and do not establish a speed improvement against the
-process/control variation. Safe 32-chunk collection costs 4.53 → 7.64 µs on Node
-and 4.69 → 7.59 µs on Bun. The [complete report](bench/results/README.md)
-retains process ranges and controls. These results do not measure native Fetch,
-Fetch 3, or application throughput.
+[Benchmarks](bench/isolated/README.md) compare construction, JSON, chunk
+collection and loopback HTTP calls against node-fetch 2.7.0 on Node and Bun.
+The earlier [same-process measurements](bench/results) cover the retired
+adapted bundle. They cannot describe the current runtime.
 
 See [provenance](PROVENANCE.json) and [license](LICENSE).
