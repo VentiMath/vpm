@@ -1,128 +1,140 @@
 'use strict';
-// Derived from @grpc/proto-loader 0.8.1. Copyright gRPC authors, Apache-2.0.
-const Protobuf = require('vprotobufjs');
-const descriptor = require('vprotobufjs/ext/descriptor');
-const camelCase = require('vlodash.camelcase');
-const {loadRoot, loadRootSync, addCommonProtos} = require('./util');
-exports.Long = require('vlong');
-exports.isAnyExtension = function isAnyExtension(obj) {
-  return obj !== null && (typeof obj === 'object' || typeof obj === 'function') &&
-    '@type' in obj && typeof obj['@type'] === 'string';
-};
-exports.IdempotencyLevel = {
-  IDEMPOTENCY_UNKNOWN: 'IDEMPOTENCY_UNKNOWN',
-  NO_SIDE_EFFECTS: 'NO_SIDE_EFFECTS',
-  IDEMPOTENT: 'IDEMPOTENT',
-};
-const descriptorOptions = {longs: String, enums: String, bytes: String, defaults: true, oneofs: true, json: true};
+const {Root, Type, Enum, Namespace, Service} = require('vprotobufjs');
+const {FileDescriptorSet, FileDescriptorProto} = require('vprotobufjs/ext/descriptor');
+const {fileRoot} = require('./util');
+const alias = require('vlodash.camelcase');
 
-// Keep ordinary object dictionaries, including their enumerable own keys, but
-// never invoke Object.prototype's legacy setter for a schema-supplied name.
-function put(object, key, value) {
-  if (key === '__proto__') Object.defineProperty(object, key, {value, enumerable: true, writable: true, configurable: true});
-  else object[key] = value;
+exports.Long = require('vlong');
+exports.IdempotencyLevel = Object.fromEntries(
+  ['IDEMPOTENCY_UNKNOWN', 'NO_SIDE_EFFECTS', 'IDEMPOTENT'].map(key => [key, key])
+);
+exports.isAnyExtension = value => value != null && Object(value) === value &&
+  typeof value['@type'] === 'string';
+
+const descriptorView = {
+  defaults: true, json: true, oneofs: true, bytes: String, enums: String, longs: String,
+};
+
+function describe(value) {
+  return value.$type.toObject(value, descriptorView);
 }
-function methodOptions(options) {
-  const result = {deprecated: false, idempotency_level: 'IDEMPOTENCY_UNKNOWN', uninterpreted_option: []};
-  for (const item of options || []) {
-    for (const key of Object.keys(item)) {
-      if (key === 'uninterpreted_option') result.uninterpreted_option.push(item[key]);
-      else put(result, key, item[key]);
+
+function attributes(method) {
+  const extra = [];
+  const fields = new Map([
+    ['deprecated', false], ['idempotency_level', 'IDEMPOTENCY_UNKNOWN'],
+    ['uninterpreted_option', extra],
+  ]);
+  for (const group of method.parsedOptions ?? []) {
+    for (const [key, value] of Object.entries(group)) {
+      if (key === 'uninterpreted_option') extra.push(value);
+      else fields.set(key, value);
     }
   }
-  return result;
+  return Object.fromEntries(fields);
 }
-function createPackageDefinition(root, options) {
-  root.resolveAll();
-  const files = root.toDescriptor('proto3').file;
-  const buffers = files.map(file => {
-    const bytes = descriptor.FileDescriptorProto.encode(file).finish();
-    return Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes);
-  });
-  // Root descriptor export already visits every message. Reuse those private
-  // descriptors instead of rebuilding them for every RPC request and response.
-  const descriptors = new Map();
-  function indexTypes(types, prefix) {
-    for (const type of types || []) {
-      const name = prefix + '.' + type.name;
-      descriptors.set(name, type);
-      indexTypes(type.nestedType, name);
+
+// One schema load owns its encoded files and compiled codecs. Each public
+// use of a type gets a fresh, editable description of the message.
+class Definitions {
+  constructor(root, conversion) {
+    this.conversion = conversion;
+    this.factories = new Map();
+    this.messages = new Map();
+    this.files = [];
+    root.resolveAll();
+    for (const file of root.toDescriptor('proto3').file) {
+      this.index(file.package || '', file.messageType);
+      const bytes = FileDescriptorProto.encode(file).finish();
+      this.files.push(Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes));
     }
   }
-  for (const file of files) indexTypes(file.messageType, file.package ? '.' + file.package : '');
-  const codecs = new Map();
-  function messageDefinition(type) {
-    let codec = codecs.get(type);
-    if (!codec) {
-      codec = {
-        serialize(arg) {
-          if (Array.isArray(arg)) throw new Error(`Failed to serialize message: expected object with ${type.name} structure, got array instead`);
-          return type.encode(type.fromObject(arg)).finish();
-        },
-        deserialize(bytes) { return type.toObject(type.decode(bytes), options); },
-      };
-      codecs.set(type, codec);
+
+  index(parent, children) {
+    for (const message of children ?? []) {
+      const key = parent + '.' + message.name;
+      this.messages.set(key, message);
+      if (message.nestedType?.length) this.index(key, message.nestedType);
     }
-    const reflected = descriptors.get(type.fullName) || type.toDescriptor('proto3');
-    return {
+  }
+
+  makeFactory(message) {
+    const reflection = this.messages.get(message.fullName) ?? message.toDescriptor('proto3');
+    const conversion = this.conversion;
+    const fileDescriptorProtos = this.files;
+    function serialize(input) {
+      if (Array.isArray(input)) {
+        throw new TypeError('Failed to serialize message: expected object with ' +
+          message.name + ' structure, got array instead');
+      }
+      const encoded = message.encode(message.fromObject(input)).finish();
+      return Buffer.isBuffer(encoded) ? encoded : Buffer.from(encoded);
+    }
+    function deserialize(data) {
+      return message.toObject(message.decode(data), conversion);
+    }
+    return () => ({
       format: 'Protocol Buffer 3 DescriptorProto',
-      // Each public definition gets its own mutable descriptor object, as
-      // upstream does. No cache survives this one load operation.
-      type: reflected.$type.toObject(reflected, descriptorOptions),
-      fileDescriptorProtos: buffers,
-      serialize: codec.serialize,
-      deserialize: codec.deserialize,
-    };
+      type: describe(reflection), fileDescriptorProtos, serialize, deserialize,
+    });
   }
-  function serviceDefinition(service, name) {
-    const result = {};
-    for (const method of service.methodsArray) {
-      const request = messageDefinition(method.resolvedRequestType);
-      const response = messageDefinition(method.resolvedResponseType);
-      put(result, method.name, {
-        path: '/' + name + '/' + method.name,
-        requestStream: !!method.requestStream,
-        responseStream: !!method.responseStream,
-        requestSerialize: request.serialize,
-        requestDeserialize: request.deserialize,
-        responseSerialize: response.serialize,
-        responseDeserialize: response.deserialize,
-        originalName: camelCase(method.name),
-        requestType: request,
-        responseType: response,
-        options: methodOptions(method.parsedOptions),
-      });
+
+  message(type) {
+    let factory = this.factories.get(type);
+    if (!factory) {
+      factory = this.makeFactory(type);
+      this.factories.set(type, factory);
     }
-    return result;
+    return factory();
   }
-  const result = {};
-  function visit(object, prefix) {
-    const name = prefix ? prefix + '.' + object.name : object.name;
-    if (object instanceof Protobuf.Type) put(result, name, messageDefinition(object));
-    else if (object instanceof Protobuf.Service) put(result, name, serviceDefinition(object, name));
-    else if (object instanceof Protobuf.Enum) {
-      const reflected = object.toDescriptor('proto3');
-      put(result, name, {format: 'Protocol Buffer 3 EnumDescriptorProto', type: reflected.$type.toObject(reflected, descriptorOptions), fileDescriptorProtos: buffers});
-    } else if (object instanceof Protobuf.Namespace) {
-      for (const child of object.nestedArray) visit(child, name);
+
+  service(service) {
+    const prefix = '/' + qualified(service) + '/';
+    return Object.fromEntries(service.methodsArray.map(rpc => {
+      const requestType = this.message(rpc.resolvedRequestType);
+      const responseType = this.message(rpc.resolvedResponseType);
+      return [rpc.name, {
+        path: prefix + rpc.name,
+        originalName: alias(rpc.name),
+        requestType, responseType,
+        requestSerialize: requestType.serialize, requestDeserialize: requestType.deserialize,
+        responseSerialize: responseType.serialize, responseDeserialize: responseType.deserialize,
+        requestStream: Boolean(rpc.requestStream), responseStream: Boolean(rpc.responseStream),
+        options: attributes(rpc),
+      }];
+    }));
+  }
+
+  // Nested messages belong to their enclosing descriptor, not the package index.
+  *entries(namespace) {
+    for (const member of namespace.nestedArray) {
+      if (member instanceof Type) yield [qualified(member), this.message(member)];
+      else if (member instanceof Enum) yield [qualified(member), {
+        format: 'Protocol Buffer 3 EnumDescriptorProto',
+        type: describe(member.toDescriptor('proto3')), fileDescriptorProtos: this.files,
+      }];
+      else if (member instanceof Service) yield [qualified(member), this.service(member)];
+      else if (member instanceof Namespace) yield* this.entries(member);
     }
   }
-  visit(root, '');
-  return result;
 }
-exports.load = async function load(filename, options) {
-  return createPackageDefinition(await loadRoot(filename, options), options);
-};
-exports.loadSync = function loadSync(filename, options) {
-  return createPackageDefinition(loadRootSync(filename, options), options);
-};
-exports.fromJSON = function fromJSON(json, options) {
-  return createPackageDefinition(Protobuf.Root.fromJSON(json), options || {});
-};
-exports.loadFileDescriptorSetFromBuffer = function loadFileDescriptorSetFromBuffer(bytes, options) {
-  return createPackageDefinition(Protobuf.Root.fromDescriptor(descriptor.FileDescriptorSet.decode(bytes)), options || {});
-};
-exports.loadFileDescriptorSetFromObject = function loadFileDescriptorSetFromObject(object, options) {
-  return createPackageDefinition(Protobuf.Root.fromDescriptor(descriptor.FileDescriptorSet.fromObject(object)), options || {});
-};
-addCommonProtos();
+
+function qualified(member) {
+  return member.fullName.slice(1);
+}
+
+function bind(root, options = {}) {
+  return Object.fromEntries(new Definitions(root, options).entries(root));
+}
+
+exports.load = async (paths, options = {}) => bind(await fileRoot(options).load(paths, options), options);
+exports.loadSync = (paths, options = {}) => bind(fileRoot(options).loadSync(paths, options), options);
+exports.fromJSON = (schema, options) => bind(Root.fromJSON(schema), options);
+
+function importSet(set, options) {
+  return bind(Root.fromDescriptor(set), options);
+}
+exports.loadFileDescriptorSetFromObject = (object, options) =>
+  importSet(FileDescriptorSet.fromObject(object), options);
+exports.loadFileDescriptorSetFromBuffer = (input, options) =>
+  importSet(FileDescriptorSet.decode(input), options);

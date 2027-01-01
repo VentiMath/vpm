@@ -81,3 +81,25 @@ test('invalid includeDirs throws synchronously or rejects asynchronously',async(
  assert.throws(()=>loader.loadSync('x.proto',{includeDirs:'x'}),/includeDirs option must be an array/);
  await assert.rejects(loader.load('x.proto',{includeDirs:'x'}),/includeDirs option must be an array/);
 });
+
+test('RPC endpoints with identical local names use their qualified schemas', () => {
+  const scoped = type => ({nested: {
+    Row: {fields: {value: {type, id: 1}}},
+    Exchange: {methods: {Read: {requestType:'Row', responseType:'Row'}}}
+  }});
+  const packages = loader.fromJSON({nested: {a: scoped('string'), b: scoped('int64')}}, options);
+  const a = packages['a.Exchange'].Read, b = packages['b.Exchange'].Read;
+  assert.equal(a.requestType.type.field[0].type, 'TYPE_STRING');
+  assert.equal(b.requestType.type.field[0].type, 'TYPE_INT64');
+  assert.deepEqual(a.requestDeserialize(a.requestSerialize({value:'alpha'})), {value:'alpha'});
+  assert.deepEqual(b.responseDeserialize(b.responseSerialize({value:input.id})), {value:input.id});
+});
+
+test('one schema can be loaded concurrently with distinct GAX conversion options', () => {
+  const strings = loader.fromJSON(schema, options)['example.Catalog'].GetDocument;
+  const native = loader.fromJSON(schema)['example.Catalog'].GetDocument;
+  const wire = native.requestSerialize(input);
+  assert.equal(strings.requestDeserialize(wire).id, input.id);
+  assert.ok(loader.Long.isLong(native.requestDeserialize(wire).id));
+  assert.equal(strings.requestDeserialize(wire).state, 'READY');
+});

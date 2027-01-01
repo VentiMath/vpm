@@ -1,6 +1,6 @@
 # vgrpc-proto-loader
 
-The runtime loading API of **@grpc/proto-loader 0.8.1**, built on `vprotobufjs`,
+VPM implements the runtime API of **@grpc/proto-loader 0.8.1**, built on `vprotobufjs`,
 `vlong` and `vlodash.camelcase`. It turns `.proto` files, protobuf JSON schemas
 and descriptor sets into definitions consumed by gRPC and Google SDKs.
 Node 24 and Bun are supported, with CommonJS, native ESM named imports and
@@ -56,7 +56,7 @@ See [vprotobufjs](../vprotobufjs/README.md) for its compatibility limits.
 
 ## Verification
 
-- 18 focused tests cover runtime exports, file/JSON/descriptor loading, conversion
+- 20 focused tests cover runtime exports, file/JSON/descriptor loading, conversion
   options, int64 values, byte views, nested types, four RPC modes, descriptor
   mutation isolation and error paths.
 - All eight upstream runtime tests run on Node 24 and Bun without assertion
@@ -76,12 +76,12 @@ See [vprotobufjs](../vprotobufjs/README.md) for its compatibility limits.
   Buffer types are inferred when the consumer supplies Node declarations.
 
 The [fixture guide](../../scripts/grpc-loader-conformance/README.md) gives commands
-and exact scope. [Paired benchmarks](bench/results/README.md) show forced Firestore
-loading through gax taking **28% less time on Node 24 and 27% less on Bun**.
-Direct full-schema loading improves 33% and 30%; the original-loader/protobuf-8
-control still shows 19% and 20% gains. Node async-file loading and Bun serialization
-are inconclusive against control variation. These are loading/codec measurements,
-not cloud-request latency claims.
+and exact scope. The [isolated comparison](bench/isolated/README.md) measures a
+forced Firestore load in GAX at 8.22 ms on Node, versus 5.35 ms upstream.
+Node serialization and deserialization take 23% and 36% less time respectively.
+Bun's paired controls overlap these three measurements. The setup comparison
+rebuilds the schema on each iteration. It does not measure network latency.
+
 [Provenance](PROVENANCE.json) records the upstream version, source hashes and
 changes. The upstream Apache-2.0 [license](LICENSE) is retained. Tests, upstream
 fixtures and benchmark reports are excluded from published archives.
