@@ -105,3 +105,10 @@ These tests do not change application dependencies or constitute deployment.
 See the [benchmark report](bench/results/README.md),
 [conformance fixture](../../scripts/http-proxy-conformance/README.md), and
 [provenance](PROVENANCE.json). MIT; attribution is retained in [LICENSE](LICENSE).
+
+## Application checks
+
+The Storage forward-proxy fixture checks the complete object path and repeated query fields. Timings compare setup against http-proxy-agent 7.0.2 installed by the Functions caller. The API target remains 9.1.0.
+
+[Isolated Node and Bun measurements](bench/isolated/README.md) include controls,
+process order and source hashes. These cases use local inputs.

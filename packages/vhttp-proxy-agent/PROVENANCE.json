@@ -1,6 +1,6 @@
 {
   "license": "MIT",
-  "checkedOn": "2026-10-29",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "http-proxy-agent",
     "version": "9.1.0",
@@ -27,5 +27,10 @@
   ],
   "upstreamTestAdaptations": [
     "Set the HTTPS fixture URL protocol explicitly for async-listen on Bun; applied equally to upstream and VPM."
-  ]
+  ],
+  "implementation": {
+    "kind": "independent",
+    "scope": "HTTP forward proxy requests including exact escaped Storage object names and page tokens."
+  },
+  "runtimeCodeSource": "VPM implementation. The upstream package is an external comparison fixture. See the source and license records for test provenance."
 }

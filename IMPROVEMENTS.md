@@ -2910,6 +2910,8 @@ validation and snapshots. The report includes every sample and control.
 
 ## vhttp-proxy-agent
 
+The Storage forward-proxy fixture checks the complete object path and repeated query fields. Timings compare setup against http-proxy-agent 7.0.2 installed by the Functions caller. The API target remains 9.1.0. See the [vhttp-proxy-agent measurements](packages/vhttp-proxy-agent/bench/isolated/README.md).
+
 **Target:** http-proxy-agent 9.1.0, with explicit migration coverage for
 teeny-request 11.1.1 and Cloud Storage 8.4.0 paths still using 7.0.2. Two direct
 VPM dependencies replace three upstream dependencies; the optional native

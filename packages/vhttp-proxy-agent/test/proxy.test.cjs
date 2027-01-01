@@ -144,3 +144,11 @@ test('buffer replacement checks exact prefixes and pending-byte accounting', () 
   }
   assert.throws(() => buffered({_header: 'sent', _headerSent: true, outputData: []}), /already|after/);
 });
+
+test('forwarded Storage object names, duplicate query keys and opaque page tokens survive', async t => {
+  const p = await proxy(t, false, (req,res) => res.end(req.url));
+  const pool = agent(t, p.url, {keepAlive:true, maxSockets:1});
+  const url = 'http://storage.example.invalid/storage/v1/b/demo/o/folder%2Ffile%20name?fields=a&fields=b&pageToken=%2B%2F%3D';
+  const result = await request(url,{agent:pool});
+  assert.equal(result.body.toString(),url);
+});
