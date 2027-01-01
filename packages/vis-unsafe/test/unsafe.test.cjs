@@ -65,3 +65,17 @@ test('markup contexts opt in, all other builtins remain raw', async()=>{
     }
   }
 });
+
+test('2.0.4 distinguishes attribute boundaries from hyphenated and prefixed names',async()=>{
+ const ref=await import('../../../scripts/xml-helpers-conformance/node_modules/is-unsafe-latest/src/index.js');
+ for(const group of ['HTML','SVG']){
+  for(const attr of ['onload','oncustom','onactivate','onfocus','onclick']){
+   for(const prefix of ['','data-','x:','.', ' ', '\n', '/', '"', '<', 'é', '&#x20;', '&quot;', '&apos;', '&sol;', '&lt;', '&nbsp;', ...Array.from({length:128},(_,i)=>String.fromCharCode(i))]){
+    const value=prefix+attr+' =';
+    const match=ref.allUnsafe(value,ref[group]).map(item=>item.id);
+    assert.deepEqual(v.allUnsafe(value,v[group]).map(item=>item.id),match,value);
+    assert.equal(v.isUnsafe(value,v[group]),match.length>0,value);
+   }
+  }
+ }
+});

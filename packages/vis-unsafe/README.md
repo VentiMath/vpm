@@ -1,7 +1,7 @@
 # vis-unsafe
 
 Repeatable string checks against contextual pattern lists. The compatibility
-baseline is **is-unsafe 2.0.3**, checked January 1, 2027. Zero runtime dependencies;
+baseline is **is-unsafe 2.0.4**, checked January 1, 2027. Zero runtime dependencies;
 CommonJS and ESM, tested on Node 24 and Bun.
 
 ```js
@@ -13,6 +13,8 @@ whyUnsafe('<script>', HTML).id;             // 'html-script-open'
 
 ESM supports a default predicate and named exports:
 `import isUnsafe, { HTML, XML } from 'vis-unsafe'`.
+
+Handler rules distinguish event attributes from hyphenated or namespaced keys.
 
 ## API
 
