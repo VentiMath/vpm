@@ -90,3 +90,16 @@ node packages/vgoogle-logging-utils/bench/summarize.cjs --verify-current
 [Benchmark evidence](bench/results/README.md) includes raw samples and controls.
 Node.js 24+ and Bun; Apache-2.0. [Provenance](PROVENANCE.json) records the source
 commits, the older conformance archive, and the exact current upstream test source.
+
+## Application checks
+
+The Google metadata 9.2.3 client emits the expected request and response
+debug records into a test sink. The test uses a local endpoint and synthetic
+metadata. Applications need no logging configuration changes.
+
+[Isolated Node and Bun measurements](bench/isolated/README.md) include controls,
+process order and source hashes. These cases use local inputs.
+
+A disabled logger is a no-op. Bun can optimize that invocation away in a
+tight loop, so rounded zero timings give no useful throughput estimate.
+Use the structured-record case to compare actual formatting work.

@@ -2698,6 +2698,8 @@ jobs:
       - run: node scripts/google-http-conformance/gtoken.cjs
       - run: node scripts/firebase-admin-conformance/gtoken.cjs
       - run: node scripts/google-http-conformance/logging.cjs
+      - run: node scripts/firebase-admin-conformance/metadata-client.cjs
+      - run: node scripts/firebase-admin-conformance/metadata-client.cjs --upstream
       - run: node scripts/google-http-conformance/json.cjs
       - run: node scripts/google-http-conformance/metadata.cjs
       - run: node scripts/google-auth-conformance/run.cjs
@@ -4782,6 +4784,8 @@ jobs:
       - run: bun scripts/google-http-conformance/gtoken.cjs
       - run: bun scripts/firebase-admin-conformance/gtoken.cjs
       - run: bun scripts/google-http-conformance/logging.cjs
+      - run: bun scripts/firebase-admin-conformance/metadata-client.cjs
+      - run: bun scripts/firebase-admin-conformance/metadata-client.cjs --upstream
       - run: bun scripts/google-http-conformance/json.cjs
       - run: bun scripts/google-http-conformance/metadata.cjs
       - run: bun scripts/google-auth-conformance/run.cjs

@@ -111,7 +111,7 @@ try {
       assert.doesNotMatch(run('tar', ['-tzf', packed]), /\/(?:test|bench|node_modules)\//);
     }
     if (name === 'vgcp-metadata') {
-      assert.deepEqual(metadata.dependencies, {vgaxios:'0.1.0','vgoogle-logging-utils':'0.1.0','vjson-bigint':'0.1.0'});
+      assert.deepEqual(metadata.dependencies, {vgaxios:'0.1.0','vgoogle-logging-utils':require('../packages/vgoogle-logging-utils/package.json').version,'vjson-bigint':'0.1.0'});
       assert.doesNotMatch(run('tar', ['-tzf', packed]), /\/(?:test|bench|node_modules)\//);
     }
     if (name === 'vgtoken') {
@@ -189,7 +189,7 @@ try {
       assert.doesNotMatch(entries.join('\n'),/(?:test|bench|node_modules)\/|\.map$|v1beta1/);
     }
     if (name === 'vgoogle-cloud-firestore-api') {
-      assert.deepEqual(metadata.dependencies, {'vgoogle-gax':require('../packages/vgoogle-gax/package.json').version,'vgoogle-logging-utils':'0.1.0',vlong:require('../packages/vlong/package.json').version});
+      assert.deepEqual(metadata.dependencies, {'vgoogle-gax':require('../packages/vgoogle-gax/package.json').version,'vgoogle-logging-utils':require('../packages/vgoogle-logging-utils/package.json').version,vlong:require('../packages/vlong/package.json').version});
       const entries=run('tar',['-tzf',packed]).trim().split('\n').filter(f=>!f.endsWith('/')).map(f=>f.replace(/^package\//,''));
       const files=dir=>fs.readdirSync(path.join(root,'packages',name,dir),{recursive:true}).filter(f=>fs.statSync(path.join(root,'packages',name,dir,f)).isFile()).map(f=>dir+'/'+f);
       assert.deepEqual(entries.sort(),['LICENSE','README.md','PROVENANCE.json','package.json','index.js','index.mjs','index.d.ts',...files('lib'),...files('v1'),...files('protos')].sort());

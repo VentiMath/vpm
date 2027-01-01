@@ -3104,6 +3104,10 @@ microbenchmarks, not application speed claims. [Full evidence](packages/vjson-bi
 
 ## vgoogle-logging-utils
 
+The Google metadata 9.2.3 client emits the expected request and response
+debug records into a test sink. The test uses a local endpoint and synthetic
+metadata. Applications need no logging configuration changes. See the [vgoogle-logging-utils measurements](packages/vgoogle-logging-utils/bench/isolated/README.md).
+
 The dependency-free logging replacement emits standalone JSON from its default
 structured backend, honors custom backends' public interface, preserves logger
 identity and event sinks when switching backends, and returns the callable from
