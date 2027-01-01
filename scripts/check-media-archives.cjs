@@ -285,7 +285,7 @@ try {
       assert.deepEqual(entries.sort(),['LICENSE','README.md','PROVENANCE.json','index.js','index.mjs','index.d.ts','package.json',...(name === 'vis-unsafe' ? ['index.d.mts',...fs.readdirSync(path.join(root,'packages/vis-unsafe/contexts')).map(f=>'contexts/'+f)] : [])].sort());
     }
     if (name === 'vanynum' || name === 'vstrnum') {
-      assert.deepEqual(metadata.dependencies, name === 'vanynum' ? undefined : {vanynum:'0.1.0'});
+      assert.deepEqual(metadata.dependencies, name === 'vanynum' ? undefined : {vanynum:'1.0.1'});
       const entries=run('tar',['-tzf',packed]).trim().split('\n').filter(f=>!f.endsWith('/')).map(f=>f.replace(/^package\//,''));
       assert.deepEqual(entries.sort(),['LICENSE','README.md','PROVENANCE.json','index.js','index.d.ts','package.json',...(name === 'vanynum' ? ['lib/data.js'] : [])].sort());
     }

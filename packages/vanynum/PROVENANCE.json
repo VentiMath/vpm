@@ -1,6 +1,6 @@
 {
   "license": "MIT AND Unicode-3.0",
-  "checkedOn": "2026-10-30",
+  "checkedOn": "2027-01-01",
   "upstream": {
     "package": "anynum",
     "version": "1.0.1",
@@ -21,8 +21,8 @@
   "verification": {
     "fixture": "scripts/numbers-conformance",
     "upstreamCases": 32,
-    "focusedTests": 6,
-    "caller": "fast-xml-parser 5.11.2: 12 differential and 2 intentional-difference cases; Storage 8.4.0: two multipart uploads; 70 instrumented numeric conversions",
+    "focusedTests": 7,
+    "caller": "fast-xml-parser 5.11.2 and 5.12.0: 12 differential and 2 intentional-difference cases; Storage 8.4.0: two multipart uploads; 70 instrumented numeric conversions",
     "runtimes": [
       "Node.js 24",
       "Bun"
@@ -33,5 +33,10 @@
     "source": "https://www.unicode.org/Public/18.0.0/ucd/extracted/DerivedNumericType.txt",
     "license": "Unicode-3.0",
     "generation": "scripts/numbers-conformance/generate-data.cjs"
-  }
+  },
+  "implementation": {
+    "kind": "independent",
+    "scope": "Decimal normalization for XML number parsing, including supplementary Unicode digits."
+  },
+  "runtimeCodeSource": "Independent scanner over generated Unicode digit tables. The fixture records their source and ranges."
 }

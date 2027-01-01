@@ -6,7 +6,7 @@ function anynum(value) {
   if (typeof value !== 'string') return value;
   const first = value.search(nonAscii);
   if (first < 0) return value;
-  const result = [];
+  let result;
   let start = 0;
   for (let i = first; i < value.length; i++) {
     let cp = value.charCodeAt(i);
@@ -25,13 +25,14 @@ function anynum(value) {
       }
     }
     if (digit !== undefined) {
+      result ??= [];
       if (start < i) result.push(start + 1 === i ? value[start] : value.slice(start, i));
       result.push(digit);
       start = i + size;
     }
     i += size - 1;
   }
-  if (start === 0) return value;
+  if (!result) return value;
   if (start < value.length) result.push(value.slice(start));
   return result.join('');
 }

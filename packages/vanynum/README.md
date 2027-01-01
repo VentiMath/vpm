@@ -1,7 +1,7 @@
 # vanynum
 
 Normalize Unicode decimal digits and three numeric minus signs to ASCII.
-The compatibility baseline is **anynum 1.0.1**, checked October 30, 2026.
+The compatibility baseline is **anynum 1.0.1**, checked January 1, 2027.
 Zero runtime dependencies; Node 24 and Bun; browser-compatible JavaScript.
 
 ```js
@@ -38,17 +38,15 @@ The lookup byte comparison excludes module code and runtime object overhead.
 
 ## Evidence
 
-All 32 retained upstream cases and six focused tests pass on Node 24 and Bun.
+All 32 retained upstream cases and seven focused tests pass on Node 24 and Bun.
 The focused suite checks every decimal digit, every other Unicode code point,
 range boundaries, isolated surrogates and long mixed input. `vstrnum` exercises
-normalization through fast-xml-parser 5.11.2; current Storage callers retain their
+normalization through fast-xml-parser 5.11.2 and 5.12.0. Current Storage callers retain their
 default policy of leaving Unicode numeric conversion disabled.
 
-See [paired benchmarks](bench/results/README.md), including all raw runs and
+See [isolated benchmarks](bench/isolated/README.md), including all raw runs and
 identical-upstream controls, and the [conformance fixture](../../scripts/numbers-conformance).
-ASCII numbers take about 17% / 19% less time on Node / Bun. Dense mixed Unicode
-conversion is about 10% slower on Bun; the benchmark report retains that regression
-and the process variation. These measurements do not establish application-level gains.
+The current sample includes multipart keys, multilingual object names and mixed digits. The scanner allocates a replacement buffer only after finding a character to normalize.
 
 ## Provenance
 

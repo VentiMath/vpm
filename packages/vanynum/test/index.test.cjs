@@ -21,3 +21,8 @@ test('preserves unpaired surrogates and supplementary non-digits among converted
 });
 test('nonstrings pass through without coercion',()=>{for(const value of [null,undefined,NaN,1n,{},[],Symbol('x'),new String('१२')])assert.equal(anynum(value),value);assert.equal(anynum.anynum,anynum);});
 test('long mixed and ASCII-only text',()=>{assert.equal(anynum('text 1234 '.repeat(10000)),'text 1234 '.repeat(10000));assert.equal(anynum('१२3𝟜−hello '.repeat(10000)),'1234-hello '.repeat(10000));});
+test('only convert decimal runs in a supplementary-plane object path', () => {
+  const path = '課題/𝒜-𝟚/雪/年度-２０２７/part-١٢.xml';
+  assert.equal(anynum(path),'課題/𝒜-2/雪/年度-2027/part-12.xml');
+  assert.equal(anynum('課題/𝒜/雪/'.repeat(512)), '課題/𝒜/雪/'.repeat(512));
+});
