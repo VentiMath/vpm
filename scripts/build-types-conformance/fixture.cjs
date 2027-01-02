@@ -25,9 +25,12 @@ function run(command, args, cwd) {
   }
 }
 function fixture(pkg, action) {
-  const mail = pkg === "vmailparser-types";
-  const controlDir = mail ? path.join(__dirname,"mail") :
-    pkg === "vbun-types" ? path.join(__dirname, "bun") : __dirname;
+  const mail = pkg === "vmailparser-types" || pkg === "vsmtp-server-types";
+  const controlDir = mail
+    ? path.join(__dirname, "mail")
+    : pkg === "vbun-types"
+      ? path.join(__dirname, "bun")
+      : __dirname;
   const modules = path.join(controlDir, "node_modules");
   const base = path.join(root, "packages", pkg);
   const { upstream } = require(path.join(base, "PROVENANCE.json"));
@@ -189,6 +192,9 @@ function fixture(pkg, action) {
           line.includes("/node_modules/" + upstream.name + "/"),
       );
       assert.deepEqual(unwanted, [], "a second copy resolved");
+      if (mail && dir !== reference) {
+        assert(!listed.some(file => /\/@types\/(mailparser|smtp-server|nodemailer)\//.test(file)));
+      }
       function metric(name) {
         const s = listed.find((l) => l.startsWith(name + ":"));
         const value = parseFloat(s?.slice(name.length + 1));

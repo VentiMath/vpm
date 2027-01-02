@@ -427,6 +427,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 | [vestree-types](packages/vestree-types) | @types/estree 1.0.11 | Keep the extension point open for syntax tools and discriminate the supported binding patterns. Exercise real Rollup scope and name extraction on parser output. | [Caller checks](scripts/build-types-conformance#vestree-types), [measurements](packages/vestree-types/bench) |
 | [vwebxr-types](packages/vwebxr-types) | @types/webxr 0.5.24 | Keep browser XR declarations opt-in. Type the Three.js renderer and session boundary without adding a runtime dependency. | [Caller checks](scripts/build-types-conformance#vwebxr-types), [measurements](packages/vwebxr-types/bench) |
 | [vbun-types](packages/vbun-types) | bun-types 1.5.0 | Expose the test module without global server and runtime declarations. Check calls, results and replacement functions against the mocked signature. | [Caller checks](scripts/build-types-conformance#vbun-types), [measurements](packages/vbun-types/bench) |
+| [vsmtp-server-types](packages/vsmtp-server-types) | @types/smtp-server 3.5.13 | Type inbound SMTP handlers without loading the outbound Nodemailer declarations. Require a sender check before reading its address. | [Caller checks](scripts/build-types-conformance#vsmtp-server-types), [measurements](packages/vsmtp-server-types/bench) |
 | [vmailparser-types](packages/vmailparser-types) | @types/mailparser 3.9.0 | Narrow unknown header values before using them. Keep grouped addresses, optional body fields and attachment bytes distinct. | [Caller checks](scripts/build-types-conformance#vmailparser-types), [measurements](packages/vmailparser-types/bench) |
 | [vthree-types](packages/vthree-types) | @types/three 0.184.1 | Keep the existing Three.js runtime and example imports. Require a null check when merging geometries. Three.js r184 returns null for mixed indexed and non-indexed inputs. | [Caller checks](scripts/build-types-conformance#vthree-types), [measurements](packages/vthree-types/bench) |
 | [vjsdom](packages/vjsdom) | jsdom 31.3.0 and app 27.4.0 | Isolated windows expose CSS.escape and compute inherited scroll axes for dialogs and scroll regions. Covers controlled fields, accessibility queries and print previews. | [Caller checks](scripts/testing-library-conformance#test-windows), [measurements](packages/vjsdom/bench/results) |
@@ -784,7 +785,7 @@ version-scoped integration aliases remain limited to their tested baselines.
 CI runs the package tests on Node 24 and Bun, with runtime-specific skips
 recorded by the tests. All 404 Node runtime packages' public declarations compile
 without ambient Node, Undici or DOM types using the configured TypeScript 7
-compiler in NodeNext and bundler resolution modes. The catalog covers **557 packages**.
+compiler in NodeNext and bundler resolution modes. The catalog covers **558 packages**.
 Of these, 14 contain declarations only and 136 use browser types. Browser
 fixtures check declarations with DOM and, where needed, React types.
 

@@ -130,3 +130,21 @@ With the public Bun r2 pair, replacing the mailparser declarations reduced
 the SMTP lock from 207 records to 205. TypeScript 7.1.2 and all 129 tests
 passed in isolation with the original JavaScript runtime. The suite includes
 group replies, missing bodies, binary attachments and inline content IDs.
+
+## vsmtp-server-types
+
+Run `npm --prefix scripts/build-types-conformance/mail ci --ignore-scripts`,
+then `node scripts/build-types-conformance/check.cjs vsmtp-server-types` and
+`node scripts/build-types-conformance/measure.cjs vsmtp-server-types`.
+
+The [synthetic consumer](../../packages/vsmtp-server-types/test/consumer.mts) checks
+`smtp-server` 3.19.17 usage against `@types/smtp-server` 3.5.13 and the VPM declarations.
+The candidate sees only the Node type root. The original mail declarations
+are absent even during packed install checks. [Scope](../../packages/vsmtp-server-types/)
+and [compiler measurements](../../packages/vsmtp-server-types/bench/).
+
+Replacing both mail declaration packages left 204 records in the isolated
+SMTP lock. None of the three upstream mail type packages remained.
+The production parser and SMTP runtimes stayed at their original versions.
+TypeScript 7.1.2 and all 129 tests passed, including connection limits,
+recipient validation, oversized DATA and a stream error followed by end.

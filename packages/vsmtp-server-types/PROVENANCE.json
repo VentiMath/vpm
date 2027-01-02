@@ -1,0 +1,23 @@
+{
+  "upstream": {
+    "name": "@types/smtp-server",
+    "version": "3.5.13",
+    "integrity": "sha512-S3rGl2KbViH+98/CgHipPIWgtAFnjxLsppxIRbgJHNuZL7Y+py+7kZjT7xS+wOmCxYTn4O7IqLqkvekg99MDVQ==",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/smtp-server"
+  },
+  "checked": "2027-01-01",
+  "caller": {
+    "revision": "97290bb89a9879ca27ba8a21f61c14da75f025dc",
+    "version": "3.5.13",
+    "runtime": "smtp-server@3.19.17",
+    "scope": "Inbound connection, envelope, DATA, size and error handling."
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Inbound connection, envelope, DATA, size and error handling."
+  },
+  "source": "Original declarations based on application imports, runtime observations and synthetic tests. Registry declarations are isolated compiler controls.",
+  "changes": [
+    "Type inbound SMTP handlers without loading the outbound Nodemailer declarations. Require a sender check before reading its address."
+  ]
+}

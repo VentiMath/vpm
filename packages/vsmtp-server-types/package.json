@@ -1,0 +1,27 @@
+{
+  "name": "vsmtp-server-types",
+  "version": "3.5.13",
+  "description": "SMTP server types for inbound delivery and connection callbacks",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.d.ts",
+    "PROVENANCE.json"
+  ],
+  "license": "MIT",
+  "vpm": {
+    "kind": "types",
+    "upstream": "@types/smtp-server@3.5.13",
+    "typescript": ">=7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VentiMath/vpm.git",
+    "directory": "packages/vsmtp-server-types"
+  }
+}
