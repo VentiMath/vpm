@@ -312,7 +312,7 @@ try {
     if (name === 'vfunctions-framework') {
       assert.deepEqual(Object.keys(metadata.dependencies).sort(), ['vbody-parser', 'vexpress', 'vminimist', 'von-finished', 'vread-package-up']);
       assert.equal(metadata.license, 'Apache-2.0');
-      assert.deepEqual(metadata.bin, { 'vfunctions-framework': 'lib/main.js' });
+      assert.deepEqual(metadata.bin, { 'vfunctions-framework': 'lib/main.js', 'functions-framework': 'lib/main.js' });
       const entries = run('tar', ['-tzf', packed]).trim().split('\n').filter(file => !file.endsWith('/')).map(file => file.replace(/^package\//, ''));
       const lib = fs.readdirSync(path.join(root, 'packages/vfunctions-framework/lib'), { recursive: true }).filter(file => file.endsWith('.js')).map(file => 'lib/' + file);
       assert.deepEqual(entries.sort(), ['LICENSE', 'README.md', 'PROVENANCE.json', 'index.d.ts', 'index.js', 'testing.js', 'testing.d.ts', 'package.json', ...lib].sort());

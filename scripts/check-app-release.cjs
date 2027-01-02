@@ -13,7 +13,7 @@ const run=(bin,args,cwd,env={})=>execFileSync(bin,args,{cwd,env:{...process.env,
 async function main(){
  assert.deepEqual(manifest.packages.map(p=>p.name),config.names);
  const consumer=JSON.parse(fs.readFileSync(path.join(directory,'consumer-package.json')));
- const expected={dependencies:{...Object.fromEntries(config.direct.map(n=>[n,manifest.packages.find(p=>p.name===n).url])),...config.peers}};
+ const expected={dependencies:{...Object.fromEntries(config.direct.map(n=>[config.installAs?.[n] ?? n,manifest.packages.find(p=>p.name===n).url])),...config.peers}};
  if(config.overrides)expected.overrides=Object.fromEntries(Object.entries(config.overrides).map(([key,name])=>[key,manifest.packages.find(p=>p.name===name).url]));
 
  if(config.existingOverrides)Object.assign(expected.overrides,config.existingOverrides);
@@ -37,6 +37,10 @@ async function main(){
   if(family==='vpostcss'||family==='vjsonwebtoken'||family==='vgaxios'||family==='vread-package-up'||family==='vfast-xml-parser'||family==='vduplexify'||family==='vprotobufjs'||family==='vgrpc-proto-loader'||family==='vgrpc-js'||family==='vgoogle-gax'||family==='vgoogle-cloud-firestore'){
    const check=require(fixture+'/installed.cjs');
    (family==='vgrpc-js'||family==='vgoogle-cloud-firestore'?check.withClient:check)({dir,manager,manifest,consumer,local,published,run,installOnly});
+   continue;
+  }
+  if(family==='vfunctions-framework'){
+   require(fixture+'/installed.cjs')({dir,manager,manifest,consumer,local,published,run});
    continue;
   }
   if(family==='vfirebase-functions'){

@@ -49,8 +49,8 @@ and Bun installation of the complete dependency tree.
 CLI values take precedence. Signature types are `http`, `event` and `cloudevent`;
 a registered handler's signature takes precedence over the configured type.
 An empty ignored-routes value disables exclusions; a nonempty value is an
-Express 5 route expression. `--help` prints usage. The upstream executable names
-are replaced by `vfunctions-framework`.
+Express 5 route expression. `--help` prints usage. Both `vfunctions-framework` and
+`functions-framework` start the same CLI.
 
 ```js
 const { getFunction, getTestServer } = require('vfunctions-framework/testing')
@@ -137,7 +137,28 @@ packaging, CJS/ESM imports, HTTP serving and TypeScript 7 consumers.
 See [current repository verification](../../IMPROVEMENTS.md#current-verification)
 for aggregate counts.
 
+## Google buildpack integration
+
+[Google’s Node buildpack](https://github.com/GoogleCloudPlatform/buildpacks/blob/main/cmd/nodejs/functions_framework/lib/lib.go)
+looks for the literal dependency key `@google-cloud/functions-framework` and runs
+`node_modules/.bin/functions-framework`. Use that key for the VPM archive in
+a buildpack project. Its internal name remains `vfunctions-framework`. Use
+the install key for any imports and avoid installing a second host. The
+[install check](../../scripts/framework-conformance/installed.cjs) verifies
+both executable names resolve to the same file after fresh and frozen installs.
+
+A local Firebase SDK trial replaced the host and removed the six overrides
+used by its predecessor. The Functions lockfile went from 173 to 132 records.
+All 210 test files passed. Firebase CLI discovery matched all 73 endpoints
+and three parameters on both the Bun build and the production npm install.
+The buildpack command loaded the compiled webhook and rejected GET before
+any payment or database access. Hosted deployment remains a separate check.
+
 ## Measurements
+
+The [application benchmarks](bench/integration/README.md) also verify the
+original bytes of a formatted UTF-8 JSON webhook on each round trip.
+
 
 The [paired benchmarks](bench/README.md) cover complete local requests with
 connection reuse, including body parsing and the response. See the

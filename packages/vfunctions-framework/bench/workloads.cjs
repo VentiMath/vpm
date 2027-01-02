@@ -1,6 +1,9 @@
 'use strict';
 // Identical HTTP payloads and assertions across all framework variants.
+const rawBody = '{\n  "amount": 5000, "label": "π + fee"\n}\n';
 module.exports = [
+  { name: 'webhook-raw-json', body: rawBody, headers: { 'content-type': 'application/json; charset=utf-8' },
+    handler: (req, res) => res.send(req.rawBody.toString('utf8')), expected: rawBody },
   { name: 'http-get', handler: (req, res) => res.send('hello'), expected: 'hello' },
   { name: 'http-deep-path', path: '/users/alice/files/a/b/c?sort=name&limit=20', handler: (req, res) => res.send('hello'), expected: 'hello' },
   { name: 'http-json', headers: { 'content-type': 'application/json' }, body: '{"name":"alice","count":42}',

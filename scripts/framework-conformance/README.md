@@ -46,3 +46,13 @@ The locked Mocha, Sinon and Supertest dependencies are development-only. They
 stay outside the workspace and every installable VPM archive. Express used by
 the upstream loader tests comes from the pinned consumer fixture. Set `OUTPUT`
 to save the full Mocha JSON report.
+
+## Installed host
+
+Pack the `vfunctions-framework` family with `scripts/pack-app-release.cjs` and
+pass the resulting directory to `node scripts/check-app-release.cjs`. The
+install check runs the buildpack command and Bun against the installed
+archive with HTTP and structured CloudEvent fixtures. For a compiled
+Functions trial with the Firebase SDK pins and the Framework archive, run
+`node scripts/framework-conformance/launch.cjs <functions-directory> --app`.
+This exercises the actual export through a method rejection on loopback.

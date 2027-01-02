@@ -6,6 +6,7 @@ const materialPeers={'vmui-material':'https://github.com/VentiMath/vpm/releases/
 const tiptap=require('./tiptap-marks-conformance/release.cjs');
 const starter=require('./tiptap-marks-conformance/starter-release.cjs');
 const configs={
+ 'vfunctions-framework':require('./framework-conformance/release.cjs'),
  'vfirebase-functions':require('./firebase-functions-conformance/release.cjs'),
  'vgoogle-cloud-firestore':require('./google-firestore-sdk-conformance/client-release.cjs'),
  'vgoogle-gax':require('./google-firestore-sdk-conformance/release.cjs'),
@@ -89,7 +90,7 @@ function releaseConfig(family,tag) {
 function build({family,ref,tag,out}) {
  const config=releaseConfig(family,tag);assert.ok(config,'Unknown app release family');
  const manifest=require('./pack-vlx-release.cjs').build({ref,tag,out,packageName:config.packageName??family,tagPrefix:family,names:config.names,externalPins:config.externalPins});
- const consumer={dependencies:Object.fromEntries(config.direct.map(name=>[name,manifest.packages.find(p=>p.name===name).url]))};
+ const consumer={dependencies:Object.fromEntries(config.direct.map(name=>[config.installAs?.[name] ?? name,manifest.packages.find(p=>p.name===name).url]))};
  Object.assign(consumer.dependencies,config.peers);
  if(config.overrides)consumer.overrides=Object.fromEntries(Object.entries(config.overrides).map(([peer,name])=>[peer,manifest.packages.find(p=>p.name===name).url]));
  if(config.existingOverrides)Object.assign(consumer.overrides,config.existingOverrides);
