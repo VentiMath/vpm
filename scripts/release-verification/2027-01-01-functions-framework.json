@@ -1,0 +1,40 @@
+{
+  "checkedOn": "2027-01-01",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.5.0",
+    "TypeScript 7.1.2"
+  ],
+  "verification": [
+    "All five public assets matched the staged bytes, GitHub release digests and SHA256SUMS. Fresh and frozen npm and Bun installs passed with the buildpack dependency key and vstripe.",
+    "Verified installed HTTP and CloudEvent handlers, Framework launch on Node and Bun, Checkout and signed raw-body webhooks using synthetic services. The payment caller explicitly pins 2025-02-24.acacia.",
+    "The isolated Functions lock shrank from 173 to 113 records and from 165 to 109 distinct names. All 84 distinct packages in the production npm install resolved to public VPM URLs.",
+    "All 210 test files passed after copying the discovery helper into the build fixture. The unchanged baseline also lacked that fixture file. Firebase CLI discovery matched 73 endpoints, three parameters and all other manifest fields in both install layouts.",
+    "No real charges or cloud deployment."
+  ],
+  "dependencies": {
+    "@google-cloud/functions-framework": "https://github.com/VentiMath/vpm/releases/download/vfunctions-framework-5.0.5/vfunctions-framework-5.0.5.tgz",
+    "vstripe": "https://github.com/VentiMath/vpm/releases/download/vfunctions-framework-5.0.5/vstripe-23.1.0.tgz"
+  },
+  "releases": [
+    {
+      "tag": "vfunctions-framework-5.0.5",
+      "sourceCommit": "f03e54327a0f06625df89f2f8ef26d1bde1cbd4b",
+      "publishedAt": "2027-01-02T04:56:31Z",
+      "package": "vfunctions-framework",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vfunctions-framework-5.0.5/vfunctions-framework-5.0.5.tgz",
+      "archiveSha256": "aa1184f25593235037d40aea948e8781810d21076473f55400e3505cf65bfde1",
+      "archives": 2,
+      "assets": 5,
+      "checksumsSha256": "5efb53797a3f3b3325b7a88f4bf709ec6c09a326c781f2dc7be1acf0e845fd90",
+      "helpers": [
+        {
+          "package": "vstripe",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfunctions-framework-5.0.5/vstripe-23.1.0.tgz",
+          "archiveSha256": "bf8d161448b4432dd647f5fa0c9a3ba2cf109accc16b2c95d6a45a59d86e0ac7"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,35 @@
 # Installing VPM packages
 
+## Functions host and payments
+
+Use the [two public pins](https://github.com/VentiMath/vpm/releases/download/vfunctions-framework-5.0.5/consumer-package.json)
+with [Firebase Admin and Functions](#firebase-admin-and-functions).
+Check the [archive hashes](https://github.com/VentiMath/vpm/releases/download/vfunctions-framework-5.0.5/SHA256SUMS)
+before switching.
+
+1. Keep the dependency key `@google-cloud/functions-framework` for
+   [buildpack discovery](../packages/vfunctions-framework#google-buildpack-integration).
+   Its URL installs `vfunctions-framework` 5.0.5. Remove the six overrides
+   for `express`, `body-parser`, `on-finished`, `fast-deep-equal`, `minimist`
+   and `read-package-up` when using the VPM host.
+2. Replace `stripe` with `vstripe` 23.1.0. Update both dynamic imports.
+   Pass `{ apiVersion: '2025-02-24.acacia' }` to both constructors to
+   preserve the existing Checkout contract. Keep the raw webhook body
+   and the [signature checks](../packages/vstripe#functions-cutover).
+3. Refresh the Functions lockfile. Check the installed host and resolved
+   package names, then repeat the frozen install and CLI discovery.
+   See the [public install results](ADOPTION.md#functions-host-and-payments).
+
+## Modular Firebase web app
+
+Install [the single web pin](https://github.com/VentiMath/vpm/releases/download/vfirebase-app-0.16.8/consumer-package.json)
+in place of `@firebase/app`. Switch the initializer and its test mock to
+`vfirebase-app` together. Keep `vfirebase-auth` 1.13.13 and
+`vfirebase-storage` 0.14.7. The App archive pins `vfirebase-component`,
+`vfirebase-logger`, `vfirebase-util` and `vidb` internally.
+No helper overrides are required. Verify [all five checksums](https://github.com/VentiMath/vpm/releases/download/vfirebase-app-0.16.8/SHA256SUMS)
+and run the [installed registry checks](../scripts/firebase-client-conformance#modular-app-with-the-released-web-clients).
+
 ## Firebase Admin and Functions
 
 The [coordinated release](https://github.com/VentiMath/vpm/releases/tag/vfirebase-functions-7.4.0)
@@ -11,9 +41,10 @@ that still use both original Firebase SDKs.
    manifest. Use the same names for application imports, test mocks and
    command-line tools. The third dependency, `vgoogle-cloud-storage`, serves
    direct Storage imports. Keep optional dependencies enabled.
-2. Keep the original Functions Framework 5.0.2 host. Use the six overrides
-   in the manifest. Express, body-parser and on-finished map the host to
-   the VPM HTTP stack. The other keys retain its helpers and the validator's
+2. For the [VPM host](#functions-host-and-payments), omit the six overrides.
+   Only consumers keeping Functions Framework 5.0.2 need those overrides.
+   Express, body-parser and on-finished map the host to the VPM HTTP stack.
+   The other keys retain its helpers and the validator's
    equality dependency. Remove the previous standalone Google SDK overrides
    when no other imports need them. The Firebase archives pin their own
    dependencies, including the Firestore and Storage group.

@@ -1,0 +1,53 @@
+{
+  "checkedOn": "2027-01-01",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.5.0",
+    "TypeScript 7.1.2"
+  ],
+  "verification": [
+    "All eight public assets matched the staged bytes, GitHub release digests and SHA256SUMS. Fresh and frozen npm and Bun installs passed with one direct pin and four URL-pinned helpers.",
+    "Both installed registries passed 12 Chrome reload phases each with the existing Auth and Storage releases. Covered IndexedDB, local and session persistence, synthetic direct tokens, popup fallback and uploads.",
+    "The web-only switch reduced the site lock from 683 to 678 records. Type checking and all 19 targeted files passed. With the browser Firestore guard extended to VPM paths, its three tests and the production build passed.",
+    "No live accounts, cloud writes or deployment."
+  ],
+  "dependencies": {
+    "vfirebase-app": "https://github.com/VentiMath/vpm/releases/download/vfirebase-app-0.16.8/vfirebase-app-0.16.8.tgz"
+  },
+  "releases": [
+    {
+      "tag": "vfirebase-app-0.16.8",
+      "sourceCommit": "f03e54327a0f06625df89f2f8ef26d1bde1cbd4b",
+      "publishedAt": "2027-01-02T04:57:24Z",
+      "package": "vfirebase-app",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-app-0.16.8/vfirebase-app-0.16.8.tgz",
+      "archiveSha256": "09190be0c6b4d9408f0a1b45fdd269b0ea1135e7c4d0b34c4c6b2b33e6d05dfc",
+      "archives": 5,
+      "assets": 8,
+      "checksumsSha256": "0837130e16c8b8570889feda230ed44cc7ce60003f198393a8a1e5de2c13a7e5",
+      "helpers": [
+        {
+          "package": "vfirebase-component",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-app-0.16.8/vfirebase-component-0.7.6.tgz",
+          "archiveSha256": "282df62dfb17e85c1e15186356e59ef1b42a0d6cdc16f60f9e5fbbb9031c16eb"
+        },
+        {
+          "package": "vfirebase-logger",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-app-0.16.8/vfirebase-logger-0.5.2.tgz",
+          "archiveSha256": "5e8da50c17ace141a480e980e79cc47ccac435f15ef57f8e7ea0b7927c8bc993"
+        },
+        {
+          "package": "vfirebase-util",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-app-0.16.8/vfirebase-util-1.15.4.tgz",
+          "archiveSha256": "dad537f27559c67f0a984b90ac1fa84982301022b4fc58ec4184e02346842c82"
+        },
+        {
+          "package": "vidb",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-app-0.16.8/vidb-8.0.4.tgz",
+          "archiveSha256": "524300b487d53eac65464f962de470312aa4570f60484c382d15900045dcf688"
+        }
+      ]
+    }
+  ]
+}

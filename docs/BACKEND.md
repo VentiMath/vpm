@@ -5,7 +5,7 @@ VentiMath. Express 5.3.0, Router 2.3.0 and their request readers have independen
 runtimes. The HTTP stack retains the attributed MIME catalog and character
 mapping data. The Functions Framework runtime is independently implemented.
 [Express and Router ship with Firebase Admin and Functions](INSTALLATION.md#firebase-admin-and-functions).
-The release uses the original Functions Framework host and the published
+The [host and payments release](INSTALLATION.md#functions-host-and-payments) works with the published
 [Firestore and Storage SDK group](INSTALLATION.md#firestore-and-storage-sdks).
 
 ## Functions install trial
@@ -15,13 +15,13 @@ from **173 to 132 records** with the [VPM host](../packages/vfunctions-framework
 and **113** with [VPM Checkout and webhooks](../packages/vstripe#functions-cutover).
 The production-only npm install went from 108 packages with the VPM host and
 original Stripe SDK to **84 distinct VPM packages**. The [graph check](../scripts/stripe-conformance/production.cjs)
-identified 82 published archives and the two local candidates. This counts
+verified a public VPM URL for every installed package. This counts
 production dependencies separately from TypeScript and development tooling.
 
-The isolated project passed all 210 Functions test files. Both install layouts
+After restoring the missing discovery helper in the build fixture, the isolated project passed all 210 Functions test files. Both install layouts
 matched all 73 function endpoints and three parameters during CLI discovery.
 The payment test ran the actual compiled handlers against synthetic services.
-The host and payment packages still need release and app adoption.
+The [published pair](ADOPTION.md#functions-host-and-payments) awaits application adoption.
 
 ## SDK coverage
 
@@ -109,7 +109,7 @@ not a decision to recreate an older upstream release.
 
 | Dependency | Locked version | Application use | VPM status |
 | --- | --- | --- | --- |
-| `stripe` | 17.7.0 | Checkout sessions and signed completion webhooks in `functions/src/payments.ts` | [vstripe](../packages/vstripe): independent app-used APIs targeting current 23.1.0 completed; not released or adopted |
+| `stripe` | 17.7.0 | Checkout sessions and signed completion webhooks in `functions/src/payments.ts` | [vstripe](../packages/vstripe): 23.1.0 published with the Functions host, pending application adoption |
 | `vlx` | 0.3.4 | TeX/page layout in `functions/src/problemPicture.ts` | [VLX](../packages/vlx) release adopted; `mathjax-full` removed from the Functions production dependencies |
 | `vresvg` | 2.6.2 (`vlx-0.3.4` archive) | Shared rasterizer for problem pictures and handwritten pages | Independently built and adopted on application main `9e68efc4`; upstream resvg and its native binaries are removed. |
 | `vpngjs` | 7.0.0 | Figure validation through `vlx/problem` | [Independent PNG reader](../packages/vpngjs), adopted through the VLX release; upstream `pngjs` remains a development comparison dependency |

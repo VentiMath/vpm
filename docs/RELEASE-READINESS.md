@@ -1,10 +1,14 @@
 # Release readiness
 
 As of January 1, 2027 the workspace has **556 package folders**. GitHub has
-**69 release families** with 118 published revisions and archives for **331 distinct
-package folders**. The other 225 folders have no published archive. Each family
+**71 release families** with 120 published revisions and archives for **338 distinct
+package folders**. The other 218 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
+
+[Functions Framework and Stripe](INSTALLATION.md#functions-host-and-payments)
+ship together. The [modular Firebase web group](INSTALLATION.md#modular-firebase-web-app)
+ships five archives with one direct dependency.
 
 [Firebase Admin and Functions](INSTALLATION.md#firebase-admin-and-functions)
 ship with Express and Router. The [public install trial](ADOPTION.md#firebase-admin-and-functions-trial)
@@ -110,7 +114,7 @@ and unpublished. Keep the native
 
 `vfirebase-component` provides the Firebase client registry. All 48 service lifecycle cases match the installed and current SDK controls. The utility, logger and registry still need a signed-in site check before broad adoption.
 
-`vfirebase-app` covers the modular web client, including default and named apps, logging, service registration and teardown. The [five-package candidate](../packages/vfirebase-app#web-integration) passed the installed Auth and Storage flow. Publish the group before switching the initializer and its mock.
+`vfirebase-app` covers the modular web client, including default and named apps, logging, service registration and teardown. The [five-package release](INSTALLATION.md#modular-firebase-web-app) passed the installed Auth and Storage flow. Switch the initializer and its mock together.
 
 `vfirebase-app-compat` supplies the namespaced client and service factories for compatibility consumers. VentiMath now imports the modular API directly.
 
@@ -447,10 +451,10 @@ entries blurred those boundaries.
 | `vmoment` | [FuseCountdown checked in Chrome](../scripts/moment-conformance/README.md#site-trial). Unpublished. | Rename the runtime import and the `vmoment/moment` type path together. The templates and documentation only need fixed units and local dates. Formatting, plugins and contest clocks are outside this scope. |
 | `vfirebase-admin`, `vfirebase-functions` | [Published together](INSTALLATION.md#firebase-admin-and-functions). | Switch both SDKs together and generate a fresh manifest for CLI discovery after each build. |
 | Firestore, Storage, GAX, Auth and tracing | [Six clients published together](INSTALLATION.md#firestore-and-storage-sdks). | [Isolated Functions check](ADOPTION.md#firestore-and-storage-sdk-trial) passed. Check application adoption separately. |
-| `vexpress` 5.3.0, `vrouter` 2.3.0 and their HTTP dependencies | [Published with Firebase Functions](INSTALLATION.md#firebase-admin-and-functions). [Backend coverage](BACKEND.md) lists the implementations. | Keep the host overrides for Express, body-parser and on-finished. The VPM Functions Framework remains separate. |
-| `vfunctions-framework` | [Buildpack launch verified](../packages/vfunctions-framework#google-buildpack-integration) with both Firebase install layouts. Unreleased. | Publish under the VPM name, keep the buildpack dependency key and remove the six HTTP overrides. |
+| `vexpress` 5.3.0, `vrouter` 2.3.0 and their HTTP dependencies | [Published with Firebase Functions](INSTALLATION.md#firebase-admin-and-functions). [Backend coverage](BACKEND.md) lists the implementations. | Use the host overrides only with Functions Framework 5.0.2. |
+| `vfunctions-framework` | [Buildpack launch verified](../packages/vfunctions-framework#google-buildpack-integration) with both Firebase install layouts. [Published with Stripe](INSTALLATION.md#functions-host-and-payments). | Keep the buildpack dependency key and remove the six host overrides. |
 | Older HTTP, encoding and telemetry helpers | [The application tracing profile](../packages/vopentelemetry-api/README.md) shipped independently of the broader workspace implementation. | Keep the broader distribution out of the Functions archive. |
-| `vstripe` | [Compiled Checkout and webhook handlers verified](../scripts/stripe-conformance#functions-integration). Unreleased. | Publish with the host, preserve the existing API version and confirm in staging. Other Stripe resources remain outside scope. |
+| `vstripe` | [Compiled Checkout and webhook handlers verified](../scripts/stripe-conformance#functions-integration). [Published with the host](INSTALLATION.md#functions-host-and-payments). | Preserve the existing API version and confirm in staging. Other Stripe resources remain outside scope. |
 | `vuuid` | [Browser v4 and UUID 9 server surface verified](../scripts/uuid-conformance/README.md). [Published](INSTALLATION.md#mock-accounts-and-contest-version-ids). | Import `v4` from `vuuid/v4` in the mock record helper. Keep other UUID 11 imports separate. |
 | `vprosemirror-dropcursor` | [Published 1.8.4](INSTALLATION.md#tiptap-editor-hosts). Drag feedback and valid drop positions in the Tiptap editor on the shared PM host. | Pinned by vtiptap-pm. Use the same PM archive for the Core peer. |
 | `vprosemirror-gapcursor` | [Published 1.4.1](INSTALLATION.md#tiptap-editor-hosts). Keyboard and pointer selections between non-text blocks in Tiptap on the shared PM host. | Pinned by vtiptap-pm. Use the same PM archive for the Core peer. |

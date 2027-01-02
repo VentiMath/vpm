@@ -7,6 +7,28 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## Functions host and payments
+
+VentiMath main now installs the VPM Admin and Functions SDKs. Starting from
+that lockfile, an isolated [host and payments switch](INSTALLATION.md#functions-host-and-payments)
+took Functions from **173 to 113** lock records and from **165 to 109**
+distinct names. The production npm install resolved all 84 distinct packages
+from public VPM URLs. All 210 test files passed once the build fixture copied
+the discovery helper required by the build script. The original fixture
+also failed on the unchanged application.
+
+Both install layouts matched 73 endpoints, three parameters and all other
+manifest fields during Firebase CLI discovery. The [public archive checks](../scripts/release-verification/2027-01-01-functions-framework.json)
+used local requests and synthetic payments. Staging and deployment are separate.
+
+## Modular Firebase web trial
+
+Switching only the [web registry](INSTALLATION.md#modular-firebase-web-app)
+took the site from **683 to 678** lock records. Type checking and all 19
+targeted test files passed. A separate VPM Firestore import guard passed
+its three tests and the production build. The [published archives](../scripts/release-verification/2027-01-01-firebase-app.json)
+passed 12 Chrome reload phases per package manager with synthetic accounts.
+
 ## Firebase Admin and Functions trial
 
 An isolated application copy with the [published SDK pair](INSTALLATION.md#firebase-admin-and-functions)
