@@ -1,8 +1,8 @@
 # Release readiness
 
-As of January 1, 2027 the workspace has **556 package folders**. GitHub has
+As of January 1, 2027 the workspace has **557 package folders**. GitHub has
 **72 release families** with 122 published revisions and archives for **340 distinct
-package folders**. The other 216 folders have no published archive. Each family
+package folders**. The other 217 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -335,6 +335,7 @@ entries blurred those boundaries.
 | `vestree-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vestree-types) | BaseNode through @rollup/pluginutils 5.3.0 and vite-plugin-svgr 5.2.0. |
 | `vwebxr-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vwebxr-types) | Three.js 0.184.1 renderer, controller and session types in the immersive frontend. |
 | `vbun-types` | [Published 1.5.0 r2](INSTALLATION.md#bun-test-declarations). [Caller checks](../scripts/build-types-conformance#vbun-types) | Site, Functions and SMTP tests on Bun 1.5.0 with Node 24 declarations. |
+| `vmailparser-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vmailparser-types) | Promise parsing of buffered mail, grouped replies, message references and binary attachments. Keep `mailparser` 3.9.36 for runtime behavior. |
 | `vthree-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vthree-types) | Three.js r184 scenes, meshes, materials, cameras, picking and example helpers. |
 | `vjsdom` | [Published](INSTALLATION.md#test-windows). [Test windows](../scripts/testing-library-conformance#test-windows) | Isolated test windows, controlled forms, article checks, print previews and trusted scripts. Revision 2 adds window-scoped CSS.escape and inherited writing modes. |
 | `vparse5` | [Published with vjsdom](INSTALLATION.md#test-windows). [Caller checks](../scripts/testing-library-conformance/parse5-contract.cjs) | HTML documents, fragments and serialization for the [window tree adapter](../packages/vparse5). |

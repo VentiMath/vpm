@@ -1,0 +1,23 @@
+{
+  "upstream": {
+    "name": "@types/mailparser",
+    "version": "3.9.0",
+    "integrity": "sha512-YnhrRiRVDiEAphFvd72hKa1n8y2b9Q3rgSQiONZQyhQz67h5g4MZHNApET3XWXVEFdInWtHqDHKEwnyjxU3QVw==",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/mailparser"
+  },
+  "checked": "2027-01-01",
+  "caller": {
+    "revision": "97290bb89a9879ca27ba8a21f61c14da75f025dc",
+    "version": "3.9.0",
+    "runtime": "mailparser@3.9.36",
+    "scope": "Promise parsing of buffered mail, grouped replies, message references and binary attachments."
+  },
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Promise parsing of buffered mail, grouped replies, message references and binary attachments."
+  },
+  "source": "Original declarations based on application imports, runtime observations and synthetic tests. Registry declarations are isolated compiler controls.",
+  "changes": [
+    "Narrow unknown header values before using them. Keep grouped addresses, optional body fields and attachment bytes distinct."
+  ]
+}

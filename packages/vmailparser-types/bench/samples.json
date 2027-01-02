@@ -1,0 +1,287 @@
+{
+  "date": "2027-01-02",
+  "node": "v24.22.1",
+  "typescript": "7.1.0-beta",
+  "reference": "@types/mailparser@3.9.0",
+  "candidate": "vmailparser-types",
+  "copies": 12,
+  "hashes": {
+    "workload": "ec53580420cec0b19be511d5eadc8bcd22bce93b54d1981d1f04abaf4d3935a3",
+    "fixture": "b6d31292d96cf3faf29d0c0cf220df622abc46617b3a3c521e6108d3dedf22c1",
+    "dependencies": "fae1bc73fea05b24592878c031e71bc63b9ee0c0372e709a66f77c19f09b36f1",
+    "reference": "7991187374574ba539bcf61577ea1f125cdaec6c0394a02d2e25e553704100ae",
+    "candidate": "bd9688a7c02d8c99927c2c0cc646c28eb6ab2e6c7ba0527a69cbe4b1c18c069c"
+  },
+  "cases": {
+    "Skip library checking": {
+      "samples": [
+        {
+          "order": [
+            "reference",
+            "control"
+          ],
+          "reference": {
+            "wallMs": 95.41,
+            "memoryK": 44646,
+            "files": 223,
+            "checkMs": 3,
+            "instantiations": 1935
+          },
+          "control": {
+            "wallMs": 95.49,
+            "memoryK": 44645,
+            "files": 223,
+            "checkMs": 3,
+            "instantiations": 1935
+          }
+        },
+        {
+          "order": [
+            "candidate",
+            "reference"
+          ],
+          "candidate": {
+            "wallMs": 93.31,
+            "memoryK": 44055,
+            "files": 222,
+            "checkMs": 2,
+            "instantiations": 1770
+          },
+          "reference": {
+            "wallMs": 102.09,
+            "memoryK": 44665,
+            "files": 223,
+            "checkMs": 4,
+            "instantiations": 1935
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "candidate"
+          ],
+          "reference": {
+            "wallMs": 99.38,
+            "memoryK": 44656,
+            "files": 223,
+            "checkMs": 3,
+            "instantiations": 1935
+          },
+          "candidate": {
+            "wallMs": 96.85,
+            "memoryK": 44080,
+            "files": 222,
+            "checkMs": 2,
+            "instantiations": 1770
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "candidate"
+          ],
+          "reference": {
+            "wallMs": 98.32,
+            "memoryK": 44661,
+            "files": 223,
+            "checkMs": 3,
+            "instantiations": 1935
+          },
+          "candidate": {
+            "wallMs": 97.32,
+            "memoryK": 44082,
+            "files": 222,
+            "checkMs": 3,
+            "instantiations": 1770
+          }
+        },
+        {
+          "order": [
+            "candidate",
+            "reference"
+          ],
+          "candidate": {
+            "wallMs": 97.11,
+            "memoryK": 44085,
+            "files": 222,
+            "checkMs": 2,
+            "instantiations": 1770
+          },
+          "reference": {
+            "wallMs": 96.9,
+            "memoryK": 44643,
+            "files": 223,
+            "checkMs": 4,
+            "instantiations": 1935
+          }
+        },
+        {
+          "order": [
+            "control",
+            "reference"
+          ],
+          "control": {
+            "wallMs": 98.28,
+            "memoryK": 44647,
+            "files": 223,
+            "checkMs": 3,
+            "instantiations": 1935
+          },
+          "reference": {
+            "wallMs": 100.42,
+            "memoryK": 44674,
+            "files": 223,
+            "checkMs": 4,
+            "instantiations": 1935
+          }
+        }
+      ],
+      "old": {
+        "wallMs": 98.85,
+        "memoryK": 44658.5
+      },
+      "own": {
+        "wallMs": 96.97999999999999,
+        "memoryK": 44081
+      },
+      "noise": 2.1310495917147954,
+      "verdict": "inconclusive"
+    },
+    "Strict library checking": {
+      "samples": [
+        {
+          "order": [
+            "reference",
+            "control"
+          ],
+          "reference": {
+            "wallMs": 257.79,
+            "memoryK": 106712,
+            "files": 223,
+            "checkMs": 151,
+            "instantiations": 75778
+          },
+          "control": {
+            "wallMs": 260.19,
+            "memoryK": 106689,
+            "files": 223,
+            "checkMs": 151,
+            "instantiations": 75778
+          }
+        },
+        {
+          "order": [
+            "candidate",
+            "reference"
+          ],
+          "candidate": {
+            "wallMs": 257.34,
+            "memoryK": 105858,
+            "files": 222,
+            "checkMs": 149,
+            "instantiations": 75300
+          },
+          "reference": {
+            "wallMs": 261.42,
+            "memoryK": 106686,
+            "files": 223,
+            "checkMs": 151,
+            "instantiations": 75778
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "candidate"
+          ],
+          "reference": {
+            "wallMs": 259.8,
+            "memoryK": 106671,
+            "files": 223,
+            "checkMs": 154,
+            "instantiations": 75778
+          },
+          "candidate": {
+            "wallMs": 251.84,
+            "memoryK": 105876,
+            "files": 222,
+            "checkMs": 149,
+            "instantiations": 75300
+          }
+        },
+        {
+          "order": [
+            "reference",
+            "candidate"
+          ],
+          "reference": {
+            "wallMs": 257.53,
+            "memoryK": 106679,
+            "files": 223,
+            "checkMs": 149,
+            "instantiations": 75778
+          },
+          "candidate": {
+            "wallMs": 266.37,
+            "memoryK": 105887,
+            "files": 222,
+            "checkMs": 157,
+            "instantiations": 75300
+          }
+        },
+        {
+          "order": [
+            "candidate",
+            "reference"
+          ],
+          "candidate": {
+            "wallMs": 260.17,
+            "memoryK": 105832,
+            "files": 222,
+            "checkMs": 153,
+            "instantiations": 75300
+          },
+          "reference": {
+            "wallMs": 260.33,
+            "memoryK": 106692,
+            "files": 223,
+            "checkMs": 152,
+            "instantiations": 75778
+          }
+        },
+        {
+          "order": [
+            "control",
+            "reference"
+          ],
+          "control": {
+            "wallMs": 255.71,
+            "memoryK": 106744,
+            "files": 223,
+            "checkMs": 147,
+            "instantiations": 75778
+          },
+          "reference": {
+            "wallMs": 254.89,
+            "memoryK": 106748,
+            "files": 223,
+            "checkMs": 151,
+            "instantiations": 75778
+          }
+        }
+      ],
+      "old": {
+        "wallMs": 260.065,
+        "memoryK": 106682.5
+      },
+      "own": {
+        "wallMs": 258.755,
+        "memoryK": 105867
+      },
+      "noise": 2,
+      "verdict": "inconclusive"
+    }
+  },
+  "referenceBytes": 10300,
+  "candidateBytes": 990
+}

@@ -25,7 +25,8 @@ function run(command, args, cwd) {
   }
 }
 function fixture(pkg, action) {
-  const controlDir =
+  const mail = pkg === "vmailparser-types";
+  const controlDir = mail ? path.join(__dirname,"mail") :
     pkg === "vbun-types" ? path.join(__dirname, "bun") : __dirname;
   const modules = path.join(controlDir, "node_modules");
   const base = path.join(root, "packages", pkg);
@@ -45,7 +46,7 @@ function fixture(pkg, action) {
     pkg === "vbun-types"
       ? fs.readFileSync(path.join(base, "test/process.test.mts"), "utf8")
       : "";
-  const ambient = pkg === "vbun-types" || pkg === "vthree-types";
+  const ambient = mail || pkg === "vbun-types" || pkg === "vthree-types";
   function prepare(id, dir, extra = false, repeat = 1) {
     const cwd = path.join(tmp, id),
       file = path.resolve(
@@ -60,10 +61,10 @@ function fixture(pkg, action) {
       );
     fs.mkdirSync(cwd);
     const local = path.join(cwd, "node_modules");
-    if (pkg === "vthree-types" && dir !== reference) {
+    if ((mail || pkg === "vthree-types") && dir !== reference) {
       // Keep runtime resolution while excluding the automatic @types fallback.
       fs.mkdirSync(path.join(local, "@types"), { recursive: true });
-      for (const dep of ["three", "@types/node"])
+      for (const dep of mail ? ["@types/node"] : ["three", "@types/node"])
         fs.symlinkSync(
           path.join(modules, dep),
           path.join(local, dep),
@@ -94,6 +95,7 @@ function fixture(pkg, action) {
     }
     const paths = { [upstream.name]: [file] };
     // A consumer imports the bare module, not its registry @types name.
+    if (mail && dir === reference) paths[upstream.name.slice(7)] = [file];
     if (pkg === "vestree-types") paths.estree = [file];
     if (pkg === "vcsstype") {
       // Resolve the same UI declarations in both comparisons. Their peer

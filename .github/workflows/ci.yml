@@ -90,6 +90,8 @@ jobs:
       - run: node scripts/build-types-conformance/check.cjs vthree-types
       - run: npm --prefix scripts/build-types-conformance/bun ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/build-types-conformance/check.cjs vbun-types
+      - run: npm --prefix scripts/build-types-conformance/mail ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/build-types-conformance/check.cjs vmailparser-types
       - run: bun test ./packages/vbun-types/test/process.test.mts
       - run: npm --prefix scripts/react-types-conformance ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/react-types-conformance/check.cjs vreact-types

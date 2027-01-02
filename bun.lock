@@ -1181,6 +1181,7 @@
       "version": "5.0.5",
       "bin": {
         "vfunctions-framework": "lib/main.js",
+        "functions-framework": "lib/main.js",
       },
       "dependencies": {
         "vbody-parser": "workspace:*",
@@ -1756,6 +1757,10 @@
       "dependencies": {
         "vsourcemap-codec": "1.6.0",
       },
+    },
+    "packages/vmailparser-types": {
+      "name": "vmailparser-types",
+      "version": "3.9.0",
     },
     "packages/vmarked": {
       "name": "vmarked",
@@ -4514,6 +4519,8 @@
     "vlz-string": ["vlz-string@workspace:packages/vlz-string"],
 
     "vmagic-string": ["vmagic-string@workspace:packages/vmagic-string"],
+
+    "vmailparser-types": ["vmailparser-types@workspace:packages/vmailparser-types"],
 
     "vmarked": ["vmarked@workspace:packages/vmarked"],
 

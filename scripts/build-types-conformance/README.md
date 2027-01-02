@@ -113,3 +113,20 @@ The [r2 check](../node24-types-conformance/installed.cjs) verifies the two
 archives together. It checks the source file hashes under the actual import
 names, compiles all three consumers with strict library checks and exercises
 binary subprocess pipes under Bun.
+
+## vmailparser-types
+
+Run `npm --prefix scripts/build-types-conformance/mail ci --ignore-scripts`,
+then `node scripts/build-types-conformance/check.cjs vmailparser-types` and
+`node scripts/build-types-conformance/measure.cjs vmailparser-types`.
+
+The [synthetic consumer](../../packages/vmailparser-types/test/consumer.mts) checks
+`mailparser` 3.9.36 usage against `@types/mailparser` 3.9.0 and the VPM declarations.
+The candidate sees only the Node type root. The original mail declarations
+are absent even during packed install checks. [Scope](../../packages/vmailparser-types/)
+and [compiler measurements](../../packages/vmailparser-types/bench/).
+
+With the public Bun r2 pair, replacing the mailparser declarations reduced
+the SMTP lock from 207 records to 205. TypeScript 7.1.2 and all 129 tests
+passed in isolation with the original JavaScript runtime. The suite includes
+group replies, missing bodies, binary attachments and inline content IDs.
