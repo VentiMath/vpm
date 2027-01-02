@@ -2,24 +2,28 @@
 
 ## Bun test declarations
 
-Use [vbun-types 1.5.0](../packages/vbun-types) as a development dependency
-in each test project. The [manifest](https://github.com/VentiMath/vpm/releases/download/vbun-types-1.5.0/consumer-package.json)
-has one pin. Verify the archive against [SHA256SUMS](https://github.com/VentiMath/vpm/releases/download/vbun-types-1.5.0/SHA256SUMS).
+Use [vbun-types 1.5.0 r2](../packages/vbun-types) with the
+[Node 24 web profile](../packages/vundici-types/node24/). Download the
+[consumer manifest](https://github.com/VentiMath/vpm/releases/download/vbun-types-1.5.0-r2/consumer-package.json)
+and verify both archives against [SHA256SUMS](https://github.com/VentiMath/vpm/releases/download/vbun-types-1.5.0-r2/SHA256SUMS).
 
-1. Remove the direct `@types/bun` or `bun-types` dependency.
-   Replace `bun` or `bun-types` in `compilerOptions.types` with `vbun-types`.
-   Keep importing tests from `bun:test`.
-2. Keep Node declarations for projects that use Node APIs. The site and
-   Functions used `@types/node` 24.19.5 with `"types": ["vbun-types", "node"]`.
-   Preserve any additional project types.
-3. Check the resolved records in each lockfile. If Bun retains nested
-   Node 22 copies, temporarily override `@types/node` to 24.19.5 in that
-   project. Install, remove that override, reinstall and repeat with
-   `--frozen-lockfile`. Verify the intended types with `tsc --listFiles`.
+1. Merge the development dependencies and override in each project. Keep
+   `@types/node` at 24.19.5. Node imports `undici-types` by name, so the
+   override must keep that key and resolve to the `vundici-types` URL.
+   Only apply this override where Node types are the sole importer. Projects
+   using Undici clients, dispatchers or mocks should keep their full provider.
+2. Remove direct `@types/bun` and `bun-types` dependencies.
+   Use `"types": ["vbun-types", "node"]` in the compiler options, preserving
+   unrelated types. Keep importing test helpers from `bun:test`.
+3. If Bun keeps old Node declarations, temporarily override `@types/node` to
+   24.19.5. Install, remove just the Node override, reinstall and repeat with
+   `--frozen-lockfile`. Confirm one Node version and one web provider in the
+   lockfile. Use `tsc --listFiles` to verify the actual compiler inputs.
 
-The [published install checks](../scripts/release-verification/2027-01-01-bun-types.json)
-cover the site and Functions. The package supplies test types only. It does
-not install a runtime or implement Bun's general server and subprocess APIs.
+The [published checks](../scripts/release-verification/2027-01-01-node24-bun-types.json)
+cover three projects. The original [Bun-only release](../scripts/release-verification/2027-01-01-bun-types.json)
+covers the site and Functions. Revision 2 adds the process, delay and
+collection declarations used by SMTP. Neither package installs a runtime.
 
 ## Functions host and payments
 

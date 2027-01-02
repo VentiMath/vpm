@@ -1,0 +1,42 @@
+{
+  "checkedOn": "2027-01-01",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.5.0",
+    "TypeScript 7.1.2"
+  ],
+  "verification": [
+    "All five public files matched local bytes and repository digests. Fresh and frozen installs on npm and Bun compiled strict web and server cases. The Bun subprocess test checked binary input and output, an explicit environment, delay and collection.",
+    "Staged archives and public pins passed all three isolated application typechecks, site and Functions builds, 73 Functions exports and 210 Functions test files with the discovery helper included in the build fixture.",
+    "The SMTP suite passed 129 tests. Site checks covered ten authentication files and one server-backed reader test.",
+    "Each project resolved @types/node 24.19.5, vbun-types and vundici-types once, with no upstream Bun or Undici declaration package. The override applies only to the imports made by Node declarations."
+  ],
+  "devDependencies": {
+    "vbun-types": "https://github.com/VentiMath/vpm/releases/download/vbun-types-1.5.0-r2/vbun-types-1.5.0.tgz",
+    "@types/node": "24.19.5"
+  },
+  "overrides": {
+    "undici-types": "https://github.com/VentiMath/vpm/releases/download/vbun-types-1.5.0-r2/vundici-types-7.24.6.tgz"
+  },
+  "releases": [
+    {
+      "tag": "vbun-types-1.5.0-r2",
+      "sourceCommit": "4b62358768d7101d8b7c6ff0734dc8e22a17c5f1",
+      "publishedAt": "2027-01-02T05:43:57Z",
+      "package": "vbun-types",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vbun-types-1.5.0-r2/vbun-types-1.5.0.tgz",
+      "archiveSha256": "42f98bcc559470052bafbc672c9c43a16ff58cb4d4f82fb229d30fe9b7f105ec",
+      "archives": 2,
+      "assets": 5,
+      "checksumsSha256": "c13dc600bafd5597c4cf50c791eb46ec97389e93b938fc63b7c353907e354046",
+      "helpers": [
+        {
+          "package": "vundici-types",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vbun-types-1.5.0-r2/vundici-types-7.24.6.tgz",
+          "archiveSha256": "e5d993b830ebf841ff8217e75f17da7c6f523b6d27ee5831a8b1541e9b582cea"
+        }
+      ]
+    }
+  ]
+}

@@ -99,12 +99,17 @@ the runtime check and all 210 test files.
 ## Bun declaration releases
 
 Pack the `vbun-types` family with `scripts/pack-app-release.cjs` and check
-the output with `scripts/check-app-release.cjs`. The consumer manifest has
-one development dependency. Use `--published` on the check after release
+the output with `scripts/check-app-release.cjs`. The first release has one
+development dependency. Revision 2 adds the Node 24 pin and a web override. Use `--published` on the check after release
 to compare all public assets and install from the release URL.
 
-The [installed consumer](installed.cjs) compiles the same test cases with
+The original [installed consumer](installed.cjs) compiles the same test cases with
 the web and server library lists, without a Node type package in scope.
 It checks both the first installation and a second one rebuilt from the
 lockfile. This isolates the Bun declarations. Applications importing Node
 APIs still need declarations for those APIs.
+
+The [r2 check](../node24-types-conformance/installed.cjs) verifies the two
+archives together. It checks the source file hashes under the actual import
+names, compiles all three consumers with strict library checks and exercises
+binary subprocess pipes under Bun.

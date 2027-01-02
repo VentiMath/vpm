@@ -38,5 +38,5 @@ web declaration file in each project. The site and Functions builds passed
 with the released `vbun-types@1.5.0`. The Functions test fixture also needed
 its discovery helper copied. All 210 Functions test files and 11 targeted
 site files passed. A separate SMTP trial used the post-release Bun process
-types and passed its typecheck and 129 tests. These application checks used
-local archives. The profile has no public release yet.
+types and passed its typecheck and 129 tests. The same checks passed on
+[the published pair](../../docs/INSTALLATION.md#bun-test-declarations).

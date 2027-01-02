@@ -1,8 +1,8 @@
 # Release readiness
 
 As of January 1, 2027 the workspace has **556 package folders**. GitHub has
-**72 release families** with 121 published revisions and archives for **339 distinct
-package folders**. The other 217 folders have no published archive. Each family
+**72 release families** with 122 published revisions and archives for **340 distinct
+package folders**. The other 216 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
 
@@ -334,7 +334,7 @@ entries blurred those boundaries.
 | `vestree-walker` | Unpublished. [Traversal checks](../scripts/build-edits-conformance#estree-traversal) | Rollup scope analysis. Vite loads the module through the SVG filter but makes no traversal calls in that path. No direct adoption needed for the filter. |
 | `vestree-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vestree-types) | BaseNode through @rollup/pluginutils 5.3.0 and vite-plugin-svgr 5.2.0. |
 | `vwebxr-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vwebxr-types) | Three.js 0.184.1 renderer, controller and session types in the immersive frontend. |
-| `vbun-types` | [Published 1.5.0](INSTALLATION.md#bun-test-declarations). [Caller checks](../scripts/build-types-conformance#vbun-types) | Frontend and Functions tests on Bun 1.5.0. Use separate Node declarations. |
+| `vbun-types` | [Published 1.5.0 r2](INSTALLATION.md#bun-test-declarations). [Caller checks](../scripts/build-types-conformance#vbun-types) | Site, Functions and SMTP tests on Bun 1.5.0 with Node 24 declarations. |
 | `vthree-types` | Unpublished. [Caller checks](../scripts/build-types-conformance#vthree-types) | Three.js r184 scenes, meshes, materials, cameras, picking and example helpers. |
 | `vjsdom` | [Published](INSTALLATION.md#test-windows). [Test windows](../scripts/testing-library-conformance#test-windows) | Isolated test windows, controlled forms, article checks, print previews and trusted scripts. Revision 2 adds window-scoped CSS.escape and inherited writing modes. |
 | `vparse5` | [Published with vjsdom](INSTALLATION.md#test-windows). [Caller checks](../scripts/testing-library-conformance/parse5-contract.cjs) | HTML documents, fragments and serialization for the [window tree adapter](../packages/vparse5). |
@@ -465,7 +465,7 @@ entries blurred those boundaries.
 | `vredux` | Store APIs implemented and tested; unreleased. | No present need to add it for the app's VPM drag-and-drop: `vhello-pangea-dnd` has no Redux runtime dependency. A new actual caller would justify a release. |
 | `vtanstack-react-virtual` / `vtanstack-virtual-core` | Finished for documented single-lane table virtualization scope; unreleased. | A paired release and app caller acceptance when virtualization is enabled. Current flat table callers do not explicitly enable it; installing another package alone creates no feature. Masonry/end-anchored feeds and iOS momentum are excluded. |
 | `vobject-hash`, `vordered-map`, `vfunctional-red-black-tree` | Not needed by the current owned caller graph; retained comparison/legacy code, not completed independent replacements. | Their callers eliminated them. Do not publish or rebuild them merely to increase a count. |
-| `vnode-types`, `vundici-types` | The root packages target Node 22 and Undici 6. A separate [Node 24 web profile](../packages/vundici-types/node24/) covers the web imports in `@types/node@24.19.5`. | Keep Node 24 declarations. The web profile passed [isolated checks](../scripts/node24-types-conformance/) and needs its own release before adoption. |
+| `vnode-types`, `vundici-types` | The root packages target Node 22 and Undici 6. A separate [Node 24 web profile](../packages/vundici-types/node24/) covers the web imports in `@types/node@24.19.5`. | Keep Node 24 declarations. The [published web profile](INSTALLATION.md#bun-test-declarations) covers only Node’s imports. [Isolated checks](../scripts/node24-types-conformance/). |
 | Build-tool leaves, source-map helpers and other small frontend foundations | Built to documented contracts, generally unpublished; not all have a current app caller. | Choose current callers, pack the needed closure and repeat fresh-install/caller gates. Babel helpers do not replace Babel itself. Redoc-only `vdecko` / `veventemitter3` evidence is historical after the viewer's removal. No need to adopt packages whose callers disappeared. |
 
 Notifications, the translation pair, the form stack and date utilities now have
