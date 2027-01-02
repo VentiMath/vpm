@@ -34,9 +34,9 @@ async function main(){
  for(const manager of ['npm','bun']){
   const dir=path.join(scratch,manager);fs.mkdirSync(dir);
   const local=Object.fromEntries(manifest.packages.map(p=>[p.name,'file:'+path.join(directory,p.asset)]));
-  if(family==='vpostcss'||family==='vjsonwebtoken'||family==='vgaxios'||family==='vread-package-up'||family==='vfast-xml-parser'||family==='vduplexify'||family==='vprotobufjs'||family==='vgrpc-proto-loader'||family==='vgrpc-js'||family==='vgoogle-gax'){
+  if(family==='vpostcss'||family==='vjsonwebtoken'||family==='vgaxios'||family==='vread-package-up'||family==='vfast-xml-parser'||family==='vduplexify'||family==='vprotobufjs'||family==='vgrpc-proto-loader'||family==='vgrpc-js'||family==='vgoogle-gax'||family==='vgoogle-cloud-firestore'){
    const check=require(fixture+'/installed.cjs');
-   (family==='vgrpc-js'?check.withClient:check)({dir,manager,manifest,consumer,local,published,run,installOnly});
+   (family==='vgrpc-js'||family==='vgoogle-cloud-firestore'?check.withClient:check)({dir,manager,manifest,consumer,local,published,run,installOnly});
    continue;
   }
   if(family==='vtiptap-extension-list'){

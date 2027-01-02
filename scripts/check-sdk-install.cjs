@@ -81,7 +81,7 @@ function installed(config, hosts, caller, {dir,manager,manifest,consumer,local,p
     private:true, dependencies:published ? config.host : {...config.host,...config.externalPins}, overrides:published ? consumer.overrides : (config.existingOverrides ?? {}),
   }));
   const modules = path.join(dir,'node_modules');
-  const flags = ['--ignore-scripts','--omit=optional',...(npm ? ['--no-audit','--no-fund'] : [])];
+  const flags = ['--ignore-scripts',...(config.includeOptional ? [] : ['--omit=optional']),...(npm ? ['--no-audit','--no-fund'] : [])];
   const lock = path.join(dir,npm ? 'package-lock.json' : 'bun.lock');
   const verify = () => {
     if (!published) {
