@@ -16,11 +16,15 @@ function build({ref,tag,out,externalPins={},packageName='vlx',tagPrefix='vlx',in
   fs.writeFileSync(path.join(temp,'source.tar'),execFileSync('git',['archive','--format=tar',commit,'--',...names.map(n=>'packages/'+n)],{cwd:root,maxBuffer:32*1024*1024}));
   execFileSync('tar',['-xf',path.join(temp,'source.tar'),'-C',temp]);
   const base='https://github.com/VentiMath/vpm/releases/download/'+tag;
-  const metadata=Object.fromEntries(names.map(name=>[name,JSON.parse(fs.readFileSync(path.join(temp,'packages',name,'package.json')))]));
+  // The legacy Undici 6 root has a separate license and release scope.
+  const sourceDir=name=>path.join(temp,'packages',name,
+    name==='vundici-types' && tagPrefix==='vbun-types' ? 'node24' : '');
+  const metadata=Object.fromEntries(names.map(name=>[name,JSON.parse(fs.readFileSync(path.join(sourceDir(name),'package.json')))]));
   const assets=Object.fromEntries(names.map(name=>[name,name+'-'+metadata[name].version+'.tgz']));
   const manifest={schemaVersion:1,repository:'https://github.com/VentiMath/vpm',sourceCommit:commit,tag,packingTool:execFileSync('bun',['--version'],{encoding:'utf8'}).trim(),packages:[]};
   for(const name of names) {
-   const dir=path.join(temp,'packages',name),original=metadata[name],published=structuredClone(original);
+   const dir=sourceDir(name),original=metadata[name],published=structuredClone(original);
+   assert.equal(original.name,name,'Unexpected release package name');
    const provenance=JSON.parse(fs.readFileSync(path.join(dir,'PROVENANCE.json')));
    if(name==='vlx'){assert.equal(provenance.implementation.kind,'independent parser, layout and bounded PNG rasterizer implementation');assert.ok(tag==='vlx-'+original.version||tag.startsWith('vlx-'+original.version+'-'),'Tag must identify the VLX version');}
    else {

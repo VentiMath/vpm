@@ -92,6 +92,10 @@ const configs={
 // Pin shared contexts at the application root as well as inside the closure.
 configs['vmui-material'].direct=configs['vmui-material'].names;
 function releaseConfig(family,tag) {
+ if(family==='vbun-types' && tag==='vbun-types-1.5.0-r2')return {
+  ...configs[family],names:['vbun-types','vundici-types'],fixture:'node24-types',
+  peers:{'@types/node':'24.19.5'},overrides:{'undici-types':'vundici-types'},
+ };
  // The first published window bundle predates per-window CSS escaping.
  if(family==='vjsdom' && tag==='vjsdom-31.3.0')return {...configs[family],names:configs[family].names.filter(name=>name!=='vcss-escape')};
  if(family==='vtiptap-react' && tag==='vtiptap-react-3.35.3-r2')return require('./tiptap-host-conformance/integrated-release.cjs').config;

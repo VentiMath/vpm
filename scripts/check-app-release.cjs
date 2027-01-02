@@ -40,6 +40,10 @@ async function main(){
    (family==='vgrpc-js'||family==='vgoogle-cloud-firestore'?check.withClient:check)({dir,manager,manifest,consumer,local,published,run,installOnly});
    continue;
   }
+  if(config.fixture==='node24-types'){
+   require('./node24-types-conformance/installed.cjs')({dir,manager,manifest,consumer,local,published,run});
+   continue;
+  }
   if(family==='vfunctions-framework'){
    require(fixture+'/installed.cjs')({dir,manager,manifest,consumer,local,published,run});
    continue;

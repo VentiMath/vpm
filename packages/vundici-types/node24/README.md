@@ -5,7 +5,7 @@ types. The single entry covers Fetch, HTTP web events and worker messages.
 It does not install a runtime. It supplies no Undici clients, dispatchers,
 mocks or other direct package APIs.
 
-This is a local candidate. Test only in projects where the Node declarations
+Use this profile only in projects where the Node declarations
 are the sole consumer of `undici-types`. Preserve that resolver key, since
 Node imports it directly. Keep the Node declarations installed.
 
