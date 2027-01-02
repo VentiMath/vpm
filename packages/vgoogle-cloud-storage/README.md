@@ -91,19 +91,18 @@ production service behavior, browser support or compatibility with unlisted APIs
 
 ## Performance
 
-[Current complete-client measurements](bench/client-results/README.md) use fresh
-isolated processes, balanced ordering and identical-source controls on Node 24
-and Bun. They include construction, signing, checksums and local HTTP metadata,
-listing, upload and download work. The HTTP timings measure the full dependency
-stack, not this package alone, and do not establish production cloud latency.
+[Isolated measurements](bench/isolated/README.md) use fresh processes,
+balanced ordering and identical-source controls. Default and V4 signed reads
+take about 33% less time on Node and 15–16% less on Bun. The canonical header
+helper by itself takes 318 ns more on Node and 146 ns more on Bun.
 
-In the current recording, multipart uploads take 42% less time on Node and 63%
-less on Bun; resumable uploads take 46% and 53% less. Normal client construction
-and bucket/file handles also improve. Custom-endpoint construction costs 13%
-more on Node; canonical signing-header work costs 69%/74% more on Node/Bun
-(0.96/0.63 µs). Full RSA signing, metadata and download timings are inconclusive
-under the identical-source controls. All results, including costs and uncertainty,
-remain in the report; this is not a universal speedup claim.
+For 64 KiB requests with CRC32C on a loopback server, multipart uploads
+take 49% less time on Node and 53% less on Bun. Resumable uploads take
+53% and 55% less respectively. Bun downloads take 24% more time and Bun
+metadata requests take 5% more. Custom endpoint construction costs 11% more
+on Node. The HTTP cases include the whole transport stack and measure only
+local requests. See the [earlier complete client run](bench/client-results/README.md)
+for the previous configuration.
 
 [Multipart](bench/multipart-results/README.md), [stream](bench/stream-results/README.md),
 [save](bench/save-results/README.md) and [earlier client](bench/results/README.md)

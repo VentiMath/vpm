@@ -27,3 +27,20 @@ package managers each passed the loopback test on Node 24 and Bun 1.5 with
 23 result comparisons and 25 decoded requests. The Bun install also passed
 type checking, the build and 210 test files. These are isolated consumer
 results. No cloud credentials or live database were used.
+
+## Storage and document client trial
+
+A separate preview installs the VPM Storage, Firestore and Firestore API
+clients alongside the above group. The document client profile is assembled
+by `document-profile.cjs` and excludes the generated Admin implementation.
+The unchanged Functions calls matched the same 23 results and 25 requests
+on fresh and frozen npm and Bun layouts. The Bun lockfile contained 222
+records and 210 distinct package names. The 210-file Functions suite,
+build and type check passed on this layout as well. This preview used local
+archive references for unreleased packages.
+
+Run `node scripts/google-firestore-sdk-conformance/signed-urls.cjs <install-root>`
+and repeat with Bun. The check uses an ephemeral key to verify default and
+V4 read signatures through both Firebase Admin and the direct client. It
+also checks that the bucket class is shared across these callers. Run the
+document client type fixture from `document-types.ts.txt` in this layout.
