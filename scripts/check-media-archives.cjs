@@ -182,7 +182,7 @@ try {
       assert.doesNotMatch(entries.join('\n'),/(?:test|bench|node_modules)\/|\.map$|busboy|database-compat/);
     }
     if (name === 'vgoogle-cloud-firestore') {
-      assert.deepEqual(metadata.dependencies, {'vfast-deep-equal':require('../packages/vfast-deep-equal/package.json').version,'vgoogle-cloud-firestore-api':'0.1.0','vgoogle-gax':require('../packages/vgoogle-gax/package.json').version,'vopentelemetry-api':'0.1.0','vgoogle-auth-library':require('../packages/vgoogle-auth-library/package.json').version});
+      assert.deepEqual(metadata.dependencies, {'vfast-deep-equal':require('../packages/vfast-deep-equal/package.json').version,'vgoogle-cloud-firestore-api':'0.1.0','vgoogle-gax':require('../packages/vgoogle-gax/package.json').version,'vopentelemetry-api':require('../packages/vopentelemetry-api/package.json').version,'vgoogle-auth-library':require('../packages/vgoogle-auth-library/package.json').version});
       const entries=run('tar',['-tzf',packed]).trim().split('\n').filter(f=>!f.endsWith('/')).map(f=>f.replace(/^package\//,''));
       const files=dir=>fs.readdirSync(path.join(root,'packages',name,dir),{recursive:true}).filter(f=>fs.statSync(path.join(root,'packages',name,dir,f)).isFile()).map(f=>dir+'/'+f);
       assert.deepEqual(entries.sort(),['LICENSE','README.md','PROVENANCE.json','package.json',...files('app'),...files('build'),...files('types')].sort());

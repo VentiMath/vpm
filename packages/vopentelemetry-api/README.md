@@ -1,5 +1,18 @@
 # vopentelemetry-api
 
+## Firestore application build
+
+The Functions archive exposes the independently written context and tracing
+API in `sdk/`. It shares providers with OpenTelemetry 1.x and keeps a tracer
+obtained before SDK registration usable afterwards. It has no exporter.
+The application build excludes the broader workspace distribution below,
+including baggage, logs, metrics, trace-state construction and experimental APIs.
+The [isolated measurements](bench/isolated) cover the application build.
+The [provider test](../../scripts/otel-conformance/sdk.cjs) checks three
+concurrent requests with nested GAX attempts under each provider owner.
+
+## Workspace implementation
+
 OpenTelemetry's API and no-op implementations, based on **@opentelemetry/api
 1.10.0**, with isolated baggage entries and validated, cached trace state.
 Zero runtime dependencies. Node 24, Bun and native browser ESM.

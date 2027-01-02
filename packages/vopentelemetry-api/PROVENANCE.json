@@ -237,5 +237,9 @@
     "Immutable TraceState tracks serialized length and caches serialized output.",
     "Retains the 1.10.0 global API compatibility version and symbol, including experimental exports; omits source maps."
   ],
-  "scope": "API and no-op implementations, not a telemetry SDK/exporter. Original global registration and provider interoperability remain in place."
+  "scope": "API and no-op implementations, not a telemetry SDK/exporter. Original global registration and provider interoperability remain in place.",
+  "functionsProfile": {
+    "path": "sdk/",
+    "implementation": "Independent VPM context and tracing implementation for Firestore and GAX. Shared registry, span keys and numeric codes are OpenTelemetry API interoperability requirements. No dist files in this profile."
+  }
 }

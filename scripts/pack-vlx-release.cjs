@@ -33,6 +33,13 @@ function build({ref,tag,out,externalPins={},packageName='vlx',tagPrefix='vlx',in
     }
     assert.equal(original.version,baseline.version,name+': package version must match the upstream baseline');
    }
+   if(name==='vopentelemetry-api') {
+    published.description='Context and tracing API for Firestore and GAX';
+    published.main='./sdk/index.cjs';
+    published.types='./sdk/index.d.ts';
+    published.exports={'.':{types:published.types,import:'./sdk/index.mjs',require:published.main},'./package.json':'./package.json'};
+    published.files=['sdk','LICENSE','README.md','PROVENANCE.json'];
+   }
    if(name==='vgrpc-js') {
     // Package only the Firestore application client. No server or diagnostic
     // modules, legacy implementation, or declarations for those APIs.
