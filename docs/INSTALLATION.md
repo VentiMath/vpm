@@ -1,5 +1,26 @@
 # Installing VPM packages
 
+## Bun test declarations
+
+Use [vbun-types 1.5.0](../packages/vbun-types) as a development dependency
+in each test project. The [manifest](https://github.com/VentiMath/vpm/releases/download/vbun-types-1.5.0/consumer-package.json)
+has one pin. Verify the archive against [SHA256SUMS](https://github.com/VentiMath/vpm/releases/download/vbun-types-1.5.0/SHA256SUMS).
+
+1. Remove the direct `@types/bun` or `bun-types` dependency.
+   Replace `bun` or `bun-types` in `compilerOptions.types` with `vbun-types`.
+   Keep importing tests from `bun:test`.
+2. Keep Node declarations for projects that use Node APIs. The site and
+   Functions used `@types/node` 24.19.5 with `"types": ["vbun-types", "node"]`.
+   Preserve any additional project types.
+3. Check the resolved records in each lockfile. If Bun retains nested
+   Node 22 copies, temporarily override `@types/node` to 24.19.5 in that
+   project. Install, remove that override, reinstall and repeat with
+   `--frozen-lockfile`. Verify the intended types with `tsc --listFiles`.
+
+The [published install checks](../scripts/release-verification/2027-01-01-bun-types.json)
+cover the site and Functions. The package supplies test types only. It does
+not install a runtime or implement Bun's general server and subprocess APIs.
+
 ## Functions host and payments
 
 Use the [two public pins](https://github.com/VentiMath/vpm/releases/download/vfunctions-framework-5.0.5/consumer-package.json)

@@ -1,0 +1,32 @@
+{
+  "checkedOn": "2027-01-01",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.5.0",
+    "TypeScript 7.1.2"
+  ],
+  "verification": [
+    "All four public assets matched the local files and GitHub digests. Fresh and frozen npm and Bun installs passed strict Bundler and NodeNext consumers using only the archive for project declarations.",
+    "Public URL tested in separate web and Functions installs using TypeScript 7.1.2 and @types/node 24.19.5. Both builds passed. Ten authentication test files and the server-backed reader test passed.",
+    "All 210 Functions test files passed with the discovery helper included in the build fixture. The runtime check loaded all 73 functions.",
+    "The site lock fell from 683 to 682 records. The Functions lock stayed at 173 after deduplication. Each root resolved one @types/node and one undici-types, with no @types/bun or bun-types."
+  ],
+  "devDependencies": {
+    "vbun-types": "https://github.com/VentiMath/vpm/releases/download/vbun-types-1.5.0/vbun-types-1.5.0.tgz"
+  },
+  "releases": [
+    {
+      "tag": "vbun-types-1.5.0",
+      "sourceCommit": "bc141bd5c9258c9809632877f5a284d6364d7fb1",
+      "publishedAt": "2027-01-02T05:19:57Z",
+      "package": "vbun-types",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vbun-types-1.5.0/vbun-types-1.5.0.tgz",
+      "archiveSha256": "a0c065932da04b68bc8f80a8d098bb18b6ecbe537bacc784a9f164f75de88eaf",
+      "archives": 1,
+      "assets": 4,
+      "checksumsSha256": "71280d223b6133689d0e35f135604de0687f76c6abe3a94077c6b43ce7ca5ad2",
+      "helpers": []
+    }
+  ]
+}
