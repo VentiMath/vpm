@@ -73,3 +73,14 @@ On that runtime, merging indexed and non-indexed geometry returns null. The refe
 An isolated Bun 1.5.0 install replaced the Bun forwarding package and Three.js declarations with both local archives. The project’s type list named `node`, `vbun-types` and `vthree-types`. No runtime import changed. A second install from the frozen lockfile passed TypeScript 7.1.2 checking. The file list shrank from 5,056 to 4,591, and the root lockfile from 777 to 770 package records. Neither upstream declaration set appeared in the new compiler file list.
 
 All 181 tests in the 25 files directly importing Three.js passed. Of three additional test files covering Bun mocks and parameterized tests, two passed. The third had two accessible link name assertions that also failed in the unmodified control.
+
+### Functions project
+
+In an isolated Functions install with the VPM host and Stripe candidates,
+replace the development dependency on `bun-types` with the `vbun-types`
+archive and `@types/node` 24.19.5. Set `compilerOptions.types` to
+`["vbun-types", "node"]` and leave test imports unchanged. Both a fresh
+archive install and the frozen lock resolved with Bun 1.5.0. TypeScript 7.1.2
+checked the project, the build loaded all 73 functions, and all 210 test
+files passed. The [fixture](../../packages/vbun-types/test/consumer.mts)
+checks primitive matcher arguments, negation and asynchronous values.

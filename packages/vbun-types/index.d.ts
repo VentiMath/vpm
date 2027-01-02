@@ -85,6 +85,9 @@ declare module "bun:test" {
     toEqual(value: unknown): void;
     toBeTruthy(): void;
     toBeFalsy(): void;
+    toBeFalse(): void;
+    toBeNumber(): void;
+    toBeString(): void;
     toBeDefined(): void;
     toBeUndefined(): void;
     toBeNull(): void;

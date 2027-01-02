@@ -75,3 +75,15 @@ it.each([
   const mutable: { rows: string[]; loading: boolean } = state;
   expect(mutable.rows).toHaveLength(0);
 });
+
+// Store snapshots and deserialized values have no asserted primitive type.
+declare const stored: Record<string, unknown>;
+expect(stored.round).toBeNumber();
+expect(stored.message).toBeString();
+expect(stored.closed).toBeFalse();
+expect(stored.reopened).not.toBeFalse();
+await expect(Promise.resolve(stored.round)).resolves.toBeNumber();
+// @ts-expect-error primitive matchers take no expected value
+expect(stored.message).toBeString("hello");
+// @ts-expect-error the async variant has the same argument list
+await expect(Promise.resolve(stored.closed)).resolves.toBeFalse(false);
