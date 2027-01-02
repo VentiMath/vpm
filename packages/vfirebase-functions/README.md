@@ -192,3 +192,39 @@ separate work.
 2026 change, historical DST, exact event instants and runtime data requirements.
 The current implementation passes; timezone rules remain supplied by the runtime
 or scheduling service rather than a fixed provincial offset.
+
+## Installed application
+
+This package and `vfirebase-admin` were tested together from local archives.
+The application trial passed type checking, compilation and 210 test files.
+Both the development install and the production-only install loaded 73
+endpoints. Firebase CLI 15.13.0 discovered the same endpoint definitions,
+three parameters and required APIs as the original SDK. This trial used
+local services and offline discovery. Public distribution of this pair
+and the HTTP dependencies is still pending.
+
+Use one `vfirebase-admin` peer. Change the SDK imports, including mocks and
+tooling, and use `vgoogle-cloud-storage` where a caller imports Storage
+directly. Test doubles can import `Request` and `Response` as types from
+`vfirebase-functions/v2/https` to match the signatures of the HTTP handlers.
+The Functions Framework remains installed separately.
+
+Firebase CLI looks up the conventional SDK name for automatic discovery.
+With the VPM name, generate a fresh manifest in the Functions directory
+after compiling and before discovery.
+
+```sh
+FUNCTIONS_MANIFEST_OUTPUT_PATH="$PWD/functions.yaml" ./node_modules/.bin/firebase-functions .
+```
+
+Treat this file as a transient build artifact. Discard it after use so a
+subsequent build cannot reuse stale endpoints. The [installed application
+check](../../scripts/firebase-functions-conformance/installed-app.cjs)
+compares manifests in temporary copies and checks that Admin, Storage and
+Auth are shared. See the [reproduction steps](../../scripts/firebase-functions-conformance/README.md#installed-consumers).
+
+The [integration benchmark](bench/integration/README.md) separates per-request
+costs from deployment work. On Node, an initialized HTTP handler took 7.9%
+less time, structured callable encoding took 41.9% longer and serializing 64
+fresh endpoints took 23.1% longer. On Bun the encoding case took 12.3% less
+time and the HTTP comparison was inconclusive.

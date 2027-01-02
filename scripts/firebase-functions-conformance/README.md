@@ -81,3 +81,24 @@ paths; it never modifies the app. On `7a8aad2c`, both report the same 18 error
 locations. Four existing mock-request diagnostics differ in their incompatible
 Express field; the runner verifies exactly those changes. The other 14 diagnostics
 match. Missing image dependencies mean this is not a clean app typecheck.
+
+## Installed consumers
+
+Start with two isolated, built copies of the same Functions application. One
+uses the original SDKs. The other uses the VPM pair with the same configuration.
+Pass the directories that contain package.json, lib and node_modules. On Linux
+or macOS, run these commands from the repository root with Node 24.
+
+```sh
+VPM_ADMIN_INSTALL="$candidate" node scripts/firebase-admin-conformance/callers.cjs
+node scripts/jwks-conformance/installed-admin.cjs "$candidate"
+VPM_FUNCTIONS_INSTALL="$candidate" node scripts/firebase-functions-conformance/callers.cjs
+FIREBASE_TOOLS_DIR="$tools" node scripts/firebase-functions-conformance/installed-app.cjs "$control" "$candidate"
+```
+
+Repeat the first three checks with Bun. The final check can take additional
+candidate directories, such as a production-only npm install. Set `tools` to
+the installed firebase-tools 15.13.0 package directory to compare the CLI's
+discovered builds as well as the serialized manifests. Omit FIREBASE_TOOLS_DIR
+for just the manifests and dependency identity checks. The script uses
+temporary directories and a demo project ID. It only loads local SDK code.

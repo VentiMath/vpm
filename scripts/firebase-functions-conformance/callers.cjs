@@ -9,7 +9,9 @@
 const assert = require('node:assert/strict'), path = require('node:path'), {spawnSync} = require('node:child_process');
 const roots = {
   upstream: path.join(__dirname, 'node_modules/firebase-functions'),
-  vpm: path.resolve(__dirname, '../../packages/vfirebase-functions'),
+  vpm: process.env.VPM_FUNCTIONS_INSTALL
+    ? path.resolve(process.env.VPM_FUNCTIONS_INSTALL, 'node_modules/vfirebase-functions')
+    : path.resolve(__dirname, '../../packages/vfirebase-functions'),
 };
 
 async function child(library) {
@@ -54,7 +56,9 @@ async function child(library) {
   const endpoints = Object.fromEntries(Object.entries({...functions, trigger}).map(([name, fn]) => [name, fn.__endpoint]));
 
   // Host: one VPM Express app with the Functions Framework's parsers.
-  const express = require('../../packages/vexpress');
+  const express = process.env.VPM_FUNCTIONS_INSTALL
+    ? require('node:module').createRequire(path.join(roots.vpm, 'package.json'))('vexpress')
+    : require('../../packages/vexpress');
   const app = express();
   const keep = (request, response, buffer) => { request.rawBody = buffer; };
   app.use(express.json({limit: '32mb', verify: keep}));
@@ -68,7 +72,7 @@ async function child(library) {
   const call = async (name, init = {}) => {
     const response = await fetch(base + name, init);
     const headers = {};
-    for (const key of ['content-type', 'access-control-allow-origin', 'access-control-allow-methods', 'vary']) if (response.headers.has(key)) headers[key] = response.headers.get(key);
+    for (const key of ['content-type', 'access-control-allow-origin', 'access-control-allow-methods', 'access-control-allow-headers', 'vary']) if (response.headers.has(key)) headers[key] = response.headers.get(key);
     return {status: response.status, headers, body: await response.text()};
   };
   const json = body => ({method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(body)});
@@ -76,6 +80,21 @@ async function child(library) {
   out.api = await call('/api?term=1', json({answer: 7}));
   out.corsPreflight = await call('/cors', {method: 'OPTIONS', headers: {origin: 'https://ventimath.example', 'access-control-request-method': 'POST'}});
   out.cors = await call('/cors', {headers: {origin: 'https://ventimath.example'}});
+  const requested = 'authorization,content-type';
+  for (const target of ['cors', 'grade']) {
+    for (const site of ['app', 'preview']) {
+      const origin = 'https://' + site + '.example';
+      const preflight = await call('/' + target, {method: 'OPTIONS', headers: {
+        origin, 'access-control-request-method': 'POST', 'access-control-request-headers': requested,
+      }});
+      assert.equal(preflight.status, 204);
+      assert.equal(preflight.body, '');
+      assert.equal(preflight.headers['access-control-allow-origin'], origin);
+      assert.equal(preflight.headers['access-control-allow-headers'], requested);
+      if (target === 'grade') assert.equal(preflight.headers['access-control-allow-methods'], 'POST');
+      out[target + '-' + site] = preflight;
+    }
+  }
   out.fails = await call('/fails');
   out.gradeSignedIn = await call('/grade', {...json({data: {answer: '42'}}), headers: {'content-type': 'application/json', authorization: 'Bearer ' + idToken}});
   out.gradeAnonymous = await call('/grade', json({data: {answer: '41'}}));
