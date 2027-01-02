@@ -195,3 +195,15 @@ archive gates check CommonJS, ESM and TypeScript 7 declarations.
 [Provenance](PROVENANCE.json) identifies the pinned source and changes. The
 upstream MIT [license](LICENSE) is preserved. Tests, comparison fixtures and
 benchmark results are excluded from package archives.
+
+### Admin integration
+
+Run `node scripts/jwks-conformance/installed-admin.cjs` from the repository
+root or pass the top-level consumer directory as an argument to check an
+installed archive. The test uses Admin's actual key fetcher against a local
+server. Eight concurrent reads share one fetch. A refresh with duplicate
+identifiers fails, and the next valid rotation replaces the old key.
+
+The [integration benchmark](bench/integration/README.md) isolates key import,
+simultaneous reads and cache hits. It uses a fixed in-memory key document,
+so these figures exclude HTTP latency.
