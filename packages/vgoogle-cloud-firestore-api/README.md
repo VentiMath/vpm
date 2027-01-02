@@ -1,5 +1,24 @@
 # vgoogle-cloud-firestore-api
 
+## Document client for Functions
+
+The application profile binds the 17 document methods to `vgoogle-gax`
+using the service table, retry configuration and schema from Google.
+It contains its own client implementation and typed transport surface.
+The high-level document types live in `vgoogle-cloud-firestore`. The
+profile excludes the Admin client, generated JavaScript, private test
+hooks and the workspace client’s legacy subpaths. It has one direct
+dependency. Use it through the matching Firestore package.
+
+[Document tests](test/document-client.test.cjs) exercise remote-call
+headers with immutable inputs, paged results, stream iteration, channel
+shutdown, failed initialization and a REST read above the safe integer
+range. [Isolated measurements](bench/isolated/README.md) use identical
+stub responses for both implementations. The separate loopback check
+compared 23 high-level results and 25 decoded requests on Node and Bun.
+
+## Full workspace package
+
 Cloud Firestore and Firestore Admin API clients targeting
 **@google-cloud/firestore-api 0.7.1**, the latest stable release checked
 October 31, 2026. One transport stack (`vgoogle-gax`, `vgoogle-logging-utils`,
@@ -116,7 +135,7 @@ Upstream's client classes report their names as `FirestoreClient` and
 `innerApiCalls`, `descriptors`, `firestoreStub` and so on) keep their names and
 roles, since its own unit tests and some callers stub them.
 
-## Evidence
+## Workspace evidence
 
 - [Upstream suite](../../scripts/firestore-api-conformance/README.md): the 320
   generated unit tests of the 0.7.1 release pass unchanged on Node and Bun, on

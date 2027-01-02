@@ -66,5 +66,15 @@
     "getOperation, cancelOperation, deleteOperation and listOperationsAsync accept a missing request.",
     "Status details are decoded for long-running and paged calls as well as unary calls, and details this service cannot decode are kept.",
     "Path builders name a missing argument instead of failing inside the template."
-  ]
+  ],
+  "implementation": {
+    "kind": "independent document client with retained workspace compatibility surface",
+    "application": "application/index.cjs and its declarations bind the Firestore document RPCs to vgoogle-gax. The staged client ships no generated JavaScript or Firestore Admin runtime.",
+    "data": [
+      "lib/services.js",
+      "v1/firestore_client_config.json",
+      "protos/protos.json"
+    ],
+    "workspace": "The derived files and broader generated API described above remain available in workspace packages only."
+  }
 }

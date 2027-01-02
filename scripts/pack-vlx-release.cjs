@@ -33,6 +33,7 @@ function build({ref,tag,out,externalPins={},packageName='vlx',tagPrefix='vlx',in
     }
     assert.equal(original.version,baseline.version,name+': package version must match the upstream baseline');
    }
+   if(name==='vgoogle-cloud-firestore-api') require('./google-firestore-sdk-conformance/document-profile.cjs')(published);
    if(name==='vgoogle-gax') {
     // Admin, LRO and bundling adapters are workspace-only. The two schemas
     // are protocol data. Both the REST and RPC implementations use the cache.

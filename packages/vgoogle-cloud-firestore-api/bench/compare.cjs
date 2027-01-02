@@ -3,8 +3,8 @@
 // own default gax stack: upstream 0.7.1 on google-gax 6.14.0, VPM on vgoogle-gax.
 const assert = require('node:assert/strict'), path = require('node:path');
 const fixture = path.resolve(__dirname, '../../../scripts/firestore-api-conformance/node_modules');
-const upstream = require(path.join(fixture, '@google-cloud/firestore-api'));
-const vpm = require('..');
+const upstream = path.join(fixture, '@google-cloud/firestore-api');
+const vpm = path.resolve(__dirname,'../application/index.cjs');
 const {PassThrough} = require('node:stream');
 const database = 'projects/p/databases/(default)', parent = database + '/documents';
 const document = i => ({name: parent + '/items/' + i, fields: {n: {integerValue: String(i)}}, createTime: {seconds: 1}, updateTime: {seconds: 2}});
@@ -29,27 +29,27 @@ function transport() {
   };
 }
 const options = {projectId: 'p', auth: {getUniverseDomain: async () => 'googleapis.com', getProjectId: async () => 'p'}};
-const json = require('../protos/protos.json');
-const env = {transport, options, parent, database, json};
+// Substitute identical stub factories outside the timed loop.
+function connect(lib) {
+  if (lib === require(vpm)) {
+    const gax = require('vgoogle-gax');
+    class LocalTransport extends gax.GrpcClient { async createStub() { return transport(); } }
+    return new lib.FirestoreClient(options, {...gax, GrpcClient:LocalTransport});
+  }
+  const client = new lib.v1.FirestoreClient(options);
+  client._gaxGrpc.createStub = async () => transport();
+  return client;
+}
+const env = {options, parent, database, connect};
 // Each variant gets freshly compiled case code (see docs/DEVELOPMENT.md).
-const prelude = 'const {transport, options, parent, database} = env;\n' +
-  'const connected = () => { const client = new lib.v1.FirestoreClient(options); client._gaxGrpc.createStub = async () => transport(); return client; };\n';
-const compiled = body => async lib => new Function('lib', 'env', prelude + body)(lib, env);
+const prelude = 'const {connect, options, parent, database} = env;\n' +
+  'const connected = () => connect(lib);\n';
+const compiled = body => async file => new Function('lib', 'env', prelude + body)(require(file), env);
 const cases = [
   {name: 'construct / FirestoreClient', make: compiled('return () => new lib.v1.FirestoreClient(options).apiEndpoint;'), validate: v => assert.equal(v, 'firestore.googleapis.com')},
-  {name: 'construct / FirestoreAdminClient with operations', make: compiled('return () => new lib.v1.FirestoreAdminClient(options).universeDomain;'), validate: v => assert.equal(v, 'googleapis.com')},
   {name: 'unary / getDocument', async: true, make: compiled('const client = connected(); const request = {name: parent + "/items/1"}; return async () => (await client.getDocument(request))[0].name;'), validate: v => assert.equal(v, parent + '/items/1')},
   {name: 'paged / listDocuments, 2 pages', async: true, make: compiled('const client = connected(); return async () => (await client.listDocuments({parent, collectionId: "items"}))[0].length;'), validate: v => assert.equal(v, 6)},
   {name: 'server stream / runQuery, 10 results', async: true, make: compiled('const client = connected(); return () => new Promise((resolve, reject) => { let n = 0; client.runQuery({parent, structuredQuery: {}}).on("data", () => { n++; }).on("error", reject).on("end", () => resolve(n)); });'), validate: v => assert.equal(v, 10)},
-  // Upstream parses the 300 KB proto JSON again on every error with details.
-  {name: 'error / status detail decoding', async: true, make: compiled(`
-    const client = new lib.v1.FirestoreAdminClient(options);
-    client.initialize = () => Promise.resolve();
-    const root = client._gaxModule.protobuf.Root.fromJSON(env.json);
-    const Any = root.lookupType('google.protobuf.Any'), Index = root.lookupType('google.firestore.admin.v1.Index');
-    const value = Index.encode({name: 'idx'}).finish();
-    client.innerApiCalls.getIndex = () => Promise.reject(Object.assign(new Error('failed'), {statusDetails: [Any.create({type_url: 'type.googleapis.com/google.firestore.admin.v1.Index', value})]}));
-    return async () => { try { await client.getIndex({name: 'n'}); } catch (error) { return error.statusDetails[0].name; } };`), validate: v => assert.equal(v, 'idx')},
 ];
-require('../../../scripts/bench-paired.cjs').run({root: path.resolve(__dirname, '..'), upstream, vpm, cases,
-  files: ['package.json', 'index.js', 'lib/client.js', 'lib/services.js', 'bench/compare.cjs', '../vgoogle-gax/package.json', '../../scripts/firestore-api-conformance/package-lock.json']}).catch(e => {console.error(e); process.exitCode = 1;});
+require('../../../scripts/bench-process.cjs').run({root: path.resolve(__dirname, '..'), upstream, vpm, cases,
+  files: ['package.json', 'application/index.cjs', 'lib/services.js','v1/firestore_client_config.json','protos/protos.json', 'bench/compare.cjs', '../vgoogle-gax/package.json','../vgoogle-gax/app-runtime','../../scripts/firestore-api-conformance/node_modules/@google-cloud/firestore-api/build', '../../scripts/firestore-api-conformance/package-lock.json']}).catch(e => {console.error(e); process.exitCode = 1;});

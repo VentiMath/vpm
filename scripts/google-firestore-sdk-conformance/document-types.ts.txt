@@ -1,0 +1,10 @@
+import {Firestore, Filter} from '@google-cloud/firestore';
+import {Storage} from '@google-cloud/storage';
+import {FirestoreClient} from 'vgoogle-cloud-firestore-api';
+const db = new Firestore({projectId:'test'});
+db.collection('lessons').where(Filter.or(Filter.where('visible','==',true),Filter.where('category','in',['x','y']))).get();
+new Storage().bucket('assets').file('practice/test.pdf').getSignedUrl({version:'v4',action:'read',expires:Date.now()+10000});
+new FirestoreClient({projectId:'test'}).getDocument({name:'documents/a/b'});
+// @ts-expect-error administrative clients are excluded
+import {FirestoreAdminClient} from 'vgoogle-cloud-firestore-api';
+void FirestoreAdminClient;
