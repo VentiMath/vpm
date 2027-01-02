@@ -207,3 +207,12 @@ or production-throughput improvement is claimed.
 
 [Six raw reports](bench/results) retain all samples, runtime metadata, consumed
 checksums, source/fixture/dependency hashes and the exact harness hash.
+
+### Firebase Functions
+
+`vfirebase-functions` resolves the origin for each invocation. The
+[Functions benchmark](bench/integration/README.md) includes policy construction
+in the cost of each GET and preflight. In the Node 24 run, these three paths
+took 13–15% less time than cors 2.8.6. Bun's control spread or order sensitivity
+left the direction uncertain. The HTTP checks cover reflected origins and
+requested headers across successive requests to the same handlers.
