@@ -9,9 +9,10 @@ const config = require('./release.cjs');
 const sha = file => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 
 module.exports = ({dir,manager,manifest,consumer,local,published,run}) => {
-  const item = manifest.packages[0];
-  const key = config.installAs[item.name];
-  const dependencies = published ? consumer.dependencies : {[key]:local[item.name]};
+  const installName = item => config.installAs[item.name] ?? item.name;
+  const dependencies = published ? consumer.dependencies : Object.fromEntries(
+    manifest.packages.map(item => [installName(item), local[item.name]])
+  );
   const metadata = {private:true, main:'entry.cjs', dependencies};
   fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify(metadata));
   fs.writeFileSync(path.join(dir, 'entry.cjs'), `
@@ -23,15 +24,21 @@ module.exports = ({dir,manager,manifest,consumer,local,published,run}) => {
   const lock = path.join(dir,npm?'package-lock.json':'bun.lock');
   const flags = ['--ignore-scripts',...(npm?['--no-audit','--no-fund']:[])];
   function verify() {
-    const folder = path.join(modules,key);
-    assert.equal(sha(path.join(folder,'package.json')),item.packageJsonSHA256);
-    for (const [file,hash] of Object.entries(item.sourceFiles)) assert.equal(sha(path.join(folder,file)),hash,file);
-    assert.deepEqual(require(path.join(folder,'package.json')).dependencies,config.externalPins);
+    for (const item of manifest.packages) {
+      const folder = path.join(modules, installName(item));
+      const pkg = path.join(folder, 'package.json');
+      assert.equal(sha(pkg), item.packageJsonSHA256);
+      const metadata = JSON.parse(fs.readFileSync(pkg));
+      assert.equal(metadata.name, item.name);
+      assert.deepEqual(metadata.dependencies ?? {}, item.name === 'vfunctions-framework' ? config.externalPins : {});
+      for (const [file, hash] of Object.entries(item.sourceFiles)) assert.equal(sha(path.join(folder, file)), hash, file);
+    }
+    require('../stripe-conformance/installed.cjs')(dir, manager, run, false);
     run('node',[require.resolve('./launch.cjs'),dir],dir);
   }
   run(manager,['install',...flags],dir);
   const bytes = fs.readFileSync(lock);
-  if (published) assert.ok(bytes.includes(item.url));
+  if (published) for (const item of manifest.packages) assert.ok(bytes.includes(item.url), item.name);
   for (const url of Object.values(config.externalPins)) assert.ok(bytes.includes(url),url);
   verify();
   fs.rmSync(modules,{recursive:true,force:true});

@@ -30,9 +30,11 @@ After installing a packed package and its VPM dependencies, use the
 vfunctions-framework --source=. --target=hello --port=8080
 ```
 
-This repository currently provides workspace packages and standard package
-archives; it does not claim that these names are published in a registry. To
-inspect or pack this package, run `bun pm pack` in this directory. The
+The [release manifest for consumers](https://github.com/VentiMath/vpm/releases/download/vfunctions-framework-5.0.5/consumer-package.json)
+pins the Framework and Stripe archives. Install the host under the
+[buildpack key](#google-buildpack-integration) for Firebase Functions.
+Its five dependencies resolve to VPM archives directly. Applications
+using only the host can omit the Stripe pin. The
 [archive gate](../../scripts/check-media-archives.cjs) demonstrates isolated npm
 and Bun installation of the complete dependency tree.
 

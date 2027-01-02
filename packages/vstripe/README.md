@@ -5,7 +5,7 @@ creation and signed snapshot webhook events. Targets **stripe 23.1.0**, with
 comparison controls against the app's **17.7.0**. Node 24 and Bun; no runtime
 package dependencies. Current upstream 23.1.0 also has no runtime dependencies;
 that reduction is relative to the app's 17.7.0, not a gain over current upstream.
-Built, unreleased and not yet adopted.
+The [Functions release](https://github.com/VentiMath/vpm/releases/tag/vfunctions-framework-5.0.5) includes this archive. Install it directly as `vstripe`.
 
 ```js
 import Stripe from 'vstripe';

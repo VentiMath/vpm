@@ -5,8 +5,8 @@ const {existingOverrides} = require('../firebase-functions-conformance/release.c
 const base = 'https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/';
 module.exports = {
   fixture: 'framework',
-  names: ['vfunctions-framework'],
-  direct: ['vfunctions-framework'],
+  names: ['vfunctions-framework', 'vstripe'],
+  direct: ['vfunctions-framework', 'vstripe'],
   installAs: {'vfunctions-framework':'@google-cloud/functions-framework'},
   externalPins: {
     'vexpress': base + 'vexpress-5.3.0.tgz',
