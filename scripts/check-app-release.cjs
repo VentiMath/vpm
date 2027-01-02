@@ -13,7 +13,8 @@ const run=(bin,args,cwd,env={})=>execFileSync(bin,args,{cwd,env:{...process.env,
 async function main(){
  assert.deepEqual(manifest.packages.map(p=>p.name),config.names);
  const consumer=JSON.parse(fs.readFileSync(path.join(directory,'consumer-package.json')));
- const expected={dependencies:{...Object.fromEntries(config.direct.map(n=>[config.installAs?.[n] ?? n,manifest.packages.find(p=>p.name===n).url])),...config.peers}};
+ const section=config.devOnly?'devDependencies':'dependencies';
+ const expected={[section]:{...Object.fromEntries(config.direct.map(n=>[config.installAs?.[n] ?? n,manifest.packages.find(p=>p.name===n).url])),...config.peers}};
  if(config.overrides)expected.overrides=Object.fromEntries(Object.entries(config.overrides).map(([key,name])=>[key,manifest.packages.find(p=>p.name===name).url]));
 
  if(config.existingOverrides)Object.assign(expected.overrides,config.existingOverrides);
@@ -58,7 +59,7 @@ async function main(){
   // A standalone leaf installs directly from its tarball with either manager.
   const scheduler=family==='vscheduler';
   const stagedBun=!scheduler&&manager==='bun'&&!published&&!config.leaf&&!tiptap;
-  const pins=published?consumer.dependencies:local;
+  const pins=published?consumer[section]:local;
   // Bun resolves nested tarball URLs even with local overrides. Install the
   // standalone helpers first and extract the remaining staged archives below.
   const standalone=stagedBun&&(config.contract||config.consumerCheck) ? Object.fromEntries(manifest.packages
@@ -72,7 +73,7 @@ async function main(){
    ? {overrides:published?consumer.overrides:{scheduler:local.vscheduler}}
    : !published&&!stagedBun&&!config.leaf&&!tiptap?{overrides:local}:{};
   if(config.react && config.contract)Object.assign(dependencies,{react:'19.3.1','react-dom':'19.3.1','@types/react':'19.3.0','@types/react-dom':'19.3.0'});
-  fs.writeFileSync(dir+'/package.json',JSON.stringify({private:true,type:'module',dependencies,...packageOverrides}));
+  fs.writeFileSync(dir+'/package.json',JSON.stringify({private:true,type:'module',[section]:dependencies,...packageOverrides}));
   run(manager,manager==='npm'?['install','--ignore-scripts','--no-audit','--no-fund']:['install','--ignore-scripts'],dir);
   const lock=path.join(dir,manager==='npm'?'package-lock.json':'bun.lock');
   const frozen=fs.readFileSync(lock);
@@ -81,6 +82,10 @@ async function main(){
   }
   const checkScheduler=scheduler&&require('./scheduler-conformance/installed.cjs');
   if(scheduler)checkScheduler(dir,manager,run,manifest.packages[0],true,installOnly);
+  if(config.devOnly){
+   require(fixture+'/installed.cjs')(fs.realpathSync(dir),manager,run,family);
+   fs.rmSync(dir+'/node_modules',{recursive:true,force:true});
+  }
   const siteHelper=config.fixture==='site-helpers';
   if(siteHelper)require(fixture+'/installed.cjs')(fs.realpathSync(dir),manager,run,family,true);
   if(family==='vprismjs'){

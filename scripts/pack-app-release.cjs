@@ -81,6 +81,7 @@ const configs={
  'vfirebase-auth':{names:['vfirebase-auth'],direct:['vfirebase-auth'],fixture:'firebase-client',leaf:true},
  'vfirebase-storage':{names:['vfirebase-storage'],direct:['vfirebase-storage'],fixture:'firebase-client',leaf:true},
  'vperfect-scrollbar':{names:['vperfect-scrollbar'],direct:['vperfect-scrollbar'],fixture:'perfect-scrollbar',leaf:true},
+ 'vbun-types':{names:['vbun-types'],direct:['vbun-types'],fixture:'build-types',leaf:true,devOnly:true},
  'vtype-fest':{names:['vtype-fest'],direct:['vtype-fest'],fixture:'type-fest',leaf:true},
  vnotistack:{names:['vnotistack','vgoober','vclsx','vreact-transition-group'],direct:['vnotistack'],fixture:'notistack'},
  'vreact-i18next':{names:['vreact-i18next','vi18next'],direct:['vreact-i18next','vi18next'],fixture:'react-i18next'},
@@ -103,6 +104,7 @@ function build({family,ref,tag,out}) {
  Object.assign(consumer.dependencies,config.peers);
  if(config.overrides)consumer.overrides=Object.fromEntries(Object.entries(config.overrides).map(([peer,name])=>[peer,manifest.packages.find(p=>p.name===name).url]));
  if(config.existingOverrides)Object.assign(consumer.overrides,config.existingOverrides);
+ if(config.devOnly){consumer.devDependencies=consumer.dependencies;delete consumer.dependencies;}
  fs.writeFileSync(path.join(out,'consumer-package.json'),JSON.stringify(consumer,null,2)+'\n');
  const files=[...manifest.packages.map(p=>p.asset),'consumer-package.json','release-manifest.json'];
  if(family==='vmui-material'){

@@ -95,3 +95,16 @@ With Node 24.19.5 declarations and the packed candidate at both installation
 roots, the production web build and the server-backed reader test passed
 with the Functions install detached. A separate Functions install passed
 the runtime check and all 210 test files.
+
+## Bun declaration releases
+
+Pack the `vbun-types` family with `scripts/pack-app-release.cjs` and check
+the output with `scripts/check-app-release.cjs`. The consumer manifest has
+one development dependency. Use `--published` on the check after release
+to compare all public assets and install from the release URL.
+
+The [installed consumer](installed.cjs) compiles the same test cases with
+the web and server library lists, without a Node type package in scope.
+It checks both the first installation and a second one rebuilt from the
+lockfile. This isolates the Bun declarations. Applications importing Node
+APIs still need declarations for those APIs.
