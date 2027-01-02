@@ -102,3 +102,26 @@ the installed firebase-tools 15.13.0 package directory to compare the CLI's
 discovered builds as well as the serialized manifests. Omit FIREBASE_TOOLS_DIR
 for just the manifests and dependency identity checks. The script uses
 temporary directories and a demo project ID. It only loads local SDK code.
+
+## Coordinated release
+
+Use the repository's application release scripts with family
+`vfirebase-functions` and an empty output directory. The manifest pins the
+Admin peer at the root, includes a direct Storage URL for callers that import
+it, and records the Framework's override keys. Firestore and Storage remain
+optional dependencies of Admin. Enable both for the application.
+
+```sh
+node scripts/pack-app-release.cjs --family vfirebase-functions --ref HEAD --tag vfirebase-functions-7.4.0 --out "$out"
+node scripts/check-app-release.cjs "$out"
+# Once the assets are published
+node scripts/check-app-release.cjs "$out" --published
+```
+
+The staged check extracts the exact new archives over isolated installs
+because their public URLs do not exist yet. The published check downloads
+each asset and installs the public manifest without local substitutions.
+Both compare installed files against their digests, recreate both dependency
+layouts from their lockfiles and send HTTP requests through the original
+Functions Framework on Node and Bun. Use the installed consumer check above
+for the application's own compiled exports and CLI discovery.

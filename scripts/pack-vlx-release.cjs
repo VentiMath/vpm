@@ -33,6 +33,14 @@ function build({ref,tag,out,externalPins={},packageName='vlx',tagPrefix='vlx',in
     }
     assert.equal(original.version,baseline.version,name+': package version must match the upstream baseline');
    }
+   if(name==='vfirebase-functions') {
+    assert.deepEqual(published.peerDependencies,{'vfirebase-admin':'workspace:*'});
+    assert.deepEqual(published.devDependencies,published.peerDependencies);
+    // The application installs the exact Admin URL at its root. Keep a peer
+    // version for that single registry instead of a second nested Admin.
+    published.peerDependencies['vfirebase-admin']=metadata['vfirebase-admin'].version;
+    delete published.devDependencies;
+   }
    if(name==='vgoogle-cloud-firestore-api') require('./google-firestore-sdk-conformance/document-profile.cjs')(published);
    if(name==='vgoogle-gax') {
     // Admin, LRO and bundling adapters are workspace-only. The two schemas
@@ -146,7 +154,7 @@ function build({ref,tag,out,externalPins={},packageName='vlx',tagPrefix='vlx',in
     else {const bytes=fs.readFileSync(packed);assert.deepEqual(bytes,fs.readFileSync(path.join(dir,relative)),name+'/'+relative);sourceFiles[relative]=hash(bytes);}
    }
    for(const required of ['package.json','LICENSE','PROVENANCE.json','README.md',...(name==='vresvg'?['scan.wasm','src/scan.c','raster-wasm.cjs']:[]),...(name==='vlx'?['raster.cjs','raster-paths.cjs','raster-png.cjs','ACCESSIBILITY.md','font/NOTICE','font/LICENSE','equations.cjs','dom.cjs','dom.mjs','dom.d.ts','react.cjs','react.mjs','react.d.ts','react-renderer.cjs','react-renderer.mjs','styles.cjs','styles.css']:[])])assert.ok(entries.includes('package/'+required),name+': '+required);
-   manifest.packages.push({name,version:published.version,asset:assets[name],url:base+'/'+assets[name],sha256:hash(fs.readFileSync(archive)),packageJsonSHA256:hash(fs.readFileSync(path.join(unpack,'package/package.json'))),dependencies:published.dependencies||{},sourceFiles});
+   manifest.packages.push({name,version:published.version,asset:assets[name],url:base+'/'+assets[name],sha256:hash(fs.readFileSync(archive)),packageJsonSHA256:hash(fs.readFileSync(path.join(unpack,'package/package.json'))),dependencies:published.dependencies||{},...(published.optionalDependencies && {optionalDependencies:published.optionalDependencies}),sourceFiles});
   }
   const top=manifest.packages.find(p=>p.name===packageName);
   assert.ok(tag===tagPrefix+'-'+top.version||tag.startsWith(tagPrefix+'-'+top.version+'-'),'Tag must match the package version');

@@ -36,7 +36,7 @@ Connect are outside this package's scope and are not exported. Their copied
 implementations and the optional GraphQL peers were removed. This does not
 remove the separately implemented Cloud Storage or Admin clients.
 
-Built, not yet released or adopted by VentiMath.
+Install the [paired SDK archives](https://github.com/VentiMath/vpm/releases/tag/vfirebase-functions-7.4.0) with optional dependencies enabled.
 
 | Upstream dependency | Here |
 | --- | --- |
@@ -200,14 +200,16 @@ The application trial passed type checking, compilation and 210 test files.
 Both the development install and the production-only install loaded 73
 endpoints. Firebase CLI 15.13.0 discovered the same endpoint definitions,
 three parameters and required APIs as the original SDK. This trial used
-local services and offline discovery. Public distribution of this pair
-and the HTTP dependencies is still pending.
+local services and offline discovery. The [consumer manifest](https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/consumer-package.json) pins the SDK pair and direct Storage client.
 
 Use one `vfirebase-admin` peer. Change the SDK imports, including mocks and
 tooling, and use `vgoogle-cloud-storage` where a caller imports Storage
 directly. Test doubles can import `Request` and `Response` as types from
 `vfirebase-functions/v2/https` to match the signatures of the HTTP handlers.
-The Functions Framework remains installed separately.
+Keep the Functions Framework installed separately. Its Express, body-parser
+and on-finished imports use the three HTTP overrides in the manifest.
+The other overrides retain the existing Framework and validator helpers.
+Verify the resolved package names when upgrading the host.
 
 Firebase CLI looks up the conventional SDK name for automatic discovery.
 With the VPM name, generate a fresh manifest in the Functions directory

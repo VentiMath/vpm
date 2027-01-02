@@ -20,7 +20,10 @@ function graph(config, hosts, dir, manifest, stage = false) {
   const root = createRequire(path.join(dir,'package.json'));
   const seen = new Set(), names = new Set();
   function check(load, specifier, name) {
-    const file = load.resolve(specifier + '/package.json');
+    // Admin deliberately exports only its service entry points.
+    const file = specifier === 'vfirebase-admin'
+      ? path.resolve(path.dirname(load.resolve(specifier + '/app')), '../../package.json')
+      : load.resolve(specifier + '/package.json');
     if (Object.hasOwn(config.externalPins ?? {}, name)) {
       if (seen.has(file)) return;
       const meta = JSON.parse(fs.readFileSync(file));
@@ -36,7 +39,8 @@ function graph(config, hosts, dir, manifest, stage = false) {
         config.installedHashes[name],name+' external package contents');
       seen.add(file);
       for (const [dep,url] of Object.entries(meta.dependencies ?? {})) {
-        assert.equal(url,config.externalPins[dep]);
+        const pin = config.externalEdges?.[name]?.[dep] ?? config.externalPins[dep];
+        assert.equal(url,pin, name + ' -> ' + dep);
         check(createRequire(file),dep,dep);
       }
       return;
@@ -53,7 +57,9 @@ function graph(config, hosts, dir, manifest, stage = false) {
     }
     names.add(name);
     seen.add(file);
-    for (const dep in entry.dependencies) check(createRequire(file),dep,dep);
+    for (const dep of Object.keys({...entry.dependencies, ...entry.optionalDependencies})) {
+      check(createRequire(file),dep,dep);
+    }
   }
   function host(load, keys) {
     for (const key of keys) {
@@ -71,6 +77,7 @@ function graph(config, hosts, dir, manifest, stage = false) {
       check(load,key,replacement);
     }
   }
+  for (const name of config.direct ?? []) check(root,name,name);
   hosts(root, host, owner);
   assert.deepEqual([...names].sort(),config.names.toSorted());
 }
@@ -78,7 +85,7 @@ function graph(config, hosts, dir, manifest, stage = false) {
 function installed(config, hosts, caller, {dir,manager,manifest,consumer,local,published,run}) {
   const npm = manager === 'npm';
   fs.writeFileSync(path.join(dir,'package.json'),JSON.stringify({
-    private:true, dependencies:published ? config.host : {...config.host,...config.externalPins}, overrides:published ? consumer.overrides : (config.existingOverrides ?? {}),
+    private:true, dependencies:published ? {...config.host,...consumer.dependencies} : {...config.host,...config.externalPins}, overrides:published ? consumer.overrides : (config.existingOverrides ?? {}),
   }));
   const modules = path.join(dir,'node_modules');
   const flags = ['--ignore-scripts',...(config.includeOptional ? [] : ['--omit=optional']),...(npm ? ['--no-audit','--no-fund'] : [])];

@@ -28,7 +28,7 @@ async function main(){
  const base='https://github.com/VentiMath/vpm/releases/download/'+manifest.tag;
  for(const item of manifest.packages){
   assert.equal(item.url,base+'/'+item.asset);assert.equal(item.sha256,sums.get(item.asset));
-  for(const [dep,url] of Object.entries(item.dependencies))assert.equal(url,config.externalPins?.[dep]??manifest.packages.find(p=>p.name===dep)?.url,'Missing pinned dependency: '+dep);
+  for(const [dep,url] of Object.entries({...item.dependencies,...item.optionalDependencies}))assert.equal(url,config.externalPins?.[dep]??manifest.packages.find(p=>p.name===dep)?.url,'Missing pinned dependency: '+dep);
  }
  if(published)for(const name of [...files,'SHA256SUMS']){const r=await fetch(base+'/'+name);assert.ok(r.ok,name+': '+r.status);assert.deepEqual(Buffer.from(await r.arrayBuffer()),fs.readFileSync(path.join(directory,name)),name);}
  for(const manager of ['npm','bun']){
@@ -37,6 +37,10 @@ async function main(){
   if(family==='vpostcss'||family==='vjsonwebtoken'||family==='vgaxios'||family==='vread-package-up'||family==='vfast-xml-parser'||family==='vduplexify'||family==='vprotobufjs'||family==='vgrpc-proto-loader'||family==='vgrpc-js'||family==='vgoogle-gax'||family==='vgoogle-cloud-firestore'){
    const check=require(fixture+'/installed.cjs');
    (family==='vgrpc-js'||family==='vgoogle-cloud-firestore'?check.withClient:check)({dir,manager,manifest,consumer,local,published,run,installOnly});
+   continue;
+  }
+  if(family==='vfirebase-functions'){
+   require(fixture+'/installed.cjs')({dir,manager,manifest,consumer,local,published,run});
    continue;
   }
   if(family==='vtiptap-extension-list'){

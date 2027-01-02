@@ -6,6 +6,7 @@ const materialPeers={'vmui-material':'https://github.com/VentiMath/vpm/releases/
 const tiptap=require('./tiptap-marks-conformance/release.cjs');
 const starter=require('./tiptap-marks-conformance/starter-release.cjs');
 const configs={
+ 'vfirebase-functions':require('./firebase-functions-conformance/release.cjs'),
  'vgoogle-cloud-firestore':require('./google-firestore-sdk-conformance/client-release.cjs'),
  'vgoogle-gax':require('./google-firestore-sdk-conformance/release.cjs'),
  'vgrpc-js':require('./google-codecs-conformance/client-release.cjs'),

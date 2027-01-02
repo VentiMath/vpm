@@ -101,5 +101,6 @@ costs. On Node, Auth service creation took 61% less time and cached-key App
 Check verification took 38% less. Linked profile validation took 50% longer
 and constructing an App Check service took 1.70 µs against 0.76 µs.
 
-Both top-level SDKs still need public archives and a coordinated consumer
-change. See the [Functions integration instructions](../vfirebase-functions/README.md#installed-application).
+Use the [paired release](https://github.com/VentiMath/vpm/releases/tag/vfirebase-functions-7.4.0).
+Keep optional dependencies enabled for Firestore and Storage.
+See the [Functions integration instructions](../vfirebase-functions/README.md#installed-application).
