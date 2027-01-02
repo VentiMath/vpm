@@ -22,6 +22,14 @@ that still use both original Firebase SDKs.
 4. After compilation, [generate a fresh discovery manifest](../packages/vfirebase-functions/README.md#installed-application)
    before invoking Firebase CLI. Remove the generated file after use.
 
+If site tests import server source, install `vfirebase-admin` and
+`vfirebase-functions` together at the site root as well. The two SDK pins
+are sufficient there when the site never imports Storage directly and does
+not host Functions. Use public Admin subpaths even from maintenance tools.
+Keep browser import checks for both upstream and VPM Firestore packages.
+[Check the two roots independently](../scripts/firebase-functions-conformance#applications-with-two-installation-roots)
+so a nested install cannot hide a missing site dependency.
+
 See the [verified archive hashes](../scripts/release-verification/2027-01-01-firebase-functions.json)
 and [application trial](ADOPTION.md#firebase-admin-and-functions-trial).
 The supported services exclude Realtime Database. The original Functions SDK

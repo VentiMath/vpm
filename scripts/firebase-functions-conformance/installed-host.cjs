@@ -8,18 +8,24 @@ const {createRequire} = require('node:module');
 const app = createRequire(path.resolve(process.argv[2], 'package.json'));
 const host = createRequire(app.resolve('@google-cloud/functions-framework'));
 const sdk = createRequire(app.resolve('vfirebase-functions/v2/https'));
-const {getServer} = host('./server.js');
-const {parseOptions} = host('./options.js');
+// The buildpack uses the same dependency key for both hosts. The original
+// entry lives under build/src and does not export the package manifest.
+const vpm = require('node:fs').existsSync(path.join(path.dirname(app.resolve('@google-cloud/functions-framework')), 'lib/server.js'));
+if (vpm) assert.equal(host('./package.json').name, 'vfunctions-framework');
+const {getServer} = host(vpm ? './lib/server.js' : './server.js');
+const {parseOptions} = host(vpm ? './lib/options.js' : './options.js');
 const {onRequest, onCall} = app('vfirebase-functions/v2/https');
-const express = host('express');
+const express = host(vpm ? 'vexpress' : 'express');
 
 async function exercise() {
   const versions = {express:'vexpress', 'body-parser':'vbody-parser', 'on-finished':'von-finished'};
   for (const [key,name] of Object.entries(versions)) {
-    assert.equal(host(key + '/package.json').name, name);
-    assert.equal(host(key + '/package.json').version, sdk(name + '/package.json').version);
+    const provider = vpm ? name : key;
+    assert.equal(host(provider + '/package.json').name, name);
+    assert.equal(host(provider + '/package.json').version, sdk(name + '/package.json').version);
   }
-  const router = createRequire(host.resolve('express'));
+  const router = createRequire(host.resolve(vpm ? 'vexpress' : 'express'));
+  if (vpm) assert.equal(express, sdk('vexpress'), 'duplicate Express runtime');
   assert.equal(router('vrouter/package.json').version, '2.3.0');
   assert.equal(sdk('vfirebase-admin/app'), app('vfirebase-admin/app'));
   const admin = createRequire(app.resolve('vfirebase-admin/app'));

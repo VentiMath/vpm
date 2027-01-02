@@ -125,3 +125,21 @@ Both compare installed files against their digests, recreate both dependency
 layouts from their lockfiles and send HTTP requests through the original
 Functions Framework on Node and Bun. Use the installed consumer check above
 for the application's own compiled exports and CLI discovery.
+
+## Applications with two installation roots
+
+A site test can import a handler from a separate Functions project. To check
+both environments independently, start with a site install without a nested
+Functions `node_modules`. Run `node scripts/firebase-functions-conformance/installed-root.cjs "$SITE"`
+and repeat with Bun. Repeat the same checks on the Functions install.
+The probe resolves actual CommonJS and ESM service exports, checks the
+Admin registry used by Functions, obtains local client handles and deletes
+the named test app. No credentials, cloud operations or production data
+are required.
+
+For the Functions directory itself, run
+`node scripts/firebase-functions-conformance/installed-host.cjs "$FUNCTIONS"`
+and repeat with Bun. This checks the published Firebase group's original
+host with its overrides or the VPM Framework with direct VPM dependencies.
+Both must serve nested HTTP routes, preserve the raw body, propagate an async
+error, respond to a CORS preflight and invoke a callable.
