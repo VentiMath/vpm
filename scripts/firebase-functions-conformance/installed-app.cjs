@@ -41,7 +41,13 @@ async function discover(dir, candidate, Delegate) {
     // Use the installed command. A missing bin link or a conflicting upstream SDK
     // must fail here even if invoking the bin file by its absolute path would work.
     const bin = path.join(cwd, 'node_modules/.bin/firebase-functions');
-    const sdk = candidate ? 'vfirebase-functions' : 'firebase-functions';
+    // The baseline can already be on VPM after the Firebase SDK cutover.
+    // Check what it declares rather than presuming the old bin is installed.
+    const dependencies = JSON.parse(fs.readFileSync(path.join(cwd, 'package.json'))).dependencies;
+    const hosts = ['firebase-functions', 'vfirebase-functions'].filter(name => Object.hasOwn(dependencies, name));
+    assert.equal(hosts.length, 1, 'expected one direct Functions SDK');
+    const [sdk] = hosts;
+    if (candidate) assert.equal(sdk, 'vfirebase-functions');
     const entry = path.join(cwd, 'node_modules', sdk, 'lib/bin/firebase-functions.js');
     assert.equal(fs.realpathSync(bin), fs.realpathSync(entry));
     execFileSync(bin, ['.'], {cwd, env, timeout: 30000});
