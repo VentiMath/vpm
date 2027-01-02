@@ -7,6 +7,14 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## Firestore gRPC trial
+
+VentiMath main adopted the four protobuf overrides. The [client trial](INSTALLATION.md#firestore-grpc-client)
+then reduced the isolated Functions lock from 292 records to 286. Both
+installed layouts matched all 23 Firestore results and 25 decoded requests.
+The public pins passed typecheck, build and 210 Functions test files.
+These checks use synthetic data and a local server.
+
 ## Storage and Firestore trial
 
 Adding the [six overrides](INSTALLATION.md#storage-and-firestore-helpers)

@@ -1,5 +1,14 @@
 # Installing VPM packages
 
+## Firestore gRPC client
+
+Use the five Functions overrides in the [vgrpc-js 1.14.7 manifest](https://github.com/VentiMath/vpm/releases/download/vgrpc-js-1.14.7/consumer-package.json).
+This supersedes the protobuf-only instructions below. Keep the protobufjs
+and google-logging-utils entries. Remove standalone long and lodash.camelcase
+overrides with the loader change. The loader pins both internally. Keep the
+other SDK overrides. This client build excludes gRPC server and diagnostic APIs
+and the loader CLI. See [verification](../scripts/release-verification/2027-01-01-grpc-client.json).
+
 ## Firestore transport
 
 Merge the four overrides from the [vprotobufjs 8.8.1 manifest](https://github.com/VentiMath/vpm/releases/download/vprotobufjs-8.8.1/consumer-package.json)

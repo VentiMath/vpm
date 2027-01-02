@@ -41,7 +41,7 @@ test files. The Bun lock went from 292 to 287 records. Both GAX 6.14.0 and
 6.18.1 for both paths. Node and Bun matched all 23 Firestore workflow results
 and 25 decoded requests on each layout. All checks used synthetic data.
 
-## Client-only candidate
+## Published client group
 
 Pack all three packages together to test gRPC without the workspace server.
 The client receives prepared service definitions from GAX. It needs no
@@ -55,14 +55,14 @@ node scripts/google-codecs-conformance/client-caller.cjs "$CANDIDATE"
 node scripts/google-wire-conformance/installed-rpc.cjs "$CONTROL" "$CANDIDATE"
 ```
 
-Use the three staged archive file URLs in place of the unpublished gRPC
-and serializer URLs only in the isolated trial. The client has no nested
+Use the [five public overrides](../../docs/INSTALLATION.md#firestore-grpc-client).
+Run `node scripts/check-app-release.cjs "$OUT" --published` for the public verification. The client has no nested
 unpublished URL to patch. The tests exercise the installed CJS and ESM
 entry points, GAX request construction, decoded documents, int64s, byte
 slices and timestamps. The loopback comparison uses an upstream server.
 
 Functions main at ec967ac8 has 302 lock records. Adding the four published
-protobuf overrides brought that to 292. The local client group reduced it to
+protobuf overrides brought that to 292. The published client group reduced it to
 286. Each trial passed typecheck, build and 210 test files. Compared with
 the published group, eleven distinct upstream names leave the Functions
 graph, including the three replacements, the ordered map and seven CLI

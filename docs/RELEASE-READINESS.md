@@ -1,10 +1,14 @@
 # Release readiness
 
 As of January 1, 2027 the workspace has **556 package folders**. GitHub has
-**66 release families** with 115 published revisions and archives for **283 distinct
-package folders**. The other 273 folders have no published archive. Each family
+**67 release families** with 116 published revisions and archives for **286 distinct
+package folders**. The other 270 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
+
+[Firestore gRPC](INSTALLATION.md#firestore-grpc-client) supplies the client, loader
+and Proto3 JSON converter. The [isolated install](ADOPTION.md#firestore-grpc-trial)
+exercises them together.
 
 [Firestore transport](INSTALLATION.md#firestore-transport) ships three
 new archives and reuses the Google HTTP logging helper. The
