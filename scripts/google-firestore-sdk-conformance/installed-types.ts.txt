@@ -1,0 +1,12 @@
+import {GrpcClient,CallSettings,PathTemplate,StreamDescriptor,StreamType} from 'google-gax';
+import {GrpcClient as Rest} from 'google-gax/fallback';
+import {GoogleAuth} from 'google-auth-library';
+import {context,trace,SpanKind,SpanStatusCode} from '@opentelemetry/api';
+const auth=new GoogleAuth({projectId:'test'});
+new GrpcClient({auth});new Rest({auth});new CallSettings({timeout:500});
+new StreamDescriptor(StreamType.SERVER_STREAMING);
+new PathTemplate('projects/{id}').render({id:'x'});
+trace.getTracer('test').startActiveSpan('request',{kind:SpanKind.CLIENT},context.active(),s=>s.setStatus({code:SpanStatusCode.OK}).end());
+// @ts-expect-error administration is not included in the application package
+import {IamClient} from 'google-gax';
+void IamClient;

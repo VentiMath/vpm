@@ -70,7 +70,7 @@ node scripts/gax-conformance/callers.cjs
 Repeat with `bun`. CI additionally checks root tests, declarations, isolated
 archives and the combined integration stack. See the
 [package contract](../../packages/vgoogle-gax/README.md) and
-[current benchmark record](../../packages/vgoogle-gax/bench/application-results/README.md).
+[current benchmark record](../../packages/vgoogle-gax/bench/isolated/README.md).
 
 
 The IAM/default-endpoint and empty-protobuf-root follow-up clears ten failures
@@ -87,7 +87,7 @@ protocol data and some compatibility declarations remain attributed upstream.
 Import guards run on both CJS and ESM archives so Bun's CJS namespace inspection
 cannot accidentally load the old runtime.
 
-`application.test.cjs` covers 17 groups: isolated frozen settings, callback and
+`application.test.cjs` covers 18 groups: isolated frozen settings, callback and
 promise settlement, stub initialization deadlines/cancellation, backoff teardown,
 pagination, backpressure, terminal stream status, retry/resumption safety,
 throwing retry hooks, strict JSON framing at every split and resource paths.

@@ -114,21 +114,18 @@ ambient Node/Undici/DOM types. Node 24 and Bun run the application gates. The
 validates the retained `build/src` compatibility surface, with four upstream
 skips; it is not presented as coverage of every new implementation path.
 
-[Current benchmarks](bench/application-results/README.md) compare isolated,
-balanced processes with identical-upstream noise controls. They measure settings,
-paths, descriptor hits and actual local Firestore SDK calls. They include the
-selected dependency stacks and are not production latency guarantees. The current callback-return correction is a compatibility repair; these timings
-record the preceding implementation and do not measure that correction. Earlier
-[helper/cache](bench/results/README.md) and
-[initialization](bench/initialization-results/README.md) reports describe their
-recorded earlier sources, not this application rewrite.
+[The isolated benchmarks](bench/isolated/README.md) compare settings,
+resource paths, cached descriptors and local Firestore calls. The settings
+merge retains independent retry and header snapshots. It costs 94 ns versus
+32 ns on Node and 113 ns versus 52 ns on Bun. Repeated path rendering takes
+68% less time on Node and 78% less on Bun. Streaming a local batch read takes
+16.5% less time on Bun. The unary comparisons on both runtimes and the Node
+batch comparison are inconclusive. These figures measure the local fixtures.
 
-The final settings merge takes 132 ns versus 42 ns upstream on Node, and 153 ns
-versus 70 ns on Bun: about 90 / 83 ns extra for owned retry/option snapshots.
-Redundant copies were removed before this recording; the remaining difference
-is established in every pair. All other directions remain inconclusive against
-the recorded controls, including local network calls. No overall speedup is
-claimed from this run.
+See [earlier application](bench/application-results/README.md),
+[helper and cache](bench/results/README.md) and
+[initialization](bench/initialization-results/README.md) measurements for
+the sources tested in earlier runs.
 
 Apache-2.0 attribution and the exact boundary are recorded in
 [PROVENANCE.json](PROVENANCE.json).
