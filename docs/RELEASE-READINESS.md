@@ -1,10 +1,14 @@
 # Release readiness
 
 As of January 1, 2027 the workspace has **556 package folders**. GitHub has
-**68 release families** with 117 published revisions and archives for **292 distinct
-package folders**. The other 264 folders have no published archive. Each family
+**69 release families** with 118 published revisions and archives for **331 distinct
+package folders**. The other 225 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
+
+[Firebase Admin and Functions](INSTALLATION.md#firebase-admin-and-functions)
+ship with Express and Router. The [public install trial](ADOPTION.md#firebase-admin-and-functions-trial)
+matched 73 endpoint definitions and passed 210 test files.
 
 [Firestore and Storage](INSTALLATION.md#firestore-and-storage-sdks) ship with
 the document API, GAX, Auth and tracing. The [combined trial](ADOPTION.md#firestore-and-storage-sdk-trial)
@@ -441,9 +445,9 @@ entries blurred those boundaries.
 | `vreact-hook-form`, `vhookform-resolvers`, `vzod` | Published together as `vreact-hook-form-7.92.0`; public installs, types and installed form-stack checks pass. | App adoption and current route/form acceptance. The source-schema audit is refreshed at f9482ea6. Zod's entire internal/plugin protocol and Hook Form's dynamic field-array/lens APIs are not implemented. Zod parsing regressions remain documented; they are not missing functionality or an automatic publication veto. |
 | `vdate-fns` | Published as `vdate-fns-4.4.0`, including all declared per-function/locale entries; plain Date/en-US and unchanged MUI adapter checks pass. | App adoption, including explicit mapping of MUI's date-fns imports to vdate-fns, and route/picker acceptance. Other locales, FP and UTCDate/TZDate modes are outside scope. |
 | `vmoment` | [FuseCountdown checked in Chrome](../scripts/moment-conformance/README.md#site-trial). Unpublished. | Rename the runtime import and the `vmoment/moment` type path together. The templates and documentation only need fixed units and local dates. Formatting, plugins and contest clocks are outside this scope. |
-| `vfirebase-admin`, `vfirebase-functions` | Local archives passed 210 test files and matched all 73 endpoints and three parameters in [CLI discovery](../packages/vfirebase-functions/README.md#installed-application). | Publish the HTTP dependencies and both SDKs together, then verify the public installs. Switching Admin alone breaks the original SDK’s Database import. |
+| `vfirebase-admin`, `vfirebase-functions` | [Published together](INSTALLATION.md#firebase-admin-and-functions). | Switch both SDKs together and generate a fresh manifest for CLI discovery after each build. |
 | Firestore, Storage, GAX, Auth and tracing | [Six clients published together](INSTALLATION.md#firestore-and-storage-sdks). | [Isolated Functions check](ADOPTION.md#firestore-and-storage-sdk-trial) passed. Check application adoption separately. |
-| `vexpress` 5.3.0, `vrouter` 2.3.0, `vpath-to-regexp` 8.4.2, `vparseurl` 1.3.3, `vsend` 1.2.1, `vserve-static` 2.2.1, `vdebug` 4.4.3, `vstatuses` 3.0.0, `vhttp-errors` 2.0.1, `vencodeurl` 3.0.1, `vescape-html` 1.0.3, `vetag` 2.0.0, `vfresh` 3.0.0, `vee-first` 1.1.1, `von-finished` 2.4.2, `vfinalhandler` 2.1.1, `vcontent-type` 3.1.1, `vmedia-typer` 2.0.0, `vtype-is` 3.0.0, `vnegotiator` 1.1.0, `vaccepts` 2.0.0, `vrange-parser` 2.0.0, `vvary` 2.0.0, `vcontent-disposition` 3.1.0, `vcookie` 2.0.2, `vmime-types` 3.0.2, `vcookie-signature` 1.2.2, `vmerge-descriptors` 2.0.0, `vonce` 1.4.0, `vforwarded` 0.2.0, `vipaddr` 2.5.0, `vproxy-addr` 2.0.8, `vdepd` 2.0.0, `vbytes` 3.1.2, `vqs` 6.17.2, `viconv-lite` 0.7.3, `vraw-body` 3.0.2, `vbody-parser` 2.4.0 | Independently implemented and verified on Node 24/Bun: upstream comparisons with package-specific differences, local regressions, Functions Framework/Firebase callers and packed-install gates. **Finished runtime, unreleased.** | Prepare a consumer release and verify app adoption. Current package versions describe the implemented targets. |
+| `vexpress` 5.3.0, `vrouter` 2.3.0 and their HTTP dependencies | [Published with Firebase Functions](INSTALLATION.md#firebase-admin-and-functions). [Backend coverage](BACKEND.md) lists the implementations. | Keep the host overrides for Express, body-parser and on-finished. The VPM Functions Framework remains separate. |
 | `vfunctions-framework` | Independent 5.0.5 runtime, verified with 5.0.2 and 5.0.5 consumers. **Unreleased.** | Prepare the full dependency release and verify discovery, HTTP and callable handlers in the consuming app. |
 | Older HTTP, encoding and telemetry helpers | [The application tracing profile](../packages/vopentelemetry-api/README.md) shipped independently of the broader workspace implementation. | Keep the broader distribution out of the Functions archive. |
 | `vstripe` | Checkout and signed snapshot webhook APIs finished for the documented app scope; unreleased. | Publish the dependency-free archive; validate the SDK API-version transition (target 23.1.0 versus app 17.7.0), raw-body verification and existing fulfillment caller. Other Stripe resources are not implemented. |

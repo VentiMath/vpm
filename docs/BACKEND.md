@@ -4,8 +4,9 @@ VPM covers the documented HTTP, Firebase and Google client APIs used by
 VentiMath. Express 5.3.0, Router 2.3.0 and their request readers have independent
 runtimes. The HTTP stack retains the attributed MIME catalog and character
 mapping data. The Functions Framework runtime is independently implemented.
-Express and the Functions Framework are still unreleased. The [Firestore
-and Storage SDK group](INSTALLATION.md#firestore-and-storage-sdks) is public.
+[Express and Router ship with Firebase Admin and Functions](INSTALLATION.md#firebase-admin-and-functions).
+The release uses the original Functions Framework host and the published
+[Firestore and Storage SDK group](INSTALLATION.md#firestore-and-storage-sdks).
 
 The historical SDK consumption snapshot below is VentiMath main `a7ce009f`, checked November 17,
 2026, using `functions/package.json`, `functions/bun.lock` and actual source
@@ -52,8 +53,8 @@ The [signed cookie](../packages/vcookie-signature/test/verification.json),
 [body parser](../packages/vbody-parser/test/verification.json) records cover
 the original suites and additional regression cases.
 The complete offline integration gate passes 246 HTTP and six Functions Framework
-startup checks on Node and Bun. The 40 installed archives pass 1,664 package tests
-on Node and 1,661 on Bun with three runtime-specific skips, plus HTTP/callable adapters and
+startup checks on Node and Bun. The 40 installed archives pass 1,666 package tests
+on Node and 1,663 on Bun with three runtime-specific skips, plus HTTP/callable adapters and
 TypeScript consumers. Package-specific
 conformance records retain earlier failures, intentional differences and benchmarks.
 

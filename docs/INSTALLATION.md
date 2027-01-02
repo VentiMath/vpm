@@ -1,5 +1,32 @@
 # Installing VPM packages
 
+## Firebase Admin and Functions
+
+The [coordinated release](https://github.com/VentiMath/vpm/releases/tag/vfirebase-functions-7.4.0)
+includes 39 new archives. Use the [consumer manifest](https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/consumer-package.json)
+for the full switch. The Firestore-only instructions below apply to applications
+that still use both original Firebase SDKs.
+
+1. Replace both SDKs together. Add the three direct dependencies from the
+   manifest. Use the same names for application imports, test mocks and
+   command-line tools. The third dependency, `vgoogle-cloud-storage`, serves
+   direct Storage imports. Keep optional dependencies enabled.
+2. Keep the original Functions Framework 5.0.2 host. Use the six overrides
+   in the manifest. Express, body-parser and on-finished map the host to
+   the VPM HTTP stack. The other keys retain its helpers and the validator's
+   equality dependency. Remove the previous standalone Google SDK overrides
+   when no other imports need them. The Firebase archives pin their own
+   dependencies, including the Firestore and Storage group.
+3. Import `Request` and `Response` from `vfirebase-functions/v2/https` for
+   HTTP test doubles. Regenerate the lockfile and check a frozen install.
+4. After compilation, [generate a fresh discovery manifest](../packages/vfirebase-functions/README.md#installed-application)
+   before invoking Firebase CLI. Remove the generated file after use.
+
+See the [verified archive hashes](../scripts/release-verification/2027-01-01-firebase-functions.json)
+and [application trial](ADOPTION.md#firebase-admin-and-functions-trial).
+The supported services exclude Realtime Database. The original Functions SDK
+loads that entry point, so switching Admin alone fails during startup.
+
 ## Firestore and Storage SDKs
 
 Use the [six-package release](https://github.com/VentiMath/vpm/releases/tag/vgoogle-cloud-firestore-9.4.0)

@@ -7,6 +7,21 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## Firebase Admin and Functions trial
+
+An isolated application copy with the [published SDK pair](INSTALLATION.md#firebase-admin-and-functions)
+and the original Functions Framework 5.0.2 passed type checking, compilation
+and all 210 Functions test files. Its Bun lockfile fell from 292 records to
+173 and from 268 distinct names to 165. This trial started from the merged
+protobuf setup. The Firestore-only trial below used the same baseline.
+
+Firebase CLI 15.13.0 matched all 73 endpoint definitions, three parameters
+and the remaining manifest fields on both Bun and production-only npm
+installs. Node 24 and Bun 1.5.0 exercised the installed HTTP host, callable
+preflights, signing-key rotation, Auth, messaging, Storage and Firestore
+through local services. These results cover the release trial. Application
+adoption and cloud deployment are tracked separately.
+
 ## Firestore and Storage SDK trial
 
 The [six-package release](INSTALLATION.md#firestore-and-storage-sdks) passed

@@ -1,0 +1,233 @@
+{
+  "checkedOn": "2027-01-01",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.5.0",
+    "TypeScript 7.1.2"
+  ],
+  "verification": [
+    "All 42 public assets matched staged bytes and SHA-256 digests. Clean and frozen npm and Bun installs passed with optional dependencies enabled.",
+    "The published pins passed 210 Functions test files, type checking, compilation and startup. The Bun lock decreased from 292 to 173 records and 268 to 165 distinct package names.",
+    "Firebase CLI 15.13.0 matched 73 endpoints, three parameters and all manifest fields for Bun and production npm layouts. A fresh functions.yaml was generated before offline discovery.",
+    "Both install layouts on Node and Bun exercised the unchanged Framework, Admin, HTTP and callable functions, key rotation, 25 Firestore RPCs and 17 Auth, Storage and messaging requests against local services. No cloud deployment."
+  ],
+  "dependencies": {
+    "vfirebase-functions": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vfirebase-functions-7.4.0.tgz",
+    "vfirebase-admin": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vfirebase-admin-14.5.0.tgz",
+    "vgoogle-cloud-storage": "https://github.com/VentiMath/vpm/releases/download/vgoogle-cloud-firestore-9.4.0/vgoogle-cloud-storage-8.4.0.tgz"
+  },
+  "overrides": {
+    "express": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vexpress-5.3.0.tgz",
+    "body-parser": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vbody-parser-2.4.0.tgz",
+    "on-finished": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/von-finished-2.4.2.tgz",
+    "fast-deep-equal": "https://github.com/VentiMath/vpm/releases/download/vduplexify-4.1.3/vfast-deep-equal-3.1.3.tgz",
+    "minimist": "https://github.com/VentiMath/vpm/releases/download/vread-package-up-11.0.0/vminimist-1.2.8.tgz",
+    "read-package-up": "https://github.com/VentiMath/vpm/releases/download/vread-package-up-11.0.0/vread-package-up-11.0.0.tgz"
+  },
+  "releases": [
+    {
+      "tag": "vfirebase-functions-7.4.0",
+      "sourceCommit": "0302f2c6aaed99181cfff7ca88154ad2b2c5463b",
+      "publishedAt": "2027-01-02T02:24:13Z",
+      "package": "vfirebase-functions",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vfirebase-functions-7.4.0.tgz",
+      "archiveSha256": "349c790b64c2304d0da0e48dee663aa2e735642e6a373fc6dca64f2e8b6cbbf4",
+      "archives": 39,
+      "assets": 42,
+      "checksumsSha256": "904ddaad225d9808031355c7f1fd771684ed553112dfbcee74b2c1e1ca406074",
+      "helpers": [
+        {
+          "package": "vfirebase-admin",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vfirebase-admin-14.5.0.tgz",
+          "archiveSha256": "27056498a5e0fb376a39f0b67bccc26dadc48fc63e18e4ba09327b0b8551f638"
+        },
+        {
+          "package": "vexpress",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vexpress-5.3.0.tgz",
+          "archiveSha256": "e96ae685a2e168590d51c118e4ed48acc3d86a93e05bfe8c68a454e372eff70d"
+        },
+        {
+          "package": "vrouter",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vrouter-2.3.0.tgz",
+          "archiveSha256": "6f236b62e0ec1744de8a5b0daaa902761547b3f569cabe2892f8cbdecdd2e8e4"
+        },
+        {
+          "package": "vaccepts",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vaccepts-2.0.0.tgz",
+          "archiveSha256": "ccb219501699f220bd1c5f1cd9c9b39512e20a1d898f0efa37e3c41da83ee320"
+        },
+        {
+          "package": "vbody-parser",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vbody-parser-2.4.0.tgz",
+          "archiveSha256": "d9c9eb1ad07b69644d0a03d64e9a2c3775d19844208bfadce5bcdaabcf0da80e"
+        },
+        {
+          "package": "vbytes",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vbytes-3.1.2.tgz",
+          "archiveSha256": "6524287eee9912c17725004fb629a7593b0e6a37dfb3020f8d6c7c8b7d1af347"
+        },
+        {
+          "package": "vcontent-disposition",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vcontent-disposition-3.1.0.tgz",
+          "archiveSha256": "d7f81e2284b4e6062c4c97266a93fd6e85ed3f4fa7fd5a57ebde1502b284c8ed"
+        },
+        {
+          "package": "vcontent-type",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vcontent-type-3.1.1.tgz",
+          "archiveSha256": "c1b36c0cd9c4597e19b9f4d7a969f1b3cef0f4200a1b461d16473d92dc3738e8"
+        },
+        {
+          "package": "vcookie",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vcookie-2.0.2.tgz",
+          "archiveSha256": "d374c4df141657ccf49fc67561d6d25e73be2c7094e81936f4ccd98b77e945f4"
+        },
+        {
+          "package": "vcookie-signature",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vcookie-signature-1.2.2.tgz",
+          "archiveSha256": "d14b60730b0f1126ff7e7af77882fc997aba2ef48ba29dc6f35e2e10f045a103"
+        },
+        {
+          "package": "vcors",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vcors-2.8.6.tgz",
+          "archiveSha256": "b2d09f4ea6be1e47d13d6984704c630c5b0ae5ceee69efda5eb2b0158ca13477"
+        },
+        {
+          "package": "vdepd",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vdepd-2.0.0.tgz",
+          "archiveSha256": "f6c4bc513c5f73b96b69078adda02ab23e7806522d3e7c13c8a419c9ed18416e"
+        },
+        {
+          "package": "vee-first",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vee-first-1.1.1.tgz",
+          "archiveSha256": "809339e5229f460036ed613b7b6d2c21f91be2526838f549e8a6e193ff6ff595"
+        },
+        {
+          "package": "vencodeurl",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vencodeurl-3.0.1.tgz",
+          "archiveSha256": "8eb422f479a4dcab857f0e8f5dc9dfb83c4dc11fd89e227b2064f60b7ca0fc56"
+        },
+        {
+          "package": "vescape-html",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vescape-html-1.0.3.tgz",
+          "archiveSha256": "6990effd5b3c69d3e1295af9de0d4bfe98ea5c74bd36dd337a31d05daa5b22bf"
+        },
+        {
+          "package": "vetag",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vetag-2.0.0.tgz",
+          "archiveSha256": "a7b31bd754a2f8f0950d9d584743f18549025b0686c0abca8686ddcb6e5108ea"
+        },
+        {
+          "package": "vfinalhandler",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vfinalhandler-2.1.1.tgz",
+          "archiveSha256": "c6f753e1b613b39c4eff34e29d7c778dfd6526d4e7f7393c3781d017acd0d090"
+        },
+        {
+          "package": "vforwarded",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vforwarded-0.2.0.tgz",
+          "archiveSha256": "b8454e7ba61962b836d4f8138a23da5dbc1fb3c15dd2ae5bdec4a2a400fbf626"
+        },
+        {
+          "package": "vfresh",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vfresh-3.0.0.tgz",
+          "archiveSha256": "135bd6f994da15693880141fcf3113bdcd335c6e08053517240423d1bf66d28e"
+        },
+        {
+          "package": "vhttp-errors",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vhttp-errors-2.0.1.tgz",
+          "archiveSha256": "266b1b5b73a8c15ea5c5b9b8c585c425e688831edb20b5cf6a307429634c718b"
+        },
+        {
+          "package": "vipaddr",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vipaddr-2.5.0.tgz",
+          "archiveSha256": "3faaa58e5e08d79621d1fb6c145610ad81957850024088ac26eefe64714fcb40"
+        },
+        {
+          "package": "vjwks-rsa",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vjwks-rsa-4.1.0.tgz",
+          "archiveSha256": "c26ac688143d74e33d3cf2e75bdd831a684e73401b6ccfc3e835ab48221404e8"
+        },
+        {
+          "package": "vmedia-typer",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vmedia-typer-2.0.0.tgz",
+          "archiveSha256": "b51e399529a23d5ef11dfdc8aae76c53a238ca19456db74f9cf9b1db891fcb1b"
+        },
+        {
+          "package": "vmerge-descriptors",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vmerge-descriptors-2.0.0.tgz",
+          "archiveSha256": "3a0131c9de024baaf2978ae313ff43d1df2e58305bcdd31033a3a1bfad0338c2"
+        },
+        {
+          "package": "vmime-db",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vmime-db-1.54.0.tgz",
+          "archiveSha256": "19814b1d25bb57c0e6cab4d4f12f12f48ba167787654f96602b00bdd40479518"
+        },
+        {
+          "package": "vmime-types",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vmime-types-3.0.2.tgz",
+          "archiveSha256": "78a9068d214b36d3c88d1b8926bb6bc2ace532f1561a61394cdcfbd81f58d8b0"
+        },
+        {
+          "package": "vnegotiator",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vnegotiator-1.1.0.tgz",
+          "archiveSha256": "5c4ee72dadc2493e8baca0a5eb39d00aa4ae274aecb00a2b5767ef09ac840e60"
+        },
+        {
+          "package": "von-finished",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/von-finished-2.4.2.tgz",
+          "archiveSha256": "eb2ab4526e0798895fd57536a47b2b0256e889d32c7e352e617b92647b2ec44c"
+        },
+        {
+          "package": "vonce",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vonce-1.4.0.tgz",
+          "archiveSha256": "b41f7131d2ba0df8d3ef8f1ead4fd3c65f8c3d57c0518c2e41fb307771a43d55"
+        },
+        {
+          "package": "vparseurl",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vparseurl-1.3.3.tgz",
+          "archiveSha256": "05987e218cb8eefa4d5a79146f94b6b28c2bacf553de41aa1fd0b16c543f6dd0"
+        },
+        {
+          "package": "vpath-to-regexp",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vpath-to-regexp-8.4.2.tgz",
+          "archiveSha256": "38f5e346a1f5369f30f3376f0335f7f09634456910d0a89579f971bff681863d"
+        },
+        {
+          "package": "vproxy-addr",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vproxy-addr-2.0.8.tgz",
+          "archiveSha256": "1573955f4cee9f662165193659256a3a7a9d54c1dd456abd5c424ed0f2e1f546"
+        },
+        {
+          "package": "vrange-parser",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vrange-parser-2.0.0.tgz",
+          "archiveSha256": "19dd9862afb523d21ac98bec63473f2f6c613636310a3c1e2c7c86a3f9823a79"
+        },
+        {
+          "package": "vraw-body",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vraw-body-3.0.2.tgz",
+          "archiveSha256": "d99cce10a644cc863310a7cce1e05a5626400e30ae97b7668f55df1f066c2710"
+        },
+        {
+          "package": "vsend",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vsend-1.2.1.tgz",
+          "archiveSha256": "68ed3b1975e8a8ddc6ab33256fc0765e681453d6ce5bdd6154d348e22025973b"
+        },
+        {
+          "package": "vserve-static",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vserve-static-2.2.1.tgz",
+          "archiveSha256": "f163c6909fe3da9e75166b3ee7f67e826b089c4926fc662e28d001afe328c2c7"
+        },
+        {
+          "package": "vtype-is",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vtype-is-3.0.0.tgz",
+          "archiveSha256": "49c6f3e4f148105d2eba9250dc4daef046f584c06884b6b2abf591f60af3adef"
+        },
+        {
+          "package": "vvary",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vfirebase-functions-7.4.0/vvary-2.0.0.tgz",
+          "archiveSha256": "edb877172aa4df6c10591f787477767959b14653712a21464c9c0f0c0c5042e3"
+        }
+      ]
+    }
+  ]
+}
