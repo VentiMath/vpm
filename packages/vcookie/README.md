@@ -127,7 +127,7 @@ measurements establishes an application speedup.
 
 ## Installation and provenance
 
-Finished runtime, not yet published as a consumer release. Build a local archive
+For local testing, build a local archive
 with `npm pack ./packages/vcookie`. Public archives contain the runtime, types,
 README, metadata, provenance and license; all fixtures and harnesses stay out.
 [PROVENANCE.json](PROVENANCE.json) records exact upstream artifact integrities,

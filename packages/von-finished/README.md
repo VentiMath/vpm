@@ -110,7 +110,7 @@ unestablished. No application throughput or memory reduction is claimed.
 
 ## Packaging and provenance
 
-Version **2.4.2** matches the upstream target. No consumer release yet. Packing
+Version **2.4.2** matches the upstream target. Packing
 requires a pinned archive for `vee-first` 1.1.1 as well; the HTTP archive gate
 creates and verifies that complete dependency closure with npm and Bun.
 

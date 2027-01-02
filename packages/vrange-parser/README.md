@@ -1,6 +1,6 @@
 # vrange-parser
 
-Independent HTTP range parsing, formatting and combining for Node 24 and Bun 1.4.4. Targets `range-parser` 2.0.0; no runtime dependencies. Built and verified, not yet released for app installation.
+Independent HTTP range parsing, formatting and combining for Node 24 and Bun 1.4.4. Targets `range-parser` 2.0.0; no runtime dependencies.
 
 ```js
 const { parse, format, combineRanges } = require('vrange-parser');

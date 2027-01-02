@@ -137,7 +137,7 @@ node scripts/express-conformance/archives.cjs
 
 ## Distribution and provenance
 
-This workspace package targets Node 24+ and Bun. It has no public release yet.
+This workspace package targets Node 24+ and Bun.
 The runtime is written in house. Registry sources are test controls and stay
 out of the package. See the [declarations](index.d.ts), [MIT notices](LICENSE)
 and [provenance](PROVENANCE.json).

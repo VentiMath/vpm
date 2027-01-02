@@ -151,7 +151,7 @@ performance. Utility timings do not establish application throughput changes.
 
 ## Installation and provenance
 
-This runtime is finished but has not been published as a consumer release.
+The Firebase Functions release includes this runtime through vexpress.
 Use `npm pack ./packages/vcontent-disposition` to build a local archive. Tests,
 fixtures, conformance dependencies and benchmarks are excluded from it.
 [PROVENANCE.json](PROVENANCE.json) identifies the verified upstream artifacts,

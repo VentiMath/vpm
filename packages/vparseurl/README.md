@@ -111,8 +111,7 @@ bun scripts/integration-offline.cjs
 
 ## Distribution and provenance
 
-Version 1.3.3 identifies the upstream compatibility target. This implementation
-is not yet released or adopted by VentiMath. Pack the workspace with
+Version 1.3.3 identifies the upstream compatibility target. Pack the workspace with
 `bun pm pack --ignore-scripts` to obtain `vparseurl-1.3.3.tgz`.
 
 The cache and decomposition runtime is independently implemented. Built-in

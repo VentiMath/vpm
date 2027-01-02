@@ -83,7 +83,7 @@ Headers with tabs are covered by correctness tests because the outputs differ.
 
 ## Distribution and provenance
 
-This workspace package targets Node 24+ and Bun. It has no public release yet.
+This workspace package targets Node 24+ and Bun.
 The in-house runtime has no dependencies. The original implementation and
 test suite are retained as test controls. See [provenance](PROVENANCE.json)
 and the [MIT notices](LICENSE).

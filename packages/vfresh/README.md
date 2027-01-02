@@ -1,7 +1,7 @@
 # vfresh
 
 Independently implemented HTTP validators targeting **fresh 3.0.0**, with no
-runtime package dependencies. Node 24+ and Bun. Not yet released.
+runtime package dependencies. Node 24+ and Bun.
 
 ```js
 import {fresh, preconditionFailed, allowsRange} from 'vfresh';

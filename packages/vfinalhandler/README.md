@@ -8,8 +8,7 @@ All six direct dependencies are VPM packages: [`vdebug`](../vdebug),
 [`vencodeurl`](../vencodeurl), [`vescape-html`](../vescape-html),
 [`von-finished`](../von-finished), [`vparseurl`](../vparseurl), and
 [`vstatuses`](../vstatuses). Through those packages it also uses `vms` and
-`vee-first`. This complete dependency closure is now independently implemented. It remains
-unreleased; application adoption is separate.
+`vee-first`. This complete dependency closure is now independently implemented.
 
 ## Use
 
@@ -135,7 +134,7 @@ cleanup checks remain enabled. No application throughput gain is claimed.
 
 ## Packaging and provenance
 
-Version **2.1.1** matches the upstream target. No consumer release yet. The HTTP
+Version **2.1.1** matches the upstream target. The HTTP
 archive gate builds and checks its complete VPM dependency closure with fresh and
 frozen npm/Bun installs. Installing only a local vfinalhandler archive requires
 explicitly providing its VPM dependencies as well.

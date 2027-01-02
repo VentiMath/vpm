@@ -2,7 +2,7 @@
 
 Independently written HTML text escaping targeting **escape-html 1.0.3**.
 Zero runtime dependencies, TypeScript declarations, CommonJS and ES module default
-imports. Node 24+ and Bun. The package is not yet released.
+imports. Node 24+ and Bun.
 
 ```js
 import escapeHtml from 'vescape-html';

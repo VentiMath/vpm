@@ -1,6 +1,6 @@
 # vvary
 
-Independent Vary header handling targeting vary 2.0.0. Zero runtime dependencies, Node 24 and Bun 1.4.4, named CommonJS/ESM exports and bundled types. Built and verified; no consumer release or app adoption is claimed.
+Independent Vary header handling targeting vary 2.0.0. Zero runtime dependencies, Node 24 and Bun 1.4.4, named CommonJS/ESM exports and bundled types.
 
 ```js
 const { vary, append, parse, format } = require('vvary');

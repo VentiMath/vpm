@@ -127,7 +127,7 @@ node scripts/express-conformance/archives.cjs
 
 ## Distribution and provenance
 
-This workspace package targets Node 24+ and Bun. It has no public release yet.
+This workspace package targets Node 24+ and Bun.
 The parsers, address operations and matching logic are written in house.
 The static special-range data preserves the upstream 2.5.0 labels and order.
 The original implementations are comparison fixtures and stay out of the archive.

@@ -96,7 +96,7 @@ cached calls in separate processes. Earlier JSON files cover older implementatio
 
 ## Distribution and provenance
 
-This workspace package targets Node 24+ and Bun. It has no public release yet.
+This workspace package targets Node 24+ and Bun.
 The runtime is written in house. The pinned `once` and `wrappy` implementations
 and original tests are comparison fixtures only. See [provenance](PROVENANCE.json)
 and the [ISC notices](LICENSE).

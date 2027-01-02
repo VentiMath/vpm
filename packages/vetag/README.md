@@ -1,7 +1,7 @@
 # vetag
 
 Independently implemented HTTP entity tags targeting **etag 2.0.0**. No runtime
-package dependencies. Requires Node 24+ or Bun. Not yet released.
+package dependencies. Requires Node 24+ or Bun.
 
 ```js
 import {etag} from 'vetag';

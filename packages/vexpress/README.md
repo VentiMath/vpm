@@ -98,8 +98,7 @@ published release or application deployment.
 runtime with Express 5.3.0. Historical three-way and startup results under `bench/`
 describe the retired runtime; they are not current speed claims.
 
-All 28 direct runtime dependencies use VPM names. Some dependency implementations
-and `vfunctions-framework` still await their own independent rewrites, so the
-entire backend closure is **not yet wholly in house or released**. This package's
-independent runtime is complete for the verified scope; consumer release and
-VentiMath adoption remain separate steps.
+All 28 direct runtime dependencies use VPM names. The
+[Firebase Functions release](https://github.com/VentiMath/vpm/releases/tag/vfirebase-functions-7.4.0)
+pins the full HTTP stack including vrouter 2.3.0. The Google Functions
+Framework is a separate host dependency.

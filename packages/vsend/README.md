@@ -176,7 +176,6 @@ a response planner and a guarded delivery lifecycle replace the retained `send`
 implementation. Existing VPM-authored strong-validator helpers remain in
 `conditions.cjs`. Compatibility is checked against [`send` 1.2.1 at commit
 096a614](https://github.com/pillarjs/send/tree/096a6148bea0b82ca974fe0016e6eac280869249).
-Original source and tests are comparison fixtures only. The full HTTP dependency
-closure is not yet independently rewritten or released. [PROVENANCE.json](PROVENANCE.json)
+Original source and tests are comparison fixtures only. [PROVENANCE.json](PROVENANCE.json)
 records scope and evidence. MIT licensed; historical upstream notices remain in
 [LICENSE](LICENSE).

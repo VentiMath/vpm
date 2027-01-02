@@ -97,6 +97,6 @@ Runtime code is independently written. The comparison target is
 Attributed source fixtures, full upstream tests and benchmarks are excluded
 from packed archives. [PROVENANCE.json](PROVENANCE.json) records the scope.
 
-The package is built and verified but not yet released or adopted by Functions.
+The Firebase Functions release includes vaccepts through vexpress.
 For local consumers, pack the complete VPM dependency closure and pin its archives
 with dependency/override mappings; the HTTP archive gate demonstrates this.

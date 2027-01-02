@@ -74,7 +74,7 @@ The HTTP integration gate exercises Express 5.3.0, send 1.2.1, accepts and type-
 through static files, GET/HEAD, ranges, typed responses and JSON parsing. Exact
 archives are installed with npm and Bun, then checked on both runtimes and with
 TypeScript. These checks do not assert compatibility for the older MIME 2.x copy
-under form-data or that VentiMath has adopted this unreleased HTTP stack.
+under form-data.
 
 [Process-isolated benchmarks](bench/README.md) report lookup and startup costs,
 including slower cases, source hashes and identical-code controls. These are
@@ -82,7 +82,7 @@ microbenchmarks; no application throughput or memory gain is claimed.
 
 ## Local installation
 
-This package is not released yet. Pack `packages/vmime-db` and
+For local testing, pack `packages/vmime-db` and
 `packages/vmime-types` with `bun pm pack`, then install both local archives:
 
 ```json
@@ -91,7 +91,7 @@ This package is not released yet. Pack `packages/vmime-db` and
     "vmime-types": "file:/absolute/path/vmime-types-3.0.2.tgz"
   },
   "overrides": {
-    "vmime-db": "file:/absolute/path/vmime-db-0.1.0.tgz"
+    "vmime-db": "file:/absolute/path/vmime-db-1.54.0.tgz"
   }
 }
 ```

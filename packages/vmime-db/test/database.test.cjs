@@ -7,7 +7,7 @@ const { createHash } = require('node:crypto');
 const db = require('..');
 const raw = fs.readFileSync(path.join(__dirname, '../db.json'));
 const source = JSON.parse(raw);
-const provenance = require('../provenance.json');
+const provenance = require('../PROVENANCE.json');
 
 test('the full data snapshot matches its recorded upstream digest and count', () => {
   assert.equal(createHash('sha256').update(raw).digest('hex'), provenance.sha256);

@@ -107,7 +107,7 @@ latency or throughput gain is claimed.
 
 ## Packaging and provenance
 
-Version **1.1.1** matches the upstream API target. No consumer release yet.
+Version **1.1.1** matches the upstream API target.
 `bun pm pack` in this directory creates `vee-first-1.1.1.tgz`; tests, benchmarks
 and comparison fixtures are excluded. The runtime has no package dependencies.
 

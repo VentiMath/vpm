@@ -33,7 +33,7 @@ Records without `source` preserve upstream's custom entries. See
   `constructor` are absent. Use `Object.hasOwn()` instead of instance methods.
 - Declarations express readonly data and possibly missing keys, even without
   TypeScript's `noUncheckedIndexedAccess` option.
-- [provenance.json](provenance.json) records the exact upstream version, commit,
+- [PROVENANCE.json](PROVENANCE.json) records the exact upstream version, commit,
   source URL, SHA-256 digest, and entry count. Tests verify them offline.
 
 Data values and extension ordering are unchanged. Mutating shared data is a
@@ -113,7 +113,7 @@ No memory reduction or application speedup is claimed.
 Run `bun pm pack` in `packages/vmime-db`, then in a consuming project:
 
 ```sh
-bun add /absolute/path/to/vpm/packages/vmime-db/vmime-db-0.1.0.tgz
+bun add /absolute/path/to/vpm/packages/vmime-db/vmime-db-1.54.0.tgz
 ```
 
 The package has not been published by VPM to a registry.

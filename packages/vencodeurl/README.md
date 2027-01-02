@@ -1,7 +1,7 @@
 # vencodeurl
 
 Independently written whole-URL encoding targeting **encodeurl 3.0.1**. Zero
-runtime dependencies; Node 24+ and Bun. The package is not yet released.
+runtime dependencies; Node 24+ and Bun.
 
 ```js
 import {encodeUrl} from 'vencodeurl';

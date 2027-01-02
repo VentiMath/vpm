@@ -139,7 +139,7 @@ claims. [Verification record](../../scripts/type-is-conformance/verification.jso
 
 ## Packaging and provenance
 
-This source is not a published consumer release. Pack the VPM dependency closure
+For local testing, pack the VPM dependency closure
 and install the resulting archives together; the automated archive gates verify
 npm/Bun fresh and frozen installs without workspace symlinks. Unpublished version
 requests need explicit archive mappings, including Bun overrides.
