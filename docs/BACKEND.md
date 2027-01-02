@@ -8,6 +8,23 @@ mapping data. The Functions Framework runtime is independently implemented.
 The release uses the original Functions Framework host and the published
 [Firestore and Storage SDK group](INSTALLATION.md#firestore-and-storage-sdks).
 
+## Functions install trial
+
+Starting from the published Firebase group, the Functions Bun lockfile went
+from **173 to 132 records** with the [VPM host](../packages/vfunctions-framework#google-buildpack-integration)
+and **113** with [VPM Checkout and webhooks](../packages/vstripe#functions-cutover).
+The production-only npm install went from 108 packages with the VPM host and
+original Stripe SDK to **84 distinct VPM packages**. The [graph check](../scripts/stripe-conformance/production.cjs)
+identified 82 published archives and the two local candidates. This counts
+production dependencies separately from TypeScript and development tooling.
+
+The isolated project passed all 210 Functions test files. Both install layouts
+matched all 73 function endpoints and three parameters during CLI discovery.
+The payment test ran the actual compiled handlers against synthetic services.
+The host and payment packages still need release and app adoption.
+
+## SDK coverage
+
 The historical SDK consumption snapshot below is VentiMath main `a7ce009f`, checked November 17,
 2026, using `functions/package.json`, `functions/bun.lock` and actual source
 imports. A lockfile upgrade is not evidence of installing a VPM replacement. Later image-release snapshots appear below; [ADOPTION.md](ADOPTION.md) is the consolidated adoption record.
@@ -59,8 +76,7 @@ TypeScript consumers. Package-specific
 conformance records retain earlier failures, intentional differences and benchmarks.
 
 The [Functions Framework](../packages/vfunctions-framework) runtime passes the
-5.0.2 and 5.0.5 suites on both runtimes. A consumer
-release and application adoption checks remain separate work. Range parsing
+5.0.2 and 5.0.5 suites on both runtimes. The [host trial](#functions-install-trial) also verified the installed launcher. Range parsing
 and Vary provide current APIs plus legacy adapters for send, Express and CORS.
 
 [Firebase Functions](../packages/vfirebase-functions),

@@ -19,6 +19,20 @@ const session = await stripe.checkout.sessions.create({
 const event = stripe.webhooks.constructEvent(rawBody, signatureHeader, webhookSecret);
 ```
 
+## Functions cutover
+
+VPM defaults to API version `2026-10-28.endive`. To preserve the 17.7.0
+consumer’s [API version](https://docs.stripe.com/api/versioning), pass
+`{ apiVersion: '2025-02-24.acacia' }` at both construction sites and supply
+the [original request bytes](https://docs.stripe.com/webhooks/signature)
+for signature verification. Webhook endpoint versioning is separate.
+
+The [compiled application check](../../scripts/stripe-conformance#functions-integration)
+uses the VPM Functions Framework on loopback. A second delivery of the same
+session left the two stored payment records unchanged. Rejected inputs wrote
+nothing. The [17.7.0 comparison](bench/integration/README.md) measures local
+Checkout request work and signature verification with synthetic data.
+
 ## Supported contract
 
 `checkout.sessions.create(params, requestOptions?)` recursively form-encodes
