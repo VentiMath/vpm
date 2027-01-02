@@ -1,0 +1,61 @@
+{
+  "checkedOn": "2027-01-01",
+  "repository": "https://github.com/VentiMath/vpm",
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.5.0",
+    "TypeScript 7.1.2"
+  ],
+  "verification": [
+    "All nine public asset digests matched the staged files. Clean and frozen npm and Bun installs passed with optional dependencies enabled.",
+    "The isolated Functions install passed typecheck, build, 73 endpoint startup checks and 210 test files. The lockfile decreased from 292 to 222 records.",
+    "Both install layouts on both runtimes matched 23 Firestore results and 25 decoded RPCs and verified default and V4 signed reads through Firebase Admin and direct Storage. Only local fixtures and ephemeral keys were used."
+  ],
+  "overrides": {
+    "@google-cloud/firestore": "https://github.com/VentiMath/vpm/releases/download/vgoogle-cloud-firestore-9.4.0/vgoogle-cloud-firestore-9.4.0.tgz",
+    "@google-cloud/storage": "https://github.com/VentiMath/vpm/releases/download/vgoogle-cloud-firestore-9.4.0/vgoogle-cloud-storage-8.4.0.tgz",
+    "google-auth-library": "https://github.com/VentiMath/vpm/releases/download/vgoogle-cloud-firestore-9.4.0/vgoogle-auth-library-11.3.2.tgz",
+    "protobufjs": "https://github.com/VentiMath/vpm/releases/download/vprotobufjs-8.8.1/vprotobufjs-8.8.1.tgz",
+    "fast-deep-equal": "https://github.com/VentiMath/vpm/releases/download/vduplexify-4.1.3/vfast-deep-equal-3.1.3.tgz"
+  },
+  "releases": [
+    {
+      "tag": "vgoogle-cloud-firestore-9.4.0",
+      "sourceCommit": "1b4efd68ba9ca829615222ade42cfbc70f19a1c6",
+      "publishedAt": "2027-01-02T00:55:07Z",
+      "package": "vgoogle-cloud-firestore",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vgoogle-cloud-firestore-9.4.0/vgoogle-cloud-firestore-9.4.0.tgz",
+      "archiveSha256": "a57ef0fe67f1b63739ab33820f138acb86ea31b090995bebc5f0583deb8d83c2",
+      "archives": 6,
+      "assets": 9,
+      "checksumsSha256": "d82a6450e066d9efbe4649a5122fadc3d5e37b1b0558fe42b17efba65a2dbfc9",
+      "helpers": [
+        {
+          "package": "vgoogle-cloud-firestore-api",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgoogle-cloud-firestore-9.4.0/vgoogle-cloud-firestore-api-0.7.1.tgz",
+          "archiveSha256": "5466fe2b5a1462782a6bd75232cf842f9e390086b177a87dbfd13324875eb527"
+        },
+        {
+          "package": "vgoogle-cloud-storage",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgoogle-cloud-firestore-9.4.0/vgoogle-cloud-storage-8.4.0.tgz",
+          "archiveSha256": "29b7afd9c0da89cdaa988f6546f2b004f23e9791210113f99c2939636c105258"
+        },
+        {
+          "package": "vgoogle-gax",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgoogle-cloud-firestore-9.4.0/vgoogle-gax-6.14.0.tgz",
+          "archiveSha256": "f37710de20015ac426d0ba3004917a8520e2272cdd7b50b4f9f1befba8c7f798"
+        },
+        {
+          "package": "vgoogle-auth-library",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgoogle-cloud-firestore-9.4.0/vgoogle-auth-library-11.3.2.tgz",
+          "archiveSha256": "d4e5f1a308b2c1807458ff52639e128e2a01c7d3ad789573f00f58ef2ed9e703"
+        },
+        {
+          "package": "vopentelemetry-api",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgoogle-cloud-firestore-9.4.0/vopentelemetry-api-1.10.0.tgz",
+          "archiveSha256": "5b721910474aba655594b386db50d9165e2d9c229909e0e4634659aa37e51606"
+        }
+      ]
+    }
+  ]
+}

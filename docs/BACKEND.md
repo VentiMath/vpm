@@ -4,8 +4,8 @@ VPM covers the documented HTTP, Firebase and Google client APIs used by
 VentiMath. Express 5.3.0, Router 2.3.0 and their request readers have independent
 runtimes. The HTTP stack retains the attributed MIME catalog and character
 mapping data. The Functions Framework runtime is independently implemented.
-These HTTP and cloud packages are unreleased and have not been adopted by the
-Functions app.
+Express and the Functions Framework are still unreleased. The [Firestore
+and Storage SDK group](INSTALLATION.md#firestore-and-storage-sdks) is public.
 
 The historical SDK consumption snapshot below is VentiMath main `a7ce009f`, checked November 17,
 2026, using `functions/package.json`, `functions/bun.lock` and actual source
@@ -80,8 +80,9 @@ VentiMath now declares upstream Firebase Admin `^14.5.0` and Firebase Functions
 `^7.4.0`. Its Functions source uses modular Admin imports such as `/app`, `/auth`,
 `/firestore` and `/messaging`. The old Admin 12 namespace migration is no longer
 the adoption blocker. Package release/consumption and application validation
-remain separate work. Functions does consume the VLX image release described below;
-its HTTP/cloud SDK dependencies still come from upstream.
+remain separate work. Functions uses the VLX image release, VPM Google
+HTTP and Storage helpers and the VPM protobuf group. See the [SDK trial](ADOPTION.md#firestore-and-storage-sdk-trial)
+for the isolated client switch.
 
 ## Payment and image production dependencies
 

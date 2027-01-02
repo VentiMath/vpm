@@ -7,6 +7,18 @@ the production bundle or that the corresponding commit has been deployed.
 
 See [release readiness](RELEASE-READINESS.md) for unpublished packages and their remaining gates.
 
+## Firestore and Storage SDK trial
+
+The [six-package release](INSTALLATION.md#firestore-and-storage-sdks) passed
+an isolated Functions trial starting from the merged protobuf configuration.
+The Bun lock went from 292 records to 222 and from 268 distinct package names
+to 210. All 210 test files passed, along with type checking, build and loading
+73 endpoint definitions. Both fresh and frozen npm and Bun installs passed.
+The four combinations of runtime and package layout produced matching
+results on 23 Firestore operations and 25 decoded requests. Both direct
+Storage and Firebase Admin buckets produced verifiable default and V4 read
+signatures. These were offline tests using synthetic credentials.
+
 ## Firestore gRPC trial
 
 VentiMath main adopted the four protobuf overrides. The [client trial](INSTALLATION.md#firestore-grpc-client)

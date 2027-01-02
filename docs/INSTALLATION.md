@@ -1,5 +1,26 @@
 # Installing VPM packages
 
+## Firestore and Storage SDKs
+
+Use the [six-package release](https://github.com/VentiMath/vpm/releases/tag/vgoogle-cloud-firestore-9.4.0)
+with Firebase Admin 14.5.0 and Firebase Functions 7.4.0. Merge the five
+[consumer overrides](https://github.com/VentiMath/vpm/releases/download/vgoogle-cloud-firestore-9.4.0/consumer-package.json)
+into the Functions package. Leave optional dependencies enabled. Admin
+imports the document and storage clients as optional dependencies.
+
+The five keys are `@google-cloud/firestore`, `@google-cloud/storage`,
+`google-auth-library`, `protobufjs` and `fast-deep-equal`. The document client
+pins its API transport, GAX and tracing. Keep unrelated overrides including
+`ansi-styles`, `minimist` and `read-package-up`.
+
+This supersedes the staged SDK upgrades below. Once the six clients are in
+place, remove the separate gRPC, Proto3 JSON, long, lodash.camelcase, Google
+HTTP, metadata, logging, Storage and XML helper overrides from those upgrades.
+Check other callers before removing a shared override. Regenerate the lock,
+then verify a frozen install and local endpoint discovery. The release covers
+Firestore documents, without administration, long-running operations or
+telemetry exporters. See the [verified archive hashes](../scripts/release-verification/2027-01-01-firestore-sdk.json).
+
 ## Firestore gRPC client
 
 Use the five Functions overrides in the [vgrpc-js 1.14.7 manifest](https://github.com/VentiMath/vpm/releases/download/vgrpc-js-1.14.7/consumer-package.json).

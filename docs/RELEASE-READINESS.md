@@ -1,10 +1,14 @@
 # Release readiness
 
 As of January 1, 2027 the workspace has **556 package folders**. GitHub has
-**67 release families** with 116 published revisions and archives for **286 distinct
-package folders**. The other 270 folders have no published archive. Each family
+**68 release families** with 117 published revisions and archives for **292 distinct
+package folders**. The other 264 folders have no published archive. Each family
 can cover several dependencies. See [application adoption](ADOPTION.md) for the
 versions VentiMath uses.
+
+[Firestore and Storage](INSTALLATION.md#firestore-and-storage-sdks) ship with
+the document API, GAX, Auth and tracing. The [combined trial](ADOPTION.md#firestore-and-storage-sdk-trial)
+uses both installer layouts and all six public archives.
 
 [Firestore gRPC](INSTALLATION.md#firestore-grpc-client) supplies the client, loader
 and Proto3 JSON converter. The [isolated install](ADOPTION.md#firestore-grpc-trial)
@@ -437,11 +441,11 @@ entries blurred those boundaries.
 | `vreact-hook-form`, `vhookform-resolvers`, `vzod` | Published together as `vreact-hook-form-7.92.0`; public installs, types and installed form-stack checks pass. | App adoption and current route/form acceptance. The source-schema audit is refreshed at f9482ea6. Zod's entire internal/plugin protocol and Hook Form's dynamic field-array/lens APIs are not implemented. Zod parsing regressions remain documented; they are not missing functionality or an automatic publication veto. |
 | `vdate-fns` | Published as `vdate-fns-4.4.0`, including all declared per-function/locale entries; plain Date/en-US and unchanged MUI adapter checks pass. | App adoption, including explicit mapping of MUI's date-fns imports to vdate-fns, and route/picker acceptance. Other locales, FP and UTCDate/TZDate modes are outside scope. |
 | `vmoment` | [FuseCountdown checked in Chrome](../scripts/moment-conformance/README.md#site-trial). Unpublished. | Rename the runtime import and the `vmoment/moment` type path together. The templates and documentation only need fixed units and local dates. Formatting, plugins and contest clocks are outside this scope. |
-| `vfirebase-admin`, `vfirebase-functions`, `vgoogle-auth-library`, `vgoogle-cloud-firestore`, `vgoogle-cloud-storage` | Application-facing implementations complete for their documented scope; unreleased. Not the entire upstream SDK surface. | Reconcile current app imports, review the complete runtime closure for retained upstream implementations, package immutable internal URLs, then run deployment-style install, Functions discovery/emulator/caller tests and credential/transport acceptance. No deployment is implied. |
-| Firestore transport and GAX | [Protobuf group published](INSTALLATION.md#firestore-transport). The [local client group](../scripts/google-codecs-conformance) includes the gRPC loader, Proto3 JSON serializer and client-only gRPC package. | Publish and verify the client group together. Keep the SDK GAX callers in place until their separate dependency checks are complete. |
+| `vfirebase-admin`, `vfirebase-functions` | Unreleased. The Functions SDK imports the Admin service entry points. | Verify both clients together, including CLI discovery and the complete HTTP dependency graph. |
+| Firestore, Storage, GAX, Auth and tracing | [Six clients published together](INSTALLATION.md#firestore-and-storage-sdks). | [Isolated Functions check](ADOPTION.md#firestore-and-storage-sdk-trial) passed. Check application adoption separately. |
 | `vexpress` 5.3.0, `vrouter` 2.3.0, `vpath-to-regexp` 8.4.2, `vparseurl` 1.3.3, `vsend` 1.2.1, `vserve-static` 2.2.1, `vdebug` 4.4.3, `vstatuses` 3.0.0, `vhttp-errors` 2.0.1, `vencodeurl` 3.0.1, `vescape-html` 1.0.3, `vetag` 2.0.0, `vfresh` 3.0.0, `vee-first` 1.1.1, `von-finished` 2.4.2, `vfinalhandler` 2.1.1, `vcontent-type` 3.1.1, `vmedia-typer` 2.0.0, `vtype-is` 3.0.0, `vnegotiator` 1.1.0, `vaccepts` 2.0.0, `vrange-parser` 2.0.0, `vvary` 2.0.0, `vcontent-disposition` 3.1.0, `vcookie` 2.0.2, `vmime-types` 3.0.2, `vcookie-signature` 1.2.2, `vmerge-descriptors` 2.0.0, `vonce` 1.4.0, `vforwarded` 0.2.0, `vipaddr` 2.5.0, `vproxy-addr` 2.0.8, `vdepd` 2.0.0, `vbytes` 3.1.2, `vqs` 6.17.2, `viconv-lite` 0.7.3, `vraw-body` 3.0.2, `vbody-parser` 2.4.0 | Independently implemented and verified on Node 24/Bun: upstream comparisons with package-specific differences, local regressions, Functions Framework/Firebase callers and packed-install gates. **Finished runtime, unreleased.** | Prepare a consumer release and verify app adoption. Current package versions describe the implemented targets. |
 | `vfunctions-framework` | Independent 5.0.5 runtime, verified with 5.0.2 and 5.0.5 consumers. **Unreleased.** | Prepare the full dependency release and verify discovery, HTTP and callable handlers in the consuming app. |
-| Older HTTP, encoding and telemetry helpers | Source status varies. The [Storage XML group](INSTALLATION.md#storage-xml) has shipped. The OpenTelemetry runtime still retains upstream code. | Verify caller scope and replace retained executable code before packaging OpenTelemetry. |
+| Older HTTP, encoding and telemetry helpers | [The application tracing profile](../packages/vopentelemetry-api/README.md) shipped independently of the broader workspace implementation. | Keep the broader distribution out of the Functions archive. |
 | `vstripe` | Checkout and signed snapshot webhook APIs finished for the documented app scope; unreleased. | Publish the dependency-free archive; validate the SDK API-version transition (target 23.1.0 versus app 17.7.0), raw-body verification and existing fulfillment caller. Other Stripe resources are not implemented. |
 | `vuuid` | [Browser v4 and UUID 9 server surface verified](../scripts/uuid-conformance/README.md). [Published](INSTALLATION.md#mock-accounts-and-contest-version-ids). | Import `v4` from `vuuid/v4` in the mock record helper. Keep other UUID 11 imports separate. |
 | `vprosemirror-dropcursor` | [Published 1.8.4](INSTALLATION.md#tiptap-editor-hosts). Drag feedback and valid drop positions in the Tiptap editor on the shared PM host. | Pinned by vtiptap-pm. Use the same PM archive for the Core peer. |
