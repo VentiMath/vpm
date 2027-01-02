@@ -84,13 +84,15 @@ source.
 
 ## Performance
 
-Fresh process-isolated comparisons against 11.3.2 use the same pinned 2,048-bit
-RSA fixture in every worker. New-audience signing takes 33.8% less time on Node
-and 13.7% on Bun; ID-token verification improves 47.2%/19.2%. Cached JWT headers
-still add 39 ns on Node (343 to 382 ns; +12.3% paired) for isolated headers and
-credential-aware caching, while Bun improves 44.6%. Local HTTP and cached project
-lookup are inconclusive. These are local workload results, not app speed claims.
-The [full report](bench/results/README.md) includes all cases, controls and outliers.
+The [isolated comparison with 11.3.2](bench/isolated/README.md) uses
+the same 2,048-bit RSA test key in every process. Signing for a new audience
+takes 32.7% less time on Node and 14.4% less on Bun. ID-token verification
+takes 45.4% and 15.1% less respectively. Cached JWT headers cost 45 ns
+more on Node and 50 ns less on Bun. Cached OAuth2 headers cost 16 ns
+more on Bun and 68 ns less on Node. The authenticated local HTTP case
+takes 30% less time on Node and is inconclusive on Bun. These comparisons
+measure local fixtures. [Earlier results](bench/results/README.md) retain
+the measurements of the previous stack.
 
 ## Verified scope
 
