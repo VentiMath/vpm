@@ -1,24 +1,10 @@
 {
   "checkedOn": "2027-01-01",
   "repository": "https://github.com/VentiMath/vpm",
-  "tag": "vgrpc-js-1.14.7",
-  "sourceCommit": "987b802af5a1f0cefc935eef91350866101efb51",
-  "publishedAt": "2027-01-01T23:35:40Z",
-  "digests": {
-    "consumer-package.json": "sha256:b84114ee24c831958ec5ee705ede66e6c642cd9f03ba1a7f2c3118677dcb1408",
-    "release-manifest.json": "sha256:6f0d4dcca925d6aea0f6c58a3f9a1cb5853e3525c6ac70f494ef4ed3697149a8",
-    "SHA256SUMS": "sha256:0d391f02054aca9be92e7f80cfb34b6c4286396b6fbf21c819ff629edfc5334f",
-    "vgrpc-js-1.14.7.tgz": "sha256:ff68c2e2180fafd76c5c13eae32b00a2f03dae54795e1e14c230f7867fefc234",
-    "vgrpc-proto-loader-0.8.1.tgz": "sha256:ed8b089251af59fef6e840b9915672d17a88f207865958feedf997959605f061",
-    "vproto3-json-serializer-4.1.0.tgz": "sha256:dd146813bbbb6270a4601189330b106156351d36542232666de13752f91d04e8"
-  },
-  "overrides": {
-    "@grpc/grpc-js": "https://github.com/VentiMath/vpm/releases/download/vgrpc-js-1.14.7/vgrpc-js-1.14.7.tgz",
-    "@grpc/proto-loader": "https://github.com/VentiMath/vpm/releases/download/vgrpc-js-1.14.7/vgrpc-proto-loader-0.8.1.tgz",
-    "proto3-json-serializer": "https://github.com/VentiMath/vpm/releases/download/vgrpc-js-1.14.7/vproto3-json-serializer-4.1.0.tgz",
-    "protobufjs": "https://github.com/VentiMath/vpm/releases/download/vprotobufjs-8.8.1/vprotobufjs-8.8.1.tgz",
-    "google-logging-utils": "https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/vgoogle-logging-utils-2.1.1.tgz"
-  },
+  "runtimes": [
+    "Node 24.22.1",
+    "Bun 1.5.0"
+  ],
   "checks": {
     "publicBytes": true,
     "freshAndFrozen": [
@@ -50,5 +36,45 @@
       "results": 23,
       "decodedRPCs": 25
     }
-  }
+  },
+  "overrides": {
+    "@grpc/grpc-js": "https://github.com/VentiMath/vpm/releases/download/vgrpc-js-1.14.7/vgrpc-js-1.14.7.tgz",
+    "@grpc/proto-loader": "https://github.com/VentiMath/vpm/releases/download/vgrpc-js-1.14.7/vgrpc-proto-loader-0.8.1.tgz",
+    "proto3-json-serializer": "https://github.com/VentiMath/vpm/releases/download/vgrpc-js-1.14.7/vproto3-json-serializer-4.1.0.tgz",
+    "protobufjs": "https://github.com/VentiMath/vpm/releases/download/vprotobufjs-8.8.1/vprotobufjs-8.8.1.tgz",
+    "google-logging-utils": "https://github.com/VentiMath/vpm/releases/download/vgaxios-8.3.2/vgoogle-logging-utils-2.1.1.tgz"
+  },
+  "digests": {
+    "consumer-package.json": "sha256:b84114ee24c831958ec5ee705ede66e6c642cd9f03ba1a7f2c3118677dcb1408",
+    "release-manifest.json": "sha256:6f0d4dcca925d6aea0f6c58a3f9a1cb5853e3525c6ac70f494ef4ed3697149a8",
+    "SHA256SUMS": "sha256:0d391f02054aca9be92e7f80cfb34b6c4286396b6fbf21c819ff629edfc5334f",
+    "vgrpc-js-1.14.7.tgz": "sha256:ff68c2e2180fafd76c5c13eae32b00a2f03dae54795e1e14c230f7867fefc234",
+    "vgrpc-proto-loader-0.8.1.tgz": "sha256:ed8b089251af59fef6e840b9915672d17a88f207865958feedf997959605f061",
+    "vproto3-json-serializer-4.1.0.tgz": "sha256:dd146813bbbb6270a4601189330b106156351d36542232666de13752f91d04e8"
+  },
+  "releases": [
+    {
+      "tag": "vgrpc-js-1.14.7",
+      "sourceCommit": "987b802af5a1f0cefc935eef91350866101efb51",
+      "publishedAt": "2027-01-01T23:35:40Z",
+      "package": "vgrpc-js",
+      "url": "https://github.com/VentiMath/vpm/releases/download/vgrpc-js-1.14.7/vgrpc-js-1.14.7.tgz",
+      "archiveSha256": "ff68c2e2180fafd76c5c13eae32b00a2f03dae54795e1e14c230f7867fefc234",
+      "archives": 3,
+      "assets": 6,
+      "checksumsSha256": "0d391f02054aca9be92e7f80cfb34b6c4286396b6fbf21c819ff629edfc5334f",
+      "helpers": [
+        {
+          "package": "vgrpc-proto-loader",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgrpc-js-1.14.7/vgrpc-proto-loader-0.8.1.tgz",
+          "archiveSha256": "ed8b089251af59fef6e840b9915672d17a88f207865958feedf997959605f061"
+        },
+        {
+          "package": "vproto3-json-serializer",
+          "url": "https://github.com/VentiMath/vpm/releases/download/vgrpc-js-1.14.7/vproto3-json-serializer-4.1.0.tgz",
+          "archiveSha256": "dd146813bbbb6270a4601189330b106156351d36542232666de13752f91d04e8"
+        }
+      ]
+    }
+  ]
 }
