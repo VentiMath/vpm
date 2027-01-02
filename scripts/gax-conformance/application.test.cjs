@@ -12,12 +12,23 @@ const collect = async (stream) => {
 };
 const next = () => new Promise((r) => setImmediate(r));
 test("public application entry loads no retained GAX runtime beyond its independent JSON cache", () => {
-  const loaded = Object.keys(require.cache).filter(
-    (p) =>
-      p.includes("/vgoogle-gax/build/src/") &&
-      !p.endsWith("/jsonProtoCache.js"),
-  );
-  assert.deepEqual(loaded, []);
+  // Bun can reuse a worker that already ran the workspace-only IAM tests.
+  // Observe a fresh import, including all transitive modules in that process.
+  const { execFileSync } = require("node:child_process");
+  const output = execFileSync(process.execPath, ["-e", `
+    require("../../packages/vgoogle-gax");
+    console.log(JSON.stringify(Object.keys(require.cache).filter(file =>
+      file.replaceAll(String.fromCharCode(92), "/").includes("/vgoogle-gax/build/src/") &&
+      !file.endsWith("jsonProtoCache.js"))));
+  `], { cwd: __dirname, encoding: "utf8" });
+  assert.deepEqual(JSON.parse(output), []);
+});
+test("the Functions profile rejects unsupported descriptors without loading workspace adapters", () => {
+  const profile = require("../../packages/vgoogle-gax/app-runtime/application.cjs");
+  assert.equal(profile.OperationsClient, undefined);
+  assert.equal(profile.fallback.lro, undefined);
+  assert.throws(() => profile.createApiCall(() => {}, undefined, {batching: true}), /page and stream/);
+  assert.equal(profile.protobufMinimal, require("../../packages/vgoogle-gax/app-runtime/protobuf.cjs").protobufMinimal);
 });
 test("settings merge preserves frozen defaults, retries and per-call headers/options", () => {
   const Original = require("google-gax").CallSettings;

@@ -33,6 +33,32 @@ function build({ref,tag,out,externalPins={},packageName='vlx',tagPrefix='vlx',in
     }
     assert.equal(original.version,baseline.version,name+': package version must match the upstream baseline');
    }
+   if(name==='vgoogle-gax') {
+    // Admin, LRO and bundling adapters are workspace-only. The two schemas
+    // are protocol data. Both the REST and RPC implementations use the cache.
+    assert.ok(published.dependencies.vduplexify && published.dependencies['vretry-request']);
+    delete published.dependencies.vduplexify;
+    delete published.dependencies['vretry-request'];
+    const dir='./app-runtime/';
+    published.main=dir+'application.cjs';
+    published.types=dir+'application.d.ts';
+    const entry={types:published.types,import:dir+'application.mjs',require:published.main};
+    const fallback={types:dir+'fallback.d.ts',import:dir+'application-fallback.mjs',require:dir+'fallback.cjs'};
+    const messages={types:dir+'protobuf.d.ts',default:dir+'protobuf.cjs'};
+    published.exports={
+      '.':entry,'./build/src/index.js':entry,'./fallback':fallback,'./build/src/fallback':fallback,
+      './build/src/fallback.js':fallback,'./build/src/protobuf':messages,'./build/src/protobuf.js':messages,
+      './gax':published.exports['./gax'],'./package.json':'./package.json',
+    };
+    published.typesVersions={'*':{'build/src/protobuf':['app-runtime/protobuf.d.ts'],
+      'build/src/fallback':['app-runtime/fallback.d.ts'],fallback:['app-runtime/fallback.d.ts'],
+      gax:['app-runtime/settings.d.ts']}};
+    published.files=['README.md','LICENSE','PROVENANCE.json',
+      'build/src/jsonProtoCache.js','build/src/platform.d.ts','build/protos/status.json','build/protos/locations.json',
+      ...['application.cjs','application.mjs','application.d.ts','application-fallback.mjs','fallback.cjs',
+        'fallback.d.ts','grpc.cjs','calls.cjs','settings.cjs','settings.d.ts','paths.cjs','tracing.cjs',
+        'protobuf.cjs','protobuf.d.ts','rest.cjs'].map(file=>'app-runtime/'+file)];
+   }
    if(name==='vopentelemetry-api') {
     published.description='Context and tracing API for Firestore and GAX';
     published.main='./sdk/index.cjs';

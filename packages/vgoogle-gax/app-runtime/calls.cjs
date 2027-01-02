@@ -408,11 +408,7 @@ function createApiCall(func, defaults = new CallSettings(), descriptor) {
     !descriptor.streaming &&
     !(descriptor instanceof PageDescriptor)
   )
-    return require("../build/src/createApiCall").createApiCall(
-      func,
-      defaults,
-      descriptor,
-    );
+    throw new TypeError("Only page and stream descriptors are supported by the Firestore client");
   const pending = Promise.resolve(func);
   pending.catch(() => {});
   return function call(request, options, callback) {

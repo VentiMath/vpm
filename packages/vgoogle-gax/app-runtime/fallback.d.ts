@@ -1,10 +1,10 @@
-export * from "./index";
+export * from "./application";
 import type {
   ClientOptions,
   ClientConfig,
   CallOptions,
   CallSettings,
-} from "./index";
+} from "./application";
 import type { Root, Service } from "vprotobufjs";
 export declare class GrpcClient {
   constructor(options?: ClientOptions);

@@ -19,7 +19,17 @@ Generated Google clients can receive the selected GAX module in their
 constructor. This package is built and verified; this change does not install it
 into VentiMath or publish a release.
 
-## Implementation boundary
+## Firestore application archive
+
+The application profile in `app-runtime/application.cjs` uses seven VPM
+dependencies. It excludes the workspace IAM, LRO, administration and
+batching adapters. The Functions profile uses Node streams and its own retry
+handling, so it needs neither duplexify nor retry-request. The two generated
+Google schema files describe the protocol. The remaining runtime code is
+independent. The generated-client protobuf and fallback paths resolve to
+the same implementations as the top-level exports.
+
+## Workspace implementation boundary
 
 The application-facing rewrite is complete for the documented Firestore scope.
 It covers unary, server-streaming and bidirectional gRPC; REST requests and

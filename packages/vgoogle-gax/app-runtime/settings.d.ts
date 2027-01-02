@@ -7,12 +7,12 @@ export {
   createDefaultBackoffSettings,
   CallSettings,
   constructSettings,
-} from "./index";
+} from "./application";
 export type {
   BackoffSettings,
   CallOptions,
   ClientConfig,
   ServiceConfig,
-} from "./index";
+} from "./application";
 export declare function httpCode(code: number): number;
 export declare function camel(name: string): string;

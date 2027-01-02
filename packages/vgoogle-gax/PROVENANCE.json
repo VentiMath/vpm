@@ -316,5 +316,13 @@
       "tracing": "Logical call/attempt spans with callback/promise/stream lifetimes",
       "jsonProtoCache": "Compiler-scoped immutable descriptor snapshots with digest keys"
     }
+  },
+  "functionsProfile": {
+    "entry": "app-runtime/application.cjs",
+    "runtime": "Independent client, settings, calling, RPC, REST, tracing and caching. Excludes workspace compatibility, CLI and administrative runtime.",
+    "protocolData": [
+      "build/protos/status.json",
+      "build/protos/locations.json"
+    ]
   }
 }

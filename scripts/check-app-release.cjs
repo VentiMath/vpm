@@ -34,7 +34,7 @@ async function main(){
  for(const manager of ['npm','bun']){
   const dir=path.join(scratch,manager);fs.mkdirSync(dir);
   const local=Object.fromEntries(manifest.packages.map(p=>[p.name,'file:'+path.join(directory,p.asset)]));
-  if(family==='vpostcss'||family==='vjsonwebtoken'||family==='vgaxios'||family==='vread-package-up'||family==='vfast-xml-parser'||family==='vduplexify'||family==='vprotobufjs'||family==='vgrpc-proto-loader'||family==='vgrpc-js'){
+  if(family==='vpostcss'||family==='vjsonwebtoken'||family==='vgaxios'||family==='vread-package-up'||family==='vfast-xml-parser'||family==='vduplexify'||family==='vprotobufjs'||family==='vgrpc-proto-loader'||family==='vgrpc-js'||family==='vgoogle-gax'){
    const check=require(fixture+'/installed.cjs');
    (family==='vgrpc-js'?check.withClient:check)({dir,manager,manifest,consumer,local,published,run,installOnly});
    continue;
