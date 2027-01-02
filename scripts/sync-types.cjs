@@ -71,13 +71,17 @@ for (const [original, name, version] of [['undici-types', 'vundici-types', '6.21
   save(path.join(destination, 'LICENSE'), fs.readFileSync(path.join(source, 'LICENSE'), 'utf8'));
   const metadata = lock.packages['node_modules/' + original];
   assert.equal(metadata.version, version);
+  const added = name === 'vundici-types' ? ['web.d.ts'] : ['compat/node/index.d.ts'];
+  // The independently maintained Node 24 entry has its own package and provenance.
+  // Never generate it or list it in the legacy package's archive manifest.
+  const separate = name === 'vundici-types' ? ['node24/index.d.ts'] : [];
   save(path.join(destination, 'UPSTREAM.json'), JSON.stringify({
     name: original, version, resolved: metadata.resolved, integrity: metadata.integrity,
     contributors: upstream.contributors, changed, omitted,
     ...(omitted.length ? { omissionReason: 'Legacy compiler compatibility declarations are excluded; VPM targets TypeScript 7.' } : {}),
-    added: name === 'vundici-types' ? ['web.d.ts'] : ['compat/node/index.d.ts'], sha256: hashes,
+    added, sha256: hashes,
   }, null, 2) + '\n');
   assert.deepEqual(declarations(destination), [...Object.keys(hashes).filter(file => !omitted.includes(file)),
-    ...(name === 'vundici-types' ? ['web.d.ts'] : ['compat/node/index.d.ts'])].sort());
+    ...added, ...separate].sort());
   console.log(`${name}: ${Object.keys(hashes).length - omitted.length} upstream declaration files retained; ${changed.length} modified; ${omitted.length} omitted.`);
 }

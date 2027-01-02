@@ -53,7 +53,7 @@ function measure(pkg, setup = fixture, directory = __dirname) {
         ["candidate", base, "index.d.ts"],
       ]) {
         const declarations =
-          ["vbun-types", "vthree-types"].includes(pkg) && name === "reference"
+          ["vbun-types", "vthree-types", "vundici-types"].includes(pkg) && name === "reference"
             ? fs
                 .readdirSync(dir, { recursive: true })
                 .filter(
@@ -132,8 +132,8 @@ function measure(pkg, setup = fixture, directory = __dirname) {
           fixtureDir +
           "/measure.cjs " +
           pkg +
-          "` after [installing the fixture](../../../scripts/" +
-          fixtureDir +
+          "` after [installing the fixture](" +
+          path.relative(dir, directory).split(path.sep).join("/") +
           ").",
         "",
         "TypeScript " +

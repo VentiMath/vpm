@@ -1,0 +1,13 @@
+{
+  "name": "vundici-types",
+  "version": "7.24.6",
+  "description": "Web declarations referenced by Node 24 globals, HTTP and worker messages",
+  "license": "MIT",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts" },
+    "./package.json": "./package.json"
+  },
+  "files": ["index.d.ts", "PROVENANCE.json"],
+  "vpm": { "kind": "types", "upstream": "undici-types@7.24.6" }
+}

@@ -1,5 +1,9 @@
 # vnode-types
 
+For the current Node 24 applications, keep `@types/node` installed. See
+[Node 24 consumer checks](../../scripts/node24-types-conformance/) for the
+separate web declarations and the results of removing Node types.
+
 Complete Node 22 type declarations using VPM's corrected, focused Undici web
 types. Derived from **@types/node 22.20.5**, this package retains 68 upstream
 declaration files and the complete modern Node API. Three legacy compiler

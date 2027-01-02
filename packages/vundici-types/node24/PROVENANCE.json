@@ -1,0 +1,10 @@
+{
+  "implementation": {
+    "kind": "independent",
+    "targetScope": "Web types used by Node 24 ambient declarations for fetch, HTTP and worker messages."
+  },
+  "source": "Original declarations. The type-only consumer checks exercise the Node import sites and the application web APIs against both packages.",
+  "reference": "undici-types@7.24.6",
+  "consumer": "@types/node@24.19.5",
+  "excludes": ["HTTP dispatcher and client APIs", "testing utilities", "direct Undici users", "runtime code"]
+}

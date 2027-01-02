@@ -4581,6 +4581,9 @@ jobs:
       - run: node --disable-warning=ExperimentalWarning scripts/entities-conformance/generate-data.cjs --check
       - run: npm --prefix scripts/type-consumers ci --ignore-scripts --no-audit --no-fund
       - run: node scripts/sync-types.cjs --check
+      - run: npm --prefix scripts/node24-types-conformance ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/node24-types-conformance/check.cjs
+      - run: node scripts/node24-types-conformance/archives.cjs
       - run: npm run test:types
       - run: node scripts/fullcalendar-react-conformance/types.cjs
       - run: node scripts/emotion-conformance/types.cjs

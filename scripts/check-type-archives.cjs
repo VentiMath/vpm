@@ -20,6 +20,7 @@ try {
     const packed = path.join(directory, archive);
     dependencies[name] = 'file:' + packed;
     const entries = run('tar', ['-tzf', packed]).trim().split('\n').map(file => file.replace(/^package\//, ''));
+    assert(!entries.some(file => file.startsWith('node24/')), 'Node 24 profile must ship separately');
     for (const file of entries.filter(file => !file.endsWith('/'))) {
       assert.ok(file.endsWith('.d.ts') || ['package.json', 'README.md', 'LICENSE', 'NOTICE', 'UPSTREAM.json'].includes(file), file);
     }

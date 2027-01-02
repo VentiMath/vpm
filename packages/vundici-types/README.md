@@ -1,5 +1,10 @@
 # vundici-types
 
+For Node 24 projects see the [standalone web declaration candidate](node24/).
+It ships separately and only covers the imports made by Node types.
+
+## Legacy Undici 6 entry
+
 Undici 6.21 declarations with corrected Fetch signatures and a focused web API
 entry point. This package contains types only; it does not implement an HTTP
 client, replace Node's Fetch runtime, or add runtime overhead.
