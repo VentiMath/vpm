@@ -4,9 +4,27 @@ const {Timestamp,FieldPath,VectorValue,plain,own,path,integer,equal}=require('./
 const operators={'<':'LESS_THAN','<=':'LESS_THAN_OR_EQUAL','==':'EQUAL','!=':'NOT_EQUAL','>=':'GREATER_THAN_OR_EQUAL','>':'GREATER_THAN','array-contains':'ARRAY_CONTAINS','in':'IN','not-in':'NOT_IN','array-contains-any':'ARRAY_CONTAINS_ANY'};
 const nameOf=field=>FieldPath.fromArgument(field).formattedName;
 class Filter {
-  constructor(kind,args){this.kind=kind;this.args=args;}
-  static where(field,op,value){return new Filter('where',[field,op,value]);}
-  static and(...filters){return new Filter('AND',filters);}static or(...filters){return new Filter('OR',filters);}
+  static where(field, operator, value) { return new FieldCondition(field, operator, value); }
+  static and(...filters) { return new GroupCondition('AND', filters); }
+  static or(...filters) { return new GroupCondition('OR', filters); }
+}
+
+// Query adapters inspect the terms before a database or serializer is available.
+// Use these same records to produce the wire filter, so the two cannot diverge.
+class FieldCondition extends Filter {
+  constructor(field, operator, value) {
+    super();
+    this.field = field;
+    this.operator = operator;
+    this.value = value;
+  }
+}
+class GroupCondition extends Filter {
+  constructor(operator, filters) {
+    super();
+    this.filters = filters;
+    this.operator = operator;
+  }
 }
 class DocumentReference {
   constructor(db,relative,converter=null){this.firestore=db;this._path=path(relative,true);this._converter=converter;}
@@ -50,9 +68,15 @@ class Query {
     return this.firestore.doc(this._options.group?value:this._path+'/'+value);
   }
   _filter(filter){
-    if(!(filter instanceof Filter))throw new TypeError('Expected a Filter');
-    if(filter.kind!=='where'){const filters=filter.args.map(f=>this._filter(f)).filter(Boolean);return filters.length>1?{compositeFilter:{op:filter.kind,filters}}:filters[0];}
-    const [field,op,original]=filter.args,fieldPath=nameOf(field);if(!operators[op])throw new TypeError('Invalid query operator');
+    if (filter instanceof GroupCondition) {
+      const filters = filter.filters.map(term => this._filter(term)).filter(Boolean);
+      if (filters.length < 2) return filters[0];
+      return {compositeFilter:{op:filter.operator,filters}};
+    }
+    if (!(filter instanceof FieldCondition)) throw new TypeError('Expected a Filter');
+    const {field,operator:op,value:original} = filter;
+    const fieldPath = nameOf(field);
+    if (!Object.hasOwn(operators, op)) throw new TypeError('Invalid query operator');
     let value=original;
     if(['in','not-in','array-contains-any'].includes(op)&&(!Array.isArray(value)||!value.length||value.length>(op==='not-in'?10:30)))throw new TypeError('Invalid query array');
     if(fieldPath==='__name__'){if(op.startsWith('array-'))throw new TypeError('Array filters cannot target document IDs');value=Array.isArray(value)?value.map(v=>this._referenceValue(v)):this._referenceValue(value);}

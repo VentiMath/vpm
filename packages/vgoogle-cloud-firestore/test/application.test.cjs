@@ -136,3 +136,26 @@ test('resource-path scan keeps normalization, depth parity and rejection behavio
  for(let count=0;count<40;count++)for(const prefix of ['','/'])for(const suffix of ['','/'])for(const even of [false,true]){const input=prefix+Array.from({length:count},(_,i)=>'x'+i).join('/')+suffix;let expected;try{expected=previous(input,even);}catch(error){assert.throws(()=>path(input,even),{name:error.name,message:error.message});continue;}assert.equal(path(input,even),expected);}
  for(const value of [undefined,null,1,{},'//a/b','a//b','a/b//'])assert.throws(()=>path(value,true),TypeError);
 });
+
+test('filter inspection and wire queries agree on catalog membership and nested alternatives',()=>{
+  const values=Array.from({length:29},(_,i)=>'collection-'+i);
+  const scope=api=>api.Filter.or(
+    api.Filter.where('primary','in',values),
+    api.Filter.where('secondary','array-contains','shared'),
+  );
+  const terms=scope(F);
+  assert.equal(terms.operator,'OR');
+  assert.ok(terms instanceof F.Filter);
+  assert.deepEqual(structuredClone(terms),structuredClone(scope(upstream)));
+  assert.deepEqual(terms.filters.map(term=>term.field),['primary','secondary']);
+  assert.equal(terms.filters.reduce((n,term)=>n+(Array.isArray(term.value)?term.value.length:1),0),30);
+  const build=api=>{
+    const nested=api.Filter.and(scope(api),api.Filter.where('published','==',true));
+    const collection=new api.Firestore({projectId:'fixture'}).collection('items');
+    return normalize(collection.where(nested).toProto());
+  };
+  assert.deepEqual(build(F),build(upstream));
+  const items=database().collection('items');
+  for(const bad of ['constructor','toString','__proto__'])
+    assert.throws(()=>items.where('field',bad,1),/Invalid query operator/);
+});

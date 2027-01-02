@@ -26,6 +26,14 @@ const cases = [
   {name: 'decode / fresh data from a retained snapshot', make: compiled('const snapshot = db.snapshot_(proto,readTime,"protobufJS"); return () => snapshot.data();'), validate: v => {assert.equal(v.name,data.name);assert.equal(v.history.length,10);assert.equal(v.joined.seconds,data.joined.seconds);}},
   // Upstream defers serialization until commit. Include it in both workers.
   {name: 'write / compile batch merge with transforms', make: compiled('return () => { const batch = db.batch(); batch.set(db.doc("users/ada"), {...doc, seen: lib.FieldValue.serverTimestamp(), visits: lib.FieldValue.increment(1)}, {merge: true}); const item = batch._ops[0]; const write = typeof item.op === "function" ? item.op() : item; return write.updateTransforms.length; };'), validate: v => assert.equal(v, 2)},
+  {name: 'catalog / inspect OR and compile membership query', make: compiled(`
+    const ids = Array.from({length: 29}, (_, i) => "id-" + i);
+    const rows = db.collection("items");
+    return () => {
+      const group = lib.Filter.or(lib.Filter.where("primary", "in", ids), lib.Filter.where("secondary", "array-contains", "shared"));
+      const count = group.filters.reduce((n, f) => n + (Array.isArray(f.value) ? f.value.length : 1), 0);
+      return [count, rows.where(group).toProto().structuredQuery.where.compositeFilter.filters.length];
+    };`), validate: v => assert.deepEqual(v, [30, 2])},
   {name: 'query / where, orderBy, limit to proto', make: compiled('return () => db.collection("users").where("score", ">", 10).where("active", "==", true).orderBy("score", "desc").limit(20).toProto().structuredQuery.orderBy.length;'), validate: v => assert.ok(v >= 1)},
   // Independent responses avoid upstream's shared-proto identity shortcut.
   {name: 'compare / isEqual of independently read equal snapshots', make: compiled('const a = db.snapshot_(proto, readTime, "protobufJS"), b = db.snapshot_(copy(proto), readTime, "protobufJS"); return () => a.isEqual(b);'), validate: v => assert.equal(v, true)},

@@ -90,23 +90,18 @@ remain safe. Resource paths are scanned without split/filter/join arrays, and
 timestamps retain full validation with fixed-width formatting. Returned data
 remains independently decoded; there is no mutable decoded-data cache.
 
-The nine-case isolated suite records the original snapshot-creation/decoding
-fixture at 7.4 → 6.4 microseconds on Node (13% less time). Bun records
-3.9 → 4.0 microseconds (+2.3%); that difference reverses across process pairs and
-does not clear the 2.6% control spread. This path still copies caller-owned
-protocol data, unlike upstream's retained references.
+Catalog filters expose the same fields the consumer inspects before a
+query. A field condition has `field`, `operator` and `value`. A group has
+`operator` and `filters`. The contract checks both the inspected properties
+and the serialized query, including a 29-member alternative plus one array
+condition. Inherited object properties cannot name an operator.
 
-Protobuf-decoded snapshots with exact int64 values take 41%/47% less time on
-Node/Bun; fresh data from retained snapshots takes 58%/48% less. Encoding,
-compiled writes, query construction and independent equality also improve beyond
-the controls on both runtimes. Short timestamp operations take 17% less time on
-Node; Bun's short case is inconclusive. Mixed signed timestamps and fractions
-take 28%/38% less time on Node/Bun. All nine Node cases and seven Bun cases improve
-beyond controls; two Bun directions remain unestablished. No measured regression
-clears the controls in this recording. All raw samples, including outliers, are
-retained. These are local CPU measurements, not application or network latency
-claims; earlier recordings remain in repository history.
+The ten-case run measures the catalog check and query assembly at 1.17 µs
+versus 7.61 µs on Node and 1.29 µs versus 5.10 µs on Bun. The 12-field
+snapshot creation and decode case takes 10.9% less time on Node and 11.6%
+more on Bun. Protocol data is still copied to protect snapshots against
+later mutation. These measurements exclude network calls.
 
-See [current isolated measurements](bench/results/README.md),
+See [current isolated measurements](bench/isolated/README.md),
 [index measurements](bench/snapshot-results/README.md),
 [provenance](PROVENANCE.json) and [central improvements](../../IMPROVEMENTS.md).
