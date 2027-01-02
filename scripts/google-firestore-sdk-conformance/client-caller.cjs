@@ -11,8 +11,14 @@ const generated = firestore('vgoogle-cloud-firestore-api');
 assert.equal(generated.FirestoreAdminClient,undefined);
 assert.equal(typeof generated.FirestoreClient,'function');
 assert.equal(typeof generated.protos.google.firestore.v1.Document,'function');
-assert.equal(storage('vgoogle-auth-library'),admin('google-auth-library'));
-assert.equal(firestore('vgoogle-auth-library'),admin('google-auth-library'));
+// npm and Bun may install separate directories for the same Auth archive
+// under the original Admin import and the native VPM dependency. The graph
+// checker verifies both against the manifest. VPM clients share one class.
+const auth = storage('vgoogle-auth-library');
+assert.equal(firestore('vgoogle-auth-library'),auth);
+assert.equal(firestore('vgoogle-gax').googleAuthLibrary,auth);
+assert.equal(admin('google-auth-library/package.json').name,'vgoogle-auth-library');
+assert.equal(admin('google-auth-library/package.json').version,storage('vgoogle-auth-library/package.json').version);
 assert.equal(firestore('vgoogle-gax').grpc.Server,undefined);
 assert.equal(firestore('vopentelemetry-api').logs,undefined);
 const {initializeApp,deleteApp} = root('firebase-admin/app');
