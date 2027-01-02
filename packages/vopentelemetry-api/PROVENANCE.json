@@ -238,6 +238,13 @@
     "Retains the 1.10.0 global API compatibility version and symbol, including experimental exports; omits source maps."
   ],
   "scope": "API and no-op implementations, not a telemetry SDK/exporter. Original global registration and provider interoperability remain in place.",
+  "implementation": {
+    "kind": "independent context and tracing application profile with retained workspace compatibility surface",
+    "independentComponents": {
+      "sdk": "Context, tracing, late provider binding and nested request propagation used by the Firestore client."
+    },
+    "workspace": "The broader distribution still includes upstream-derived code and is excluded from the Functions archive."
+  },
   "functionsProfile": {
     "path": "sdk/",
     "implementation": "Independent VPM context and tracing implementation for Firestore and GAX. Shared registry, span keys and numeric codes are OpenTelemetry API interoperability requirements. No dist files in this profile."
