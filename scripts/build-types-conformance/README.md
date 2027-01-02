@@ -84,3 +84,14 @@ archive install and the frozen lock resolved with Bun 1.5.0. TypeScript 7.1.2
 checked the project, the build loaded all 73 functions, and all 210 test
 files passed. The [fixture](../../packages/vbun-types/test/consumer.mts)
 checks primitive matcher arguments, negation and asynchronous values.
+
+The web project uses an explicit library list. A second compile selects
+ES2020, DOM, DOM.Iterable and ScriptHost. It checks `.at()` on arrays and
+strings, including the last mock call. The strict comparison also covers
+conditional registration for platform-specific shutdown tests, rejects
+non-boolean conditions and requires callers to supply a test body.
+
+With Node 24.19.5 declarations and the packed candidate at both installation
+roots, the production web build and the server-backed reader test passed
+with the Functions install detached. A separate Functions install passed
+the runtime check and all 210 test files.

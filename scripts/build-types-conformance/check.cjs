@@ -23,6 +23,22 @@ fixture(pkg, ({ base, reference, tmp, prepare, tsc }) => {
       console.log(pkg, id, mode, "strict consumer passed");
     }
   }
+  if (pkg === "vbun-types") {
+    // Exercise the site's explicit libraries instead of inheriting ESNext.
+    run(
+      process.execPath,
+      [
+        tsc.path,
+        "-p",
+        "tsconfig.json",
+        "--lib",
+        "es2020,dom,dom.iterable,scripthost",
+        "--skipLibCheck",
+      ],
+      path.join(tmp, "candidate"),
+    );
+    console.log(pkg, "site library selection passed");
+  }
   if (pkg === "vthree-types") {
     for (const runtime of [process.execPath, "bun"]) {
       run(runtime, ["consumer-0.mts"], path.join(tmp, "candidate"));

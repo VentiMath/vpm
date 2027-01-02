@@ -1,3 +1,5 @@
+/// <reference lib="es2022.array" />
+/// <reference lib="es2022.string" />
 /// <reference lib="es2024.promise" />
 // Shared test helpers also run as Bun entry points.
 interface ImportMeta {
@@ -12,6 +14,7 @@ declare module "bun:test" {
   type Body = () => unknown;
   type ArgumentsOfRow<R> = R extends readonly unknown[] ? [...R] : [R];
   interface Register {
+    skipIf(condition: boolean): Register;
     (title: string, body: Body, timeout?: number): void;
     each<Row extends readonly [unknown, ...unknown[]] | readonly []>(
       cases: readonly Row[],

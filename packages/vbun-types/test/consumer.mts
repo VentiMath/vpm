@@ -87,3 +87,20 @@ await expect(Promise.resolve(stored.round)).resolves.toBeNumber();
 expect(stored.message).toBeString("hello");
 // @ts-expect-error the async variant has the same argument list
 await expect(Promise.resolve(stored.closed)).resolves.toBeFalse(false);
+
+// Only register process-group checks on platforms that support them.
+declare const windows: boolean;
+it.skipIf(windows)("cleans up on shutdown", async () => {}, 15_000);
+describe.skipIf(windows)("signals", () => {
+  test.skipIf(windows).each(["SIGTERM", "SIGINT"])("handles %s", (signal) => {
+    signal.toLowerCase();
+  });
+});
+// @ts-expect-error callers must supply a boolean
+it.skipIf("win32");
+// @ts-expect-error a condition does not make the test body optional
+it.skipIf(windows)("missing body");
+
+// The web project selects ES2020 plus DOM libraries.
+const lastRead: string | undefined = read.mock.calls.at(-1)?.[0];
+const lastChar: string | undefined = lastRead?.at(-1);
