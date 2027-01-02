@@ -80,12 +80,26 @@ construction is 712 → 1,623 ns and 541 → 1,180 ns. These are local CPU timin
 Earlier measurements describe their recorded source snapshots and remain in
 repository history and the other benchmark folders.
 
-## Consumption status
+## Using Admin with Functions
 
-Built and tested; this completion is not a release or an application cutover.
-VentiMath's checked main commit `0f2ef94b` declares upstream Admin `^14.5.0` and
-its Functions source uses modular `/app`, `/auth`, `/firestore` and `/messaging`
-imports. The earlier Admin 12 namespace migration has already happened. It still
-consumes upstream Admin, so a VPM release and validated application cutover remain.
-See [backend coverage](../../docs/BACKEND.md) for the remaining payment/image work.
-No application deployment or registry publication is implied by version 14.5.0.
+Install `vfirebase-admin` and `vfirebase-functions` together. An Admin-only
+replacement failed during startup because the original Functions SDK imports
+the Realtime Database entry point even for applications that never call it.
+The VPM Admin profile excludes that service. Keep one instance of Admin for
+both the application and the Functions peer.
+
+An isolated trial used local archives of both SDKs with the published
+[Firestore and Storage group](https://github.com/VentiMath/vpm/releases/tag/vgoogle-cloud-firestore-9.4.0).
+Node 24 and Bun ran the [caller checks](../../scripts/firebase-admin-conformance/callers.cjs)
+on Bun and npm production installs. Each matched the baseline across 17 Auth,
+Storage and messaging requests, 25 Firestore RPCs and 17 results. These
+comparisons use local services. To repeat one, set `VPM_ADMIN_INSTALL` to
+the directory containing the consumer's package.json and node_modules.
+
+The [paired benchmark](bench/integration/README.md) records both gains and
+costs. On Node, Auth service creation took 61% less time and cached-key App
+Check verification took 38% less. Linked profile validation took 50% longer
+and constructing an App Check service took 1.70 µs against 0.76 µs.
+
+Both top-level SDKs still need public archives and a coordinated consumer
+change. See the [Functions integration instructions](../vfirebase-functions/README.md#installed-application).

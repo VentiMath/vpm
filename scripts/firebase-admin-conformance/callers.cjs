@@ -9,7 +9,9 @@
 const assert = require('node:assert/strict'), path = require('node:path'), {spawnSync} = require('node:child_process');
 const roots = {
   upstream: path.join(__dirname, 'node_modules/firebase-admin'),
-  vpm: path.resolve(__dirname, '../../packages/vfirebase-admin'),
+  vpm: process.env.VPM_ADMIN_INSTALL
+    ? path.resolve(process.env.VPM_ADMIN_INSTALL, 'node_modules/vfirebase-admin')
+    : path.resolve(__dirname, '../../packages/vfirebase-admin'),
 };
 const {generateKeyPairSync, createHash} = require('node:crypto');
 const {CRC32C} = require('../../packages/vgoogle-cloud-storage');
