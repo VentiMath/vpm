@@ -104,3 +104,14 @@ and constructing an App Check service took 1.70 µs against 0.76 µs.
 Use the [paired release](https://github.com/VentiMath/vpm/releases/tag/vfirebase-functions-7.4.0).
 Keep optional dependencies enabled for Firestore and Storage.
 See the [Functions integration instructions](../vfirebase-functions/README.md#installed-application).
+
+### Inbound queue trial
+
+The [queue checks](../../scripts/firebase-admin-conformance#queue-operations)
+cover document reads, transactions, capped health counts and selected fields.
+An isolated SMTP installation using the released Admin URL dropped from
+197 to 69 installed packages in production mode. Its development lock went
+from 207 records to 77, removing the indirect JWT and duration types.
+The trial passed 130 tests with a rollback check. An independently installed
+health helper must load the SDK named in each release's manifest so it can
+also check the previous version during rollback. No live delivery was tested.

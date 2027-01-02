@@ -2708,6 +2708,8 @@ jobs:
       - run: node scripts/firebase-admin-conformance/gtoken.cjs
       - run: node scripts/firebase-admin-conformance/firestore-stream.cjs
       - run: node scripts/firebase-admin-conformance/firestore-stream.cjs --upstream
+      - run: node scripts/firebase-admin-conformance/queue.cjs
+      - run: bun scripts/firebase-admin-conformance/queue.cjs
       - run: node scripts/firebase-admin-conformance/storage-prefix.cjs
       - run: node scripts/firebase-admin-conformance/storage-prefix.cjs --upstream
       - run: node scripts/firebase-admin-conformance/storage-upload.cjs

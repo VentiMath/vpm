@@ -82,3 +82,29 @@ all samples and identical-source controls are retained. The initial schema
 measurement identified repeated table allocations and general-path work for the
 application's two-field disable/revoke request. The final recording follows their
 removal and re-verification. Older reports describe their recorded source snapshots.
+
+## Queue operations
+
+Run `node scripts/firebase-admin-conformance/queue.cjs` or the same command
+with Bun. An optional application directory selects the installed
+`vfirebase-admin` instead of the workspace. The check exercises document
+order, missing rows, create and update transactions, field projections
+and bounded counts with a synthetic RPC client. It needs no credentials.
+
+For the [setup benchmark](queue-samples.json), pass two production install
+directories to `node scripts/firebase-admin-conformance/queue-setup.cjs`.
+The first provides `firebase-admin` 14.5.0, the second the
+[released VPM build](https://github.com/VentiMath/vpm/releases/tag/vfirebase-functions-7.4.0).
+Each sample uses a new process. The timer covers importing the two SDK
+entry points, constructing the app and Firestore client, setting options
+and constructing the queries. It stops before the first remote request.
+Each runtime warms both paths before six balanced pairs bracketed by two
+reference pairs.
+
+Runtime | Reference median | VPM median
+--- | ---: | ---:
+Node 24.22.1 | 132.8 ms | 20.6 ms
+Bun 1.5.0 | 111.1 ms | 18.4 ms
+
+These local measurements exclude process launch, credential exchange and
+network latency. They do not measure delivery throughput.
