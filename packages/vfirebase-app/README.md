@@ -35,3 +35,15 @@ Server App and Trusted Types script loading are outside this client scope.
 Auth, Firestore, Database and Storage still come from separate SDKs.
 [Browser and archive checks](../../scripts/firebase-client-conformance) use
 synthetic settings. [Benchmarks](bench/results/README.md) measure local work.
+
+## Web integration
+
+In the site trial, both the lazy initializer and its module mock used
+`vfirebase-app`. The existing Auth 1.13.13 and Storage 0.14.7 pins stayed
+in place. A frozen Bun 1.5.0 install removed the original App runtime and
+reduced the root lock from 683 to 678 records. All 10 sign-in and 9 trip
+test files passed. [Chrome checks](../../scripts/firebase-client-conformance#modular-app-with-the-released-web-clients)
+covered twelve reload phases, synthetic sign-in, linking, sign-out,
+popup fallback and uploads. Real accounts and deployed rules were outside
+the trial. [Initialization measurements](bench/integration/README.md) use
+the site’s 0.14.9 control.

@@ -70,6 +70,14 @@ const configs={
  'vmui-icons-material':{names:['vmui-icons-material'],direct:['vmui-icons-material'],fixture:'mui-icons-material',leaf:true,peers:materialPeers},
  'vmui-lab':{names:['vmui-lab'],direct:['vmui-lab'],fixture:'mui-lab',leaf:true,peers:materialPeers},
  'vmui-x-date-pickers':{names:['vmui-x-date-pickers'],direct:['vmui-x-date-pickers'],fixture:'mui-x-date-pickers',leaf:true,peers:{...materialPeers,'vdate-fns':'https://github.com/VentiMath/vpm/releases/download/vdate-fns-4.4.0/vdate-fns-4.4.0.tgz'}},
+ 'vfirebase-app':{
+  names:['vfirebase-app','vfirebase-component','vfirebase-logger','vfirebase-util','vidb'],
+  direct:['vfirebase-app'],fixture:'firebase-client',consumerCheck:true,
+  host:{
+   'vfirebase-auth':'https://github.com/VentiMath/vpm/releases/download/vfirebase-auth-1.13.13/vfirebase-auth-1.13.13.tgz',
+   'vfirebase-storage':'https://github.com/VentiMath/vpm/releases/download/vfirebase-storage-0.14.7/vfirebase-storage-0.14.7.tgz',
+  }
+ },
  'vfirebase-auth':{names:['vfirebase-auth'],direct:['vfirebase-auth'],fixture:'firebase-client',leaf:true},
  'vfirebase-storage':{names:['vfirebase-storage'],direct:['vfirebase-storage'],fixture:'firebase-client',leaf:true},
  'vperfect-scrollbar':{names:['vperfect-scrollbar'],direct:['vperfect-scrollbar'],fixture:'perfect-scrollbar',leaf:true},

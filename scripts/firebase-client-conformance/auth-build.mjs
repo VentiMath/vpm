@@ -1,6 +1,9 @@
 import path from "node:path";
 import assert from "node:assert/strict";
 const entry = process.argv[2];
+// Keep the control on its original app registry during migration checks.
+const app = entry && process.env.VAPP_BROWSER;
+let usedApp = false;
 let used = false;
 const result = await Bun.build({
   entrypoints: [path.join(import.meta.dirname, "auth-client.mjs")],
@@ -11,6 +14,12 @@ const result = await Bun.build({
     {
       name: "client",
       setup(b) {
+        if (app) {
+          b.onResolve({ filter: /^@firebase\/app$/ }, () => {
+            usedApp = true;
+            return { path: app };
+          });
+        }
         b.onResolve({ filter: /^@firebase\/auth$/ }, () => {
           if (entry) {
             used = true;
@@ -22,7 +31,7 @@ const result = await Bun.build({
             path: path.join(path.dirname(entry), "browser.mjs"),
           }));
         b.onResolve({ filter: /^vpm-upload$/ }, () => ({
-          path: path.resolve(
+          path: (entry && process.env.VSTORAGE_BROWSER) || path.resolve(
             import.meta.dirname,
             "../../packages/vfirebase-storage/index.mjs",
           ),
@@ -32,5 +41,6 @@ const result = await Bun.build({
   ],
 });
 assert.equal(used, !!entry);
+assert.equal(usedApp, !!app);
 assert.ok(result.success);
 process.stdout.write(await result.outputs[0].text());

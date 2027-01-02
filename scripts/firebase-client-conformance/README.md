@@ -151,3 +151,19 @@ using VPM Auth and Storage together with local services. Real provider consent,
 redirect registration, deployed Firebase rules and native device sessions are
 outside this local check. See the [direct browser setup](../../packages/vfirebase-auth/README.md#direct-browser-tokens) and [optional popup setup](../../packages/vfirebase-auth/README.md#web-popup-setup)
 before testing a deployed application.
+
+## Modular App with the released web clients
+
+The `vfirebase-app` release family contains App, `vfirebase-component`,
+`vfirebase-logger`, `vfirebase-util` and `vidb`. Only App is a direct pin.
+The release check installs the existing Auth and Storage releases as test
+clients. It checks one registry across CommonJS and ES modules and runs
+the browser comparison against the original client. The candidate uses
+the installed App, Auth and Storage entries, including the Auth callback.
+The comparison page keeps the original App entry.
+
+For an isolated site install, set `VAPP_BROWSER`, `VAUTH_BROWSER` and
+`VSTORAGE_BROWSER` to the absolute paths of the three installed `index.mjs`
+files and `VAUTH_CALLBACK` to the installed Auth `callback.cjs`. Run
+`node scripts/firebase-client-conformance/auth-chrome.cjs`.
+The browser uses local stand-ins for the service and provider endpoints.

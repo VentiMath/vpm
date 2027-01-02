@@ -4,7 +4,10 @@ const assert = require("node:assert/strict"),
 require("../../../scripts/check-bun.cjs");
 const root = path.resolve(__dirname, "..");
 const fixture = "../../scripts/firebase-client-conformance";
-const control = fixture + "/current/node_modules/@firebase/app";
+const app = process.env.VPM_FIREBASE_APP_CONTROL === "0.14.9";
+const source = fixture + (app ? "" : "/current");
+const control = source + "/node_modules/@firebase/app";
+assert.equal(require(path.resolve(root, control, "package.json")).version, app ? "0.14.9" : "0.16.8");
 const options = {
   apiKey: "fixture",
   appId: "1:1:web:test",
@@ -62,7 +65,8 @@ require("../../../scripts/bench-process.cjs")
       "bench/compare.cjs",
       "../../scripts/check-bun.cjs",
       control,
-      fixture + "/current/package-lock.json",
+      source + "/package-lock.json",
+      ...(app ? ["bench/application.cjs"] : []),
       ...[
         "heartbeat.cjs",
         "../vfirebase-component/index.cjs",

@@ -110,7 +110,7 @@ and unpublished. Keep the native
 
 `vfirebase-component` provides the Firebase client registry. All 48 service lifecycle cases match the installed and current SDK controls. The utility, logger and registry still need a signed-in site check before broad adoption.
 
-`vfirebase-app` covers the modular web client, including default and named apps, logging, service registration and teardown. Before publishing, pin its four VPM dependencies and verify the app’s Auth and Database services on the same registry.
+`vfirebase-app` covers the modular web client, including default and named apps, logging, service registration and teardown. The [five-package candidate](../packages/vfirebase-app#web-integration) passed the installed Auth and Storage flow. Publish the group before switching the initializer and its mock.
 
 `vfirebase-app-compat` supplies the namespaced client and service factories for compatibility consumers. VentiMath now imports the modular API directly.
 

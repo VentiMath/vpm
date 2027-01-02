@@ -119,7 +119,8 @@ async function main(){
    for(const [file,hash] of Object.entries(item.sourceFiles))assert.equal(sha(fs.readFileSync(pkg+'/'+file)),hash,item.name+'/'+file);
   }
   if(config.consumerCheck){
-   await require(fixture+'/installed.cjs')(fs.realpathSync(dir),manager,run,installOnly);
+   const check=family==='vfirebase-app'?'/installed-app.cjs':'/installed.cjs';
+   await require(fixture+check)(fs.realpathSync(dir),manager,run,installOnly);
    continue;
   }
   if(family==='vreact-popper'){
