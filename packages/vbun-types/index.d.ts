@@ -8,6 +8,29 @@ interface ImportMeta {
 }
 declare namespace Bun {
   const argv: string[];
+  function sleep(delay: number | Date): Promise<void>;
+  function gc(force?: boolean): void;
+
+  // The command callers pipe bytes. Avoid pulling Node types into clients
+  // that only use bun:test, but retain Buffer when the host declares it.
+  type PipedBytes = typeof globalThis extends {
+    Buffer: { prototype: infer B extends Uint8Array };
+  } ? B : Uint8Array;
+  function spawnSync(
+    argv: readonly string[],
+    options?: {
+      cwd?: string;
+      env?: Record<string, string | undefined>;
+      stdin?: Uint8Array;
+      stdout?: "pipe";
+      stderr?: "pipe";
+    },
+  ): {
+    stdout: PipedBytes;
+    stderr: PipedBytes;
+    exitCode: number | null;
+    success: boolean;
+  };
 }
 
 declare module "bun:test" {

@@ -6,6 +6,13 @@ Mocks preserve argument tuples and asynchronous results. Tests can skip platform
 
 Functions can use `"types": ["vbun-types", "node"]` with a separate Node 24 declaration dependency. In the test project, replacing `bun-types` 1.3.5 exposed 13 uses of missing primitive matchers. With `toBeNumber()`, `toBeString()` and `toBeFalse()` declared, TypeScript 7.1.2 checked the project and all 210 test files passed. See the [isolated checks](../../scripts/build-types-conformance#functions-project).
 
-This package provides no JavaScript. Servers, subprocesses, file APIs, other Bun modules and the full Jest API are outside its scope.
+The workspace also covers the SMTP tests and importer scripts that call
+`Bun.sleep`, `Bun.gc` and `Bun.spawnSync`. The command form accepts byte
+input and piped output. Its exit code can be null after a signal. With
+Node declarations in scope the stdout and stderr types retain Buffer
+methods. These additions are newer than the published 1.5.0 archive.
+
+This package provides no JavaScript. Server listeners, other process
+modes, file APIs, other Bun modules and the full Jest API are outside its scope.
 
 [Consumer checks](../../scripts/build-types-conformance#vbun-types) · [Compiler measurements](bench) · [Provenance](PROVENANCE.json)

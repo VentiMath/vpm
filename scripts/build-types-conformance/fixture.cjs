@@ -41,6 +41,10 @@ function fixture(pkg, action) {
     path.join(base, "test", "consumer.mts"),
     "utf8",
   );
+  const extraConsumer =
+    pkg === "vbun-types"
+      ? fs.readFileSync(path.join(base, "test/process.test.mts"), "utf8")
+      : "";
   const ambient = pkg === "vbun-types" || pkg === "vthree-types";
   function prepare(id, dir, extra = false, repeat = 1) {
     const cwd = path.join(tmp, id),
@@ -82,6 +86,11 @@ function fixture(pkg, action) {
       const name = "consumer-" + i + ".mts";
       fs.writeFileSync(path.join(cwd, name), workload);
       files.push(name);
+      if (extraConsumer) {
+        const child = "process-" + i + ".mts";
+        fs.writeFileSync(path.join(cwd, child), extraConsumer);
+        files.push(child);
+      }
     }
     const paths = { [upstream.name]: [file] };
     // A consumer imports the bare module, not its registry @types name.
@@ -203,7 +212,10 @@ function fixture(pkg, action) {
       controlDir,
       tsc,
       prepare,
-      workload,
+      workload: workload + extraConsumer,
+      note: extraConsumer
+        ? "Each copy also checks [piped child processes, delays and collection](../test/process.test.mts)."
+        : undefined,
     });
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
